@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>KAZZ // 超次元統括機構 · SOVEREIGN ARCHITECTURE</title>
-  <meta name="description" content="KAZZ // Architect-Guardian · Six Sovereign Planes. Compounding venture architecture across self-iterating AI, silicon, cellular study, defense logistics, and applied science." />
+  <meta name="description" content="1  A M   N 0 B 0 D Y .&#10;1  A M   1 N . 1 A M   0 U T .&#10;2 0 2 7 ." />
   <meta name="theme-color" content="#020409" />
   <meta name="google" content="notranslate" />
   <link rel="preload" as="image" href="assets/rev10-01-orbital.webp" />
@@ -22,14 +22,14 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://heroin.digital/" />
   <meta property="og:title" content="KAZZ // 超次元統括機構 · SOVEREIGN ARCHITECTURE" />
-  <meta property="og:description" content="Don’t back a single product. Back the mind and architecture that compounds across software, hardware, bio-systems, and frontier science." />
+  <meta property="og:description" content="1  A M   N 0 B 0 D Y .&#10;1  A M   1 N . 1 A M   0 U T .&#10;2 0 2 7 ." />
   <meta property="og:image" content="https://heroin.digital/assets/og-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://heroin.digital/assets/og-card.png" />
   <meta name="twitter:title" content="KAZZ // 超次元統括機構 · SOVEREIGN ARCHITECTURE" />
-  <meta name="twitter:description" content="Six Sovereign Worlds · From Tesseract Gates & Mitosis to Mapped Cortex, Isomers & The Expressway." />
+  <meta name="twitter:description" content="1  A M   N 0 B 0 D Y .&#10;1  A M   1 N . 1 A M   0 U T .&#10;2 0 2 7 ." />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1976,8 +1976,12 @@
       transform: translate(-50%, -50%) scale(1.06);
     }
     .spatial-pin.pin-receded {
-      opacity: 0.18 !important;
+      opacity: 0.22;
       transform: translate(-50%, -50%) scale(0.92);
+    }
+    .spatial-pin.pin-hidden {
+      opacity: 0 !important;
+      visibility: hidden;
     }
 
     /* Live Plane Sub-Focus Chapter Indicator Pill */
@@ -2262,6 +2266,84 @@
       .market-stat-pill { font-size: 8.5px; padding: 2px 8px; }
     }
 
+
+    /* === V11: 7 SOVEREIGN PLANES, SUBTLE PSYCHEDELIC BREATH, HOVER LEXICON & INTERACTIVE SOUND === */
+    #psychedelicCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0.42;
+      mix-blend-mode: screen;
+    }
+
+    /* Subtle Psychedelic Iridescent Breathing Sheen on Active Elements */
+    @keyframes iridescentBreath {
+      0%, 100% {
+        box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72), 0 0 22px rgba(248, 196, 113, 0.16), inset 0 0 18px rgba(0, 255, 198, 0.05);
+      }
+      50% {
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 28px rgba(179, 146, 240, 0.22), inset 0 0 22px rgba(248, 196, 113, 0.08);
+      }
+    }
+    .offshoot-card.stage-focused {
+      animation: iridescentBreath 6.4s ease-in-out infinite;
+    }
+
+    /* Interactive Hover-Focus on Floating AI/Agentic Terms & Definitions */
+    .lex-particle {
+      pointer-events: auto !important;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.22s ease;
+    }
+    .lex-particle.lex-hovered {
+      z-index: 38 !important;
+      opacity: 1 !important;
+      max-width: 340px;
+      padding: 9px 14px;
+      border-left: 3px solid #00ffc6;
+      border-top: 1px solid rgba(248, 196, 113, 0.55);
+      border-right: 1px solid rgba(144, 224, 239, 0.32);
+      border-bottom: 1px solid rgba(179, 146, 240, 0.35);
+      background: linear-gradient(135deg, rgba(5, 14, 28, 0.96) 0%, rgba(12, 22, 42, 0.94) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.88), 0 0 28px rgba(0, 255, 198, 0.26), 0 0 42px rgba(179, 146, 240, 0.16);
+    }
+    .lex-particle.lex-hovered .lex-code-prefix {
+      color: #00ffc6;
+      font-weight: 600;
+    }
+    .lex-particle.lex-hovered .lex-term {
+      font-size: 11px;
+      color: #FFFFFF;
+      text-shadow: 0 0 14px rgba(248, 196, 113, 0.75);
+    }
+    .lex-particle.lex-hovered .lex-def {
+      display: block !important;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.45;
+      color: rgba(244, 249, 255, 0.96);
+      margin-top: 4px;
+    }
+
+
+    /* Whisper-subtle resting state for AI Lexicon terms; crystal-bold 1.0 on hover */
+    .lex-particle:not(.lex-hovered) {
+      border-left-color: rgba(0, 255, 198, 0.18);
+      border-top-color: transparent;
+      background: linear-gradient(90deg, rgba(4, 14, 26, 0.20) 0%, transparent 85%);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      box-shadow: none;
+    }
+    .lex-particle:not(.lex-hovered) .lex-code-prefix { color: rgba(0, 255, 198, 0.42); }
+    .lex-particle:not(.lex-hovered) .lex-term { color: rgba(248, 196, 113, 0.58); font-weight: 500; }
+    .lex-particle:not(.lex-hovered) .lex-def { color: rgba(210, 234, 252, 0.36); }
+
   </style>
 </head>
 <body>
@@ -2270,6 +2352,7 @@
     <div id="fwHuge" class="fw-huge">FOUNDING AGE</div>
     <div id="fwSub" class="fw-sub">DIGITAL GOLD RUSH · ERA OF IDEAS &amp; BUILDERS</div>
   </div>
+  <canvas id="psychedelicCanvas" aria-hidden="true"></canvas>
   <canvas id="matrixMeteorCanvas" aria-hidden="true"></canvas>
   <div id="lexiconStream" aria-hidden="true"></div>
 
@@ -2348,7 +2431,7 @@
         <div>
           <div class="flex items-center gap-2.5">
             <span class="mono text-[10px] tracking-[0.22em]" style="color: var(--gold);">KAZZ // ARCHITECT-GUARDIAN</span>
-            <span id="liveScaleBadge" class="mono text-[10px] px-2 py-0.5 rounded-full" style="background: rgba(244,162,97,0.13); color: var(--ice); border: 1px solid rgba(244,162,97,0.32);">01 · TESSERACT</span>
+            <span id="liveScaleBadge" class="mono text-[10px] px-2 py-0.5 rounded-full" style="background: rgba(244,162,97,0.13); color: var(--ice); border: 1px solid rgba(244,162,97,0.32);">01 · GATE</span>
           </div>
           <div class="text-[11px] tracking-[0.11em] mt-0.5" style="color: var(--faint);" id="brandSub">構想・実装・検証を束ねる中枢企業体 · 境界は初期の「時間と資本」のみ</div>
         </div>
@@ -2410,7 +2493,7 @@
         <div class="voyage-bar" style="width: min(120px, 26vw);">
           <div id="voyageFill" class="voyage-fill"></div>
         </div>
-        <span id="planeCounter" class="mono text-[10px] tracking-[0.16em]" style="color: var(--faint);">01 / 06</span>
+        <span id="planeCounter" class="mono text-[10px] tracking-[0.16em]" style="color: var(--faint);">01 / 07</span>
       </div>
 
       <div class="footer-actions">
@@ -2621,13 +2704,13 @@
       <div class="flex items-center justify-between gap-3">
         <div>
           <div id="vouchEyebrow" class="mono text-[10px] tracking-[0.2em]" style="color: #00ffc6;">VOYAGE COMPLETE // LEAVE A SIGNED VOUCH</div>
-          <h2 id="vouchModalTitle" class="mincho text-xl" style="color: var(--fg); margin-top: 2px;">全6次元を踏破 · 署名付きVouchを刻む</h2>
+          <h2 id="vouchModalTitle" class="mincho text-xl" style="color: var(--fg); margin-top: 2px;">全7次元を踏破 · 署名付きVouchを刻む</h2>
         </div>
         <button id="vouchCloseBtn" type="button" class="ex-pop-close" aria-label="Close Signed Vouch">×</button>
       </div>
 
       <p id="vouchLead" class="text-xs leading-[1.58]" style="color: var(--muted); margin-top: 8px;">
-        全6つの技術領域をご覧いただきありがとうございます。カズのどの側面（Visionary / Protector / Designer / Optimizer / Founder 等）に対する評価・推薦かを選び、140文字以内で署名を刻んでください。
+        全7つの技術領域をご覧いただきありがとうございます。カズのどの側面（Visionary / Protector / Designer / Optimizer / Founder 等）に対する評価・推薦かを選び、140文字以内で署名を刻んでください。
       </p>
 
       <form id="vouchForm" autocomplete="off">
@@ -2646,7 +2729,7 @@
           </div>
           <div class="vouch-field">
             <label for="vouchNameInput" class="vouch-label" id="vouchNameLbl">YOUR HANDLE OR NAME // 署名者</label>
-            <input id="vouchNameInput" class="vouch-input" type="text" maxlength="42" placeholder="e.g. Alex Chen · Partner" required />
+            <input id="vouchNameInput" class="vouch-input" type="text" maxlength="42" placeholder="e.g. Alex Komibuchi · Partner" required />
           </div>
         </div>
 
@@ -2681,6 +2764,10 @@
       // =====================================================================
       const PLANE_MARKET_STATS = [
         {
+          ja: '市場規模: 米ソフト品質不良損失 年2.41兆ドル・技術負債1.52兆ドル (CISQ)',
+          en: '$2.41T/YR US POOR-SOFTWARE COST · $1.52T TECH DEBT (CISQ)'
+        },
+        {
           ja: '市場規模: 生成AI年2.6〜4.4兆ドル創出 (McKinsey) · 米ソフト品質不良損失 年2.41兆ドル (CISQ)',
           en: '$2.6T-$4.4T/YR AI VALUE (MCKINSEY) · $2.41T/YR US BAD-SOFTWARE COST (CISQ)'
         },
@@ -2710,15 +2797,15 @@
         {
           id: 'gates',
           kanji: '門',
-          scaleLabel: '01 · TESSERACT',
+          scaleLabel: '01 · GATE',
           bgHex: 0x03050c,
           fogDensity: 0.018,
-          duration: 14500,
+          duration: 14000,
           ja: {
-            tag: 'PLANE 01 // THE ARCHITECTURAL STANCE',
+            tag: 'PLANE 01 // THE SOVEREIGN THRESHOLD',
             pillar: '単一のプロダクトは風化する。だが「鍛冶場」を握る者は時代を超えて打ち続ける',
             title: '一本の刀に賭けるな。名刀を打ち続ける「鍛冶場」そのものに賭けろ。',
-            lead: 'ほとんどの創業者は、たった一つの思いつきに社運を預け、風向きが変われば消えていく。本当に価値があるのは単発の製品ではない。規律、検証、そして現場の手触りから、どんな産業へも確かな武器を送り出せる「母体」を築くことだ。天井は最初から存在しない。残された変数は、立ち上げに投じる時間と燃料だけだ。',
+            lead: 'この門の向こう側にあるのは、単発のアプリや一過性の流行ではない。ほとんどの創業者は一つの思いつきに社運を預け、風向きが変われば消えていく。俺たちが築いているのは、規律と検証からあらゆる産業へ確かな武器を送り出す「母体」そのものだ。',
             offshoots: [
               {
                 seed: 'PROOF 01 // COCKPIT + SCCH 自律開発エンジン',
@@ -2728,7 +2815,7 @@
               {
                 seed: 'PROOF 02 // 10課題ブラインド監査ハーネス',
                 product: '雰囲気や流行り言葉のAI導入を終わらせる定量監査。手戻り率、人間の所要分数、1成果あたりの実コストを冷徹な数字で可視化する。',
-                gate: '生成AI経済価値 年2.6〜4.4兆ドル(McKinsey)の75%が集中する開発・R&D領域を14日で定量監査'
+                gate: '起動14日・追加インフラ費 $0 ｜ 法人AI導入の失敗コストを事前に遮断'
               },
               {
                 seed: 'PROOF 03 // BRIDGECONNECTOR 垂直製品化',
@@ -2738,10 +2825,10 @@
             ]
           },
           en: {
-            tag: 'PLANE 01 // THE ARCHITECTURAL STANCE',
+            tag: 'PLANE 01 // THE SOVEREIGN THRESHOLD',
             pillar: 'PRODUCTS EXPIRE. THE FORGE THAT BUILDS THEM ENDURES',
             title: 'Never bet on a single blade. Bet on the forge that keeps striking steel.',
-            lead: 'Most startups gamble their entire life on one fragile idea and pray the wind holds. A single product is a moment; a disciplined engine is an empire. When you master verification, isolation, and raw craft at the root, you can enter any arena on earth and build things that hold weight. Nothing boxes us in except time and fuel.',
+            lead: 'Step across the threshold. Most startups gamble their entire life on one fragile idea and pray the wind holds. A single product is a moment; a disciplined engine is an empire. When you master verification, isolation, and raw craft at the root, nothing boxes you in except time and fuel.',
             offshoots: [
               {
                 seed: 'PROOF 01 // COCKPIT + SCCH DEV HARNESS',
@@ -2751,7 +2838,7 @@
               {
                 seed: 'PROOF 02 // BLIND EVALUATION ENGINE',
                 product: 'Strips the hype out of enterprise AI by measuring hard failure rates, human review minutes, and true cost per accepted result.',
-                gate: 'Audits R&D & engineering where 75% of $2.6T-$4.4T/yr AI value concentrates (McKinsey)'
+                gate: '14-day spin-up on $0 extra infra | High-margin technical audits'
               },
               {
                 seed: 'PROOF 03 // BRIDGECONNECTOR FULL-STACK PROOF',
@@ -2762,14 +2849,68 @@
           }
         },
         {
+          id: 'tesseract',
+          kanji: '超',
+          scaleLabel: '02 · TESSERACT',
+          bgHex: 0x04030e,
+          fogDensity: 0.014,
+          duration: 15000,
+          ja: {
+            tag: 'PLANE 03 // THE 4D TESSERACT & PARALLEL TIMELINES',
+            pillar: '凡人は1本の時間軸を順番に歩く。高次元の設計者は無数の未来を同時に折り畳み、最良の線だけを選び取る',
+            title: '時間を直線として生きるな。すべての可能性が交差する「高次元の部屋」から手を打て。',
+            lead: '三次元の住人は、失敗してから後悔し、一つの選択肢に何年も縛られる。テッセラクト（四次元超立方体）の視点に立てば、過去・現在・無数の分岐シナリオは同じ空間に並ぶ弦にすぎない。無数の試行を並列に走らせ、壊れる未来を先に捨て、勝つ時間軸だけを現実へ引きずり出す。意識の枠組みが変われば、世界の解像度は別次元へ跳ぶ。',
+            offshoots: [
+              {
+                seed: 'PROOF 01 // 並列ワーカー時間軸圧縮 (COCKPIT MULTI-AGENT)',
+                product: '1人の人間が1本ずつ試す代わりに、隔離された複数の自律ワーカーが異なる解法を同時に検証し、検証ゲートを通過した最良の未来だけを本線へ統合する。',
+                gate: '生成AI経済価値 年2.6〜4.4兆ドル(McKinsey)の中核である開発・R&D速度を桁違いに圧縮'
+              },
+              {
+                seed: 'PROOF 02 // SCCH 26パス多次元コンテキスト同期',
+                product: 'コード構造、過去の失敗履歴、依存グラフを26パスの照合網で常に同期。時間をまたいでも文脈が風化しない「生きた四次元記憶」を維持する。',
+                gate: '長期プロジェクトでの手戻りと記憶劣化を構造的にゼロへ近づける独自技術'
+              },
+              {
+                seed: 'PROOF 03 // 決定論的タイムライン分岐シミュレーション',
+                product: '戦術マップや事業ゲートの分岐を事前に複数シミュレートし、どのルートが詰まり、どのオフランプが生き残るかを実行前に見極める。',
+                gate: '時間と資本という唯一の制約を、高次元の並列設計で突破する'
+              }
+            ]
+          },
+          en: {
+            tag: 'PLANE 03 // THE 4D TESSERACT & PARALLEL TIMELINES',
+            pillar: 'ORDINARY OPERATORS WALK ONE TIMELINE BLIND. ARCHITECTS FOLD PARALLEL FUTURES AT ONCE',
+            title: 'Stop living inside a single flat line. Step into the room where every timeline meets.',
+            lead: 'Most people only discover a path is broken after spending years walking down it. Inside the Tesseract, time is no longer a trap you march through single-file; it becomes an architecture of living strings you can inspect, test, and pluck from above. Once your perception expands past flat habit, you run ten futures in parallel, discard the nine that fracture, and materialize the one that holds.',
+            offshoots: [
+              {
+                seed: 'PROOF 01 // PARALLEL TIMELINE EXECUTION (COCKPIT)',
+                product: 'Spawns isolated multi-agent workers to explore competing technical solutions simultaneously, merging strictly the branch that clears verification.',
+                gate: 'Captures the R&D core where 75% of $2.6T-$4.4T/yr AI value concentrates (McKinsey)'
+              },
+              {
+                seed: 'PROOF 02 // 26-PASS HYPER-DIMENSIONAL MEMORY (SCCH)',
+                product: 'Binds past defects, live syntax graphs, and architectural invariants across time so institutional knowledge never decays between sessions.',
+                gate: 'Eliminates context drift across sprawling multi-repository systems'
+              },
+              {
+                seed: 'PROOF 03 // COUNTERFACTUAL BRANCH & ROUTE SIMULATION',
+                product: 'Models contested routes, failure cascades, and 30/60/90-day capital branches ahead of commitment so dead ends die in simulation, not in market.',
+                gate: 'Turns time itself from a bottleneck into a compounding weapon'
+              }
+            ]
+          }
+        },
+        {
           id: 'cosmos',
           kanji: '宙',
-          scaleLabel: '02 · COSMOS',
+          scaleLabel: '03 · COSMOS',
           bgHex: 0x010206,
           fogDensity: 0.008,
           duration: 15000,
           ja: {
-            tag: 'PLANE 02 // LAWS OF RESILIENCE',
+            tag: 'PLANE 04 // LAWS OF RESILIENCE',
             pillar: '平時にしか動かない技術は玩具だ。嵐と通信途絶の中で動いてこそ本物のインフラになる',
             title: '真空と極限の圧力の中でこそ、本物の構造だけが生き残る。',
             lead: '穏やかな部屋で動くだけのシステムに価値はない。重力場が歪み、通信が途絶え、ノイズが押し寄せる極限環境では、曖昧な設計は一瞬で崩壊する。最初から過酷な境界条件に耐えるよう鍛え抜かれた骨格だけが、現場の命綱にも、未知の物理法則を解き明かす羅針盤にもなる。',
@@ -2792,7 +2933,7 @@
             ]
           },
           en: {
-            tag: 'PLANE 02 // LAWS OF RESILIENCE',
+            tag: 'PLANE 04 // LAWS OF RESILIENCE',
             pillar: 'SYSTEMS BUILT FOR CALM WEATHER ARE TOYS. REAL INFRASTRUCTURE SURVIVES THE BLACKOUT',
             title: 'In deep vacuum and extreme pressure, only honest engineering survives.',
             lead: 'Anyone can ship software that works when the signal is clean and the room is quiet. Out where lines go dark, noise floods the channel, and physics pushes back, sloppy systems shatter. Build for the harshest boundary conditions first, and everything downstream becomes unshakeable.',
@@ -2818,12 +2959,12 @@
         {
           id: 'cells',
           kanji: '胞',
-          scaleLabel: '03 · MITOSIS',
+          scaleLabel: '04 · MITOSIS',
           bgHex: 0x021014,
           fogDensity: 0.022,
           duration: 15500,
           ja: {
-            tag: 'PLANE 03 // LIVING FIDELITY',
+            tag: 'PLANE 05 // LIVING FIDELITY',
             pillar: '生命は検査なき増殖を許さない。一つのエラーを見逃せば成長は崩壊へ変わる',
             title: '生命が何億年も繁栄できた理由は、分裂のたびに自らを厳格に監査するからだ。',
             lead: '一つの親細胞が二つに分かれ、血液や免疫へと姿を変えていく。自然界で最も美しい成長は、決して無秩序な拡大ではない。コピーの瞬間に潜むわずかな異常を見抜き、ノイズと真のシグナルを切り分ける冷徹なチェック機構があるからこそ、生命は崩れずに強くなる。研究も人間の身体づくりも、同じ法則の上にある。',
@@ -2846,7 +2987,7 @@
             ]
           },
           en: {
-            tag: 'PLANE 03 // LIVING FIDELITY',
+            tag: 'PLANE 05 // LIVING FIDELITY',
             pillar: 'NATURE NEVER SCALES WITHOUT AN AUDIT. UNCHECKED GROWTH IS DISEASE, NOT PROGRESS',
             title: 'Life endures because every single division demands proof before it multiplies.',
             lead: 'Watch a living cell divide and specialize into blood and immunity. Nature never confuses speed with carelessness. Before life copies itself, it checks every strand and separates real signal from fatal noise. Whether we are reading microscopy plates or tuning the human body, truth lives in clean measurement.',
@@ -2872,12 +3013,12 @@
         {
           id: 'brain',
           kanji: '脳',
-          scaleLabel: '04 · CORTEX',
+          scaleLabel: '05 · CORTEX',
           bgHex: 0x040714,
           fogDensity: 0.015,
           duration: 16000,
           ja: {
-            tag: 'PLANE 04 // SOVEREIGNTY OF MIND',
+            tag: 'PLANE 06 // SOVEREIGNTY OF MIND',
             pillar: '人間の内面をブラックボックスに採点させるな。知性とは自らを見つめ、自ら書き換える力だ',
             title: '道具は人間の思考を奪うためではなく、主権と明晰さを取り戻すためにある。',
             lead: '何十億ものシナプスが発火する脳の地図は、誰か他人が勝手に点数をつけるための監視対象ではない。自分の感情と選択の癖を自分の目で確かめ、昨日の失敗を明日の記憶へと編み直すとき、人も組織も初めて自由になる。心を扱う技術と自ら学ぶ機械には、何よりも透明な誠実さがいる。',
@@ -2900,7 +3041,7 @@
             ]
           },
           en: {
-            tag: 'PLANE 04 // SOVEREIGNTY OF MIND',
+            tag: 'PLANE 06 // SOVEREIGNTY OF MIND',
             pillar: 'TECHNOLOGY SHOULD SHARPEN HUMAN AGENCY, NEVER REPLACE IT WITH A BLACK BOX',
             title: 'A map of the mind belongs in the hands of the person living inside it.',
             lead: 'Consciousness is not raw material to be quietly scored by opaque algorithms. Real clarity happens when a human being can see their own patterns in plain light, reshape their habits, and turn yesterday’s stumbles into tomorrow’s instincts. Tools that touch the mind must earn trust through total transparency.',
@@ -2926,12 +3067,12 @@
         {
           id: 'molecules',
           kanji: '原',
-          scaleLabel: '05 · ISOMERS',
+          scaleLabel: '06 · ISOMERS',
           bgHex: 0x060412,
           fogDensity: 0.017,
           duration: 16500,
           ja: {
-            tag: 'PLANE 05 // GEOMETRY OF CONSEQUENCE',
+            tag: 'PLANE 07 // GEOMETRY OF CONSEQUENCE',
             pillar: '巨大な結果の差は、いつも目に見えない最小単位の「1つの結合」から生まれる',
             title: '原子の並びがひとつ変わるだけで、薬にも毒にも、鍵にも盾にもなる。',
             lead: '同じ材料を同じ数だけ持っていても、どこを結び、どこを開くかで性質は真逆に反転する。自然界の分子も、通信を守る暗号も、指先に触れるハードウェアも同じだ。「だいたい合っている」が通用しないミクロの境界を支配する者だけが、誰にも真似できない堅牢さと手触りを世に出せる。',
@@ -2954,7 +3095,7 @@
             ]
           },
           en: {
-            tag: 'PLANE 05 // GEOMETRY OF CONSEQUENCE',
+            tag: 'PLANE 07 // GEOMETRY OF CONSEQUENCE',
             pillar: 'MASSIVE OUTCOMES PIVOT ON MICROSCOPIC STRUCTURE. CLOSE ONE RING AND THE WORLD FLIPS',
             title: 'Identical parts can build completely opposite worlds. Precision decides which.',
             lead: 'At the deepest layer of nature and engineering, "almost the same" means nothing. Take the exact same set of atoms, shift one connection, and the entire biological response turns upside down. That reverence for the smallest joint is how you harden cryptographic protocols and ship physical hardware people trust.',
@@ -2980,12 +3121,12 @@
         {
           id: 'civilization',
           kanji: '道',
-          scaleLabel: '06 · EXPRESSWAY',
+          scaleLabel: '07 · EXPRESSWAY',
           bgHex: 0x03060f,
           fogDensity: 0.011,
           duration: 17500,
           ja: {
-            tag: 'PLANE 06 // THE FOUNDING AGE & THE EXPRESSWAY',
+            tag: 'PLANE 07 // THE FOUNDING AGE & THE EXPRESSWAY',
             pillar: '群衆は降りては戻る同じループを回り続ける。歴史を動かすのは新しい本線を敷く人間だ',
             title: '世界が同じランプを周回している間に、俺たちは未来へ抜ける高速本線を敷く。',
             lead: '焚き火を囲んでいた人類は、城塞を築き、都市を広げ、摩天楼から空へと手を伸ばしてきた。それでもいつの時代も、大半の人間は昨日と同じ惰性の輪の中をぐるぐると回り続ける。今、知性と気概と泥臭い実行力さえあれば、一人の人間が歴史の地形を塗り替えられる希有な開拓期が来ている。回る側から降りて、走るほど加速する本線に乗れ。',
@@ -3008,7 +3149,7 @@
             ]
           },
           en: {
-            tag: 'PLANE 06 // THE FOUNDING AGE & THE EXPRESSWAY',
+            tag: 'PLANE 07 // THE FOUNDING AGE & THE EXPRESSWAY',
             pillar: 'MOST OF HUMANITY CIRCLES THE SAME RAMP FOREVER. HISTORY BELONGS TO THOSE WHO LAY NEW ROADS',
             title: 'While the crowd circles the same tired loop, we are laying the expressway to the skies.',
             lead: 'From the first campfire under naked stars to stone citadels, steel bridges, and towers brushing orbit, human progress has never come from people repeating yesterday. Most spend their lives taking an exit just to merge right back into the same traffic. We are standing inside a rare founding window where sharp minds with real backbone can build generational institutions. Step off the loop.',
@@ -3412,6 +3553,79 @@
         }
       }
 
+      // =====================================================================
+      // INTERACTIVE BEAT-QUANTIZED SOUND DESIGN SHAPING QUEUE
+      // Shapes the live BGM loop organically around whatever the visitor touches or hovers!
+      // =====================================================================
+      const pendingSoundCues = []; // queued { type, payload } fired cleanly on next quantized musical step!
+      let filterHoverBoost = 0;    // smooth resonant warmth added while exploring interactive sections
+      let lastCueTimeByKind = {};
+
+      function queueQuantizedSoundCue(kind, minGapMs) {
+        const nowMs = performance.now();
+        if (lastCueTimeByKind[kind] && (nowMs - lastCueTimeByKind[kind]) < (minGapMs || 260)) return;
+        lastCueTimeByKind[kind] = nowMs;
+        if (!audioRunning || !audioCtx) return;
+        if (pendingSoundCues.length < 4) pendingSoundCues.push(kind);
+      }
+
+      // Psychedelic Harmonic Overtone Shimmer Swell (fifth + major seventh + octave pure glass overtones)
+      function triggerPsychedelicShimmer(time, rootFreq, vel) {
+        [1.5, 1.875, 2.0, 2.5].forEach((ratio, idx) => {
+          const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+          const pan = audioCtx.createStereoPanner ? audioCtx.createStereoPanner() : null;
+          osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(rootFreq * ratio, time + idx * 0.025);
+          osc.detune.setValueAtTime((idx - 1.5) * 6, time);
+          g.gain.setValueAtTime(0.0001, time + idx * 0.025);
+          g.gain.linearRampToValueAtTime(vel * (1 - idx * 0.16), time + idx * 0.025 + 0.08);
+          g.gain.exponentialRampToValueAtTime(0.0001, time + 1.35);
+          if (pan) {
+            pan.pan.setValueAtTime((idx % 2 === 0 ? -0.55 : 0.55), time);
+            osc.connect(g); g.connect(pan); pan.connect(reverbSend); pan.connect(padBus);
+          } else {
+            osc.connect(g); g.connect(reverbSend); g.connect(padBus);
+          }
+          osc.start(time + idx * 0.025);
+          osc.stop(time + 1.42);
+        });
+      }
+
+      // Syncopated Plucked Guitar Riff Fill (triggered on Proof Card hover, quantized to 16th grid)
+      function triggerInteractiveGuitarRiff(time, chordKeys) {
+        const riff = [chordKeys[0] * 2, chordKeys[2] * 2, chordKeys[3] * 2, chordKeys[4] * 2];
+        riff.forEach((f, idx) => {
+          triggerGuitarPluck(time + idx * (liveStepSec * 0.5), f, 0.068 * (1 - idx * 0.1), idx % 2 === 0 ? -0.45 : 0.45);
+        });
+      }
+
+      // Polyrhythmic Rim + Percussive Ghost Fill (triggered on Plane Rail / Navigation hover)
+      function triggerInteractivePercFill(time) {
+        triggerTomFill(time, 195, 118, 0.115);
+        triggerGhostSnare(time + liveStepSec * 0.33, 0.075);
+        triggerCrispHat(time + liveStepSec * 0.66, 0.045, true);
+      }
+
+      function processQuantizedInteractiveCues(step, time, chord) {
+        if (!pendingSoundCues.length) return;
+        // Fire melodic/percussive cues on musical even/beat subdivisions so everything feels locked in groove!
+        if (step % 2 !== 0) return;
+        const cue = pendingSoundCues.shift();
+        if (cue === 'card-riff') {
+          triggerInteractiveGuitarRiff(time, chord.keys);
+        } else if (cue === 'holo-shimmer') {
+          triggerPsychedelicShimmer(time, chord.keys[1], 0.036);
+        } else if (cue === 'rail-perc') {
+          triggerInteractivePercFill(time);
+        } else if (cue === 'lexicon-chime') {
+          triggerMelodicChime(time, chord.keys[4] * 2, 0.042);
+          triggerMelodicChime(time + liveStepSec * 0.5, chord.keys[2] * 4, 0.024);
+        } else if (cue === 'headline-bloom') {
+          triggerHarmonicLatchArp(time, chord.keys, true, 0.048);
+          triggerPsychedelicShimmer(time, chord.keys[0], 0.030);
+        }
+      }
+
       // Soundmarker -> GUI Visual Latch Dispatcher (synchronizes audio motifs to live DOM highlights)
       function fireGuiSoundLatch(kind) {
         if (gateOpen || revealRunning) return;
@@ -3469,6 +3683,7 @@
         const chord = MODERN_CHORDS[bar % 4];
         const gPat = GUITAR_PATTERNS[bar % 2];
         const sSec = liveStepSec;
+        processQuantizedInteractiveCues(step, time, chord);
         const isRewind = paceScale < -0.05;
         const isHighSpeed = paceScale > 1.32;
         const latchDelayMs = Math.max(0, (time - audioCtx.currentTime) * 1000);
@@ -3745,19 +3960,22 @@
       buildTesseractGateWing(w0RightWing, 1);
       w0.add(w0LeftWing); w0.add(w0RightWing);
 
-      const w0CanyonPts = [], w0CanyonCols = [];
-      for (let i = 0; i < 220; i++) {
-        const side = i % 2 === 0 ? -1 : 1;
-        const x = side * (3.4 + (i % 12) * 0.85), y = -4.0 + ((i * 1.7) % 13.0), z0 = 14 - (i * 0.28);
-        w0CanyonPts.push(x, y, z0, x, y, z0 - 18);
-        w0CanyonCols.push(0.96, 0.65, 0.36, 0.12, 0.28, 0.42);
-      }
-      const w0CanyonGeo = new THREE.BufferGeometry();
-      w0CanyonGeo.setAttribute('position', new THREE.Float32BufferAttribute(w0CanyonPts, 3));
-      w0CanyonGeo.setAttribute('color', new THREE.Float32BufferAttribute(w0CanyonCols, 3));
-      w0.add(new THREE.LineSegments(w0CanyonGeo, new THREE.LineBasicMaterial({
-        vertexColors: true, transparent: true, opacity: 0.32, blending: THREE.AdditiveBlending, depthWrite: false
-      })));
+      // Monumental Threshold Portal Archway Rings for Plane 01 (GATE)
+      const gateArchGroup = new THREE.Group();
+      gateArchGroup.position.set(0, 2.15, -0.4);
+      [2.6, 3.35, 4.2].forEach((rad, rIdx) => {
+        const ringGeo = new THREE.RingGeometry(rad, rad + 0.035, 72);
+        const ringMat = new THREE.MeshBasicMaterial({
+          color: rIdx === 1 ? 0x90e0ef : 0xf8c471,
+          transparent: true,
+          opacity: 0.36 - rIdx * 0.07,
+          side: THREE.DoubleSide,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        });
+        gateArchGroup.add(new THREE.Mesh(ringGeo, ringMat));
+      });
+      w0.add(gateArchGroup);
 
       const w0Flare = new THREE.Sprite(new THREE.SpriteMaterial({
         map: goldFlare, transparent: true, opacity: 0.78, blending: THREE.AdditiveBlending, depthWrite: false
@@ -3765,6 +3983,115 @@
       w0Flare.scale.set(14.5, 0.55, 1);
       w0Flare.position.set(0, 2.15, 0.25);
       w0.add(w0Flare);
+
+      registerPin(0, -2.5, 3.8, 0.2, 'SOVEREIGN THRESHOLD // 鍛冶場の門', '単発アプリではなく事業創出エンジンへの入口', 'SOVEREIGN GATE // THE FORGE', 'Threshold into the venture-building engine');
+      registerPin(0, 2.5, 3.6, -1.5, 'VERIFICATION DISCIPLINE // 検証規律', '26パス隔離・90日採算ゲートの出発点', 'VERIFICATION DISCIPLINE', '26-pass isolation & 90-day unit-margin gates');
+
+      // WORLD 0.5 (INDEX 1): STANDALONE 4D TESSERACT HYPERCUBE & INFINITE TIMELINE MATRIX
+      // Real 4D (x,y,z,w) -> 3D stereographic projection rotating through XW & YW hyperspace planes
+      // paired with Interstellar golden/prismatic timeline light curtains & sacred octagram geometry!
+      const wTess = new THREE.Group();
+      wTess.visible = false;
+      scene.add(wTess);
+      worldGroups.push(wTess);
+
+      const tessCoreGroup = new THREE.Group();
+      tessCoreGroup.position.set(-0.4, 2.85, -10.5);
+      wTess.add(tessCoreGroup);
+
+      // 16 4D vertices of a hypercube: (±1, ±1, ±1, ±1) and 32 edges (differing in 1 coordinate)
+      const TESS_VERTS_4D = [];
+      for (let i = 0; i < 16; i++) {
+        TESS_VERTS_4D.push([
+          (i & 1) ? 1 : -1,
+          (i & 2) ? 1 : -1,
+          (i & 4) ? 1 : -1,
+          (i & 8) ? 1 : -1
+        ]);
+      }
+      const TESS_EDGES = [];
+      for (let i = 0; i < 16; i++) {
+        for (let b = 0; b < 4; b++) {
+          const j = i ^ (1 << b);
+          if (i < j) TESS_EDGES.push([i, j, b]); // b=3 is the 4th-dimension W-bridge!
+        }
+      }
+
+      const tessEdgePos = new Float32Array(TESS_EDGES.length * 2 * 3);
+      const tessEdgeCol = new Float32Array(TESS_EDGES.length * 2 * 3);
+      const tessEdgeGeo = new THREE.BufferGeometry();
+      tessEdgeGeo.setAttribute('position', new THREE.BufferAttribute(tessEdgePos, 3));
+      tessEdgeGeo.setAttribute('color', new THREE.BufferAttribute(tessEdgeCol, 3));
+      const tessLines = new THREE.LineSegments(tessEdgeGeo, new THREE.LineBasicMaterial({
+        vertexColors: true, transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending, depthWrite: false
+      }));
+      tessCoreGroup.add(tessLines);
+
+      // 16 Lit PBR Prismatic Vertex Nodes at every 4D corner
+      const tessVertexNodes = [];
+      const tessNodeGeo = new THREE.SphereGeometry(0.105, 18, 14);
+      const tessNodeMatA = new THREE.MeshPhysicalMaterial({ color: 0xf8c471, emissive: 0x5c3409, roughness: 0.14, metalness: 0.5, clearcoat: 1.0 });
+      const tessNodeMatB = new THREE.MeshPhysicalMaterial({ color: 0x00ffc6, emissive: 0x073b36, roughness: 0.14, metalness: 0.5, clearcoat: 1.0 });
+      for (let i = 0; i < 16; i++) {
+        const nm = new THREE.Mesh(tessNodeGeo, (i & 8) ? tessNodeMatA : tessNodeMatB);
+        tessCoreGroup.add(nm);
+        tessVertexNodes.push(nm);
+      }
+
+      // Sacred 12-Point Prismatic Star / Octagram Mandala Rings nested inside the Tesseract
+      const tessMandalaGroup = new THREE.Group();
+      [1.85, 2.75].forEach((rad, mIdx) => {
+        const mPts = [];
+        const N = 12, stepJump = 5; // 12/5 dodecagram sacred star polygon
+        for (let k = 0; k <= N; k++) {
+          const a = ((k * stepJump) % N) * (Math.PI * 2 / N);
+          mPts.push(new THREE.Vector3(Math.cos(a) * rad, Math.sin(a) * rad, 0));
+        }
+        const mLine = new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(mPts),
+          new THREE.LineBasicMaterial({
+            color: mIdx === 0 ? 0xb392f0 : 0x5efce8,
+            transparent: true,
+            opacity: 0.36,
+            blending: THREE.AdditiveBlending
+          })
+        );
+        if (mIdx === 1) mLine.rotation.x = Math.PI * 0.32;
+        tessMandalaGroup.add(mLine);
+      });
+      tessCoreGroup.add(tessMandalaGroup);
+
+      // Infinite Interstellar 5th-Dimensional Golden & Prismatic Timeline Light Curtains
+      const tCurtainPts = [], tCurtainCols = [];
+      for (let c = 0; c < 340; c++) {
+        const quad = c % 4;
+        let x, y, z0 = 4 - (c % 85) * 0.44;
+        if (quad === 0 || quad === 1) {
+          const side = quad === 0 ? -1 : 1;
+          x = side * (4.2 + ((c * 7) % 11) * 0.65);
+          y = -4.5 + ((c * 1.9) % 14.0);
+          tCurtainPts.push(x, y, z0, x, y, z0 - 16);
+        } else {
+          const vSide = quad === 2 ? 1 : -1;
+          x = -9.5 + ((c * 2.3) % 19.0);
+          y = 2.8 + vSide * (3.6 + ((c * 5) % 6) * 0.55);
+          tCurtainPts.push(x, -3.5, z0 - 6, x, 9.5, z0 - 6);
+        }
+        // Subtle iridescent palette: golden amber, cyan, and soft psychedelic violet-magenta
+        if (c % 5 === 0) tCurtainCols.push(0.74, 0.52, 0.96, 0.14, 0.08, 0.28);
+        else if (c % 3 === 0) tCurtainCols.push(0.36, 0.96, 0.88, 0.06, 0.24, 0.28);
+        else tCurtainCols.push(0.98, 0.74, 0.38, 0.14, 0.22, 0.36);
+      }
+      const tCurtainGeo = new THREE.BufferGeometry();
+      tCurtainGeo.setAttribute('position', new THREE.Float32BufferAttribute(tCurtainPts, 3));
+      tCurtainGeo.setAttribute('color', new THREE.Float32BufferAttribute(tCurtainCols, 3));
+      wTess.add(new THREE.LineSegments(tCurtainGeo, new THREE.LineBasicMaterial({
+        vertexColors: true, transparent: true, opacity: 0.36, blending: THREE.AdditiveBlending, depthWrite: false
+      })));
+
+      registerPin(1, -2.4, 4.4, -10.5, '4D HYPERCUBE // 並列時間軸の折り畳み', '複数の未来分岐を同時に検証する高次元設計', '4D HYPERCUBE PROJECTION', 'Folds parallel execution timelines into one space');
+      registerPin(1, -0.4, 4.75, -10.5, 'SCCH 26-PASS SYNC // 時間を超える記憶網', '過去バグと現在グラフを常時結合する四次元記憶', '26-PASS TEMPORAL MEMORY', 'Binds past failures & live repo state across time');
+      registerPin(1, 2.0, 4.2, -10.5, 'COUNTERFACTUAL PRUNING // 死に筋の事前排除', '壊れる9本の未来をシミュレーション内で先に捨てる', 'COUNTERFACTUAL BRANCH PRUNING', 'Discards failing branches before committing capital');
 
       // WORLD 1: DEEP COSMOS, APPLIED PHYSICS & DEFENSE HORIZONS
       const w1 = new THREE.Group();
@@ -3991,9 +4318,9 @@
 
       // 3 Cohesive Spatial Pins Tied Directly to the 3 Sequential Sub-Acts of Plane 02
       const cosmosPins = [
-        registerPin(1, -5.2, 4.3, -16.5, 'ORBITAL C2 MESH // 通信途絶耐性ノード', '電波断絶下でも無矛盾で状態統合する戦術兵站網', 'DENIED-COMMS ORBITAL C2 MESH', 'Fault-tolerant tactical relay & CRDT ledger sync'),
-        registerPin(1, -0.6, 5.5, -18.5, 'KVM CONTAINMENT CUBE // 決定論的隔離境界', '数秒でクリーン状態へ完全復旧する仮想化サンドボックス', 'KVM HYPERVISOR ISOLATION CUBE', 'Zero-persistence boundary & instant snapshot rollback'),
-        registerPin(1, 2.4, 4.7, -18.5, 'LORENTZIAN SOLVER // 応用理論物理境界監査', '重力場・軌道・流体の数値発散を検知する物理検証網', 'RELATIVISTIC SOLVER HARNESS', 'Multi-scale boundary verification on spacetime tensors')
+        registerPin(2, -5.2, 4.3, -16.5, 'ORBITAL C2 MESH // 通信途絶耐性ノード', '電波断絶下でも無矛盾で状態統合する戦術兵站網', 'DENIED-COMMS ORBITAL C2 MESH', 'Fault-tolerant tactical relay & CRDT ledger sync'),
+        registerPin(2, -0.6, 5.5, -18.5, 'KVM CONTAINMENT CUBE // 決定論的隔離境界', '数秒でクリーン状態へ完全復旧する仮想化サンドボックス', 'KVM HYPERVISOR ISOLATION CUBE', 'Zero-persistence boundary & instant snapshot rollback'),
+        registerPin(2, 2.4, 4.7, -18.5, 'LORENTZIAN SOLVER // 応用理論物理境界監査', '重力場・軌道・流体の数値発散を検知する物理検証網', 'RELATIVISTIC SOLVER HARNESS', 'Multi-scale boundary verification on spacetime tensors')
       ];
 
       // WORLD 2: LIVE CELLULAR MITOSIS, CELLULAR STUDY & BIO-PHYSIOLOGY
@@ -4061,7 +4388,7 @@
         color: 0xf8c471, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending
       })));
 
-      registerPin(2, 0, 4.15, -9.5, 'CELLULAR STUDY // 細胞分裂・顕微鏡QA', '偽陽性を排除するバイオ画像監査ソフト', 'CELLULAR STUDY // ASSAY QA', 'False-positive guard for live-cell imaging');
+      registerPin(3, 0, 4.15, -9.5, 'CELLULAR STUDY // 細胞分裂・顕微鏡QA', '偽陽性を排除するバイオ画像監査ソフト', 'CELLULAR STUDY // ASSAY QA', 'False-positive guard for live-cell imaging');
 
       const rbcMat = new THREE.ShaderMaterial({
         transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
@@ -4087,7 +4414,7 @@
         m.position.set(...pos); m.rotation.set(0.6 + idx * 0.4, idx * 0.5, 0.3);
         w2.add(m); rbcList.push(m);
       });
-      registerPin(2, -4.8, 4.0, -10.5, 'BIO-PHYSIOLOGY // 人体生理最適化', '睡眠・HRV・神経反応の統合リカバリ基盤', 'BIO-PHYSIOLOGY OPTIMIZATION', 'Closed-loop human recovery & readiness');
+      registerPin(3, -4.8, 4.0, -10.5, 'BIO-PHYSIOLOGY // 人体生理最適化', '睡眠・HRV・神経反応の統合リカバリ基盤', 'BIO-PHYSIOLOGY OPTIMIZATION', 'Closed-loop human recovery & readiness');
 
       const immuneGroup = new THREE.Group();
       immuneGroup.position.set(4.8, 2.85, -10.5);
@@ -4113,7 +4440,7 @@
       const immCore = new THREE.Sprite(new THREE.SpriteMaterial({ map: iceFlare, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
       immCore.scale.setScalar(1.05); immuneGroup.add(immCore);
       w2.add(immuneGroup);
-      registerPin(2, 4.8, 4.05, -10.5, 'CLINICAL LEDGER // バイオマーカー分離', '主観症状と客観センサー値の厳格分離', 'CLINICAL BIOMARKER LEDGER', 'Separates subjective logs from sensor data');
+      registerPin(3, 4.8, 4.05, -10.5, 'CLINICAL LEDGER // バイオマーカー分離', '主観症状と客観センサー値の厳格分離', 'CLINICAL BIOMARKER LEDGER', 'Separates subjective logs from sensor data');
 
       // WORLD 3: ANATOMICAL 3D HUMAN BRAIN ATLAS, EMOTION MAPPING & SELF-ITERATING AI
       const w3 = new THREE.Group();
@@ -4233,7 +4560,7 @@
       ];
       brainLocalPins.forEach(bp => {
         const idx = spatialPinsData.length;
-        registerPin(3, 0, 0, 0, bp.ja[0], bp.ja[1], bp.en[0], bp.en[1]);
+        registerPin(4, 0, 0, 0, bp.ja[0], bp.ja[1], bp.en[0], bp.en[1]);
         bp.pinRef = spatialPinsData[idx];
       });
 
@@ -4330,9 +4657,9 @@
       }
       w4.add(gpcrGroup);
 
-      registerPin(4, -3.7, 4.2, -9.2, 'Δ9-THC (C₂₁H₃₀O₂) // 閉じたピラン環', 'CB1直接起動 → 1結合で結果が反転', 'Δ9-THC (C₂₁H₃₀O₂) // CLOSED RING', '1 bond closure flips receptor lock');
-      registerPin(4, 0.0, 4.35, -10.2, 'HEX-CRYPTOLOGY & SILICON // 暗号・基板境界', '多層16進暗号監査と専用PCBへの応用', 'HEX-CRYPTOLOGY & SILICON', 'Multi-layer protocol & firmware security');
-      registerPin(4, 3.7, 4.2, -9.2, 'CBD (C₂₁H₃₀O₂) // 開いた環構造', '同一原子数でも非酩酊の調整作用へ', 'CBD (C₂₁H₃₀O₂) // OPEN RING', 'Identical formula → non-intoxicating');
+      registerPin(5, -3.7, 4.2, -9.2, 'Δ9-THC (C₂₁H₃₀O₂) // 閉じたピラン環', 'CB1直接起動 → 1結合で結果が反転', 'Δ9-THC (C₂₁H₃₀O₂) // CLOSED RING', '1 bond closure flips receptor lock');
+      registerPin(5, 0.0, 4.35, -10.2, 'HEX-CRYPTOLOGY & SILICON // 暗号・基板境界', '多層16進暗号監査と専用PCBへの応用', 'HEX-CRYPTOLOGY & SILICON', 'Multi-layer protocol & firmware security');
+      registerPin(5, 3.7, 4.2, -9.2, 'CBD (C₂₁H₃₀O₂) // 開いた環構造', '同一原子数でも非酩酊の調整作用へ', 'CBD (C₂₁H₃₀O₂) // OPEN RING', 'Identical formula → non-intoxicating');
 
       // WORLD 5: CIVILIZATION EVOLUTION, RED LOOP TRAP vs. KAZZ EXPRESSWAY
       const w5 = new THREE.Group();
@@ -4439,10 +4766,10 @@
         w5.add(new THREE.LineSegments(flGeo, new THREE.LineBasicMaterial({ color: 0xf8c471, transparent: true, opacity: 0.25 })));
       });
 
-      registerPin(5, -7.8, 2.2, -10.8, 'SAPIENS → CASTLES', '焚き火・集落から城塞都市へ', 'SAPIENS → CASTLES', 'Campfires to fortified towns');
-      registerPin(5, -0.6, 2.15, -10.2, '赤の周回罠 (43%習慣 / 80%非熱意)', '年49時間渋滞損失・降りてすぐ戻るループ', 'THE LOOP TRAP (43% HABIT / 80% COASTING)', '49 hrs/yr lost · exiting just to re-enter');
-      registerPin(5, 3.9, 1.95, -8.0, '主権あるオフランプ (90日ゲート)', '任意の地点で出口・ピボットを選択可能', 'SOVEREIGN OFF-RAMP (90D GATE)', 'Exit or pivot cleanly whenever we choose');
-      registerPin(5, 6.5, 6.2, -15.0, '複利の高速本線 → 摩天楼と空へ', '検証基盤を使い回し加速度的に事業拡張', 'COMPOUNDING EXPRESSWAY → SKIES', 'Reusable harnesses accelerating every venture');
+      registerPin(6, -7.8, 2.2, -10.8, 'SAPIENS → CASTLES', '焚き火・集落から城塞都市へ', 'SAPIENS → CASTLES', 'Campfires to fortified towns');
+      registerPin(6, -0.6, 2.15, -10.2, '赤の周回罠 (43%習慣 / 80%非熱意)', '年49時間渋滞損失・降りてすぐ戻るループ', 'THE LOOP TRAP (43% HABIT / 80% COASTING)', '49 hrs/yr lost · exiting just to re-enter');
+      registerPin(6, 3.9, 1.95, -8.0, '主権あるオフランプ (90日ゲート)', '任意の地点で出口・ピボットを選択可能', 'SOVEREIGN OFF-RAMP (90D GATE)', 'Exit or pivot cleanly whenever we choose');
+      registerPin(6, 6.5, 6.2, -15.0, '複利の高速本線 → 摩天楼と空へ', '検証基盤を使い回し加速度的に事業拡張', 'COMPOUNDING EXPRESSWAY → SKIES', 'Reusable harnesses accelerating every venture');
 
       // =====================================================================
       // 4. QA-HARDENED CONTROLLER: BIDIRECTIONAL SCROLL, DE-COLLIDED PINS
@@ -4457,7 +4784,7 @@
       let isTransitioning = false;
 
       const planeRail = document.getElementById('planeRail');
-      const RAIL_TITLES = ['TESSERACT', 'COSMOS', 'MITOSIS', 'CORTEX', 'ISOMERS', 'EXPRESSWAY'];
+      const RAIL_TITLES = ['GATE', 'TESSERACT', 'COSMOS', 'MITOSIS', 'CORTEX', 'ISOMERS', 'EXPRESSWAY'];
       PLANES.forEach((pl, i) => {
         const row = document.createElement('div');
         row.className = 'plane-node notranslate' + (i === 0 ? ' active' : '');
@@ -4479,12 +4806,21 @@
       const FOUNDING_QUOTES = [
         {
           huge: 'FOUNDING AGE',
-          sub: 'DIGITAL GOLD RUSH · ERA OF IDEAS & BUILDERS',
-          eye: 'FOUNDING AGE · 01',
+          sub: 'DIGITAL GOLD RUSH · STEP ACROSS THE THRESHOLD',
+          eye: 'SOVEREIGN GATE · 01',
           ja: '歴史が振り返るとき、ここが「本当の建国時代」だったと語る。',
           en: 'When history looks back, it will call this the true Founding Age.',
-          tag: 'THE WINDOW IS OPEN // BUILD NOW'
+          tag: 'THE THRESHOLD IS OPEN // ENTER THE FORGE'
         },
+        {
+          huge: 'BEYOND TIME',
+          sub: 'EXPAND PERCEPTION · FOLD TEN FUTURES INTO ONE',
+          eye: 'HYPER-DIMENSIONAL · 02',
+          ja: '言葉を超えた視座に一度触れた人間は、二度と平面の檻には戻らない。',
+          en: 'Once perception breaks past the flat wall of habit, you see ten timelines where others see a cage.',
+          tag: '4D TESSERACT // NON-LINEAR EXECUTION'
+        },
+
         {
           huge: 'GOLD RUSH',
           sub: 'INTELLIGENCE · CHARACTER · EXECUTION',
@@ -4622,7 +4958,45 @@
           captionEn: 'Combines software spin-up speed with the deep moat of physical hardware.'
         },
         '1-0': {
-          tag: 'PLANE 02 // DENIED-COMMS C2 RECONSTRUCTION',
+          tag: 'PLANE 02 // 4D HYPERCUBE & PARALLEL TIMELINES',
+          titleJa: '4D テッセラクト並列実行 & 時間軸折り畳みエンジン',
+          titleEn: '4D Tesseract Parallel Timeline & Branching Engine',
+          img: 'assets/showcase-tesseract-3d.webp',
+          kpis: ['4D STEREOGRAPHIC', 'PARALLEL WORKERS', '26-PASS MEMORY'],
+          bulletsJa: [
+            '複数の自律ワーカーが競合する設計案を並列時間軸で同時実装・自動テスト',
+            '26パスのSCCHグラフ同期により、セッションを跨いでも文脈と教訓を完全保持',
+            '失敗する分岐を隔離環境内で先に刈り取り、最良の1本だけを本線へ統合'
+          ],
+          bulletsEn: [
+            'Runs competing architectural branches in parallel isolated sandboxes simultaneously',
+            '26-pass SCCH memory synchronization preserves institutional context across time',
+            'Prunes failing timelines in simulation before a dollar of market capital is spent'
+          ],
+          captionJa: '直線的な試行錯誤を超え、複数の未来を同時に織り上げる高次元エンジニアリング。',
+          captionEn: 'Folds parallel engineering futures into the present so only verified branches survive.'
+        },
+        '1-1': {
+          tag: 'PLANE 02 // COUNTERFACTUAL ROUTE SIMULATION',
+          titleJa: '反事実ルート分岐 & 先読みトポグラフィ検証',
+          titleEn: 'Counterfactual Route & Timeline Branch Simulation',
+          img: 'assets/showcase-tactical-3d.webp',
+          kpis: ['MULTI-PATH SIM', 'PRE-MORTEM GATES', 'ZERO BLIND BETS'],
+          bulletsJa: [
+            '実行前に10本の正当なルートを地図化し、今すぐ走る1本と待機させる9本を定量選別',
+            '各分岐の30/60/90日採算ラインを事前に固定し、感情的なサンクコストを排除',
+            '視野の広さを「迷い」ではなく「圧倒的な選択精度」へ変える意思決定構造'
+          ],
+          bulletsEn: [
+            'Maps ten legitimate paths upfront and isolates the highest-conviction corridor',
+            'Pre-commits 30/60/90-day validation gates so ego never overrides reality',
+            'Turns panoramic pattern recognition into surgical execution speed'
+          ],
+          captionJa: '無数の可能性が見える頭脳を、冷徹な実行順序へと結晶化させる羅針盤。',
+          captionEn: 'Crystallizes multidimensional foresight into disciplined, sequential execution.'
+        },
+        '2-0': {
+          tag: 'PLANE 03 // DENIED-COMMS C2 RECONSTRUCTION',
           titleJa: '通信途絶耐性・マルチユニット3D軌道再構築',
           titleEn: 'Denied-Comms Multi-Unit 3D Trajectory Reconstruction',
           img: 'assets/showcase-fightlab-3d.webp',
@@ -4640,8 +5014,8 @@
           captionJa: '回線が切れた瞬間に真価を発揮する、極限環境向けの指揮・兵站データ基盤。',
           captionEn: 'State ledger and 3D spatial replay built for environments where connectivity fails.'
         },
-        '1-2': {
-          tag: 'PLANE 02 // KVM HYPERVISOR & PHYSICS HARNESS',
+        '2-2': {
+          tag: 'PLANE 03 // KVM HYPERVISOR & PHYSICS HARNESS',
           titleJa: 'Linux KVM 隔離キューブ & 物理境界ソルバー監査',
           titleEn: 'KVM Hypervisor Isolation Cube & Physics Solver Guard',
           img: 'assets/showcase-physics-3d.webp',
@@ -4659,8 +5033,8 @@
           captionJa: 'サイバー隔離と応用物理計算の双方を支える、決定論的検証キューブ。',
           captionEn: 'Deterministic isolation hardware backing both cyber containment and physics R&D.'
         },
-        '2-0': {
-          tag: 'PLANE 03 // LIVE-CELL MICROSCOPY ASSAY QA',
+        '3-0': {
+          tag: 'PLANE 04 // LIVE-CELL MICROSCOPY ASSAY QA',
           titleJa: '有糸分裂タイムラプス顕微鏡・偽陽性ガード',
           titleEn: 'Live-Cell Mitosis Microscopy False-Positive Guard',
           img: 'assets/showcase-mitosis-3d.webp',
@@ -4678,8 +5052,8 @@
           captionJa: '視覚AIの「もっともらしい嘘」を許さない、生命科学グレードの監査フィルター。',
           captionEn: ' stops computer-vision hallucinations from polluting cellular research.'
         },
-        '2-1': {
-          tag: 'PLANE 03 // HUMAN READINESS & PERFORMANCE',
+        '3-1': {
+          tag: 'PLANE 04 // HUMAN READINESS & PERFORMANCE',
           titleJa: '生体リカバリ計測 & チャンピオンシップ実績システム',
           titleEn: 'Human Readiness & Championship Performance Architecture',
           img: 'assets/showcase-readiness-3d.webp',
@@ -4697,8 +5071,8 @@
           captionJa: '人間の集中力と回復力を再現可能なシステムへと落とし込んだ実証済みモデル。',
           captionEn: 'Repeatable human performance engineering backed by national championship results.'
         },
-        '3-0': {
-          tag: 'PLANE 04 // SOVEREIGN COGNITIVE GRAPH',
+        '4-0': {
+          tag: 'PLANE 05 // SOVEREIGN COGNITIVE GRAPH',
           titleJa: '本人主権の4段階認知ループ & 感情意思決定マップ',
           titleEn: 'User-Sovereign 4-Stage Cognitive & Emotion Decision Graph',
           img: 'assets/showcase-cognition-3d.webp',
@@ -4716,8 +5090,8 @@
           captionJa: '人の内面を勝手に採点せず、本人の手綱を取り戻させるための認知インフラ。',
           captionEn: 'Transparent cognitive tooling that restores agency instead of scoring people in secret.'
         },
-        '4-0': {
-          tag: 'PLANE 05 // ISOMER LOCK & HEX-CRYPTOLOGY',
+        '5-0': {
+          tag: 'PLANE 06 // ISOMER LOCK & HEX-CRYPTOLOGY',
           titleJa: 'C₂₁H₃₀O₂ 構造反転と16進プロトコル境界から専用基板まで',
           titleEn: 'Isomer Bond Precision, Hex-Cryptology & Custom PCB Stack',
           img: 'assets/showcase-isomers-3d.webp',
@@ -4735,8 +5109,8 @@
           captionJa: '1結合・1ビットの精度にこだわる姿勢が、暗号とハードウェアの信頼を決める。',
           captionEn: 'Single-bond, single-bit discipline applied across cryptography and custom silicon.'
         },
-        '5-0': {
-          tag: 'PLANE 06 // N3XUS 3D SPATIAL ARENA',
+        '6-0': {
+          tag: 'PLANE 07 // N3XUS 3D SPATIAL ARENA',
           titleJa: 'N3XUS 3D 空間リプレイ & 建築ワイヤーフレーム再構築',
           titleEn: 'N3XUS 3D Spatial Arena & Wireframe Telemetry Replay',
           img: 'assets/showcase-fightlab-3d.webp',
@@ -4754,8 +5128,8 @@
           captionJa: '惰性の反復を断ち切り、1回の経験を確実な進化へ変えるための空間検証エンジン。',
           captionEn: 'Breaks repetitive habit loops by turning raw experience into exact spatial feedback.'
         },
-        '5-1': {
-          tag: 'PLANE 06 // EXPRESSWAY & OFF-RAMP ARCHITECTURE',
+        '6-1': {
+          tag: 'PLANE 07 // EXPRESSWAY & OFF-RAMP ARCHITECTURE',
           titleJa: '複利の高速本線と30 / 60 / 90日オフランプ設計図',
           titleEn: 'Compounding Expressway & 30/60/90-Day Sovereign Off-Ramps',
           img: 'assets/showcase-tactical-3d.webp',
@@ -4778,11 +5152,12 @@
       // Map each plane index (0..5) to its primary & secondary 3D holographic artifacts for the desktop dock
       const PLANE_DOCK_KEYS = [
         ['0-0', '0-2'],
-        ['1-2', '1-0'],
-        ['2-0', '2-1'],
-        ['3-0'],
+        ['1-0', '1-1'],
+        ['2-2', '2-0'],
+        ['3-0', '3-1'],
         ['4-0'],
-        ['5-0', '5-1']
+        ['5-0'],
+        ['6-0', '6-1']
       ];
       const examplePopup = document.getElementById('examplePopup');
       const exPopTag = document.getElementById('exPopTag');
@@ -4941,6 +5316,10 @@
         }).join('');
 
         offshootGrid.querySelectorAll('.offshoot-card').forEach(card => {
+          card.addEventListener('pointerenter', () => {
+            filterHoverBoost = 1600;
+            queueQuantizedSoundCue('card-riff', 420);
+          });
           card.addEventListener('pointermove', e => {
             const r = card.getBoundingClientRect();
             const lx = e.clientX - r.left, ly = e.clientY - r.top;
@@ -5001,7 +5380,7 @@
           const segWrap = document.getElementById('jumpSegments');
           if (segWrap) Array.from(segWrap.children).forEach((el, i) => el.classList.toggle('active', i === activePlaneIdx));
           if (planeEQ && audioCtx) {
-            const eqFreqs = [8800, 12500, 3400, 6800, 9600, 13800];
+            const eqFreqs = [8800, 11200, 12800, 3600, 7200, 9800, 14000];
             planeEQ.frequency.setTargetAtTime(eqFreqs[activePlaneIdx] || 9500, audioCtx.currentTime, 0.35);
           }
           liveScaleBadge.textContent = pl.scaleLabel;
@@ -5172,18 +5551,89 @@
         updateSequentialStageFocus(activePlaneIdx, subStageIdx, progress);
 
         if (activePlaneIdx === 0) {
-          // Sequential Fly-Through: Approach K-Shield Seal -> Part the Iris Wings -> Glide Deep Through Golden Timelines
-          const camZ = 12.2 - progress * 10.6;
-          const bankingX = Math.sin(progress * Math.PI * 2) * 0.65;
-          camera.position.set(bankingX, 1.58 + Math.sin(progress * Math.PI) * 0.25, camZ);
-          camera.lookAt(bankingX * 0.35 + curLookX * 1.3, 1.48 + curLookY * 0.75, -7.5);
+          // PLANE 01 (GATE): Monumental K-Shield Threshold Iris Opening & Portal Rings
+          const camZ = 11.4 - progress * 7.8;
+          const bankingX = Math.sin(progress * Math.PI) * 0.35;
+          camera.position.set(bankingX, 1.72, camZ);
+          camera.lookAt(curLookX * 1.25, 1.85 + curLookY * 0.7, -5.5);
 
-          const openT = THREE.MathUtils.smoothstep(progress, 0.16, 0.72);
-          w0LeftWing.position.x = -openT * 5.2; w0LeftWing.rotation.y = openT * 0.64;
-          w0RightWing.position.x = openT * 5.2; w0RightWing.rotation.y = -openT * 0.64;
-          w0Flare.material.opacity = (1.0 - openT * 0.75) * (0.68 + 0.25 * Math.sin(t * 2.4));
+          const openT = THREE.MathUtils.smoothstep(progress, 0.18, 0.80);
+          w0LeftWing.position.x = -openT * 5.0; w0LeftWing.rotation.y = openT * 0.62;
+          w0RightWing.position.x = openT * 5.0; w0RightWing.rotation.y = -openT * 0.62;
+          gateArchGroup.rotation.z = t * 0.14;
+          gateArchGroup.scale.setScalar(1.0 + openT * 0.16 + kickPulse * 0.03);
+          w0Flare.material.opacity = (1.0 - openT * 0.72) * (0.68 + 0.25 * Math.sin(t * 2.4));
 
         } else if (activePlaneIdx === 1) {
+          // PLANE 02 (TESSERACT): True 4D Hypercube Stereographic Rotation (XW + YW + ZW planes)
+          const aXW = t * 0.52 + progress * 1.6;
+          const aYW = t * 0.37 - progress * 1.1;
+          const aXY = t * 0.21;
+          const cosXW = Math.cos(aXW), sinXW = Math.sin(aXW);
+          const cosYW = Math.cos(aYW), sinYW = Math.sin(aYW);
+          const cosXY = Math.cos(aXY), sinXY = Math.sin(aXY);
+
+          const projected3D = [];
+          for (let i = 0; i < 16; i++) {
+            let [x, y, z, w4d] = TESS_VERTS_4D[i];
+            // Rotate in XW hyperspace plane (turns inner cube smoothly inside-out through outer cube!)
+            let nx = x * cosXW - w4d * sinXW;
+            let nw = x * sinXW + w4d * cosXW;
+            x = nx; w4d = nw;
+            // Rotate in YW hyperspace plane
+            let ny = y * cosYW - w4d * sinYW;
+            nw = y * sinYW + w4d * cosYW;
+            y = ny; w4d = nw;
+            // Gentle 3D XY spin
+            nx = x * cosXY - y * sinXY;
+            ny = x * sinXY + y * cosXY;
+            x = nx; y = ny;
+
+            // Stereographic perspective projection from 4D -> 3D
+            const wDist = 2.85;
+            const persp = 2.15 / (wDist - w4d * 0.85);
+            const px = x * persp, py = y * persp, pz = z * persp;
+            projected3D.push([px, py, pz, w4d]);
+            tessVertexNodes[i].position.set(px, py, pz);
+            tessVertexNodes[i].scale.setScalar(0.75 + (w4d + 1.4) * 0.28 + kickPulse * 0.14);
+          }
+
+          const ePos = tessEdgeGeo.attributes.position.array;
+          const eCol = tessEdgeGeo.attributes.color.array;
+          for (let e = 0; e < TESS_EDGES.length; e++) {
+            const [ia, ib, dimBit] = TESS_EDGES[e];
+            const va = projected3D[ia], vb = projected3D[ib];
+            ePos[e * 6]     = va[0]; ePos[e * 6 + 1] = va[1]; ePos[e * 6 + 2] = va[2];
+            ePos[e * 6 + 3] = vb[0]; ePos[e * 6 + 4] = vb[1]; ePos[e * 6 + 5] = vb[2];
+            // Prismatic psychedelic shift along 4th-dimension W bridges
+            const hueShift = 0.5 + 0.5 * Math.sin(t * 1.6 + e * 0.25);
+            if (dimBit === 3) {
+              // 4D W-connectors glow iridescent violet-cyan-gold
+              eCol[e * 6] = 0.72 + hueShift * 0.26; eCol[e * 6 + 1] = 0.45 + (1 - hueShift) * 0.48; eCol[e * 6 + 2] = 0.96;
+              eCol[e * 6 + 3] = 0.24; eCol[e * 6 + 4] = 0.96; eCol[e * 6 + 5] = 0.88;
+            } else {
+              eCol[e * 6] = 0.98; eCol[e * 6 + 1] = 0.76; eCol[e * 6 + 2] = 0.42;
+              eCol[e * 6 + 3] = 0.56; eCol[e * 6 + 4] = 0.88; eCol[e * 6 + 5] = 0.96;
+            }
+          }
+          tessEdgeGeo.attributes.position.needsUpdate = true;
+          tessEdgeGeo.attributes.color.needsUpdate = true;
+
+          tessMandalaGroup.rotation.z = -t * 0.24;
+          tessMandalaGroup.rotation.y = Math.sin(t * 0.35) * 0.45;
+          tessCoreGroup.rotation.y = Math.sin(progress * Math.PI * 2) * 0.36;
+
+          // 3-Act Camera Choreography around the 4D Hypercube & Timeline Matrix
+          const cAngle = THREE.MathUtils.lerp(-0.48, 0.52, progress);
+          const cDist = 7.4 - Math.sin(progress * Math.PI) * 1.65;
+          camera.position.set(
+            -0.4 + Math.sin(cAngle) * cDist * 0.62,
+            2.75 + Math.sin(progress * Math.PI * 2) * 0.38,
+            -10.5 + Math.cos(cAngle) * cDist
+          );
+          camera.lookAt(-0.4 + curLookX * 1.15, 2.75 + curLookY * 0.65, -10.5);
+
+        } else if (activePlaneIdx === 2) {
           // Animate Orbital Relay Satellites, Inter-Satellite Laser Crosslinks & CRDT Packets
           const spdBoost = 0.75 + Math.abs(paceScale) * 0.55;
           orbitalSatellites.forEach((sat, idx) => {
@@ -5251,7 +5701,7 @@
           camera.position.set(cX, cY, cZ);
           camera.lookAt(lX + curLookX * 1.25, lY + curLookY * 0.75, lZ);
 
-        } else if (activePlaneIdx === 2) {
+        } else if (activePlaneIdx === 3) {
           // Sequential Biological Fly-By:
           // Act 1 (0.00-0.34): Close-up on Live Mitosis Cleavage (Center)
           // Act 2 (0.34-0.67): Glide Left to Biconcave Erythrocytes (Bio-Physiology)
@@ -5304,7 +5754,7 @@
           rbcList.forEach((m, idx) => { m.rotation.y += dt * (0.45 + idx * 0.15); m.rotation.x += dt * 0.22; });
           immuneGroup.rotation.y -= dt * 0.28;
 
-        } else if (activePlaneIdx === 3) {
+        } else if (activePlaneIdx === 4) {
           // Sequential 360-Degree Cortical Tour:
           // Rotates smoothly from Prefrontal Frontal Lobe -> Hippocampus Temporal -> Occipital Visual & Cerebellum
           camera.position.set(Math.sin(progress * Math.PI) * 0.85, 2.35, -2.1 - Math.sin(progress * Math.PI) * 1.1);
@@ -5324,7 +5774,7 @@
           brainAssembly.updateMatrixWorld();
           brainLocalPins.forEach(bp => bp.pinRef.pos.copy(bp.local).applyMatrix4(brainAssembly.matrixWorld));
 
-        } else if (activePlaneIdx === 4) {
+        } else if (activePlaneIdx === 5) {
           // Revolving 3D Turntable Carousel (Fixes side-by-side overcrowding in 1C04D16A...png!):
           // Each molecule / GPCR helix orbits smoothly into foreground center-stage hero spotlight one by one!
           const carouselAngle = progress * Math.PI * 2 * 0.92;
@@ -5334,7 +5784,7 @@
             { obj: gpcrGroup, pinIdx: 1, basePhase: Math.PI * 1.16, baseScale: 1.05 }, // Act 2 foreground: 7-Helix GPCR & Hex-Crypto
             { obj: cbdMol, pinIdx: 2, basePhase: Math.PI * 1.83, baseScale: 0.86 }     // Act 3 foreground: Open-Ring CBD
           ];
-          const w4Pins = spatialPinsData.filter(p => p.planeIdx === 4);
+          const w4Pins = spatialPinsData.filter(p => p.planeIdx === 5);
           items.forEach((it, idx) => {
             const a = it.basePhase - carouselAngle;
             const px = Math.cos(a) * radX;
@@ -5352,7 +5802,7 @@
           camera.position.set(Math.sin(t * 0.22) * 0.25, 2.45, -1.8);
           camera.lookAt(curLookX * 1.1, 2.35 + curLookY * 0.65, -9.8);
 
-        } else if (activePlaneIdx === 5) {
+        } else if (activePlaneIdx === 6) {
           // Sequential Civilization Fly-Along:
           // Act 1 (0.00-0.33): Low flight past Sapiens Campfire & Medieval Stone Citadel
           // Act 2 (0.33-0.66): Sweep over Crimson Habit Loop Trap & Green Sovereign Off-Ramp
@@ -5402,9 +5852,12 @@
         const placedBoxes = [];
         spatialPinsData.forEach(pin => {
           if (pin.planeIdx !== activePlaneIdx || isTransitioning) {
+            pin.el.classList.remove('pin-spotlight', 'pin-receded');
+            pin.el.classList.add('pin-hidden');
             pin.el.style.opacity = '0';
             return;
           }
+          pin.el.classList.remove('pin-hidden');
           projVec.copy(pin.pos).project(camera);
           if (projVec.z > 1.0 || projVec.z < -1.0) {
             pin.el.style.opacity = '0';
@@ -5414,6 +5867,8 @@
           let sy = (-projVec.y * 0.5 + 0.5) * h;
 
           if (sx < 112 || sx > w - 112 || sy < 66 || sy > h * 0.50) {
+            pin.el.classList.remove('pin-spotlight', 'pin-receded');
+            pin.el.classList.add('pin-hidden');
             pin.el.style.opacity = '0';
             return;
           }
@@ -5441,6 +5896,7 @@
           pin.el.style.opacity = isSpotlight ? '0.98' : '0.22';
         });
 
+        renderPsychedelicHomage(t, dt);
         updateLexiconParticles(dt);
         renderer.render(scene, camera);
       }
@@ -5784,7 +6240,7 @@
         if (gateOpen || revealRunning || aboutOpen) return;
         if (e.key === 'ArrowRight') activateWorld(activePlaneIdx + 1, false, false);
         else if (e.key === 'ArrowLeft') activateWorld(activePlaneIdx - 1, false, false);
-        else if (e.key >= '1' && e.key <= '6') activateWorld(Number(e.key) - 1, false, false);
+        else if (e.key >= '1' && e.key <= '7') activateWorld(Number(e.key) - 1, false, false);
       });
 
 
@@ -5926,7 +6382,19 @@
         { code: '0x19 // ECONOMICS', t: 'TOKEN-MARGIN ARBITRAGE', en: 'Converting pennies of compute into high-margin verified enterprise deliverables.', ja: '極小の計算資源を高付加価値の検証済み成果物へ転換する経済構造。' },
         { code: '0x1A // BIOMETRICS', t: 'HRV AUTONOMIC READINESS', en: 'Heart-rate variability spectral tracking quantifying neural recovery capacity.', ja: '心拍変動スペクトルから自律神経の回復度と集中準備度を測る指標。' },
         { code: '0x1B // TOPOLOGY', t: 'ZERO-TRUST MESH SYNC', en: 'Peer-authenticated encrypted state channels operating across untrusted links.', ja: '信頼できない通信路でも相互認証と暗号化で状態同期するメッシュ網。' },
-        { code: '0x1C // COMPILER', t: 'SELF-HEALING DIFF LOOP', en: 'Automated static-analysis + test harness verifying patches prior to human review.', ja: '人間レビュー前に静的解析と自動テストで修正案を自己検証する回路。' }
+        { code: '0x1C // COMPILER', t: 'SELF-HEALING DIFF LOOP', en: 'Automated static-analysis + test harness verifying patches prior to human review.', ja: '人間レビュー前に静的解析と自動テストで修正案を自己検証する回路。' },
+        { code: '0x1D // FACTORY', t: 'SOFTWARE FACTORY', en: 'Autonomous multi-agent assembly line turning specs into tested, verified builds under human gates.', ja: '仕様から実装・自動検証・出荷までを自律ワーカー群で一貫生産するソフトウェア工場。' },
+        { code: '0x1E // PROTOCOL', t: 'MCP (MODEL CONTEXT PROTOCOL)', en: 'Standardized bidirectional wire protocol binding LLM agents cleanly to local tools and data.', ja: 'AIエージェントと外部ツール・ローカル資産を標準規格で安全に接続する通信プロトコル。' },
+        { code: '0x1F // INTEROP', t: 'A2A (AGENT-TO-AGENT)', en: 'Peer discovery, capability negotiation, and delegated task handoff across sovereign agents.', ja: '独立した専門エージェント同士が能力を交渉しタスクを委譲・協調する相互運用規格。' },
+        { code: '0x20 // INTERFACE', t: 'AG-UI (AGENT-USER INTERFACE)', en: 'Event-driven streaming protocol synchronizing live agent state, diffs, and controls to human UI.', ja: 'エージェントの思考状態・差分プレビュー・承認操作をリアルタイムUIへ同期する対話層。' },
+        { code: '0x21 // AUTONOMY', t: 'AGENTIC EXECUTION', en: 'Goal-directed systems that perceive, plan, invoke tools, verify outcomes, and self-correct.', ja: '目標に対し計画・ツール実行・結果検証・自己修正を自律ループで回す実行形態。' },
+        { code: '0x22 // EVOLUTION', t: 'SELF-ITERATING SYSTEM', en: 'Architecture that captures its own runtime traces and failures to upgrade future accuracy.', ja: '稼働ログと失敗を実行のたびに吸収し、次回以降の精度と速度を自ら更新し続ける構造。' },
+        { code: '0x23 // CONTEXT', t: 'CONTEXT ENGINEERING', en: 'Curating exact state, AST slices, memory graphs, and constraints fed into each reasoning pass.', ja: '推論パスごとに最適な状態・構文木スライス・制約条件を精密設計して注入する技術。' },
+        { code: '0x24 // VERIFY', t: 'TEST-TIME COMPUTE SCALING', en: 'Allocating parallel search, rollout verification, and critique passes at inference time.', ja: '推論時に並列探索と検証パスへ計算資源を投じ、難問の解答精度を飛躍させる手法。' },
+        { code: '0x25 // MEMORY', t: 'EPISODIC + SEMANTIC GRAPH', en: 'Dual-tier agent memory pairing timestamped execution logs with structured entity invariants.', ja: '時系列の実行エピソード記憶と構造化された知識グラフを二層で保持する長期記憶網。' },
+        { code: '0x26 // SWARM', t: 'SUBAGENT WORKER ISOLATION', en: 'Spawning scoped specialist agents in clean contexts so main orchestrator memory stays sharp.', ja: '専門サブエージェントを独立文脈で並列起動し、中枢の判断精度と文脈純度を守る設計。' },
+        { code: '0x27 // DETERMINISM', t: 'CONSTRAINED STRUCTURED OUTPUT', en: 'Grammar-enforced decoding guaranteeing 100% schema-valid JSON and typed tool payloads.', ja: '文法制約付きデコードにより型安全でスキーマ違反ゼロのツール呼び出しを保証する機構。' },
+        { code: '0x28 // GOVERNANCE', t: 'HUMAN-ON-THE-LOOP GATE', en: 'Autonomous high-speed execution paired with cryptographic human sign-off at irreversible boundaries.', ja: '日常実行は高速自律化しつつ、不可逆な境界でのみ人間の承認署名を必須化する統治モデル。' }
       ];
 
       // Canvas Layer: Matrix Binary/Hex Digital Rain Columns + Diagonal Shooting-Star Meteors
@@ -5990,7 +6458,7 @@
 
       function spawnLexiconParticle() {
         if (!lexiconHost || gateOpen || revealRunning || document.hidden) return;
-        const maxCount = window.innerWidth < 680 ? 3 : 7;
+        const maxCount = window.innerWidth < 680 ? 2 : 4;
         if (activeLexParticles.length >= maxCount) return;
 
         const item = AI_TECH_LEXICON[lexCursor % AI_TECH_LEXICON.length];
@@ -6030,7 +6498,18 @@
           life = 7.2 + Math.random() * 2.8;
         }
 
-        activeLexParticles.push({ el, x, y, vx, vy, age: 0, life });
+        const pRec = { el, x, y, vx, vy, age: 0, life, hovered: false };
+        el.addEventListener('pointerenter', () => {
+          pRec.hovered = true;
+          el.classList.add('lex-hovered');
+          filterHoverBoost = Math.min(2800, filterHoverBoost + 900);
+          queueQuantizedSoundCue('lexicon-chime', 240);
+        });
+        el.addEventListener('pointerleave', () => {
+          pRec.hovered = false;
+          el.classList.remove('lex-hovered');
+        });
+        activeLexParticles.push(pRec);
       }
 
       let techHexTick = 0;
@@ -6107,6 +6586,12 @@
         // 2. Update Drifting AI Term + Definition DOM Cards
         for (let i = activeLexParticles.length - 1; i >= 0; i--) {
           const p = activeLexParticles[i];
+          // While hovered by mouse, pause movement & aging completely so visitor can read comfortably in crisp bold clarity!
+          if (p.hovered) {
+            p.el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0) scale(1.04)`;
+            p.el.style.opacity = '1';
+            continue;
+          }
           p.age += dt;
           if (p.age >= p.life) {
             p.el.remove();
@@ -6120,7 +6605,7 @@
             ? (lifeRatio / 0.16)
             : (lifeRatio > 0.76 ? (1 - (lifeRatio - 0.76) / 0.24) : 1);
           p.el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0)`;
-          p.el.style.opacity = (alpha * 0.92).toFixed(3);
+          p.el.style.opacity = (alpha * 0.22).toFixed(3);
         }
 
         // 3. Live Techy Azimuth & Hex Bus Telemetry Readout
@@ -6207,7 +6692,7 @@
       function openVouchModal(fromCompletion) {
         vouchOpen = true;
         document.getElementById('vouchEyebrow').textContent = fromCompletion
-          ? (lang === 'ja' ? 'ALL 6 PLANES COMPLETED // SIGNED VOUCH' : 'ALL 6 PLANES COMPLETED // LEAVE A SIGNED VOUCH')
+          ? (lang === 'ja' ? 'ALL 7 PLANES COMPLETED // SIGNED VOUCH' : 'ALL 7 PLANES COMPLETED // LEAVE A SIGNED VOUCH')
           : 'SOVEREIGN LEDGER // LEAVE A SIGNED VOUCH';
         document.getElementById('vouchModalTitle').textContent = lang === 'ja'
           ? '署名付き Vouch（推薦・証言）を刻む'
@@ -6297,6 +6782,124 @@ Seal: ${computeVouchSeal(role + '|' + name + '|' + body)}`);
           window.open(`mailto:kazzfortnite@gmail.com?subject=${subj}&body=${mailBody}`, '_self');
         });
       }
+
+
+      // =====================================================================
+      // 11. V11: SUBTLE PSYCHEDELIC SACRED GEOMETRY HOMAGE & INTERACTIVE SOUND
+      //     (Breathing Flower-of-Life / Interference Harmonics + Section Cues)
+      // =====================================================================
+      const psyCanvas = document.getElementById('psychedelicCanvas');
+      const psyCtx = psyCanvas ? psyCanvas.getContext('2d') : null;
+      let psyAuraIntensity = 0.0;
+
+      function resizePsyCanvas() {
+        if (!psyCanvas || !psyCtx) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        psyCanvas.width = window.innerWidth * dpr;
+        psyCanvas.height = window.innerHeight * dpr;
+        psyCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizePsyCanvas();
+      window.addEventListener('resize', resizePsyCanvas);
+
+      function renderPsychedelicHomage(t, dt) {
+        if (!psyCtx || !psyCanvas || gateOpen || revealRunning) return;
+        const w = window.innerWidth, h = window.innerHeight;
+        psyCtx.clearRect(0, 0, w, h);
+
+        // Decay interactive filter warmth & aura smoothly back toward baseline
+        filterHoverBoost *= Math.pow(0.25, dt);
+        psyAuraIntensity += ((0.24 + kickPulse * 0.34 + (filterHoverBoost / 2800) * 0.38) - psyAuraIntensity) * 0.08;
+
+        if (planeEQ && audioCtx && filterHoverBoost > 15) {
+          const eqFreqs = [8800, 11200, 12800, 3600, 7200, 9800, 14000];
+          const baseF = eqFreqs[activePlaneIdx] || 9500;
+          planeEQ.frequency.setTargetAtTime(Math.min(16500, baseF + filterHoverBoost), audioCtx.currentTime, 0.12);
+        }
+
+        // Center follows subtle mouse consciousness drift in the upper atrium
+        const cx = w * 0.5 + curLookX * 34;
+        const cy = h * 0.38 - curLookY * 22;
+        const baseR = Math.min(w, h) * 0.24 * (1 + Math.sin(t * 0.42) * 0.045 + kickPulse * 0.025);
+        const hueBase = (t * 14 + activePlaneIdx * 48) % 360;
+
+        psyCtx.save();
+        psyCtx.translate(cx, cy);
+        psyCtx.rotate(t * 0.045);
+
+        // 1. Subtle 6-Fold Sacred Seed-of-Life / Prismatic Interference Petals (ineffable geometric breathing)
+        const petals = 6;
+        psyCtx.lineWidth = 0.85;
+        for (let i = 0; i < petals; i++) {
+          const ang = (i / petals) * Math.PI * 2;
+          const ox = Math.cos(ang) * baseR * 0.48;
+          const oy = Math.sin(ang) * baseR * 0.48;
+          const hue = (hueBase + i * 38) % 360;
+          psyCtx.strokeStyle = `hsla(${hue.toFixed(0)}, 82%, 68%, ${(0.055 + psyAuraIntensity * 0.085).toFixed(3)})`;
+          psyCtx.beginPath();
+          psyCtx.arc(ox, oy, baseR * 0.52, 0, Math.PI * 2);
+          psyCtx.stroke();
+        }
+
+        // 2. Breathing Spirographic Rose / Harmonic Cymatic Standing Wave
+        psyCtx.beginPath();
+        const kHarm = 4 + (activePlaneIdx % 3);
+        const steps = 160;
+        for (let s = 0; s <= steps; s++) {
+          const th = (s / steps) * Math.PI * 2;
+          const mod = 1 + 0.16 * Math.cos(kHarm * th + t * 0.75) + 0.06 * Math.sin((kHarm * 2) * th - t * 1.1);
+          const rr = baseR * 0.92 * mod;
+          const px = Math.cos(th) * rr;
+          const py = Math.sin(th) * rr;
+          if (s === 0) psyCtx.moveTo(px, py);
+          else psyCtx.lineTo(px, py);
+        }
+        const waveHue = (hueBase + 110) % 360;
+        psyCtx.strokeStyle = `hsla(${waveHue.toFixed(0)}, 86%, 72%, ${(0.065 + psyAuraIntensity * 0.11).toFixed(3)})`;
+        psyCtx.lineWidth = 1.05;
+        psyCtx.stroke();
+
+        // 3. Soft Cursor Prismatic Halo Trail (subtle synesthetic ripple around mouse position)
+        const mx = ((lookX / 1.25) * 0.5) * w;
+        const my = ((-lookY / 0.65) * 0.5) * h;
+        const haloGrad = psyCtx.createRadialGradient(mx, my, 2, mx, my, 130);
+        haloGrad.addColorStop(0, `hsla(${((hueBase + 45) % 360).toFixed(0)}, 90%, 72%, ${(0.09 + (filterHoverBoost / 2800) * 0.12).toFixed(3)})`);
+        haloGrad.addColorStop(0.5, `hsla(${((hueBase + 165) % 360).toFixed(0)}, 85%, 64%, 0.035)`);
+        haloGrad.addColorStop(1, 'hsla(200, 80%, 50%, 0)');
+        psyCtx.fillStyle = haloGrad;
+        psyCtx.beginPath();
+        psyCtx.arc(mx, my, 130, 0, Math.PI * 2);
+        psyCtx.fill();
+
+        psyCtx.restore();
+      }
+
+      // Bind Interactive Section Hovers -> Beat-Quantized Musical Shaping Cues
+      Array.from(planeRail.children).forEach(node => {
+        node.addEventListener('pointerenter', () => {
+          filterHoverBoost = 1200;
+          queueQuantizedSoundCue('rail-perc', 300);
+        });
+      });
+      if (holoDock) {
+        holoDock.addEventListener('pointerenter', () => {
+          filterHoverBoost = 2200;
+          queueQuantizedSoundCue('holo-shimmer', 520);
+        });
+      }
+      if (planeTitle) {
+        planeTitle.style.pointerEvents = 'auto';
+        planeTitle.addEventListener('pointerenter', () => {
+          filterHoverBoost = 2000;
+          queueQuantizedSoundCue('headline-bloom', 650);
+        });
+      }
+      document.querySelectorAll('#jumpSegments .jump-seg, #aboutTrigger, #vouchTriggerBtn, #briefingBtn').forEach(el => {
+        el.addEventListener('pointerenter', () => {
+          filterHoverBoost = 1400;
+          queueQuantizedSoundCue('rail-perc', 320);
+        });
+      });
 
       applyLanguageChrome();
       activateWorld(0, false, true);
