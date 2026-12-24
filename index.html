@@ -2789,6 +2789,69 @@
       .offshoot-card { flex: 0 0 88vw !important; max-width: 88vw !important; }
     }
 
+
+    /* === V12.0 OPTICAL REALISM, CURSOR-TRACKING HAIRLINE BORDERS & SCALE TELEMETRY === */
+    .offshoot-card {
+      position: relative;
+      overflow: hidden;
+      --mx: 50%;
+      --my: 50%;
+    }
+    .offshoot-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(240px circle at var(--mx) var(--my), rgba(248, 196, 113, 0.72), rgba(0, 255, 198, 0.36) 40%, transparent 72%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0.35;
+      transition: opacity 0.28s ease;
+    }
+    .offshoot-card:hover::before,
+    .offshoot-card.stage-focused::before {
+      opacity: 1;
+    }
+    .story-stage, .holo-dock {
+      will-change: transform;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .optical-scale-hud {
+      position: fixed;
+      top: clamp(78px, 9.8vh, 96px);
+      right: clamp(20px, 2.4vw, 34px);
+      z-index: 12;
+      pointer-events: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      color: #7effdf;
+      background: rgba(4, 10, 20, 0.62);
+      border: 1px solid rgba(0, 255, 198, 0.32);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 4px 10px;
+      border-radius: 999px;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .optical-scale-hud.visible {
+      opacity: 0.92;
+      transform: translateY(0);
+    }
+    @media (max-width: 680px) {
+      .optical-scale-hud {
+        top: calc(96px + env(safe-area-inset-top, 0px));
+        right: 12px;
+        font-size: 8px;
+        padding: 3px 8px;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -2800,6 +2863,7 @@
   <canvas id="psychedelicCanvas" aria-hidden="true"></canvas>
   <canvas id="matrixMeteorCanvas" aria-hidden="true"></canvas>
   <div id="lexiconStream" aria-hidden="true"></div>
+  <div id="opticalScaleHud" class="optical-scale-hud" aria-hidden="true">SCALE // 10⁴ KM</div>
 
   <!-- Techy Aerospace Azimuth & Coordinate Tape -->
   <div class="azimuth-tape" aria-hidden="true">
@@ -4304,6 +4368,96 @@
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
+
+      // V12.0 Custom Cinema-Lens Optical Post-Processing RenderTarget (Zero External Dependencies)
+      const optRT = new THREE.WebGLRenderTarget(
+        Math.max(1, Math.floor(window.innerWidth * Math.min(window.devicePixelRatio || 1, 1.5))),
+        Math.max(1, Math.floor(window.innerHeight * Math.min(window.devicePixelRatio || 1, 1.5))),
+        { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, format: THREE.RGBAFormat }
+      );
+      const optScene = new THREE.Scene();
+      const optCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+      const optUniforms = {
+        tDiffuse: { value: optRT.texture },
+        uRes: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
+        uTime: uTime,
+        uChroma: { value: 0.0012 },
+        uBloom: { value: 0.42 },
+        uVignette: { value: 0.34 },
+        uPunch: { value: 0.0 }
+      };
+      const optQuadMat = new THREE.ShaderMaterial({
+        uniforms: optUniforms,
+        depthTest: false,
+        depthWrite: false,
+        vertexShader: `
+          varying vec2 vUv;
+          void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }
+        `,
+        fragmentShader: `
+          uniform sampler2D tDiffuse;
+          uniform vec2 uRes;
+          uniform float uTime;
+          uniform float uChroma;
+          uniform float uBloom;
+          uniform float uVignette;
+          uniform float uPunch;
+          varying vec2 vUv;
+
+          float hash12(vec2 p) {
+            vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+            p3 += dot(p3, p3.yzx + 33.33);
+            return fract((p3.x + p3.y) * p3.z);
+          }
+
+          vec3 acesToneMap(vec3 x) {
+            const float a = 2.51, b = 0.03, c = 2.43, d = 0.59, e = 0.14;
+            return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
+          }
+
+          void main() {
+            vec2 centered = vUv - 0.5;
+            float dist = length(centered);
+
+            // Subtle Z-punch barrel zoom + speed-coupled radial chromatic aberration
+            vec2 uv = 0.5 + centered * (1.0 - uPunch * 0.075);
+            vec2 dir = centered * (uChroma + uPunch * 0.011) * (0.35 + dist * 1.45);
+            float r = texture2D(tDiffuse, uv + dir).r;
+            float g = texture2D(tDiffuse, uv).g;
+            float b = texture2D(tDiffuse, uv - dir).b;
+            vec3 baseCol = vec3(r, g, b);
+
+            // Soft 8-tap optical bloom + horizontal anamorphic lens halation
+            vec2 px = 1.0 / max(uRes, vec2(1.0));
+            vec3 bloomAcc = vec3(0.0);
+            vec2 offs[8];
+            offs[0] = vec2( 2.4,  0.0); offs[1] = vec2(-2.4,  0.0);
+            offs[2] = vec2( 5.8,  0.0); offs[3] = vec2(-5.8,  0.0);
+            offs[4] = vec2( 0.0,  2.4); offs[5] = vec2( 0.0, -2.4);
+            offs[6] = vec2( 2.8,  2.2); offs[7] = vec2(-2.8, -2.2);
+            for (int i = 0; i < 8; i++) {
+              vec3 s = texture2D(tDiffuse, clamp(uv + offs[i] * px * (1.6 + uPunch * 2.0), 0.001, 0.999)).rgb;
+              float lum = dot(s, vec3(0.2126, 0.7152, 0.0722));
+              float mask = smoothstep(0.42, 0.96, lum);
+              float w = (i < 4) ? 0.17 : 0.09; // stronger horizontal anamorphic flare
+              bloomAcc += s * mask * w;
+            }
+
+            vec3 col = baseCol + bloomAcc * (uBloom + uPunch * 0.55);
+            col = acesToneMap(col * 1.08);
+
+            // Subtle optical lens vignette & micro 35mm cinema grain
+            float vig = smoothstep(1.08, 0.28, dist * (1.0 + uVignette * 0.55));
+            col *= mix(0.68, 1.0, vig);
+            float grain = (hash12(vUv * uRes + fract(uTime * 13.7)) - 0.5) * 0.022;
+            col += grain;
+
+            gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+          }
+        `
+      });
+      optScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), optQuadMat));
+      let transitionPunch = 0.0;
       renderer.setClearColor(0x03050c, 1);
       // V5 Studio 3-Point Rim Lighting Rig for Richer Specular & Material Depth
       const hemiLight = new THREE.HemisphereLight(0x90e0ef, 0x0b0f1c, 0.65);
@@ -4447,6 +4601,45 @@
       registerPin(0, -2.5, 3.8, 0.2, 'SOVEREIGN THRESHOLD // 鍛冶場の門', '単発アプリではなく事業創出エンジンへの入口', 'SOVEREIGN GATE // THE FORGE', 'Threshold into the venture-building engine');
       registerPin(0, 2.5, 3.6, -1.5, 'VERIFICATION DISCIPLINE // 検証規律', '26パス隔離・90日採算ゲートの出発点', 'VERIFICATION DISCIPLINE', '26-pass isolation & 90-day unit-margin gates');
 
+      // V12.0 Plane 01 Immersion: Brushed-Obsidian Threshold Corridor, Volumetric Light Cone & Rising Forge Sparks
+      const gateCorridor = new THREE.Group();
+      for (let z = 6; z >= -18; z -= 3.0) {
+        const rib = new THREE.LineSegments(
+          new THREE.EdgesGeometry(new THREE.BoxGeometry(14.5, 9.2, 0.14)),
+          new THREE.LineBasicMaterial({ color: z > -4 ? 0xf8c471 : 0x5efce8, transparent: true, opacity: 0.14, blending: THREE.AdditiveBlending })
+        );
+        rib.position.set(0, 2.2, z);
+        gateCorridor.add(rib);
+      }
+      const gateFloor = new THREE.GridHelper(32, 28, 0xf4a261, 0x162436);
+      gateFloor.position.set(0, -1.85, -4.0);
+      gateFloor.material.transparent = true;
+      gateFloor.material.opacity = 0.24;
+      gateCorridor.add(gateFloor);
+
+      const gateLightShaft = new THREE.Mesh(
+        new THREE.ConeGeometry(4.8, 16.0, 24, 1, true),
+        new THREE.MeshBasicMaterial({ color: 0xf8c471, transparent: true, opacity: 0.065, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      gateLightShaft.rotation.x = Math.PI * 0.5;
+      gateLightShaft.position.set(0, 1.85, 1.5);
+      gateCorridor.add(gateLightShaft);
+
+      const sparkN = 260;
+      const spPos = new Float32Array(sparkN * 3);
+      for (let i = 0; i < sparkN; i++) {
+        spPos[i * 3] = (Math.random() - 0.5) * 14.0;
+        spPos[i * 3 + 1] = -1.5 + Math.random() * 7.5;
+        spPos[i * 3 + 2] = 9.0 - Math.random() * 24.0;
+      }
+      const sparkGeo = new THREE.BufferGeometry();
+      sparkGeo.setAttribute('position', new THREE.BufferAttribute(spPos, 3));
+      const gateForgeSparks = new THREE.Points(sparkGeo, new THREE.PointsMaterial({
+        color: 0xffc878, size: 0.11, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending, depthWrite: false
+      }));
+      gateCorridor.add(gateForgeSparks);
+      w0Gate.add(gateCorridor);
+
       // WORLD 0.5 (INDEX 1): STANDALONE 4D TESSERACT HYPERCUBE & INFINITE TIMELINE MATRIX
       // Real 4D (x,y,z,w) -> 3D stereographic projection rotating through XW & YW hyperspace planes
       // paired with Interstellar golden/prismatic timeline light curtains & sacred octagram geometry!
@@ -4552,6 +4745,29 @@
       registerPin(1, -2.4, 4.4, -10.5, '4D HYPERCUBE // 並列時間軸の折り畳み', '複数の未来分岐を同時に検証する高次元設計', '4D HYPERCUBE PROJECTION', 'Folds parallel execution timelines into one space');
       registerPin(1, -0.4, 4.75, -10.5, 'SCCH 26-PASS SYNC // 時間を超える記憶網', '過去バグと現在グラフを常時結合する四次元記憶', '26-PASS TEMPORAL MEMORY', 'Binds past failures & live repo state across time');
       registerPin(1, 2.0, 4.2, -10.5, 'COUNTERFACTUAL PRUNING // 死に筋の事前排除', '壊れる9本の未来をシミュレーション内で先に捨てる', 'COUNTERFACTUAL BRANCH PRUNING', 'Discards failing branches before committing capital');
+
+      // V12.0 Plane 02 Immersion: Infinite 4D Bulk Cathedral Lattice & Translucent Refractive Glass Planes
+      const tessCathedral = new THREE.Group();
+      tessCathedral.position.set(-0.4, 2.75, -10.5);
+      for (let k = -4; k <= 4; k++) {
+        if (k === 0) continue;
+        const frame = new THREE.LineSegments(
+          new THREE.EdgesGeometry(new THREE.BoxGeometry(11.5, 7.6, 0.08)),
+          new THREE.LineBasicMaterial({ color: k % 2 === 0 ? 0xf8c471 : 0x5efce8, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending })
+        );
+        frame.position.z = k * 2.9;
+        tessCathedral.add(frame);
+      }
+      for (let side of [-1, 1]) {
+        const glassWall = new THREE.Mesh(
+          new THREE.PlaneGeometry(24, 9),
+          new THREE.MeshBasicMaterial({ color: side < 0 ? 0x224a78 : 0x482868, transparent: true, opacity: 0.045, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
+        );
+        glassWall.rotation.y = Math.PI * 0.5;
+        glassWall.position.x = side * 6.2;
+        tessCathedral.add(glassWall);
+      }
+      w0.add(tessCathedral);
 
       // WORLD 1: DEEP COSMOS ODYSSEY (ACT 1: PLANET EARTH LEO -> ACT 2: MILKY WAY GALAXY -> ACT 3: EVER-EXPANDING UNIVERSE)
       const w1 = new THREE.Group();
@@ -4988,6 +5204,14 @@
         registerPin(2, 2.8, 4.6, -15.0, 'COSMIC WEB // 膨張する宇宙構造', '超銀河団フィラメントへ広がる多階層物理検証網', 'OBSERVABLE UNIVERSE // COSMIC WEB', 'Ever-expanding Hubble-flow filaments & boundary solvers')
       ];
 
+      // V12.0 Plane 03 Immersion: Solar Horizon Flare peeking around Earth's limb
+      const solarFlare = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: goldFlare, transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending, depthWrite: false
+      }));
+      solarFlare.position.set(2.55, 1.35, -0.35);
+      solarFlare.scale.set(5.4, 2.4, 1);
+      earthSystem.add(solarFlare);
+
       // WORLD 2: LIVE CELLULAR MITOSIS, CELLULAR STUDY & BIO-PHYSIOLOGY
       const w2 = new THREE.Group();
       w2.visible = false;
@@ -5106,6 +5330,22 @@
       immCore.scale.setScalar(1.05); immuneGroup.add(immCore);
       w2.add(immuneGroup);
       registerPin(3, 4.8, 4.05, -10.5, 'CLINICAL LEDGER // バイオマーカー分離', '主観症状と客観センサー値の厳格分離', 'CLINICAL BIOMARKER LEDGER', 'Separates subjective logs from sensor data');
+
+      // V12.0 Plane 04 Immersion: Darkfield Wet-Lab Foreground Bokeh Organelles drifting past camera lens
+      const bioBokehGroup = new THREE.Group();
+      for (let i = 0; i < 24; i++) {
+        const bk = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: i % 2 === 0 ? greenFlare : iceFlare,
+          transparent: true,
+          opacity: 0.16 + Math.random() * 0.14,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        }));
+        bk.position.set((Math.random() - 0.5) * 14, 0.5 + Math.random() * 5.0, -1.0 - Math.random() * 4.5);
+        bk.scale.setScalar(0.85 + Math.random() * 1.45);
+        bioBokehGroup.add(bk);
+      }
+      w2.add(bioBokehGroup);
 
       // WORLD 3: ANATOMICAL 3D HUMAN BRAIN ATLAS, EMOTION MAPPING & SELF-ITERATING AI
       const w3 = new THREE.Group();
@@ -5229,6 +5469,19 @@
         bp.pinRef = spatialPinsData[idx];
       });
 
+      // V12.0 Plane 05 Immersion: Maslow Tier-3 Human Belonging Resonance Rings radiating from Cortical Core
+      const maslowRings = [];
+      for (let r = 0; r < 3; r++) {
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(1.1, 1.16, 64),
+          new THREE.MeshBasicMaterial({ color: r % 2 === 0 ? 0xf8c471 : 0x00ffc6, transparent: true, opacity: 0.25, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
+        );
+        ring.position.set(0, 2.15, -9.2);
+        ring.rotation.x = Math.PI * 0.44;
+        w3.add(ring);
+        maslowRings.push({ mesh: ring, phase: r / 3 });
+      }
+
       // WORLD 4: MOLECULAR ISOMERS (Δ9-THC vs CBD), SUBQUANTUM MATH & HEX-CRYPTOLOGY
       const w4 = new THREE.Group();
       w4.visible = false;
@@ -5325,6 +5578,23 @@
       registerPin(5, -3.7, 4.2, -9.2, 'Δ9-THC (C₂₁H₃₀O₂) // 閉じたピラン環', 'CB1直接起動 → 1結合で結果が反転', 'Δ9-THC (C₂₁H₃₀O₂) // CLOSED RING', '1 bond closure flips receptor lock');
       registerPin(5, 0.0, 4.35, -10.2, 'HEX-CRYPTOLOGY & SILICON // 暗号・基板境界', '多層16進暗号監査と専用PCBへの応用', 'HEX-CRYPTOLOGY & SILICON', 'Multi-layer protocol & firmware security');
       registerPin(5, 3.7, 4.2, -9.2, 'CBD (C₂₁H₃₀O₂) // 開いた環構造', '同一原子数でも非酩酊の調整作用へ', 'CBD (C₂₁H₃₀O₂) // OPEN RING', 'Identical formula → non-intoxicating');
+
+      // V12.0 Plane 06 Immersion: Sub-Atomic Electron Probability Cloud & Refractive Caustic Halo
+      const eCloudGeo = new THREE.BufferGeometry();
+      const eCloudP = new Float32Array(900 * 3);
+      for (let i = 0; i < 900; i++) {
+        const r = 1.8 + Math.random() * 6.5;
+        const th = Math.random() * Math.PI * 2;
+        const ph = Math.acos(2 * Math.random() - 1);
+        eCloudP[i * 3] = r * Math.sin(ph) * Math.cos(th);
+        eCloudP[i * 3 + 1] = 2.55 + r * Math.cos(ph) * 0.55;
+        eCloudP[i * 3 + 2] = -10.4 + r * Math.sin(ph) * Math.sin(th) * 0.7;
+      }
+      eCloudGeo.setAttribute('position', new THREE.BufferAttribute(eCloudP, 3));
+      const electronCloud = new THREE.Points(eCloudGeo, new THREE.PointsMaterial({
+        color: 0x7effdf, size: 0.065, transparent: true, opacity: 0.34, blending: THREE.AdditiveBlending, depthWrite: false
+      }));
+      w4.add(electronCloud);
 
       // WORLD 5: CIVILIZATION EVOLUTION, RED LOOP TRAP vs. KAZZ EXPRESSWAY
       const w5 = new THREE.Group();
@@ -5447,6 +5717,21 @@
       let lookX = 0, lookY = 0, curLookX = 0, curLookY = 0;
       let touchStartY = null;
       let isTransitioning = false;
+
+      // V12.0 Plane 07 Immersion: Wet-Asphalt Specular Floor & Rising Orbital Light Elevators
+      const expFloor = new THREE.GridHelper(48, 44, 0xf4a261, 0x102236);
+      expFloor.position.set(2.0, -0.35, -12.0);
+      expFloor.material.transparent = true;
+      expFloor.material.opacity = 0.28;
+      w5.add(expFloor);
+      for (let el = 0; el < 4; el++) {
+        const beam = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.06, 0.22, 18.0, 12, 1, true),
+          new THREE.MeshBasicMaterial({ color: el % 2 === 0 ? 0xf8c471 : 0x00ffc6, transparent: true, opacity: 0.18, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
+        );
+        beam.position.set(3.2 + el * 2.1, 8.2, -13.0 - el * 2.4);
+        w5.add(beam);
+      }
 
       const planeRail = document.getElementById('planeRail');
       const RAIL_TITLES = ['GATE', 'TESSERACT', 'COSMOS', 'MITOSIS', 'CORTEX', 'ISOMERS', 'EXPRESSWAY'];
@@ -6126,7 +6411,8 @@
         triggerPmvFlash();
         triggerAnamorphicSweep();
         triggerWarpBurst();
-        apertureTransition.style.opacity = '1';
+        transitionPunch = 1.0;
+        apertureTransition.style.opacity = '0.55';
         storyStage.classList.add('fading');
 
         setTimeout(() => {
@@ -6210,7 +6496,21 @@
       window.addEventListener('pointermove', e => {
         lookX = ((e.clientX / window.innerWidth) * 2 - 1) * 1.25;
         lookY = (-(e.clientY / window.innerHeight) * 2 + 1) * 0.65;
-      });
+        // Update cursor-tracking hairline light border on hovered Proof card
+        const card = e.target && e.target.closest ? e.target.closest('.offshoot-card') : null;
+        if (card) {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left).toFixed(1) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top).toFixed(1) + 'px');
+        }
+      }, { passive: true });
+
+      // Mobile / Tablet Gyroscope Micro-Parallax (Passive Tilt Depth)
+      window.addEventListener('deviceorientation', e => {
+        if (window.innerWidth > 1180 || e.gamma === null || e.beta === null) return;
+        lookX = Math.max(-1.1, Math.min(1.1, (e.gamma / 30)));
+        lookY = Math.max(-0.6, Math.min(0.6, ((e.beta - 45) / 40)));
+      }, { passive: true });
 
       function getPortraitFovOffset() {
         const aspect = window.innerWidth / Math.max(1, window.innerHeight);
@@ -6227,6 +6527,11 @@
         camera.aspect = vw / Math.max(1, window.innerHeight);
         camera.updateProjectionMatrix();
         renderer.setSize(vw, window.innerHeight);
+        if (typeof optRT !== 'undefined') {
+          const optDpr = Math.min(window.devicePixelRatio || 1, devProfile === 'mobile' ? 1.15 : 1.5);
+          optRT.setSize(Math.max(1, Math.floor(vw * optDpr)), Math.max(1, Math.floor(window.innerHeight * optDpr)));
+          optUniforms.uRes.value.set(vw, window.innerHeight);
+        }
         applyLanguageChrome();
       });
 
@@ -6296,10 +6601,13 @@
 
         if (activePlaneIdx === 0) {
           // PLANE 01 (GATE): Monumental K-Shield Threshold Iris Opening & Portal Rings
-          const camZ = 11.4 - progress * 7.8;
-          const bankingX = Math.sin(progress * Math.PI) * 0.35;
-          camera.position.set(bankingX, 1.72, camZ);
-          camera.lookAt(curLookX * 1.25, 1.85 + curLookY * 0.7, -5.5);
+          // Penetrate deep through the obsidian threshold corridor into the opening K-Shield iris
+          const camZ = 12.2 - progress * 10.6;
+          const bankingX = Math.sin(progress * Math.PI) * 0.42;
+          camera.position.set(bankingX, 1.72 + Math.sin(progress * Math.PI) * 0.14, camZ);
+          camera.lookAt(curLookX * 1.35, 1.85 + curLookY * 0.75, -8.5);
+          gateForgeSparks.position.y = (t * 0.42) % 2.2;
+          gateLightShaft.material.opacity = 0.045 + openT * 0.085 + kickPulse * 0.03;
 
           const openT = THREE.MathUtils.smoothstep(progress, 0.18, 0.80);
           w0LeftWing.position.x = -openT * 5.0; w0LeftWing.rotation.y = openT * 0.62;
@@ -6518,8 +6826,15 @@
         } else if (activePlaneIdx === 4) {
           // Sequential 360-Degree Cortical Tour:
           // Rotates smoothly from Prefrontal Frontal Lobe -> Hippocampus Temporal -> Occipital Visual & Cerebellum
-          camera.position.set(Math.sin(progress * Math.PI) * 0.85, 2.35, -2.1 - Math.sin(progress * Math.PI) * 1.1);
-          camera.lookAt(curLookX * 1.1, 2.15 + curLookY * 0.7, -9.2);
+          // Fly inside the neural canopy during mid-act so firing axons streak past viewport edges
+          const diveIn = Math.sin(progress * Math.PI);
+          camera.position.set(Math.sin(progress * Math.PI * 1.5) * 1.05, 2.32 - diveIn * 0.18, -2.0 - diveIn * 3.85);
+          camera.lookAt(curLookX * 1.25, 2.15 + curLookY * 0.72, -10.2);
+          maslowRings.forEach(mr => {
+            const cyc = (t * 0.28 + mr.phase) % 1.0;
+            mr.mesh.scale.setScalar(0.8 + cyc * 3.4);
+            mr.mesh.material.opacity = (1.0 - cyc) * 0.34;
+          });
 
           const tourAngle = THREE.MathUtils.lerp(-0.45, Math.PI * 1.28, THREE.MathUtils.smoothstep(progress, 0.0, 1.0));
           brainAssembly.rotation.y = tourAngle + curLookX * 0.18;
@@ -6560,8 +6875,11 @@
             }
           });
 
-          camera.position.set(Math.sin(t * 0.22) * 0.25, 2.45, -1.8);
-          camera.lookAt(curLookX * 1.1, 2.35 + curLookY * 0.65, -9.8);
+          // Close-up pyran-bond skim leaning toward foreground hero molecule
+          const skim = Math.sin(progress * Math.PI * 3.0) * 0.5 + 0.5;
+          camera.position.set(Math.sin(t * 0.26) * 0.45, 2.42 + skim * 0.14, -2.35 - skim * 1.15);
+          camera.lookAt(curLookX * 1.15, 2.45 + curLookY * 0.65, -9.2);
+          electronCloud.rotation.y = -t * 0.08;
 
         } else if (activePlaneIdx === 6) {
           // Sequential Civilization Fly-Along:
@@ -6588,9 +6906,9 @@
             lookZ5 = THREE.MathUtils.lerp(-12.0, -9.6, u);
           } else {
             const u = THREE.MathUtils.smoothstep(progress, 0.68, 1.0);
-            camX = THREE.MathUtils.lerp(1.8, 4.6, u);
-            camY = THREE.MathUtils.lerp(2.35, 4.45, u);
-            camZ = THREE.MathUtils.lerp(-4.2, -6.8, u);
+            camX = THREE.MathUtils.lerp(1.8, 5.2, u);
+            camY = THREE.MathUtils.lerp(1.65, 3.85, u);
+            camZ = THREE.MathUtils.lerp(-4.0, -9.2, u);
             lookX5 = THREE.MathUtils.lerp(1.8, 6.8, u);
             lookY5 = THREE.MathUtils.lerp(1.15, 4.85, u);
             lookZ5 = THREE.MathUtils.lerp(-9.6, -16.2, u);
@@ -6659,7 +6977,53 @@
 
         renderPsychedelicHomage(t, dt);
         updateLexiconParticles(dt);
+        // V12.0 Live Optical Scale Telemetry (Plane 03 Cosmos powers-of-ten & Plane 04 Mitosis darkfield)
+        const scaleHud = document.getElementById('opticalScaleHud');
+        if (scaleHud) {
+          if (activePlaneIdx === 2) {
+            scaleHud.classList.add('visible');
+            if (progress < 0.34) {
+              const km = Math.round(12742 * (1 + progress * 12));
+              scaleHud.textContent = `SCALE // ${km.toLocaleString()} KM · PLANET EARTH LEO`;
+            } else if (progress < 0.68) {
+              const exp = (15 + ((progress - 0.34) / 0.34) * 3.5).toFixed(1);
+              scaleHud.textContent = `SCALE // 10^${exp} KM · MILKY WAY GALAXY`;
+            } else {
+              const exp = (18.5 + ((progress - 0.68) / 0.32) * 4.5).toFixed(1);
+              scaleHud.textContent = `SCALE // 10^${exp} KM · EXPANDING UNIVERSE`;
+            }
+          } else if (activePlaneIdx === 3) {
+            scaleHud.classList.add('visible');
+            scaleHud.textContent = 'OPTICS // DARKFIELD 400× · 10 µm SCALE';
+          } else {
+            scaleHud.classList.remove('visible');
+          }
+        }
+
+        // V12.0 Subtle Multi-Depth Parallax on Foreground Story Stage & 3D Artifact Dock
+        if (window.innerWidth > 680) {
+          storyStage.style.transform = `translate3d(${(-curLookX * 4.5).toFixed(1)}px, ${(curLookY * 2.8).toFixed(1)}px, 0)`;
+          const hd = document.getElementById('holoDock');
+          if (hd) hd.style.transform = `translate3d(${(curLookX * 6.5).toFixed(1)}px, ${(-curLookY * 4.2).toFixed(1)}px, 0)`;
+        } else {
+          storyStage.style.transform = '';
+        }
+
+        // V12.0 Decay Z-Punch-Through Transition & Drive Optical Post-Processing Uniforms
+        transitionPunch = Math.max(0, transitionPunch - dt * 2.35);
+        if (transitionPunch > 0.001) {
+          camera.position.z -= transitionPunch * 1.45;
+        }
+        const speedStress = Math.min(1.0, Math.max(0, (Math.abs(paceScale) - 1.0) / 2.2));
+        optUniforms.uChroma.value = 0.0010 + speedStress * 0.0042 + kickPulse * 0.0012;
+        optUniforms.uBloom.value = 0.38 + kickPulse * 0.14 + (activePlaneIdx === 2 ? 0.12 : 0.0);
+        optUniforms.uVignette.value = activePlaneIdx === 3 ? 0.56 : 0.32;
+        optUniforms.uPunch.value = transitionPunch;
+
+        renderer.setRenderTarget(optRT);
         renderer.render(scene, camera);
+        renderer.setRenderTarget(null);
+        renderer.render(optScene, optCam);
       }
 
       // =====================================================================
