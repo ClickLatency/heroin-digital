@@ -1,11 +1,17 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" translate="no" class="notranslate">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>KAZZ // 超次元統括機構 — SOVEREIGN ARCHITECTURE</title>
   <meta name="description" content="KAZZ // Architect-Guardian — Six Sovereign Planes. Compounding venture architecture across self-iterating AI, silicon, cellular study, defense logistics, and applied science." />
   <meta name="theme-color" content="#020409" />
+  <meta name="google" content="notranslate" />
+  <link rel="preload" as="image" href="assets/reveal-1-orbital.webp" />
+  <link rel="preload" as="image" href="assets/reveal-2-highways.webp" />
+  <link rel="preload" as="image" href="assets/reveal-3-citadel.webp" />
+  <link rel="preload" as="image" href="assets/reveal-4-settlement.webp" />
+  <link rel="preload" as="image" href="assets/reveal-5-primordial.webp" />
   <link rel="canonical" href="https://heroin.digital/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2060%2068%22%3E%3Cpath%20d%3D%22M30%203L55%2013V33C55%2049.5%2044.2%2060.8%2030%2065C15.8%2060.8%205%2049.5%205%2033V13L30%203Z%22%20fill%3D%22%23050912%22%20stroke%3D%22%23F4A261%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M21%2020H27.5V31.5L37.5%2020H45L33.5%2033L45.5%2047H38L27.5%2034.5V47H21V20Z%22%20fill%3D%22%23F8FAFC%22/%3E%3Cpath%20d%3D%22M33.2%2033.4L45.5%2047H38L29.6%2037L33.2%2033.4Z%22%20fill%3D%22%23F4A261%22/%3E%3C/svg%3E" />
   <meta property="og:type" content="website" />
@@ -1363,6 +1369,310 @@
       .gate-card { padding: 22px 18px; }
     }
 
+
+    /* === V7 LUXURY GUI & NANO BANANA 3D REVEAL OVERHAUL === */
+    /* Corner Aerospace Calibration Reticles */
+    .hud-reticle {
+      position: fixed;
+      width: 18px;
+      height: 18px;
+      z-index: 7;
+      pointer-events: none;
+      opacity: 0.34;
+    }
+    .hud-reticle::before, .hud-reticle::after {
+      content: '';
+      position: absolute;
+      background: var(--gold);
+    }
+    .hud-reticle.tl { top: 12px; left: 12px; }
+    .hud-reticle.tl::before { top: 0; left: 0; width: 10px; height: 1px; }
+    .hud-reticle.tl::after  { top: 0; left: 0; width: 1px; height: 10px; }
+    .hud-reticle.tr { top: 12px; right: 12px; }
+    .hud-reticle.tr::before { top: 0; right: 0; width: 10px; height: 1px; }
+    .hud-reticle.tr::after  { top: 0; right: 0; width: 1px; height: 10px; }
+    .hud-reticle.bl { bottom: 12px; left: 12px; }
+    .hud-reticle.bl::before { bottom: 0; left: 0; width: 10px; height: 1px; }
+    .hud-reticle.bl::after  { bottom: 0; left: 0; width: 1px; height: 10px; }
+    .hud-reticle.br { bottom: 12px; right: 12px; }
+    .hud-reticle.br::before { bottom: 0; right: 0; width: 10px; height: 1px; }
+    .hud-reticle.br::after  { bottom: 0; right: 0; width: 1px; height: 10px; }
+
+    /* Redesigned Left Sovereign Seal Rail — Uniform Capitalization & Precision Medallions */
+    .plane-rail {
+      gap: 9px;
+      left: clamp(14px, 1.9vw, 26px);
+    }
+    .plane-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 10px 4px 5px;
+      border-radius: 999px;
+      background: rgba(4, 8, 18, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0.56;
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .plane-node:hover {
+      opacity: 0.94;
+      border-color: rgba(144, 224, 239, 0.36);
+      transform: translateX(4px);
+    }
+    .plane-node.active {
+      opacity: 1;
+      background: linear-gradient(90deg, rgba(244, 162, 97, 0.20), rgba(144, 224, 239, 0.08));
+      border-color: rgba(248, 196, 113, 0.62);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55), 0 0 18px rgba(248, 196, 113, 0.22);
+      transform: translateX(6px);
+    }
+    .plane-seal {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: 'Shippori Mincho', serif;
+      font-size: 12.5px;
+      line-height: 1;
+      color: var(--fg);
+      flex-shrink: 0;
+    }
+    .plane-node.active .plane-seal {
+      background: rgba(248, 196, 113, 0.22);
+      border-color: var(--gold);
+      color: var(--gold);
+      text-shadow: 0 0 12px rgba(248, 196, 113, 0.95);
+    }
+    .plane-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .plane-idx {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(248, 196, 113, 0.78);
+    }
+    .plane-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ice);
+    }
+    .plane-node.active .plane-name { color: #FFFFFF; }
+
+    /* Champagne-Platinum Gradient Headline & Luxury Offshoot Cards */
+    #planeTitle {
+      background: linear-gradient(180deg, #FFFFFF 15%, #F6E6C8 72%, #D7C39E 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.92));
+    }
+    .offshoot-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(165deg, rgba(10, 16, 32, 0.82) 0%, rgba(4, 8, 16, 0.76) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 2px solid rgba(248, 196, 113, 0.82);
+      border-radius: 11px;
+      padding: 12px 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease, box-shadow 0.26s ease;
+    }
+    .offshoot-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgba(248, 196, 113, 0.13), transparent 55%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .offshoot-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.72), 0 0 24px rgba(248, 196, 113, 0.12);
+    }
+    .offshoot-card:hover::before { opacity: 1; }
+    .offshoot-seed { text-transform: uppercase; font-weight: 500; letter-spacing: 0.10em; }
+
+    /* Bespoke 3D Showcase Popup Upgrade */
+    .ex-3d-wrap {
+      position: relative;
+      border-radius: 9px;
+      overflow: hidden;
+      margin: 8px 0;
+      border: 1px solid rgba(248, 196, 113, 0.32);
+      background: #02050c;
+    }
+    .ex-3d-wrap .ex-pop-media {
+      margin: 0;
+      border: none;
+      border-radius: 0;
+      display: block;
+    }
+    .ex-kpi-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 7px 9px;
+      background: linear-gradient(90deg, rgba(4, 9, 20, 0.96), rgba(9, 18, 34, 0.92));
+      border-top: 1px solid rgba(144, 224, 239, 0.22);
+    }
+    .ex-kpi-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.8px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(248, 196, 113, 0.12);
+      border: 1px solid rgba(248, 196, 113, 0.35);
+      color: var(--gold);
+    }
+
+    /* Native Interactive About Me Dossier UI (Replaces Raw Screenshots) */
+    .about-grid-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .about-item-card {
+      background: linear-gradient(155deg, rgba(0, 255, 198, 0.065) 0%, rgba(4, 12, 20, 0.88) 100%);
+      border: 1px solid rgba(0, 255, 198, 0.26);
+      border-left: 3px solid #00ffc6;
+      border-radius: 10px;
+      padding: 11px 13px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .about-item-card:hover {
+      transform: translateY(-2px);
+      border-color: #00ffc6;
+      box-shadow: 0 10px 26px rgba(0, 255, 198, 0.12);
+    }
+    .about-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .about-item-title {
+      font-family: 'Space Grotesk', 'Noto Sans JP', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #5efce8;
+    }
+    .about-item-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      color: rgba(248, 196, 113, 0.88);
+    }
+    .about-item-desc {
+      font-size: 11.8px;
+      line-height: 1.5;
+      color: rgba(240, 248, 255, 0.90);
+    }
+    .about-blind-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.8px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 3px;
+    }
+    .about-exec-callout {
+      margin-top: 12px;
+      padding: 12px 15px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, rgba(248, 196, 113, 0.12), rgba(0, 255, 198, 0.08));
+      border: 1px solid rgba(248, 196, 113, 0.42);
+      font-size: 12px;
+      line-height: 1.58;
+      color: var(--fg);
+    }
+
+    /* Nano Banana 3D Grand Reveal Reverse-Time Stack */
+    .grand-reveal {
+      background: #020409;
+      overflow: hidden;
+    }
+    .reveal-3d-stack {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .reveal-3d-frame {
+      position: absolute;
+      inset: -4%;
+      width: 108%;
+      height: 108%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.14);
+      filter: contrast(1.08) saturate(1.12);
+      transition: opacity 0.42s ease-out;
+      will-change: opacity, transform;
+    }
+    .reveal-3d-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(2, 4, 9, 0.24) 0%, rgba(2, 4, 9, 0.78) 78%, rgba(2, 4, 9, 0.95) 100%),
+        linear-gradient(180deg, rgba(2, 4, 9, 0.65) 0%, rgba(2, 4, 9, 0.18) 45%, rgba(2, 4, 9, 0.82) 100%);
+      pointer-events: none;
+    }
+    #revealCanvas {
+      z-index: 2;
+      opacity: 0.78;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .reveal-hud {
+      z-index: 3;
+      background: rgba(4, 8, 18, 0.48);
+      border: 1px solid rgba(248, 196, 113, 0.28);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 24px 36px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.78);
+    }
+
+    @media (max-width: 680px) {
+      .hud-reticle { display: none; }
+      .plane-rail {
+        padding: 4px 8px;
+      }
+      .plane-node {
+        padding: 3px 6px;
+        gap: 0;
+        background: transparent;
+        border-color: transparent;
+      }
+      .plane-meta { display: none; }
+      .plane-seal { width: 26px; height: 26px; font-size: 13px; }
+      .about-grid-cards { grid-template-columns: 1fr; }
+      .reveal-hud { padding: 18px 22px; width: 88vw; }
+    }
+
   </style>
 </head>
 <body>
@@ -1378,6 +1688,10 @@
   <div id="anamorphicSweep" class="anamorphic-sweep" aria-hidden="true"></div>
   <canvas id="warpCanvas" aria-hidden="true"></canvas>
   <div id="pmvFlash" class="pmv-flash" aria-hidden="true"></div>
+  <div class="hud-reticle tl" aria-hidden="true"></div>
+  <div class="hud-reticle tr" aria-hidden="true"></div>
+  <div class="hud-reticle bl" aria-hidden="true"></div>
+  <div class="hud-reticle br" aria-hidden="true"></div>
   <div id="apertureTransition" aria-hidden="true"></div>
 
   <!-- Subtle Founding Age / PMV Quote Card -->
@@ -1539,12 +1853,9 @@
         <button type="button" class="about-tab" data-shot="personality" id="tabPersonality">02 · PERSONALITY</button>
         <button type="button" class="about-tab" data-shot="blindspots" id="tabBlindspots">03 · BLIND SPOTS</button>
       </div>
-      <div class="about-shot-frame">
-        <img id="aboutShotImg" src="assets/about-values.webp" alt="Kazz Core Values" />
-      </div>
-      <p id="aboutShotNote" class="text-[11.5px] leading-[1.55]" style="color: rgba(190, 255, 240, 0.82); margin-top: 10px;">
-        Integrity, Loyalty, Competence, Autonomy, Growth, Fairness, Stewardship, Truth — 原則と結果で判断する、妥協なきビルダーの思考基盤。
-      </p>
+      <p id="aboutSectionLead" class="text-xs leading-[1.6]" style="color: rgba(190, 255, 240, 0.86); margin-bottom: 10px;"></p>
+      <div id="aboutDynamicGrid" class="about-grid-cards"></div>
+      <div id="aboutExecCallout" class="about-exec-callout"></div>
     </div>
   </div>
 
@@ -1578,8 +1889,16 @@
     </div>
   </div>
 
-  <!-- One-Time ~5s Reverse Civilization Flashback Reveal -->
+  <!-- One-Time ~5s Nano Banana 3D Reverse Civilization Flashback Reveal -->
   <div id="grandReveal" class="grand-reveal" aria-hidden="true">
+    <div class="reveal-3d-stack" aria-hidden="true">
+      <img class="reveal-3d-frame" id="rev3d0" src="assets/reveal-1-orbital.webp" alt="" />
+      <img class="reveal-3d-frame" id="rev3d1" src="assets/reveal-2-highways.webp" alt="" />
+      <img class="reveal-3d-frame" id="rev3d2" src="assets/reveal-3-citadel.webp" alt="" />
+      <img class="reveal-3d-frame" id="rev3d3" src="assets/reveal-4-settlement.webp" alt="" />
+      <img class="reveal-3d-frame" id="rev3d4" src="assets/reveal-5-primordial.webp" alt="" />
+    </div>
+    <div class="reveal-3d-scrim" aria-hidden="true"></div>
     <canvas id="revealCanvas"></canvas>
     <div class="reveal-hud">
       <div id="revealEpoch" class="mono text-[11px] tracking-[0.24em]" style="color: var(--ice);">2026 CE → REWINDING</div>
@@ -1816,7 +2135,7 @@
               },
               {
                 seed: 'NOW: PERFORMANCE TELEMETRY → BIO-PHYSIOLOGY OPTIMIZATION',
-                product: 'Closed-Loop Human Readiness & Recovery Engine: Correlates sleep, HRV, motor latency, and workload into verifiable physiological protocolos.',
+                product: 'Closed-Loop Human Readiness & Recovery Engine: Correlates sleep, HRV, motor latency, and workload into verifiable physiological protocols.',
                 gate: 'Immediate pilot access with adult performance coaches | High-retention consumer/pro tier'
               },
               {
@@ -3116,11 +3435,18 @@
       let isTransitioning = false;
 
       const planeRail = document.getElementById('planeRail');
+      const RAIL_TITLES = ['TESSERACT', 'COSMOS', 'MITOSIS', 'CORTEX', 'ISOMERS', 'EXPRESSWAY'];
       PLANES.forEach((pl, i) => {
         const row = document.createElement('div');
-        row.className = 'plane-node' + (i === 0 ? ' active' : '');
-        row.title = pl.scaleLabel;
-        row.innerHTML = `<span class="plane-kanji">${pl.kanji}</span><span class="mono plane-scale">${pl.scaleLabel}</span>`;
+        row.className = 'plane-node notranslate' + (i === 0 ? ' active' : '');
+        row.setAttribute('translate', 'no');
+        row.title = `0${i + 1} · ${RAIL_TITLES[i]}`;
+        row.innerHTML =
+          `<span class="plane-seal notranslate" translate="no">${pl.kanji}</span>` +
+          `<span class="plane-meta notranslate" translate="no">` +
+            `<span class="plane-idx">PLANE 0${i + 1}</span>` +
+            `<span class="plane-name">${RAIL_TITLES[i]}</span>` +
+          `</span>`;
         row.addEventListener('click', () => {
           if (i !== activePlaneIdx) activateWorld(i, false, false);
         });
@@ -3236,44 +3562,58 @@
 
       const PLANE_EXAMPLES = {
         '0-0': {
-          tag: 'TACTICAL MAP // LOCAL REPLAY TOOL',
-          titleJa: 'インタラクティブ戦術マップ & ローカルReplay解析',
-          titleEn: 'Interactive Tactical Map & Local Replay Upload',
-          img: 'assets/example-tactical-map.webp',
-          captionJa: 'ローカルMac上で完結する .replay 解析（最大64 MiB）と、ルート・ハザード・カスタムピンを統合した実運用UI。',
-          captionEn: 'Live local-first .replay upload (up to 64 MiB on-device) with custom markers, route layers, hazards, and focus pins.'
+          tag: 'HOLOGRAPHIC TERRAIN // LOCAL REPLAY ENGINE',
+          titleJa: '戦術トポグラフィ解析 & ローカルReplay統合基盤',
+          titleEn: '3D Tactical Topography & Local Replay Engine',
+          img: 'assets/showcase-tactical-3d.webp',
+          kpis: ['64 MIB ON-DEVICE', 'ZERO CLOUD LEAK', '9 LAYER VECTORS'],
+          captionJa: 'ローカルMac上で完結する .replay バイナリ解析と、ルート・ハザード・撤退線を3D地形上に重畳する戦術エンジン。',
+          captionEn: 'On-device .replay telemetry parser projecting contested routes, hazard zones, and focus pins onto 3D holographic terrain.'
+        },
+        '1-0': {
+          tag: 'DENIED-COMMS C2 // TACTICAL RECONSTRUCTION',
+          titleJa: 'マルチユニット軌道再構築 & 戦術指揮シミュレーション',
+          titleEn: 'Multi-Unit Trajectory & Tactical C2 Reconstruction',
+          img: 'assets/showcase-fightlab-3d.webp',
+          kpis: ['DETERMINISTIC SYNC', 'ORBIT / DUEL CAM', 'ZERO DRIFT'],
+          captionJa: '通信制限環境下の複数ユニット動線と交戦イベントを決定論的に3D再現し、指揮判断の誤差を排除する防衛グレード基盤。',
+          captionEn: 'Deterministic 3D multi-agent trajectory reconstruction with orbital telemetry rings and fault-tolerant state sync.'
         },
         '2-1': {
-          tag: 'COACHING ECOSYSTEM // XPLOC',
-          titleJa: 'XP League OC プログラム概要 (2026)',
-          titleEn: 'XP League Orange County Program Overview',
-          img: 'assets/example-xploc-program.webp',
-          captionJa: '68回の優勝・419回のTop10・賞金累計$198,500+を記録する指導・競技フレームワークの実証資料。',
-          captionEn: 'Verified 2026 snapshot: 68 first-place finishes, 419 top-10 finishes, and $198,500+ in tournament earnings.'
+          tag: 'HUMAN PERFORMANCE // CHAMPIONSHIP TELEMETRY',
+          titleJa: '競技パフォーマンス最適化 & 大会実績コマンドセンター',
+          titleEn: 'Human Readiness & Championship Performance System',
+          img: 'assets/showcase-readiness-3d.webp',
+          kpis: ['68× 1ST PLACE', '419 TOP-10', '$198,500+ EARNED'],
+          captionJa: '68回の優勝・419回のTop10・賞金累計$198,500+の実績を生んだ、神経反応・HRV・競技復習の統合コンディショニング体系。',
+          captionEn: 'Closed-loop readiness architecture behind 68 first-place finishes, 419 top-10 placements, and $198,500+ in verified tournament earnings.'
         },
         '3-0': {
-          tag: 'TACTICAL COGNITION // DIV 03 WEEKLY',
-          titleJa: 'Division 03 週次ブリーフィング & 練習計画',
-          titleEn: 'Division 03 Competitive Weekly Poster',
-          img: 'assets/example-div03-poster.webp',
-          captionJa: '「PREPARE. POSITION. CONVERT.」— VODレビュー、練習ブロック、クリエイター動向を1枚に構造化。',
-          captionEn: 'PREPARE. POSITION. CONVERT. — Unifies VOD review, structured practice blocks, and content radar into one weekly brief.'
+          tag: 'SOVEREIGN COGNITION // 4-STAGE DECISION LOOP',
+          titleJa: '本人主権の4段階認知・意思決定グラフ基盤',
+          titleEn: 'Sovereign 4-Stage Cognitive & Decision Loop',
+          img: 'assets/showcase-cognition-3d.webp',
+          kpis: ['PLAN · POSITION', 'EXECUTE · IMPROVE', 'USER-OWNED GRAPH'],
+          captionJa: '「Plan → Position → Execute → Improve」の4段階フィードバックと本人主権の感情・思考グラフを統合した次世代認知システム。',
+          captionEn: 'Four-quadrant synaptic feedback engine uniting Plan, Position, Execute, and Improve with user-owned cognitive mapping.'
         },
         '5-0': {
-          tag: 'N3XUS / XPLOC 2.0 // 3D FIGHT LAB',
-          titleJa: '3D 戦闘リプレイビューア & 戦術再構築（参照）',
-          titleEn: '3D Fight Replay & Tactical Reconstruction (Ref)',
-          img: null,
-          captionJa: '47.7秒の実録画で確認済みの3Dワイヤーフレーム建築再構築・Orbital/Duelカメラ・ダメージHUD（※元動画は45MiB超のためUI再構成プレビュー表示）。',
-          captionEn: 'Interactive 3D wireframe combat reconstruction with Orbit/Follow/Duel cameras and Damage/Height HUD (source .mov >45 MiB — rendered schematic preview).'
+          tag: 'N3XUS / FIGHT LAB // 3D ARENA TELEMETRY',
+          titleJa: 'N3XUS 3D 戦闘リプレイ & 空間テレメトリ再構築',
+          titleEn: 'N3XUS 3D Combat Replay & Spatial Telemetry',
+          img: 'assets/showcase-fightlab-3d.webp',
+          kpis: ['3D WIREFRAME ARENA', '0.5× / 1× / 2× SCRUB', 'NET DAMAGE HUD'],
+          captionJa: '建築構造を3Dワイヤーフレームとして再構築し、Alpha/Betaの軌道・被弾・遮蔽物利用を全角度から検証する自社リプレイ基盤。',
+          captionEn: 'Full 3D wireframe architectural reconstruction tracking Alpha vs. Beta trajectories, cover discipline, and live net-damage telemetry.'
         },
         '5-2': {
-          tag: 'TACTICAL MAP // ROUTE ARCHITECTURE',
-          titleJa: 'ルート・オフランプ設計（実運用UI）',
-          titleEn: 'Route & Off-Ramp Architecture (Live UI)',
-          img: 'assets/example-tactical-map.webp',
-          captionJa: '「どのルートに乗り、いつ離脱するか」を地図上で可視化・反復検証する実プロダクト画面。',
-          captionEn: 'Visualizes contested routes, retreat paths, and focus pins—the real-world blueprint behind our expressway & off-ramp model.'
+          tag: 'EXPRESSWAY BLUEPRINT // SOVEREIGN OFF-RAMPS',
+          titleJa: '高速本線・オフランプ分岐の空間ルート設計',
+          titleEn: 'Expressway & Sovereign Off-Ramp Route Architecture',
+          img: 'assets/showcase-tactical-3d.webp',
+          kpis: ['30 / 60 / 90D GATES', 'CLEAN PIVOT EXITS', 'COMPOUNDING CORE'],
+          captionJa: 'どの本線に資本を乗せ、どの地点でオフランプ（収益化・スピンアウト・撤退）を切るかを定量地図化する意思決定インフラ。',
+          captionEn: 'Spatial route intelligence modeling high-speed compounding corridors alongside pre-planned 30/60/90-day sovereign off-ramps.'
         }
       };
 
@@ -3305,7 +3645,12 @@
         exPopCaption.textContent = lang === 'ja' ? ref.captionJa : ref.captionEn;
 
         if (ref.img) {
-          exPopBody.innerHTML = `<img src="${ref.img}" alt="${exPopTitle.textContent}" class="ex-pop-media" id="exPopImg" />`;
+          const pills = (ref.kpis || []).map(k => `<span class="ex-kpi-pill">${k}</span>`).join('');
+          exPopBody.innerHTML =
+            `<div class="ex-3d-wrap">` +
+              `<img src="${ref.img}" alt="${exPopTitle.textContent}" class="ex-pop-media" id="exPopImg" />` +
+              (pills ? `<div class="ex-kpi-strip">${pills}</div>` : '') +
+            `</div>`;
           const im = document.getElementById('exPopImg');
           im.addEventListener('click', () => examplePopup.classList.toggle('expanded'));
         } else {
@@ -3360,6 +3705,13 @@
            </div>`;
         }).join('');
 
+        offshootGrid.querySelectorAll('.offshoot-card').forEach(card => {
+          card.addEventListener('pointermove', e => {
+            const r = card.getBoundingClientRect();
+            card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+            card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+          });
+        });
         offshootGrid.querySelectorAll('.see-more-btn').forEach(btn => {
           btn.addEventListener('click', e => {
             e.stopPropagation();
@@ -3668,37 +4020,76 @@
       // =====================================================================
       // 6. ABOUT ME OVERLAY (3 Neon Green-Blue Screenshots)
       // =====================================================================
-      const ABOUT_SHOTS = {
+      const ABOUT_DOSSIER = {
         values: {
-          src: 'assets/about-values.webp',
-          alt: 'Kazz Core Values',
-          ja: 'Integrity（誠実）・Loyalty（忠義）・Competence（実力）・Autonomy（自律）・Growth（成長）・Fairness（公正）・Stewardship（責任）・Truth（真実）。',
-          en: 'Integrity, Loyalty, Competence, Autonomy, Growth, Fairness, Stewardship, Truth — principles that govern every build and partnership.'
+          leadJa: '目先の利益や体裁ではなく、長期の信頼と本物の成果を築くための8つの行動規範。',
+          leadEn: 'Eight non-negotiable operating principles governing every architecture, partnership, and capital decision.',
+          calloutJa: '原則は飾りではない。商業的に不利な局面でも Integrity と Truth を優先することが、長期的な複利信用の源泉になる。',
+          calloutEn: 'Principles are architecture, not decoration: choosing Integrity and Truth even when inconvenient builds asymmetric long-term trust.',
+          items: [
+            { num: '01', enT: 'INTEGRITY', jaT: 'INTEGRITY // 誠実', enD: 'Doing what is right, even when inconvenient or commercially disadvantageous.', jaD: '不都合や商業的不利益があっても、正しい筋を通す。' },
+            { num: '02', enT: 'LOYALTY', jaT: 'LOYALTY // 忠義', enD: 'Standing by people you have committed to and taking their development seriously.', jaD: '一度約束した仲間や人材に寄り添い、その成長に本気で責任を持つ。' },
+            { num: '03', enT: 'COMPETENCE', jaT: 'COMPETENCE // 実力主義', enD: 'Valuing expertise, accountability, and genuine results over appearances.', jaD: '見栄えや肩書きではなく、専門性・説明責任・本物の結果を重んじる。' },
+            { num: '04', enT: 'AUTONOMY', jaT: 'AUTONOMY // 自律', enD: 'Respecting people’s ability to make informed decisions for themselves.', jaD: '十分な情報に基づき、人が自ら判断・選択する主権を尊重する。' },
+            { num: '05', enT: 'GROWTH', jaT: 'GROWTH // 継続進化', enD: 'Continuously improving yourself, others, and the systems around you.', jaD: '自分自身、周囲の人間、そして取り巻くシステムを絶えず改善し続ける。' },
+            { num: '06', enT: 'FAIRNESS', jaT: 'FAIRNESS // 公正', enD: 'Ensuring people receive genuine value and opportunities proportional to circumstances.', jaD: '状況に即した本物の価値と機会が公正に行き渡る構造をつくる。' },
+            { num: '07', enT: 'STEWARDSHIP', jaT: 'STEWARDSHIP // 受託責任', enD: 'Taking responsibility for the people, resources, and organizations entrusted to you.', jaD: '託された人材・資本・組織に対して最後まで責任を引き受ける。' },
+            { num: '08', enT: 'TRUTH', jaT: 'TRUTH // 真実の追求', enD: 'Seeking an accurate understanding of reality rather than a comfortable explanation.', jaD: '心地よい言い訳ではなく、現実の正確な解像度を追求する。' }
+          ]
         },
         personality: {
-          src: 'assets/about-personality.webp',
-          alt: 'Kazz Personality Traits',
-          ja: 'システム思考・戦略設計・保護的メンター・知的独立・高い主体性・証拠主義・理想を現実に落とす野心家。',
-          en: 'Systems thinker, strategic planner, protective mentor, intellectually independent, high agency, evidence-driven, ambitious idealist.'
+          leadJa: '戦略的・分析的・保護的・自律的・野心的——技術と人間行動を一つの系として捉えるビルダー特性。',
+          leadEn: 'Strategic, analytical, protective, independent, resourceful, and relentlessly improvement-oriented.',
+          calloutJa: '「主張されたこと」「実装されたこと」「テストされたこと」「第三者検証されたこと」を厳格に区別する証拠主義。',
+          calloutEn: 'Evidence-driven discipline: strictly separates what is merely claimed from what is implemented, tested, and independently verified.',
+          items: [
+            { num: 'TRAIT 01', enT: 'SYSTEMS THINKER', jaT: 'SYSTEMS THINKER // 構造思考', enD: 'Connects technology, business operations, human behavior, and organizational design as one unified system.', jaD: '技術・事業運営・人間行動・組織設計を分断せず、一つの連動システムとして設計する。' },
+            { num: 'TRAIT 02', enT: 'STRATEGIC PLANNER', jaT: 'STRATEGIC PLANNER // 戦略設計', enD: 'Consistently establishes contingencies, dependencies, verification gates, and alternative execution paths.', jaD: '常に依存関係・検証手順・代替ルート・撤退条件を事前に組み込む。' },
+            { num: 'TRAIT 03', enT: 'PROTECTIVE MENTOR', jaT: 'PROTECTIVE MENTOR // 育成と守護', enD: 'Prioritizes long-term human development and well-being over short-term revenue extraction.', jaD: '目先の収益回収よりも、関わる人間の長期的成長と利益を優先する。' },
+            { num: 'TRAIT 04', enT: 'INTELLECTUALLY INDEPENDENT', jaT: 'INDEPENDENT // 知的独立', enD: 'Challenges convention, authority, and AI recommendations whenever underlying reasoning is weak.', jaD: '権威や通説、AIの提案であっても根拠が薄ければ鵜呑みにせず検証する。' },
+            { num: 'TRAIT 05', enT: 'HIGH AGENCY', jaT: 'HIGH AGENCY // 自力突破', enD: 'When existing tools fall short, defaults immediately to architecting and shipping a superior solution.', jaD: '既存の解決策が不十分なら、自らより優れた仕組みを設計・実装して突破する。' },
+            { num: 'TRAIT 06', enT: 'AMBITIOUS IDEALIST', jaT: 'AMBITIOUS IDEALIST // 原則ある野心', enD: 'Builds commercially dominant systems without compromising the core principles behind them.', jaD: '背後にある信念や原則を一切妥協することなく、商業的に強い事業体を築く。' }
+          ]
         },
         blindspots: {
-          src: 'assets/about-blindspots.webp',
-          alt: 'Kazz Potential Blind Spots',
-          ja: '「10の正当な道が同時に見える」こと自体が最大の課題。だからこそ30/60/90日の明確なゲートと優先順位で制御する。',
-          en: 'Seeing ten legitimate paths where others see one is both the superpower and the trap—managed through strict 30/60/90-day execution gates.'
+          leadJa: '公正な自己評価には強みの裏返しであるリスクも含まれる。盲点を自覚し、構造（ゲート）で制御する。',
+          leadEn: 'Every high-output strength carries an operational shadow—explicitly audited and governed through hard execution gates.',
+          calloutJa: '最大の洞察：「他の人間には1つしか見えない場所で、10本の正当な勝ち筋が同時に見えてしまう」。だからこそ 30/60/90日ゲートで「今は待たせる9本」を冷徹に切り分ける。',
+          calloutEn: 'Core Observation: Seeing ten legitimate paths forward where others see one can become the greatest obstacle to execution—solved by using 30/60/90-day gates to decide which nine wait.',
+          items: [
+            { num: 'RISK 01', blind: true, enT: 'THOROUGHNESS', jaT: 'THOROUGHNESS // 徹底性', enD: 'Shadow: Overengineering solutions before shipping initial commercial value.', jaD: '裏返し: 初期価値を市場に出す前に過剰設計へ踏み込みやすい（90日出荷ゲートで抑制）。' },
+            { num: 'RISK 02', blind: true, enT: 'PERSONAL RESPONSIBILITY', jaT: 'RESPONSIBILITY // 責任感', enD: 'Shadow: Assuming operational burdens that rightfully belong to others.', jaD: '裏返し: 本来他者が担うべき負荷まで自ら背負い込みやすい。' },
+            { num: 'RISK 03', blind: true, enT: 'HIGH STANDARDS', jaT: 'HIGH STANDARDS // 高基準', enD: 'Shadow: Difficulty delegating without maintaining substantial quality oversight.', jaD: '裏返し: 品質基準が高いため、自動検証ハーネスなしでの権限委譲に慎重になる。' },
+            { num: 'RISK 04', blind: true, enT: 'STRATEGIC FORESIGHT', jaT: 'FORESIGHT // 先見性', enD: 'Shadow: Spending excess cycles preparing for low-probability edge cases.', jaD: '裏返し: 仮説段階のエッジケース対策に時間を投じすぎることがある。' },
+            { num: 'RISK 05', blind: true, enT: 'AMBITION', jaT: 'AMBITION // 多正面の野心', enD: 'Shadow: Pursuing too many worthwhile initiatives simultaneously.', jaD: '裏返し: 価値ある複数の構想を同時に走らせたくなる（直列キャッシュフロー規律で統制）。' },
+            { num: 'RISK 06', blind: true, enT: 'LOYALTY', jaT: 'LOYALTY // 深いコミット', enD: 'Shadow: Investing disproportionately in people who may not reciprocate commitment.', jaD: '裏返し: 同じ熱量で応えない相手にも過剰に時間と資源を投資してしまうリスク。' }
+          ]
         }
       };
       const aboutBackdrop = document.getElementById('aboutBackdrop');
-      const aboutShotImg = document.getElementById('aboutShotImg');
-      const aboutShotNote = document.getElementById('aboutShotNote');
+      const aboutSectionLead = document.getElementById('aboutSectionLead');
+      const aboutDynamicGrid = document.getElementById('aboutDynamicGrid');
+      const aboutExecCallout = document.getElementById('aboutExecCallout');
       let currentAboutShot = 'values';
 
       function setAboutShot(key) {
         currentAboutShot = key;
-        const d = ABOUT_SHOTS[key];
-        aboutShotImg.src = d.src;
-        aboutShotImg.alt = d.alt;
-        aboutShotNote.textContent = lang === 'ja' ? d.ja : d.en;
+        const d = ABOUT_DOSSIER[key];
+        document.getElementById('aboutModalTitle').textContent = lang === 'ja'
+          ? '核となる価値観・性格特性・盲点ガバナンス'
+          : 'Core Values, Personality & Blind-Spot Governance';
+        aboutSectionLead.textContent = lang === 'ja' ? d.leadJa : d.leadEn;
+        aboutExecCallout.textContent = lang === 'ja' ? d.calloutJa : d.calloutEn;
+        aboutDynamicGrid.innerHTML = d.items.map(it =>
+          `<div class="about-item-card">` +
+            `<div class="about-item-head">` +
+              `<span class="about-item-title">${lang === 'ja' ? it.jaT : it.enT}</span>` +
+              `<span class="about-item-num">${it.num}</span>` +
+            `</div>` +
+            (it.blind ? `<span class="about-blind-tag">${lang === 'ja' ? 'STRENGTH → MITIGATED RISK' : 'STRENGTH → GOVERNED RISK'}</span>` : '') +
+            `<div class="about-item-desc">${lang === 'ja' ? it.jaD : it.enD}</div>` +
+          `</div>`
+        ).join('');
         document.querySelectorAll('.about-tab').forEach(t => t.classList.toggle('active', t.getAttribute('data-shot') === key));
       }
       function openAbout() {
@@ -3720,7 +4111,7 @@
       // =====================================================================
       // 7. FIRST-VISIT GATE & ONE-TIME 5s REVERSE CIVILIZATION REVEAL
       // =====================================================================
-      const REVEAL_KEY = 'kazz_reveal_played_v1';
+      const REVEAL_KEY = 'kazz_reveal_played_v2';
       function hasRevealPlayed() {
         try {
           if (localStorage.getItem(REVEAL_KEY) === '1') return true;
@@ -3812,48 +4203,54 @@
         if (skipBtn) skipBtn.onclick = finishReveal;
         overlay.onclick = e => { if (e.target === overlay || e.target === rCanvas) finishReveal(); };
 
+        const revFrames = [0, 1, 2, 3, 4].map(i => document.getElementById('rev3d' + i));
+
         function drawReverseFlashback(p) {
           const w = window.innerWidth, h = window.innerHeight;
           ctx.clearRect(0, 0, w, h);
 
           const clampedP = Math.max(0, Math.min(1, p));
           const inv = 1 - clampedP;
-          const idx = Math.min(4, Math.max(0, Math.floor(clampedP * 5)));
+          const exactStage = clampedP * 5;
+          const idx = Math.min(4, Math.max(0, Math.floor(exactStage)));
+          const localT = Math.min(1, exactStage - idx);
           const remSec = Math.min(5, Math.max(1, Math.ceil(inv * 5)));
+
           numEl.textContent = String(remSec);
           epochEl.textContent = stages[idx].yr + (lang === 'ja' ? ' 逆再生' : ' REWIND');
           lblEl.textContent = lang === 'ja' ? stages[idx].ja : stages[idx].en;
           barFill.style.transform = `scaleX(${inv.toFixed(4)})`;
 
+          // Smooth cross-dissolve + reverse zoom pull across the 5 Nano Banana 3D CG epoch renders
+          for (let f = 0; f < 5; f++) {
+            const el = revFrames[f];
+            if (!el) continue;
+            if (f === idx) {
+              el.style.opacity = '0.74';
+              const zoom = 1.16 - localT * 0.12;
+              el.style.transform = `scale(${zoom.toFixed(4)})`;
+            } else if (f === idx - 1 && localT < 0.35) {
+              el.style.opacity = String(((1 - localT / 0.35) * 0.45).toFixed(3));
+            } else {
+              el.style.opacity = '0';
+            }
+          }
+
+          // Subtle reverse chronometer speed-vortex & golden embers pulling inward toward origin
+          const cx = w / 2, cy = h / 2;
           ctx.save();
-          ctx.translate(w / 2, h * 0.72);
-          ctx.strokeStyle = `rgba(144, 224, 239, ${(0.45 * (1 - clampedP * 0.45)).toFixed(3)})`;
-          ctx.lineWidth = 1.15;
-
-          const towerCount = Math.max(3, Math.floor(26 * (1 - clampedP * 0.85)));
-          for (let i = 0; i < towerCount; i++) {
-            const x = ((i / towerCount) - 0.5) * w * 0.88;
-            const bw = 12 + (i % 5) * 9;
-            const bh = (60 + ((i * 73) % 210)) * Math.max(0.08, 1 - clampedP * 0.92);
-            ctx.strokeRect(x - bw / 2, -bh, bw, bh);
-          }
-
-          ctx.strokeStyle = `rgba(248, 196, 113, ${(0.58 * Math.sin(Math.min(1, clampedP * 1.15) * Math.PI)).toFixed(3)})`;
-          for (let r = 0; r < 10; r++) {
-            const rad = 60 + r * 38;
+          for (let s = 0; s < 42; s++) {
+            const ang = (s / 42) * Math.PI * 2 - clampedP * 2.6;
+            const outerR = (Math.min(w, h) * 0.54) * (1 - ((clampedP * 3.5 + s * 0.07) % 1) * 0.78);
+            const innerR = outerR * 0.84;
+            ctx.strokeStyle = s % 2 === 0
+              ? `rgba(248, 196, 113, ${(0.28 + clampedP * 0.22).toFixed(3)})`
+              : `rgba(144, 224, 239, ${(0.22 + inv * 0.2).toFixed(3)})`;
+            ctx.lineWidth = 1.2;
             ctx.beginPath();
-            ctx.arc(0, 60, rad * (0.4 + inv * 0.9), Math.PI * 1.1, Math.PI * 1.9);
+            ctx.moveTo(cx + Math.cos(ang) * outerR, cy + Math.sin(ang) * outerR * 0.72);
+            ctx.lineTo(cx + Math.cos(ang) * innerR, cy + Math.sin(ang) * innerR * 0.72);
             ctx.stroke();
-          }
-
-          const emberCount = Math.floor(20 + clampedP * 55);
-          for (let e = 0; e < emberCount; e++) {
-            const ang = (e * 2.3999) + clampedP * 4.5;
-            const dist = ((e * 19) % 260) * (1 - clampedP * 0.55);
-            const ex = Math.cos(ang) * dist;
-            const ey = -40 + Math.sin(ang) * dist * 0.65;
-            ctx.fillStyle = e % 2 === 0 ? `rgba(244,162,97,${(0.35 + clampedP * 0.5).toFixed(3)})` : `rgba(144,224,239,${(0.3 + clampedP * 0.4).toFixed(3)})`;
-            ctx.fillRect(ex, ey, 2.2, 2.2);
           }
           ctx.restore();
         }
