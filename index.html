@@ -4369,6 +4369,8 @@
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
 
+      const uTime = { value: 0 };
+
       // V12.0 Custom Cinema-Lens Optical Post-Processing RenderTarget (Zero External Dependencies)
       const optRT = new THREE.WebGLRenderTarget(
         Math.max(1, Math.floor(window.innerWidth * Math.min(window.devicePixelRatio || 1, 1.5))),
@@ -4473,7 +4475,7 @@
       scene.add(accentPoint);
       host.appendChild(renderer.domElement);
 
-      const uTime = { value: 0 };
+      // uTime hoisted above optical post-processing target
 
       function makeOpticalGlowTex(innerRGBA, midRGBA) {
         const c = document.createElement('canvas'); c.width = 128; c.height = 128;
@@ -4490,6 +4492,7 @@
       const goldFlare  = makeOpticalGlowTex('rgba(255,225,170,0.95)', 'rgba(244,162,97,0.22)');
       const iceFlare   = makeOpticalGlowTex('rgba(210,246,255,0.95)', 'rgba(94,210,240,0.22)');
       const greenFlare = makeOpticalGlowTex('rgba(190,255,220,0.95)', 'rgba(74,222,128,0.22)');
+      const purpleFlare = makeOpticalGlowTex('rgba(205,175,255,0.92)', 'rgba(139,92,246,0.22)');
       const redFlare   = makeOpticalGlowTex('rgba(255,190,200,0.95)', 'rgba(251,113,133,0.26)');
 
       function makeKCrestTex() {
@@ -7020,10 +7023,15 @@
         optUniforms.uVignette.value = activePlaneIdx === 3 ? 0.56 : 0.32;
         optUniforms.uPunch.value = transitionPunch;
 
-        renderer.setRenderTarget(optRT);
-        renderer.render(scene, camera);
-        renderer.setRenderTarget(null);
-        renderer.render(optScene, optCam);
+        try {
+          renderer.setRenderTarget(optRT);
+          renderer.render(scene, camera);
+          renderer.setRenderTarget(null);
+          renderer.render(optScene, optCam);
+        } catch (_) {
+          renderer.setRenderTarget(null);
+          renderer.render(scene, camera);
+        }
       }
 
       // =====================================================================
