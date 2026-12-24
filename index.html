@@ -1,0 +1,2071 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KAZZ // 超次元統括機構 — SOVEREIGN ARCHITECTURE</title>
+  <meta name="description" content="KAZZ // Architect-Guardian — Six Sovereign Planes. Compounding venture architecture across self-iterating AI, silicon, cellular study, defense logistics, and applied science." />
+  <meta name="theme-color" content="#020409" />
+  <link rel="canonical" href="https://heroin.digital/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2060%2068%22%3E%3Cpath%20d%3D%22M30%203L55%2013V33C55%2049.5%2044.2%2060.8%2030%2065C15.8%2060.8%205%2049.5%205%2033V13L30%203Z%22%20fill%3D%22%23050912%22%20stroke%3D%22%23F4A261%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M21%2020H27.5V31.5L37.5%2020H45L33.5%2033L45.5%2047H38L27.5%2034.5V47H21V20Z%22%20fill%3D%22%23F8FAFC%22/%3E%3Cpath%20d%3D%22M33.2%2033.4L45.5%2047H38L29.6%2037L33.2%2033.4Z%22%20fill%3D%22%23F4A261%22/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://heroin.digital/" />
+  <meta property="og:title" content="KAZZ // 超次元統括機構 — SOVEREIGN ARCHITECTURE" />
+  <meta property="og:description" content="Don’t back a single product. Back the mind and architecture that compounds across software, hardware, bio-systems, and frontier science." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KAZZ // 超次元統括機構 — SOVEREIGN ARCHITECTURE" />
+  <meta name="twitter:description" content="Six Sovereign Worlds — From Tesseract Gates & Mitosis to Mapped Cortex, Isomers & The Expressway." />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Compiled Production Utility CSS (Zero Runtime CDN Overhead) */
+    h1, h2, h3, p { margin: 0; font-weight: inherit; }
+    button, input { font-family: inherit; font-size: 100%; margin: 0; }
+    svg { display: block; flex-shrink: 0; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-start { align-items: flex-start; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-auto { margin-top: auto; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .pb-2\.5 { padding-bottom: 0.625rem; }
+    .pl-8 { padding-left: 2rem; }
+    .rounded-full { border-radius: 9999px; }
+    .max-w-4xl { max-width: 56rem; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[10\.5px\] { font-size: 10.5px; }
+    .text-\[11px\] { font-size: 11px; }
+    .leading-\[1\.22\] { line-height: 1.22; }
+    .leading-\[1\.6\] { line-height: 1.6; }
+    .tracking-\[0\.11em\] { letter-spacing: 0.11em; }
+    .tracking-\[0\.12em\] { letter-spacing: 0.12em; }
+    .tracking-\[0\.16em\] { letter-spacing: 0.16em; }
+    .tracking-\[0\.18em\] { letter-spacing: 0.18em; }
+    .tracking-\[0\.22em\] { letter-spacing: 0.22em; }
+    @media (min-width: 640px) {
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-center { align-items: center; }
+      .sm\:pb-3 { padding-bottom: 0.75rem; }
+      .sm\:pl-14 { padding-left: 3.5rem; }
+      .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+      .sm\:text-\[13px\] { font-size: 13px; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:text-\[32px\] { font-size: 32px; }
+    }
+
+    :root {
+      --bg: #020409;
+      --fg: #F7F9FD;
+      --muted: rgba(233, 240, 250, 0.88);
+      --faint: rgba(206, 218, 236, 0.50);
+      --amber: #F4A261;
+      --gold: #F8C471;
+      --ice: #90E0EF;
+      --emerald: #4ADE80;
+      --crimson: #FB7185;
+      --glass: rgba(5, 9, 18, 0.74);
+      --glass-border: rgba(244, 162, 97, 0.28);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Noto Sans JP', 'Space Grotesk', -apple-system, sans-serif;
+      user-select: none;
+    }
+
+    html[data-lang="en"] body {
+      font-family: 'Space Grotesk', 'Noto Sans JP', -apple-system, sans-serif;
+    }
+    .mincho { font-family: 'Shippori Mincho', 'Noto Sans JP', Georgia, serif; }
+    html[data-lang="en"] .mincho {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.026em;
+    }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+    #planeCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      touch-action: none;
+    }
+
+    /* 3D Spatial Telemetry Pins — Collision-Solved, Upper-Atrium Bounded */
+    #spatialOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .spatial-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: rgba(3, 7, 16, 0.78);
+      border: 1px solid rgba(144, 224, 239, 0.30);
+      border-left: 2px solid var(--gold);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 4px 9px;
+      border-radius: 5px;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.32s ease;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.48);
+    }
+    .spatial-pin .pin-head {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.09em;
+      color: var(--gold);
+      line-height: 1.25;
+    }
+    .spatial-pin .pin-sub {
+      font-size: 10px;
+      color: rgba(242, 247, 255, 0.90);
+      line-height: 1.28;
+    }
+
+    /* IMAX Optical Framing: keeps upper 66% wide open for 3D CG, grounds bottom 34% cleanly */
+    .cinema-grade {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 34%, rgba(2, 4, 9, 0) 35%, rgba(2, 4, 9, 0.42) 100%),
+        linear-gradient(180deg, rgba(2, 4, 9, 0.38) 0%, rgba(2, 4, 9, 0) 16%, rgba(2, 4, 9, 0.05) 56%, rgba(2, 4, 9, 0.89) 81%, rgba(2, 4, 9, 0.97) 100%);
+    }
+
+    #apertureTransition {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at 50% 38%, rgba(248, 196, 113, 0.18) 0%, rgba(4, 9, 20, 0.96) 64%, #020409 100%);
+      transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hud-shell {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(14px, 2.2vw, 26px) clamp(18px, 3.6vw, 48px);
+    }
+
+    .interactive { pointer-events: auto; }
+
+    /* Top-right minimal control dock: ONLY Volume Slider + JP/EN Toggle */
+    .control-dock {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 999px;
+      padding: 7px 14px 7px 16px;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.58);
+    }
+    .vol-wrap { display: inline-flex; align-items: center; gap: 9px; }
+    .vol-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 88px;
+      height: 2px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+      outline: none;
+      cursor: pointer;
+    }
+    .vol-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: var(--gold);
+      box-shadow: 0 0 12px rgba(248, 196, 113, 0.95);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .vol-slider::-webkit-slider-thumb:hover { transform: scale(1.24); }
+    .vol-slider::-moz-range-thumb {
+      width: 11px;
+      height: 11px;
+      border: none;
+      border-radius: 999px;
+      background: var(--gold);
+      box-shadow: 0 0 12px rgba(248, 196, 113, 0.95);
+      cursor: pointer;
+    }
+    .dock-sep { width: 1px; height: 15px; background: rgba(255, 255, 255, 0.16); }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--fg);
+      cursor: pointer;
+      padding: 2px 4px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.2s ease;
+    }
+    .lang-btn:hover { opacity: 0.85; }
+    .lang-active { color: var(--gold); font-weight: 600; }
+    .lang-dim { color: var(--faint); font-weight: 400; }
+
+    /* Non-clickable Left Independent World Rail */
+    .plane-rail {
+      position: fixed;
+      left: clamp(14px, 2vw, 28px);
+      top: 40%;
+      transform: translateY(-50%);
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .plane-node {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.26;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .plane-node.active {
+      opacity: 1;
+      transform: translateX(4px);
+    }
+    .plane-kanji {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 14px;
+      color: var(--fg);
+    }
+    .plane-node.active .plane-kanji {
+      color: var(--gold);
+      text-shadow: 0 0 16px rgba(248, 196, 113, 0.95);
+    }
+    .plane-scale {
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      color: var(--ice);
+    }
+
+    /* Non-clickable Right Scroll-Velocity Guidance Rail */
+    .pace-rail {
+      position: fixed;
+      right: clamp(14px, 2vw, 28px);
+      top: 40%;
+      transform: translateY(-50%);
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+    .pace-track {
+      position: relative;
+      width: 1.5px;
+      height: 108px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+    }
+    .pace-mid {
+      position: absolute;
+      left: -4px;
+      top: 42%;
+      width: 9px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.38);
+    }
+    .pace-needle {
+      position: absolute;
+      left: -3.75px;
+      top: 42%;
+      width: 9px;
+      height: 9px;
+      margin-top: -4.5px;
+      border-radius: 999px;
+      background: var(--gold);
+      box-shadow: 0 0 14px rgba(248, 196, 113, 0.95);
+      transition: top 0.14s ease-out, background-color 0.22s ease;
+    }
+    .pace-label { font-size: 9.5px; letter-spacing: 0.12em; color: var(--faint); }
+
+    /* QA-Refined Lower Sales Pitch Stage: Airy, Commanding, Zero Clutter */
+    .story-stage {
+      width: min(1000px, 86vw);
+      margin-left: clamp(32px, 4.6vw, 68px);
+      transition: opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1), transform 0.44s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .story-stage.fading {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .offshoot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .offshoot-card {
+      background: rgba(6, 10, 20, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-top: 2px solid rgba(244, 162, 97, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 8px;
+      padding: 10px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .offshoot-card:nth-child(2) { border-top-color: rgba(144, 224, 239, 0.72); }
+    .offshoot-card:nth-child(3) { border-top-color: rgba(74, 222, 128, 0.72); }
+
+    .offshoot-seed {
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .offshoot-card:nth-child(2) .offshoot-seed { color: var(--ice); }
+    .offshoot-card:nth-child(3) .offshoot-seed { color: var(--emerald); }
+
+    .offshoot-product {
+      font-size: 11.8px;
+      line-height: 1.45;
+      color: var(--fg);
+      margin-bottom: 6px;
+    }
+    .offshoot-gate {
+      font-size: 9.5px;
+      letter-spacing: 0.03em;
+      color: var(--faint);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 5px;
+    }
+
+    .voyage-bar {
+      width: min(220px, 44vw);
+      height: 2px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .voyage-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--amber), var(--ice));
+      transition: width 0.08s linear;
+    }
+
+    .scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.5px;
+      letter-spacing: 0.07em;
+      color: var(--faint);
+    }
+    .cue-arrow {
+      display: inline-block;
+      color: var(--gold);
+      animation: cueFloat 2.4s ease-in-out infinite;
+    }
+    @keyframes cueFloat {
+      0%, 100% { transform: translateY(-2px); opacity: 0.45; }
+      50% { transform: translateY(3px); opacity: 1; }
+    }
+
+    @media (max-width: 860px) {
+      .offshoot-grid { grid-template-columns: 1fr; gap: 7px; }
+      .offshoot-card:nth-child(3) { display: none; }
+      .plane-scale { display: none; }
+      .spatial-pin { display: none; }
+      .story-stage { margin-left: 20px; width: calc(100vw - 56px); }
+      .vol-slider { width: 62px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="planeCanvas" aria-label="Six Independent Sovereign 3D Worlds"></div>
+  <div id="spatialOverlay" aria-hidden="true"></div>
+  <div class="cinema-grade" aria-hidden="true"></div>
+  <div id="apertureTransition" aria-hidden="true"></div>
+
+  <!-- Non-clickable Left Independent World Rail -->
+  <nav class="plane-rail" aria-hidden="true" id="planeRail"></nav>
+
+  <!-- Non-clickable Right Scroll-Velocity Guidance Rail -->
+  <div class="pace-rail" aria-hidden="true">
+    <span class="mono pace-label" id="paceSlowLbl">戻/緩</span>
+    <span class="mono pace-label" style="color: var(--ice);">↑</span>
+    <div class="pace-track">
+      <div class="pace-mid"></div>
+      <div class="pace-needle" id="paceNeedle"></div>
+    </div>
+    <span class="mono pace-label" style="color: var(--gold);">↓</span>
+    <span class="mono pace-label" id="paceFastLbl">加速</span>
+    <span class="mono text-[10px] mt-1" id="paceReadout" style="color: var(--fg); opacity: 0.86;">1.0×</span>
+  </div>
+
+  <div class="hud-shell">
+    <!-- Top Bar: K-Shield Sigil + Independent World Badge | ONLY TWO CONTROLS ON TOP RIGHT -->
+    <header class="flex items-start justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <svg width="28" height="32" viewBox="0 0 60 68" fill="none" aria-hidden="true">
+          <path d="M30 3L55 13V33C55 49.5 44.2 60.8 30 65C15.8 60.8 5 49.5 5 33V13L30 3Z" fill="rgba(5,9,18,0.88)" stroke="#F4A261" stroke-width="2.2"/>
+          <path d="M30 8.5L50 16.5V32.5C50 45.8 41.3 55.2 30 59C18.7 55.2 10 45.8 10 32.5V16.5L30 8.5Z" stroke="rgba(144,224,239,0.48)" stroke-width="1.1"/>
+          <path d="M21 20H27.5V31.5L37.5 20H45L33.5 33L45.5 47H38L27.5 34.5V47H21V20Z" fill="#F8FAFC"/>
+          <path d="M33.2 33.4L45.5 47H38L29.6 37L33.2 33.4Z" fill="#F4A261"/>
+        </svg>
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="mono text-[10px] tracking-[0.22em]" style="color: var(--gold);">KAZZ // ARCHITECT-GUARDIAN</span>
+            <span id="liveScaleBadge" class="mono text-[10px] px-2 py-0.5 rounded-full" style="background: rgba(244,162,97,0.13); color: var(--ice); border: 1px solid rgba(244,162,97,0.32);">01 · TESSERACT</span>
+          </div>
+          <div class="text-[11px] tracking-[0.11em] mt-0.5" style="color: var(--faint);" id="brandSub">構想・実装・検証を束ねる中枢企業体 · 境界は初期の「時間と資本」のみ</div>
+        </div>
+      </div>
+
+      <!-- THE ONLY TWO INTERACTIVE CONTROLS -->
+      <div class="interactive control-dock">
+        <div class="vol-wrap" title="Volume / 音量">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--gold); opacity: 0.92;" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path id="volWave1" d="M15.54 8.46a5 5 0 0 1 0 7.07" opacity="0.28"></path>
+            <path id="volWave2" d="M19.07 4.93a10 10 0 0 1 0 14.14" opacity="0.15"></path>
+          </svg>
+          <input id="volumeSlider" class="vol-slider" type="range" min="0" max="100" value="0" aria-label="Audio Volume" />
+        </div>
+        <span class="dock-sep" aria-hidden="true"></span>
+        <button id="langToggle" type="button" class="lang-btn" aria-label="Switch Language Japanese or English">
+          <span id="lblJa" class="lang-active">日本語</span>
+          <span style="opacity:0.3;">/</span>
+          <span id="lblEn" class="lang-dim">EN</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- QA-Optimized Executive Sales Pitch Deck -->
+    <main class="mt-auto pb-2.5 sm:pb-3">
+      <div id="storyStage" class="story-stage">
+        <div class="flex flex-wrap items-center gap-3 mb-1">
+          <span id="planeTag" class="mono text-[10.5px] tracking-[0.18em]" style="color: var(--gold);">独立次元 01 // THE FOUNDER &amp; THE ENGINE</span>
+          <span id="planePillar" class="mono text-[10px] tracking-[0.12em]" style="color: var(--ice);">単一製品ではなく「事業を生み出し続ける母体」への投資</span>
+        </div>
+
+        <h1 id="planeTitle" class="mincho text-xl sm:text-3xl lg:text-[32px] leading-[1.22] mb-1" style="text-shadow: 0 10px 28px rgba(0,0,0,0.92);">
+          単一製品に賭けるな。あらゆる産業へ派生する「構築中枢」に賭けろ。
+        </h1>
+
+        <p id="planeLead" class="text-xs sm:text-[13px] leading-[1.6] max-w-4xl" style="color: var(--muted); text-shadow: 0 2px 14px rgba(0,0,0,0.92);">
+          あなたが目にしているのは1つのアプリではない。日本の職人気質と冷徹な検証規律を核に、ソフトウェア・物理ハード・生命科学・防衛物流・暗号数理までを同一規格で突破し、巨大複合企業（モノリス）へと複利成長する創業者カズの頭脳そのものだ。
+        </p>
+
+        <div id="offshootGrid" class="offshoot-grid"></div>
+      </div>
+    </main>
+
+    <!-- Footer Progress & Scroll Speed/Rewind Guidance -->
+    <footer class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pl-8 sm:pl-14">
+      <div class="flex items-center gap-4">
+        <div class="voyage-bar">
+          <div id="voyageFill" class="voyage-fill"></div>
+        </div>
+        <span id="planeCounter" class="mono text-[10px] tracking-[0.16em]" style="color: var(--faint);">01 / 06</span>
+      </div>
+
+      <div class="scroll-cue">
+        <span class="cue-arrow">↕</span>
+        <span id="scrollCueText">自動巡航中 · スクロール ↓ 加速 ／ ↑ 減速・前の次元へ戻る</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =====================================================================
+      // 1. SIX INDEPENDENT WORLDS — EXECUTIVE SALES PITCH FOR KAZZ & THE
+      //    ORGANIZATION, ANCHORED IN ACTIVE CODE + 7 FRONTIER APPLICATIONS
+      //    (Military Tech, Cellular Study, Applied Theoretical Physics,
+      //     Subquantum Math & Hex-Cryptology Layering, Human Emotion Mapping &
+      //     Mental Health, Human Bio-Physiology Optimization, Self-Iterating AI)
+      // =====================================================================
+      const PLANES = [
+        {
+          id: 'gates',
+          kanji: '門',
+          scaleLabel: '01 · TESSERACT',
+          bgHex: 0x03050c,
+          fogDensity: 0.018,
+          duration: 13500,
+          ja: {
+            tag: '独立次元 01 // THE FOUNDER & THE MONOLITH ENGINE',
+            pillar: 'KAZZ · 日本の誠実・自律・完遂 × 自己反復する事業創出機関',
+            title: '単一製品に賭けるな。あらゆる産業へ派生する「構築中枢」に賭けろ。',
+            lead: '99%のスタートアップは1つの思いつきと心中する。俺が築いているのは、すでに稼働中の隔離・検証コードから無数の商用事業を派生させる中枢組織だ。我々を縛る天井はない——変数は初期の「時間と資本」だけだ。',
+            offshoots: [
+              {
+                seed: '現在稼働: Cockpit + SCCH → 派生: 自己反復AIシステム',
+                product: 'Self-Iterating AI Systems: 過去の失敗を隔離環境で自動再生・修正提案し、人間の承認ゲートで進化し続ける自律開発ツール群。',
+                gate: '実績: 26パス記憶照合・並列ワーカー隔離完了 ｜ 商用化: B2B開発基盤ライセンス'
+              },
+              {
+                seed: '現在稼働: 10課題盲検ハーネス → 派生: 法人AI監査・防衛基準',
+                product: 'エンタープライズAI信頼性監査: 感覚的なAI導入を排し、手戻り・時間・コスト・安全境界を定量保証する導入設計パッケージ。',
+                gate: '初期起動: 14日・追加インフラ費 $0 ｜ 商用化: 高単価技術アドバイザリー'
+              },
+              {
+                seed: '現在稼働: BridgeConnector → 派生: ソフト×ハード垂直統合',
+                product: 'OS診断ソフトからインラインFW・専用基板(PCB)までを一気通貫で設計・収益化する、稀有なフルスタック製品化能力の証明。',
+                gate: '90日ゲートで需要と採算を冷徹に実証 → 黒字車線のみを高速拡張'
+              }
+            ]
+          },
+          en: {
+            tag: 'INDEPENDENT WORLD 01 // THE FOUNDER & THE MONOLITH ENGINE',
+            pillar: 'KAZZ · JAPANESE CRAFTSMANSHIP × SELF-COMPOUNDING VENTURE ARCHITECTURE',
+            title: 'Don’t back a single product. Back the mind and machine that builds across industries.',
+            lead: '99% of startups live or die on one narrow bet. Guided by Japanese discipline—honesty, autonomy, and relentless follow-through—we convert live, working verification code into high-margin offshoots across software, silicon, and deep science. Our only variables are time and spin-up capital.',
+            offshoots: [
+              {
+                seed: 'ACTIVE: COCKPIT + SCCH → SELF-ITERATING AI TOOLS',
+                product: 'Self-Iterating AI Harnesses: Replays prior failures in isolated sandboxes, proposes verified diffs, and compounds engineering velocity under human sign-off.',
+                gate: 'Proven: 26 graph-sync passes & worker isolation | Revenue: Dev-infra licensing'
+              },
+              {
+                seed: 'ACTIVE: BLIND EVAL ENGINE → ENTERPRISE & CRITICAL QA',
+                product: 'Quantitative AI Reliability Auditing: Replaces AI guesswork with hard metrics on failure rates, human minutes, and cost per accepted output.',
+                gate: 'Spin-up: 14 days, $0 extra infra | Revenue: High-margin B2B deployment audits'
+              },
+              {
+                seed: 'ACTIVE: BRIDGECONNECTOR → SW + HW VERTICAL PROOF',
+                product: 'Full-Stack Commercialization: Proves we cross seamlessly from OS diagnostics ($39 download) down to inline firmware and custom PCB manufacturing.',
+                gate: '90-day gates validate real unit margin before scaling capital'
+              }
+            ]
+          }
+        },
+        {
+          id: 'cosmos',
+          kanji: '宙',
+          scaleLabel: '02 · COSMOS',
+          bgHex: 0x010206,
+          fogDensity: 0.008,
+          duration: 14500,
+          ja: {
+            tag: '独立次元 02 // APPLIED THEORETICAL PHYSICS & MILITARY / DEFENSE TECH',
+            pillar: 'Linux KVM隔離ラボと合成台帳から派生する、応用理論物理・防衛戦術インフラ',
+            title: '応用理論物理から防衛ロジスティクスまで、極限環境の信頼性を商品化する。',
+            lead: '事象の地平線を射程に収める。手元のLinux KVM仮想化境界と通信断絶耐性ログは、そのまま防衛・戦術インフラ（非戦闘兵站・指揮統制の耐障害化）および応用理論物理シミュレーション基盤へと直結する。',
+            offshoots: [
+              {
+                seed: '既存核: 合成台帳・重複排除 → 防衛・戦術技術 (Military Tech)',
+                product: '通信途絶・電子妨害下での戦術兵站＆指揮同期基盤: 電波が断たれた複数部隊間で物資・状況の重複誤認を防ぎ、復帰時に無矛盾統合する防衛グレードソフト。',
+                gate: '非戦闘ロジスティクス・緊急即応から即時参入可能 ｜ 高単価デュアルユース市場'
+              },
+              {
+                seed: '既存核: Linux KVM決定論スナップショット → 防衛サイバー隔離',
+                product: 'エアギャップ級・使い捨て戦術VM基盤: 未知の挙動や障害発生時に数秒で検証済みスナップショットへ完全復旧する現場指揮・検証アプライアンス。',
+                gate: '所有ラボ環境で実証開始 ｜ 官公庁・重要インフラ・防衛請負への技術供与'
+              },
+              {
+                seed: '既存核: 再現性ハーネス → 応用理論物理 (Applied Physics)',
+                product: 'マルチスケール物理シミュレーション検証エンジン: 流体・軌道・電磁境界条件の数値崩壊を自動検知し、計算資源の浪費を止める研究機関向け基盤。',
+                gate: '既存の境界テスト設計を直適用 ｜ 航空宇宙・エネルギー研究開発市場'
+              }
+            ]
+          },
+          en: {
+            tag: 'INDEPENDENT WORLD 02 // APPLIED THEORETICAL PHYSICS & MILITARY TECH',
+            pillar: 'SPINNING OUR KVM ISOLATION & FAULT-TOLERANT LEDGERS INTO DEFENSE & PHYSICS SYSTEMS',
+            title: 'Mission-critical resilience for defense logistics and applied theoretical physics.',
+            lead: 'Deep-space rigor starts on bare metal today. Our deterministic Linux KVM snapshot lab and partial-connectivity state ledgers translate directly into high-value dual-use defense technology and applied physics simulation harnesses.',
+            offshoots: [
+              {
+                seed: 'NOW: FAULT-TOLERANT LEDGER → MILITARY & TACTICAL TECH',
+                product: 'Denied-Comms Tactical Logistics & C2 Sync: Prevents duplicate supply allocation and state drift across disconnected field units under degraded comms.',
+                gate: 'Dual-use noncombat logistics & disaster response | High-contract-value vertical'
+              },
+              {
+                seed: 'NOW: LINUX KVM SNAPSHOT LAB → HARDENED CYBER ISOLATION',
+                product: 'Zero-Persistence Tactical Sandbox: Executes untrusted workflows inside disposable virtualized guests with instant deterministic rollback.',
+                gate: 'Built on owned hypervisor hardware | Targets defense contractors & critical infra'
+              },
+              {
+                seed: 'NOW: BOUNDARY VERIFICATION → APPLIED THEORETICAL PHYSICS',
+                product: 'Physics Solver Integrity Harness: Automatically catches boundary-condition divergence and non-physical drift across multi-scale numerical simulations.',
+                gate: 'Ports our regression-gate discipline to aerospace, propulsion & energy R&D'
+              }
+            ]
+          }
+        },
+        {
+          id: 'cells',
+          kanji: '胞',
+          scaleLabel: '03 · MITOSIS',
+          bgHex: 0x021014,
+          fogDensity: 0.022,
+          duration: 15500,
+          ja: {
+            tag: '独立次元 03 // CELLULAR STUDY & HUMAN BIO-PHYSIOLOGY OPTIMIZATION',
+            pillar: '有糸分裂と分化の可視化 × 視覚検証エンジンから派生する細胞研究・人体生理最適化',
+            title: '細胞分裂の精密解析から、人間の生体パフォーマンス最適化までを事業化する。',
+            lead: '親細胞が分裂し赤血球や免疫細胞へ分化する生命の現場。すでに確立した「誤検出の罠を暴く画像検証技術」と「指導現場の継続計測ループ」は、細胞研究（Cellular Study）と人間生理最適化（Bio-Physiology）の商用ツールへ直結する。',
+            offshoots: [
+              {
+                seed: '既存核: E3 視覚検証器 → 細胞研究 (Cellular Study)',
+                product: '顕微鏡タイムラプス誤検出監査ソフト: 細胞分裂・形態分類AIが特定の培養条件で起こす偽陽性(+13件型の罠)を出荷・論文前に自動摘発するラボ用QA。',
+                gate: '72標的×622枚分割検証ロジックを直転用 ｜ バイオ・創薬研究室向けライセンス'
+              },
+              {
+                seed: '既存核: Goal Lab + 指導計測 → 人体生理最適化 (Bio-Physiology)',
+                product: '生体リズム＆競技リカバリ最適化エンジン: 睡眠・心拍変動・反応速度と主観疲労を統合し、オーバートレーニングを防ぐ個別コンディショニング基盤。',
+                gate: '既存の成人コーチング現場で即時検証可能 ｜ アスリート・ハイパフォーマー市場'
+              },
+              {
+                seed: '既存核: 帰属分離ログ → 臨床・バイオマーカー追跡SaaS',
+                product: '被験者自己申告と臨床計測値の厳格分離台帳: 主観ノイズと客観バイオマーカーを混同せず、介入効果を正確に割り出す研究・ヘルスケア基盤。',
+                gate: '38 API検査済みの分離アーキテクチャを85%流用 ｜ 予防医療・ウェルネス法人向け'
+              }
+            ]
+          },
+          en: {
+            tag: 'INDEPENDENT WORLD 03 // CELLULAR STUDY & HUMAN BIO-PHYSIOLOGY',
+            pillar: 'FROM LIVE MITOSIS ASSAYS TO MEASURABLE HUMAN PHYSIOLOGICAL PERFORMANCE',
+            title: 'Commercializing cellular study QA and human bio-physiological optimization.',
+            lead: 'Watch live mitosis cleave and differentiate into specialized erythrocytes and leukocytes. Our split-cohort computer-vision auditing and performance-coaching telemetry spin directly into cellular research software and bio-physiology platforms.',
+            offshoots: [
+              {
+                seed: 'NOW: SPLIT-COHORT CV HARNESS → CELLULAR STUDY QA',
+                product: 'Microscopy Assay False-Positive Guard: Audits automated cell-division and lineage classifiers across imaging batches so lab artifacts never masquerade as discovery.',
+                gate: 'Direct port of our 72-target / 622-frame CV audit | Targets biotech & wet labs'
+              },
+              {
+                seed: 'NOW: PERFORMANCE TELEMETRY → BIO-PHYSIOLOGY OPTIMIZATION',
+                product: 'Closed-Loop Human Readiness & Recovery Engine: Correlates sleep, HRV, motor latency, and workload into verifiable physiological protocolos.',
+                gate: 'Immediate pilot access with adult performance coaches | High-retention consumer/pro tier'
+              },
+              {
+                seed: 'NOW: GOAL LAB SEPARATION → BIOMARKER TRIAL LEDGER',
+                product: 'Subjective-vs-Objective Clinical Log: Keeps patient-reported symptoms structurally separate from clinician & sensor readouts through export.',
+                gate: 'Reuses 85% of verified 38-API-check core | Targets longevity & clinical clinics'
+              }
+            ]
+          }
+        },
+        {
+          id: 'brain',
+          kanji: '脳',
+          scaleLabel: '04 · BRAIN ATLAS',
+          bgHex: 0x040714,
+          fogDensity: 0.015,
+          duration: 16000,
+          ja: {
+            tag: '独立次元 04 // HUMAN EMOTION MAPPING, MENTAL HEALTH & SELF-ITERATING CORTEX',
+            pillar: '立体脳アトラス × 本人主権の感情・思考グラフが拓く次世代メンタルヘルスと自律AI',
+            title: '人間の感情・思考回路を本人主権で地図化し、メンタルヘルスと自己進化AIを革新する。',
+            lead: '前頭前野・海馬・視覚野・小脳が連動する生きた脳。現在設計している「ブラックボックス採点を排した本人編集型の感情・思考マッピング」と「Cockpit/SCCH制御網」は、心理ケアと自己反復AIの2大市場を同時に切り拓く。',
+            offshoots: [
+              {
+                seed: '既存核: 感情・思考グラフ設計 → メンタルヘルス・心理応用',
+                product: '本人主権の感情マッピング＆認知整理ツール: 勝手なAI診断ではなく、本人が感情・選択肢・結果を視覚グラフ化し修正・削除でき、臨床家と安全に共有できる心理支援基盤。',
+                gate: '倫理的かつ即実装可能（隠れた心理スコアリング一切なし）｜ カウンセリング・EAP市場'
+              },
+              {
+                seed: '既存核: Cockpit + SCCH → 自己反復AI (Self-Iterating AI)',
+                product: '自律進化型エンジニアリング管制塔: 並列AIが失敗ログを自動で回帰テストへ変換し、最新コード地図と照合しながら自ら精度を高める開発OS。',
+                gate: '並列隔離＋26パス照合完了済 ｜ 全ソフトウェア企業の生産性を根底から変える高収益軸'
+              },
+              {
+                seed: '既存核: Intent-Read 明確化回路 → 認知負荷軽減アシスタント',
+                product: '先回り確認型エグゼクティブ副操縦士: 曖昧な指示のまま暴走せず、実行前に最小限の確認質問と情報流出プレビューを返す高信頼パーソナルAI。',
+                gate: '経営者・医師・法曹など「1回の誤動作も許されない」プロフェッショナル層へ直販'
+              }
+            ]
+          },
+          en: {
+            tag: 'INDEPENDENT WORLD 04 // EMOTION MAPPING, MENTAL HEALTH & SELF-ITERATING AI',
+            pillar: 'USER-SOVEREIGN PSYCHOLOGICAL MAPPING & SELF-EVOLVING NEURAL HARNESSES',
+            title: 'Human-sovereign emotion mapping for mental health and self-iterating AI systems.',
+            lead: 'Inside the mapped bilateral cortex, two massive commercial frontiers converge: transparent, user-owned emotional and cognitive mapping for psychological care, and self-iterating AI harnesses that turn every error into permanent institutional memory.',
+            offshoots: [
+              {
+                seed: 'NOW: FEELING & THOUGHT GRAPHS → MENTAL HEALTH TECH',
+                product: 'User-Sovereign Emotion & Decision Mapper: Opt-in, self-authored emotional and train-of-thought graphs people can edit, delete, or share with therapists—zero opaque AI scoring.',
+                gate: 'High-trust ethical moat | Targets clinical therapy workflows, coaching & corporate wellness'
+              },
+              {
+                seed: 'NOW: COCKPIT + SCCH → SELF-ITERATING AI SYSTEMS',
+                product: 'Autonomous Regression-Learning Dev Suite: Parallel agents convert every bug into a permanent test, sync against live Git graphs, and submit verified patches for human approval.',
+                gate: 'Core isolation & 26-pass sync proven | High-margin recurring B2B software engine'
+              },
+              {
+                seed: 'NOW: INTENT-READ + EGRESS → COGNITIVE COPILOT',
+                product: 'Zero-Surprise Executive Agent: Asks one surgical clarifying prompt before acting and previews every external data transfer in plain language.',
+                gate: 'Built for executives, clinicians & operators where silent AI mistakes are unacceptable'
+              }
+            ]
+          }
+        },
+        {
+          id: 'molecules',
+          kanji: '原',
+          scaleLabel: '05 · ISOMERS',
+          bgHex: 0x060412,
+          fogDensity: 0.017,
+          duration: 16500,
+          ja: {
+            tag: '独立次元 05 // ISOMER PRECISION, SUBQUANTUM MATH & HEX-CRYPTOLOGY LAYERING',
+            pillar: 'C₂₁H₃₀O₂ の結合1つが作用を逆転させる精密科学を、16進暗号階層とハード実装へ昇華する',
+            title: '分子1結合の決定差から、サブ量子数理・16進多層暗号・物理ハードウェアまでを支配する。',
+            lead: '同じ化学式 C₂₁H₃₀O₂ でもピラン環1つの開閉でΔ9-THC（CB1起動）とCBD（非酩酊調整）に分かれるように、1ビット・1結合の幾何学がすべてを決める。この極微の厳密さを、暗号強度監査（Hex-Cryptology Layering）とBridgeConnectorの実機・基板事業へ直結させる。',
+            offshoots: [
+              {
+                seed: '既存核: インストーラ署名・ペアリング保護 → 多層16進暗号監査',
+                product: 'Hex-Cryptology Layering & 脆弱性監査スイート: 16進プロトコル境界・鍵派生・多層暗号ラッピングの微細な構造欠陥を認可環境で検証・強化するセキュリティ基盤。',
+                gate: 'サブ量子・格子数理モデルの応用研究と接続 ｜ 金融・防衛・組込機器の正規監査市場'
+              },
+              {
+                seed: '既存核: BridgeConnector ($39構想) → デバイス境界の即時収益化',
+                product: 'Mac Remote Play 診断・復旧パッケージ＋周辺機器インスペクタ: 無料競合では解決できないペアリング・音声・BT競合を署名済みソフトで即座に解決。',
+                gate: '30日権利・需要審査 → 90日以内に独立顧客での初収益と単体黒字($25/件粗利)を実証'
+              },
+              {
+                seed: '既存核: DualSense FW・有線ベンチ → 専用ハード＆カスタムPCB',
+                product: '物理インライン・ハードウェア＆小ロット追跡基板: コンパイル済みFWから実機ベンチ検証・3D筐体・BOM/認証管理された高粗利フィジカル製品への昇華。',
+                gate: 'ソフト顧客の実需確認後にのみ別予算を投下する「損失限定・上値無限」のハード戦略'
+              }
+            ]
+          },
+          en: {
+            tag: 'INDEPENDENT WORLD 05 // ISOMERS, SUBQUANTUM MATH & HEX-CRYPTOLOGY LAYERING',
+            pillar: 'MOLECULAR-GRADE PRECISION APPLIED TO CRYPTOGRAPHIC LAYERING & SILICON HARDWARE',
+            title: 'Where one bond flips C₂₁H₃₀O₂—and one hex bit secures protocols and custom silicon.',
+            lead: 'In C₂₁H₃₀O₂, closing one pyran ring flips non-intoxicating CBD into CB1-locking Δ9-THC (while shifting C9→C8 yields Δ8). At the atomic level, tiny structural shifts govern everything—powering our expansion into cryptographic protocol hardening and proprietary hardware.',
+            offshoots: [
+              {
+                seed: 'NOW: PAIRING & SIGNING INTEGRITY → HEX-CRYPTOLOGY LAYERING',
+                product: 'Multi-Layer Hex-Cryptology & Subquantum Math Resilience Suite: Authorized defensive stress-testing and multi-layered cryptographic wrapping for device pairing and firmware.',
+                gate: 'Bridges applied discrete/subquantum math into enterprise & embedded security licensing'
+              },
+              {
+                seed: 'NOW: BRIDGECONNECTOR SW ($39) → IMMEDIATE CASHFLOW',
+                product: 'Signed Mac Remote Play Diagnostic & Recovery Suite: Solves controller, USB-audio, and Bluetooth slot failures with clear unit economics ($25 margin at 20m support).',
+                gate: '30-day AGPL/terms clearance + 10 interviews → commercial proof within 90 days'
+              },
+              {
+                seed: 'NOW: INLINE FIRMWARE & BENCH → CUSTOM PCB HARDWARE',
+                product: 'Proprietary Inline Peripherals & Traceable PCB Batches: Advances from compiled firmware and 3D housings to high-margin physical hardware once software pull is proven.',
+                gate: 'Zero unvalidated inventory risk—hardware capital unlocks strictly on customer demand'
+              }
+            ]
+          }
+        },
+        {
+          id: 'civilization',
+          kanji: '道',
+          scaleLabel: '06 · HIGHWAYS',
+          bgHex: 0x03060f,
+          fogDensity: 0.011,
+          duration: 17500,
+          ja: {
+            tag: '独立次元 06 // THE EXECUTIVE PITCH: ESCAPING HUMANITY’S LOOPS INTO THE MONOLITH',
+            pillar: '人類の80%が陥る惰性ループを尻目に、高速接続と「自在なオフランプ」で摩天楼と空へ駆け上がる',
+            title: '世の中が同じランプを周回している間に、俺たちは産業を貫く「高速本線」を所有する。',
+            lead: 'サピエンスの焚き火から城塞、摩天楼、そして空へ。だが現代人の行動の43%は無意識の習慣（USC）、世界労働者の80%は非熱意で年10兆ドルの損失（Gallup 2026）、米ドライバーは年49時間・総額858億ドルを渋滞で失っている（INRIX 2025）。降りてはすぐ戻る赤の周回ランプから抜け出し、走らせるほど速く安くなる「複利の事業本線」と「いつでも自在に切れるオフランプ（出口・転換）」に今すぐ乗れ。',
+            offshoots: [
+              {
+                seed: '投資価値 01 // 走るほど強くなる複利インフラ',
+                product: '単発屋ではない。1つ目の事業で鍛えたAI隔離・記憶照合・法務審査・決済導線がそのまま2つ目・3つ目の起動時間とコストを劇的に圧縮する。',
+                gate: '結果: 他社が1年かける検証を数週間で回し、勝てる車線だけに資本を集中できる'
+              },
+              {
+                seed: '投資価値 02 // 自在なオフランプによるダウンサイド制御',
+                product: '30・60・90日ゲートで数字が出なければ未練なくオフランプを降りて次案へ転換。手厚い支援が必要なら有償オンボーディング枠として即座に別収益化。',
+                gate: '結果: 致命的な赤字ループ(-$38コホート罠)を事前に回避し、資金効率を最大化'
+              },
+              {
+                seed: '投資価値 03 // KAZZという「創業者×構造体」への参画',
+                product: 'ソフトウェア企業、ハード製造、防衛・バイオ研究基盤、業界標準機関——入り口は90日の実証だが、その先は世代を超えるモノリスへ直結している。',
+                gate: '今求めるのは空想への盲信ではない。月曜日から走るこの本線への早期合流だ'
+              }
+            ]
+          },
+          en: {
+            tag: 'INDEPENDENT WORLD 06 // THE EXECUTIVE PITCH: OWN THE EXPRESSWAY & THE OFF-RAMPS',
+            pillar: 'BREAKING THE 43% HABIT / 80% DISENGAGEMENT / $85.8B GRIDLOCK LOOP TO BUILD A MONOLITH',
+            title: 'While the world circles the same off-ramp loop, we’re building the expressway to the skies.',
+            lead: 'From early Homo sapiens campfires and stone castles to skyscrapers and the skies—yet 43% of daily human actions are unconscious habit (USC), 80% of global workers coast disengaged ($10T loss, Gallup 2026), and US drivers lose 49 hrs/yr in $85.8B gridlock (INRIX 2025). Most founders and teams exit an off-ramp just to merge right back into the same loop. Backing Kazz means backing a compounding mainline that connects ventures faster over time—with sovereign off-ramps whenever we choose.',
+            offshoots: [
+              {
+                seed: 'WHY BACK US 01 // COMPOUNDING EXECUTION MOAT',
+                product: 'Every venture permanently upgrades our shared harnesses—cutting spin-up time and capital cost on each new frontier from consumer software to defense & bio.',
+                gate: 'Advantage: We test in weeks what traditional teams burn a year and millions to learn'
+              },
+              {
+                seed: 'WHY BACK US 02 // BUILT-IN SOVEREIGN OFF-RAMPS',
+                product: 'Hard 30/60/90-day gates protect downside: self-serve downloads, productized concierge tiers, hardware spin-outs, or clean zero-ego pivots when data says stop.',
+                gate: 'Advantage: Eliminates sunk-cost loops and preserves capital for breakout winners'
+              },
+              {
+                seed: 'WHY BACK US 03 // GROUND-FLOOR MONOLITH OPTIONALITY',
+                product: 'Disciplined 12-month operating engine today; uncapped optionality across software, proprietary hardware, applied science, and standards tomorrow.',
+                gate: 'The highway is already under construction—step aboard before the next gate clears'
+              }
+            ]
+          }
+        }
+      ];
+
+      // =====================================================================
+      // 2. MODERN MELODIC TRAP-SOUL AUDIO ENGINE (Don Toliver / XXXTentacion feel)
+      // =====================================================================
+      const BPM = 136;
+      const STEP_SEC = 60 / BPM / 4;
+      const TOTAL_STEPS = 16 * 16;
+
+      const MODERN_CHORDS = [
+        { sub: 46.25, subSlide: 46.25, keys: [185.00, 220.00, 277.18, 329.63, 415.30], formant: 739.99 },
+        { sub: 36.71, subSlide: 73.42, keys: [146.83, 220.00, 277.18, 329.63, 369.99], formant: 659.25 },
+        { sub: 61.74, subSlide: 55.00, keys: [123.47, 185.00, 220.00, 277.18, 329.63], formant: 587.33 },
+        { sub: 69.30, subSlide: 46.25, keys: [138.59, 196.00, 246.94, 293.66, 329.63], formant: 554.37 }
+      ];
+
+      let audioCtx = null, masterGain = null, padBus = null, drumBus = null, reverbSend = null;
+      let audioRunning = false, schedulerTimer = null, nextStepTime = 0, currentStep = 0, bassPulse = 0;
+
+      function buildLushHallIR(ctx, seconds, decay) {
+        const rate = ctx.sampleRate, len = Math.floor(rate * seconds);
+        const buf = ctx.createBuffer(2, len, rate);
+        for (let c = 0; c < 2; c++) {
+          const d = buf.getChannelData(c);
+          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay) * 0.6;
+        }
+        return buf;
+      }
+
+      function makeSoftClipCurve() {
+        const n = 256, curve = new Float32Array(n);
+        for (let i = 0; i < n; i++) curve[i] = Math.tanh(((i * 2) / n - 1) * 1.85);
+        return curve;
+      }
+
+      function initModernAudio() {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return false;
+        audioCtx = new AC();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.0001;
+
+        const comp = audioCtx.createDynamicsCompressor();
+        comp.threshold.value = -16; comp.ratio.value = 3.2; comp.attack.value = 0.012; comp.release.value = 0.22;
+        comp.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+
+        drumBus = audioCtx.createGain(); drumBus.gain.value = 0.86; drumBus.connect(comp);
+        padBus = audioCtx.createGain(); padBus.gain.value = 0.72; padBus.connect(comp);
+
+        const conv = audioCtx.createConvolver();
+        conv.buffer = buildLushHallIR(audioCtx, 3.8, 2.5);
+        const revLP = audioCtx.createBiquadFilter();
+        revLP.type = 'lowpass'; revLP.frequency.value = 2150;
+
+        const stereoDelay = audioCtx.createDelay(1.5);
+        stereoDelay.delayTime.value = (60 / BPM) * 0.75;
+        const fb = audioCtx.createGain(); fb.gain.value = 0.32;
+        const dLP = audioCtx.createBiquadFilter(); dLP.type = 'lowpass'; dLP.frequency.value = 1650;
+
+        reverbSend = audioCtx.createGain(); reverbSend.gain.value = 0.56;
+        reverbSend.connect(conv); conv.connect(revLP); revLP.connect(comp);
+        reverbSend.connect(stereoDelay); stereoDelay.connect(dLP); dLP.connect(fb); fb.connect(stereoDelay); dLP.connect(conv);
+        return true;
+      }
+
+      function triggerAnalogSynthPad(time, freqs, durSec, isHook) {
+        const lp = audioCtx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(340, time);
+        lp.frequency.exponentialRampToValueAtTime(isHook ? 1250 : 780, time + durSec * 0.48);
+        lp.frequency.exponentialRampToValueAtTime(380, time + durSec);
+        lp.Q.value = 1.4;
+
+        const env = audioCtx.createGain();
+        env.gain.setValueAtTime(0.0001, time);
+        env.gain.linearRampToValueAtTime(isHook ? 0.055 : 0.038, time + 0.45);
+        env.gain.setValueAtTime(isHook ? 0.05 : 0.034, time + durSec * 0.65);
+        env.gain.exponentialRampToValueAtTime(0.0001, time + durSec + 0.3);
+
+        lp.connect(env); env.connect(padBus); env.connect(reverbSend);
+        freqs.forEach((f, idx) => {
+          [-9, 9].forEach(cents => {
+            const osc = audioCtx.createOscillator();
+            osc.type = idx % 2 === 0 ? 'sawtooth' : 'triangle';
+            osc.frequency.setValueAtTime(f, time);
+            osc.detune.setValueAtTime(cents, time);
+            osc.connect(lp);
+            osc.start(time); osc.stop(time + durSec + 0.35);
+          });
+        });
+      }
+
+      function triggerFeltKey(time, freq, vel) {
+        const osc = audioCtx.createOscillator(), subOsc = audioCtx.createOscillator();
+        const lfo = audioCtx.createOscillator(), lfoGain = audioCtx.createGain();
+        const lp = audioCtx.createBiquadFilter(), g = audioCtx.createGain();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(freq, time);
+        subOsc.type = 'triangle'; subOsc.frequency.setValueAtTime(freq, time);
+        lfo.frequency.value = 3.2; lfoGain.gain.value = 4.5;
+        lfo.connect(lfoGain); lfoGain.connect(osc.detune); lfoGain.connect(subOsc.detune);
+
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(920, time);
+        lp.frequency.exponentialRampToValueAtTime(360, time + 1.4);
+
+        g.gain.setValueAtTime(0.0001, time);
+        g.gain.linearRampToValueAtTime(vel, time + 0.024);
+        g.gain.exponentialRampToValueAtTime(0.0001, time + 1.85);
+
+        const triMix = audioCtx.createGain(); triMix.gain.value = 0.28;
+        osc.connect(lp); subOsc.connect(triMix); triMix.connect(lp);
+        lp.connect(g); g.connect(padBus); g.connect(reverbSend);
+
+        lfo.start(time); osc.start(time); subOsc.start(time);
+        lfo.stop(time + 1.9); osc.stop(time + 1.9); subOsc.stop(time + 1.9);
+      }
+
+      function triggerVocalFormant(time, fStart, fEnd, durSec) {
+        const src = audioCtx.createOscillator();
+        src.type = 'sawtooth';
+        src.frequency.setValueAtTime(fStart, time);
+        src.frequency.exponentialRampToValueAtTime(fEnd, time + durSec * 0.35);
+        const f1 = audioCtx.createBiquadFilter(); f1.type = 'bandpass'; f1.frequency.value = 430; f1.Q.value = 4.2;
+        const f2 = audioCtx.createBiquadFilter(); f2.type = 'bandpass'; f2.frequency.value = 1080; f2.Q.value = 5.0;
+        const g = audioCtx.createGain();
+        g.gain.setValueAtTime(0.0001, time);
+        g.gain.linearRampToValueAtTime(0.055, time + 0.26);
+        g.gain.exponentialRampToValueAtTime(0.0001, time + durSec + 0.5);
+        src.connect(f1); src.connect(f2); f1.connect(g); f2.connect(g); g.connect(reverbSend);
+        src.start(time); src.stop(time + durSec + 0.55);
+      }
+
+      function trigger808(time, freq, glideFreq, durSec) {
+        const osc = audioCtx.createOscillator(), shaper = audioCtx.createWaveShaper();
+        const lp = audioCtx.createBiquadFilter(), g = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq * 2.1, time);
+        osc.frequency.exponentialRampToValueAtTime(freq, time + 0.048);
+        if (glideFreq && glideFreq !== freq) {
+          osc.frequency.setValueAtTime(freq, time + durSec * 0.62);
+          osc.frequency.exponentialRampToValueAtTime(glideFreq, time + durSec * 0.92);
+        }
+        shaper.curve = makeSoftClipCurve();
+        lp.type = 'lowpass'; lp.frequency.value = 195;
+        g.gain.setValueAtTime(0.0001, time);
+        g.gain.linearRampToValueAtTime(0.26, time + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, time + durSec);
+        osc.connect(shaper); shaper.connect(lp); lp.connect(g); g.connect(drumBus);
+        osc.start(time); osc.stop(time + durSec + 0.05);
+      }
+
+      function triggerModernKick(time) {
+        const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(132, time);
+        osc.frequency.exponentialRampToValueAtTime(42, time + 0.09);
+        g.gain.setValueAtTime(0.0001, time);
+        g.gain.linearRampToValueAtTime(0.30, time + 0.004);
+        g.gain.exponentialRampToValueAtTime(0.0001, time + 0.24);
+        osc.connect(g); g.connect(drumBus);
+        osc.start(time); osc.stop(time + 0.26);
+      }
+
+      function triggerTrapRimSnare(time) {
+        const len = Math.floor(audioCtx.sampleRate * 0.09);
+        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
+        const noise = audioCtx.createBufferSource(); noise.buffer = buf;
+        const bp = audioCtx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2200; bp.Q.value = 1.3;
+        const body = audioCtx.createOscillator(); body.type = 'triangle';
+        body.frequency.setValueAtTime(290, time); body.frequency.exponentialRampToValueAtTime(145, time + 0.045);
+        const g = audioCtx.createGain(); g.gain.setValueAtTime(0.16, time); g.gain.exponentialRampToValueAtTime(0.0001, time + 0.11);
+        noise.connect(bp); bp.connect(g); body.connect(g); g.connect(drumBus); g.connect(reverbSend);
+        noise.start(time); body.start(time); body.stop(time + 0.08);
+      }
+
+      function triggerCrispHat(time, gainVal, open) {
+        const dur = open ? 0.14 : 0.032, len = Math.floor(audioCtx.sampleRate * dur);
+        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * (open ? 0.45 : 0.22)));
+        const src = audioCtx.createBufferSource(); src.buffer = buf;
+        const hp = audioCtx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 7600;
+        const g = audioCtx.createGain(); g.gain.value = gainVal;
+        src.connect(hp); hp.connect(g); g.connect(drumBus);
+        src.start(time);
+      }
+
+      function scheduleModernStep(stepIdx, time) {
+        const bar = Math.floor(stepIdx / 16), step = stepIdx % 16;
+        const isHook = bar >= 8, isBreak = bar === 15;
+        const chord = MODERN_CHORDS[bar % 4];
+
+        if (step === 0) {
+          const delayMs = Math.max(0, (time - audioCtx.currentTime) * 1000);
+          setTimeout(() => { if (audioRunning) bassPulse = isHook ? 1.0 : 0.65; }, delayMs);
+          triggerAnalogSynthPad(time, chord.keys, STEP_SEC * 16, isHook);
+          triggerFeltKey(time, chord.keys[0], 0.085);
+          triggerFeltKey(time, chord.keys[2], 0.068);
+          triggerFeltKey(time, chord.keys[4], 0.058);
+        } else if (step === 6 && !isBreak) triggerFeltKey(time, chord.keys[3], 0.052);
+        else if (step === 11 && !isBreak) triggerFeltKey(time, chord.keys[4], 0.048);
+
+        if (isHook && step === 2) triggerVocalFormant(time, chord.formant * 0.75, chord.formant, STEP_SEC * 10);
+
+        if (bar >= 2) {
+          if (step === 0) {
+            trigger808(time, chord.sub, isHook ? chord.subSlide : chord.sub, STEP_SEC * 9.5);
+            triggerModernKick(time);
+          } else if (step === 10 && !isBreak) {
+            trigger808(time, chord.sub, chord.subSlide, STEP_SEC * 5.5);
+            if (isHook) triggerModernKick(time);
+          } else if (step === 14 && isHook && bar % 2 === 1 && !isBreak) triggerModernKick(time);
+
+          if (step === 8 && !isBreak) triggerTrapRimSnare(time);
+          if (!isBreak) {
+            if (step % 2 === 0) triggerCrispHat(time, step === 4 || step === 12 ? 0.055 : 0.038, step === 14 && isHook);
+            if (isHook && (step === 6 || step === 7)) triggerCrispHat(time + STEP_SEC * 0.5, 0.028, false);
+          }
+        }
+      }
+
+      function schedulerTick() {
+        if (!audioRunning || !audioCtx) return;
+        while (nextStepTime < audioCtx.currentTime + 0.14) {
+          scheduleModernStep(currentStep, nextStepTime);
+          nextStepTime += STEP_SEC;
+          currentStep = (currentStep + 1) % TOTAL_STEPS;
+        }
+      }
+
+      function setVolume(val0to100) {
+        const norm = Math.max(0, Math.min(1, val0to100 / 100));
+        document.getElementById('volWave1').setAttribute('opacity', norm > 0.05 ? '0.95' : '0.28');
+        document.getElementById('volWave2').setAttribute('opacity', norm > 0.45 ? '0.95' : '0.15');
+        if (norm > 0.01) {
+          if (!audioCtx && !initModernAudio()) return;
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          if (!audioRunning) {
+            audioRunning = true; currentStep = 0; nextStepTime = audioCtx.currentTime + 0.05;
+            schedulerTimer = setInterval(schedulerTick, 30);
+          }
+          masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+          masterGain.gain.setTargetAtTime(norm * 0.94, audioCtx.currentTime, 0.08);
+        } else if (audioRunning) {
+          audioRunning = false;
+          if (schedulerTimer) { clearInterval(schedulerTimer); schedulerTimer = null; }
+          if (audioCtx && masterGain) {
+            masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+            masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.08);
+          }
+        }
+      }
+
+      // =====================================================================
+      // 3. SIX INDEPENDENT THREE.JS WORLDS (QA-OPTIMIZED UPPER-ATRIUM FRAMING)
+      // =====================================================================
+      const host = document.getElementById('planeCanvas');
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x03050c, 0.018);
+
+      const camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.1, 260);
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setClearColor(0x03050c, 1);
+      host.appendChild(renderer.domElement);
+
+      const uTime = { value: 0 };
+
+      function makeOpticalGlowTex(innerRGBA, midRGBA) {
+        const c = document.createElement('canvas'); c.width = 128; c.height = 128;
+        const ctx = c.getContext('2d');
+        const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+        g.addColorStop(0.0, '#FFFFFF');
+        g.addColorStop(0.18, innerRGBA);
+        g.addColorStop(0.48, midRGBA);
+        g.addColorStop(1.0, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, 128, 128);
+        const t = new THREE.CanvasTexture(c); t.needsUpdate = true;
+        return t;
+      }
+      const goldFlare  = makeOpticalGlowTex('rgba(255,225,170,0.95)', 'rgba(244,162,97,0.22)');
+      const iceFlare   = makeOpticalGlowTex('rgba(210,246,255,0.95)', 'rgba(94,210,240,0.22)');
+      const greenFlare = makeOpticalGlowTex('rgba(190,255,220,0.95)', 'rgba(74,222,128,0.22)');
+      const redFlare   = makeOpticalGlowTex('rgba(255,190,200,0.95)', 'rgba(251,113,133,0.26)');
+
+      function makeKCrestTex() {
+        const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+        const ctx = c.getContext('2d'); ctx.translate(256, 256);
+        ctx.strokeStyle = 'rgba(244, 162, 97, 0.46)'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(0, 0, 224, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = 'rgba(144, 224, 239, 0.36)'; ctx.lineWidth = 1.0;
+        ctx.beginPath(); ctx.arc(0, 0, 202, 0, Math.PI * 2); ctx.stroke();
+        for (let t = 0; t < 72; t++) {
+          const a = (t / 72) * Math.PI * 2, rIn = t % 6 === 0 ? 208 : 216;
+          ctx.strokeStyle = t % 6 === 0 ? 'rgba(248,196,113,0.78)' : 'rgba(255,255,255,0.22)';
+          ctx.lineWidth = 1.1; ctx.beginPath();
+          ctx.moveTo(Math.cos(a) * rIn, Math.sin(a) * rIn); ctx.lineTo(Math.cos(a) * 222, Math.sin(a) * 222); ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.moveTo(0, -134); ctx.lineTo(108, -88); ctx.lineTo(108, 16);
+        ctx.bezierCurveTo(108, 90, 54, 138, 0, 158); ctx.bezierCurveTo(-54, 138, -108, 90, -108, 16);
+        ctx.lineTo(-108, -88); ctx.closePath();
+        const sg = ctx.createLinearGradient(0, -135, 0, 160);
+        sg.addColorStop(0, 'rgba(10, 18, 34, 0.90)'); sg.addColorStop(1, 'rgba(3, 6, 13, 0.95)');
+        ctx.fillStyle = sg; ctx.fill(); ctx.strokeStyle = '#F4A261'; ctx.lineWidth = 3.5; ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-44, -64); ctx.lineTo(-13, -64); ctx.lineTo(-13, -9); ctx.lineTo(34, -64); ctx.lineTo(70, -64);
+        ctx.lineTo(15, -2); ctx.lineTo(74, 66); ctx.lineTo(36, 66); ctx.lineTo(-13, 6); ctx.lineTo(-13, 66); ctx.lineTo(-44, 66);
+        ctx.closePath(); ctx.fillStyle = '#F8FAFC'; ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(13, 0); ctx.lineTo(74, 66); ctx.lineTo(36, 66); ctx.lineTo(-5, 16); ctx.closePath();
+        ctx.fillStyle = '#F4A261'; ctx.fill();
+        const tex = new THREE.CanvasTexture(c); tex.needsUpdate = true;
+        return tex;
+      }
+      const kCrestTex = makeKCrestTex();
+
+      const worldGroups = [];
+      const spatialPinsData = [];
+
+      function registerPin(planeIdx, x, y, z, jaHead, jaSub, enHead, enSub) {
+        const el = document.createElement('div');
+        el.className = 'spatial-pin';
+        el.innerHTML = `<div class="pin-head"></div><div class="pin-sub"></div>`;
+        document.getElementById('spatialOverlay').appendChild(el);
+        spatialPinsData.push({ planeIdx, pos: new THREE.Vector3(x, y, z), ja: [jaHead, jaSub], en: [enHead, enSub], el });
+      }
+
+      // WORLD 0: INTERSTELLAR TESSERACT ARRIVAL GATES (Elevated Upper-Atrium Crest!)
+      const w0 = new THREE.Group();
+      scene.add(w0);
+      worldGroups.push(w0);
+
+      const w0LeftWing = new THREE.Group(), w0RightWing = new THREE.Group();
+      function buildTesseractGateWing(wing, dir) {
+        const pts = [], cols = [];
+        for (let s = 0; s < 64; s++) {
+          const x = dir * (0.06 + s * 0.12), h = 6.4 - s * 0.035;
+          pts.push(x, -h + 0.8, (s % 5) * 0.1, x, h + 0.8, (s % 5) * 0.1);
+          const fade = Math.max(0.15, 1 - s / 66);
+          cols.push(0.98 * fade, 0.70 * fade, 0.40 * fade, 0.56 * fade, 0.88 * fade, 0.96 * fade);
+          if (s % 4 === 0) {
+            const yT = -3.4 + (s / 64) * 8.4;
+            pts.push(dir * 0.06, yT, 0.02, dir * 6.8, yT, 0.02);
+            cols.push(0.96, 0.66, 0.36, 0.08, 0.18, 0.28);
+          }
+        }
+        const g = new THREE.BufferGeometry();
+        g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+        g.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+        wing.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({
+          vertexColors: true, transparent: true, opacity: 0.74, blending: THREE.AdditiveBlending, depthWrite: false
+        })));
+
+        const halfGeo = new THREE.PlaneGeometry(1.75, 3.5);
+        const uv = halfGeo.attributes.uv;
+        for (let i = 0; i < uv.count; i++) uv.setX(i, dir < 0 ? uv.getX(i) * 0.5 : 0.5 + uv.getX(i) * 0.5);
+        const m = new THREE.Mesh(halfGeo, new THREE.MeshBasicMaterial({ map: kCrestTex, transparent: true, depthWrite: false }));
+        m.position.set(dir * 0.88, 2.15, 0.15);
+        wing.add(m);
+      }
+      buildTesseractGateWing(w0LeftWing, -1);
+      buildTesseractGateWing(w0RightWing, 1);
+      w0.add(w0LeftWing); w0.add(w0RightWing);
+
+      const w0CanyonPts = [], w0CanyonCols = [];
+      for (let i = 0; i < 220; i++) {
+        const side = i % 2 === 0 ? -1 : 1;
+        const x = side * (3.4 + (i % 12) * 0.85), y = -4.0 + ((i * 1.7) % 13.0), z0 = 14 - (i * 0.28);
+        w0CanyonPts.push(x, y, z0, x, y, z0 - 18);
+        w0CanyonCols.push(0.96, 0.65, 0.36, 0.12, 0.28, 0.42);
+      }
+      const w0CanyonGeo = new THREE.BufferGeometry();
+      w0CanyonGeo.setAttribute('position', new THREE.Float32BufferAttribute(w0CanyonPts, 3));
+      w0CanyonGeo.setAttribute('color', new THREE.Float32BufferAttribute(w0CanyonCols, 3));
+      w0.add(new THREE.LineSegments(w0CanyonGeo, new THREE.LineBasicMaterial({
+        vertexColors: true, transparent: true, opacity: 0.32, blending: THREE.AdditiveBlending, depthWrite: false
+      })));
+
+      const w0Flare = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: goldFlare, transparent: true, opacity: 0.78, blending: THREE.AdditiveBlending, depthWrite: false
+      }));
+      w0Flare.scale.set(14.5, 0.55, 1);
+      w0Flare.position.set(0, 2.15, 0.25);
+      w0.add(w0Flare);
+
+      // WORLD 1: DEEP COSMOS, APPLIED PHYSICS & DEFENSE HORIZONS
+      const w1 = new THREE.Group();
+      w1.visible = false;
+      scene.add(w1);
+      worldGroups.push(w1);
+
+      const sGeo = new THREE.BufferGeometry();
+      const sP = new Float32Array(3200 * 3), sC = new Float32Array(3200 * 3), sM = new Float32Array(3200);
+      const pal = [[0.82, 0.90, 1.0], [1.0, 0.98, 0.95], [1.0, 0.84, 0.62], [0.64, 0.88, 1.0]];
+      for (let i = 0; i < 3200; i++) {
+        const r = 6 + Math.random() * 85, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
+        sP[i * 3] = r * Math.sin(ph) * Math.cos(th);
+        sP[i * 3 + 1] = r * Math.cos(ph);
+        sP[i * 3 + 2] = -8 - Math.random() * 95;
+        const c = pal[i % 4];
+        sC[i * 3] = c[0]; sC[i * 3 + 1] = c[1]; sC[i * 3 + 2] = c[2];
+        sM[i] = Math.pow(Math.random(), 2.3);
+      }
+      sGeo.setAttribute('position', new THREE.BufferAttribute(sP, 3));
+      sGeo.setAttribute('aCol', new THREE.BufferAttribute(sC, 3));
+      sGeo.setAttribute('aMag', new THREE.BufferAttribute(sM, 1));
+      w1.add(new THREE.Points(sGeo, new THREE.ShaderMaterial({
+        uniforms: { uTime }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+        vertexShader: `
+          attribute vec3 aCol; attribute float aMag; uniform float uTime; varying vec3 vC; varying float vA;
+          void main() {
+            vC = aCol; vA = (0.35 + 0.65 * aMag) * (0.72 + 0.28 * sin(uTime * 1.8 + position.x));
+            vec4 mv = modelViewMatrix * vec4(position, 1.0);
+            gl_PointSize = clamp((7.0 + 24.0 * aMag) / max(1.0, -mv.z * 0.28), 1.2, 8.0);
+            gl_Position = projectionMatrix * mv;
+          }
+        `,
+        fragmentShader: `
+          varying vec3 vC; varying float vA;
+          void main() {
+            float d = length(gl_PointCoord - vec2(0.5)); if (d > 0.5) discard;
+            gl_FragColor = vec4(vC, exp(-d * d * 24.0) * vA);
+          }
+        `
+      })));
+
+      const gargGroup = new THREE.Group();
+      gargGroup.position.set(4.6, 3.2, -26);
+      gargGroup.add(new THREE.Mesh(new THREE.SphereGeometry(2.3, 48, 48), new THREE.MeshBasicMaterial({ color: 0x000000 })));
+      const accMat = new THREE.ShaderMaterial({
+        uniforms: { uTime }, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+        vertexShader: `varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+        fragmentShader: `
+          uniform float uTime; varying vec2 vP;
+          void main() {
+            float r = length(vP); if (r < 2.32 || r > 9.2) discard;
+            float a = atan(vP.y, vP.x);
+            float sw = sin(r * 13.0 - uTime * 2.4 + sin(a * 3.0 + r * 2.0)) * 0.5 + 0.5;
+            float ph = exp(-(r - 2.36) * 3.4);
+            float fall = smoothstep(9.2, 2.6, r) * smoothstep(2.32, 2.55, r);
+            float dop = 0.72 + 0.44 * cos(a + 2.4);
+            vec3 col = mix(vec3(0.55,0.18,0.08), vec3(0.96,0.62,0.26), sw);
+            col = mix(col, vec3(1.0,0.96,0.88), clamp(ph * 1.2, 0.0, 1.0));
+            gl_FragColor = vec4(col, clamp(fall * (0.28 + sw * 0.48 + ph * 0.85) * dop, 0.0, 0.96));
+          }
+        `
+      });
+      const d1 = new THREE.Mesh(new THREE.PlaneGeometry(19, 19), accMat); d1.rotation.set(Math.PI * 0.43, -0.18, 0);
+      const d2 = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), accMat); d2.rotation.set(Math.PI * 0.05, 0, 0.14);
+      gargGroup.add(d1); gargGroup.add(d2);
+      w1.add(gargGroup);
+
+      const CONSTS = [
+        { pts: [[-7.2, 5.4, -18], [-5.4, 4.2, -19], [-5.9, 2.8, -20], [-5.4, 2.7, -20], [-4.9, 2.6, -20], [-6.4, 1.1, -21], [-4.3, 1.3, -21]], pin: [-5.4, 5.9, -18, 'DEFENSE & TACTICAL // 防衛技術派生', '通信断絶下の戦術兵站・KVM隔離復旧', 'MILITARY & TACTICAL TECH', 'Denied-comms logistics & KVM sandboxes'] },
+        { pts: [[-2.4, 6.0, -22], [-0.9, 4.9, -22], [0.2, 5.7, -23], [1.4, 4.6, -23], [2.8, 5.9, -23]], pin: [0.2, 6.5, -22, 'APPLIED PHYSICS // 応用理論物理', '数値崩壊を防ぐマルチスケール検証網', 'APPLIED THEORETICAL PHYSICS', 'Boundary-verified simulation harnesses'] }
+      ];
+      CONSTS.forEach(c => {
+        const vs = c.pts.map(p => new THREE.Vector3(...p));
+        w1.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(vs), new THREE.LineBasicMaterial({ color: 0x90e0ef, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending })));
+        vs.forEach((v, idx) => {
+          const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: idx % 2 === 0 ? iceFlare : goldFlare, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+          sp.scale.setScalar(idx === 0 ? 0.9 : 0.55); sp.position.copy(v); w1.add(sp);
+        });
+        registerPin(1, ...c.pin);
+      });
+
+      // WORLD 2: LIVE CELLULAR MITOSIS, CELLULAR STUDY & BIO-PHYSIOLOGY
+      const w2 = new THREE.Group();
+      w2.visible = false;
+      scene.add(w2);
+      worldGroups.push(w2);
+
+      const bioDustGeo = new THREE.BufferGeometry();
+      const bdP = new Float32Array(380 * 3);
+      for (let i = 0; i < 380; i++) {
+        bdP[i * 3] = (Math.random() - 0.5) * 26;
+        bdP[i * 3 + 1] = (Math.random() - 0.2) * 15;
+        bdP[i * 3 + 2] = 3 - Math.random() * 26;
+      }
+      bioDustGeo.setAttribute('position', new THREE.BufferAttribute(bdP, 3));
+      w2.add(new THREE.Points(bioDustGeo, new THREE.PointsMaterial({
+        color: 0x5eead4, size: 0.075, transparent: true, opacity: 0.34, blending: THREE.AdditiveBlending, depthWrite: false
+      })));
+
+      const cellMemMat = new THREE.ShaderMaterial({
+        uniforms: { uTime }, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+        vertexShader: `
+          uniform float uTime; varying vec3 vN; varying vec3 vV; varying float vW;
+          void main() {
+            vec3 p = position;
+            vW = sin(p.x * 2.5 + uTime * 1.4) * cos(p.y * 2.5 - uTime * 1.1);
+            p += normal * (vW * 0.09);
+            vN = normalize(normalMatrix * normal);
+            vec4 mv = modelViewMatrix * vec4(p, 1.0); vV = -mv.xyz;
+            gl_Position = projectionMatrix * mv;
+          }
+        `,
+        fragmentShader: `
+          varying vec3 vN; varying vec3 vV; varying float vW;
+          void main() {
+            float rim = 1.0 - abs(dot(normalize(vN), normalize(vV)));
+            float mem = pow(rim, 2.8);
+            vec3 col = mix(vec3(0.04, 0.38, 0.42), vec3(0.32, 0.96, 0.84), mem + vW * 0.25);
+            col += vec3(0.95, 0.82, 0.50) * pow(rim, 5.5) * 0.45;
+            gl_FragColor = vec4(col, clamp(mem * 0.82 + 0.08, 0.05, 0.88));
+          }
+        `
+      });
+
+      const mitosisGroup = new THREE.Group();
+      mitosisGroup.position.set(0, 2.45, -9.5);
+      w2.add(mitosisGroup);
+
+      const smoothSphere = new THREE.SphereGeometry(1.3, 48, 36);
+      const daughterL = new THREE.Mesh(smoothSphere, cellMemMat);
+      const daughterR = new THREE.Mesh(smoothSphere, cellMemMat);
+      mitosisGroup.add(daughterL); mitosisGroup.add(daughterR);
+
+      const nucleusL = new THREE.Sprite(new THREE.SpriteMaterial({ map: goldFlare, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
+      const nucleusR = new THREE.Sprite(new THREE.SpriteMaterial({ map: goldFlare, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
+      nucleusL.scale.setScalar(1.25); nucleusR.scale.setScalar(1.25);
+      mitosisGroup.add(nucleusL); mitosisGroup.add(nucleusR);
+
+      const spindleGeo = new THREE.BufferGeometry();
+      const SPINDLE_STRANDS = 18;
+      const spindlePos = new Float32Array(SPINDLE_STRANDS * 2 * 3);
+      spindleGeo.setAttribute('position', new THREE.BufferAttribute(spindlePos, 3));
+      mitosisGroup.add(new THREE.LineSegments(spindleGeo, new THREE.LineBasicMaterial({
+        color: 0xf8c471, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending
+      })));
+
+      registerPin(2, 0, 4.15, -9.5, 'CELLULAR STUDY // 細胞分裂・顕微鏡QA', '偽陽性を排除するバイオ画像監査ソフト', 'CELLULAR STUDY // ASSAY QA', 'False-positive guard for live-cell imaging');
+
+      const rbcMat = new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+        vertexShader: `
+          varying vec3 vN; varying vec3 vV;
+          void main() {
+            vec3 p = position; float r2 = p.x * p.x + p.z * p.z; p.y *= (0.24 + 0.42 * r2);
+            vN = normalize(normalMatrix * normalize(vec3(p.x, p.y * 2.2, p.z)));
+            vec4 mv = modelViewMatrix * vec4(p, 1.0); vV = -mv.xyz; gl_Position = projectionMatrix * mv;
+          }
+        `,
+        fragmentShader: `
+          varying vec3 vN; varying vec3 vV;
+          void main() {
+            float rim = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 1.9);
+            gl_FragColor = vec4(mix(vec3(0.45,0.05,0.12), vec3(0.98,0.36,0.44), rim), clamp(0.22 + rim * 0.72, 0.15, 0.9));
+          }
+        `
+      });
+      const rbcList = [];
+      [[-4.7, 3.0, -10.5], [-5.8, 1.9, -12.0], [-4.0, 1.6, -11.2]].forEach((pos, idx) => {
+        const m = new THREE.Mesh(new THREE.SphereGeometry(0.82, 36, 24), rbcMat);
+        m.position.set(...pos); m.rotation.set(0.6 + idx * 0.4, idx * 0.5, 0.3);
+        w2.add(m); rbcList.push(m);
+      });
+      registerPin(2, -4.8, 4.0, -10.5, 'BIO-PHYSIOLOGY // 人体生理最適化', '睡眠・HRV・神経反応の統合リカバリ基盤', 'BIO-PHYSIOLOGY OPTIMIZATION', 'Closed-loop human recovery & readiness');
+
+      const immuneGroup = new THREE.Group();
+      immuneGroup.position.set(4.8, 2.85, -10.5);
+      immuneGroup.add(new THREE.Mesh(new THREE.SphereGeometry(0.92, 48, 36), new THREE.ShaderMaterial({
+        uniforms: { uTime }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+        vertexShader: `
+          uniform float uTime; varying vec3 vN; varying vec3 vV;
+          void main() {
+            vec3 p = position;
+            float ps = pow(abs(sin(p.x * 5.0 + uTime) * cos(p.y * 5.0 - uTime) * sin(p.z * 5.0)), 1.6);
+            p += normal * (ps * 0.36); vN = normalize(normalMatrix * normal);
+            vec4 mv = modelViewMatrix * vec4(p, 1.0); vV = -mv.xyz; gl_Position = projectionMatrix * mv;
+          }
+        `,
+        fragmentShader: `
+          varying vec3 vN; varying vec3 vV;
+          void main() {
+            float rim = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 2.2);
+            gl_FragColor = vec4(mix(vec3(0.18,0.42,0.88), vec3(0.75,0.94,1.0), rim), 0.25 + rim * 0.72);
+          }
+        `
+      })));
+      const immCore = new THREE.Sprite(new THREE.SpriteMaterial({ map: iceFlare, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+      immCore.scale.setScalar(1.05); immuneGroup.add(immCore);
+      w2.add(immuneGroup);
+      registerPin(2, 4.8, 4.05, -10.5, 'CLINICAL LEDGER // バイオマーカー分離', '主観症状と客観センサー値の厳格分離', 'CLINICAL BIOMARKER LEDGER', 'Separates subjective logs from sensor data');
+
+      // WORLD 3: ANATOMICAL 3D HUMAN BRAIN ATLAS, EMOTION MAPPING & SELF-ITERATING AI
+      const w3 = new THREE.Group();
+      w3.visible = false;
+      scene.add(w3);
+      worldGroups.push(w3);
+
+      const brainAssembly = new THREE.Group();
+      brainAssembly.position.set(0, 2.45, -9.2);
+      w3.add(brainAssembly);
+
+      function createAnatomicalHemispherePoints(sideSign) {
+        const PTS = 3600, pos = new Float32Array(PTS * 3), col = new Float32Array(PTS * 3);
+        for (let i = 0; i < PTS; i++) {
+          const theta = Math.random() * Math.PI * 2, phi = Math.acos(2 * Math.random() - 1);
+          let x = Math.abs(Math.sin(phi) * Math.cos(theta)) * sideSign;
+          x = sideSign * (0.14 + Math.abs(x) * 1.46);
+          let y = Math.cos(phi) * 1.52, z = Math.sin(phi) * Math.sin(theta) * 2.32;
+          if (y < -0.25) {
+            const tb = Math.exp(-Math.pow(z - 0.15, 2) * 0.9) * 0.42;
+            y = -0.25 + (y + 0.25) * 0.45 - tb * 0.35;
+            x += sideSign * tb * 0.35;
+          }
+          if (z > 0) x *= (1.0 - z * 0.08);
+          const gyri = 0.085 * Math.sin(x * 8.5 + Math.cos(z * 6.5) * 1.8) * Math.cos(y * 8.0 + Math.sin(z * 5.5) * 1.6);
+          pos[i * 3] = x + sideSign * gyri; pos[i * 3 + 1] = y + gyri; pos[i * 3 + 2] = z + gyri;
+
+          let r = 0.45, g = 0.82, b = 0.96;
+          if (z > 0.85) { r = 0.98; g = 0.70; b = 0.36; }
+          else if (z < -1.15) { r = 0.72; g = 0.56; b = 0.98; }
+          else if (y < -0.15 && Math.abs(x) > 0.75) { r = 0.32; g = 0.94; b = 0.78; }
+          col[i * 3] = r; col[i * 3 + 1] = g; col[i * 3 + 2] = b;
+        }
+        const g = new THREE.BufferGeometry();
+        g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+        return g;
+      }
+
+      const brainPointMat = new THREE.PointsMaterial({
+        size: 0.052, vertexColors: true, transparent: true, opacity: 0.84, blending: THREE.AdditiveBlending, depthWrite: false
+      });
+      brainAssembly.add(new THREE.Points(createAnatomicalHemispherePoints(-1), brainPointMat));
+      brainAssembly.add(new THREE.Points(createAnatomicalHemispherePoints(1), brainPointMat));
+
+      function createCorticalShell(sideSign) {
+        const geo = new THREE.SphereGeometry(1.0, 44, 34), p = geo.attributes.position;
+        for (let i = 0; i < p.count; i++) {
+          let x = sideSign * (0.14 + Math.abs(p.getX(i)) * 1.44), y = p.getY(i) * 1.50, z = p.getZ(i) * 2.30;
+          if (y < -0.25) y = -0.25 + (y + 0.25) * 0.45;
+          const fold = 0.055 * Math.sin(x * 8.5 + Math.cos(z * 6.0)) * Math.cos(y * 8.0);
+          p.setXYZ(i, x + sideSign * fold, y + fold, z + fold);
+        }
+        geo.computeVertexNormals();
+        return new THREE.Mesh(geo, new THREE.ShaderMaterial({
+          transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+          vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vN = normalize(normalMatrix*normal); vec4 mv = modelViewMatrix*vec4(position,1.0); vV = -mv.xyz; gl_Position = projectionMatrix*mv; }`,
+          fragmentShader: `varying vec3 vN; varying vec3 vV; void main(){ float r = pow(1.0 - max(dot(normalize(vN), normalize(vV)), 0.0), 2.3); gl_FragColor = vec4(mix(vec3(0.18,0.62,0.88), vec3(0.96,0.68,0.38), r), r * 0.34); }`
+        }));
+      }
+      brainAssembly.add(createCorticalShell(-1));
+      brainAssembly.add(createCorticalShell(1));
+
+      const cerebPts = new Float32Array(850 * 3);
+      for (let i = 0; i < 850; i++) {
+        const u = Math.random() * Math.PI * 2, v = Math.acos(2 * Math.random() - 1);
+        cerebPts[i * 3] = Math.sin(v) * Math.cos(u) * 1.15;
+        cerebPts[i * 3 + 1] = -0.86 + Math.cos(v) * 0.50;
+        cerebPts[i * 3 + 2] = -1.22 + Math.sin(v) * Math.sin(u) * 0.66;
+      }
+      const cerebGeo = new THREE.BufferGeometry();
+      cerebGeo.setAttribute('position', new THREE.BufferAttribute(cerebPts, 3));
+      brainAssembly.add(new THREE.Points(cerebGeo, new THREE.PointsMaterial({
+        color: 0x5eead4, size: 0.045, transparent: true, opacity: 0.76, blending: THREE.AdditiveBlending, depthWrite: false
+      })));
+
+      const stemCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(0, -0.2, -0.3), new THREE.Vector3(0, -1.0, -0.45), new THREE.Vector3(0, -1.9, -0.6)]);
+      brainAssembly.add(new THREE.Mesh(new THREE.TubeGeometry(stemCurve, 18, 0.22, 10, false), new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.25 })));
+
+      const brainHubs = [
+        new THREE.Vector3(0.55, 0.45, 1.75),  new THREE.Vector3(-0.55, 0.45, 1.75),
+        new THREE.Vector3(0.85, 1.05, 0.15),  new THREE.Vector3(-0.85, 1.05, 0.15),
+        new THREE.Vector3(0.65, -0.15, -0.1), new THREE.Vector3(-0.65, -0.15, -0.1),
+        new THREE.Vector3(0.60, 0.25, -1.75), new THREE.Vector3(-0.60, 0.25, -1.75),
+        new THREE.Vector3(0.0, -0.86, -1.22), new THREE.Vector3(0.0, -1.35, -0.5)
+      ];
+      const brainTracts = [], tractLinePts = [];
+      for (let i = 0; i < brainHubs.length; i++) {
+        for (let j = i + 1; j < brainHubs.length; j++) {
+          if ((i + j) % 2 === 0 || Math.abs(i - j) <= 2) {
+            const mid = brainHubs[i].clone().lerp(brainHubs[j], 0.5).multiplyScalar(0.75);
+            const c = new THREE.CatmullRomCurve3([brainHubs[i], mid, brainHubs[j]]);
+            brainTracts.push(c);
+            const samples = c.getPoints(18);
+            for (let k = 0; k < samples.length - 1; k++) {
+              tractLinePts.push(samples[k].x, samples[k].y, samples[k].z, samples[k + 1].x, samples[k + 1].y, samples[k + 1].z);
+            }
+          }
+        }
+      }
+      const tractGeo = new THREE.BufferGeometry();
+      tractGeo.setAttribute('position', new THREE.Float32BufferAttribute(tractLinePts, 3));
+      brainAssembly.add(new THREE.LineSegments(tractGeo, new THREE.LineBasicMaterial({ color: 0xf8c471, transparent: true, opacity: 0.34, blending: THREE.AdditiveBlending, depthWrite: false })));
+
+      const brainSynapses = [];
+      for (let s = 0; s < 90; s++) {
+        const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: s % 2 === 0 ? goldFlare : iceFlare, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+        sp.scale.setScalar(0.28); brainAssembly.add(sp);
+        brainSynapses.push({ sprite: sp, curve: brainTracts[s % brainTracts.length], t: Math.random(), speed: 0.28 + Math.random() * 0.4 });
+      }
+
+      const brainLocalPins = [
+        { local: new THREE.Vector3(0.85, 0.95, 1.85), ja: ['前頭前野 // メンタルヘルス・思考地図', '本人主権の感情＆意思決定グラフ'], en: ['PREFRONTAL // MENTAL HEALTH', 'User-owned emotion & thought maps'] },
+        { local: new THREE.Vector3(-1.35, 0.15, 0.1), ja: ['海馬 // SCCH 自己反復記憶', '26パス照合によるコード鮮度保証'], en: ['HIPPOCAMPUS // SCCH MEMORY', '26-pass self-iterating repo sync'] },
+        { local: new THREE.Vector3(0.85, 0.65, -1.95), ja: ['視覚野 // 誤検出トラップ監査', '+13偽陽性を暴く回帰テスト網'], en: ['VISUAL CORTEX // CV GUARD', 'Blocks false-positive AI regressions'] },
+        { local: new THREE.Vector3(-0.3, -1.15, -1.35), ja: ['小脳・脳幹 // Cockpit 自律並列制御', '失敗を自動でテスト化する進化基盤'], en: ['CEREBELLUM // SELF-ITERATING AI', 'Cockpit isolated multi-agent loop'] }
+      ];
+      brainLocalPins.forEach(bp => {
+        const idx = spatialPinsData.length;
+        registerPin(3, 0, 0, 0, bp.ja[0], bp.ja[1], bp.en[0], bp.en[1]);
+        bp.pinRef = spatialPinsData[idx];
+      });
+
+      // WORLD 4: MOLECULAR ISOMERS (Δ9-THC vs CBD), SUBQUANTUM MATH & HEX-CRYPTOLOGY
+      const w4 = new THREE.Group();
+      w4.visible = false;
+      scene.add(w4);
+      worldGroups.push(w4);
+
+      function buildCannabinoidIsomer(isClosedRingTHC) {
+        const mol = new THREE.Group();
+        const atoms = [
+          [-1.2, 0.7, 0], [-0.5, 1.1, 0], [0.2, 0.7, 0], [0.2, -0.1, 0], [-0.5, -0.5, 0], [-1.2, -0.1, 0],
+          [0.9, 1.1, 0.15], [1.6, 1.5, 0.2], [2.3, 1.1, 0.1], [2.3, 0.3, -0.1], [1.6, -0.1, -0.15], [0.9, 0.3, 0],
+          [-0.5, 1.85, 0.1],
+          isClosedRingTHC ? [0.9, -0.5, -0.05] : [0.75, -0.82, 0.42],
+          [-1.9, -0.5, 0.1], [-2.5, -0.1, 0.2], [-3.1, -0.5, 0.1], [-3.7, -0.1, 0.2], [-4.3, -0.5, 0.1],
+          [1.6, 2.25, 0.35],
+          isClosedRingTHC ? [1.55, -0.85, -0.35] : [1.85, -0.95, -0.45],
+          isClosedRingTHC ? [0.55, -1.1, -0.25] : [2.45, -1.35, -0.65]
+        ];
+        const bonds = [
+          [0,1],[1,2],[2,3],[3,4],[4,5],[5,0],
+          [2,11],[11,6],[6,7],[7,8],[8,9],[9,10],[10,11],
+          [1,12], [5,14],[14,15],[15,16],[16,17],[17,18], [7,19],[10,20]
+        ];
+        if (isClosedRingTHC) bonds.push([3, 13], [13, 10], [10, 21]);
+        else bonds.push([3, 13], [20, 21]);
+
+        const bPts = [];
+        bonds.forEach(([i, j]) => bPts.push(...atoms[i], ...atoms[j]));
+        const bGeo = new THREE.BufferGeometry();
+        bGeo.setAttribute('position', new THREE.Float32BufferAttribute(bPts, 3));
+        mol.add(new THREE.LineSegments(bGeo, new THREE.LineBasicMaterial({
+          color: isClosedRingTHC ? 0xf4a261 : 0x4ade80, transparent: true, opacity: 0.76, blending: THREE.AdditiveBlending
+        })));
+
+        const critFlare = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: isClosedRingTHC ? redFlare : greenFlare, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false
+        }));
+        critFlare.position.set(...atoms[13]); critFlare.scale.setScalar(1.15);
+        mol.add(critFlare);
+
+        atoms.forEach((p, idx) => {
+          const isO = (idx === 12 || idx === 13);
+          const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+            map: isO ? (isClosedRingTHC ? redFlare : greenFlare) : iceFlare,
+            transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending, depthWrite: false
+          }));
+          sp.position.set(...p); sp.scale.setScalar(isO ? 0.56 : 0.35);
+          mol.add(sp);
+        });
+        return mol;
+      }
+
+      const thcMol = buildCannabinoidIsomer(true);
+      thcMol.position.set(-3.6, 2.75, -9.2); thcMol.scale.setScalar(0.76);
+      w4.add(thcMol);
+
+      const cbdMol = buildCannabinoidIsomer(false);
+      cbdMol.position.set(4.2, 2.75, -9.2); cbdMol.scale.setScalar(0.76);
+      w4.add(cbdMol);
+
+      const gpcrGroup = new THREE.Group();
+      gpcrGroup.position.set(0, 2.65, -10.2);
+      for (let h = 0; h < 7; h++) {
+        const ang = (h / 7) * Math.PI * 2, hPts = [];
+        for (let k = 0; k <= 36; k++) {
+          const ty = (k / 36) * 2.6 - 1.3;
+          hPts.push(new THREE.Vector3(Math.cos(ang) * 0.70 + Math.cos(k * 0.75) * 0.17, ty, Math.sin(ang) * 0.70 + Math.sin(k * 0.75) * 0.17));
+        }
+        gpcrGroup.add(new THREE.Mesh(
+          new THREE.TubeGeometry(new THREE.CatmullRomCurve3(hPts), 36, 0.03, 6, false),
+          new THREE.MeshBasicMaterial({ color: 0xb392f0, transparent: true, opacity: 0.44, blending: THREE.AdditiveBlending })
+        ));
+      }
+      w4.add(gpcrGroup);
+
+      registerPin(4, -3.7, 4.2, -9.2, 'Δ9-THC (C₂₁H₃₀O₂) // 閉じたピラン環', 'CB1直接起動 → 1結合で結果が反転', 'Δ9-THC (C₂₁H₃₀O₂) // CLOSED RING', '1 bond closure flips receptor lock');
+      registerPin(4, 0.0, 4.35, -10.2, 'HEX-CRYPTOLOGY & SILICON // 暗号・基板境界', '多層16進暗号監査と専用PCBへの応用', 'HEX-CRYPTOLOGY & SILICON', 'Multi-layer protocol & firmware security');
+      registerPin(4, 3.7, 4.2, -9.2, 'CBD (C₂₁H₃₀O₂) // 開いた環構造', '同一原子数でも非酩酊の調整作用へ', 'CBD (C₂₁H₃₀O₂) // OPEN RING', 'Identical formula → non-intoxicating');
+
+      // WORLD 5: CIVILIZATION EVOLUTION, RED LOOP TRAP vs. KAZZ EXPRESSWAY
+      const w5 = new THREE.Group();
+      w5.visible = false;
+      scene.add(w5);
+      worldGroups.push(w5);
+
+      const terrainPts = [];
+      for (let g = -24; g <= 24; g += 1.6) {
+        terrainPts.push(g, 0.1, 2, g, 0.1, -34);
+        terrainPts.push(-24, 0.1, -g * 0.65 - 15, 24, 0.1, -g * 0.65 - 15);
+      }
+      const terrGeo = new THREE.BufferGeometry();
+      terrGeo.setAttribute('position', new THREE.Float32BufferAttribute(terrainPts, 3));
+      w5.add(new THREE.LineSegments(terrGeo, new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.08 })));
+
+      const fireFlare = new THREE.Sprite(new THREE.SpriteMaterial({ map: goldFlare, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false }));
+      fireFlare.position.set(-8.2, 0.45, -10.5); fireFlare.scale.setScalar(1.25);
+      w5.add(fireFlare);
+
+      const hutLineMat = new THREE.LineBasicMaterial({ color: 0xf4a261, transparent: true, opacity: 0.46 });
+      [[-9.0, -11.2], [-7.5, -11.6], [-8.4, -9.8]].forEach(([hx, hz]) => {
+        const m = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.ConeGeometry(0.45, 0.75, 6)), hutLineMat);
+        m.position.set(hx, 0.48, hz); w5.add(m);
+      });
+
+      const castleGroup = new THREE.Group();
+      castleGroup.position.set(-4.6, 0.1, -12.2);
+      const castleMat = new THREE.LineBasicMaterial({ color: 0xf8c471, transparent: true, opacity: 0.52 });
+      const keep = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.3, 1.85, 1.3)), castleMat);
+      keep.position.y = 0.92; castleGroup.add(keep);
+      [[-1.1, -1.1], [1.1, -1.1], [-1.1, 1.1], [1.1, 1.1]].forEach(([tx, tz]) => {
+        const tur = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.CylinderGeometry(0.32, 0.36, 1.45, 8)), castleMat);
+        tur.position.set(tx, 0.72, tz); castleGroup.add(tur);
+        const spire = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.ConeGeometry(0.38, 0.55, 8)), castleMat);
+        spire.position.set(tx, 1.72, tz); castleGroup.add(spire);
+      });
+      const wall = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(2.2, 0.85, 2.2)), castleMat);
+      wall.position.y = 0.42; castleGroup.add(wall);
+      w5.add(castleGroup);
+
+      const loopPts = [];
+      for (let k = 0; k <= 64; k++) {
+        const a = (k / 64) * Math.PI * 2;
+        loopPts.push(new THREE.Vector3(-0.6 + Math.cos(a) * 1.85, 0.32 + Math.sin(a * 2) * 0.16, -10.2 + Math.sin(a) * 1.35));
+      }
+      const trapLoopCurve = new THREE.CatmullRomCurve3(loopPts, true);
+      w5.add(new THREE.Mesh(
+        new THREE.TubeGeometry(trapLoopCurve, 80, 0.045, 6, true),
+        new THREE.MeshBasicMaterial({ color: 0xfb7185, transparent: true, opacity: 0.58, blending: THREE.AdditiveBlending })
+      ));
+
+      const trappedCars = [];
+      for (let c = 0; c < 28; c++) {
+        const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: redFlare, transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending, depthWrite: false }));
+        sp.scale.setScalar(0.28); w5.add(sp);
+        trappedCars.push({ sprite: sp, t: c / 28, speed: 0.13 });
+      }
+
+      const mainlineCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-9.5, 0.25, -8.5),
+        new THREE.Vector3(-4.0, 0.42, -9.2),
+        new THREE.Vector3(1.2,  0.75, -10.5),
+        new THREE.Vector3(5.2,  1.65, -13.5),
+        new THREE.Vector3(9.5,  4.35, -19.5)
+      ]);
+      w5.add(new THREE.Mesh(new THREE.TubeGeometry(mainlineCurve, 90, 0.065, 8, false), new THREE.MeshBasicMaterial({ color: 0xf8c471, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending })));
+      const expressCurve2 = new THREE.CatmullRomCurve3(mainlineCurve.getPoints(20).map(p => p.clone().add(new THREE.Vector3(0, 0.06, 0.16))));
+      w5.add(new THREE.Mesh(new THREE.TubeGeometry(expressCurve2, 90, 0.04, 6, false), new THREE.MeshBasicMaterial({ color: 0x90e0ef, transparent: true, opacity: 0.68, blending: THREE.AdditiveBlending })));
+
+      const offRamp1 = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(1.6, 0.78, -10.7),
+        new THREE.Vector3(2.9, 0.88, -8.8),
+        new THREE.Vector3(4.5, 0.98, -7.6)
+      ]);
+      w5.add(new THREE.Mesh(new THREE.TubeGeometry(offRamp1, 32, 0.04, 6, false), new THREE.MeshBasicMaterial({ color: 0x4ade80, transparent: true, opacity: 0.76, blending: THREE.AdditiveBlending })));
+
+      const expressCars = [];
+      for (let e = 0; e < 34; e++) {
+        const onExit = e % 6 === 0;
+        const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: onExit ? greenFlare : (e % 2 === 0 ? goldFlare : iceFlare),
+          transparent: true, opacity: 0.96, blending: THREE.AdditiveBlending, depthWrite: false
+        }));
+        sp.scale.setScalar(0.34); w5.add(sp);
+        expressCars.push({ sprite: sp, curve: onExit ? offRamp1 : mainlineCurve, t: Math.random(), speed: onExit ? 0.38 : (0.32 + Math.random() * 0.22) });
+      }
+
+      const skyMat = new THREE.LineBasicMaterial({ color: 0x90e0ef, transparent: true, opacity: 0.44, blending: THREE.AdditiveBlending });
+      [[3.8, -13.5, 0.85, 3.4], [5.1, -14.2, 0.95, 5.2], [6.4, -15.0, 1.1, 7.1], [4.6, -16.2, 0.8, 4.6], [7.7, -16.8, 1.15, 8.6]].forEach(([tx, tz, w, h]) => {
+        const box = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w, h, w)), skyMat);
+        box.position.set(tx, 0.1 + h / 2, tz); w5.add(box);
+        const flPts = [];
+        for (let fy = 0.25; fy < h; fy += 0.48) flPts.push(tx - w * 0.48, 0.1 + fy, tz + w * 0.5, tx + w * 0.48, 0.1 + fy, tz + w * 0.5);
+        const flGeo = new THREE.BufferGeometry(); flGeo.setAttribute('position', new THREE.Float32BufferAttribute(flPts, 3));
+        w5.add(new THREE.LineSegments(flGeo, new THREE.LineBasicMaterial({ color: 0xf8c471, transparent: true, opacity: 0.25 })));
+      });
+
+      registerPin(5, -7.8, 2.2, -10.8, 'SAPIENS → CASTLES', '焚き火・集落から城塞都市へ', 'SAPIENS → CASTLES', 'Campfires to fortified towns');
+      registerPin(5, -0.6, 2.15, -10.2, '赤の周回罠 (43%習慣 / 80%非熱意)', '年49時間渋滞損失・降りてすぐ戻るループ', 'THE LOOP TRAP (43% HABIT / 80% COASTING)', '49 hrs/yr lost — exiting just to re-enter');
+      registerPin(5, 3.9, 1.95, -8.0, '主権あるオフランプ (90日ゲート)', '任意の地点で出口・ピボットを選択可能', 'SOVEREIGN OFF-RAMP (90D GATE)', 'Exit or pivot cleanly whenever we choose');
+      registerPin(5, 6.5, 6.2, -15.0, '複利の高速本線 → 摩天楼と空へ', '検証基盤を使い回し加速度的に事業拡張', 'COMPOUNDING EXPRESSWAY → SKIES', 'Reusable harnesses accelerating every venture');
+
+      // =====================================================================
+      // 4. QA-HARDENED CONTROLLER: BIDIRECTIONAL SCROLL, DE-COLLIDED PINS
+      // =====================================================================
+      let lang = 'ja'; // JAPANESE DEFAULT
+      let activePlaneIdx = 0;
+      let planeElapsed = 0;
+      let paceScale = 1.0;
+      let targetPace = 1.0;
+      let lookX = 0, lookY = 0, curLookX = 0, curLookY = 0;
+      let touchStartY = null;
+      let isTransitioning = false;
+
+      const planeRail = document.getElementById('planeRail');
+      PLANES.forEach((pl, i) => {
+        const row = document.createElement('div');
+        row.className = 'plane-node' + (i === 0 ? ' active' : '');
+        row.innerHTML = `<span class="plane-kanji">${pl.kanji}</span><span class="mono plane-scale">${pl.scaleLabel}</span>`;
+        planeRail.appendChild(row);
+      });
+
+      const storyStage = document.getElementById('storyStage');
+      const planeTag = document.getElementById('planeTag');
+      const planePillar = document.getElementById('planePillar');
+      const planeTitle = document.getElementById('planeTitle');
+      const planeLead = document.getElementById('planeLead');
+      const offshootGrid = document.getElementById('offshootGrid');
+      const liveScaleBadge = document.getElementById('liveScaleBadge');
+      const planeCounter = document.getElementById('planeCounter');
+      const voyageFill = document.getElementById('voyageFill');
+      const paceNeedle = document.getElementById('paceNeedle');
+      const paceReadout = document.getElementById('paceReadout');
+      const apertureTransition = document.getElementById('apertureTransition');
+
+      function updatePinLanguage() {
+        spatialPinsData.forEach(p => {
+          const pair = lang === 'ja' ? p.ja : p.en;
+          p.el.querySelector('.pin-head').textContent = pair[0];
+          p.el.querySelector('.pin-sub').textContent = pair[1];
+        });
+      }
+
+      function renderCards(copy) {
+        offshootGrid.innerHTML = copy.offshoots.map(c =>
+          `<div class="offshoot-card">
+             <div>
+               <div class="mono offshoot-seed">${c.seed}</div>
+               <div class="offshoot-product">${c.product}</div>
+             </div>
+             <div class="mono offshoot-gate">${c.gate}</div>
+           </div>`
+        ).join('');
+      }
+
+      function applyLanguageChrome() {
+        document.documentElement.setAttribute('data-lang', lang);
+        document.documentElement.setAttribute('lang', lang);
+        document.getElementById('lblJa').className = lang === 'ja' ? 'lang-active' : 'lang-dim';
+        document.getElementById('lblEn').className = lang === 'en' ? 'lang-active' : 'lang-dim';
+        document.getElementById('brandSub').textContent = lang === 'ja'
+          ? '構想・実装・検証を束ねる中枢企業体 · 境界は初期の「時間と資本」のみ'
+          : 'SOVEREIGN VENTURE ARCHITECTURE · ONLY VARIABLES ARE TIME & CAPITAL';
+        document.getElementById('paceSlowLbl').textContent = lang === 'ja' ? '戻/緩' : 'REV';
+        document.getElementById('paceFastLbl').textContent = lang === 'ja' ? '加速' : 'FAST';
+        document.getElementById('scrollCueText').textContent = lang === 'ja'
+          ? '自動巡航中 · スクロール ↓ 加速 ／ ↑ 減速・前の次元へ戻る'
+          : 'Auto-cruising · Scroll ↓ accelerate / ↑ slow or rewind plane';
+        updatePinLanguage();
+      }
+
+      function activateWorld(newIdx, startNearEnd, instant) {
+        const wrappedIdx = (newIdx + PLANES.length) % PLANES.length;
+        const switchScene = () => {
+          activePlaneIdx = wrappedIdx;
+          const pl = PLANES[activePlaneIdx];
+          planeElapsed = startNearEnd ? pl.duration * 0.88 : 0;
+
+          worldGroups.forEach((wg, i) => { wg.visible = (i === activePlaneIdx); });
+          renderer.setClearColor(pl.bgHex, 1);
+          scene.fog.color.setHex(pl.bgHex);
+          scene.fog.density = pl.fogDensity;
+
+          Array.from(planeRail.children).forEach((el, i) => el.classList.toggle('active', i === activePlaneIdx));
+          liveScaleBadge.textContent = pl.scaleLabel;
+          planeCounter.textContent = String(activePlaneIdx + 1).padStart(2, '0') + ' / ' + String(PLANES.length).padStart(2, '0');
+
+          const copy = pl[lang];
+          planeTag.textContent = copy.tag;
+          planePillar.textContent = copy.pillar;
+          planeTitle.textContent = copy.title;
+          planeLead.textContent = copy.lead;
+          renderCards(copy);
+        };
+
+        if (instant) { switchScene(); return; }
+        if (isTransitioning) return;
+        isTransitioning = true;
+        apertureTransition.style.opacity = '1';
+        storyStage.classList.add('fading');
+
+        setTimeout(() => {
+          switchScene();
+          storyStage.classList.remove('fading');
+          apertureTransition.style.opacity = '0';
+          setTimeout(() => { isTransitioning = false; }, 320);
+        }, 290);
+      }
+
+      function updatePaceHUD() {
+        let pct;
+        if (paceScale >= 1.0) pct = 42 + ((paceScale - 1.0) / 2.8) * 50;
+        else pct = 42 - ((1.0 - paceScale) / 3.2) * 36;
+        pct = Math.max(6, Math.min(94, pct));
+        paceNeedle.style.top = pct + '%';
+        paceNeedle.style.backgroundColor = paceScale < 0 ? '#90E0EF' : (paceScale > 1.4 ? '#F8C471' : '#F4A261');
+        paceReadout.textContent = paceScale.toFixed(1) + '×';
+      }
+
+      // THE ONLY TWO INTERACTIVE CONTROLS:
+      document.getElementById('volumeSlider').addEventListener('input', e => {
+        setVolume(Number(e.target.value));
+      });
+
+      document.getElementById('langToggle').addEventListener('click', () => {
+        lang = lang === 'ja' ? 'en' : 'ja';
+        applyLanguageChrome();
+        const copy = PLANES[activePlaneIdx][lang];
+        planeTag.textContent = copy.tag;
+        planePillar.textContent = copy.pillar;
+        planeTitle.textContent = copy.title;
+        planeLead.textContent = copy.lead;
+        renderCards(copy);
+      });
+
+      window.addEventListener('wheel', e => {
+        const delta = Math.max(-180, Math.min(180, e.deltaY));
+        targetPace = Math.max(-2.2, Math.min(3.8, targetPace + delta * 0.006));
+      }, { passive: true });
+
+      window.addEventListener('touchstart', e => {
+        if (e.touches && e.touches.length === 1) touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      window.addEventListener('touchmove', e => {
+        if (touchStartY === null || !e.touches || e.touches.length !== 1) return;
+        const dy = touchStartY - e.touches[0].clientY;
+        touchStartY = e.touches[0].clientY;
+        targetPace = Math.max(-2.2, Math.min(3.8, targetPace + dy * 0.015));
+      }, { passive: true });
+      window.addEventListener('touchend', () => { touchStartY = null; }, { passive: true });
+
+      window.addEventListener('pointermove', e => {
+        lookX = ((e.clientX / window.innerWidth) * 2 - 1) * 1.25;
+        lookY = (-(e.clientY / window.innerHeight) * 2 + 1) * 0.65;
+      });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      // =====================================================================
+      // 5. 60FPS ANIMATION & DE-COLLIDED TELEMETRY PROJECTION LOOP
+      // =====================================================================
+      const clock = new THREE.Clock();
+      const projVec = new THREE.Vector3();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const dt = Math.min(clock.getDelta(), 0.05);
+        const t = clock.elapsedTime;
+
+        targetPace += (1.0 - targetPace) * dt * 0.085;
+        paceScale += (targetPace - paceScale) * 0.1;
+        updatePaceHUD();
+
+        uTime.value += dt * (0.7 + Math.abs(paceScale) * 0.42);
+        bassPulse *= 0.91;
+
+        const curPlane = PLANES[activePlaneIdx];
+        if (!isTransitioning) planeElapsed += dt * 1000 * paceScale;
+
+        const progress = Math.max(0, Math.min(1, planeElapsed / curPlane.duration));
+        voyageFill.style.width = (progress * 100) + '%';
+
+        if (!isTransitioning) {
+          if (planeElapsed >= curPlane.duration) activateWorld(activePlaneIdx + 1, false, false);
+          else if (planeElapsed < -150) activateWorld(activePlaneIdx - 1, true, false);
+        }
+
+        curLookX += (lookX - curLookX) * 0.045;
+        curLookY += (lookY - curLookY) * 0.045;
+
+        if (activePlaneIdx === 0) {
+          const camZ = 11.8 - progress * 8.4;
+          camera.position.set(Math.sin(t * 0.3) * 0.22, 1.55, camZ);
+          camera.lookAt(curLookX * 1.4, 1.45 + curLookY * 0.8, -6);
+
+          const openT = THREE.MathUtils.smoothstep(progress, 0.12, 0.78);
+          w0LeftWing.position.x = -openT * 4.8; w0LeftWing.rotation.y = openT * 0.58;
+          w0RightWing.position.x = openT * 4.8; w0RightWing.rotation.y = -openT * 0.58;
+          w0Flare.material.opacity = (1.0 - openT * 0.75) * (0.68 + 0.25 * Math.sin(t * 2.4));
+
+        } else if (activePlaneIdx === 1) {
+          camera.position.set(Math.sin(t * 0.25) * 0.55, 1.9, 2.0 - progress * 7.2);
+          camera.lookAt(0.6 + curLookX * 2.0, 2.6 + curLookY * 1.0, -24);
+
+        } else if (activePlaneIdx === 2) {
+          camera.position.set(Math.sin(t * 0.28) * 0.4, 1.95, 0.8 - progress * 2.1);
+          camera.lookAt(curLookX * 1.6, 2.05 + curLookY * 0.85, -9.5);
+
+          const div = THREE.MathUtils.smoothstep((Math.sin(t * 0.75 - 0.6) * 0.5 + 0.5), 0.05, 0.95);
+          const sep = 0.18 + div * 1.48;
+          daughterL.position.x = -sep; daughterR.position.x = sep;
+          const stretch = 1.0 + Math.sin(div * Math.PI) * 0.28;
+          daughterL.scale.set(stretch, 1.0 - div * 0.12, 1.0 - div * 0.12);
+          daughterR.scale.set(stretch, 1.0 - div * 0.12, 1.0 - div * 0.12);
+          nucleusL.position.set(-sep * 1.05, 0, 0.2); nucleusR.position.set(sep * 1.05, 0, 0.2);
+
+          const spArr = spindleGeo.attributes.position.array;
+          for (let s = 0; s < SPINDLE_STRANDS; s++) {
+            const ang = (s / SPINDLE_STRANDS) * Math.PI * 2;
+            const bowY = Math.cos(ang) * (0.65 - div * 0.35), bowZ = Math.sin(ang) * (0.65 - div * 0.35);
+            spArr[s * 6] = -sep * 1.1; spArr[s * 6 + 1] = bowY * 0.25; spArr[s * 6 + 2] = bowZ * 0.25;
+            spArr[s * 6 + 3] = sep * 1.1; spArr[s * 6 + 4] = bowY; spArr[s * 6 + 5] = bowZ;
+          }
+          spindleGeo.attributes.position.needsUpdate = true;
+          rbcList.forEach((m, idx) => { m.rotation.y += dt * (0.4 + idx * 0.15); m.rotation.x += dt * 0.22; });
+          immuneGroup.rotation.y -= dt * 0.24;
+
+        } else if (activePlaneIdx === 3) {
+          camera.position.set(Math.sin(t * 0.22) * 0.45, 2.25, -1.5 - progress * 2.2);
+          camera.lookAt(curLookX * 1.3, 1.95 + curLookY * 0.8, -9.2);
+
+          brainAssembly.rotation.y = Math.sin(t * 0.36) * 0.68 + curLookX * 0.22;
+          brainAssembly.rotation.x = 0.12 + Math.cos(t * 0.28) * 0.07;
+
+          const synBoost = 0.65 + Math.abs(paceScale) * 0.6;
+          brainSynapses.forEach((s, idx) => {
+            s.t = (s.t + dt * s.speed * synBoost) % 1;
+            s.curve.getPointAt(s.t, s.sprite.position);
+            s.sprite.scale.setScalar(0.22 + 0.16 * Math.sin(t * 8.0 + idx));
+          });
+
+          brainAssembly.updateMatrixWorld();
+          brainLocalPins.forEach(bp => bp.pinRef.pos.copy(bp.local).applyMatrix4(brainAssembly.matrixWorld));
+
+        } else if (activePlaneIdx === 4) {
+          camera.position.set(Math.sin(t * 0.25) * 0.32, 2.25, -1.0 - progress * 1.7);
+          camera.lookAt(curLookX * 1.4, 2.25 + curLookY * 0.75, -9.5);
+
+          thcMol.rotation.y = Math.sin(t * 0.55) * 0.48;
+          thcMol.position.y = 2.75 + Math.sin(t * 1.4) * 0.10;
+          cbdMol.rotation.y = -Math.sin(t * 0.55) * 0.48;
+          cbdMol.position.y = 2.75 + Math.cos(t * 1.4) * 0.10;
+          gpcrGroup.rotation.y = t * 0.35;
+
+        } else if (activePlaneIdx === 5) {
+          camera.position.set(-1.4 + progress * 3.0, 2.05 + progress * 0.85, -1.2 - progress * 2.5);
+          camera.lookAt(0.2 + curLookX * 1.8, 1.55 + progress * 0.65 + curLookY * 0.85, -12.0);
+
+          trappedCars.forEach(car => {
+            car.t = (car.t + dt * car.speed * (0.7 + Math.abs(paceScale) * 0.4)) % 1;
+            trapLoopCurve.getPointAt(car.t, car.sprite.position);
+          });
+          expressCars.forEach(ec => {
+            ec.t = (ec.t + dt * ec.speed * (0.75 + Math.abs(paceScale) * 0.55)) % 1;
+            ec.curve.getPointAt(ec.t, ec.sprite.position);
+          });
+        }
+
+        // De-collided Upper-Atrium 3D Pin Projection
+        const w = window.innerWidth, h = window.innerHeight;
+        const placedBoxes = [];
+        spatialPinsData.forEach(pin => {
+          if (pin.planeIdx !== activePlaneIdx || isTransitioning) {
+            pin.el.style.opacity = '0';
+            return;
+          }
+          projVec.copy(pin.pos).project(camera);
+          if (projVec.z > 1.0 || projVec.z < -1.0) {
+            pin.el.style.opacity = '0';
+            return;
+          }
+          let sx = (projVec.x * 0.5 + 0.5) * w;
+          let sy = (-projVec.y * 0.5 + 0.5) * h;
+
+          if (sx < 112 || sx > w - 112 || sy < 66 || sy > h * 0.50) {
+            pin.el.style.opacity = '0';
+            return;
+          }
+
+          for (let b = 0; b < placedBoxes.length; b++) {
+            const other = placedBoxes[b];
+            if (Math.abs(sx - other.x) < 200 && Math.abs(sy - other.y) < 42) {
+              sy = other.y - 44;
+            }
+          }
+          if (sy < 62) {
+            pin.el.style.opacity = '0';
+            return;
+          }
+
+          placedBoxes.push({ x: sx, y: sy });
+          pin.el.style.left = sx + 'px';
+          pin.el.style.top = sy + 'px';
+          pin.el.style.opacity = '0.94';
+        });
+
+        renderer.render(scene, camera);
+      }
+
+      applyLanguageChrome();
+      activateWorld(0, false, true);
+      updatePaceHUD();
+      animate();
+    })();
+  </script>
+</body>
+</html>
