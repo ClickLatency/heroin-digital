@@ -12,7 +12,11 @@
   <meta property="og:url" content="https://heroin.digital/" />
   <meta property="og:title" content="KAZZ // 超次元統括機構 — SOVEREIGN ARCHITECTURE" />
   <meta property="og:description" content="Don’t back a single product. Back the mind and architecture that compounds across software, hardware, bio-systems, and frontier science." />
+  <meta property="og:image" content="https://heroin.digital/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://heroin.digital/assets/og-card.png" />
   <meta name="twitter:title" content="KAZZ // 超次元統括機構 — SOVEREIGN ARCHITECTURE" />
   <meta name="twitter:description" content="Six Sovereign Worlds — From Tesseract Gates & Mitosis to Mapped Cortex, Isomers & The Expressway." />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1130,6 +1134,235 @@
       .mix-btn { display: none; }
     }
 
+
+    /* === V6: REVEAL SKIP, MINI FFT, DEAL ROOM, DE-CROWDING, MOBILE & TABLET VIEWS === */
+    .reveal-skip-btn {
+      margin-top: 16px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(248, 196, 113, 0.45);
+      color: var(--gold);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .reveal-skip-btn:hover { background: rgba(248, 196, 113, 0.22); transform: translateY(-1px); }
+
+    .fft-mini {
+      width: 28px;
+      height: 14px;
+      opacity: 0.88;
+    }
+    .mix-btn.locked {
+      background: rgba(0, 255, 198, 0.18);
+      border-color: #00ffc6;
+      color: #00ffc6;
+    }
+
+    /* Upper-left de-crowding: dock values ticker cleanly as ultra-slim header accent line */
+    .values-ticker-wrap {
+      top: clamp(50px, 6.4vh, 62px);
+      height: 16px;
+      opacity: 0.44;
+    }
+    .pmv-quote-wrap {
+      top: clamp(74px, 9.6vh, 96px);
+    }
+
+    /* Deal Room Modal Grid & Buttons */
+    .deal-metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin: 14px 0 16px;
+    }
+    .deal-metric-box {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 9px;
+      padding: 9px 11px;
+    }
+    .deal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .deal-action-primary {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(248, 196, 113, 0.85);
+      background: linear-gradient(90deg, rgba(244, 162, 97, 0.94), rgba(248, 196, 113, 0.94));
+      color: #05080f;
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 0.09em;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .deal-action-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(248, 196, 113, 0.35); }
+    .deal-action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .deal-action-sec {
+      text-align: center;
+      text-decoration: none;
+      padding: 10px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(144, 224, 239, 0.36);
+      background: rgba(144, 224, 239, 0.08);
+      color: var(--ice);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      transition: all 0.2s ease;
+    }
+    .deal-action-sec:hover { border-color: var(--gold); color: var(--gold); background: rgba(248, 196, 113, 0.12); }
+
+    /* === DEDICATED TABLET VIEW (681px – 1080px, Portrait & Landscape iPad) === */
+    @media (min-width: 681px) and (max-width: 1080px) {
+      .hud-shell {
+        padding: 16px 24px calc(16px + env(safe-area-inset-bottom, 0px));
+      }
+      .story-stage {
+        width: calc(100vw - 88px);
+        margin-left: 42px;
+      }
+      .offshoot-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .offshoot-card:nth-child(3) {
+        grid-column: span 2;
+      }
+      .plane-scale { display: none; }
+      .values-ticker-wrap { left: 52px; right: 52px; }
+      .pmv-quote-wrap { top: 76px; left: 52px; max-width: 68vw; }
+      .spatial-pin { transform: translate(-50%, -50%) scale(0.9); }
+    }
+
+    /* === DEDICATED MOBILE PHONE VIEW (<= 680px, iOS/Android Safe-Area & Touch Ergonomics) === */
+    @media (max-width: 680px) {
+      html, body {
+        height: 100dvh;
+      }
+      .hud-shell {
+        height: 100dvh;
+        padding: calc(10px + env(safe-area-inset-top, 0px)) 12px calc(10px + env(safe-area-inset-bottom, 0px));
+      }
+      #brandSub { display: none; }
+      .control-dock {
+        gap: 8px;
+        padding: 5px 10px;
+      }
+      .fft-mini { display: none; }
+      .vol-slider { width: 46px; }
+
+      /* Transform Left Vertical Kanji Rail into Sleek Top Horizontal Pill Switcher on Mobile */
+      .plane-rail {
+        top: calc(52px + env(safe-area-inset-top, 0px));
+        left: 12px;
+        right: 12px;
+        transform: none;
+        flex-direction: row;
+        justify-content: space-between;
+        background: rgba(5, 9, 18, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-radius: 999px;
+        padding: 4px 12px;
+        gap: 4px;
+      }
+      .plane-node {
+        padding: 3px 7px;
+        opacity: 0.42;
+      }
+      .plane-node.active, .plane-node:hover {
+        transform: none;
+        opacity: 1;
+        background: rgba(248, 196, 113, 0.16);
+        border-radius: 999px;
+      }
+      .plane-kanji { font-size: 13px; }
+      .plane-scale { display: none; }
+      .pace-rail { display: none; }
+      .values-ticker-wrap { display: none; }
+
+      .founding-watermark { padding-top: calc(92px + env(safe-area-inset-top, 0px)); }
+      .fw-huge { font-size: clamp(24px, 9.5vw, 38px); }
+      .fw-sub { font-size: 8px; letter-spacing: 0.22em; }
+
+      .pmv-quote-wrap {
+        top: calc(92px + env(safe-area-inset-top, 0px));
+        left: 14px;
+        right: 14px;
+        max-width: none;
+      }
+      .pmv-quote-eyebrow { font-size: 8px; margin-bottom: 2px; }
+      .pmv-quote-text { font-size: 11.5px; line-height: 1.36; }
+      .pmv-quote-tag { display: none; }
+
+      .story-stage {
+        margin-left: 0;
+        width: 100%;
+      }
+      #planePillar { display: none; }
+      #planeTitle {
+        font-size: 17.5px;
+        line-height: 1.24;
+        margin-bottom: 4px;
+      }
+      #planeLead {
+        font-size: 11.2px;
+        line-height: 1.46;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .offshoot-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 8px;
+        margin-top: 8px;
+        padding-bottom: 2px;
+      }
+      .offshoot-card {
+        flex: 0 0 84vw;
+        padding: 9px 11px;
+      }
+      .offshoot-product { font-size: 11px; line-height: 1.38; margin-bottom: 4px; }
+
+      footer {
+        padding-left: 0 !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+      }
+      .voyage-bar { width: 54px !important; }
+      .jump-seg { width: 10px; height: 4px; }
+      .jump-seg.active { width: 18px; }
+      .sources-btn, .briefing-btn { padding: 4px 9px; font-size: 9px; }
+
+      .example-popup {
+        left: 12px;
+        right: 12px;
+        top: auto;
+        bottom: calc(54px + env(safe-area-inset-bottom, 0px));
+        width: auto;
+        max-width: none;
+      }
+      .deal-metrics-grid, .deal-action-row { grid-template-columns: 1fr; }
+      .gate-card { padding: 22px 18px; }
+    }
+
   </style>
 </head>
 <body>
@@ -1203,7 +1436,9 @@
             <path id="volWave2" d="M19.07 4.93a10 10 0 0 1 0 14.14" opacity="0.15"></path>
           </svg>
           <input id="volumeSlider" class="vol-slider" type="range" min="0" max="100" value="0" aria-label="Audio Volume" />
+          <canvas id="fftMiniCanvas" width="28" height="14" class="fft-mini" aria-hidden="true"></canvas>
           <button id="mixToggleBtn" type="button" class="mix-btn" title="Toggle Full Mix / Ambient Guitar Only">FULL</button>
+          <button id="loopLockBtn" type="button" class="mix-btn" title="Lock / Loop Current World (Spacebar)">AUTO</button>
         </div>
         <span class="dock-sep" aria-hidden="true"></span>
         <button id="langToggle" type="button" class="lang-btn" aria-label="Switch Language Japanese or English">
@@ -1250,7 +1485,7 @@
           <span id="scrollCueText">自動巡航中 · スクロール ↓ 加速 ／ ↑ 減速・戻る</span>
         </div>
         <button id="sourcesBtn" type="button" class="sources-btn">出典 / SOURCES</button>
-        <a id="briefingBtn" href="mailto:kazzfortnite@gmail.com?subject=heroin.digital%20Executive%20Briefing%20Request&body=Hi%20Kazz%2C%0A%0AI%20just%20reviewed%20heroin.digital%20and%20would%20like%20to%20request%20a%20briefing.%0A" class="briefing-btn">面談予約 / BRIEFING ↗</a>
+        <button id="briefingBtn" type="button" class="briefing-btn">面談予約 / BRIEFING ↗</button>
       </div>
     </footer>
   </div>
@@ -1351,6 +1586,7 @@
       <div id="revealNum" class="reveal-num">5</div>
       <div id="revealLabel" class="mincho text-xl" style="color: var(--fg);">摩天楼と軌道の空</div>
       <div class="reveal-bar-track"><div id="revealBarFill" class="reveal-bar-fill"></div></div>
+      <button type="button" id="revealSkipBtn" class="reveal-skip-btn mono">ENTER NOW ↗</button>
     </div>
   </div>
 
@@ -1368,6 +1604,53 @@
       <li><strong style="color:var(--gold);">C₂₁H₃₀O₂ isomers (Δ9-THC vs CBD / Δ8)</strong> — PubChem / Chemistry LibreTexts · <a href="https://en.wikipedia.org/wiki/%CE%948-Tetrahydrocannabinol" target="_blank" rel="noopener noreferrer">Δ8-THC Reference ↗</a> · <a href="https://chem.libretexts.org/Courses/Sonoma_State_University/SSU_Chem_335A/Material_for_Exam_2/Unit_5%3A_Stereochemistry_at_Tetrahedral_Centers/5.12_Chirality_in_Nature_and_Chiral_Environments" target="_blank" rel="noopener noreferrer">Stereochemistry ↗</a></li>
       <li><strong style="color:var(--gold);">XPLOC 2026 Results</strong> — 68 1st-place finishes, 419 top-10, $198,500+ earnings · <a href="https://xploc.online" target="_blank" rel="noopener noreferrer">xploc.online ↗</a></li>
     </ul>
+  </div>
+
+
+  <!-- Executive Briefing & Investor Deal-Room Modal -->
+  <div id="briefingBackdrop" class="about-backdrop" role="dialog" aria-modal="true" aria-labelledby="briefingTitle">
+    <div class="about-modal" style="max-width: 560px; border-color: rgba(248, 196, 113, 0.48); box-shadow: 0 28px 80px rgba(0,0,0,0.9), 0 0 42px rgba(244,162,97,0.16);">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <div class="mono text-[10px] tracking-[0.2em]" style="color: var(--gold);">EXECUTIVE DEAL ROOM // KAZZ</div>
+          <h2 id="briefingTitle" class="mincho text-xl" style="color: var(--fg); margin-top: 2px;">エグゼクティブ面談・投資ブリーフィング</h2>
+        </div>
+        <button id="briefingCloseBtn" type="button" class="ex-pop-close" aria-label="Close Deal Room">×</button>
+      </div>
+
+      <p id="briefingSub" class="text-xs leading-[1.6]" style="color: var(--muted); margin-top: 10px;">
+        単一アプリの資金調達ではなく、稼働中の検証・隔離・ハードウェア基盤から複数産業へ高速展開する母体への参画案内です。30 / 60 / 90日ゲートと単体採算データを個別開示します。
+      </p>
+
+      <div class="deal-metrics-grid">
+        <div class="deal-metric-box">
+          <div class="mono text-[9.5px]" style="color: var(--ice);">ACTIVE HARNESSES</div>
+          <div class="text-[13px]" style="color: var(--fg); font-weight: 600; margin-top: 2px;">Cockpit · SCCH · KVM · CV Guard</div>
+        </div>
+        <div class="deal-metric-box">
+          <div class="mono text-[9.5px]" style="color: var(--gold);">CAPITAL DISCIPLINE</div>
+          <div class="text-[13px]" style="color: var(--fg); font-weight: 600; margin-top: 2px;">30 / 60 / 90-Day Sovereign Gates</div>
+        </div>
+        <div class="deal-metric-box">
+          <div class="mono text-[9.5px]" style="color: var(--emerald);">VERTICAL SPAN</div>
+          <div class="text-[13px]" style="color: var(--fg); font-weight: 600; margin-top: 2px;">AI · Silicon/PCB · Bio · Defense</div>
+        </div>
+        <div class="deal-metric-box">
+          <div class="mono text-[9.5px]" style="color: var(--ice);">PROVEN COACHING OPS</div>
+          <div class="text-[13px]" style="color: var(--fg); font-weight: 600; margin-top: 2px;">68× 1st · 419 Top-10 · $198.5K+</div>
+        </div>
+      </div>
+
+      <div class="deal-actions">
+        <button type="button" id="copyEmailBtn" class="deal-action-primary mono">
+          <span id="copyEmailLbl">COPY DIRECT EMAIL · kazzfortnite@gmail.com</span>
+        </button>
+        <div class="deal-action-row">
+          <a id="gmailComposeLink" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kazzfortnite%40gmail.com&amp;su=heroin.digital%20%E2%80%94%20Executive%20Briefing%20Request" target="_blank" rel="noopener noreferrer" class="deal-action-sec mono">OPEN IN GMAIL WEB ↗</a>
+          <a href="mailto:kazzfortnite@gmail.com?subject=heroin.digital%20%E2%80%94%20Executive%20Briefing%20Request" class="deal-action-sec mono">DEFAULT MAIL APP ↗</a>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -1723,7 +2006,7 @@
       ];
 
       let audioCtx = null, masterGain = null, padBus = null, drumBus = null, reverbSend = null;
-      let audioRunning = false, schedulerTimer = null, nextStepTime = 0, currentStep = 0, bassPulse = 0, kickPulse = 0, snarePulse = 0, planeEQ = null, guitarOnlyMode = false;
+      let audioRunning = false, schedulerTimer = null, nextStepTime = 0, currentStep = 0, bassPulse = 0, kickPulse = 0, snarePulse = 0, planeEQ = null, guitarOnlyMode = false, analyser = null, fftData = null, worldLocked = false, briefingOpen = false;
 
       function buildLushHallIR(ctx, seconds, decay) {
         const rate = ctx.sampleRate, len = Math.floor(rate * seconds);
@@ -1755,8 +2038,14 @@
         planeEQ.frequency.value = 9500;
         planeEQ.Q.value = 0.7;
 
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 128;
+        analyser.smoothingTimeConstant = 0.76;
+        fftData = new Uint8Array(analyser.frequencyBinCount);
+
         comp.connect(planeEQ);
-        planeEQ.connect(masterGain);
+        planeEQ.connect(analyser);
+        analyser.connect(masterGain);
         masterGain.connect(audioCtx.destination);
 
         drumBus = audioCtx.createGain(); drumBus.gain.value = guitarOnlyMode ? 0.0001 : 0.86; drumBus.connect(comp);
@@ -2418,9 +2707,9 @@
       const daughterR = new THREE.Mesh(smoothSphere, cellMemMat);
       mitosisGroup.add(daughterL); mitosisGroup.add(daughterR);
 
-      const nucleusL = new THREE.Sprite(new THREE.SpriteMaterial({ map: goldFlare, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
-      const nucleusR = new THREE.Sprite(new THREE.SpriteMaterial({ map: goldFlare, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
-      nucleusL.scale.setScalar(1.25); nucleusR.scale.setScalar(1.25);
+      const nucMat = new THREE.MeshPhysicalMaterial({ color: 0xf8c471, emissive: 0x6b380c, roughness: 0.2, metalness: 0.25, clearcoat: 0.95, transparent: true, opacity: 0.86 });
+      const nucleusL = new THREE.Mesh(new THREE.SphereGeometry(0.42, 24, 20), nucMat);
+      const nucleusR = new THREE.Mesh(new THREE.SphereGeometry(0.42, 24, 20), nucMat);
       mitosisGroup.add(nucleusL); mitosisGroup.add(nucleusR);
 
       const spindleGeo = new THREE.BufferGeometry();
@@ -2561,7 +2850,7 @@
       })));
 
       const stemCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(0, -0.2, -0.3), new THREE.Vector3(0, -1.0, -0.45), new THREE.Vector3(0, -1.9, -0.6)]);
-      brainAssembly.add(new THREE.Mesh(new THREE.TubeGeometry(stemCurve, 18, 0.22, 10, false), new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.25 })));
+      brainAssembly.add(new THREE.Mesh(new THREE.TubeGeometry(stemCurve, 18, 0.22, 10, false), new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, emissive: 0x092438, roughness: 0.25, metalness: 0.3, clearcoat: 0.8, transparent: true, opacity: 0.42 })));
 
       const brainHubs = [
         new THREE.Vector3(0.55, 0.45, 1.75),  new THREE.Vector3(-0.55, 0.45, 1.75),
@@ -2633,28 +2922,46 @@
         if (isClosedRingTHC) bonds.push([3, 13], [13, 10], [10, 21]);
         else bonds.push([3, 13], [20, 21]);
 
-        const bPts = [];
-        bonds.forEach(([i, j]) => bPts.push(...atoms[i], ...atoms[j]));
-        const bGeo = new THREE.BufferGeometry();
-        bGeo.setAttribute('position', new THREE.Float32BufferAttribute(bPts, 3));
-        mol.add(new THREE.LineSegments(bGeo, new THREE.LineBasicMaterial({
-          color: isClosedRingTHC ? 0xf4a261 : 0x4ade80, transparent: true, opacity: 0.76, blending: THREE.AdditiveBlending
-        })));
+        const bondMat = new THREE.MeshStandardMaterial({
+          color: isClosedRingTHC ? 0xf4a261 : 0x4ade80,
+          emissive: isClosedRingTHC ? 0x5c2c0c : 0x0d4a26,
+          roughness: 0.28,
+          metalness: 0.65
+        });
+        const upAxis = new THREE.Vector3(0, 1, 0);
+        bonds.forEach(([i, j]) => {
+          const vA = new THREE.Vector3(...atoms[i]);
+          const vB = new THREE.Vector3(...atoms[j]);
+          const dir = new THREE.Vector3().subVectors(vB, vA);
+          const len = dir.length();
+          const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, len, 10), bondMat);
+          cyl.position.copy(vA).add(vB).multiplyScalar(0.5);
+          cyl.quaternion.setFromUnitVectors(upAxis, dir.clone().normalize());
+          mol.add(cyl);
+        });
 
         const critFlare = new THREE.Sprite(new THREE.SpriteMaterial({
-          map: isClosedRingTHC ? redFlare : greenFlare, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false
+          map: isClosedRingTHC ? redFlare : greenFlare, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false
         }));
-        critFlare.position.set(...atoms[13]); critFlare.scale.setScalar(1.15);
+        critFlare.position.set(...atoms[13]); critFlare.scale.setScalar(1.2);
         mol.add(critFlare);
+
+        const carbonMat = new THREE.MeshPhysicalMaterial({
+          color: 0x90e0ef, emissive: 0x102a3a, roughness: 0.18, metalness: 0.35, clearcoat: 0.9, clearcoatRoughness: 0.12
+        });
+        const oxygenMat = new THREE.MeshPhysicalMaterial({
+          color: isClosedRingTHC ? 0xfb7185 : 0x4ade80,
+          emissive: isClosedRingTHC ? 0x5c1122 : 0x0e4f28,
+          roughness: 0.14, metalness: 0.25, clearcoat: 1.0, clearcoatRoughness: 0.08
+        });
+        const cSphere = new THREE.SphereGeometry(0.13, 20, 16);
+        const oSphere = new THREE.SphereGeometry(0.19, 22, 18);
 
         atoms.forEach((p, idx) => {
           const isO = (idx === 12 || idx === 13);
-          const sp = new THREE.Sprite(new THREE.SpriteMaterial({
-            map: isO ? (isClosedRingTHC ? redFlare : greenFlare) : iceFlare,
-            transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending, depthWrite: false
-          }));
-          sp.position.set(...p); sp.scale.setScalar(isO ? 0.56 : 0.35);
-          mol.add(sp);
+          const mesh = new THREE.Mesh(isO ? oSphere : cSphere, isO ? oxygenMat : carbonMat);
+          mesh.position.set(...p);
+          mol.add(mesh);
         });
         return mol;
       }
@@ -2677,7 +2984,7 @@
         }
         gpcrGroup.add(new THREE.Mesh(
           new THREE.TubeGeometry(new THREE.CatmullRomCurve3(hPts), 36, 0.03, 6, false),
-          new THREE.MeshBasicMaterial({ color: 0xb392f0, transparent: true, opacity: 0.44, blending: THREE.AdditiveBlending })
+          new THREE.MeshPhysicalMaterial({ color: 0xb392f0, emissive: 0x2b1752, roughness: 0.22, metalness: 0.45, clearcoat: 0.85, transparent: true, opacity: 0.78 })
         ));
       }
       w4.add(gpcrGroup);
@@ -2724,6 +3031,9 @@
       });
       const wall = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(2.2, 0.85, 2.2)), castleMat);
       wall.position.y = 0.42; castleGroup.add(wall);
+      const castleSolidMat = new THREE.MeshStandardMaterial({ color: 0x2b2318, emissive: 0x171108, roughness: 0.62, metalness: 0.32, transparent: true, opacity: 0.72 });
+      const keepSolid = new THREE.Mesh(new THREE.BoxGeometry(1.26, 1.82, 1.26), castleSolidMat);
+      keepSolid.position.y = 0.92; castleGroup.add(keepSolid);
       w5.add(castleGroup);
 
       const loopPts = [];
@@ -2774,7 +3084,12 @@
       }
 
       const skyMat = new THREE.LineBasicMaterial({ color: 0x90e0ef, transparent: true, opacity: 0.44, blending: THREE.AdditiveBlending });
+      const skyGlassMat = new THREE.MeshPhysicalMaterial({
+        color: 0x0c233c, emissive: 0x04101f, roughness: 0.12, metalness: 0.82, clearcoat: 1.0, transparent: true, opacity: 0.64
+      });
       [[3.8, -13.5, 0.85, 3.4], [5.1, -14.2, 0.95, 5.2], [6.4, -15.0, 1.1, 7.1], [4.6, -16.2, 0.8, 4.6], [7.7, -16.8, 1.15, 8.6]].forEach(([tx, tz, w, h]) => {
+        const glassTower = new THREE.Mesh(new THREE.BoxGeometry(w * 0.97, h * 0.99, w * 0.97), skyGlassMat);
+        glassTower.position.set(tx, 0.1 + h / 2, tz); w5.add(glassTower);
         const box = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w, h, w)), skyMat);
         box.position.set(tx, 0.1 + h / 2, tz); w5.add(box);
         const flPts = [];
@@ -3169,6 +3484,10 @@
         lookY = (-(e.clientY / window.innerHeight) * 2 + 1) * 0.65;
       });
 
+      function getPortraitFovOffset() {
+        const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+        return aspect < 0.85 ? (0.85 - aspect) * 24 : 0;
+      }
       window.addEventListener('resize', () => {
         camera.aspect = window.innerWidth / window.innerHeight;
         camera.updateProjectionMatrix();
@@ -3194,9 +3513,17 @@
         bassPulse *= 0.91;
         kickPulse *= 0.84;
         snarePulse *= 0.80;
+        if (audioRunning && analyser && fftData) {
+          analyser.getByteFrequencyData(fftData);
+          const subE = (fftData[1] + fftData[2] + fftData[3]) / (3 * 255);
+          const midE = (fftData[8] + fftData[12] + fftData[16]) / (3 * 255);
+          kickPulse = Math.max(kickPulse, subE * 0.92);
+          snarePulse = Math.max(snarePulse, midE * 0.78);
+          drawMiniFFT(fftData);
+        }
 
         // PMV Beat-Reactive Camera Micro-Punch & Golden Edge Breath
-        const targetFov = 56 - kickPulse * 1.45 - snarePulse * 0.4;
+        const targetFov = (56 + getPortraitFovOffset()) - kickPulse * 1.45 - snarePulse * 0.4;
         if (Math.abs(camera.fov - targetFov) > 0.01) {
           camera.fov += (targetFov - camera.fov) * 0.28;
           camera.updateProjectionMatrix();
@@ -3205,7 +3532,7 @@
         fwHuge.style.transform = `translate3d(${(curLookX * -12).toFixed(1)}px, ${(Math.sin(t * 0.25) * 4).toFixed(1)}px, 0) scale(${(1 + kickPulse * 0.022).toFixed(4)})`;
 
         const curPlane = PLANES[activePlaneIdx];
-        if (!isTransitioning && !aboutOpen && !gateOpen && !revealRunning) planeElapsed += dt * 1000 * paceScale;
+        if (!isTransitioning && !aboutOpen && !briefingOpen && !gateOpen && !revealRunning && !worldLocked) planeElapsed += dt * 1000 * paceScale;
 
         const progress = Math.max(0, Math.min(1, planeElapsed / curPlane.duration));
         voyageFill.style.width = (progress * 100) + '%';
@@ -3436,7 +3763,7 @@
         gateOpen = false;
         arrivalGate.classList.add('hidden');
         document.getElementById('volumeSlider').value = String(chosenVol);
-        setVolume(chosenVol);
+        try { setVolume(chosenVol); } catch (_) {}
 
         const overlay = document.getElementById('grandReveal');
         const rCanvas = document.getElementById('revealCanvas');
@@ -3445,12 +3772,14 @@
         const epochEl = document.getElementById('revealEpoch');
         const lblEl = document.getElementById('revealLabel');
         const barFill = document.getElementById('revealBarFill');
+        const skipBtn = document.getElementById('revealSkipBtn');
 
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         rCanvas.width = window.innerWidth * dpr;
         rCanvas.height = window.innerHeight * dpr;
-        ctx.scale(dpr, dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         overlay.classList.add('active');
+        if (skipBtn) skipBtn.textContent = lang === 'ja' ? '今すぐ入場 ↗' : 'ENTER NOW ↗';
 
         const stages = [
           { yr: '2026 CE →', ja: '摩天楼と軌道の空', en: 'SKYSCRAPERS & ORBITAL SKIES' },
@@ -3460,39 +3789,56 @@
           { yr: '300,000 BCE →', ja: '焚き火と星明かり', en: 'HOMO SAPIENS & FIRST FIRE' }
         ];
 
-        const TOTAL_MS = 5200;
-        const startT = performance.now();
+        const TOTAL_MS = 5000;
+        // CRITICAL FIX: Use monotonic Date.now() for both start and tick so rAF clock skew can never produce negative elapsed (which froze at "6")
+        const startWallMs = Date.now();
+        let finished = false;
+        let failSafeId = null;
+
+        function finishReveal() {
+          if (finished) return;
+          finished = true;
+          if (failSafeId) clearTimeout(failSafeId);
+          overlay.classList.remove('active');
+          revealRunning = false;
+          planeElapsed = 0;
+          activateWorld(0, false, true);
+          triggerAnamorphicSweep();
+          triggerWarpBurst();
+        }
+
+        // Guaranteed fail-safe exit even if tab is backgrounded or rAF throttled
+        failSafeId = setTimeout(finishReveal, TOTAL_MS + 450);
+        if (skipBtn) skipBtn.onclick = finishReveal;
+        overlay.onclick = e => { if (e.target === overlay || e.target === rCanvas) finishReveal(); };
 
         function drawReverseFlashback(p) {
           const w = window.innerWidth, h = window.innerHeight;
           ctx.clearRect(0, 0, w, h);
 
-          // Stage index runs 0 (modern skyscrapers) -> 4 (campfires / starlight)
-          const inv = 1 - p;
-          const idx = Math.min(4, Math.floor(p * 5));
-          const remSec = Math.max(1, Math.ceil((1 - p) * 5));
+          const clampedP = Math.max(0, Math.min(1, p));
+          const inv = 1 - clampedP;
+          const idx = Math.min(4, Math.max(0, Math.floor(clampedP * 5)));
+          const remSec = Math.min(5, Math.max(1, Math.ceil(inv * 5)));
           numEl.textContent = String(remSec);
           epochEl.textContent = stages[idx].yr + (lang === 'ja' ? ' 逆再生' : ' REWIND');
           lblEl.textContent = lang === 'ja' ? stages[idx].ja : stages[idx].en;
-          barFill.style.transform = `scaleX(${Math.max(0, inv)})`;
+          barFill.style.transform = `scaleX(${inv.toFixed(4)})`;
 
-          // Semi-transparent architectural silhouettes collapsing backward
           ctx.save();
           ctx.translate(w / 2, h * 0.72);
-          ctx.strokeStyle = `rgba(144, 224, 239, ${0.42 * (1 - p * 0.45)})`;
-          ctx.lineWidth = 1.1;
+          ctx.strokeStyle = `rgba(144, 224, 239, ${(0.45 * (1 - clampedP * 0.45)).toFixed(3)})`;
+          ctx.lineWidth = 1.15;
 
-          // Skyscrapers dissolving down into town roofs into campfires
-          const towerCount = Math.max(3, Math.floor(26 * (1 - p * 0.85)));
+          const towerCount = Math.max(3, Math.floor(26 * (1 - clampedP * 0.85)));
           for (let i = 0; i < towerCount; i++) {
             const x = ((i / towerCount) - 0.5) * w * 0.88;
             const bw = 12 + (i % 5) * 9;
-            const bh = (60 + ((i * 73) % 210)) * Math.max(0.08, 1 - p * 0.92);
+            const bh = (60 + ((i * 73) % 210)) * Math.max(0.08, 1 - clampedP * 0.92);
             ctx.strokeRect(x - bw / 2, -bh, bw, bh);
           }
 
-          // Pulling light-trail highways in reverse
-          ctx.strokeStyle = `rgba(248, 196, 113, ${0.55 * Math.sin(Math.min(1, p * 1.2) * Math.PI)})`;
+          ctx.strokeStyle = `rgba(248, 196, 113, ${(0.58 * Math.sin(Math.min(1, clampedP * 1.15) * Math.PI)).toFixed(3)})`;
           for (let r = 0; r < 10; r++) {
             const rad = 60 + r * 38;
             ctx.beginPath();
@@ -3500,31 +3846,30 @@
             ctx.stroke();
           }
 
-          // Final embers / stars pulling to origin
-          const emberCount = Math.floor(20 + p * 55);
+          const emberCount = Math.floor(20 + clampedP * 55);
           for (let e = 0; e < emberCount; e++) {
-            const ang = (e * 2.3999) + p * 4.5;
-            const dist = ((e * 19) % 260) * (1 - p * 0.55);
+            const ang = (e * 2.3999) + clampedP * 4.5;
+            const dist = ((e * 19) % 260) * (1 - clampedP * 0.55);
             const ex = Math.cos(ang) * dist;
             const ey = -40 + Math.sin(ang) * dist * 0.65;
-            ctx.fillStyle = e % 2 === 0 ? `rgba(244,162,97,${0.35 + p * 0.5})` : `rgba(144,224,239,${0.3 + p * 0.4})`;
+            ctx.fillStyle = e % 2 === 0 ? `rgba(244,162,97,${(0.35 + clampedP * 0.5).toFixed(3)})` : `rgba(144,224,239,${(0.3 + clampedP * 0.4).toFixed(3)})`;
             ctx.fillRect(ex, ey, 2.2, 2.2);
           }
           ctx.restore();
         }
 
-        function tickReveal(now) {
-          const p = Math.min(1, (now - startT) / TOTAL_MS);
+        function tickReveal() {
+          if (finished) return;
+          const elapsed = Math.max(0, Date.now() - startWallMs);
+          const p = Math.min(1, elapsed / TOTAL_MS);
           drawReverseFlashback(p);
           if (p < 1) {
             requestAnimationFrame(tickReveal);
           } else {
-            overlay.classList.remove('active');
-            revealRunning = false;
-            planeElapsed = 0;
-            activateWorld(0, false, true);
+            finishReveal();
           }
         }
+        drawReverseFlashback(0);
         requestAnimationFrame(tickReveal);
       }
 
@@ -3626,6 +3971,79 @@
         }
       });
       window.addEventListener('keydown', e => { if (e.key === 'Escape') sourcesPopover.classList.remove('open'); });
+
+
+      // =====================================================================
+      // 9. V6: LIVE MINI FFT RENDERER, PAUSE/LOOP LOCK, EXECUTIVE DEAL ROOM
+      // =====================================================================
+      const fftCanvas = document.getElementById('fftMiniCanvas');
+      const fftCtx = fftCanvas ? fftCanvas.getContext('2d') : null;
+      function drawMiniFFT(bins) {
+        if (!fftCtx) return;
+        fftCtx.clearRect(0, 0, 28, 14);
+        const indices = [1, 3, 6, 10, 15, 22];
+        for (let i = 0; i < indices.length; i++) {
+          const val = bins[indices[i]] / 255;
+          const bh = Math.max(2, Math.round(val * 13));
+          fftCtx.fillStyle = i < 2 ? '#F8C471' : '#90E0EF';
+          fftCtx.fillRect(i * 4.6, 14 - bh, 3.2, bh);
+        }
+      }
+
+      // Pause / Loop Current World toggle + Spacebar shortcut
+      const loopLockBtn = document.getElementById('loopLockBtn');
+      function toggleWorldLock() {
+        worldLocked = !worldLocked;
+        if (loopLockBtn) {
+          loopLockBtn.textContent = worldLocked ? 'LOOP' : 'AUTO';
+          loopLockBtn.classList.toggle('locked', worldLocked);
+        }
+      }
+      if (loopLockBtn) loopLockBtn.addEventListener('click', toggleWorldLock);
+      window.addEventListener('keydown', e => {
+        if (e.code === 'Space' && !gateOpen && !revealRunning && !aboutOpen && !briefingOpen) {
+          if (document.activeElement && (document.activeElement.tagName === 'BUTTON' || document.activeElement.tagName === 'INPUT')) return;
+          e.preventDefault();
+          toggleWorldLock();
+        }
+      });
+
+      // Executive Deal-Room Modal + One-Click Copy Email
+      const briefingBackdrop = document.getElementById('briefingBackdrop');
+      const briefingBtn = document.getElementById('briefingBtn');
+      const briefingCloseBtn = document.getElementById('briefingCloseBtn');
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      const copyEmailLbl = document.getElementById('copyEmailLbl');
+
+      function openBriefing() {
+        briefingOpen = true;
+        document.getElementById('briefingTitle').textContent = lang === 'ja'
+          ? 'エグゼクティブ面談・投資ブリーフィング'
+          : 'Executive Briefing & Investor Access';
+        document.getElementById('briefingSub').textContent = lang === 'ja'
+          ? '単一アプリの資金調達ではなく、稼働中の検証・隔離・ハードウェア基盤から複数産業へ高速展開する母体への参画案内です。30 / 60 / 90日ゲートと単体採算データを個別開示します。'
+          : 'Direct access to Kazz for seed/strategic partners backing the sovereign venture engine. Review live Cockpit/SCCH harnesses, 30/60/90-day capital gates, and unit-margin proofs.';
+        briefingBackdrop.classList.add('open');
+      }
+      function closeBriefing() {
+        briefingOpen = false;
+        briefingBackdrop.classList.remove('open');
+      }
+      briefingBtn.addEventListener('click', openBriefing);
+      briefingCloseBtn.addEventListener('click', closeBriefing);
+      briefingBackdrop.addEventListener('click', e => { if (e.target === briefingBackdrop) closeBriefing(); });
+      window.addEventListener('keydown', e => { if (e.key === 'Escape') closeBriefing(); });
+
+      copyEmailBtn.addEventListener('click', () => {
+        const addr = 'kazzfortnite@gmail.com';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(addr).catch(() => {});
+        }
+        copyEmailLbl.textContent = lang === 'ja' ? 'コピー完了 ✓ kazzfortnite@gmail.com' : 'COPIED TO CLIPBOARD ✓ kazzfortnite@gmail.com';
+        setTimeout(() => {
+          copyEmailLbl.textContent = 'COPY DIRECT EMAIL · kazzfortnite@gmail.com';
+        }, 2400);
+      });
 
       applyLanguageChrome();
       activateWorld(0, false, true);
