@@ -4641,7 +4641,7 @@
         color: 0xffc878, size: 0.11, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending, depthWrite: false
       }));
       gateCorridor.add(gateForgeSparks);
-      w0Gate.add(gateCorridor);
+      w0.add(gateCorridor);
 
       // WORLD 0.5 (INDEX 1): STANDALONE 4D TESSERACT HYPERCUBE & INFINITE TIMELINE MATRIX
       // Real 4D (x,y,z,w) -> 3D stereographic projection rotating through XW & YW hyperspace planes
@@ -4770,7 +4770,7 @@
         glassWall.position.x = side * 6.2;
         tessCathedral.add(glassWall);
       }
-      w0.add(tessCathedral);
+      wTess.add(tessCathedral);
 
       // WORLD 1: DEEP COSMOS ODYSSEY (ACT 1: PLANET EARTH LEO -> ACT 2: MILKY WAY GALAXY -> ACT 3: EVER-EXPANDING UNIVERSE)
       const w1 = new THREE.Group();
@@ -6609,10 +6609,9 @@
           const bankingX = Math.sin(progress * Math.PI) * 0.42;
           camera.position.set(bankingX, 1.72 + Math.sin(progress * Math.PI) * 0.14, camZ);
           camera.lookAt(curLookX * 1.35, 1.85 + curLookY * 0.75, -8.5);
+          const openT = THREE.MathUtils.smoothstep(progress, 0.18, 0.80);
           gateForgeSparks.position.y = (t * 0.42) % 2.2;
           gateLightShaft.material.opacity = 0.045 + openT * 0.085 + kickPulse * 0.03;
-
-          const openT = THREE.MathUtils.smoothstep(progress, 0.18, 0.80);
           w0LeftWing.position.x = -openT * 5.0; w0LeftWing.rotation.y = openT * 0.62;
           w0RightWing.position.x = openT * 5.0; w0RightWing.rotation.y = -openT * 0.62;
           gateArchGroup.rotation.z = t * 0.14;
