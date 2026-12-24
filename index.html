@@ -1912,6 +1912,212 @@
       .bpm-pill { display: none; }
     }
 
+
+    /* === V9 TECHNOLOGICAL PLANE: SEQUENTIAL FOCUS, AGENTIC LEXICON STREAM & SIGNED VOUCH === */
+
+    /* Passive Ambient AI / Agentic / Cryptographic Lexicon Stream (Zero UI Overlap) */
+    #lexiconStream {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .lex-particle {
+      position: absolute;
+      max-width: 245px;
+      padding: 4px 9px;
+      border-left: 1px solid rgba(144, 224, 239, 0.20);
+      background: linear-gradient(90deg, rgba(6, 14, 28, 0.26), transparent);
+      font-family: 'JetBrains Mono', monospace;
+      pointer-events: none;
+      will-change: transform, opacity;
+      opacity: 0;
+    }
+    .lex-term {
+      font-size: 8.8px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(248, 196, 113, 0.42);
+      line-height: 1.25;
+    }
+    .lex-def {
+      font-family: 'Space Grotesk', 'Noto Sans JP', sans-serif;
+      font-size: 9.2px;
+      line-height: 1.32;
+      color: rgba(190, 228, 248, 0.30);
+      margin-top: 1px;
+    }
+
+    /* Sequential Sub-Stage Spotlight on Proof Cards & 3D Telemetry Pins */
+    .offshoot-card {
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease, border-color 0.36s ease, box-shadow 0.36s ease;
+    }
+    @media (min-width: 861px) {
+      .offshoot-card.stage-dimmed {
+        opacity: 0.44;
+        filter: saturate(0.75);
+      }
+      .offshoot-card.stage-focused {
+        opacity: 1;
+        border-color: rgba(248, 196, 113, 0.72);
+        box-shadow: 0 20px 46px rgba(0, 0, 0, 0.72), 0 0 26px rgba(248, 196, 113, 0.16);
+        transform: translateY(-4px);
+      }
+      .offshoot-card:hover {
+        opacity: 1 !important;
+        filter: none !important;
+      }
+    }
+    .spatial-pin.pin-spotlight {
+      border-color: rgba(248, 196, 113, 0.85);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75), 0 0 22px rgba(248, 196, 113, 0.28);
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+    .spatial-pin.pin-receded {
+      opacity: 0.18 !important;
+      transform: translate(-50%, -50%) scale(0.92);
+    }
+
+    /* Live Plane Sub-Focus Chapter Indicator Pill */
+    .subfocus-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(0, 255, 198, 0.08);
+      border: 1px solid rgba(0, 255, 198, 0.30);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #5efce8;
+    }
+
+    /* Signed Vouch Footer Trigger & Modal */
+    .vouch-btn {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      background: rgba(0, 255, 198, 0.10);
+      border: 1px solid rgba(0, 255, 198, 0.42);
+      color: #5efce8;
+      transition: all 0.2s ease;
+    }
+    .vouch-btn:hover {
+      background: rgba(0, 255, 198, 0.20);
+      box-shadow: 0 0 18px rgba(0, 255, 198, 0.26);
+      transform: translateY(-1px);
+    }
+    .vouch-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .vouch-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .vouch-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ice);
+    }
+    .vouch-select, .vouch-input, .vouch-textarea {
+      width: 100%;
+      background: rgba(5, 12, 24, 0.88);
+      border: 1px solid rgba(144, 224, 239, 0.30);
+      border-radius: 9px;
+      color: var(--fg);
+      padding: 9px 11px;
+      font-size: 12.5px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .vouch-select:focus, .vouch-input:focus, .vouch-textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 16px rgba(248, 196, 113, 0.18);
+    }
+    .vouch-textarea {
+      resize: none;
+      height: 76px;
+      line-height: 1.48;
+      user-select: text;
+    }
+    .vouch-input { user-select: text; }
+    .vouch-wall {
+      margin-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 185px;
+      overflow-y: auto;
+    }
+    .vouch-entry {
+      background: linear-gradient(135deg, rgba(248, 196, 113, 0.07), rgba(6, 14, 26, 0.78));
+      border: 1px solid rgba(248, 196, 113, 0.24);
+      border-left: 3px solid var(--gold);
+      border-radius: 9px;
+      padding: 8px 11px;
+    }
+    .vouch-entry-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+    .vouch-role-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #00ffc6;
+      background: rgba(0, 255, 198, 0.10);
+      border: 1px solid rgba(0, 255, 198, 0.32);
+      border-radius: 999px;
+      padding: 1px 8px;
+    }
+    .vouch-hash {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5px;
+      color: var(--faint);
+      letter-spacing: 0.08em;
+    }
+    .vouch-body-txt {
+      font-size: 11.8px;
+      line-height: 1.44;
+      color: var(--fg);
+    }
+    .vouch-signer {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      color: var(--gold);
+      margin-top: 3px;
+    }
+
+    @media (max-width: 680px) {
+      .lex-particle { max-width: 165px; }
+      .lex-def { display: none; }
+      .vouch-form-grid { grid-template-columns: 1fr; }
+      .subfocus-pill { display: none; }
+    }
+
   </style>
 </head>
 <body>
@@ -1920,6 +2126,7 @@
     <div id="fwHuge" class="fw-huge">FOUNDING AGE</div>
     <div id="fwSub" class="fw-sub">DIGITAL GOLD RUSH · ERA OF IDEAS &amp; BUILDERS</div>
   </div>
+  <div id="lexiconStream" aria-hidden="true"></div>
   <div id="spatialOverlay" aria-hidden="true"></div>
   <div class="cinema-grade" aria-hidden="true"></div>
   <div class="film-grain" aria-hidden="true"></div>
@@ -2007,8 +2214,9 @@
     <main class="mt-auto pb-2.5 sm:pb-3">
       <div id="storyStage" class="story-stage">
         <div class="flex flex-wrap items-center gap-3 mb-1">
-          <span id="planeTag" class="mono text-[10.5px] tracking-[0.18em]" style="color: var(--gold);">独立次元 01 // THE FOUNDER &amp; THE ENGINE</span>
-          <span id="planePillar" class="mono text-[10px] tracking-[0.12em]" style="color: var(--ice);">単一製品ではなく「事業を生み出し続ける母体」への投資</span>
+          <span id="planeTag" class="mono text-[10.5px] tracking-[0.18em]" style="color: var(--gold);">PLANE 01 // THE ARCHITECTURAL STANCE</span>
+          <span id="subFocusBadge" class="subfocus-pill">FOCUS 01 / 03</span>
+          <span id="planePillar" class="mono text-[10px] tracking-[0.12em]" style="color: var(--ice);">PRODUCTS EXPIRE. THE FORGE ENDURES</span>
         </div>
 
         <h1 id="planeTitle" class="mincho text-xl sm:text-3xl lg:text-[32px] leading-[1.22] mb-1" style="text-shadow: 0 10px 28px rgba(0,0,0,0.92);">
@@ -2038,6 +2246,7 @@
           <span class="cue-arrow">↕</span>
           <span id="scrollCueText">自動巡航中 · スクロール ↓ 加速 ／ ↑ 減速・戻る</span>
         </div>
+        <button id="vouchTriggerBtn" type="button" class="vouch-btn">署名 / VOUCH ✦</button>
         <button id="sourcesBtn" type="button" class="sources-btn">出典 / SOURCES</button>
         <button id="briefingBtn" type="button" class="briefing-btn">面談予約 / BRIEFING ↗</button>
       </div>
@@ -2227,6 +2436,60 @@
           <a href="mailto:kazzfortnite@gmail.com?subject=heroin.digital%20-%20Executive%20Briefing%20Request" class="deal-action-sec mono">DEFAULT MAIL APP ↗</a>
         </div>
       </div>
+    </div>
+  </div>
+
+
+  <!-- End-of-Voyage Signed Vouch Modal (Triggered Automatically After Viewing All 6 Planes + Accessible via VOUCH Button) -->
+  <div id="vouchBackdrop" class="about-backdrop" role="dialog" aria-modal="true" aria-labelledby="vouchModalTitle">
+    <div class="about-modal" style="max-width: 590px; border-color: rgba(0, 255, 198, 0.48); box-shadow: 0 30px 90px rgba(0,0,0,0.92), 0 0 46px rgba(0,255,198,0.16);">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <div id="vouchEyebrow" class="mono text-[10px] tracking-[0.2em]" style="color: #00ffc6;">VOYAGE COMPLETE // LEAVE A SIGNED VOUCH</div>
+          <h2 id="vouchModalTitle" class="mincho text-xl" style="color: var(--fg); margin-top: 2px;">全6次元を踏破 · 署名付きVouchを刻む</h2>
+        </div>
+        <button id="vouchCloseBtn" type="button" class="ex-pop-close" aria-label="Close Signed Vouch">×</button>
+      </div>
+
+      <p id="vouchLead" class="text-xs leading-[1.58]" style="color: var(--muted); margin-top: 8px;">
+        全6つの技術領域をご覧いただきありがとうございます。カズのどの側面（Visionary / Protector / Designer / Optimizer / Founder 等）に対する評価・推薦かを選び、140文字以内で署名を刻んでください。
+      </p>
+
+      <form id="vouchForm" autocomplete="off">
+        <div class="vouch-form-grid">
+          <div class="vouch-field">
+            <label for="vouchRoleSelect" class="vouch-label" id="vouchRoleLbl">TITLE ARCHETYPE // 称号選択</label>
+            <select id="vouchRoleSelect" class="vouch-select">
+              <option value="Visionary">Visionary (先見の開拓者)</option>
+              <option value="Protector">Protector (守護者・誠実な盾)</option>
+              <option value="Designer">Designer (体験と構造の設計者)</option>
+              <option value="Optimizer">Optimizer (極限の最適化職人)</option>
+              <option value="Founder">Founder (事業母体の創業者)</option>
+              <option value="Systems Architect">Systems Architect (統合システム建築家)</option>
+              <option value="Strategist">Strategist (冷徹な戦略家)</option>
+            </select>
+          </div>
+          <div class="vouch-field">
+            <label for="vouchNameInput" class="vouch-label" id="vouchNameLbl">YOUR HANDLE OR NAME // 署名者</label>
+            <input id="vouchNameInput" class="vouch-input" type="text" maxlength="42" placeholder="e.g. Alex Chen · Partner" required />
+          </div>
+        </div>
+
+        <div class="vouch-field" style="margin-top: 10px;">
+          <div class="flex items-center justify-between">
+            <label for="vouchBodyInput" class="vouch-label" id="vouchMsgLbl">SIGNED VOUCH // メッセージ (MAX 140 CHARS)</label>
+            <span id="vouchCharCount" class="mono text-[10px]" style="color: var(--gold);">0 / 140</span>
+          </div>
+          <textarea id="vouchBodyInput" class="vouch-textarea" maxlength="140" placeholder="140 characters max. What stood out most about Kazz, the engineering rigor, or this architecture?" required></textarea>
+        </div>
+
+        <div class="deal-action-row" style="margin-top: 12px;">
+          <button type="submit" id="vouchSubmitBtn" class="deal-action-primary mono">SIGN &amp; SEAL VOUCH ✦</button>
+          <button type="button" id="vouchTransmitBtn" class="deal-action-sec mono">TRANSMIT TO KAZZ ↗</button>
+        </div>
+      </form>
+
+      <div class="vouch-wall" id="vouchWall" aria-live="polite"></div>
     </div>
   </div>
 
@@ -2583,7 +2846,7 @@
       ];
 
       let audioCtx = null, masterGain = null, padBus = null, drumBus = null, reverbSend = null, stereoDelayNode = null, liveTempoFactor = 1.0, liveStepSec = STEP_SEC, latchCardCursor = 0, latchPinCursor = 0;
-      let audioRunning = false, schedulerTimer = null, nextStepTime = 0, currentStep = 0, bassPulse = 0, kickPulse = 0, snarePulse = 0, planeEQ = null, guitarOnlyMode = false, analyser = null, fftData = null, worldLocked = false, briefingOpen = false;
+      let audioRunning = false, schedulerTimer = null, nextStepTime = 0, currentStep = 0, bassPulse = 0, kickPulse = 0, snarePulse = 0, planeEQ = null, guitarOnlyMode = false, analyser = null, fftData = null, worldLocked = false, briefingOpen = false, vouchOpen = false, lastSubStageKey = '';
 
       function buildLushHallIR(ctx, seconds, decay) {
         const rate = ctx.sampleRate, len = Math.floor(rate * seconds);
@@ -4363,6 +4626,8 @@
           : 'Auto-cruising · Scroll ↓ accelerate / ↑ slow or rewind plane';
         document.getElementById('aboutBtnLabel').textContent = lang === 'ja' ? '人物像 / ABOUT' : 'ABOUT ME';
         document.getElementById('sourcesBtn').textContent = lang === 'ja' ? '出典 / SOURCES' : 'SOURCES';
+        const vb = document.getElementById('vouchTriggerBtn');
+        if (vb) vb.textContent = lang === 'ja' ? '署名 / VOUCH ✦' : 'LEAVE VOUCH ✦';
         document.getElementById('briefingBtn').textContent = lang === 'ja' ? '面談予約 / BRIEFING ↗' : 'REQUEST BRIEFING ↗';
         updatePinLanguage();
       }
@@ -4523,38 +4788,84 @@
         fwHuge.style.transform = `translate3d(${(curLookX * -12).toFixed(1)}px, ${(Math.sin(t * 0.25) * 4).toFixed(1)}px, 0) scale(${(1 + kickPulse * 0.022).toFixed(4)})`;
 
         const curPlane = PLANES[activePlaneIdx];
-        if (!isTransitioning && !aboutOpen && !briefingOpen && !gateOpen && !revealRunning && !worldLocked) planeElapsed += dt * 1000 * paceScale;
+        if (!isTransitioning && !aboutOpen && !briefingOpen && !vouchOpen && !gateOpen && !revealRunning && !worldLocked) planeElapsed += dt * 1000 * paceScale;
 
         const progress = Math.max(0, Math.min(1, planeElapsed / curPlane.duration));
         voyageFill.style.width = (progress * 100) + '%';
 
         if (!isTransitioning) {
-          if (planeElapsed >= curPlane.duration) activateWorld(activePlaneIdx + 1, false, false);
+          if (planeElapsed >= curPlane.duration) {
+            if (activePlaneIdx === PLANES.length - 1 && !hasPromptedVouchOnce) {
+              hasPromptedVouchOnce = true;
+              openVouchModal(true);
+            }
+            activateWorld(activePlaneIdx + 1, false, false);
+          }
           else if (planeElapsed < -150) activateWorld(activePlaneIdx - 1, true, false);
         }
 
         curLookX += (lookX - curLookX) * 0.045;
         curLookY += (lookY - curLookY) * 0.045;
 
-        if (activePlaneIdx === 0) {
-          const camZ = 11.8 - progress * 8.4;
-          camera.position.set(Math.sin(t * 0.3) * 0.22, 1.55, camZ);
-          camera.lookAt(curLookX * 1.4, 1.45 + curLookY * 0.8, -6);
+        // Sequential Time-Synced Sub-Stage Index (0 -> 1 -> 2 synced to layer timer & music bars)
+        const subStageIdx = Math.min(2, Math.floor(progress * 3));
+        updateSequentialStageFocus(activePlaneIdx, subStageIdx, progress);
 
-          const openT = THREE.MathUtils.smoothstep(progress, 0.12, 0.78);
-          w0LeftWing.position.x = -openT * 4.8; w0LeftWing.rotation.y = openT * 0.58;
-          w0RightWing.position.x = openT * 4.8; w0RightWing.rotation.y = -openT * 0.58;
+        if (activePlaneIdx === 0) {
+          // Sequential Fly-Through: Approach K-Shield Seal -> Part the Iris Wings -> Glide Deep Through Golden Timelines
+          const camZ = 12.2 - progress * 10.6;
+          const bankingX = Math.sin(progress * Math.PI * 2) * 0.65;
+          camera.position.set(bankingX, 1.58 + Math.sin(progress * Math.PI) * 0.25, camZ);
+          camera.lookAt(bankingX * 0.35 + curLookX * 1.3, 1.48 + curLookY * 0.75, -7.5);
+
+          const openT = THREE.MathUtils.smoothstep(progress, 0.16, 0.72);
+          w0LeftWing.position.x = -openT * 5.2; w0LeftWing.rotation.y = openT * 0.64;
+          w0RightWing.position.x = openT * 5.2; w0RightWing.rotation.y = -openT * 0.64;
           w0Flare.material.opacity = (1.0 - openT * 0.75) * (0.68 + 0.25 * Math.sin(t * 2.4));
 
         } else if (activePlaneIdx === 1) {
-          camera.position.set(Math.sin(t * 0.25) * 0.55, 1.9, 2.0 - progress * 7.2);
-          camera.lookAt(0.6 + curLookX * 2.0, 2.6 + curLookY * 1.0, -24);
+          // Sequential Fly-By: Sweep Past Tactical Constellation -> Bank Across Relativistic Gargantua Accretion Disk
+          const sweepX = THREE.MathUtils.lerp(-4.6, 3.8, THREE.MathUtils.smoothstep(progress, 0.0, 1.0));
+          const sweepZ = 3.2 - progress * 9.4;
+          const lookTargetX = THREE.MathUtils.lerp(-4.2, 3.2, THREE.MathUtils.smoothstep(progress, 0.08, 0.92));
+          camera.position.set(sweepX, 1.85 + Math.sin(progress * Math.PI) * 0.65, sweepZ);
+          camera.lookAt(lookTargetX + curLookX * 1.6, 2.55 + curLookY * 0.9, -24);
 
         } else if (activePlaneIdx === 2) {
-          camera.position.set(Math.sin(t * 0.28) * 0.4, 1.95, 0.8 - progress * 2.1);
-          camera.lookAt(curLookX * 1.6, 2.05 + curLookY * 0.85, -9.5);
+          // Sequential Biological Fly-By:
+          // Act 1 (0.00-0.34): Close-up on Live Mitosis Cleavage (Center)
+          // Act 2 (0.34-0.67): Glide Left to Biconcave Erythrocytes (Bio-Physiology)
+          // Act 3 (0.67-1.00): Glide Right to Immune Leukocyte (Clinical Biomarker Separation)
+          let targetX = 0, targetZ = -9.5, camX = 0, camZ = -1.6;
+          if (progress < 0.34) {
+            const u = THREE.MathUtils.smoothstep(progress, 0.0, 0.34);
+            camX = THREE.MathUtils.lerp(0.0, -0.8, u);
+            camZ = THREE.MathUtils.lerp(-1.2, -3.2, u);
+            targetX = 0.0; targetZ = -9.5;
+          } else if (progress < 0.67) {
+            const u = THREE.MathUtils.smoothstep(progress, 0.34, 0.67);
+            camX = THREE.MathUtils.lerp(-0.8, -4.6, u);
+            camZ = THREE.MathUtils.lerp(-3.2, -4.2, u);
+            targetX = THREE.MathUtils.lerp(0.0, -4.8, u);
+            targetZ = THREE.MathUtils.lerp(-9.5, -10.8, u);
+          } else {
+            const u = THREE.MathUtils.smoothstep(progress, 0.67, 1.0);
+            camX = THREE.MathUtils.lerp(-4.6, 4.5, u);
+            camZ = THREE.MathUtils.lerp(-4.2, -3.8, u);
+            targetX = THREE.MathUtils.lerp(-4.8, 4.8, u);
+            targetZ = -10.5;
+          }
+          camera.position.set(camX, 2.35 + Math.sin(t * 0.6) * 0.08, camZ);
+          camera.lookAt(targetX + curLookX * 1.1, 2.35 + curLookY * 0.65, targetZ);
 
-          const div = THREE.MathUtils.smoothstep((Math.sin(t * 0.75 - 0.6) * 0.5 + 0.5), 0.05, 0.95);
+          // Scale spotlighted biological assembly subtly in sync with active act
+          const sMit = progress < 0.36 ? 1.12 : 0.78;
+          mitosisGroup.scale.lerp(new THREE.Vector3(sMit, sMit, sMit), 0.08);
+          const sImm = progress >= 0.64 ? 1.18 : 0.76;
+          immuneGroup.scale.lerp(new THREE.Vector3(sImm, sImm, sImm), 0.08);
+
+          // Mitosis cleavage synced directly to layer timer so viewers watch full division!
+          const div = THREE.MathUtils.smoothstep((progress * 1.8) % 1.0, 0.06, 0.92);
           const sep = 0.18 + div * 1.48;
           daughterL.position.x = -sep; daughterR.position.x = sep;
           const stretch = 1.0 + Math.sin(div * Math.PI) * 0.28;
@@ -4570,15 +4881,18 @@
             spArr[s * 6 + 3] = sep * 1.1; spArr[s * 6 + 4] = bowY; spArr[s * 6 + 5] = bowZ;
           }
           spindleGeo.attributes.position.needsUpdate = true;
-          rbcList.forEach((m, idx) => { m.rotation.y += dt * (0.4 + idx * 0.15); m.rotation.x += dt * 0.22; });
-          immuneGroup.rotation.y -= dt * 0.24;
+          rbcList.forEach((m, idx) => { m.rotation.y += dt * (0.45 + idx * 0.15); m.rotation.x += dt * 0.22; });
+          immuneGroup.rotation.y -= dt * 0.28;
 
         } else if (activePlaneIdx === 3) {
-          camera.position.set(Math.sin(t * 0.22) * 0.45, 2.25, -1.5 - progress * 2.2);
-          camera.lookAt(curLookX * 1.3, 1.95 + curLookY * 0.8, -9.2);
+          // Sequential 360-Degree Cortical Tour:
+          // Rotates smoothly from Prefrontal Frontal Lobe -> Hippocampus Temporal -> Occipital Visual & Cerebellum
+          camera.position.set(Math.sin(progress * Math.PI) * 0.85, 2.35, -2.1 - Math.sin(progress * Math.PI) * 1.1);
+          camera.lookAt(curLookX * 1.1, 2.15 + curLookY * 0.7, -9.2);
 
-          brainAssembly.rotation.y = Math.sin(t * 0.36) * 0.68 + curLookX * 0.22;
-          brainAssembly.rotation.x = 0.12 + Math.cos(t * 0.28) * 0.07;
+          const tourAngle = THREE.MathUtils.lerp(-0.45, Math.PI * 1.28, THREE.MathUtils.smoothstep(progress, 0.0, 1.0));
+          brainAssembly.rotation.y = tourAngle + curLookX * 0.18;
+          brainAssembly.rotation.x = 0.14 + Math.sin(progress * Math.PI * 2) * 0.08;
 
           const synBoost = 0.65 + Math.abs(paceScale) * 0.6;
           brainSynapses.forEach((s, idx) => {
@@ -4591,19 +4905,67 @@
           brainLocalPins.forEach(bp => bp.pinRef.pos.copy(bp.local).applyMatrix4(brainAssembly.matrixWorld));
 
         } else if (activePlaneIdx === 4) {
-          camera.position.set(Math.sin(t * 0.25) * 0.32, 2.25, -1.0 - progress * 1.7);
-          camera.lookAt(curLookX * 1.4, 2.25 + curLookY * 0.75, -9.5);
+          // Revolving 3D Turntable Carousel (Fixes side-by-side overcrowding in 1C04D16A...png!):
+          // Each molecule / GPCR helix orbits smoothly into foreground center-stage hero spotlight one by one!
+          const carouselAngle = progress * Math.PI * 2 * 0.92;
+          const radX = 4.35, radZ = 2.85, centerZ = -10.4;
+          const items = [
+            { obj: thcMol, pinIdx: 0, basePhase: Math.PI * 0.5, baseScale: 0.86 },     // Act 1 foreground: Closed-Ring Δ9-THC
+            { obj: gpcrGroup, pinIdx: 1, basePhase: Math.PI * 1.16, baseScale: 1.05 }, // Act 2 foreground: 7-Helix GPCR & Hex-Crypto
+            { obj: cbdMol, pinIdx: 2, basePhase: Math.PI * 1.83, baseScale: 0.86 }     // Act 3 foreground: Open-Ring CBD
+          ];
+          const w4Pins = spatialPinsData.filter(p => p.planeIdx === 4);
+          items.forEach((it, idx) => {
+            const a = it.basePhase - carouselAngle;
+            const px = Math.cos(a) * radX;
+            const pz = centerZ + Math.sin(a) * radZ; // sin(a)=+1 is closest to camera (-7.55), sin(a)=-1 is deep (-13.25)
+            const depthNorm = (Math.sin(a) + 1) * 0.5; // 1 = front hero spotlight, 0 = background
+            const sc = it.baseScale * (0.62 + depthNorm * 0.56);
+            it.obj.position.set(px, 2.55 + depthNorm * 0.25 + Math.sin(t * 1.5 + idx) * 0.06, pz);
+            it.obj.scale.setScalar(sc);
+            it.obj.rotation.y = t * 0.45 + idx;
+            if (w4Pins[it.pinIdx]) {
+              w4Pins[it.pinIdx].pos.set(px, 2.55 + depthNorm * 1.55, pz);
+            }
+          });
 
-          thcMol.rotation.y = Math.sin(t * 0.55) * 0.48;
-          thcMol.position.y = 2.75 + Math.sin(t * 1.4) * 0.10;
-          cbdMol.rotation.y = -Math.sin(t * 0.55) * 0.48;
-          cbdMol.position.y = 2.75 + Math.cos(t * 1.4) * 0.10;
-          gpcrGroup.rotation.y = t * 0.35;
+          camera.position.set(Math.sin(t * 0.22) * 0.25, 2.45, -1.8);
+          camera.lookAt(curLookX * 1.1, 2.35 + curLookY * 0.65, -9.8);
 
         } else if (activePlaneIdx === 5) {
-          const narrowLift = window.innerWidth < 860 ? -1.75 : -0.45;
-          camera.position.set(-1.4 + progress * 3.0, 2.15 + progress * 0.85, -0.6 - progress * 2.5);
-          camera.lookAt(0.2 + curLookX * 1.8, 1.55 + narrowLift + progress * 0.55 + curLookY * 0.85, -12.0);
+          // Sequential Civilization Fly-Along:
+          // Act 1 (0.00-0.33): Low flight past Sapiens Campfire & Medieval Stone Citadel
+          // Act 2 (0.33-0.66): Sweep over Crimson Habit Loop Trap & Green Sovereign Off-Ramp
+          // Act 3 (0.66-1.00): Ascend along the Golden Expressway up past Glass Skyscrapers into Orbit
+          const narrowLift = window.innerWidth < 860 ? -1.45 : -0.25;
+          let camX, camY, camZ, lookX5, lookY5, lookZ5;
+          if (progress < 0.34) {
+            const u = THREE.MathUtils.smoothstep(progress, 0.0, 0.34);
+            camX = THREE.MathUtils.lerp(-8.2, -3.6, u);
+            camY = THREE.MathUtils.lerp(1.65, 2.05, u);
+            camZ = THREE.MathUtils.lerp(-4.8, -5.4, u);
+            lookX5 = THREE.MathUtils.lerp(-8.0, -4.2, u);
+            lookY5 = THREE.MathUtils.lerp(0.85, 1.25, u);
+            lookZ5 = THREE.MathUtils.lerp(-10.8, -12.0, u);
+          } else if (progress < 0.68) {
+            const u = THREE.MathUtils.smoothstep(progress, 0.34, 0.68);
+            camX = THREE.MathUtils.lerp(-3.6, 1.8, u);
+            camY = THREE.MathUtils.lerp(2.05, 2.35, u);
+            camZ = THREE.MathUtils.lerp(-5.4, -4.2, u);
+            lookX5 = THREE.MathUtils.lerp(-4.2, 1.8, u);
+            lookY5 = THREE.MathUtils.lerp(1.25, 1.15, u);
+            lookZ5 = THREE.MathUtils.lerp(-12.0, -9.6, u);
+          } else {
+            const u = THREE.MathUtils.smoothstep(progress, 0.68, 1.0);
+            camX = THREE.MathUtils.lerp(1.8, 4.6, u);
+            camY = THREE.MathUtils.lerp(2.35, 4.45, u);
+            camZ = THREE.MathUtils.lerp(-4.2, -6.8, u);
+            lookX5 = THREE.MathUtils.lerp(1.8, 6.8, u);
+            lookY5 = THREE.MathUtils.lerp(1.15, 4.85, u);
+            lookZ5 = THREE.MathUtils.lerp(-9.6, -16.2, u);
+          }
+          camera.position.set(camX, camY, camZ);
+          camera.lookAt(lookX5 + curLookX * 1.3, lookY5 + narrowLift * 0.45 + curLookY * 0.75, lookZ5);
 
           trappedCars.forEach(car => {
             car.t = (car.t + dt * car.speed * (0.7 + Math.abs(paceScale) * 0.4)) % 1;
@@ -4650,9 +5012,16 @@
           placedBoxes.push({ x: sx, y: sy });
           pin.el.style.left = sx + 'px';
           pin.el.style.top = sy + 'px';
-          pin.el.style.opacity = '0.94';
+          const planePins = spatialPinsData.filter(p => p.planeIdx === activePlaneIdx);
+          const myLocalIdx = planePins.indexOf(pin);
+          const activePinSlot = Math.min(planePins.length - 1, Math.floor(progress * planePins.length));
+          const isSpotlight = (myLocalIdx === activePinSlot);
+          pin.el.classList.toggle('pin-spotlight', isSpotlight);
+          pin.el.classList.toggle('pin-receded', !isSpotlight && planePins.length > 1);
+          pin.el.style.opacity = isSpotlight ? '0.98' : '0.22';
         });
 
+        updateLexiconParticles(dt);
         renderer.render(scene, camera);
       }
 
@@ -5097,6 +5466,258 @@
           copyEmailLbl.textContent = 'COPY DIRECT EMAIL · kazzfortnite@gmail.com';
         }, 2400);
       });
+
+
+      // =====================================================================
+      // 10. V9: SEQUENTIAL SUB-STAGE SYNC, PASSIVE AI LEXICON STREAM & VOUCH
+      // =====================================================================
+      const visitedPlanesSet = new Set([0]);
+      let hasPromptedVouchOnce = false;
+
+      function updateSequentialStageFocus(planeIdx, subIdx, progress) {
+        visitedPlanesSet.add(planeIdx);
+        const key = planeIdx + ':' + subIdx;
+        if (key === lastSubStageKey) return;
+        lastSubStageKey = key;
+
+        const badge = document.getElementById('subFocusBadge');
+        if (badge) {
+          badge.textContent = (lang === 'ja' ? `焦点 0${subIdx + 1} / 03` : `FOCUS 0${subIdx + 1} / 03`);
+        }
+
+        // Spotlight the matching Proof card in syncopation with the 3D camera fly-by!
+        const cards = offshootGrid ? offshootGrid.querySelectorAll('.offshoot-card') : [];
+        cards.forEach((c, idx) => {
+          c.classList.toggle('stage-focused', idx === subIdx);
+          c.classList.toggle('stage-dimmed', idx !== subIdx);
+        });
+
+        // Auto-rotate desktop 3D holographic dock view if plane has multiple artifacts
+        const dockKeys = PLANE_DOCK_KEYS[planeIdx] || [];
+        if (dockKeys.length > 1) {
+          const nextDockKey = dockKeys[subIdx % dockKeys.length];
+          if (nextDockKey !== activeDockRefKey) {
+            activeDockRefKey = nextDockKey;
+            renderHoloDock(planeIdx);
+          }
+        }
+      }
+
+      // Passive Educational AI / Agentic / LLM / Systems Lexicon Stream
+      const AI_TECH_LEXICON = [
+        { t: 'AGENTIC HARNESS', en: 'Deterministic execution loop wrapping LLM reasoning with tool sandboxes and verification gates.', ja: '推論モデルを隔離実行環境と検証ゲートで統御する自律制御骨格。' },
+        { t: 'SPLIT-COHORT EVAL', en: 'Auditing vision or LLM outputs across isolated batches to catch false-positive distribution drift.', ja: 'バッチ間の分布ドリフトと偽陽性を暴く分割コホート検証法。' },
+        { t: 'KV-CACHE LOCALITY', en: 'Retaining attention key-value tensors across turns for sub-second low-cost agent context reuse.', ja: '注意機構のKVテンソルを再利用し応答遅延と推論コストを圧縮する技術。' },
+        { t: 'DETERMINISTIC KVM SNAPSHOT', en: 'Sub-second hypervisor state rollback guaranteeing zero persistence after untrusted tool runs.', ja: '未検証コード実行後に数秒でクリーン状態へ戻す仮想化スナップショット。' },
+        { t: 'GRAPH-SYNC MEMORY (SCCH)', en: 'Multi-pass AST and repository state reconciliation preventing stale context hallucinations.', ja: 'コード構造と記憶グラフを多段階照合し古い文脈による幻覚を防ぐ機構。' },
+        { t: 'EGRESS DIFF PREVIEW', en: 'Human-in-the-loop payload inspection before an autonomous agent transmits external data.', ja: '自律エージェントが外部通信を行う前に差分を人間へ提示する安全境界。' },
+        { t: 'REGRESSION FLYWHEEL', en: 'Converting every production failure automatically into a permanent unit evaluation case.', ja: '現場で起きた失敗を自動的に恒久的な回帰テストへ変換する自己進化ループ。' },
+        { t: 'STEREOSPECIFIC ISOMERISM', en: 'Identical molecular formula yielding opposite biological signaling from a single bond geometry.', ja: '同一化学式でも単一結合の立体配置で生理作用が反転する分子幾何学。' },
+        { t: 'CRDT STATE RECONCILIATION', en: 'Conflict-free ledger merging across disconnected tactical nodes without central coordination.', ja: '通信断絶下の複数拠点データを復帰時に無矛盾で統合する分散台帳理論。' },
+        { t: 'HEX-PROTOCOL WRAPPING', en: 'Layered cryptographic framing and bit-level boundary validation for firmware and pairing.', ja: 'ファームウェア署名とペアリング境界を保護する多層16進暗号フレーミング。' },
+        { t: 'SPECULATIVE DECODING', en: 'Drafting token sequences with a fast model verified in parallel by a frontier oracle.', ja: '高速ドラフト生成と上位モデル並列検証を組み合わせる推論高速化手法。' },
+        { t: 'ATTRIBUTION SEPARATION', en: 'Keeping subjective human self-reports structurally isolated from sensor telemetry.', ja: '人間の主観申告とセンサー客観計測値をデータ構造レベルで分離する設計。' },
+        { t: 'TOOL-CALL SANDBOXING', en: 'Isolating filesystem, network, and process privileges per autonomous worker invocation.', ja: '並列AIワーカーごとにファイル・通信権限を最小隔離する実行制御。' },
+        { t: 'SOVEREIGN OFF-RAMP', en: 'Pre-committed 30/60/90-day unit-economics gate governing scale, spin-out, or clean pivot.', ja: '30/60/90日ごとの採算指標に基づき拡張・派生・撤退を決める資本規律。' }
+      ];
+
+      const lexiconHost = document.getElementById('lexiconStream');
+      const activeLexParticles = [];
+      let lexCursor = 0;
+
+      function spawnLexiconParticle() {
+        if (!lexiconHost || gateOpen || revealRunning || document.hidden) return;
+        if (activeLexParticles.length >= (window.innerWidth < 680 ? 3 : 6)) return;
+
+        const item = AI_TECH_LEXICON[lexCursor % AI_TECH_LEXICON.length];
+        lexCursor++;
+
+        const el = document.createElement('div');
+        el.className = 'lex-particle';
+        el.innerHTML = `<div class="lex-term">${item.t}</div><div class="lex-def">${lang === 'ja' ? item.ja : item.en}</div>`;
+        lexiconHost.appendChild(el);
+
+        const w = window.innerWidth, h = window.innerHeight;
+        // Spawn strictly inside quiet upper-mid atmospheric bands avoiding left rail, right dock, and bottom pitch cards
+        const mode = lexCursor % 3; // 0: gentle vertical fall, 1: horizontal drift right, 2: upward thermal rise
+        let x, y, vx, vy;
+        if (mode === 0) {
+          x = w * (0.16 + Math.random() * 0.56);
+          y = h * 0.11;
+          vx = (Math.random() - 0.5) * 6;
+          vy = 11 + Math.random() * 9;
+        } else if (mode === 1) {
+          x = w * 0.12;
+          y = h * (0.16 + Math.random() * 0.30);
+          vx = 18 + Math.random() * 14;
+          vy = (Math.random() - 0.5) * 4;
+        } else {
+          x = w * (0.18 + Math.random() * 0.52);
+          y = h * 0.48;
+          vx = (Math.random() - 0.5) * 7;
+          vy = -(10 + Math.random() * 8);
+        }
+
+        activeLexParticles.push({
+          el, x, y, vx, vy,
+          age: 0,
+          life: 8.5 + Math.random() * 4.5
+        });
+      }
+
+      function updateLexiconParticles(dt) {
+        const speedMult = 0.75 + Math.min(1.8, Math.abs(paceScale)) * 0.35;
+        for (let i = activeLexParticles.length - 1; i >= 0; i--) {
+          const p = activeLexParticles[i];
+          p.age += dt;
+          if (p.age >= p.life) {
+            p.el.remove();
+            activeLexParticles.splice(i, 1);
+            continue;
+          }
+          p.x += p.vx * dt * speedMult;
+          p.y += p.vy * dt * speedMult;
+          const lifeRatio = p.age / p.life;
+          const alpha = lifeRatio < 0.18
+            ? (lifeRatio / 0.18)
+            : (lifeRatio > 0.78 ? (1 - (lifeRatio - 0.78) / 0.22) : 1);
+          p.el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0)`;
+          p.el.style.opacity = (alpha * 0.86).toFixed(3);
+        }
+      }
+
+      setInterval(spawnLexiconParticle, 1950);
+      setTimeout(spawnLexiconParticle, 600);
+
+      // Signed Vouch Ledger System (140-char limit, Preset Archetypes, Persistent Storage + Cryptographic Seal Hash)
+      const VOUCH_STORAGE_KEY = 'kazz_signed_vouches_v1';
+      const DEFAULT_SEED_VOUCHES = [
+        { role: 'Systems Architect', name: 'N3XUS Telemetry Audit', body: 'Rare full-stack command from isolated multi-agent harnesses down to local binary replay parsing and custom firmware.', hash: '0x8F4A·C91E' },
+        { role: 'Protector', name: 'XPLOC Program Snapshot', body: 'Builds high-output systems that put long-term human development and clean verification ahead of quick shortcuts.', hash: '0x3D12·A70B' }
+      ];
+
+      function loadVouches() {
+        try {
+          const raw = localStorage.getItem(VOUCH_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length) return parsed;
+          }
+        } catch (_) {}
+        return DEFAULT_SEED_VOUCHES.slice();
+      }
+
+      function saveVouches(list) {
+        try { localStorage.setItem(VOUCH_STORAGE_KEY, JSON.stringify(list.slice(0, 25))); } catch (_) {}
+      }
+
+      function computeVouchSeal(str) {
+        let h1 = 0x811c9dc5;
+        for (let i = 0; i < str.length; i++) {
+          h1 ^= str.charCodeAt(i);
+          h1 = Math.imul(h1, 0x01000193) >>> 0;
+        }
+        const hex = h1.toString(16).toUpperCase().padStart(8, '0');
+        return '0x' + hex.slice(0, 4) + '·' + hex.slice(4, 8);
+      }
+
+      const vouchBackdrop = document.getElementById('vouchBackdrop');
+      const vouchTriggerBtn = document.getElementById('vouchTriggerBtn');
+      const vouchCloseBtn = document.getElementById('vouchCloseBtn');
+      const vouchForm = document.getElementById('vouchForm');
+      const vouchRoleSelect = document.getElementById('vouchRoleSelect');
+      const vouchNameInput = document.getElementById('vouchNameInput');
+      const vouchBodyInput = document.getElementById('vouchBodyInput');
+      const vouchCharCount = document.getElementById('vouchCharCount');
+      const vouchWall = document.getElementById('vouchWall');
+      const vouchTransmitBtn = document.getElementById('vouchTransmitBtn');
+
+      function escapeHtmlSafe(s) {
+        return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+      }
+
+      function renderVouchWall() {
+        const list = loadVouches();
+        vouchWall.innerHTML = list.map(v =>
+          `<div class="vouch-entry">` +
+            `<div class="vouch-entry-top">` +
+              `<span class="vouch-role-badge">${escapeHtmlSafe(v.role)}</span>` +
+              `<span class="vouch-hash">SEAL ${escapeHtmlSafe(v.hash || '0x7A19·F04C')}</span>` +
+            `</div>` +
+            `<div class="vouch-body-txt">“${escapeHtmlSafe(v.body)}”</div>` +
+            `<div class="vouch-signer">SIGNED BY // ${escapeHtmlSafe(v.name)}</div>` +
+          `</div>`
+        ).join('');
+      }
+
+      function openVouchModal(fromCompletion) {
+        vouchOpen = true;
+        document.getElementById('vouchEyebrow').textContent = fromCompletion
+          ? (lang === 'ja' ? 'ALL 6 PLANES COMPLETED // SIGNED VOUCH' : 'ALL 6 PLANES COMPLETED // LEAVE A SIGNED VOUCH')
+          : 'SOVEREIGN LEDGER // LEAVE A SIGNED VOUCH';
+        document.getElementById('vouchModalTitle').textContent = lang === 'ja'
+          ? '署名付き Vouch（推薦・証言）を刻む'
+          : 'Sign & Seal a 140-Character Vouch';
+        document.getElementById('vouchLead').textContent = lang === 'ja'
+          ? '全領域をご覧いただきありがとうございます。称号プリセット（Visionary / Protector / Designer / Optimizer / Founder 等）を選択し、140文字以内であなたの署名を刻んでください。'
+          : 'You experienced the full architecture. Choose the archetype that fits best (Visionary, Protector, Designer, Optimizer, Founder) and leave a signed 140-character vouch.';
+        renderVouchWall();
+        vouchBackdrop.classList.add('open');
+      }
+
+      function closeVouchModal() {
+        vouchOpen = false;
+        vouchBackdrop.classList.remove('open');
+      }
+
+      if (vouchTriggerBtn) vouchTriggerBtn.addEventListener('click', () => openVouchModal(false));
+      if (vouchCloseBtn) vouchCloseBtn.addEventListener('click', closeVouchModal);
+      if (vouchBackdrop) vouchBackdrop.addEventListener('click', e => { if (e.target === vouchBackdrop) closeVouchModal(); });
+      window.addEventListener('keydown', e => { if (e.key === 'Escape' && vouchOpen) closeVouchModal(); });
+
+      if (vouchBodyInput) {
+        vouchBodyInput.addEventListener('input', () => {
+          const len = vouchBodyInput.value.length;
+          vouchCharCount.textContent = `${len} / 140`;
+          vouchCharCount.style.color = len >= 130 ? '#FB7185' : '#F8C471';
+        });
+      }
+
+      if (vouchForm) {
+        vouchForm.addEventListener('submit', e => {
+          e.preventDefault();
+          const role = vouchRoleSelect.value || 'Visionary';
+          const name = vouchNameInput.value.trim().slice(0, 42);
+          const body = vouchBodyInput.value.trim().slice(0, 140);
+          if (!name || !body) return;
+          const seal = computeVouchSeal(role + '|' + name + '|' + body);
+          const list = loadVouches();
+          list.unshift({ role, name, body, hash: seal });
+          saveVouches(list);
+          renderVouchWall();
+          vouchBodyInput.value = '';
+          vouchCharCount.textContent = '0 / 140';
+          const btn = document.getElementById('vouchSubmitBtn');
+          btn.textContent = lang === 'ja' ? `署名完了 ✓ ${seal}` : `SEALED ON LEDGER ✓ ${seal}`;
+          setTimeout(() => { btn.textContent = 'SIGN & SEAL VOUCH ✦'; }, 2600);
+        });
+      }
+
+      if (vouchTransmitBtn) {
+        vouchTransmitBtn.addEventListener('click', () => {
+          const list = loadVouches();
+          const top = list[0];
+          const role = (vouchRoleSelect.value || (top && top.role) || 'Visionary');
+          const name = (vouchNameInput.value.trim() || (top && top.name) || 'Visitor');
+          const body = (vouchBodyInput.value.trim() || (top && top.body) || '');
+          const subj = encodeURIComponent(`Signed Vouch [${role}] from ${name} via heroin.digital`);
+          const mailBody = encodeURIComponent(`Archetype: ${role}
+Signed By: ${name}
+Vouch (<=140 chars): "${body}"
+Seal: ${computeVouchSeal(role + '|' + name + '|' + body)}`);
+          window.open(`mailto:kazzfortnite@gmail.com?subject=${subj}&body=${mailBody}`, '_self');
+        });
+      }
 
       applyLanguageChrome();
       activateWorld(0, false, true);
