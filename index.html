@@ -2221,7 +2221,8 @@
     }
 
     #lexiconStream {
-      z-index: 5 !important;
+      z-index: 4 !important;
+      pointer-events: none !important;
     }
     .lex-particle {
       max-width: 280px;
@@ -2383,10 +2384,15 @@
       cursor: pointer;
       transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.22s ease;
     }
+    .lex-particle.lex-yield {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      transition: opacity 0.2s ease !important;
+    }
     .lex-particle.lex-hovered {
-      z-index: 38 !important;
+      z-index: 16 !important;
       opacity: 1 !important;
-      max-width: 340px;
+      max-width: min(320px, calc(100vw - 36px));
       padding: 9px 14px;
       border-left: 3px solid #00ffc6;
       border-top: 1px solid rgba(248, 196, 113, 0.55);
@@ -7178,57 +7184,114 @@
       const activeLexParticles = [];
       let lexCursor = Math.floor(Math.random() * AI_TECH_LEXICON.length);
 
+      let pointerOverFocusUI = false;
+      let lastLexPlaneIdx = -1;
+      const FOCUS_UI_SELECTOR = '.story-stage, .holo-dock, .plane-rail, .control-dock, .spatial-pin:not(.pin-hidden), .about-modal, .sources-popover, .gate-card, .pmv-quote-wrap';
+
+      document.addEventListener('pointermove', e => {
+        const hit = e.target && e.target.closest ? e.target.closest(FOCUS_UI_SELECTOR) : null;
+        pointerOverFocusUI = !!hit;
+        if (pointerOverFocusUI) {
+          for (let i = 0; i < activeLexParticles.length; i++) {
+            const p = activeLexParticles[i];
+            if (p.hovered) {
+              p.hovered = false;
+              p.hoverAge = 0;
+              p.el.classList.remove('lex-hovered');
+            }
+          }
+        }
+      }, { passive: true });
+
+      function getProtectedRects() {
+        const rects = [];
+        const nodes = document.querySelectorAll('.story-stage, .holo-dock, .pmv-quote-wrap, .plane-rail, .spatial-pin:not(.pin-hidden)');
+        for (let i = 0; i < nodes.length; i++) {
+          const r = nodes[i].getBoundingClientRect();
+          if (r.width > 12 && r.height > 12) rects.push(r);
+        }
+        // Central 3D focal hero sanctuary so floating terms never collide with the active plane centerpiece
+        const w = window.innerWidth, h = window.innerHeight;
+        rects.push({ left: w * 0.34, right: w * 0.66, top: h * 0.24, bottom: h * 0.56 });
+        return rects;
+      }
+
+      function rectsOverlap(ax, ay, aw, ah, b, pad) {
+        return !(ax + aw + pad < b.left || ax - pad > b.right || ay + ah + pad < b.top || ay - pad > b.bottom);
+      }
+
+      function isInProtectedZone(x, y, pw, ph, protectedRects) {
+        for (let i = 0; i < protectedRects.length; i++) {
+          if (rectsOverlap(x, y, pw, ph, protectedRects[i], 10)) return true;
+        }
+        return false;
+      }
+
+      function clearAllLexHover() {
+        for (let i = 0; i < activeLexParticles.length; i++) {
+          activeLexParticles[i].hovered = false;
+          activeLexParticles[i].hoverAge = 0;
+          activeLexParticles[i].el.classList.remove('lex-hovered');
+        }
+      }
+
       function spawnLexiconParticle() {
         if (!lexiconHost || gateOpen || revealRunning || document.hidden) return;
         const maxCount = window.innerWidth <= 680 ? 2 : (window.innerWidth <= 1180 ? 3 : 4);
         if (activeLexParticles.length >= maxCount) return;
 
+        const w = window.innerWidth, h = window.innerHeight;
+        const protectedRects = getProtectedRects();
+
+        // Pick a quiet peripheral corridor outside all active plane focus zones
+        const lanes = [
+          { x: w * (0.09 + Math.random() * 0.16), y: h * (0.28 + Math.random() * 0.18), vx: 0, vy: 16 + Math.random() * 10, mode: 0 },
+          { x: w * (0.20 + Math.random() * 0.42), y: h * (0.08 + Math.random() * 0.10), vx: 34 + Math.random() * 20, vy: 5 + Math.random() * 6, mode: 1 },
+          { x: w * (0.68 + Math.random() * 0.12), y: h * (0.20 + Math.random() * 0.24), vx: -8 + Math.random() * 16, vy: 14 + Math.random() * 10, mode: 2 }
+        ];
+        const chosen = lanes[lexCursor % lanes.length];
+        if (isInProtectedZone(chosen.x, chosen.y, 210, 56, protectedRects)) {
+          // Shift softly to upper quiet sky strip rather than dropping onto hero focus
+          chosen.x = Math.max(58, Math.min(w - 260, w * (0.18 + Math.random() * 0.44)));
+          chosen.y = Math.max(66, h * 0.085);
+        }
+
         const item = AI_TECH_LEXICON[lexCursor % AI_TECH_LEXICON.length];
         lexCursor++;
 
-        const mode = lexCursor % 3; // 0: Matrix vertical data drop, 1: Diagonal shooting-star glide, 2: Horizon drift
         const el = document.createElement('div');
-        el.className = 'lex-particle' + (mode === 1 ? ' meteor-style' : '');
+        el.className = 'lex-particle' + (chosen.mode === 1 ? ' meteor-style' : '');
         el.innerHTML =
           `<div class="lex-code-prefix">${item.code} · 010110</div>` +
           `<div class="lex-term">${item.t}</div>` +
           `<div class="lex-def">${lang === 'ja' ? item.ja : item.en}</div>`;
         lexiconHost.appendChild(el);
 
-        const w = window.innerWidth, h = window.innerHeight;
-        let x, y, vx, vy, life;
-        if (mode === 0) {
-          // Matrix vertical column fall in upper/mid sky
-          x = w * (0.14 + Math.random() * 0.60);
-          y = h * 0.09;
-          vx = 0;
-          vy = 22 + Math.random() * 16;
-          life = 6.8 + Math.random() * 2.5;
-        } else if (mode === 1) {
-          // Diagonal shooting-star sweep across sky
-          x = w * (0.10 + Math.random() * 0.36);
-          y = h * (0.11 + Math.random() * 0.16);
-          vx = 54 + Math.random() * 32;
-          vy = 16 + Math.random() * 12;
-          life = 5.4 + Math.random() * 2.0;
-        } else {
-          // Crisp horizontal telemetry stream
-          x = w * (0.12 + Math.random() * 0.25);
-          y = h * (0.18 + Math.random() * 0.26);
-          vx = 30 + Math.random() * 18;
-          vy = -4 + Math.random() * 8;
-          life = 7.2 + Math.random() * 2.8;
-        }
+        const pRec = {
+          el,
+          x: chosen.x,
+          y: chosen.y,
+          vx: chosen.vx,
+          vy: chosen.vy,
+          age: 0,
+          life: 6.0 + Math.random() * 2.2,
+          hovered: false,
+          hoverAge: 0
+        };
 
-        const pRec = { el, x, y, vx, vy, age: 0, life, hovered: false };
         el.addEventListener('pointerenter', () => {
+          // Never interrupt active plane focus UI interaction or open modals
+          if (pointerOverFocusUI || gateOpen || revealRunning) return;
+          clearAllLexHover();
           pRec.hovered = true;
+          pRec.hoverAge = 0;
           el.classList.add('lex-hovered');
           filterHoverBoost = Math.min(2800, filterHoverBoost + 900);
           queueQuantizedSoundCue('lexicon-chime', 240);
         });
         el.addEventListener('pointerleave', () => {
           pRec.hovered = false;
+          pRec.hoverAge = 0;
           el.classList.remove('lex-hovered');
         });
         activeLexParticles.push(pRec);
@@ -7305,14 +7368,35 @@
           }
         }
 
-        // 2. Update Drifting AI Term + Definition DOM Cards
+        // 2. Update Drifting AI Term + Definition DOM Cards (Zero-Conflict Focus Yield)
+        if (lastLexPlaneIdx !== activePlaneIdx) {
+          lastLexPlaneIdx = activePlaneIdx;
+          clearAllLexHover();
+        }
+        const protectedRects = getProtectedRects();
+        const vw = window.innerWidth, vh = window.innerHeight;
         for (let i = activeLexParticles.length - 1; i >= 0; i--) {
           const p = activeLexParticles[i];
-          // While hovered by mouse, pause movement & aging completely so visitor can read comfortably in crisp bold clarity!
-          if (p.hovered) {
-            p.el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0) scale(1.04)`;
-            p.el.style.opacity = '1';
-            continue;
+          // If user is interacting with the plane's focus UI, yield completely so terms never steal clicks/hovers
+          const inFocusZone = isInProtectedZone(p.x, p.y, 200, 54, protectedRects);
+          if (p.hovered && !pointerOverFocusUI) {
+            p.hoverAge += dt;
+            // Auto-release stale hover (e.g., mobile tap or fast exit) so auto-guided showcase never sticks
+            if (p.hoverAge > 6.0) {
+              p.hovered = false;
+              p.hoverAge = 0;
+              p.el.classList.remove('lex-hovered');
+            } else {
+              // Clamp hovered card strictly inside viewport and clear of bottom story-stage
+              const safeX = Math.max(16, Math.min(vw - 336, p.x));
+              const maxBottomY = vh > 700 ? vh * 0.56 : vh * 0.42;
+              const safeY = Math.max(66, Math.min(maxBottomY, p.y));
+              p.el.classList.remove('lex-yield');
+              p.el.style.pointerEvents = 'auto';
+              p.el.style.transform = `translate3d(${safeX.toFixed(1)}px, ${safeY.toFixed(1)}px, 0) scale(1.03)`;
+              p.el.style.opacity = '1';
+              continue;
+            }
           }
           p.age += dt;
           if (p.age >= p.life) {
@@ -7327,7 +7411,14 @@
             ? (lifeRatio / 0.16)
             : (lifeRatio > 0.76 ? (1 - (lifeRatio - 0.76) / 0.24) : 1);
           p.el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0)`;
-          p.el.style.opacity = (alpha * 0.22).toFixed(3);
+          if (pointerOverFocusUI || inFocusZone) {
+            p.el.classList.add('lex-yield');
+            p.el.style.pointerEvents = 'none';
+          } else {
+            p.el.classList.remove('lex-yield');
+            p.el.style.pointerEvents = 'auto';
+            p.el.style.opacity = (alpha * 0.20).toFixed(3);
+          }
         }
 
         // 3. Live Techy Azimuth & Hex Bus Telemetry Readout
