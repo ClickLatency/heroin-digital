@@ -4553,35 +4553,46 @@
       registerPin(1, -0.4, 4.75, -10.5, 'SCCH 26-PASS SYNC // 時間を超える記憶網', '過去バグと現在グラフを常時結合する四次元記憶', '26-PASS TEMPORAL MEMORY', 'Binds past failures & live repo state across time');
       registerPin(1, 2.0, 4.2, -10.5, 'COUNTERFACTUAL PRUNING // 死に筋の事前排除', '壊れる9本の未来をシミュレーション内で先に捨てる', 'COUNTERFACTUAL BRANCH PRUNING', 'Discards failing branches before committing capital');
 
-      // WORLD 1: DEEP COSMOS, APPLIED PHYSICS & DEFENSE HORIZONS
+      // WORLD 1: DEEP COSMOS ODYSSEY (ACT 1: PLANET EARTH LEO -> ACT 2: MILKY WAY GALAXY -> ACT 3: EVER-EXPANDING UNIVERSE)
       const w1 = new THREE.Group();
       w1.visible = false;
       scene.add(w1);
       worldGroups.push(w1);
 
+      // 0. Multi-Spectral Deep-Space Starfield (4,600 stars with spectral O/B/A/G/K/M color temperatures)
       const sGeo = new THREE.BufferGeometry();
-      const sP = new Float32Array(3200 * 3), sC = new Float32Array(3200 * 3), sM = new Float32Array(3200);
-      const pal = [[0.82, 0.90, 1.0], [1.0, 0.98, 0.95], [1.0, 0.84, 0.62], [0.64, 0.88, 1.0]];
-      for (let i = 0; i < 3200; i++) {
-        const r = 6 + Math.random() * 85, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
-        sP[i * 3] = r * Math.sin(ph) * Math.cos(th);
+      const STAR_N = 4600;
+      const sP = new Float32Array(STAR_N * 3), sC = new Float32Array(STAR_N * 3), sM = new Float32Array(STAR_N);
+      const starPal = [
+        [0.68, 0.85, 1.0],   // O/B blue-white
+        [0.95, 0.97, 1.0],   // A crisp white
+        [1.0, 0.90, 0.72],   // G solar gold
+        [1.0, 0.74, 0.52],   // K warm amber
+        [0.62, 0.94, 0.96]   // cyan nebula star
+      ];
+      for (let i = 0; i < STAR_N; i++) {
+        const r = 14 + Math.random() * 140;
+        const th = Math.random() * Math.PI * 2;
+        const ph = Math.acos(2 * Math.random() - 1);
+        sP[i * 3]     = r * Math.sin(ph) * Math.cos(th);
         sP[i * 3 + 1] = r * Math.cos(ph);
-        sP[i * 3 + 2] = -8 - Math.random() * 95;
-        const c = pal[i % 4];
+        sP[i * 3 + 2] = -18 + r * Math.sin(ph) * Math.sin(th) * 0.85;
+        const c = starPal[i % starPal.length];
         sC[i * 3] = c[0]; sC[i * 3 + 1] = c[1]; sC[i * 3 + 2] = c[2];
-        sM[i] = Math.pow(Math.random(), 2.3);
+        sM[i] = Math.pow(Math.random(), 2.4);
       }
       sGeo.setAttribute('position', new THREE.BufferAttribute(sP, 3));
       sGeo.setAttribute('aCol', new THREE.BufferAttribute(sC, 3));
       sGeo.setAttribute('aMag', new THREE.BufferAttribute(sM, 1));
-      w1.add(new THREE.Points(sGeo, new THREE.ShaderMaterial({
+      const deepStarfield = new THREE.Points(sGeo, new THREE.ShaderMaterial({
         uniforms: { uTime }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
         vertexShader: `
           attribute vec3 aCol; attribute float aMag; uniform float uTime; varying vec3 vC; varying float vA;
           void main() {
-            vC = aCol; vA = (0.35 + 0.65 * aMag) * (0.72 + 0.28 * sin(uTime * 1.8 + position.x));
+            vC = aCol;
+            vA = (0.30 + 0.70 * aMag) * (0.76 + 0.24 * sin(uTime * 1.9 + position.x * 0.5 + position.y * 0.3));
             vec4 mv = modelViewMatrix * vec4(position, 1.0);
-            gl_PointSize = clamp((7.0 + 24.0 * aMag) / max(1.0, -mv.z * 0.28), 1.2, 8.0);
+            gl_PointSize = clamp((8.0 + 28.0 * aMag) / max(1.0, -mv.z * 0.22), 1.1, 7.5);
             gl_Position = projectionMatrix * mv;
           }
         `,
@@ -4589,129 +4600,177 @@
           varying vec3 vC; varying float vA;
           void main() {
             float d = length(gl_PointCoord - vec2(0.5)); if (d > 0.5) discard;
-            gl_FragColor = vec4(vC, exp(-d * d * 24.0) * vA);
+            float core = exp(-d * d * 28.0);
+            gl_FragColor = vec4(vC, core * vA);
           }
         `
-      })));
+      }));
+      w1.add(deepStarfield);
 
-      // COHESIVE PLANE 02 OBSERVATORY:
-      // 1) Dynamic Relativistic Spacetime Gravity-Well Tensor Fabric
-      // 2) Precision Kerr Singularity + Relativistic Polar Plasma Jets + Doppler Photon Ring
-      // 3) Denied-Comms Tactical Satellite Relay Constellation + Sync Packets
-      // 4) Translucent Sapphire KVM Hypervisor Containment Cube enclosing the Boundary Field
+      // Subtle volumetric deep-space nebula backdrop clouds (violet, sapphire, warm gold dust)
+      const nebulaBackdrop = new THREE.Group();
+      const nebSpecs = [
+        { pos: [-16, 10, -52], scale: 42, map: iceFlare, op: 0.14 },
+        { pos: [18, -6, -58], scale: 48, map: purpleFlare, op: 0.16 },
+        { pos: [2, 12, -64], scale: 52, map: goldFlare, op: 0.10 },
+        { pos: [-22, -10, -48], scale: 36, map: greenFlare, op: 0.08 }
+      ];
+      nebSpecs.forEach(ns => {
+        const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: ns.map, transparent: true, opacity: ns.op, blending: THREE.AdditiveBlending, depthWrite: false
+        }));
+        sp.position.set(ns.pos[0], ns.pos[1], ns.pos[2]);
+        sp.scale.set(ns.scale, ns.scale * 0.65, 1);
+        nebulaBackdrop.add(sp);
+      });
+      w1.add(nebulaBackdrop);
+
+      // Master Cosmos Anchor centered cleanly above headline zone
       const cosmosRig = new THREE.Group();
-      cosmosRig.position.set(-0.6, 3.15, -18.5);
+      cosmosRig.position.set(0.0, 2.55, -15.0);
       w1.add(cosmosRig);
 
-      // 1. Relativistic Spacetime Curvature Tensor Mesh (Lorentzian Funnel)
-      const stGridGeo = new THREE.PlaneGeometry(24, 24, 56, 56);
-      stGridGeo.rotateX(-Math.PI * 0.5);
-      const stShaderMat = new THREE.ShaderMaterial({
+      // =========================================================================
+      // ACT 1: PLANET EARTH + ATMOSPHERE + CLOUDS + LEO TACTICAL RELAY MESH
+      // =========================================================================
+      const earthSystem = new THREE.Group();
+      cosmosRig.add(earthSystem);
+
+      const earthMat = new THREE.ShaderMaterial({
         uniforms: { uTime },
-        wireframe: true,
-        transparent: true,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending,
         vertexShader: `
-          uniform float uTime;
-          varying float vDepth;
-          varying float vRad;
+          varying vec3 vNorm;
+          varying vec3 vWorldPos;
+          varying vec3 vLocal;
           void main() {
-            vec3 p = position;
-            float r = length(p.xz);
-            // Relativistic gravity well funnel + propagating gravitational-wave ripple
-            float well = -4.2 / (0.68 + r * 0.52);
-            float gWave = sin(r * 2.2 - uTime * 2.6) * 0.09 * smoothstep(1.2, 8.0, r);
-            p.y += well + gWave - 0.55;
-            vDepth = clamp(-well / 4.2, 0.0, 1.0);
-            vRad = r;
-            gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+            vLocal = normalize(position);
+            vNorm = normalize(normalMatrix * normal);
+            vec4 mv = modelViewMatrix * vec4(position, 1.0);
+            vWorldPos = -mv.xyz;
+            gl_Position = projectionMatrix * mv;
           }
         `,
         fragmentShader: `
-          varying float vDepth;
-          varying float vRad;
+          uniform float uTime;
+          varying vec3 vNorm;
+          varying vec3 vWorldPos;
+          varying vec3 vLocal;
+
+          float hash3(vec3 p) {
+            p = fract(p * 0.3183099 + vec3(0.1, 0.2, 0.3));
+            p *= 17.0;
+            return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+          }
+          float noise3(vec3 x) {
+            vec3 i = floor(x);
+            vec3 f = fract(x);
+            f = f * f * (3.0 - 2.0 * f);
+            return mix(
+              mix(mix(hash3(i + vec3(0,0,0)), hash3(i + vec3(1,0,0)), f.x),
+                  mix(hash3(i + vec3(0,1,0)), hash3(i + vec3(1,1,0)), f.x), f.y),
+              mix(mix(hash3(i + vec3(0,0,1)), hash3(i + vec3(1,0,1)), f.x),
+                  mix(hash3(i + vec3(0,1,1)), hash3(i + vec3(1,1,1)), f.x), f.y), f.z);
+          }
+          float fbm(vec3 p) {
+            float v = 0.0, a = 0.5;
+            for (int i = 0; i < 5; i++) {
+              v += a * noise3(p);
+              p = p * 2.06 + vec3(13.1, 7.4, 5.2);
+              a *= 0.5;
+            }
+            return v;
+          }
+
           void main() {
-            float edgeFade = smoothstep(12.2, 3.2, vRad);
-            vec3 col = mix(vec3(0.16, 0.66, 0.92), vec3(0.98, 0.76, 0.42), pow(vDepth, 1.35));
-            gl_FragColor = vec4(col, edgeFade * (0.14 + vDepth * 0.44));
+            vec3 n = normalize(vNorm);
+            vec3 v = normalize(vWorldPos);
+            vec3 sunDir = normalize(vec3(0.75, 0.36, 0.56));
+            float ndl = dot(n, sunDir);
+            float dayFactor = smoothstep(-0.18, 0.28, ndl);
+
+            float cont = fbm(vLocal * 3.1 + vec3(1.2, 0.4, 2.1));
+            float detail = fbm(vLocal * 8.4);
+            float isLand = smoothstep(0.49, 0.54, cont + (detail - 0.5) * 0.14);
+            float polar = smoothstep(0.76, 0.90, abs(vLocal.y) + (detail - 0.5) * 0.10);
+
+            vec3 deepOcean = vec3(0.015, 0.075, 0.20);
+            vec3 shallowOcean = vec3(0.04, 0.22, 0.42);
+            vec3 oceanCol = mix(deepOcean, shallowOcean, smoothstep(0.32, 0.50, cont));
+
+            vec3 forestCol = vec3(0.06, 0.22, 0.13);
+            vec3 desertCol = vec3(0.48, 0.38, 0.24);
+            vec3 landCol = mix(forestCol, desertCol, smoothstep(0.42, 0.72, detail));
+            vec3 surface = mix(oceanCol, landCol, isLand);
+            surface = mix(surface, vec3(0.86, 0.92, 0.98), polar);
+
+            // Ocean specular glint
+            vec3 halfV = normalize(sunDir + v);
+            float spec = pow(max(dot(n, halfV), 0.0), 42.0) * (1.0 - isLand) * (1.0 - polar) * dayFactor;
+
+            // Night-side golden city constellations on land
+            float cityGrid = smoothstep(0.64, 0.78, noise3(vLocal * 22.0)) * smoothstep(0.45, 0.65, detail);
+            float nightMask = smoothstep(0.08, -0.28, ndl) * isLand * (1.0 - polar);
+            vec3 cityLights = vec3(1.0, 0.76, 0.38) * cityGrid * nightMask * 1.45;
+
+            // Atmospheric Rayleigh rim glow
+            float fresnel = pow(1.0 - max(dot(n, v), 0.0), 3.4);
+            vec3 atmoRim = vec3(0.24, 0.68, 1.0) * fresnel * (0.35 + 0.85 * dayFactor);
+
+            vec3 lit = surface * (0.045 + 0.98 * dayFactor) + vec3(0.75, 0.90, 1.0) * spec * 0.62 + cityLights + atmoRim;
+            gl_FragColor = vec4(lit, 1.0);
           }
         `
       });
-      const spacetimeMesh = new THREE.Mesh(stGridGeo, stShaderMat);
-      cosmosRig.add(spacetimeMesh);
+      const earthSphere = new THREE.Mesh(new THREE.SphereGeometry(2.65, 64, 64), earthMat);
+      earthSystem.add(earthSphere);
 
-      // 2. Central Kerr Singularity + Crisp Photon Sphere + Relativistic Polar Plasma Jets
-      const gargGroup = new THREE.Group();
-      cosmosRig.add(gargGroup);
+      // Animated cloud shell drifting just above Earth's surface
+      const cloudMat = new THREE.ShaderMaterial({
+        uniforms: { uTime }, transparent: true, depthWrite: false,
+        vertexShader: `
+          varying vec3 vLocal; varying vec3 vNorm;
+          void main() {
+            vLocal = normalize(position);
+            vNorm = normalize(normalMatrix * normal);
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform float uTime; varying vec3 vLocal; varying vec3 vNorm;
+          float h3(vec3 p){ p=fract(p*0.3183+0.1); p*=17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+          float n3(vec3 x){ vec3 i=floor(x),f=fract(x); f=f*f*(3.0-2.0*f);
+            return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
+                       mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }
+          void main() {
+            vec3 p = vLocal * 4.4 + vec3(uTime * 0.035, 0.0, -uTime * 0.02);
+            float c = 0.55 * n3(p) + 0.30 * n3(p * 2.2) + 0.15 * n3(p * 4.6);
+            float alpha = smoothstep(0.54, 0.78, c);
+            float sun = smoothstep(-0.15, 0.35, dot(normalize(vNorm), normalize(vec3(0.75, 0.36, 0.56))));
+            gl_FragColor = vec4(vec3(0.92, 0.96, 1.0) * (0.14 + 0.86 * sun), alpha * 0.56);
+          }
+        `
+      });
+      const earthClouds = new THREE.Mesh(new THREE.SphereGeometry(2.71, 48, 48), cloudMat);
+      earthSystem.add(earthClouds);
 
-      // Event Horizon Core + Fresnel Photon Horizon Rim
-      gargGroup.add(new THREE.Mesh(
-        new THREE.SphereGeometry(1.42, 48, 48),
-        new THREE.MeshBasicMaterial({ color: 0x010206 })
-      ));
-      gargGroup.add(new THREE.Mesh(
-        new THREE.SphereGeometry(1.49, 48, 48),
+      // Luminous Rayleigh outer atmosphere halo
+      const atmoHalo = new THREE.Mesh(
+        new THREE.SphereGeometry(2.96, 48, 48),
         new THREE.ShaderMaterial({
-          transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+          transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending,
           vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vN = normalize(normalMatrix*normal); vec4 mv = modelViewMatrix*vec4(position,1.0); vV = -mv.xyz; gl_Position = projectionMatrix*mv; }`,
-          fragmentShader: `varying vec3 vN; varying vec3 vV; void main(){ float rim = pow(1.0 - max(dot(normalize(vN), normalize(vV)), 0.0), 4.2); gl_FragColor = vec4(vec3(1.0, 0.88, 0.62), rim * 0.95); }`
+          fragmentShader: `varying vec3 vN; varying vec3 vV; void main(){ float g = pow(max(0.0, 0.68 - dot(normalize(vN), normalize(vV))), 3.2); gl_FragColor = vec4(vec3(0.24, 0.72, 1.0), g * 0.88); }`
         })
-      ));
+      );
+      earthSystem.add(atmoHalo);
 
-      // High-Definition Doppler Accretion Disk (tighter, sharper, zero encroachment on lower text)
-      const accMat = new THREE.ShaderMaterial({
-        uniforms: { uTime }, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
-        vertexShader: `varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
-        fragmentShader: `
-          uniform float uTime; varying vec2 vP;
-          void main() {
-            float r = length(vP); if (r < 1.48 || r > 5.65) discard;
-            float a = atan(vP.y, vP.x);
-            float fine = sin(r * 22.0 - uTime * 3.1 + sin(a * 4.0 + r * 3.0)) * 0.5 + 0.5;
-            float inner = exp(-(r - 1.50) * 4.8);
-            float fall = smoothstep(5.65, 1.85, r) * smoothstep(1.48, 1.62, r);
-            float doppler = 0.65 + 0.52 * cos(a + 2.35);
-            vec3 col = mix(vec3(0.14, 0.52, 0.86), vec3(0.97, 0.68, 0.32), fine);
-            col = mix(col, vec3(1.0, 0.97, 0.90), clamp(inner * 1.35, 0.0, 1.0));
-            gl_FragColor = vec4(col, clamp(fall * (0.24 + fine * 0.46 + inner * 0.92) * doppler, 0.0, 0.95));
-          }
-        `
-      });
-      const d1 = new THREE.Mesh(new THREE.PlaneGeometry(11.6, 11.6), accMat);
-      d1.rotation.set(Math.PI * 0.44, -0.14, 0);
-      const d2 = new THREE.Mesh(new THREE.PlaneGeometry(9.6, 9.6), accMat);
-      d2.rotation.set(Math.PI * 0.04, 0, 0.12);
-      gargGroup.add(d1); gargGroup.add(d2);
-
-      // Relativistic Polar Plasma Jets (North / South Axial Beams)
-      const jetMat = new THREE.ShaderMaterial({
-        uniforms: { uTime }, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
-        vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
-        fragmentShader: `
-          uniform float uTime; varying vec2 vUv;
-          void main() {
-            float core = exp(-pow(abs(vUv.x - 0.5) * 7.5, 2.0));
-            float pulse = 0.72 + 0.28 * sin(vUv.y * 18.0 - uTime * 7.0);
-            float vFade = smoothstep(0.0, 0.18, vUv.y) * smoothstep(1.0, 0.15, vUv.y);
-            vec3 col = mix(vec3(0.35, 0.88, 1.0), vec3(1.0, 0.88, 0.62), core);
-            gl_FragColor = vec4(col, core * vFade * pulse * 0.62);
-          }
-        `
-      });
-      const jetN = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.06, 5.2, 16, 1, true), jetMat);
-      jetN.position.y = 3.2;
-      const jetS = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.45, 4.4, 16, 1, true), jetMat);
-      jetS.position.y = -3.0;
-      gargGroup.add(jetN); gargGroup.add(jetS);
-
-      // 3. Tactical Denied-Comms Orbital Relay Rings & Live CRDT Sync Packets
+      // LEO Tactical Satellite Relay Constellation & Inter-Satellite Crosslinks orbiting Earth
       const orbitalSatellites = [];
       const orbitalPackets = [];
       const orbitSpecs = [
-        { rx: 6.4, rz: 4.8, tiltX: 0.32, tiltZ: -0.22, col: 0x00ffc6 },
-        { rx: 5.2, rz: 6.2, tiltX: -0.38, tiltZ: 0.28, col: 0x90e0ef },
-        { rx: 7.4, rz: 5.6, tiltX: 0.14, tiltZ: 0.44, col: 0xf8c471 }
+        { rx: 3.75, rz: 3.45, tiltX: 0.38, tiltZ: -0.25, col: 0x00ffc6 },
+        { rx: 3.45, rz: 3.85, tiltX: -0.44, tiltZ: 0.32, col: 0x90e0ef },
+        { rx: 4.15, rz: 3.65, tiltX: 0.16, tiltZ: 0.52, col: 0xf8c471 }
       ];
       orbitSpecs.forEach((sp, oIdx) => {
         const pts = [];
@@ -4723,64 +4782,210 @@
           pts.push(v);
         }
         const curve = new THREE.CatmullRomCurve3(pts, true);
-        cosmosRig.add(new THREE.Line(
+        earthSystem.add(new THREE.Line(
           new THREE.BufferGeometry().setFromPoints(pts),
           new THREE.LineBasicMaterial({ color: sp.col, transparent: true, opacity: 0.34, blending: THREE.AdditiveBlending })
         ));
-
-        // PBR Satellite Relay Node on each orbital plane
         const satGroup = new THREE.Group();
-        const satBody = new THREE.Mesh(
-          new THREE.OctahedronGeometry(0.24, 0),
-          new THREE.MeshPhysicalMaterial({ color: sp.col, emissive: 0x092836, roughness: 0.2, metalness: 0.8, clearcoat: 1.0 })
-        );
-        satGroup.add(satBody);
+        satGroup.add(new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.14, 0),
+          new THREE.MeshPhysicalMaterial({ color: sp.col, emissive: 0x0a2e3e, roughness: 0.2, metalness: 0.85, clearcoat: 1.0 })
+        ));
         const satHalo = new THREE.Sprite(new THREE.SpriteMaterial({
           map: oIdx === 2 ? goldFlare : iceFlare, transparent: true, opacity: 0.88, blending: THREE.AdditiveBlending, depthWrite: false
         }));
-        satHalo.scale.setScalar(0.95);
+        satHalo.scale.setScalar(0.65);
         satGroup.add(satHalo);
-        cosmosRig.add(satGroup);
-        orbitalSatellites.push({ group: satGroup, curve, t: oIdx * 0.33, speed: 0.085 + oIdx * 0.02 });
+        earthSystem.add(satGroup);
+        orbitalSatellites.push({ group: satGroup, curve, t: oIdx * 0.33, speed: 0.095 + oIdx * 0.02 });
 
-        // High-speed Ledger Sync Telemetry Packets racing along orbits
-        for (let p = 0; p < 4; p++) {
+        for (let p = 0; p < 3; p++) {
           const pkt = new THREE.Sprite(new THREE.SpriteMaterial({
-            map: p % 2 === 0 ? goldFlare : greenFlare, transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending, depthWrite: false
+            map: p % 2 === 0 ? goldFlare : greenFlare, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false
           }));
-          pkt.scale.setScalar(0.32);
-          cosmosRig.add(pkt);
-          orbitalPackets.push({ sprite: pkt, curve, t: (p / 4 + oIdx * 0.17) % 1, speed: 0.26 + oIdx * 0.05 });
+          pkt.scale.setScalar(0.22);
+          earthSystem.add(pkt);
+          orbitalPackets.push({ sprite: pkt, curve, t: (p / 3 + oIdx * 0.17) % 1, speed: 0.28 + oIdx * 0.05 });
         }
       });
 
-      // Dynamic Laser Inter-Satellite Crosslink Mesh between the 3 Relay Nodes
       const crosslinkGeo = new THREE.BufferGeometry();
       crosslinkGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(3 * 2 * 3), 3));
-      const crosslinkLines = new THREE.LineSegments(
+      earthSystem.add(new THREE.LineSegments(
         crosslinkGeo,
-        new THREE.LineBasicMaterial({ color: 0x00ffc6, transparent: true, opacity: 0.62, blending: THREE.AdditiveBlending })
-      );
-      cosmosRig.add(crosslinkLines);
-
-      // 4. Translucent Sapphire KVM Hypervisor Containment Cube + Laser Boundary Planes
-      const kvmCubeGroup = new THREE.Group();
-      const kvmBoxGeo = new THREE.BoxGeometry(8.2, 5.4, 8.2);
-      kvmCubeGroup.add(new THREE.LineSegments(
-        new THREE.EdgesGeometry(kvmBoxGeo),
-        new THREE.LineBasicMaterial({ color: 0x5efce8, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending })
+        new THREE.LineBasicMaterial({ color: 0x00ffc6, transparent: true, opacity: 0.65, blending: THREE.AdditiveBlending })
       ));
-      const kvmGlassMat = new THREE.MeshPhysicalMaterial({
-        color: 0x0a2540, emissive: 0x031120, roughness: 0.12, metalness: 0.35, clearcoat: 1.0, transparent: true, opacity: 0.10, depthWrite: false
-      });
-      kvmCubeGroup.add(new THREE.Mesh(kvmBoxGeo, kvmGlassMat));
-      cosmosRig.add(kvmCubeGroup);
 
-      // 3 Cohesive Spatial Pins Tied Directly to the 3 Sequential Sub-Acts of Plane 02
+      // =========================================================================
+      // ACT 2: OUR MILKY WAY SPIRAL GALAXY (6,800-STAR VOLUMETRIC 4-ARM SPIRAL)
+      // =========================================================================
+      const galaxySystem = new THREE.Group();
+      galaxySystem.rotation.set(0.46, 0.0, -0.18);
+      cosmosRig.add(galaxySystem);
+
+      const GAL_STARS = 6800;
+      const gPos = new Float32Array(GAL_STARS * 3);
+      const gCol = new Float32Array(GAL_STARS * 3);
+      const gSiz = new Float32Array(GAL_STARS);
+      const ARMS = 4;
+      for (let i = 0; i < GAL_STARS; i++) {
+        const isBulge = i < GAL_STARS * 0.22;
+        let x, y, z, rNorm;
+        if (isBulge) {
+          const r = Math.pow(Math.random(), 2.2) * 3.8;
+          const th = Math.random() * Math.PI * 2;
+          const ph = Math.acos(2 * Math.random() - 1);
+          x = r * Math.sin(ph) * Math.cos(th);
+          y = r * Math.cos(ph) * 0.42;
+          z = r * Math.sin(ph) * Math.sin(th);
+          rNorm = r / 17.0;
+        } else {
+          const arm = i % ARMS;
+          const r = 1.6 + Math.pow(Math.random(), 1.35) * 15.8;
+          const spin = r * 0.42;
+          const armAng = (arm / ARMS) * Math.PI * 2 + spin;
+          const spread = (Math.random() - 0.5) * (0.45 + r * 0.15);
+          x = Math.cos(armAng) * r + Math.cos(armAng + 1.57) * spread;
+          z = Math.sin(armAng) * r + Math.sin(armAng + 1.57) * spread;
+          y = (Math.random() - 0.5) * (0.95 / (0.6 + r * 0.18));
+          rNorm = r / 17.4;
+        }
+        gPos[i * 3] = x; gPos[i * 3 + 1] = y; gPos[i * 3 + 2] = z;
+
+        // Warm golden-white bulge -> sapphire/cyan spiral arms -> faint violet H-II rim
+        if (rNorm < 0.20) {
+          gCol[i * 3] = 1.0; gCol[i * 3 + 1] = 0.90; gCol[i * 3 + 2] = 0.72;
+        } else if (i % 19 === 0) {
+          gCol[i * 3] = 0.96; gCol[i * 3 + 1] = 0.42; gCol[i * 3 + 2] = 0.78; // rose H-II nebula star-forming knot
+        } else {
+          const mixT = Math.min(1, (rNorm - 0.18) / 0.82);
+          gCol[i * 3]     = 0.98 * (1 - mixT) + 0.36 * mixT;
+          gCol[i * 3 + 1] = 0.84 * (1 - mixT) + 0.76 * mixT;
+          gCol[i * 3 + 2] = 0.68 * (1 - mixT) + 1.00 * mixT;
+        }
+        gSiz[i] = isBulge ? (0.45 + Math.random() * 0.75) : (0.25 + Math.pow(Math.random(), 2.1) * 1.15);
+      }
+      const galGeo = new THREE.BufferGeometry();
+      galGeo.setAttribute('position', new THREE.BufferAttribute(gPos, 3));
+      galGeo.setAttribute('aCol', new THREE.BufferAttribute(gCol, 3));
+      galGeo.setAttribute('aSize', new THREE.BufferAttribute(gSiz, 1));
+      const galAlphaU = { value: 0.0 };
+      const galaxyPoints = new THREE.Points(galGeo, new THREE.ShaderMaterial({
+        uniforms: { uTime, uAlpha: galAlphaU }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+        vertexShader: `
+          attribute vec3 aCol; attribute float aSize; uniform float uTime; varying vec3 vC; varying float vA;
+          void main() {
+            vC = aCol;
+            vA = 0.65 + 0.35 * sin(uTime * 1.6 + position.x * 0.7);
+            vec4 mv = modelViewMatrix * vec4(position, 1.0);
+            gl_PointSize = clamp((18.0 * aSize) / max(1.0, -mv.z * 0.24), 1.2, 11.0);
+            gl_Position = projectionMatrix * mv;
+          }
+        `,
+        fragmentShader: `
+          uniform float uAlpha; varying vec3 vC; varying float vA;
+          void main() {
+            float d = length(gl_PointCoord - vec2(0.5)); if (d > 0.5) discard;
+            gl_FragColor = vec4(vC, exp(-d * d * 18.0) * vA * uAlpha);
+          }
+        `
+      }));
+      galaxySystem.add(galaxyPoints);
+
+      const galCoreGlow = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: goldFlare, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false
+      }));
+      galCoreGlow.scale.set(11.0, 6.2, 1);
+      galaxySystem.add(galCoreGlow);
+
+      // =========================================================================
+      // ACT 3: EVER-EXPANDING UNIVERSE & COSMIC WEB (FILAMENTS + SUPERCLUSTERS)
+      // =========================================================================
+      const universeSystem = new THREE.Group();
+      cosmosRig.add(universeSystem);
+
+      const NODE_COUNT = 84;
+      const webNodes = [];
+      for (let i = 0; i < NODE_COUNT; i++) {
+        const rad = 5.5 + Math.pow(Math.random(), 0.75) * 26.0;
+        const th = Math.random() * Math.PI * 2;
+        const ph = Math.acos(2 * Math.random() - 1);
+        webNodes.push(new THREE.Vector3(
+          rad * Math.sin(ph) * Math.cos(th),
+          rad * Math.cos(ph) * 0.62,
+          rad * Math.sin(ph) * Math.sin(th)
+        ));
+      }
+
+      // Connect nearby supercluster nodes into a luminous 3D cosmic web
+      const webEdgeVerts = [];
+      for (let i = 0; i < NODE_COUNT; i++) {
+        for (let j = i + 1; j < NODE_COUNT; j++) {
+          const dist = webNodes[i].distanceTo(webNodes[j]);
+          if (dist < 10.2) {
+            webEdgeVerts.push(webNodes[i].x, webNodes[i].y, webNodes[i].z, webNodes[j].x, webNodes[j].y, webNodes[j].z);
+          }
+        }
+      }
+      const webLineMat = new THREE.LineBasicMaterial({
+        color: 0x4cc9f0, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false
+      });
+      const webLines = new THREE.LineSegments(
+        new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(webEdgeVerts, 3)),
+        webLineMat
+      );
+      universeSystem.add(webLines);
+
+      // 520 distant spiral galaxies & glowing supercluster knots expanding outward
+      const DIST_GAL = 520;
+      const uPos = new Float32Array(DIST_GAL * 3);
+      const uCol = new Float32Array(DIST_GAL * 3);
+      const uSiz = new Float32Array(DIST_GAL);
+      const uPal = [[0.98, 0.78, 0.44], [0.46, 0.88, 1.0], [0.74, 0.56, 1.0], [0.0, 1.0, 0.78]];
+      for (let i = 0; i < DIST_GAL; i++) {
+        const host = webNodes[i % NODE_COUNT];
+        const jx = (Math.random() - 0.5) * 4.2;
+        const jy = (Math.random() - 0.5) * 3.0;
+        const jz = (Math.random() - 0.5) * 4.2;
+        uPos[i * 3] = host.x + jx; uPos[i * 3 + 1] = host.y + jy; uPos[i * 3 + 2] = host.z + jz;
+        const c = uPal[i % uPal.length];
+        uCol[i * 3] = c[0]; uCol[i * 3 + 1] = c[1]; uCol[i * 3 + 2] = c[2];
+        uSiz[i] = 0.5 + Math.pow(Math.random(), 2.0) * 1.8;
+      }
+      const uniAlphaU = { value: 0.0 };
+      const uniGeo = new THREE.BufferGeometry();
+      uniGeo.setAttribute('position', new THREE.BufferAttribute(uPos, 3));
+      uniGeo.setAttribute('aCol', new THREE.BufferAttribute(uCol, 3));
+      uniGeo.setAttribute('aSize', new THREE.BufferAttribute(uSiz, 1));
+      const universeGalaxies = new THREE.Points(uniGeo, new THREE.ShaderMaterial({
+        uniforms: { uTime, uAlpha: uniAlphaU }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+        vertexShader: `
+          attribute vec3 aCol; attribute float aSize; uniform float uTime; varying vec3 vC; varying float vA;
+          void main() {
+            vC = aCol;
+            vA = 0.70 + 0.30 * sin(uTime * 2.0 + position.z * 0.4);
+            vec4 mv = modelViewMatrix * vec4(position, 1.0);
+            gl_PointSize = clamp((34.0 * aSize) / max(1.0, -mv.z * 0.20), 2.0, 18.0);
+            gl_Position = projectionMatrix * mv;
+          }
+        `,
+        fragmentShader: `
+          uniform float uAlpha; varying vec3 vC; varying float vA;
+          void main() {
+            float d = length(gl_PointCoord - vec2(0.5)); if (d > 0.5) discard;
+            float halo = exp(-d * d * 12.0);
+            float core = exp(-d * d * 42.0);
+            gl_FragColor = vec4(mix(vC, vec3(1.0), core * 0.55), halo * vA * uAlpha);
+          }
+        `
+      }));
+      universeSystem.add(universeGalaxies);
+
+      // 3 Spatial Pins synchronized to Planet -> Galaxy -> Expanding Universe
       const cosmosPins = [
-        registerPin(2, -5.2, 4.3, -16.5, 'ORBITAL C2 MESH // 通信途絶耐性ノード', '電波断絶下でも無矛盾で状態統合する戦術兵站網', 'DENIED-COMMS ORBITAL C2 MESH', 'Fault-tolerant tactical relay & CRDT ledger sync'),
-        registerPin(2, -0.6, 5.5, -18.5, 'KVM CONTAINMENT CUBE // 決定論的隔離境界', '数秒でクリーン状態へ完全復旧する仮想化サンドボックス', 'KVM HYPERVISOR ISOLATION CUBE', 'Zero-persistence boundary & instant snapshot rollback'),
-        registerPin(2, 2.4, 4.7, -18.5, 'LORENTZIAN SOLVER // 応用理論物理境界監査', '重力場・軌道・流体の数値発散を検知する物理検証網', 'RELATIVISTIC SOLVER HARNESS', 'Multi-scale boundary verification on spacetime tensors')
+        registerPin(2, -3.2, 4.1, -13.0, 'PLANET EARTH // LEO C2 MESH', '地球低軌道で通信途絶下でも同期する戦術衛星網', 'PLANET EARTH // LEO C2 MESH', 'Fault-tolerant orbital relay & CRDT ledger sync'),
+        registerPin(2, 0.2, 4.9, -15.0, 'MILKY WAY // 銀河系スケール境界', '10万光年の渦巻構造と決定論的KVM隔離境界', 'MILKY WAY // GALACTIC SCALE', '4-arm spiral telemetry & deterministic KVM boundaries'),
+        registerPin(2, 2.8, 4.6, -15.0, 'COSMIC WEB // 膨張する宇宙構造', '超銀河団フィラメントへ広がる多階層物理検証網', 'OBSERVABLE UNIVERSE // COSMIC WEB', 'Ever-expanding Hubble-flow filaments & boundary solvers')
       ];
 
       // WORLD 2: LIVE CELLULAR MITOSIS, CELLULAR STUDY & BIO-PHYSIOLOGY
@@ -5822,9 +6027,24 @@
         });
       }
 
+      function getClientMode() {
+        const vw = window.innerWidth;
+        const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+        const isTouch = coarse || ('ontouchstart' in window && vw <= 1180);
+        const tier = vw <= 680 ? 'mobile' : (vw <= 1180 ? 'tablet' : 'desktop');
+        return { tier, isTouch };
+      }
+
+      function hapticTap(ms) {
+        try { if (navigator.vibrate) navigator.vibrate(ms || 10); } catch (_) {}
+      }
+
       function applyLanguageChrome() {
+        const cm = getClientMode();
         document.documentElement.setAttribute('data-lang', lang);
         document.documentElement.setAttribute('lang', lang);
+        document.documentElement.setAttribute('data-device', cm.tier);
+        document.documentElement.setAttribute('data-input', cm.isTouch ? 'touch' : 'mouse');
         document.getElementById('lblJa').className = lang === 'ja' ? 'lang-active' : 'lang-dim';
         document.getElementById('lblEn').className = lang === 'en' ? 'lang-active' : 'lang-dim';
         document.getElementById('brandSub').textContent = lang === 'ja'
@@ -5832,14 +6052,33 @@
           : 'SOVEREIGN VENTURE ARCHITECTURE · ONLY VARIABLES ARE TIME & CAPITAL';
         document.getElementById('paceSlowLbl').textContent = lang === 'ja' ? '戻/緩' : 'REV';
         document.getElementById('paceFastLbl').textContent = lang === 'ja' ? '加速' : 'FAST';
-        document.getElementById('scrollCueText').textContent = lang === 'ja'
-          ? '自動巡航中 · スクロール ↓ 加速 ／ ↑ 減速・前の次元へ戻る'
-          : 'Auto-cruising · Scroll ↓ accelerate / ↑ slow or rewind plane';
-        document.getElementById('aboutBtnLabel').textContent = lang === 'ja' ? '人物像 / ABOUT' : 'ABOUT ME';
-        document.getElementById('sourcesBtn').textContent = lang === 'ja' ? '出典 / SOURCES' : 'SOURCES';
+        const scrollEl = document.getElementById('scrollCueText');
+        if (scrollEl) {
+          if (cm.isTouch || cm.tier !== 'desktop') {
+            scrollEl.textContent = lang === 'ja'
+              ? '自動巡航中 · 上下スワイプで速度調整 · タップで次元移動'
+              : 'Auto-cruising · Swipe ↑/↓ to pace · Tap seals to jump';
+          } else {
+            scrollEl.textContent = lang === 'ja'
+              ? '自動巡航中 · スクロール ↓ 加速 ／ ↑ 減速・前の次元へ戻る'
+              : 'Auto-cruising · Scroll ↓ accelerate / ↑ slow or rewind plane';
+          }
+        }
+        document.getElementById('aboutBtnLabel').textContent = cm.tier === 'mobile'
+          ? (lang === 'ja' ? '人物像' : 'ABOUT')
+          : (lang === 'ja' ? '人物像 / ABOUT' : 'ABOUT ME');
+        document.getElementById('sourcesBtn').textContent = cm.tier === 'mobile'
+          ? (lang === 'ja' ? '出典' : 'SOURCES')
+          : (lang === 'ja' ? '出典 / SOURCES' : 'SOURCES');
         const vb = document.getElementById('vouchTriggerBtn');
-        if (vb) vb.textContent = lang === 'ja' ? '署名 / VOUCH ✦' : 'LEAVE VOUCH ✦';
-        document.getElementById('briefingBtn').textContent = lang === 'ja' ? '面談予約 / BRIEFING ↗' : 'REQUEST BRIEFING ↗';
+        if (vb) {
+          vb.textContent = cm.tier === 'mobile'
+            ? (lang === 'ja' ? '署名 ✦' : 'VOUCH ✦')
+            : (lang === 'ja' ? '署名 / VOUCH ✦' : 'LEAVE VOUCH ✦');
+        }
+        document.getElementById('briefingBtn').textContent = cm.tier === 'mobile'
+          ? (lang === 'ja' ? '面談 ↗' : 'BRIEFING ↗')
+          : (lang === 'ja' ? '面談予約 / BRIEFING ↗' : 'REQUEST BRIEFING ↗');
         updatePinLanguage();
       }
 
@@ -5939,16 +6178,34 @@
         targetPace = Math.max(-2.2, Math.min(3.8, targetPace + delta * 0.006));
       }, { passive: true });
 
+      let touchStartX = null, touchSwipeLocked = false;
+      const TOUCH_SCROLL_EXCLUSION = '.offshoot-grid, .about-modal, .sources-popover, .gate-card, .syringe-stage, .vouch-wall';
       window.addEventListener('touchstart', e => {
-        if (e.touches && e.touches.length === 1) touchStartY = e.touches[0].clientY;
+        if (!e.touches || e.touches.length !== 1) return;
+        if (e.target && e.target.closest && e.target.closest(TOUCH_SCROLL_EXCLUSION)) {
+          touchStartY = null; touchStartX = null; return;
+        }
+        touchStartY = e.touches[0].clientY;
+        touchStartX = e.touches[0].clientX;
+        touchSwipeLocked = false;
       }, { passive: true });
       window.addEventListener('touchmove', e => {
         if (touchStartY === null || !e.touches || e.touches.length !== 1) return;
-        const dy = touchStartY - e.touches[0].clientY;
-        touchStartY = e.touches[0].clientY;
-        targetPace = Math.max(-2.2, Math.min(3.8, targetPace + dy * 0.015));
+        const curY = e.touches[0].clientY;
+        const curX = e.touches[0].clientX;
+        const dy = touchStartY - curY;
+        const dx = (touchStartX !== null) ? (curX - touchStartX) : 0;
+        if (!touchSwipeLocked && Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.8) {
+          touchSwipeLocked = true;
+          hapticTap(12);
+          activateWorld(activePlaneIdx + (dx < 0 ? 1 : -1), false, false);
+          touchStartY = null; touchStartX = null;
+          return;
+        }
+        touchStartY = curY;
+        targetPace = Math.max(-2.2, Math.min(3.8, targetPace + dy * 0.014));
       }, { passive: true });
-      window.addEventListener('touchend', () => { touchStartY = null; }, { passive: true });
+      window.addEventListener('touchend', () => { touchStartY = null; touchStartX = null; touchSwipeLocked = false; }, { passive: true });
 
       window.addEventListener('pointermove', e => {
         lookX = ((e.clientX / window.innerWidth) * 2 - 1) * 1.25;
@@ -5970,6 +6227,7 @@
         camera.aspect = vw / Math.max(1, window.innerHeight);
         camera.updateProjectionMatrix();
         renderer.setSize(vw, window.innerHeight);
+        applyLanguageChrome();
       });
 
       // =====================================================================
@@ -6120,72 +6378,89 @@
           camera.lookAt(-0.4 + curLookX * 1.15, 2.75 + curLookY * 0.65, -10.5);
 
         } else if (activePlaneIdx === 2) {
-          // Animate Orbital Relay Satellites, Inter-Satellite Laser Crosslinks & CRDT Packets
+          // POWERS-OF-TEN COSMIC PULLOUT:
+          // Act 1 (0.00-0.34): Orbiting Planet Earth & Live LEO Satellite Laser Mesh
+          // Act 2 (0.34-0.68): Rocket outward as Earth becomes a pale-blue star inside the Milky Way Spiral Galaxy
+          // Act 3 (0.68-1.00): Pull out of the Milky Way into the ever-expanding Cosmic Web & Observable Universe
           const spdBoost = 0.75 + Math.abs(paceScale) * 0.55;
-          orbitalSatellites.forEach((sat, idx) => {
+          deepStarfield.rotation.y = t * 0.012;
+          earthSphere.rotation.y = t * 0.14;
+          earthClouds.rotation.y = t * 0.19;
+
+          // Animate LEO satellites & inter-satellite laser crosslinks around Earth
+          orbitalSatellites.forEach(sat => {
             sat.t = (sat.t + dt * sat.speed * spdBoost) % 1;
             sat.curve.getPointAt(sat.t, sat.group.position);
             sat.group.rotation.y += dt * 1.4;
-            sat.group.rotation.x += dt * 0.8;
           });
-          // Update dynamic green/cyan inter-satellite crosslink triangle
           const clArr = crosslinkGeo.attributes.position.array;
           for (let i = 0; i < 3; i++) {
             const a = orbitalSatellites[i].group.position;
             const b = orbitalSatellites[(i + 1) % 3].group.position;
-            clArr[i * 6]     = a.x; clArr[i * 6 + 1] = a.y; clArr[i * 6 + 2] = a.z;
+            clArr[i * 6] = a.x; clArr[i * 6 + 1] = a.y; clArr[i * 6 + 2] = a.z;
             clArr[i * 6 + 3] = b.x; clArr[i * 6 + 4] = b.y; clArr[i * 6 + 5] = b.z;
           }
           crosslinkGeo.attributes.position.needsUpdate = true;
-
           orbitalPackets.forEach(pkt => {
             pkt.t = (pkt.t + dt * pkt.speed * spdBoost) % 1;
             pkt.curve.getPointAt(pkt.t, pkt.sprite.position);
           });
 
-          // Track Pin 0 live onto Satellite 0 in world coordinates!
-          cosmosRig.updateMatrixWorld();
-          if (cosmosPins[0]) {
-            cosmosPins[0].pos.copy(orbitalSatellites[0].group.position).add(new THREE.Vector3(0, 0.85, 0)).applyMatrix4(cosmosRig.matrixWorld);
+          // Smooth scale & visibility transitions across the 3 cosmic orders of magnitude
+          const toGalaxy = THREE.MathUtils.smoothstep(progress, 0.24, 0.44);
+          const toUniverse = THREE.MathUtils.smoothstep(progress, 0.60, 0.80);
+
+          // 1) Planet Earth shrinks rapidly into the Orion Arm as we pull back to galactic scale
+          const earthScale = Math.max(0.015, THREE.MathUtils.lerp(1.08, 0.04, toGalaxy) * (1.0 - toUniverse * 0.7));
+          earthSystem.scale.setScalar(earthScale);
+          earthSystem.position.set(THREE.MathUtils.lerp(0, 4.4, toGalaxy), THREE.MathUtils.lerp(0, 0.2, toGalaxy), THREE.MathUtils.lerp(0, 1.8, toGalaxy));
+          earthSystem.visible = toUniverse < 0.85;
+
+          // 2) Milky Way blooms into view for Act 2, then recedes into one supercluster node in Act 3
+          const galAppear = THREE.MathUtils.smoothstep(progress, 0.22, 0.42);
+          const galScale = THREE.MathUtils.lerp(0.28, 1.05, galAppear) * THREE.MathUtils.lerp(1.0, 0.22, toUniverse);
+          galaxySystem.scale.setScalar(galScale);
+          galaxySystem.rotation.y = t * 0.075;
+          galAlphaU.value = galAppear * (1.0 - toUniverse * 0.32);
+          galCoreGlow.material.opacity = galAlphaU.value * 0.72;
+
+          // 3) Ever-expanding Cosmic Web & 520 distant galaxies bloom & expand outward continuously in Act 3
+          const hubbleFlow = 0.78 + THREE.MathUtils.smoothstep(progress, 0.56, 1.0) * 0.78 + Math.sin(t * 0.4) * 0.02;
+          universeSystem.scale.setScalar(hubbleFlow);
+          universeSystem.rotation.y = -t * 0.028;
+          universeSystem.rotation.x = Math.sin(t * 0.12) * 0.08;
+          uniAlphaU.value = toUniverse * 0.96;
+          webLineMat.opacity = toUniverse * 0.34;
+
+          // Keep Pin 0 tracking LEO Satellite 0 smoothly during Act 1
+          earthSystem.updateMatrixWorld();
+          if (cosmosPins[0] && earthSystem.visible) {
+            cosmosPins[0].pos.copy(orbitalSatellites[0].group.position).add(new THREE.Vector3(0, 0.65, 0)).applyMatrix4(earthSystem.matrixWorld);
           }
 
-          // Pulse KVM Hypervisor Containment Cube visibility cleanly during Act 2 (0.33-0.67)
-          const kvmFocus = 1.0 - Math.min(1.0, Math.abs(progress - 0.50) / 0.28);
-          kvmCubeGroup.rotation.y = t * 0.16;
-          kvmCubeGroup.scale.setScalar(0.94 + kvmFocus * 0.10 + kickPulse * 0.025);
-
-          // 3-Act Sequential Camera Flight Keep Headline Zone Crystal-Clear:
-          // Act 1 (0.00-0.34): Track Tactical Orbital Relay Mesh from Wide Left-High Vantage
-          // Act 2 (0.34-0.67): Orbit Into the Translucent Sapphire KVM Hypervisor Containment Cube
-          // Act 3 (0.67-1.00): Dive Over the Lorentzian Spacetime Gravity-Well Tensor & Kerr Photon Ring
+          // Sweeping Camera Pull-Out Trajectory: LEO Close-Up -> Galactic Overflight -> Intergalactic Deep Drift
           let cX, cY, cZ, lX, lY, lZ;
           if (progress < 0.34) {
             const u = THREE.MathUtils.smoothstep(progress, 0.0, 0.34);
-            cX = THREE.MathUtils.lerp(-5.4, -2.2, u);
-            cY = THREE.MathUtils.lerp(4.4, 4.9, u);
-            cZ = THREE.MathUtils.lerp(-4.2, -5.8, u);
-            lX = THREE.MathUtils.lerp(-1.6, -0.8, u);
-            lY = THREE.MathUtils.lerp(2.4, 2.7, u);
-            lZ = -18.5;
-          } else if (progress < 0.67) {
-            const u = THREE.MathUtils.smoothstep(progress, 0.34, 0.67);
-            cX = THREE.MathUtils.lerp(-2.2, 1.4, u);
-            cY = THREE.MathUtils.lerp(4.9, 5.2, u);
-            cZ = THREE.MathUtils.lerp(-5.8, -6.4, u);
-            lX = -0.6;
-            lY = THREE.MathUtils.lerp(2.7, 2.9, u);
-            lZ = -18.5;
+            cX = THREE.MathUtils.lerp(-2.4, 0.8, u);
+            cY = THREE.MathUtils.lerp(3.1, 4.2, u);
+            cZ = THREE.MathUtils.lerp(-6.8, -4.4, u);
+            lX = 0.0; lY = 2.4; lZ = -15.0;
+          } else if (progress < 0.68) {
+            const u = THREE.MathUtils.smoothstep(progress, 0.34, 0.68);
+            cX = THREE.MathUtils.lerp(0.8, -3.2, u);
+            cY = THREE.MathUtils.lerp(4.2, 9.6, u);
+            cZ = THREE.MathUtils.lerp(-4.4, 4.5, u);
+            lX = 0.0; lY = THREE.MathUtils.lerp(2.4, 2.7, u); lZ = -15.0;
           } else {
-            const u = THREE.MathUtils.smoothstep(progress, 0.67, 1.0);
-            cX = THREE.MathUtils.lerp(1.4, 3.6, u);
-            cY = THREE.MathUtils.lerp(5.2, 4.1, u);
-            cZ = THREE.MathUtils.lerp(-6.4, -7.8, u);
-            lX = THREE.MathUtils.lerp(-0.6, -0.4, u);
-            lY = THREE.MathUtils.lerp(2.9, 2.5, u);
-            lZ = -18.5;
+            const u = THREE.MathUtils.smoothstep(progress, 0.68, 1.0);
+            cX = THREE.MathUtils.lerp(-3.2, 4.4, u);
+            cY = THREE.MathUtils.lerp(9.6, 11.4, u);
+            cZ = THREE.MathUtils.lerp(4.5, 16.5, u);
+            lX = 0.0; lY = 2.6; lZ = -15.0;
           }
           camera.position.set(cX, cY, cZ);
-          camera.lookAt(lX + curLookX * 1.25, lY + curLookY * 0.75, lZ);
+          camera.lookAt(lX + curLookX * 1.35, lY + curLookY * 0.80, lZ);
 
         } else if (activePlaneIdx === 3) {
           // Sequential Biological Fly-By:
@@ -6515,14 +6790,25 @@
       let lastSyringeTs = 0;
 
       function syncGateCopy() {
+        const cm = getClientMode();
         document.getElementById('gateHeadline').textContent = lang === 'ja' ? '言語と音量を選択して入場' : 'Select Language & Volume';
-        document.getElementById('gateSub').textContent = lang === 'ja'
-          ? 'I N J E C T を押して現れるシリンジを長押しで空にすると、逆再生シーケンスが始まります。'
-          : 'Tap I N J E C T, then hold the horizontal syringe until drained to trigger the reverse countdown.';
+        if (cm.isTouch || cm.tier !== 'desktop') {
+          document.getElementById('gateSub').textContent = lang === 'ja'
+            ? 'I N J E C T をタップし、現れるシリンジを長押しで空にすると逆再生が始まります。'
+            : 'Tap I N J E C T, then touch & hold the syringe until drained to launch the reverse countdown.';
+        } else {
+          document.getElementById('gateSub').textContent = lang === 'ja'
+            ? 'I N J E C T をクリックし、現れるシリンジを長押しで空にすると逆再生が始まります。'
+            : 'Click I N J E C T, then click & hold the syringe until drained to launch the reverse countdown.';
+        }
         document.getElementById('gateVolLbl').textContent = lang === 'ja' ? 'AUDIO / 音量' : 'AUDIO VOLUME';
         gateEnterBtn.textContent = 'I N J E C T';
         if (syringeHintLbl) {
-          syringeHintLbl.textContent = lang === 'ja' ? 'HOLD TO DRAIN // 長押しで注入' : 'HOLD TO DRAIN // UNTIL EMPTY';
+          if (cm.isTouch || cm.tier !== 'desktop') {
+            syringeHintLbl.textContent = lang === 'ja' ? 'TOUCH & HOLD // タッチ長押しで注入' : 'TOUCH & HOLD // DRAIN UNTIL EMPTY';
+          } else {
+            syringeHintLbl.textContent = lang === 'ja' ? 'CLICK & HOLD // クリック長押しで注入' : 'CLICK & HOLD // DRAIN UNTIL EMPTY';
+          }
         }
         gateLangJa.classList.toggle('active', lang === 'ja');
         gateLangEn.classList.toggle('active', lang === 'en');
@@ -6790,13 +7076,13 @@
         syringeStage.addEventListener('pointerdown', e => {
           e.preventDefault();
           try { syringeStage.setPointerCapture(e.pointerId); } catch (_) {}
-          setSyringeHold(true);
+          hapticTap(14); setSyringeHold(true);
         });
         ['pointerup', 'pointercancel', 'lostpointercapture', 'pointerleave'].forEach(ev => {
           syringeStage.addEventListener(ev, () => setSyringeHold(false));
         });
         syringeStage.addEventListener('keydown', e => {
-          if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); setSyringeHold(true); }
+          if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); hapticTap(14); setSyringeHold(true); }
         });
         syringeStage.addEventListener('keyup', e => {
           if (e.code === 'Space' || e.code === 'Enter') { setSyringeHold(false); }
