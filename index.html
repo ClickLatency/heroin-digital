@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>KAZZ // 超次元統括機構 · SOVEREIGN ARCHITECTURE</title>
-  <meta name="description" content="1  A M   N 0 B 0 D Y .&#10;1  A M   1 N . 1 A M   0 U T .&#10;2 0 2 7 ." />
+  <meta name="description" content="1  A M   N 0 B 0 D Y .&#10;1  A M   1 N . 1 A M   0 U T .&#10;I N J E C T   W I T H   M E   I N   2 0 2 7 ." />
   <meta name="theme-color" content="#020409" />
   <meta name="google" content="notranslate" />
   <link rel="preload" as="image" href="assets/rev10-01-orbital.webp" />
@@ -22,14 +22,14 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://heroin.digital/" />
   <meta property="og:title" content="KAZZ // 超次元統括機構 · SOVEREIGN ARCHITECTURE" />
-  <meta property="og:description" content="1  A M   N 0 B 0 D Y .&#10;1  A M   1 N . 1 A M   0 U T .&#10;2 0 2 7 ." />
-  <meta property="og:image" content="https://heroin.digital/assets/og-card.png" />
+  <meta property="og:description" content="1  A M   N 0 B 0 D Y .&#10;1  A M   1 N . 1 A M   0 U T .&#10;I N J E C T   W I T H   M E   I N   2 0 2 7 ." />
+  <meta property="og:image" content="https://heroin.digital/assets/og-card.png?v=16bit" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://heroin.digital/assets/og-card.png" />
+  <meta name="twitter:image" content="https://heroin.digital/assets/og-card.png?v=16bit" />
   <meta name="twitter:title" content="KAZZ // 超次元統括機構 · SOVEREIGN ARCHITECTURE" />
-  <meta name="twitter:description" content="1  A M   N 0 B 0 D Y .&#10;1  A M   1 N . 1 A M   0 U T .&#10;2 0 2 7 ." />
+  <meta name="twitter:description" content="1  A M   N 0 B 0 D Y .&#10;1  A M   1 N . 1 A M   0 U T .&#10;I N J E C T   W I T H   M E   I N   2 0 2 7 ." />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -788,6 +788,91 @@
       transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
     .gate-enter-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(248, 196, 113, 0.48); }
+    .gate-enter-btn.inject-mode {
+      background: linear-gradient(90deg, rgba(8, 16, 20, 0.96), rgba(14, 28, 30, 0.96));
+      border: 1px solid rgba(0, 255, 198, 0.72);
+      color: #7effdf;
+      letter-spacing: 0.44em;
+      text-indent: 0.44em;
+      box-shadow: 0 0 26px rgba(0, 255, 198, 0.24), inset 0 0 14px rgba(0, 255, 198, 0.12);
+    }
+    .gate-enter-btn.inject-mode:hover {
+      border-color: #00ffc6;
+      color: #e6fff8;
+      box-shadow: 0 0 38px rgba(0, 255, 198, 0.42), inset 0 0 20px rgba(0, 255, 198, 0.2);
+    }
+    .gate-enter-btn.dissolving {
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.96);
+      filter: blur(2px);
+      transition: opacity 0.28s ease, transform 0.28s ease, filter 0.28s ease;
+    }
+    .gate-action-slot {
+      position: relative;
+      width: 100%;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .syringe-stage {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      cursor: pointer;
+    }
+    .syringe-stage.active {
+      display: flex;
+    }
+    #injectSyringeCanvas {
+      width: 100%;
+      max-width: 390px;
+      height: 112px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      filter: drop-shadow(0 0 18px rgba(0, 255, 198, 0.18));
+      transition: filter 0.14s ease, transform 0.08s ease;
+    }
+    .syringe-stage.holding #injectSyringeCanvas {
+      filter: drop-shadow(0 0 28px rgba(0, 255, 198, 0.55));
+    }
+    .syringe-hint {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      color: #7effdf;
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .syringe-pct {
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .reveal-3d-frame {
+      will-change: transform, opacity, filter;
+    }
+    #revealCanvas {
+      opacity: 0.92;
+      mix-blend-mode: screen;
+    }
+    .reveal-flash-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: #00ffc6;
+      opacity: 0;
+      transition: opacity 0.12s linear;
+    }
 
     /* One-Time ~5s Grand Reveal Reverse Civilization Flashback */
     .grand-reveal {
@@ -2344,6 +2429,238 @@
     .lex-particle:not(.lex-hovered) .lex-term { color: rgba(248, 196, 113, 0.58); font-weight: 500; }
     .lex-particle:not(.lex-hovered) .lex-def { color: rgba(210, 234, 252, 0.36); }
 
+
+    /* === V11.5 DEVICE-SPECIFIC OPTIMIZATION: TABLET (681-1180px) & MOBILE (<=680px) === */
+    @media (min-width: 681px) and (max-width: 1180px) {
+      .hud-shell {
+        padding: calc(14px + env(safe-area-inset-top, 0px)) 20px calc(14px + env(safe-area-inset-bottom, 0px));
+      }
+      .plane-rail {
+        left: 14px;
+        gap: 6px;
+      }
+      .plane-node {
+        min-height: 36px;
+        padding: 4px 6px;
+      }
+      .plane-scale, .plane-meta { display: none; }
+      .plane-seal { width: 30px; height: 30px; font-size: 14px; }
+      .values-ticker-wrap { left: 56px; right: 56px; }
+      .pmv-quote-wrap {
+        top: calc(74px + env(safe-area-inset-top, 0px));
+        left: 58px;
+        max-width: calc(100vw - 290px);
+      }
+      .pmv-quote-text { font-size: 13px; line-height: 1.42; }
+
+      /* Bring back a sleek compact 3D Holographic Artifact Dock on Tablet instead of hiding it */
+      .holo-dock {
+        display: flex !important;
+        top: calc(96px + env(safe-area-inset-top, 0px));
+        right: 18px;
+        width: 192px;
+        padding: 10px 11px;
+        border-radius: 14px;
+      }
+      .holo-dock-img { height: 92px; }
+      .holo-dock-title { font-size: 11.5px; line-height: 1.32; }
+
+      .story-stage {
+        width: calc(100vw - 104px);
+        margin-left: 48px;
+        max-width: none;
+      }
+      #planeTitle { font-size: clamp(22px, 3vw, 29px); line-height: 1.2; }
+      #planeLead { font-size: 12.2px; line-height: 1.52; max-width: 92%; }
+      .offshoot-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .offshoot-card:nth-child(3) { grid-column: span 2; }
+      .offshoot-card { padding: 11px 13px; }
+      .about-modal {
+        max-width: min(680px, 90vw) !important;
+        max-height: 86dvh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .pace-rail { right: 8px; }
+    }
+
+    /* Landscape compact tablet height safeguard */
+    @media (min-width: 681px) and (max-width: 1180px) and (max-height: 700px) {
+      .holo-dock { top: 82px; width: 168px; }
+      .holo-dock-img { height: 70px; }
+      #planeLead { -webkit-line-clamp: 2; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+    }
+
+    /* Mobile Phones (<= 680px): 7-plane touch rail, thumb-first syringe, swipeable cards */
+    @media (max-width: 680px) {
+      html, body {
+        height: 100dvh;
+        overscroll-behavior: none;
+      }
+      .hud-shell {
+        height: 100dvh;
+        padding: calc(10px + env(safe-area-inset-top, 0px)) 12px calc(10px + env(safe-area-inset-bottom, 0px));
+      }
+      /* Keep top header tight on 1 row */
+      header {
+        gap: 8px !important;
+      }
+      #brandSub, .fft-mini, .bpm-pill, .values-ticker-wrap, .pace-rail, .hud-reticle {
+        display: none !important;
+      }
+      .control-dock {
+        gap: 6px;
+        padding: 4px 8px;
+      }
+      .vol-slider { width: 42px; }
+      #aboutTriggerBtn {
+        padding: 4px 8px;
+        font-size: 9px;
+      }
+
+      /* 7-Plane Mobile Top Pill Switcher (門 超 宙 胞 脳 原 道) */
+      .plane-rail {
+        top: calc(50px + env(safe-area-inset-top, 0px));
+        left: 10px;
+        right: 10px;
+        transform: none;
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: center;
+        padding: 4px 6px;
+        gap: 2px;
+        border-radius: 999px;
+        background: rgba(4, 8, 16, 0.80);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+      .plane-node {
+        min-width: 34px;
+        min-height: 34px;
+        padding: 2px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        gap: 0;
+        opacity: 0.48;
+      }
+      .plane-node.active {
+        opacity: 1;
+        background: rgba(248, 196, 113, 0.18);
+        border-color: rgba(248, 196, 113, 0.48);
+      }
+      .plane-seal {
+        width: 26px;
+        height: 26px;
+        font-size: 13px;
+      }
+      .plane-meta, .plane-scale { display: none !important; }
+
+      /* Mobile quote + watermark clear the 7-plane pill */
+      .founding-watermark { padding-top: calc(96px + env(safe-area-inset-top, 0px)); }
+      .pmv-quote-wrap {
+        top: calc(96px + env(safe-area-inset-top, 0px));
+        left: 12px;
+        right: 12px;
+        max-width: none;
+      }
+      .pmv-quote-text { font-size: 11px; line-height: 1.34; }
+
+      /* Keep clutter minimal on small screens */
+      .spatial-pin.pin-receded { display: none !important; }
+      .spatial-pin { transform: translate(-50%, -50%) scale(0.82); }
+      .holo-dock { display: none !important; }
+
+      /* Swipeable Proof cards with momentum snap */
+      .story-stage {
+        width: 100%;
+        margin-left: 0;
+      }
+      #planeTag { font-size: 8.5px; letter-spacing: 0.12em; }
+      #planeTitle { font-size: clamp(16px, 4.6vw, 19px); line-height: 1.24; }
+      #planeLead {
+        font-size: 11px;
+        line-height: 1.44;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .offshoot-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 10px;
+        margin-top: 8px;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+      .offshoot-grid::-webkit-scrollbar { display: none; }
+      .offshoot-card {
+        flex: 0 0 85vw;
+        scroll-snap-align: start;
+        padding: 10px 12px;
+      }
+
+      /* Arrival Gate & Horizontal 16-bit Syringe sized cleanly for thumbs */
+      .gate-card {
+        width: min(92vw, 390px);
+        padding: 20px 16px;
+        border-radius: 16px;
+      }
+      #injectSyringeCanvas {
+        max-width: 310px;
+        height: 90px;
+      }
+      .syringe-hint { font-size: 9px; letter-spacing: 0.16em; }
+
+      /* Modals as scrollable mobile sheets */
+      .about-modal {
+        width: 94vw !important;
+        max-width: none !important;
+        max-height: 86dvh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 18px 16px !important;
+        border-radius: 16px !important;
+      }
+      .vouch-form-grid, .deal-metrics-grid, .deal-action-row {
+        grid-template-columns: 1fr !important;
+      }
+      .sources-popover {
+        left: 10px !important;
+        right: 10px !important;
+        bottom: calc(52px + env(safe-area-inset-bottom, 0px)) !important;
+        width: auto !important;
+        max-width: none !important;
+      }
+      footer {
+        padding-left: 0 !important;
+        gap: 6px;
+      }
+      .footer-hint, .voyage-hint { display: none !important; }
+      .sources-btn, .briefing-btn, .vouch-btn {
+        min-height: 30px;
+        padding: 4px 9px;
+        font-size: 9px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .plane-node { min-width: 30px; min-height: 30px; }
+      .plane-seal { width: 24px; height: 24px; font-size: 12px; }
+      .vol-slider { display: none; }
+      #planeTitle { font-size: 15.5px; }
+      .offshoot-card { flex: 0 0 88vw; }
+    }
+
   </style>
 </head>
 <body>
@@ -2602,7 +2919,16 @@
         <input id="gateVolSlider" class="vol-slider" type="range" min="0" max="100" value="55" style="width: 100%;" aria-label="Initial Audio Volume" />
       </div>
 
-      <button type="button" id="gateEnterBtn" class="gate-enter-btn mono">BEGIN REVEAL // 開始</button>
+      <div class="gate-action-slot" id="gateActionSlot">
+        <button type="button" id="gateEnterBtn" class="gate-enter-btn inject-mode mono">I N J E C T</button>
+        <div id="syringeStage" class="syringe-stage" role="button" tabindex="0" aria-label="Hold to drain syringe and begin reveal">
+          <canvas id="injectSyringeCanvas" width="360" height="104"></canvas>
+          <div class="syringe-hint">
+            <span id="syringeHintLbl">HOLD TO DRAIN // 長押しで注入</span>
+            <span id="syringePct" class="syringe-pct">100%</span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -2621,6 +2947,7 @@
       <img class="reveal-3d-frame" id="rev3d9" src="assets/rev10-10-primordial.webp" alt="" />
     </div>
     <div class="reveal-3d-scrim" aria-hidden="true"></div>
+    <div id="revealFlashVeil" class="reveal-flash-veil" aria-hidden="true"></div>
     <canvas id="revealCanvas"></canvas>
     <div class="reveal-hud">
       <div id="revealEpoch" class="mono text-[11px] tracking-[0.24em]" style="color: var(--ice);">2026 CE → REWINDING</div>
@@ -2639,6 +2966,7 @@
       <button id="sourcesCloseBtn" type="button" class="ex-pop-close" aria-label="Close sources">×</button>
     </div>
     <ul class="sources-list" style="max-height: 290px; overflow-y: auto; padding-right: 4px;">
+      <li><strong style="color:var(--gold);">1 in 6 lonely (871K deaths/yr; =15 cigarettes/day risk)</strong> · WHO Commission on Social Connection 2025 &amp; US Surgeon General · <a href="https://www.who.int/groups/commission-on-social-connection" target="_blank" rel="noopener noreferrer">who.int ↗</a> · <a href="https://www.hhs.gov/sites/default/files/surgeon-general-social-connection-advisory.pdf" target="_blank" rel="noopener noreferrer">HHS Advisory ↗</a></li>
       <li><strong style="color:var(--gold);">$2.6T-$4.4T/yr enterprise AI value ($12T-$22.9T total)</strong> · McKinsey Global Institute · <a href="https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-economic-potential-of-generative-ai-the-next-productivity-frontier" target="_blank" rel="noopener noreferrer">mckinsey.com ↗</a></li>
       <li><strong style="color:var(--gold);">$2.41T/yr US poor software quality ($1.52T tech debt)</strong> · CISQ / Synopsys Report · <a href="https://www.it-cisq.org/the-cost-of-poor-quality-software-in-the-us-a-2022-report/" target="_blank" rel="noopener noreferrer">it-cisq.org ↗</a></li>
       <li><strong style="color:var(--gold);">$2.887T global defense spend (2025 record, +41% decade)</strong> · SIPRI Fact Sheet 2026 · <a href="https://www.sipri.org/publications/2026/sipri-fact-sheets/trends-world-military-expenditure-2025" target="_blank" rel="noopener noreferrer">sipri.org ↗</a></li>
@@ -2710,13 +3038,13 @@
       </div>
 
       <p id="vouchLead" class="text-xs leading-[1.58]" style="color: var(--muted); margin-top: 8px;">
-        全7つの技術領域をご覧いただきありがとうございます。カズのどの側面（Visionary / Protector / Designer / Optimizer / Founder 等）に対する評価・推薦かを選び、140文字以内で署名を刻んでください。
+        全7つの技術領域をご覧いただきありがとうございます。私（Kazz）につけるならどの称号かを選び、140文字以内で署名を刻んでください。
       </p>
 
       <form id="vouchForm" autocomplete="off">
         <div class="vouch-form-grid">
           <div class="vouch-field">
-            <label for="vouchRoleSelect" class="vouch-label" id="vouchRoleLbl">TITLE ARCHETYPE // 称号選択</label>
+            <label for="vouchRoleSelect" class="vouch-label" id="vouchRoleLbl">TITLE YOU’D LABEL ME // 私につける称号</label>
             <select id="vouchRoleSelect" class="vouch-select">
               <option value="Visionary">Visionary (先見の開拓者)</option>
               <option value="Protector">Protector (守護者・誠実な盾)</option>
@@ -2780,8 +3108,8 @@
           en: '$2.67B AVG DRUG R&D COST (DELOITTE) · 91.5% PIPELINE ATTRITION (HHS/ASPE)'
         },
         {
-          ja: '市場規模: メンタル不調による世界生産性損失 年1兆ドル・年間120億労働日喪失 (WHO)',
-          en: '$1.0T/YR LOST PRODUCTIVITY · 12B WORKDAYS LOST GLOBALLY (WHO)'
+          ja: 'マズロー第3階層危機: 世界の6人に1人が孤独・年87.1万人死亡 (WHO 2025) · 生産性損失 年1兆ドル',
+          en: 'MASLOW TIER 3 CRISIS: 1 IN 6 LONELY · 871K DEATHS/YR (WHO 2025) · $1T LOST PRODUCTIVITY'
         },
         {
           ja: '市場規模: 米国データ侵害平均コスト過去最高 1,022万ドル・無統制AIで+67万ドル悪化 (IBM 2025)',
@@ -2856,7 +3184,7 @@
           fogDensity: 0.014,
           duration: 15000,
           ja: {
-            tag: 'PLANE 03 // THE 4D TESSERACT & PARALLEL TIMELINES',
+            tag: 'PLANE 02 // THE 4D TESSERACT & PARALLEL TIMELINES',
             pillar: '凡人は1本の時間軸を順番に歩く。高次元の設計者は無数の未来を同時に折り畳み、最良の線だけを選び取る',
             title: '時間を直線として生きるな。すべての可能性が交差する「高次元の部屋」から手を打て。',
             lead: '三次元の住人は、失敗してから後悔し、一つの選択肢に何年も縛られる。テッセラクト（四次元超立方体）の視点に立てば、過去・現在・無数の分岐シナリオは同じ空間に並ぶ弦にすぎない。無数の試行を並列に走らせ、壊れる未来を先に捨て、勝つ時間軸だけを現実へ引きずり出す。意識の枠組みが変われば、世界の解像度は別次元へ跳ぶ。',
@@ -2879,7 +3207,7 @@
             ]
           },
           en: {
-            tag: 'PLANE 03 // THE 4D TESSERACT & PARALLEL TIMELINES',
+            tag: 'PLANE 02 // THE 4D TESSERACT & PARALLEL TIMELINES',
             pillar: 'ORDINARY OPERATORS WALK ONE TIMELINE BLIND. ARCHITECTS FOLD PARALLEL FUTURES AT ONCE',
             title: 'Stop living inside a single flat line. Step into the room where every timeline meets.',
             lead: 'Most people only discover a path is broken after spending years walking down it. Inside the Tesseract, time is no longer a trap you march through single-file; it becomes an architecture of living strings you can inspect, test, and pluck from above. Once your perception expands past flat habit, you run ten futures in parallel, discard the nine that fracture, and materialize the one that holds.',
@@ -2910,7 +3238,7 @@
           fogDensity: 0.008,
           duration: 15000,
           ja: {
-            tag: 'PLANE 04 // LAWS OF RESILIENCE',
+            tag: 'PLANE 03 // LAWS OF RESILIENCE',
             pillar: '平時にしか動かない技術は玩具だ。嵐と通信途絶の中で動いてこそ本物のインフラになる',
             title: '真空と極限の圧力の中でこそ、本物の構造だけが生き残る。',
             lead: '穏やかな部屋で動くだけのシステムに価値はない。重力場が歪み、通信が途絶え、ノイズが押し寄せる極限環境では、曖昧な設計は一瞬で崩壊する。最初から過酷な境界条件に耐えるよう鍛え抜かれた骨格だけが、現場の命綱にも、未知の物理法則を解き明かす羅針盤にもなる。',
@@ -2933,7 +3261,7 @@
             ]
           },
           en: {
-            tag: 'PLANE 04 // LAWS OF RESILIENCE',
+            tag: 'PLANE 03 // LAWS OF RESILIENCE',
             pillar: 'SYSTEMS BUILT FOR CALM WEATHER ARE TOYS. REAL INFRASTRUCTURE SURVIVES THE BLACKOUT',
             title: 'In deep vacuum and extreme pressure, only honest engineering survives.',
             lead: 'Anyone can ship software that works when the signal is clean and the room is quiet. Out where lines go dark, noise floods the channel, and physics pushes back, sloppy systems shatter. Build for the harshest boundary conditions first, and everything downstream becomes unshakeable.',
@@ -2964,7 +3292,7 @@
           fogDensity: 0.022,
           duration: 15500,
           ja: {
-            tag: 'PLANE 05 // LIVING FIDELITY',
+            tag: 'PLANE 04 // LIVING FIDELITY',
             pillar: '生命は検査なき増殖を許さない。一つのエラーを見逃せば成長は崩壊へ変わる',
             title: '生命が何億年も繁栄できた理由は、分裂のたびに自らを厳格に監査するからだ。',
             lead: '一つの親細胞が二つに分かれ、血液や免疫へと姿を変えていく。自然界で最も美しい成長は、決して無秩序な拡大ではない。コピーの瞬間に潜むわずかな異常を見抜き、ノイズと真のシグナルを切り分ける冷徹なチェック機構があるからこそ、生命は崩れずに強くなる。研究も人間の身体づくりも、同じ法則の上にある。',
@@ -2987,7 +3315,7 @@
             ]
           },
           en: {
-            tag: 'PLANE 05 // LIVING FIDELITY',
+            tag: 'PLANE 04 // LIVING FIDELITY',
             pillar: 'NATURE NEVER SCALES WITHOUT AN AUDIT. UNCHECKED GROWTH IS DISEASE, NOT PROGRESS',
             title: 'Life endures because every single division demands proof before it multiplies.',
             lead: 'Watch a living cell divide and specialize into blood and immunity. Nature never confuses speed with carelessness. Before life copies itself, it checks every strand and separates real signal from fatal noise. Whether we are reading microscopy plates or tuning the human body, truth lives in clean measurement.',
@@ -3016,50 +3344,50 @@
           scaleLabel: '05 · CORTEX',
           bgHex: 0x040714,
           fogDensity: 0.015,
-          duration: 16000,
+          duration: 16500,
           ja: {
-            tag: 'PLANE 06 // SOVEREIGNTY OF MIND',
-            pillar: '人間の内面をブラックボックスに採点させるな。知性とは自らを見つめ、自ら書き換える力だ',
-            title: '道具は人間の思考を奪うためではなく、主権と明晰さを取り戻すためにある。',
-            lead: '何十億ものシナプスが発火する脳の地図は、誰か他人が勝手に点数をつけるための監視対象ではない。自分の感情と選択の癖を自分の目で確かめ、昨日の失敗を明日の記憶へと編み直すとき、人も組織も初めて自由になる。心を扱う技術と自ら学ぶ機械には、何よりも透明な誠実さがいる。',
+            tag: 'PLANE 05 // SOVEREIGNTY OF MIND & MASLOW’S THIRD TIER',
+            pillar: '生存と安全の次に人間が渇望する「マズロー第3階層（帰属と愛・本物の繋がり）」を、既存のSNSは広告で破壊した',
+            title: 'なぜ世界中のどの企業もソフトウェアも、マズローの「第3の段」を解けていないのか。',
+            lead: '食と安全が満たされた現代で、人類が最も深く傷ついているのはピラミッドの3段目、すなわち「帰属・信頼・誰かと本物で繋がる感覚」だ。既存の巨大SNSやAI企業がことごとく失敗した理由は明白だ。人間の孤独を癒やす方が儲からず、孤立を引き延ばして画面に縛りつける方が広告売上が伸びるからだ。俺たちはエンゲージメント搾取を捨て、本人主権の認知地図と「現実に人と人が肩を並べて育つ現場」の両方を持っているからこそ、この第3階層を本気で反復・解決できる。',
             offshoots: [
               {
-                seed: 'PROOF 01 // 本人主権の感情・意思決定グラフ',
-                product: '不透明なAI診断を一切排し、本人が自分の感情・選択肢・結果を視覚的な地図として編集・削除でき、望む相手とだけ共有できる心理ケア基盤。',
-                gate: '年間120億労働日・1兆ドルの世界生産性損失(WHO)を生むメンタルケア領域への高信頼アプローチ'
+                seed: 'PROOF 01 // マズロー第3階層の突破 (BELONGING & CONNECTION)',
+                product: '世界の6人に1人が孤独を抱え年87.1万人が命を落とし（WHO 2025）、孤独の死亡リスクは1日タバコ15本に匹敵する（米公衆衛生局長官）。依存させるフィードではなく、共通の目標・役割・信頼で人を現実の共同体へ繋ぎ直す設計を反復する。',
+                gate: '既存の広告型SNSには構造上絶対に作れない「卒業と自立を祝う」帰属アーキテクチャ'
               },
               {
-                seed: 'PROOF 02 // COCKPIT + SCCH 自己記憶する開発頭脳',
-                product: '一度起きたバグを二度と繰り返さないよう自動で回帰テストへ刻み込み、最新のリポジトリ構造と照合しながら賢くなり続けるエンジニアリングOS。',
-                gate: '並列隔離＋26パス同期稼働中 ｜ ソフトウェア組織の生産性を根本刷新'
+                seed: 'PROOF 02 // 本人主権の感情・意思決定グラフ (ZERO BLACK-BOX)',
+                product: '不透明なAIスコアリングで人を操るのではなく、本人が自分の感情・価値観・選択の癖を視覚地図として所有し、信頼できる仲間や臨床家とだけ安全に共有できる心理基盤。',
+                gate: '年間120億労働日・1兆ドルの世界生産性損失(WHO)を生むメンタル領域への誠実な解答'
               },
               {
-                seed: 'PROOF 03 // INTENT-READ 先回り確認コパイロット',
-                product: '曖昧な指示のまま勝手に外部送信や破壊的操作を行わず、実行前にたった一つの的確な確認とデータ送信プレビューを提示する副操縦士。',
-                gate: '一度の誤動作が許されない経営者・医師・法務プロフェッショナル向け'
+                seed: 'PROOF 03 // すでに現実で証明済みの育成コミュニティ＋自己反復AI',
+                product: '口先だけの理論ではない。現実の育成・競技現場で居場所と規律を築き、35万ドル超のクライアント収益と全米実績を生んできた人間理解を、Cockpit/SCCHの自己反復AIへと結晶化している。',
+                gate: '「本物の人間の絆」と「最先端の自律ハーネス」の両輪を持つ唯一の創業者ポジション'
               }
             ]
           },
           en: {
-            tag: 'PLANE 06 // SOVEREIGNTY OF MIND',
-            pillar: 'TECHNOLOGY SHOULD SHARPEN HUMAN AGENCY, NEVER REPLACE IT WITH A BLACK BOX',
-            title: 'A map of the mind belongs in the hands of the person living inside it.',
-            lead: 'Consciousness is not raw material to be quietly scored by opaque algorithms. Real clarity happens when a human being can see their own patterns in plain light, reshape their habits, and turn yesterday’s stumbles into tomorrow’s instincts. Tools that touch the mind must earn trust through total transparency.',
+            tag: 'PLANE 05 // SOVEREIGNTY OF MIND & MASLOW’S THIRD TIER',
+            pillar: 'TECH SOLVED FOOD AND SHELTER DELIVERY, THEN SHATTERED ROW THREE OF MASLOW’S PYRAMID FOR AD YIELD',
+            title: 'No software company on earth has solved the third row of Maslow’s hierarchy. We know why, and we are built to crack it.',
+            lead: 'Once survival and safety are met, every human life hinges on the third tier of Maslow’s pyramid: genuine belonging, loyalty, and brotherhood. Every social giant and AI chatbot studio has failed here because their business model punishes the cure. If you actually heal isolation, screen-time drops; so Silicon Valley engineered synthetic parasocial loops that monetize loneliness instead. Because we pair user-owned cognitive mapping with real-world team trenches and refuse ad-engagement extraction, we can iterate genuine human belonging like an engineering discipline.',
             offshoots: [
               {
-                seed: 'PROOF 01 // USER-OWNED EMOTION & DECISION MAPPER',
-                product: 'Lets people author, edit, delete, and selectively share visual graphs of triggers and choices with clinicians, with zero hidden AI scoring.',
-                gate: 'Addresses $1T/yr in lost global productivity & 12B lost workdays (WHO) with zero hidden scoring'
+                seed: 'PROOF 01 // SOLVING MASLOW’S 3RD ROW (LOVE & BELONGING)',
+                product: '1 in 6 people worldwide live in loneliness tied to 871,000 deaths/yr (WHO 2025), carrying mortality risk equal to 15 cigarettes a day (US Surgeon General). We engineer shared-mission cohorts and role accountability, never dopamine feeds.',
+                gate: 'Incumbent social platforms are financially incentivized never to solve the metric we optimize'
               },
               {
-                seed: 'PROOF 02 // SELF-ITERATING INSTITUTIONAL MEMORY',
-                product: 'Converts every software defect into a permanent regression test and syncs live repository maps so teams never fight the same fire twice.',
-                gate: 'Cockpit + SCCH 26-pass sync proven | High-retention B2B software core'
+                seed: 'PROOF 02 // USER-SOVEREIGN EMOTION & COGNITIVE GRAPHS',
+                product: 'Zero hidden algorithmic manipulation: individuals author, own, and edit visual maps of their triggers, values, and decisions to build real mutual understanding with mentors and clinicians.',
+                gate: 'Targets $1T/yr in lost global productivity & 12B lost workdays (WHO) through radical trust'
               },
               {
-                seed: 'PROOF 03 // INTENT-READ EXECUTIVE COPILOT',
-                product: 'Pauses to ask one surgical clarifying question before high-stakes action and shows plain-language previews before any data leaves the machine.',
-                gate: 'Designed for operators, physicians & founders where silent errors cost dearly'
+                seed: 'PROOF 03 // BATTLE-TESTED IN REAL HUMAN COMMUNITIES + AI',
+                product: 'Pure software founders miss human soul; pure coaches lack systems scale. Having built real youth and adult high-trust teams ($350K+ ops revenue) alongside 26-pass self-iterating AI harnesses gives us the missing closed loop.',
+                gate: 'Unites lived mentorship physics with Cockpit & SCCH agentic software factories'
               }
             ]
           }
@@ -3072,7 +3400,7 @@
           fogDensity: 0.017,
           duration: 16500,
           ja: {
-            tag: 'PLANE 07 // GEOMETRY OF CONSEQUENCE',
+            tag: 'PLANE 06 // GEOMETRY OF CONSEQUENCE',
             pillar: '巨大な結果の差は、いつも目に見えない最小単位の「1つの結合」から生まれる',
             title: '原子の並びがひとつ変わるだけで、薬にも毒にも、鍵にも盾にもなる。',
             lead: '同じ材料を同じ数だけ持っていても、どこを結び、どこを開くかで性質は真逆に反転する。自然界の分子も、通信を守る暗号も、指先に触れるハードウェアも同じだ。「だいたい合っている」が通用しないミクロの境界を支配する者だけが、誰にも真似できない堅牢さと手触りを世に出せる。',
@@ -3095,7 +3423,7 @@
             ]
           },
           en: {
-            tag: 'PLANE 07 // GEOMETRY OF CONSEQUENCE',
+            tag: 'PLANE 06 // GEOMETRY OF CONSEQUENCE',
             pillar: 'MASSIVE OUTCOMES PIVOT ON MICROSCOPIC STRUCTURE. CLOSE ONE RING AND THE WORLD FLIPS',
             title: 'Identical parts can build completely opposite worlds. Precision decides which.',
             lead: 'At the deepest layer of nature and engineering, "almost the same" means nothing. Take the exact same set of atoms, shift one connection, and the entire biological response turns upside down. That reverence for the smallest joint is how you harden cryptographic protocols and ship physical hardware people trust.',
@@ -3840,7 +4168,11 @@
       const scene = new THREE.Scene();
       scene.fog = new THREE.FogExp2(0x03050c, 0.018);
 
-      const camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.1, 260);
+      const _initW = window.innerWidth;
+      const _initDev = _initW <= 680 ? 'mobile' : (_initW <= 1180 ? 'tablet' : 'desktop');
+      document.documentElement.setAttribute('data-device', _initDev);
+      const _initFov = _initDev === 'mobile' ? 63 : (_initDev === 'tablet' ? 58 : 56);
+      const camera = new THREE.PerspectiveCamera(_initFov, _initW / Math.max(1, window.innerHeight), 0.1, 260);
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
@@ -4553,7 +4885,7 @@
       }
 
       const brainLocalPins = [
-        { local: new THREE.Vector3(0.85, 0.95, 1.85), ja: ['前頭前野 // メンタルヘルス・思考地図', '本人主権の感情＆意思決定グラフ'], en: ['PREFRONTAL // MENTAL HEALTH', 'User-owned emotion & thought maps'] },
+        { local: new THREE.Vector3(0.85, 0.95, 1.85), ja: ['マズロー第3階層 // 帰属と前頭前野', '広告搾取を排した本物の人間接続ループ'], en: ['MASLOW TIER 3 // BELONGING & CORTEX', 'Cracking human connection without ad extraction'] },
         { local: new THREE.Vector3(-1.35, 0.15, 0.1), ja: ['海馬 // SCCH 自己反復記憶', '26パス照合によるコード鮮度保証'], en: ['HIPPOCAMPUS // SCCH MEMORY', '26-pass self-iterating repo sync'] },
         { local: new THREE.Vector3(0.85, 0.65, -1.95), ja: ['視覚野 // 誤検出トラップ監査', '+13偽陽性を暴く回帰テスト網'], en: ['VISUAL CORTEX // CV GUARD', 'Blocks false-positive AI regressions'] },
         { local: new THREE.Vector3(-0.3, -1.15, -1.35), ja: ['小脳・脳幹 // Cockpit 自律並列制御', '失敗を自動でテスト化する進化基盤'], en: ['CEREBELLUM // SELF-ITERATING AI', 'Cockpit isolated multi-agent loop'] }
@@ -5071,6 +5403,25 @@
           captionJa: '人間の集中力と回復力を再現可能なシステムへと落とし込んだ実証済みモデル。',
           captionEn: 'Repeatable human performance engineering backed by national championship results.'
         },
+        '4-1': {
+          tag: 'PLANE 05 // MASLOW TIER 03: BELONGING ARCHITECTURE',
+          titleJa: 'マズロー第3階層（帰属と絆）の再設計ピラミッド',
+          titleEn: 'Cracking Maslow’s 3rd Row: Genuine Belonging Engine',
+          img: 'assets/showcase-maslow-3d.webp',
+          kpis: ['1 IN 6 LONELY (WHO)', '871K DEATHS/YR', 'ZERO AD EXTRACTION'],
+          bulletsJa: [
+            '他社が失敗した理由: 広告・滞在時間モデルは「孤独の解消」ではなく「孤独の麻痺と依存」で収益が最大化する構造欠陥を持つ',
+            '我々が突破できる理由: 本人主権の感情グラフ × 共通目標での役割分担 × 現実の育成現場($350K+実績)の知見を閉ループで反復できる',
+            'AIが人を画面に閉じ込めるのではなく、人と人が現実で信頼を結ぶための触媒として機能する設計'
+          ],
+          bulletsEn: [
+            'Why Big Tech failed: Ad-feed and AI-companion models profit by keeping users isolated and scrolling, making real belonging bad for ARPU',
+            'Why we can iterate it: We measure real-world cohort cohesion, role trust, and shared mission milestones backed by $350K+ in live human ops',
+            'Uses sovereign AI graphs to connect people into accountable tribes rather than trapping them in synthetic chat loops'
+          ],
+          captionJa: 'どれほど計算機が進化しても、人間が最後に求める第3階層の「居場所と絆」を技術と現場の両面から解き明かす。',
+          captionEn: 'Turns technology from an isolation machine back into an engine for real human brotherhood and belonging.'
+        },
         '4-0': {
           tag: 'PLANE 05 // SOVEREIGN COGNITIVE GRAPH',
           titleJa: '本人主権の4段階認知ループ & 感情意思決定マップ',
@@ -5155,7 +5506,7 @@
         ['1-0', '1-1'],
         ['2-2', '2-0'],
         ['3-0', '3-1'],
-        ['4-0'],
+        ['4-1', '4-0'],
         ['5-0'],
         ['6-0', '6-1']
       ];
@@ -5481,9 +5832,16 @@
         return aspect < 0.85 ? (0.85 - aspect) * 24 : 0;
       }
       window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
+        const vw = window.innerWidth;
+        const devProfile = vw <= 680 ? 'mobile' : (vw <= 1180 ? 'tablet' : 'desktop');
+        document.documentElement.setAttribute('data-device', devProfile);
+        const targetFov = devProfile === 'mobile' ? 63 : (devProfile === 'tablet' ? 58 : 56);
+        const maxDpr = devProfile === 'mobile' ? 1.5 : (devProfile === 'tablet' ? 1.75 : 2.0);
+        if (Math.abs(camera.fov - targetFov) > 0.1) camera.fov = targetFov;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
+        camera.aspect = vw / Math.max(1, window.innerHeight);
         camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setSize(vw, window.innerHeight);
       });
 
       // =====================================================================
@@ -6014,15 +6372,307 @@
       const gateVolPct = document.getElementById('gateVolPct');
       const gateEnterBtn = document.getElementById('gateEnterBtn');
 
+      const syringeStage = document.getElementById('syringeStage');
+      const syringeCanvas = document.getElementById('injectSyringeCanvas');
+      const syringeHintLbl = document.getElementById('syringeHintLbl');
+      const syringePct = document.getElementById('syringePct');
+      let syringeActivated = false;
+      let syringeHolding = false;
+      let syringeFill = 1.0; // 1.0 = full, 0.0 = empty -> triggers reveal
+      let syringeMorph = 0.0; // 0 = button particles, 1 = crisp horizontal syringe
+      let syringeCompleted = false;
+      let syringeRafId = null;
+      let syringeParticles = [];
+      let syringeDroplets = [];
+      let lastSyringeTs = 0;
+
       function syncGateCopy() {
         document.getElementById('gateHeadline').textContent = lang === 'ja' ? '言語と音量を選択して入場' : 'Select Language & Volume';
         document.getElementById('gateSub').textContent = lang === 'ja'
-          ? '初回のみ、人類史を逆再生する5秒間のグランドリビールが再生されます。'
-          : 'First visit only: a 5-second reverse flashback of human civilization unfolds before entry.';
+          ? 'I N J E C T を押して現れるシリンジを長押しで空にすると、逆再生シーケンスが始まります。'
+          : 'Tap I N J E C T, then hold the horizontal syringe until drained to trigger the reverse countdown.';
         document.getElementById('gateVolLbl').textContent = lang === 'ja' ? 'AUDIO / 音量' : 'AUDIO VOLUME';
-        gateEnterBtn.textContent = lang === 'ja' ? 'BEGIN REVEAL // 開始' : 'BEGIN REVEAL // ENTER';
+        gateEnterBtn.textContent = 'I N J E C T';
+        if (syringeHintLbl) {
+          syringeHintLbl.textContent = lang === 'ja' ? 'HOLD TO DRAIN // 長押しで注入' : 'HOLD TO DRAIN // UNTIL EMPTY';
+        }
         gateLangJa.classList.toggle('active', lang === 'ja');
         gateLangEn.classList.toggle('active', lang === 'en');
+      }
+
+      // Draw crisp horizontal 16-bit pixel-art syringe on a 90x26 logical grid (4x crisp pixels on 360x104 canvas)
+      function drawHorizontalSyringe(sCtx, fillAmt, morphAmt, jitterX, jitterY, timeSec) {
+        const W = 360, H = 104;
+        const P = 4; // 4px crisp pixel blocks -> 90 x 26 sprite grid
+        sCtx.clearRect(0, 0, W, H);
+        sCtx.imageSmoothingEnabled = false;
+
+        // Pixel-dissolve morph particles collapsing from button shape into syringe bounds
+        if (morphAmt < 1) {
+          for (let i = 0; i < syringeParticles.length; i++) {
+            const pt = syringeParticles[i];
+            const k = Math.min(1, Math.max(0, (morphAmt - pt.delay) / (1 - pt.delay + 0.001)));
+            const ease = 1 - Math.pow(1 - k, 3);
+            const x = pt.sx + (pt.tx - pt.sx) * ease;
+            const y = pt.sy + (pt.ty - pt.sy) * ease;
+            sCtx.globalAlpha = (1 - ease) * 0.92;
+            sCtx.fillStyle = pt.col;
+            sCtx.fillRect(Math.round(x / P) * P, Math.round(y / P) * P, P, P);
+          }
+          sCtx.globalAlpha = Math.max(0, (morphAmt - 0.35) / 0.65);
+        } else {
+          sCtx.globalAlpha = 1;
+        }
+
+        const ox = Math.round(jitterX);
+        const oy = Math.round(jitterY);
+
+        function pRect(gx, gy, gw, gh, col) {
+          sCtx.fillStyle = col;
+          sCtx.fillRect(ox + gx * P, oy + gy * P, gw * P, gh * P);
+        }
+
+        // Plunger travel: when full (1.0), stopper is at gx=23; when empty (0.0), stopper slides to gx=56
+        const travel = Math.round((1 - fillAmt) * 31);
+        const stopperX = 24 + travel;
+        const rodEndX = stopperX;
+        const thumbX = 2 + travel;
+        const chamberRight = 58;
+
+        // Subtle dark silhouette backing for readability
+        pRect(thumbX - 1, 6, 4, 14, 'rgba(20,30,42,0.75)');
+        pRect(20, 4, 4, 18, 'rgba(20,30,42,0.75)');
+        pRect(22, 7, 38, 12, 'rgba(20,30,42,0.75)');
+
+        // 1. Plunger thumb pad
+        pRect(thumbX, 7, 2, 12, '#8494a6');
+        pRect(thumbX, 7, 2, 2, '#d6e5f5');
+        pRect(thumbX, 17, 2, 2, '#485462');
+
+        // 2. Plunger shaft (connects thumb pad to rubber stopper)
+        const shaftW = Math.max(1, rodEndX - (thumbX + 2));
+        pRect(thumbX + 2, 10, shaftW, 6, '#7b8fa3');
+        pRect(thumbX + 2, 10, shaftW, 1, '#c8daec');
+        pRect(thumbX + 2, 12, shaftW, 1, '#f2f8ff');
+        pRect(thumbX + 2, 15, shaftW, 1, '#485462');
+
+        // 3. Barrel outer glass frame (fixed horizontally from gx=22 to gx=59)
+        pRect(22, 8, 37, 10, '#0a131a');
+        // Top & bottom glass rails
+        pRect(22, 7, 38, 1, '#8ba3b8');
+        pRect(22, 18, 38, 1, '#3d4f5f');
+
+        // Empty glass chamber behind stopper
+        if (stopperX > 22) {
+          pRect(22, 8, stopperX - 22, 10, '#101d26');
+          pRect(22, 9, stopperX - 22, 1, '#395a6b');
+        }
+
+        // 4. Emerald-cyan serum filling from stopper right edge to chamberRight (58)
+        const serumW = Math.max(0, chamberRight - (stopperX + 3));
+        if (serumW > 0) {
+          pRect(stopperX + 3, 8, serumW, 10, '#00c69e');
+          pRect(stopperX + 3, 8, serumW, 2, '#6effda');
+          pRect(stopperX + 3, 16, serumW, 2, '#007662');
+          // Shimmer pulse inside fluid while draining
+          const shimmerX = stopperX + 3 + Math.floor(((timeSec * 18) % Math.max(1, serumW)));
+          if (shimmerX < chamberRight) {
+            pRect(shimmerX, 9, 1, 6, '#d6fff4');
+          }
+          // Meniscus bright vertical edge
+          pRect(stopperX + 3, 8, 1, 10, '#c8ffef');
+        }
+
+        // Glass specular glint line & graduated tick marks
+        for (let tx = 25; tx < 57; tx += 4) {
+          pRect(tx, 9, 2, 1, 'rgba(205,242,255,0.55)');
+          if (tx % 8 === 1) {
+            pRect(tx, 11, 1, 3, 'rgba(220,238,250,0.72)');
+          } else {
+            pRect(tx, 12, 1, 2, 'rgba(180,206,224,0.55)');
+          }
+        }
+
+        // 5. Rubber plunger stopper (slides right as user holds)
+        pRect(stopperX, 8, 3, 10, '#2c303a');
+        pRect(stopperX + 1, 8, 1, 10, '#5a6173');
+        pRect(stopperX + 2, 8, 1, 10, '#12141a');
+
+        // 6. Barrel finger flange wings (left fixed end)
+        pRect(20, 5, 2, 16, '#8494a6');
+        pRect(20, 5, 2, 2, '#e2eef9');
+        pRect(20, 19, 2, 2, '#485462');
+
+        // 7. Gold Luer-Lock collar (gx=59..63)
+        pRect(59, 8, 4, 10, '#e09e4e');
+        pRect(59, 8, 4, 2, '#ffd68a');
+        pRect(59, 16, 4, 2, '#966026');
+
+        // 8. Metallic hub taper (gx=63..67)
+        pRect(63, 10, 2, 6, '#9eb2c4');
+        pRect(63, 10, 2, 1, '#e6f0fa');
+        pRect(65, 11, 2, 4, '#c4d4e4');
+
+        // 9. Razor steel horizontal needle pointing right (gx=67..85)
+        pRect(67, 12, 16, 2, '#c8d8e8');
+        pRect(67, 12, 18, 1, '#f4f9ff');
+        pRect(83, 13, 2, 1, '#7a8ea3');
+
+        // 10. Active serum droplets spraying horizontally off the needle tip while holding
+        sCtx.globalAlpha = 1;
+        for (let d = 0; d < syringeDroplets.length; d++) {
+          const dr = syringeDroplets[d];
+          sCtx.globalAlpha = Math.max(0, dr.life);
+          sCtx.fillStyle = dr.col;
+          sCtx.fillRect(Math.round(dr.x / P) * P, Math.round(dr.y / P) * P, P, P);
+        }
+        sCtx.globalAlpha = 1;
+      }
+
+      function tickSyringeLoop(ts) {
+        if (!syringeActivated || syringeCompleted) return;
+        if (!lastSyringeTs) lastSyringeTs = ts;
+        const dt = Math.min(0.05, Math.max(0.001, (ts - lastSyringeTs) / 1000));
+        lastSyringeTs = ts;
+
+        // Smooth morph completion (~0.45s pixel degradation into horizontal syringe)
+        if (syringeMorph < 1) {
+          syringeMorph = Math.min(1, syringeMorph + dt * 2.15);
+        }
+
+        // Drain when holding after morph completes; gentle spring-back if released early
+        if (syringeMorph >= 0.85) {
+          if (syringeHolding) {
+            // Drains completely in ~1.65s of steady hold with slight acceleration at end
+            const speed = 0.56 + (1 - syringeFill) * 0.28;
+            syringeFill = Math.max(0, syringeFill - dt * speed);
+            if (Math.random() < 0.85) {
+              syringeDroplets.push({
+                x: 342,
+                y: 48 + (Math.random() - 0.5) * 6,
+                vx: 95 + Math.random() * 140,
+                vy: (Math.random() - 0.5) * 44,
+                life: 0.9,
+                col: Math.random() < 0.45 ? '#aaffea' : '#00ffc6'
+              });
+            }
+          } else if (syringeFill < 1) {
+            // Slowly rebounds if released early so holding feels tactile and intentional
+            syringeFill = Math.min(1, syringeFill + dt * 0.16);
+          }
+        }
+
+        // Update spraying droplets
+        for (let i = syringeDroplets.length - 1; i >= 0; i--) {
+          const dr = syringeDroplets[i];
+          dr.x += dr.vx * dt;
+          dr.y += dr.vy * dt;
+          dr.vy += 45 * dt;
+          dr.life -= dt * 2.4;
+          if (dr.life <= 0 || dr.x > 364) syringeDroplets.splice(i, 1);
+        }
+
+        const pct = Math.max(0, Math.round(syringeFill * 100));
+        syringePct.textContent = pct + '%';
+        if (syringeHintLbl) {
+          if (syringeHolding) {
+            syringeHintLbl.textContent = lang === 'ja' ? 'DRAINING… // 注入中' : 'DRAINING… // KEEP HOLDING';
+          } else if (syringeFill < 0.98) {
+            syringeHintLbl.textContent = lang === 'ja' ? 'HOLD UNTIL EMPTY // 空になるまで長押し' : 'HOLD UNTIL EMPTY // DON’T LET GO';
+          } else {
+            syringeHintLbl.textContent = lang === 'ja' ? 'HOLD TO DRAIN // 長押しで注入' : 'HOLD TO DRAIN // UNTIL EMPTY';
+          }
+        }
+
+        // Subtle pressure jitter ramps as syringe drains near 0%
+        const jitterAmp = syringeHolding ? (0.8 + (1 - syringeFill) * 2.8) : 0;
+        const jx = (Math.random() - 0.5) * jitterAmp * 2;
+        const jy = (Math.random() - 0.5) * jitterAmp * 1.4;
+
+        const sCtx = syringeCanvas.getContext('2d');
+        drawHorizontalSyringe(sCtx, syringeFill, syringeMorph, jx, jy, ts * 0.001);
+
+        // Pulse subtle audio pitch cue if Web Audio is active
+        if (audioCtx && syringeHolding && Math.random() < 0.18) {
+          try {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(110 + (1 - syringeFill) * 420, audioCtx.currentTime);
+            g.gain.setValueAtTime(0.025, audioCtx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.09);
+            osc.connect(g);
+            g.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.095);
+          } catch (_) {}
+        }
+
+        if (syringeFill <= 0.001) {
+          syringeCompleted = true;
+          syringeHolding = false;
+          syringeStage.classList.remove('holding');
+          runOneTimeGrandReveal(Number(gateVolSlider.value));
+          return;
+        }
+        syringeRafId = requestAnimationFrame(tickSyringeLoop);
+      }
+
+      function activateSyringeMorph() {
+        if (syringeActivated) return;
+        syringeActivated = true;
+        // Prime audio volume immediately on first user gesture
+        const chosenVol = Number(gateVolSlider.value);
+        document.getElementById('volumeSlider').value = String(chosenVol);
+        try { setVolume(chosenVol); } catch (_) {}
+
+        // Generate pixel-dissolve shards spanning the I N J E C T button silhouette -> syringe body
+        syringeParticles = [];
+        for (let x = 20; x < 340; x += 8) {
+          for (let y = 30; y < 74; y += 8) {
+            const isEdge = x < 44 || x > 316 || y < 38 || y > 66;
+            const targetX = 88 + ((x - 20) / 320) * 188;
+            const targetY = 34 + ((y - 30) / 44) * 34;
+            syringeParticles.push({
+              sx: x + (Math.random() - 0.5) * 16,
+              sy: y + (Math.random() - 0.5) * 16,
+              tx: targetX,
+              ty: targetY,
+              delay: Math.random() * 0.28,
+              col: isEdge ? '#f4a261' : (Math.random() < 0.65 ? '#00ffc6' : '#a8f0ff')
+            });
+          }
+        }
+
+        gateEnterBtn.classList.add('dissolving');
+        setTimeout(() => {
+          gateEnterBtn.style.display = 'none';
+          syringeStage.classList.add('active');
+          lastSyringeTs = 0;
+          syringeRafId = requestAnimationFrame(tickSyringeLoop);
+        }, 180);
+      }
+
+      function setSyringeHold(state) {
+        if (!syringeActivated || syringeCompleted) return;
+        syringeHolding = state;
+        syringeStage.classList.toggle('holding', state);
+      }
+      if (syringeStage) {
+        syringeStage.addEventListener('pointerdown', e => {
+          e.preventDefault();
+          try { syringeStage.setPointerCapture(e.pointerId); } catch (_) {}
+          setSyringeHold(true);
+        });
+        ['pointerup', 'pointercancel', 'lostpointercapture', 'pointerleave'].forEach(ev => {
+          syringeStage.addEventListener(ev, () => setSyringeHold(false));
+        });
+        syringeStage.addEventListener('keydown', e => {
+          if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); setSyringeHold(true); }
+        });
+        syringeStage.addEventListener('keyup', e => {
+          if (e.code === 'Space' || e.code === 'Enter') { setSyringeHold(false); }
+        });
       }
 
       gateLangJa.addEventListener('click', () => { lang = 'ja'; applyLanguageChrome(); syncGateCopy(); });
@@ -6095,63 +6745,134 @@
         const FRAME_COUNT = 10;
         const revFrames = Array.from({ length: FRAME_COUNT }, (_, i) => document.getElementById('rev3d' + i));
 
+        const flashVeil = document.getElementById('revealFlashVeil');
+        // Double-pass accelerated montage sequence (16 vivid cuts whipping faster toward digital break-in)
+        const montageOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 7, 5, 3, 2, 1, 0];
+
         function drawReverseFlashback(p) {
           const w = window.innerWidth, h = window.innerHeight;
           ctx.clearRect(0, 0, w, h);
 
           const clampedP = Math.max(0, Math.min(1, p));
-          // Non-linear film-rewind acceleration curve (starts steady, whips smoothly through middle eras, lands on first fire)
-          const easedP = clampedP < 0.5
-            ? 2 * clampedP * clampedP * 0.5 + clampedP * 0.5
-            : 1 - Math.pow(-2 * clampedP + 2, 2) * 0.25 - (1 - clampedP) * 0.5;
-          const filmP = Math.max(0, Math.min(0.9999, easedP));
+          // Strongly accelerating rewind curve: deliberate opening, intense rapid-fire ending
+          const accelP = Math.pow(clampedP, 1.55);
+          const filmP = Math.max(0, Math.min(0.9999, accelP));
           const inv = 1 - clampedP;
-          const exactStage = filmP * FRAME_COUNT;
-          const idx = Math.min(FRAME_COUNT - 1, Math.max(0, Math.floor(exactStage)));
-          const localT = Math.min(1, exactStage - idx);
+          const totalCuts = montageOrder.length;
+          const cutFloat = filmP * totalCuts;
+          const cutIdx = Math.min(totalCuts - 1, Math.max(0, Math.floor(cutFloat)));
+          const localT = Math.min(1, cutFloat - cutIdx);
+          const idx = montageOrder[cutIdx];
+          const prevIdx = cutIdx > 0 ? montageOrder[cutIdx - 1] : idx;
           const remSec = Math.min(5, Math.max(1, Math.ceil(inv * 5)));
 
+          // Ramp digital degradation across final 35% so analog history dissolves into live cyberspace
+          const deg = Math.max(0, (clampedP - 0.62) / 0.38);
+
           numEl.textContent = String(remSec);
-          epochEl.textContent = stages[idx].yr + (lang === 'ja' ? ' 文明逆再生' : ' FILM REWIND');
+          epochEl.textContent = deg > 0.45
+            ? (lang === 'ja' ? 'DIGITAL SYNTHESIS // 同期完了' : 'DIGITAL SYNTHESIS // LOCKING PLANE 01')
+            : (stages[idx].yr + (lang === 'ja' ? ' 文明逆再生' : ' FILM REWIND'));
           lblEl.textContent = lang === 'ja' ? stages[idx].ja : stages[idx].en;
           barFill.style.transform = `scaleX(${inv.toFixed(4)})`;
 
-          // High-speed movie-trailer cross-blend + reverse tunnel pull across all 10 Nano Banana 3D epochs
+          // Handheld visceral camera shake & whip-zoom that intensifies as tempo climbs
+          const shakeMag = (1.5 + clampedP * 11 + deg * 10) * (1 - localT * 0.45);
+          const camX = Math.sin(clampedP * 92 + cutIdx * 2.1) * shakeMag;
+          const camY = Math.cos(clampedP * 78 + cutIdx * 1.3) * shakeMag * 0.7;
+          const camRot = Math.sin(clampedP * 44 + cutIdx) * (0.4 + clampedP * 2.4) * (1 - deg * 0.3);
+
+          // Vivid contrast, saturation boost, and smooth dissolve into glowing digital cyan/contrast
+          const sat = (1.18 + clampedP * 0.45).toFixed(2);
+          const con = (1.08 + clampedP * 0.32 + deg * 0.38).toFixed(2);
+          const bri = (0.96 + (1 - localT) * 0.14).toFixed(2);
+          const hueShift = deg > 0 ? Math.round(deg * 28) : 0;
+
           for (let f = 0; f < FRAME_COUNT; f++) {
             const el = revFrames[f];
             if (!el) continue;
             if (f === idx) {
-              el.style.opacity = '0.82';
-              const zoom = 1.18 - localT * 0.14;
-              el.style.transform = `scale(${zoom.toFixed(4)})`;
-            } else if (f === idx - 1 && localT < 0.48) {
-              const fadeOut = (1 - localT / 0.48) * 0.56;
-              el.style.opacity = fadeOut.toFixed(3);
-              el.style.transform = 'scale(1.02)';
-            } else if (f === idx + 1 && localT > 0.68) {
-              const preFade = ((localT - 0.68) / 0.32) * 0.32;
-              el.style.opacity = preFade.toFixed(3);
-              el.style.transform = 'scale(1.19)';
+              const fadeOutDigital = deg > 0.72 ? Math.max(0, 1 - (deg - 0.72) / 0.28) : 1;
+              el.style.opacity = (0.90 * fadeOutDigital).toFixed(3);
+              const zoom = 1.24 - localT * 0.16 + clampedP * 0.08;
+              el.style.transform = `translate3d(${camX.toFixed(1)}px, ${camY.toFixed(1)}px, 0) scale(${zoom.toFixed(4)}) rotate(${camRot.toFixed(2)}deg)`;
+              el.style.filter = `saturate(${sat}) contrast(${con}) brightness(${bri}) hue-rotate(${hueShift}deg)`;
+            } else if (f === prevIdx && localT < 0.36) {
+              const ghostOp = (1 - localT / 0.36) * 0.48 * (1 - deg * 0.4);
+              el.style.opacity = ghostOp.toFixed(3);
+              el.style.transform = `translate3d(${(-camX * 1.4).toFixed(1)}px, ${(camY * 0.6).toFixed(1)}px, 0) scale(1.06)`;
+              el.style.filter = `saturate(1.6) contrast(1.25)`;
             } else {
               el.style.opacity = '0';
             }
           }
 
-          // Subtle reverse chronometer speed-vortex & golden embers pulling inward toward origin
+          // Micro flash pulse on cut boundaries & final handoff burst
+          if (flashVeil) {
+            const cutFlash = localT < 0.12 ? (1 - localT / 0.12) * (0.09 + clampedP * 0.14) : 0;
+            const endFlash = clampedP > 0.90 ? ((clampedP - 0.90) / 0.10) * 0.48 : 0;
+            flashVeil.style.opacity = Math.min(0.6, cutFlash + endFlash).toFixed(3);
+            flashVeil.style.background = cutIdx % 2 === 0 ? '#00ffc6' : '#f4a261';
+          }
+
+          // Canvas layer: high-speed reverse warp tunnel + digital scanlines + pixel-grid degradation
           const cx = w / 2, cy = h / 2;
           ctx.save();
-          for (let s = 0; s < 42; s++) {
-            const ang = (s / 42) * Math.PI * 2 - clampedP * 2.6;
-            const outerR = (Math.min(w, h) * 0.54) * (1 - ((clampedP * 3.5 + s * 0.07) % 1) * 0.78);
-            const innerR = outerR * 0.84;
-            ctx.strokeStyle = s % 2 === 0
-              ? `rgba(248, 196, 113, ${(0.28 + clampedP * 0.22).toFixed(3)})`
-              : `rgba(144, 224, 239, ${(0.22 + inv * 0.2).toFixed(3)})`;
-            ctx.lineWidth = 1.2;
+          // Accelerating vortex streaks pulling inward
+          const streakCount = 56;
+          for (let s = 0; s < streakCount; s++) {
+            const ang = (s / streakCount) * Math.PI * 2 - clampedP * (3.2 + clampedP * 3.8);
+            const cycle = ((clampedP * (3.8 + clampedP * 4.2) + s * 0.055) % 1);
+            const outerR = Math.min(w, h) * 0.62 * (1 - cycle * 0.82);
+            const innerR = outerR * (0.76 - clampedP * 0.14);
+            ctx.strokeStyle = s % 3 === 0
+              ? `rgba(0, 255, 198, ${(0.28 + clampedP * 0.42).toFixed(3)})`
+              : (s % 2 === 0
+                ? `rgba(248, 196, 113, ${(0.26 + clampedP * 0.34).toFixed(3)})`
+                : `rgba(144, 224, 239, ${(0.22 + inv * 0.25).toFixed(3)})`);
+            ctx.lineWidth = 1.0 + clampedP * 1.4;
             ctx.beginPath();
             ctx.moveTo(cx + Math.cos(ang) * outerR, cy + Math.sin(ang) * outerR * 0.72);
             ctx.lineTo(cx + Math.cos(ang) * innerR, cy + Math.sin(ang) * innerR * 0.72);
             ctx.stroke();
+          }
+
+          // Digital degradation: horizontal CRT tear bars, pixel blocks, and binary 0/1 dissolve
+          if (deg > 0) {
+            const tears = Math.floor(8 + deg * 26);
+            for (let t = 0; t < tears; t++) {
+              const ty = ((Math.sin(t * 73.1 + clampedP * 110) * 0.5 + 0.5) * h);
+              const th = 2 + Math.floor(Math.random() * (4 + deg * 16));
+              const tx = (Math.random() - 0.5) * 80 * deg;
+              ctx.fillStyle = t % 2 === 0
+                ? `rgba(0, 255, 198, ${(0.08 + deg * 0.22).toFixed(3)})`
+                : `rgba(248, 196, 113, ${(0.06 + deg * 0.16).toFixed(3)})`;
+              ctx.fillRect(tx, ty, w, th);
+            }
+
+            // Crisp square pixel mosaic blocks overtaking the screen before handing to live 3D Plane 01
+            const blockCount = Math.floor(24 + deg * 130);
+            const cell = Math.max(8, Math.round(28 - deg * 14));
+            for (let b = 0; b < blockCount; b++) {
+              const bx = Math.floor(Math.random() * (w / cell)) * cell;
+              const by = Math.floor(Math.random() * (h / cell)) * cell;
+              ctx.fillStyle = b % 4 === 0
+                ? `rgba(0, 255, 198, ${(deg * 0.36).toFixed(3)})`
+                : (b % 3 === 0 ? `rgba(244, 162, 97, ${(deg * 0.28).toFixed(3)})` : `rgba(4, 10, 18, ${(deg * 0.72).toFixed(3)})`);
+              ctx.fillRect(bx, by, cell - 1, cell - 1);
+            }
+
+            // Flowing 0/1 digital matrix characters surging through the dissolving history
+            ctx.font = 'bold 12px "JetBrains Mono", monospace';
+            const glyphs = Math.floor(20 + deg * 65);
+            for (let g = 0; g < glyphs; g++) {
+              const gx = (g * 97 + Math.floor(clampedP * 300)) % w;
+              const gy = ((g * 61 + clampedP * 1400) % h);
+              ctx.fillStyle = g % 2 === 0
+                ? `rgba(0, 255, 198, ${(deg * 0.72).toFixed(3)})`
+                : `rgba(248, 196, 113, ${(deg * 0.52).toFixed(3)})`;
+              ctx.fillText(Math.random() > 0.5 ? '1' : '0', gx, gy);
+            }
           }
           ctx.restore();
         }
@@ -6172,7 +6893,7 @@
       }
 
       gateEnterBtn.addEventListener('click', () => {
-        runOneTimeGrandReveal(Number(gateVolSlider.value));
+        activateSyringeMorph();
       });
 
 
@@ -6394,7 +7115,8 @@
         { code: '0x25 // MEMORY', t: 'EPISODIC + SEMANTIC GRAPH', en: 'Dual-tier agent memory pairing timestamped execution logs with structured entity invariants.', ja: '時系列の実行エピソード記憶と構造化された知識グラフを二層で保持する長期記憶網。' },
         { code: '0x26 // SWARM', t: 'SUBAGENT WORKER ISOLATION', en: 'Spawning scoped specialist agents in clean contexts so main orchestrator memory stays sharp.', ja: '専門サブエージェントを独立文脈で並列起動し、中枢の判断精度と文脈純度を守る設計。' },
         { code: '0x27 // DETERMINISM', t: 'CONSTRAINED STRUCTURED OUTPUT', en: 'Grammar-enforced decoding guaranteeing 100% schema-valid JSON and typed tool payloads.', ja: '文法制約付きデコードにより型安全でスキーマ違反ゼロのツール呼び出しを保証する機構。' },
-        { code: '0x28 // GOVERNANCE', t: 'HUMAN-ON-THE-LOOP GATE', en: 'Autonomous high-speed execution paired with cryptographic human sign-off at irreversible boundaries.', ja: '日常実行は高速自律化しつつ、不可逆な境界でのみ人間の承認署名を必須化する統治モデル。' }
+        { code: '0x28 // GOVERNANCE', t: 'HUMAN-ON-THE-LOOP GATE', en: 'Autonomous high-speed execution paired with cryptographic human sign-off at irreversible boundaries.', ja: '日常実行は高速自律化しつつ、不可逆な境界でのみ人間の承認署名を必須化する統治モデル。' },
+        { code: '0x29 // HUMANITY', t: 'MASLOW TIER-3 COHESION', en: 'Engineering accountable real-world belonging instead of parasitic screen-time engagement loops.', ja: '滞在時間搾取ではなく現実の帰属と信頼を反復構築するマズロー第3階層設計。' }
       ];
 
       // Canvas Layer: Matrix Binary/Hex Digital Rain Columns + Diagonal Shooting-Star Meteors
@@ -6412,7 +7134,7 @@
         mmCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
         matrixDrops.length = 0;
-        const colCount = window.innerWidth < 680 ? 14 : 28;
+        const colCount = window.innerWidth <= 680 ? 12 : (window.innerWidth <= 1180 ? 20 : 28);
         for (let i = 0; i < colCount; i++) {
           matrixDrops.push({
             x: (window.innerWidth * (0.06 + (i / colCount) * 0.88)),
@@ -6458,7 +7180,7 @@
 
       function spawnLexiconParticle() {
         if (!lexiconHost || gateOpen || revealRunning || document.hidden) return;
-        const maxCount = window.innerWidth < 680 ? 2 : 4;
+        const maxCount = window.innerWidth <= 680 ? 2 : (window.innerWidth <= 1180 ? 3 : 4);
         if (activeLexParticles.length >= maxCount) return;
 
         const item = AI_TECH_LEXICON[lexCursor % AI_TECH_LEXICON.length];
@@ -6697,9 +7419,15 @@
         document.getElementById('vouchModalTitle').textContent = lang === 'ja'
           ? '署名付き Vouch（推薦・証言）を刻む'
           : 'Sign & Seal a 140-Character Vouch';
+        const roleLblEl = document.getElementById('vouchRoleLbl');
+        if (roleLblEl) {
+          roleLblEl.textContent = lang === 'ja'
+            ? '私につける称号 // TITLE YOU’D LABEL ME'
+            : 'TITLE YOU’D LABEL ME // 私につける称号';
+        }
         document.getElementById('vouchLead').textContent = lang === 'ja'
-          ? '全領域をご覧いただきありがとうございます。称号プリセット（Visionary / Protector / Designer / Optimizer / Founder 等）を選択し、140文字以内であなたの署名を刻んでください。'
-          : 'You experienced the full architecture. Choose the archetype that fits best (Visionary, Protector, Designer, Optimizer, Founder) and leave a signed 140-character vouch.';
+          ? '全領域をご覧いただきありがとうございます。私（Kazz）をどんな称号で呼びますか？最も当てはまる称号を選び、140文字以内で署名を刻んでください。'
+          : 'You experienced the full architecture. Pick the title you would label me with (Visionary, Protector, Designer, Optimizer, Founder, etc.) and leave a signed 140-character vouch.';
         renderVouchWall();
         vouchBackdrop.classList.add('open');
       }
