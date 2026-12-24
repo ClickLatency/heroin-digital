@@ -7,6 +7,9 @@
   <meta name="description" content="1  A M   N 0 B 0 D Y .&#10;1  A M   1 N . 1 A M   0 U T .&#10;I N J E C T   W I T H   M E   I N   2 0 2 7 ." />
   <meta name="theme-color" content="#020409" />
   <meta name="google" content="notranslate" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https://heroin.digital data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';" />
   <link rel="preload" as="image" href="assets/rev10-01-orbital.webp" />
   <link rel="preload" as="image" href="assets/rev10-02-fiber.webp" />
   <link rel="preload" as="image" href="assets/rev10-03-highways.webp" />
@@ -3715,6 +3718,193 @@
       .donate-rails { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .flip-card { width: 70px; height: 104px; }
     }
+
+    /* === v13.3 2X VOYAGE UNLOCK GATE, PROGRESS BAR & ADVERSARIAL MULTI-DEVICE HARDENING === */
+    .locked-until-2x {
+      display: none !important;
+    }
+    .voyage-unlock-widget {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      min-width: 218px;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(10, 18, 30, 0.88), rgba(4, 9, 17, 0.94));
+      border: 1px solid rgba(232, 196, 138, 0.36);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+    }
+    .voyage-unlock-widget:hover {
+      border-color: rgba(52, 211, 153, 0.58);
+      box-shadow: 0 6px 22px rgba(16, 185, 129, 0.16);
+    }
+    .voyage-unlock-widget.unlocked-badge {
+      min-width: 0;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border-color: rgba(52, 211, 153, 0.48);
+      background: rgba(16, 185, 129, 0.11);
+      flex-direction: row;
+      align-items: center;
+      gap: 6px;
+    }
+    .voyage-unlock-widget.unlocked-badge .voyage-unlock-track,
+    .voyage-unlock-widget.unlocked-badge .voyage-unlock-ticks {
+      display: none;
+    }
+    .voyage-unlock-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.11em;
+      color: #F3D9A7;
+      white-space: nowrap;
+    }
+    .voyage-unlock-widget.unlocked-badge .voyage-unlock-top {
+      color: #6EE7B7;
+      font-size: 8.8px;
+    }
+    .voyage-unlock-track {
+      position: relative;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+    }
+    .voyage-unlock-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #E8C48A 0%, #38BDF8 52%, #10B981 100%);
+      transition: width 0.22s ease;
+    }
+    .voyage-unlock-ticks {
+      display: grid;
+      grid-template-columns: repeat(14, minmax(0, 1fr));
+      gap: 2px;
+      width: 100%;
+    }
+    .voyage-tick {
+      height: 2.5px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.12);
+      transition: background 0.25s ease;
+    }
+    .voyage-tick.p1-done { background: #E8C48A; }
+    .voyage-tick.p2-done { background: #34D399; }
+    .voyage-unlock-toast {
+      position: fixed;
+      bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+      right: 22px;
+      max-width: min(380px, 90vw);
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(5, 11, 20, 0.96);
+      border: 1px solid rgba(232, 196, 138, 0.48);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.85);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      line-height: 1.55;
+      color: #F1F5F9;
+      z-index: 95;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(6px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .voyage-unlock-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .audit-seal-box {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      line-height: 1.5;
+      color: #A7F3D0;
+      word-break: break-all;
+      display: none;
+    }
+    .audit-seal-box.visible { display: block; }
+
+    /* Tablet Footer & Touch Targets (681px - 1180px) */
+    @media (min-width: 681px) and (max-width: 1180px) {
+      footer {
+        padding-left: 48px !important;
+        padding-right: 18px !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+      }
+      .footer-actions {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: 7px !important;
+      }
+      .arena-btn, .vouch-btn, .sources-btn, .briefing-btn {
+        min-height: 36px !important;
+        padding: 6px 11px !important;
+        font-size: 9.5px !important;
+      }
+      .voyage-unlock-widget { min-width: 196px; }
+    }
+
+    /* Mobile Footer Grid & iOS Safari Anti-Zoom Input Floor (<= 680px) */
+    @media (max-width: 680px) {
+      .footer-actions {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+        width: 100% !important;
+      }
+      .voyage-unlock-widget {
+        grid-column: 1 / -1 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        padding: 6px 10px !important;
+      }
+      .voyage-unlock-widget.unlocked-badge {
+        display: none !important;
+      }
+      .arena-btn, .sources-btn, .briefing-btn, .vouch-btn {
+        width: 100% !important;
+        min-height: 35px !important;
+        padding: 5px 7px !important;
+        font-size: 8.8px !important;
+        letter-spacing: 0.04em !important;
+        text-align: center !important;
+        justify-content: center !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        box-sizing: border-box !important;
+      }
+      .voyage-unlock-toast {
+        left: 12px;
+        right: 12px;
+        bottom: calc(114px + env(safe-area-inset-bottom, 0px));
+        max-width: none;
+      }
+      /* Prevent iOS Safari forced viewport zoom on form focus */
+      #ticketCodeInput, #bountyInput, #vouchNameInput, #vouchBodyInput, #vouchRoleSelect {
+        font-size: 16px !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -3877,14 +4067,24 @@
           <span class="cue-arrow">↕</span>
           <span id="scrollCueText">自動巡航中 · スクロール ↓ 加速 ／ ↑ 減速・戻る</span>
         </div>
-        <button id="arenaTriggerBtn" type="button" class="arena-btn">EMERALD / PLAY ♦</button>
+        <div id="voyageUnlockWidget" class="voyage-unlock-widget" role="status" aria-live="polite" title="Complete 2 full passes across all 7 planes to unlock Investing, Tickets & Donations">
+          <div class="voyage-unlock-top">
+            <span id="voyageUnlockLbl">🔒 投資・チケット解放 · 1周目</span>
+            <span id="voyageUnlockCount">00 / 14</span>
+          </div>
+          <div class="voyage-unlock-track"><div id="voyageUnlockFill" class="voyage-unlock-fill"></div></div>
+          <div class="voyage-unlock-ticks" aria-hidden="true"><span class="voyage-tick" id="uTick0"></span><span class="voyage-tick" id="uTick1"></span><span class="voyage-tick" id="uTick2"></span><span class="voyage-tick" id="uTick3"></span><span class="voyage-tick" id="uTick4"></span><span class="voyage-tick" id="uTick5"></span><span class="voyage-tick" id="uTick6"></span><span class="voyage-tick" id="uTick7"></span><span class="voyage-tick" id="uTick8"></span><span class="voyage-tick" id="uTick9"></span><span class="voyage-tick" id="uTick10"></span><span class="voyage-tick" id="uTick11"></span><span class="voyage-tick" id="uTick12"></span><span class="voyage-tick" id="uTick13"></span></div>
+        </div>
+        <button id="arenaTriggerBtn" type="button" class="arena-btn locked-until-2x" aria-hidden="true">EMERALD / PLAY ♦</button>
         <button id="vouchTriggerBtn" type="button" class="vouch-btn">署名 / VOUCH ✦</button>
         <button id="sourcesBtn" type="button" class="sources-btn">出典 / SOURCES</button>
-        <button id="briefingBtn" type="button" class="briefing-btn">面談予約 / BRIEFING ↗</button>
+        <button id="briefingBtn" type="button" class="briefing-btn locked-until-2x" aria-hidden="true">面談予約 / BRIEFING ↗</button>
       </div>
     </footer>
   </div>
 
+
+  <div id="voyageUnlockToast" class="voyage-unlock-toast" role="alert"></div>
 
   <!-- Subtle Non-Conflicting Core Values Ticker (Click to Open About Me) -->
   <div id="valuesTickerWrap" class="values-ticker-wrap" title="About Kazz / 人物像">
@@ -4437,6 +4637,7 @@
             <button type="button" id="flipRestBtn" class="deal-action-primary mono" style="width: auto; padding: 10px 20px; opacity: 0.45;" disabled>2. FLIP REMAINING CARDS ↗</button>
             <button type="button" id="resetFlipBtn" class="deal-action-sec mono" style="padding: 10px 14px;">RESET DECK</button>
           </div>
+          <div id="flipAuditSealBox" class="audit-seal-box"></div>
         </div>
       </section>
 
@@ -4447,7 +4648,7 @@
             <div class="mono text-[9px] tracking-[0.16em]" style="color: #6EE7B7;">EMERALD TICKET · $10 ONE-TIME ($0/MO AUTOMATION)</div>
             <div class="text-[14px] font-semibold" style="color: #F8FAFC;">Instant Automated Delivery Connectors</div>
             <p class="text-[11.5px] leading-[1.58]" style="color: var(--muted);">
-              Uses $0/month hosted checkout links (Stripe Payment Link or Ko-fi) with automatic success redirect back to <code>heroin.digital/?ticket=emerald</code> to unlock a verified Emerald Ticket immediately.
+              Uses $0/month hosted checkout links (Stripe Payment Link or Ko-fi) with automatic success redirect back to <code>heroin.digital/?checkout=receipt</code> so buyers can paste their unique Transaction ID for 1 verified single-use draw.
             </p>
             <div class="flex flex-col gap-2 mt-1">
               <a id="emeraldStripeLink" href="#configure-stripe-link" target="_blank" rel="noopener noreferrer" class="deal-action-primary mono" style="text-align:center; text-decoration:none; border-color: rgba(52,211,153,0.6);">BUY $10 EMERALD TICKET (STRIPE LINK) ↗</a>
@@ -4480,7 +4681,7 @@
             <div class="text-[11px] mt-0.5" style="color: var(--muted);">Paste your confirmation code (e.g. <code>EMERALD-...</code> or <code>PLATINUM-...</code>) to switch the Card Flip table into Verified Ticket Mode.</div>
           </div>
           <div class="flex items-center gap-2">
-            <input type="text" id="ticketCodeInput" placeholder="EMERALD-XXXX or PLATINUM-XXXX" style="padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.18); background: rgba(0,0,0,0.45); color: #F8FAFC; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; width: 220px;" />
+            <input type="text" id="ticketCodeInput" maxlength="48" autocomplete="off" spellcheck="false" placeholder="Receipt / AMOE ID (e.g. pi_3Q...)" style="padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.18); background: rgba(0,0,0,0.45); color: #F8FAFC; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; width: 220px;" />
             <button type="button" id="redeemTicketBtn" class="arena-btn">ACTIVATE</button>
           </div>
         </div>
@@ -4511,7 +4712,7 @@
             <p class="text-[11.5px] leading-[1.58]" style="color: rgba(226,232,240,0.86);" id="bountyPrompt">
               "You run a live daily coaching venue with local + remote staff while shipping AI software. How do you guarantee an autonomous agent can update live scheduling &amp; telemetry databases without ever corrupting a single active client session, at under $500/month in total infra cost?"
             </p>
-            <textarea id="bountyInput" rows="3" placeholder="Write your sharpest architecture or operational counter-proposal..." style="width:100%; padding:9px 10px; border-radius:9px; border:1px solid rgba(255,255,255,0.16); background:rgba(0,0,0,0.42); color:#F8FAFC; font-size:11.5px; resize:vertical;"></textarea>
+            <textarea id="bountyInput" rows="3" maxlength="800" placeholder="Write your sharpest architecture or operational counter-proposal..." style="width:100%; padding:9px 10px; border-radius:9px; border:1px solid rgba(255,255,255,0.16); background:rgba(0,0,0,0.42); color:#F8FAFC; font-size:11.5px; resize:vertical;"></textarea>
             <div class="flex items-center gap-2">
               <button type="button" id="submitBountyBtn" class="deal-action-primary mono" style="padding: 9px 12px;">SEND SOLUTION TO KAZZ ↗</button>
             </div>
@@ -8314,9 +8515,16 @@
             ? (lang === 'ja' ? '署名 ✦' : 'VOUCH ✦')
             : (lang === 'ja' ? '署名 / VOUCH ✦' : 'LEAVE VOUCH ✦');
         }
+        const ab = document.getElementById('arenaTriggerBtn');
+        if (ab) {
+          ab.textContent = cm.tier === 'mobile'
+            ? (lang === 'ja' ? 'チケット ♦' : 'PLAY ♦')
+            : (lang === 'ja' ? 'チケット・寄贈 / PLAY ♦' : 'EMERALD / PLAY ♦');
+        }
         document.getElementById('briefingBtn').textContent = cm.tier === 'mobile'
-          ? (lang === 'ja' ? '面談 ↗' : 'BRIEFING ↗')
-          : (lang === 'ja' ? '面談予約 / BRIEFING ↗' : 'REQUEST BRIEFING ↗');
+          ? (lang === 'ja' ? '出資・面談 ↗' : 'INVEST ↗')
+          : (lang === 'ja' ? '出資・面談 / INVEST ↗' : 'INVEST / BRIEFING ↗');
+        if (typeof syncVoyageUnlockHUD === 'function') syncVoyageUnlockHUD();
         updatePinLanguage();
       }
 
@@ -8447,7 +8655,7 @@
       }, { passive: true });
 
       let touchStartX = null, touchSwipeLocked = false;
-      const TOUCH_SCROLL_EXCLUSION = '.offshoot-grid, .about-modal, .sources-popover, .gate-card, .syringe-stage, .vouch-wall';
+      const TOUCH_SCROLL_EXCLUSION = '.offshoot-grid, .about-modal, .arena-modal, .dealroom-modal, .sources-popover, .gate-card, .syringe-stage, .vouch-wall, .voyage-unlock-widget';
       window.addEventListener('touchstart', e => {
         if (!e.touches || e.touches.length !== 1) return;
         if (e.target && e.target.closest && e.target.closest(TOUCH_SCROLL_EXCLUSION)) {
@@ -8520,11 +8728,36 @@
       // =====================================================================
       // 5. 60FPS ANIMATION & DE-COLLIDED TELEMETRY PROJECTION LOOP
       // =====================================================================
+      let webglContextLost = false;
+      if (renderer && renderer.domElement && renderer.domElement.addEventListener) {
+        renderer.domElement.addEventListener('webglcontextlost', e => {
+          if (e && e.preventDefault) e.preventDefault();
+          webglContextLost = true;
+        }, false);
+        renderer.domElement.addEventListener('webglcontextrestored', () => {
+          webglContextLost = false;
+        }, false);
+      }
       const clock = new THREE.Clock();
       const projVec = new THREE.Vector3();
 
+      let lastWallClockMs = performance.now();
+      let humanEntropyEvents = 1;
+      ['wheel', 'pointerdown', 'pointermove', 'touchstart', 'keydown'].forEach(ev => {
+        window.addEventListener(ev, e => {
+          if (!e || e.isTrusted !== false) humanEntropyEvents = Math.min(9999, humanEntropyEvents + 1);
+        }, { passive: true });
+      });
+
       function animate() {
         requestAnimationFrame(animate);
+        const nowWallMs = performance.now();
+        const rawWallDt = Math.max(0, Math.min(100, nowWallMs - lastWallClockMs));
+        lastWallClockMs = nowWallMs;
+        if (webglContextLost || document.hidden) {
+          clock.getDelta();
+          return;
+        }
         const dt = Math.min(clock.getDelta(), 0.05);
         const t = clock.elapsedTime;
 
@@ -8555,26 +8788,33 @@
         fwHuge.style.transform = `translate3d(${(curLookX * -12).toFixed(1)}px, ${(Math.sin(t * 0.25) * 4).toFixed(1)}px, 0)`;
 
         const curPlane = PLANES[activePlaneIdx];
-        if (!isTransitioning && !aboutOpen && !briefingOpen && !vouchOpen && !gateOpen && !revealRunning && !worldLocked) planeElapsed += dt * 1000 * paceScale;
+        if (!isTransitioning && !aboutOpen && !briefingOpen && !arenaOpen && !vouchOpen && !gateOpen && !revealRunning && !worldLocked && !document.hidden) planeElapsed += dt * 1000 * paceScale;
 
         const progress = Math.max(0, Math.min(1, planeElapsed / curPlane.duration));
         voyageFill.style.width = (progress * 100) + '%';
 
+        // Accrue verified real wall-clock dwell exposure on the active plane (cannot be bypassed by jump-to-7 or wheel speedrun)
+        if (!isTransitioning && !aboutOpen && !briefingOpen && !arenaOpen && !vouchOpen && !gateOpen && !revealRunning && !worldLocked && !document.hidden && humanEntropyEvents > 0) {
+          accrueVerifiedPlaneDwell(activePlaneIdx, rawWallDt);
+        }
+
         if (!isTransitioning) {
           if (planeElapsed >= curPlane.duration) {
-            if (activePlaneIdx === PLANES.length - 1 && voyagePasses === 0 && !hasPromptedPass2) {
-              // End of Pass 1: activate Encore audio layers & prompt user to watch Pass 2 to unlock Signature/Vouch!
+            if (activePlaneIdx === PLANES.length - 1 && pass1VerifiedAll7() && voyagePasses === 0 && !hasPromptedPass2) {
+              // End of verified Pass 1 (all 7 planes dwelled): activate Encore audio layers & prompt Pass 2!
               voyagePasses = 1;
               hasPromptedPass2 = true;
               encoreAudioActive = true;
+              syncVoyageUnlockHUD();
               updatePaceHUD();
               planeElapsed = curPlane.duration;
               openVouchModal('pass1_complete');
-            } else if (activePlaneIdx === PLANES.length - 1 && voyagePasses === 1 && !hasPromptedVouchOnce) {
-              // End of Pass 2: unlock Signature / Vouch!
+            } else if (activePlaneIdx === PLANES.length - 1 && isVoyage2xUnlocked() && !hasPromptedVouchOnce) {
+              // End of verified Pass 2 (all 14 checkpoints dwelled): unlock Invest, Tickets, Donate & Vouch!
               voyagePasses = 2;
               hasPromptedVouchOnce = true;
               encoreAudioActive = true;
+              syncVoyageUnlockHUD();
               updatePaceHUD();
               planeElapsed = curPlane.duration;
               openVouchModal('pass2_unlocked');
@@ -10193,7 +10433,19 @@
         updatePitchSim();
       }
 
-      function openBriefing() {
+      function openBriefing(e) {
+        if (e && e.isTrusted === false) return;
+        if (!isVoyage2xUnlocked()) {
+          const info = getMissingPlanesSummary();
+          showUnlockToast(lang === 'ja'
+            ? `ボードルーム（出資条件）は全7領域を2周体験後に解放されます（現在 ${info.passNum}/2周目 · 未完了: ${info.missing.join(', ')}）。`
+            : `The Private Boardroom & Investment terms unlock after experiencing all 7 planes twice (Pass ${info.passNum}/2 · Remaining: ${info.missing.join(', ')}).`);
+          return;
+        }
+        if (window.top !== window.self) {
+          showUnlockToast('Security block: Financial & investment views cannot be opened inside third-party iframes.');
+          return;
+        }
         briefingOpen = true;
         syncBoardroomCopy();
         renderDealHorizon(activeDealHorizon);
@@ -10212,11 +10464,12 @@
       });
 
             // =====================================================================
-      // 9B. TRACK 3: EMERALD & PLATINUM CARD FLIP ARENA, DONATE HUB & BEAT KAZZ
+      // 9B. TRACK 3: HARDENED EMERALD & PLATINUM ARENA (CSPRNG + ANTI-ABUSE + 2X GATE)
       // =====================================================================
-      // Plug in your live $0/month payment & tip handles here anytime:
+      // Replace YOUR_* placeholders below with your live handles before accepting public tips/tickets.
+      // Security guard: Any URL still containing 'YOUR_' is automatically blocked from navigating to prevent handle-squatting hijacks!
       const PAYMENT_CONFIG = {
-        emeraldStripeUrl: 'https://buy.stripe.com/YOUR_10_DOLLAR_EMERALD_LINK', // Set success redirect to https://heroin.digital/?ticket=emerald
+        emeraldStripeUrl: 'https://buy.stripe.com/YOUR_10_DOLLAR_EMERALD_LINK',
         emeraldKofiUrl: 'https://ko-fi.com/YOUR_HANDLE',
         cashAppUrl: 'https://cash.app/$YOUR_CASHTAG',
         venmoUrl: 'https://venmo.com/u/YOUR_VENMO',
@@ -10226,50 +10479,148 @@
         paypalUrl: 'https://paypal.me/YOUR_HANDLE'
       };
 
+      const ALLOWED_PAY_HOSTS = new Set([
+        'buy.stripe.com', 'checkout.stripe.com', 'ko-fi.com', 'gumroad.com',
+        'cash.app', 'venmo.com', 'www.gofundme.com', 'gofundme.com', 'paypal.me', 'www.paypal.com'
+      ]);
+
+      function isConfiguredSafePayUrl(rawUrl) {
+        if (!rawUrl || typeof rawUrl !== 'string' || rawUrl.indexOf('YOUR_') !== -1) return false;
+        try {
+          const u = new URL(rawUrl);
+          return u.protocol === 'https:' && ALLOWED_PAY_HOSTS.has(u.hostname.toLowerCase());
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function bindSafePaymentLink(id, rawUrl, labelName) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (isConfiguredSafePayUrl(rawUrl)) {
+          el.href = rawUrl;
+        } else {
+          el.href = '#rail-pending-setup';
+          el.removeAttribute('target');
+          el.addEventListener('click', e => {
+            e.preventDefault();
+            const toast = document.getElementById('donateCopyToast');
+            if (toast) {
+              toast.textContent = `${labelName} handle is locked in safe-placeholder mode until founder handle activation. Use Zelle (${PAYMENT_CONFIG.zelleHandle}) or Direct Email in the meantime.`;
+            }
+          });
+        }
+      }
+
+      bindSafePaymentLink('emeraldStripeLink', PAYMENT_CONFIG.emeraldStripeUrl, 'Stripe $10 Emerald Link');
+      bindSafePaymentLink('emeraldKofiLink', PAYMENT_CONFIG.emeraldKofiUrl, 'Ko-fi Checkout');
+      bindSafePaymentLink('donateCashApp', PAYMENT_CONFIG.cashAppUrl, 'CashApp');
+      bindSafePaymentLink('donateVenmo', PAYMENT_CONFIG.venmoUrl, 'Venmo');
+      bindSafePaymentLink('donateGoFundMe', PAYMENT_CONFIG.goFundMeUrl, 'GoFundMe');
+      bindSafePaymentLink('donateKofi', PAYMENT_CONFIG.kofiTipUrl, 'Ko-fi');
+      bindSafePaymentLink('donatePayPal', PAYMENT_CONFIG.paypalUrl, 'PayPal');
+
       const arenaBackdrop = document.getElementById('arenaBackdrop');
       const arenaTriggerBtn = document.getElementById('arenaTriggerBtn');
       const arenaCloseBtn = document.getElementById('arenaCloseBtn');
       const openArenaFromBoardroom = document.getElementById('openArenaFromBoardroom');
       let arenaOpen = false;
-      let arenaTier = 'emerald'; // 'emerald' | 'platinum'
-      let arenaVerifiedMode = false; // false = Free Demo, true = Verified Ticket
+      let arenaTier = 'emerald';
+      let arenaVerifiedMode = false;
+      let verifiedRollsRemaining = 0;
+      let activeReceiptCode = '';
       let arenaTicketLabel = 'INTERACTIVE DEMO FLIP (FREE PLAY)';
-      let flipPhase = 'idle'; // 'idle' | 'pick_suits' | 'done'
+      let flipPhase = 'idle';
       let currentDeck = [];
       let card1 = null;
       let chosenSuits = new Set();
 
-      // Wire up configurable payment & donate connectors
-      const bindHref = (id, url) => { const el = document.getElementById(id); if (el && url) el.href = url; };
-      bindHref('emeraldStripeLink', PAYMENT_CONFIG.emeraldStripeUrl);
-      bindHref('emeraldKofiLink', PAYMENT_CONFIG.emeraldKofiUrl);
-      bindHref('donateCashApp', PAYMENT_CONFIG.cashAppUrl);
-      bindHref('donateVenmo', PAYMENT_CONFIG.venmoUrl);
-      bindHref('donateGoFundMe', PAYMENT_CONFIG.goFundMeUrl);
-      bindHref('donateKofi', PAYMENT_CONFIG.kofiTipUrl);
-      bindHref('donatePayPal', PAYMENT_CONFIG.paypalUrl);
+      // Anti-Bot Rate Limiting & Brute-Force Lockout State
+      let lastCardActionMs = 0;
+      const MIN_CARD_ACTION_COOLDOWN_MS = 600;
+      let redeemAttemptTimestamps = [];
+      let redeemLockoutUntilMs = 0;
+      const SPENT_TICKETS_STORAGE_KEY = 'heroin_spent_tickets_v1';
+
+      function cryptoRandomInt(maxExclusive) {
+        if (maxExclusive <= 1) return 0;
+        if (window.crypto && window.crypto.getRandomValues) {
+          const arr = new Uint32Array(1);
+          const limit = Math.floor(0x100000000 / maxExclusive) * maxExclusive;
+          let val = 0;
+          do {
+            window.crypto.getRandomValues(arr);
+            val = arr[0];
+          } while (val >= limit);
+          return val % maxExclusive;
+        }
+        return Math.floor(Math.random() * maxExclusive);
+      }
+
+      function fnv1aHex(str) {
+        let h = 0x811c9dc5;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 0x01000193) >>> 0;
+        }
+        return h.toString(16).toUpperCase().padStart(8, '0');
+      }
+
+      async function computeSha256Hex(payload) {
+        try {
+          if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+            const bytes = new TextEncoder().encode(payload);
+            const buf = await window.crypto.subtle.digest('SHA-256', bytes);
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+          }
+        } catch (_) {}
+        return fnv1aHex(payload) + fnv1aHex('SALT|' + payload);
+      }
+
+      function loadSpentTicketHashes() {
+        try {
+          const raw = localStorage.getItem(SPENT_TICKETS_STORAGE_KEY);
+          if (raw && raw.length <= 8192) {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr)) return arr.filter(x => typeof x === 'string' && x.length <= 24).slice(0, 200);
+          }
+        } catch (_) {}
+        return [];
+      }
+
+      function markTicketHashSpent(code) {
+        const digest = fnv1aHex('HEROIN_TICKET_V1|' + code);
+        const list = loadSpentTicketHashes();
+        if (!list.includes(digest)) {
+          list.unshift(digest);
+          try { localStorage.setItem(SPENT_TICKETS_STORAGE_KEY, JSON.stringify(list.slice(0, 200))); } catch (_) {}
+        }
+      }
+
+      function isTicketHashSpent(code) {
+        const digest = fnv1aHex('HEROIN_TICKET_V1|' + code);
+        return loadSpentTicketHashes().includes(digest);
+      }
+
+      function passHumanActionGuard(e) {
+        if (e && e.isTrusted === false) return false;
+        const now = performance.now();
+        if (now - lastCardActionMs < MIN_CARD_ACTION_COOLDOWN_MS) return false;
+        lastCardActionMs = now;
+        return true;
+      }
 
       const donateZelleBtn = document.getElementById('donateZelleBtn');
       if (donateZelleBtn) {
-        donateZelleBtn.addEventListener('click', () => {
+        donateZelleBtn.addEventListener('click', e => {
+          if (e && e.isTrusted === false) return;
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(PAYMENT_CONFIG.zelleHandle).catch(() => {});
           }
           const toast = document.getElementById('donateCopyToast');
-          if (toast) toast.textContent = 'ZELLE COPIED ✓ ' + PAYMENT_CONFIG.zelleHandle + ' (Include your email in memo for Platinum Ticket)';
+          if (toast) toast.textContent = 'ZELLE COPIED ✓ ' + PAYMENT_CONFIG.zelleHandle + ' (Include your email in memo for Platinum Ticket receipt verification)';
         });
       }
-
-      // Auto-detect instant ticket redirect (?ticket=emerald or ?ticket=platinum)
-      try {
-        const qp = new URLSearchParams(window.location.search || '');
-        const tParam = (qp.get('ticket') || '').toLowerCase();
-        if (tParam === 'emerald' || tParam === 'platinum') {
-          arenaVerifiedMode = true;
-          arenaTier = tParam;
-          arenaTicketLabel = tParam === 'emerald' ? 'VERIFIED EMERALD TICKET (TIER 1)' : 'VERIFIED PLATINUM TICKET (TIER 2)';
-        }
-      } catch (_) {}
 
       function switchArenaTab(tabId) {
         document.querySelectorAll('.arena-tab').forEach(b => b.classList.toggle('active', b.dataset.arenaTab === tabId));
@@ -10277,7 +10628,19 @@
       }
       document.querySelectorAll('.arena-tab').forEach(b => b.addEventListener('click', () => switchArenaTab(b.dataset.arenaTab)));
 
-      function openArena(initialTab) {
+      function openArena(initialTab, ev) {
+        if (ev && ev.isTrusted === false) return;
+        if (!isVoyage2xUnlocked()) {
+          const info = getMissingPlanesSummary();
+          showUnlockToast(lang === 'ja'
+            ? `エメラルドチケット・寄贈・アリーナは全7領域を2周体験後に解放されます（現在 ${info.passNum}/2周目 · 未完了: ${info.missing.join(', ')}）。`
+            : `Emerald Tickets, Donations & the Arena unlock after experiencing all 7 planes twice (Pass ${info.passNum}/2 · Remaining: ${info.missing.join(', ')}).`);
+          return;
+        }
+        if (window.top !== window.self) {
+          showUnlockToast('Security block: Ticket & Donation views cannot be opened inside third-party iframes.');
+          return;
+        }
         arenaOpen = true;
         if (briefingOpen) closeBriefing();
         if (initialTab) switchArenaTab(initialTab);
@@ -10288,20 +10651,20 @@
         arenaOpen = false;
         if (arenaBackdrop) arenaBackdrop.classList.remove('open');
       }
-      if (arenaTriggerBtn) arenaTriggerBtn.addEventListener('click', () => openArena('flip'));
-      if (openArenaFromBoardroom) openArenaFromBoardroom.addEventListener('click', () => openArena('flip'));
+      if (arenaTriggerBtn) arenaTriggerBtn.addEventListener('click', e => openArena('flip', e));
+      if (openArenaFromBoardroom) openArenaFromBoardroom.addEventListener('click', e => openArena('flip', e));
       if (arenaCloseBtn) arenaCloseBtn.addEventListener('click', closeArena);
       if (arenaBackdrop) arenaBackdrop.addEventListener('click', e => { if (e.target === arenaBackdrop) closeArena(); });
       window.addEventListener('keydown', e => { if (e.key === 'Escape' && arenaOpen) closeArena(); });
 
       function getExtraDrawCount() {
-        if (arenaTier === 'emerald') return 3; // 4-card total draw
+        if (arenaTier === 'emerald') return 3;
         const slider = document.getElementById('commGoalSlider');
         const pct = slider ? parseInt(slider.value || '25', 10) : 25;
-        if (pct >= 125) return 6; // 7-card draw (1.176%)
-        if (pct >= 100) return 5; // 6-card draw (0.784%)
-        if (pct >= 50) return 4;  // 5-card draw (0.471%)
-        return 3;                 // 4-card draw (0.235%)
+        if (pct >= 125) return 6;
+        if (pct >= 100) return 5;
+        if (pct >= 50) return 4;
+        return 3;
       }
 
       function syncArenaUI() {
@@ -10311,7 +10674,11 @@
         if (pBtn) pBtn.classList.toggle('active', arenaTier === 'platinum');
 
         const modeEl = document.getElementById('flipModeBadge');
-        if (modeEl) modeEl.textContent = 'MODE: ' + arenaTicketLabel;
+        if (modeEl) {
+          modeEl.textContent = arenaVerifiedMode
+            ? `MODE: ${arenaTicketLabel} · ${verifiedRollsRemaining} ROLL LEFT`
+            : 'MODE: INTERACTIVE DEMO FLIP (FREE PLAY)';
+        }
 
         const slider = document.getElementById('commGoalSlider');
         const pct = slider ? parseInt(slider.value || '25', 10) : 25;
@@ -10343,7 +10710,7 @@
           for (let r = 1; r <= 13; r++) deck.push({ rank: r, suit: s });
         }
         for (let i = deck.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
+          const j = cryptoRandomInt(i + 1);
           const tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp;
         }
         return deck;
@@ -10355,7 +10722,7 @@
         return `<div class="flip-card revealed ${sm.red ? 'red' : ''} ${extraCls || ''}">
           <div style="align-self:flex-start; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:14px; line-height:1;">${rk}${sm.sym}</div>
           <div style="font-size:28px; line-height:1;">${sm.sym}</div>
-          <div class="mono" style="font-size:8px; letter-spacing:0.1em; opacity:0.75;">${label || ''}</div>
+          <div class="mono" style="font-size:8px; letter-spacing:0.1em; opacity:0.75;">${escapeHtmlSafe(label || '')}</div>
         </div>`;
       }
 
@@ -10374,6 +10741,11 @@
         flipPhase = 'idle';
         card1 = null;
         chosenSuits.clear();
+        if (verifiedRollsRemaining <= 0) {
+          arenaVerifiedMode = false;
+          activeReceiptCode = '';
+          arenaTicketLabel = 'INTERACTIVE DEMO FLIP (FREE PLAY)';
+        }
         document.querySelectorAll('.suit-btn').forEach(b => {
           b.classList.remove('selected', 'disabled-suit');
           b.disabled = false;
@@ -10384,22 +10756,35 @@
         if (d1) { d1.disabled = false; d1.style.opacity = '1'; }
         if (fr) { fr.disabled = true; fr.style.opacity = '0.45'; }
         if (st) st.textContent = 'Step 1: Click DEAL CARD 1 to draw your target rank (Ace-King).';
-        renderFacedownStage();
+        syncArenaUI();
       }
 
       const tierEmeraldBtn = document.getElementById('tierEmeraldBtn');
       const tierPlatinumBtn = document.getElementById('tierPlatinumBtn');
-      if (tierEmeraldBtn) tierEmeraldBtn.addEventListener('click', () => { arenaTier = 'emerald'; resetFlipGame(); syncArenaUI(); });
-      if (tierPlatinumBtn) tierPlatinumBtn.addEventListener('click', () => { arenaTier = 'platinum'; resetFlipGame(); syncArenaUI(); });
+      if (tierEmeraldBtn) tierEmeraldBtn.addEventListener('click', () => {
+        if (arenaVerifiedMode && arenaTier !== 'emerald') return; // Lock tier to verified receipt type
+        arenaTier = 'emerald'; resetFlipGame(); syncArenaUI();
+      });
+      if (tierPlatinumBtn) tierPlatinumBtn.addEventListener('click', () => {
+        if (arenaVerifiedMode && arenaTier !== 'platinum') return;
+        arenaTier = 'platinum'; resetFlipGame(); syncArenaUI();
+      });
       const commGoalSlider = document.getElementById('commGoalSlider');
-      if (commGoalSlider) commGoalSlider.addEventListener('input', () => { if (flipPhase === 'idle') syncArenaUI(); else syncArenaUI(); });
+      if (commGoalSlider) commGoalSlider.addEventListener('input', () => {
+        if (arenaVerifiedMode) return; // Prevent user-side slider inflation during a Verified Ticket draw
+        syncArenaUI();
+      });
 
       const dealCard1Btn = document.getElementById('dealCard1Btn');
       const flipRestBtn = document.getElementById('flipRestBtn');
       const resetFlipBtn = document.getElementById('resetFlipBtn');
 
       if (dealCard1Btn) {
-        dealCard1Btn.addEventListener('click', () => {
+        dealCard1Btn.addEventListener('click', e => {
+          if (!passHumanActionGuard(e) || flipPhase !== 'idle') return;
+          const sealBox = document.getElementById('flipAuditSealBox');
+          if (sealBox) { sealBox.classList.remove('visible'); sealBox.textContent = ''; }
+
           currentDeck = buildShuffledDeck();
           card1 = currentDeck.pop();
           chosenSuits.clear();
@@ -10415,7 +10800,6 @@
             }
             stage.innerHTML = html;
           }
-          // Disable Card 1's own suit since it is already drawn from the 52-card deck
           document.querySelectorAll('.suit-btn').forEach(b => {
             const isUsed = b.dataset.suit === card1.suit;
             b.classList.remove('selected');
@@ -10428,7 +10812,8 @@
       }
 
       document.querySelectorAll('.suit-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener('click', e => {
+          if (e && e.isTrusted === false) return;
           if (flipPhase !== 'pick_suits' || btn.disabled) return;
           const s = btn.dataset.suit;
           if (chosenSuits.has(s)) {
@@ -10447,11 +10832,22 @@
       });
 
       if (flipRestBtn) {
-        flipRestBtn.addEventListener('click', () => {
-          if (flipPhase !== 'pick_suits' || !card1) return;
+        flipRestBtn.addEventListener('click', async e => {
+          if (!passHumanActionGuard(e) || flipPhase !== 'pick_suits' || !card1) return;
           flipPhase = 'done';
           flipRestBtn.disabled = true;
           flipRestBtn.style.opacity = '0.45';
+
+          const wasVerified = arenaVerifiedMode && verifiedRollsRemaining === 1;
+          const usedCode = activeReceiptCode;
+          if (wasVerified) {
+            // Strictly consume the 1 verified roll BEFORE revealing outcome so re-roll fishing is impossible
+            verifiedRollsRemaining = 0;
+            arenaVerifiedMode = false;
+            activeReceiptCode = '';
+            markTicketHashSpent(usedCode);
+          }
+
           const extra = getExtraDrawCount();
           const drawn = [];
           for (let i = 0; i < extra; i++) drawn.push(currentDeck.pop());
@@ -10470,44 +10866,102 @@
           const won = arenaTier === 'platinum'
             ? (chosenSuits.size === 2 && matchedSuits.size === 2)
             : (matchedSuits.size >= 1);
+
           const st = document.getElementById('flipStatusText');
+          const sealBox = document.getElementById('flipAuditSealBox');
+          if (wasVerified) {
+            const isoTs = new Date().toISOString();
+            const drawSig = `${usedCode}|${arenaTier.toUpperCase()}|${isoTs}|C1:${RANK_LABELS[card1.rank]}${card1.suit}|SUITS:${Array.from(chosenSuits).sort().join('')}|DRAWN:${drawn.map(c => RANK_LABELS[c.rank] + c.suit).join(',')}|OUT:${won ? 'HIT' : 'MISS'}`;
+            const sha = await computeSha256Hex(drawSig);
+            if (sealBox) {
+              sealBox.classList.add('visible');
+              sealBox.textContent = `SINGLE-ROLL AUDIT SEAL (SHA-256): ${sha.slice(0, 32)} · PAYLOAD: ${drawSig} (Ticket consumed; offline Stripe/Venmo/Zelle payment ledger verification required for any claim)`;
+            }
+          }
+
           if (st) {
             if (won) {
-              st.textContent = arenaVerifiedMode
-                ? `VERIFIED HIT! You matched ${RANK_LABELS[card1.rank]}! Screenshot & email kazzfortnite@gmail.com for written slot confirmation (1.5% pool subject to Tab 04 rules).`
-                : `DEMO HIT! You matched ${RANK_LABELS[card1.rank]}! Activate a Verified Emerald/Platinum Ticket in Tab 02 to play for an official 1.5% slot.`;
+              st.textContent = wasVerified
+                ? `SINGLE-ROLL HIT ON ${RANK_LABELS[card1.rank]}! Copy your SHA-256 Audit Seal below + your original payment receipt and email kazzfortnite@gmail.com for offline ledger verification.`
+                : `DEMO HIT! You matched ${RANK_LABELS[card1.rank]} in Free Play. Activate a real Payment Receipt / AMOE ID in Tab 02 for an official single-roll draw.`;
             } else {
-              st.textContent = `No full match on ${RANK_LABELS[card1.rank]} this draw. Hit RESET DECK to try again or test the Beat Kazz Skill Challenge in Tab 03.`;
+              st.textContent = wasVerified
+                ? `Verified single-roll completed on ${RANK_LABELS[card1.rank]} (no match). Ticket consumed. Hit RESET DECK to continue in Free Demo Mode.`
+                : `No full match on ${RANK_LABELS[card1.rank]} this draw. Hit RESET DECK to try again in Free Demo Mode.`;
             }
           }
         });
       }
-      if (resetFlipBtn) resetFlipBtn.addEventListener('click', resetFlipGame);
-
-      const redeemTicketBtn = document.getElementById('redeemTicketBtn');
-      if (redeemTicketBtn) {
-        redeemTicketBtn.addEventListener('click', () => {
-          const inp = document.getElementById('ticketCodeInput');
-          const code = (inp ? inp.value : '').trim().toUpperCase();
-          const toast = document.getElementById('donateCopyToast');
-          if (code.startsWith('EMERALD-') && code.length >= 10) {
-            arenaVerifiedMode = true;
-            arenaTier = 'emerald';
-            arenaTicketLabel = 'VERIFIED EMERALD TICKET (' + code + ')';
-            resetFlipGame(); syncArenaUI(); switchArenaTab('flip');
-          } else if (code.startsWith('PLATINUM-') && code.length >= 11) {
-            arenaVerifiedMode = true;
-            arenaTier = 'platinum';
-            arenaTicketLabel = 'VERIFIED PLATINUM TICKET (' + code + ')';
-            resetFlipGame(); syncArenaUI(); switchArenaTab('flip');
-          } else if (toast) {
-            toast.textContent = 'Enter a valid EMERALD-XXXX or PLATINUM-XXXX receipt / AMOE code.';
+      if (resetFlipBtn) {
+        resetFlipBtn.addEventListener('click', e => {
+          if (!passHumanActionGuard(e)) return;
+          if (arenaVerifiedMode && flipPhase === 'pick_suits') {
+            // Prevent peeking at Card 1 and resetting mid-roll to fish for a favorite card!
+            const st = document.getElementById('flipStatusText');
+            if (st) st.textContent = 'Card 1 is already dealt on a Verified Ticket: select your suits and complete this roll!';
+            return;
           }
+          resetFlipGame();
         });
       }
 
-      // Beat Kazz Skill Challenge (5-Round Reaction Precision Benchmark vs 238ms)
-      let bkState = 'idle'; // 'idle' | 'waiting' | 'go' | 'done'
+      const redeemTicketBtn = document.getElementById('redeemTicketBtn');
+      if (redeemTicketBtn) {
+        redeemTicketBtn.addEventListener('click', e => {
+          if (e && e.isTrusted === false) return;
+          const now = Date.now();
+          const toast = document.getElementById('donateCopyToast');
+          if (now < redeemLockoutUntilMs) {
+            const waitSec = Math.ceil((redeemLockoutUntilMs - now) / 1000);
+            if (toast) toast.textContent = `Rate-limit cooldown active. Wait ${waitSec}s before trying another receipt code.`;
+            return;
+          }
+          redeemAttemptTimestamps = redeemAttemptTimestamps.filter(ts => now - ts < 60000);
+          if (redeemAttemptTimestamps.length >= 5) {
+            redeemLockoutUntilMs = now + 45000;
+            if (toast) toast.textContent = 'Too many activation attempts. Locked for 45s to prevent automated code guessing.';
+            return;
+          }
+          redeemAttemptTimestamps.push(now);
+
+          const inp = document.getElementById('ticketCodeInput');
+          const rawCode = (inp ? inp.value : '').replace(/[^A-Za-z0-9_-]/g, '').toUpperCase().slice(0, 48);
+          if (rawCode.length < 10) {
+            if (toast) toast.textContent = 'Enter a valid payment transaction receipt or AMOE code (e.g. EMERALD-8F4AC91E or PLATINUM-8F4AC91E).';
+            return;
+          }
+          if (isTicketHashSpent(rawCode)) {
+            if (toast) toast.textContent = 'This receipt / AMOE code has already been used for its 1 single-roll draw.';
+            return;
+          }
+
+          const isEm = rawCode.startsWith('EMERALD-') || rawCode.startsWith('PI_') || rawCode.startsWith('CS_');
+          const isPl = rawCode.startsWith('PLATINUM-') || rawCode.startsWith('TIP-');
+          if (!isEm && !isPl) {
+            if (toast) toast.textContent = 'Prefix receipt ID with EMERALD- (or Stripe pi_/cs_) for Tier 1, or PLATINUM- / TIP- for Tier 2.';
+            return;
+          }
+
+          arenaVerifiedMode = true;
+          verifiedRollsRemaining = 1;
+          activeReceiptCode = rawCode;
+          arenaTier = isPl ? 'platinum' : 'emerald';
+          // Lock community slider to official 25% baseline during verified draw so client cannot self-grant 7 cards
+          const cgSlider = document.getElementById('commGoalSlider');
+          if (cgSlider) cgSlider.value = '25';
+          arenaTicketLabel = (isPl ? 'SINGLE-USE PLATINUM (' : 'SINGLE-USE EMERALD (') + rawCode.slice(0, 16) + ')';
+          if (inp) inp.value = '';
+          if (toast) toast.textContent = 'Activated 1 single-use draw ✓ Mid-roll resets and slider edits are locked.';
+          flipPhase = 'idle';
+          card1 = null;
+          chosenSuits.clear();
+          syncArenaUI();
+          switchArenaTab('flip');
+        });
+      }
+
+      // Beat Kazz Skill Challenge (5-Round Reaction Precision Benchmark vs 238ms, hardened against synthetic click bots)
+      let bkState = 'idle';
       let bkTimer = null;
       let bkStartTs = 0;
       let bkTimes = [];
@@ -10531,7 +10985,7 @@
         if (bkPad) bkPad.className = 'beat-kazz-pad wait';
         if (bkPadTitle) bkPadTitle.textContent = `ROUND ${bkTimes.length + 1} / 5 · HOLD...`;
         if (bkPadSub) bkPadSub.textContent = 'Do not tap early!';
-        const delay = 900 + Math.floor(Math.random() * 1400);
+        const delay = 900 + cryptoRandomInt(1500);
         bkTimer = setTimeout(() => {
           bkState = 'go';
           bkStartTs = performance.now();
@@ -10541,7 +10995,8 @@
         }, delay);
       }
       if (bkPad) {
-        bkPad.addEventListener('click', () => {
+        bkPad.addEventListener('click', e => {
+          if (e && e.isTrusted === false) return;
           if (bkState === 'idle' || bkState === 'done') {
             bkTimes = [];
             startBkRound();
@@ -10552,8 +11007,17 @@
             if (bkPadTitle) bkPadTitle.textContent = 'FALSE START! TAP TO RETRY ROUND 1';
             if (bkPadSub) bkPadSub.textContent = 'Clean 5/5 required to beat Kazz.';
           } else if (bkState === 'go') {
-            const ms = Math.max(80, Math.round(performance.now() - bkStartTs));
-            bkTimes.push(ms);
+            const rawMs = Math.round(performance.now() - bkStartTs);
+            // Superhuman <95ms triggers anti-macro disqualification (human visual reaction physiological floor ~110ms)
+            if (rawMs < 95) {
+              bkState = 'idle';
+              bkTimes = [];
+              if (bkPad) bkPad.className = 'beat-kazz-pad';
+              if (bkPadTitle) bkPadTitle.textContent = `ANTI-BOT DISQUALIFICATION (${rawMs}ms < 95ms human floor)`;
+              if (bkPadSub) bkPadSub.textContent = 'Automated trigger or pre-fire detected. Tap to retry organically.';
+              return;
+            }
+            bkTimes.push(rawMs);
             const avg = Math.round(bkTimes.reduce((a, b) => a + b, 0) / bkTimes.length);
             if (bkScoreStatus) bkScoreStatus.textContent = `YOUR AVG: ${avg} ms (${bkTimes.length}/5) · KAZZ: 238 ms`;
             if (bkTimes.length >= 5) {
@@ -10572,17 +11036,18 @@
 
       const submitBountyBtn = document.getElementById('submitBountyBtn');
       if (submitBountyBtn) {
-        submitBountyBtn.addEventListener('click', () => {
+        submitBountyBtn.addEventListener('click', e => {
+          if (e && e.isTrusted === false) return;
           const inp = document.getElementById('bountyInput');
           const fb = document.getElementById('bountyFeedback');
-          const ans = (inp ? inp.value : '').trim();
+          const ans = (inp ? inp.value : '').replace(/[ --]/g, '').trim().slice(0, 800);
           if (ans.length < 12) {
             if (fb) fb.textContent = 'Add a concrete approach (at least 12 characters) before sending.';
             return;
           }
           const subj = encodeURIComponent('heroin.digital // Beat Kazz Open Bounty Submission');
           const body = encodeURIComponent('Hi Kazz,\n\nHere is my proposed solution to the Open Bounty:\n\n' + ans);
-          window.open(`mailto:kazzfortnite@gmail.com?subject=${subj}&body=${body}`, '_blank');
+          window.open(`mailto:kazzfortnite@gmail.com?subject=${subj}&body=${body}`, '_blank', 'noopener,noreferrer');
           if (fb) fb.textContent = 'Draft opened in your mail client ✓ (or copy & email kazzfortnite@gmail.com directly)';
         });
       }
@@ -10606,6 +11071,135 @@ copyEmailBtn.addEventListener('click', () => {
       let voyagePasses = 0;
       let hasPromptedPass2 = false;
       let hasPromptedVouchOnce = false;
+
+      // Adversarial 14-Checkpoint Sequential Wall-Clock Dwell Proof (7 Planes in Pass 1 + 7 Planes in Pass 2)
+      const MIN_PLANE_DWELL_MS = 2200; // Minimum 2.2s real unscaled visible exposure per plane checkpoint
+      const pass1DwellMs = new Float64Array(7);
+      const pass2DwellMs = new Float64Array(7);
+      let pass1Mask = 0;
+      let pass2Mask = 0;
+      let unlockRevealedOnce = false;
+      let unlockToastTimer = null;
+
+      function pass1VerifiedAll7() { return pass1Mask === 0x7F; }
+      function isVoyage2xUnlocked() { return pass1Mask === 0x7F && pass2Mask === 0x7F && voyagePasses >= 2; }
+
+      function showUnlockToast(msg) {
+        const tEl = document.getElementById('voyageUnlockToast');
+        if (!tEl) return;
+        tEl.textContent = msg;
+        tEl.classList.add('show');
+        if (unlockToastTimer) clearTimeout(unlockToastTimer);
+        unlockToastTimer = setTimeout(() => tEl.classList.remove('show'), 4400);
+      }
+
+      function getMissingPlanesSummary() {
+        const p1Done = (pass1Mask === 0x7F);
+        const mask = p1Done ? pass2Mask : pass1Mask;
+        const missing = [];
+        for (let i = 0; i < 7; i++) {
+          if ((mask & (1 << i)) === 0) missing.push('0' + (i + 1));
+        }
+        return { passNum: p1Done ? 2 : 1, missing };
+      }
+
+      function syncVoyageUnlockHUD() {
+        let completedUnits = 0;
+        for (let i = 0; i < 7; i++) {
+          const f1 = Math.min(1, pass1DwellMs[i] / MIN_PLANE_DWELL_MS);
+          const f2 = Math.min(1, pass2DwellMs[i] / MIN_PLANE_DWELL_MS);
+          completedUnits += f1 + f2;
+          const t1 = document.getElementById('uTick' + i);
+          const t2 = document.getElementById('uTick' + (7 + i));
+          if (t1) t1.classList.toggle('p1-done', (pass1Mask & (1 << i)) !== 0);
+          if (t2) t2.classList.toggle('p2-done', (pass2Mask & (1 << i)) !== 0);
+        }
+        let wholeDone = 0;
+        for (let i = 0; i < 7; i++) {
+          if (pass1Mask & (1 << i)) wholeDone++;
+          if (pass2Mask & (1 << i)) wholeDone++;
+        }
+        const pct = Math.min(100, (completedUnits / 14) * 100);
+        const fillEl = document.getElementById('voyageUnlockFill');
+        const lblEl = document.getElementById('voyageUnlockLbl');
+        const cntEl = document.getElementById('voyageUnlockCount');
+        const widEl = document.getElementById('voyageUnlockWidget');
+        const aBtn = document.getElementById('arenaTriggerBtn');
+        const bBtn = document.getElementById('briefingBtn');
+
+        if (fillEl) fillEl.style.width = pct.toFixed(1) + '%';
+        const unlocked = (pass1Mask === 0x7F && pass2Mask === 0x7F);
+        if (unlocked && voyagePasses < 2) {
+          voyagePasses = 2;
+          encoreAudioActive = true;
+        } else if (pass1Mask === 0x7F && voyagePasses < 1) {
+          voyagePasses = 1;
+          encoreAudioActive = true;
+        }
+
+        const isJa = (lang === 'ja');
+        if (unlocked) {
+          if (widEl) widEl.classList.add('unlocked-badge');
+          if (lblEl) lblEl.textContent = isJa ? '✦ 2周踏破 · 出資＆チケット解放済' : '✦ 2X VOYAGE VERIFIED';
+          if (cntEl) cntEl.textContent = '14 / 14';
+          if (aBtn) { aBtn.classList.remove('locked-until-2x'); aBtn.removeAttribute('aria-hidden'); }
+          if (bBtn) { bBtn.classList.remove('locked-until-2x'); bBtn.removeAttribute('aria-hidden'); }
+          if (!unlockRevealedOnce) {
+            unlockRevealedOnce = true;
+            showUnlockToast(isJa
+              ? '✦ 全7領域×2周の体験が完了しました。ボードルーム（出資）およびエメラルド／寄贈アリーナが解放されました。'
+              : '✦ Two full passes across all 7 planes verified. Investing, Emerald Tickets & Donate options are now unlocked.');
+          }
+        } else {
+          if (widEl) widEl.classList.remove('unlocked-badge');
+          const curPass = (pass1Mask === 0x7F) ? 2 : 1;
+          if (lblEl) {
+            lblEl.textContent = isJa
+              ? `🔒 出資・チケット解放 · ${curPass}/2周目`
+              : `🔒 UNLOCK INVEST & TICKETS · PASS ${curPass}/2`;
+          }
+          if (cntEl) cntEl.textContent = String(wholeDone).padStart(2, '0') + ' / 14';
+          if (aBtn) { aBtn.classList.add('locked-until-2x'); aBtn.setAttribute('aria-hidden', 'true'); }
+          if (bBtn) { bBtn.classList.add('locked-until-2x'); bBtn.setAttribute('aria-hidden', 'true'); }
+        }
+      }
+
+      function accrueVerifiedPlaneDwell(pIdx, wallDtMs) {
+        if (pIdx < 0 || pIdx >= 7 || wallDtMs <= 0) return;
+        if (pass1Mask !== 0x7F) {
+          if ((pass1Mask & (1 << pIdx)) === 0) {
+            pass1DwellMs[pIdx] = Math.min(MIN_PLANE_DWELL_MS, pass1DwellMs[pIdx] + wallDtMs);
+            if (pass1DwellMs[pIdx] >= MIN_PLANE_DWELL_MS) {
+              pass1Mask |= (1 << pIdx);
+            }
+            syncVoyageUnlockHUD();
+          }
+        } else if (pass2Mask !== 0x7F) {
+          if ((pass2Mask & (1 << pIdx)) === 0) {
+            pass2DwellMs[pIdx] = Math.min(MIN_PLANE_DWELL_MS, pass2DwellMs[pIdx] + wallDtMs);
+            if (pass2DwellMs[pIdx] >= MIN_PLANE_DWELL_MS) {
+              pass2Mask |= (1 << pIdx);
+            }
+            syncVoyageUnlockHUD();
+          }
+        }
+      }
+
+      const voyageUnlockWidgetEl = document.getElementById('voyageUnlockWidget');
+      if (voyageUnlockWidgetEl) {
+        voyageUnlockWidgetEl.addEventListener('click', () => {
+          if (isVoyage2xUnlocked()) {
+            showUnlockToast(lang === 'ja'
+              ? '✦ 解放済みです。右下の「EMERALD / PLAY」または「面談・出資」から進めます。'
+              : '✦ Unlocked! Use EMERALD / PLAY or INVEST / BRIEFING right beside this badge.');
+            return;
+          }
+          const info = getMissingPlanesSummary();
+          showUnlockToast(lang === 'ja'
+            ? `事業と理念への理解を深めていただくため、全7領域を2周体験すると出資・チケット・寄贈が解放されます（現在 ${info.passNum}/2周目 · 未完了領域: ${info.missing.join(', ')}）。`
+            : `To ensure genuine familiarity with our vision before any money moves, Investing, Tickets & Donations unlock after experiencing all 7 planes twice (Pass ${info.passNum}/2 · Remaining planes: ${info.missing.join(', ')}).`);
+        });
+      }
 
       function updateSequentialStageFocus(planeIdx, subIdx, progress) {
         visitedPlanesSet.add(planeIdx);
@@ -11010,9 +11604,21 @@ copyEmailBtn.addEventListener('click', () => {
       function loadVouches() {
         try {
           const raw = localStorage.getItem(VOUCH_STORAGE_KEY);
-          if (raw) {
+          if (raw && raw.length <= 16384) {
             const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length) return parsed;
+            if (Array.isArray(parsed) && parsed.length) {
+              const clean = parsed
+                .filter(v => v && typeof v === 'object')
+                .slice(0, 25)
+                .map(v => ({
+                  role: String(v.role || 'Visionary').slice(0, 32),
+                  name: String(v.name || 'Visitor').slice(0, 42),
+                  body: String(v.body || '').slice(0, 140),
+                  hash: String(v.hash || '0x7A19·F04C').slice(0, 20)
+                }))
+                .filter(v => v.body.length > 0);
+              if (clean.length) return clean;
+            }
           }
         } catch (_) {}
         return DEFAULT_SEED_VOUCHES.slice();
@@ -11070,7 +11676,7 @@ copyEmailBtn.addEventListener('click', () => {
 
       function openVouchModal(mode) {
         vouchOpen = true;
-        const unlocked = (voyagePasses >= 2);
+        const unlocked = isVoyage2xUnlocked();
         const isPass1Prompt = (mode === 'pass1_complete') || (!unlocked && voyagePasses === 1);
 
         if (isPass1Prompt) {
@@ -11200,7 +11806,7 @@ copyEmailBtn.addEventListener('click', () => {
       if (vouchForm) {
         vouchForm.addEventListener('submit', e => {
           e.preventDefault();
-          if (voyagePasses < 2) { openVouchModal('manual'); return; }
+          if (!isVoyage2xUnlocked()) { openVouchModal('manual'); return; }
           const role = vouchRoleSelect.value || 'Visionary';
           const name = vouchNameInput.value.trim().slice(0, 42);
           const body = vouchBodyInput.value.trim().slice(0, 140);
@@ -11356,6 +11962,7 @@ Seal: ${computeVouchSeal(role + '|' + name + '|' + body)}`);
       });
 
       applyLanguageChrome();
+      syncVoyageUnlockHUD();
       activateWorld(0, false, true);
       updatePaceHUD();
 
