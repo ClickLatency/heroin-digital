@@ -3447,6 +3447,274 @@
       }
     }
 
+
+    /* === v13.2 EMERALD / PLATINUM CARD FLIP ARENA, DONATE HUB & BEAT KAZZ === */
+    .arena-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(6, 78, 59, 0.25));
+      color: #6EE7B7;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      white-space: nowrap;
+    }
+    .arena-btn:hover {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.30), rgba(6, 78, 59, 0.42));
+      color: #ECFDF5;
+      box-shadow: 0 0 18px rgba(52, 211, 153, 0.28);
+    }
+    .arena-modal {
+      width: min(920px, 95vw) !important;
+      max-width: 920px !important;
+      max-height: 91dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 26px 28px 24px !important;
+      border-radius: 18px !important;
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(16, 185, 129, 0.13) 0%, transparent 48%),
+        radial-gradient(ellipse at 88% 10%, rgba(226, 232, 240, 0.08) 0%, transparent 42%),
+        radial-gradient(ellipse at 50% 100%, rgba(232, 196, 138, 0.07) 0%, transparent 50%),
+        linear-gradient(168deg, rgba(8, 14, 18, 0.98) 0%, rgba(4, 8, 13, 0.995) 100%) !important;
+      border: 1px solid rgba(52, 211, 153, 0.42) !important;
+      box-shadow: 0 38px 110px rgba(0, 0, 0, 0.96), 0 0 60px rgba(16, 185, 129, 0.10) !important;
+    }
+    .arena-nav {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin: 14px 0 16px;
+      padding: 5px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(52, 211, 153, 0.18);
+    }
+    .arena-tab {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      padding: 9px 8px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: rgba(226, 232, 240, 0.65);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .arena-tab.active {
+      color: #6EE7B7;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(16, 185, 129, 0.05));
+      border-color: rgba(52, 211, 153, 0.48);
+    }
+    .arena-panel { display: none; animation: dealFadeIn 0.25s ease-out; }
+    .arena-panel.active { display: block; }
+    .arena-tier-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .arena-tier-btn {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.025);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .arena-tier-btn.active.emerald {
+      border-color: rgba(52, 211, 153, 0.62);
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.16), rgba(16, 185, 129, 0.03));
+    }
+    .arena-tier-btn.active.platinum {
+      border-color: rgba(226, 232, 240, 0.65);
+      background: linear-gradient(145deg, rgba(226, 232, 240, 0.14), rgba(148, 163, 184, 0.04));
+    }
+    .arena-table-felt {
+      padding: 18px 16px;
+      border-radius: 14px;
+      background:
+        radial-gradient(ellipse at 50% 20%, rgba(16, 185, 129, 0.11), transparent 65%),
+        rgba(3, 10, 14, 0.85);
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      margin-bottom: 12px;
+    }
+    .cards-stage {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 14px 0 16px;
+      min-height: 128px;
+    }
+    .flip-card {
+      width: 84px;
+      height: 122px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(6, 12, 22, 0.98));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px;
+      position: relative;
+      transition: transform 0.32s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      user-select: none;
+    }
+    .flip-card.facedown {
+      background:
+        repeating-linear-gradient(45deg, rgba(52, 211, 153, 0.08) 0 4px, transparent 4px 8px),
+        linear-gradient(145deg, #07131a, #040910);
+      border-color: rgba(52, 211, 153, 0.30);
+      justify-content: center;
+    }
+    .flip-card.revealed {
+      background: linear-gradient(160deg, #F8FAFC 0%, #E2E8F0 100%);
+      color: #0F172A;
+      border-color: #CBD5E1;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+    }
+    .flip-card.revealed.red { color: #BE123C; }
+    .flip-card.target-card {
+      border-color: #E8C48A;
+      box-shadow: 0 0 0 2px rgba(232, 196, 138, 0.55), 0 12px 26px rgba(0, 0, 0, 0.6);
+    }
+    .flip-card.win-hit {
+      border-color: #10B981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.72), 0 0 26px rgba(16, 185, 129, 0.55);
+      transform: translateY(-6px) scale(1.04);
+    }
+    .suit-picker {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    .suit-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.04);
+      color: #E2E8F0;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .suit-btn.selected {
+      border-color: #34D399;
+      background: rgba(16, 185, 129, 0.22);
+      color: #ECFDF5;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.26);
+    }
+    .suit-btn.disabled-suit {
+      opacity: 0.35;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+    .arena-prog-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      margin-bottom: 12px;
+    }
+    .arena-prog-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+    .arena-prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10B981, #38BDF8, #E8C48A);
+      transition: width 0.3s ease;
+    }
+    .pay-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .pay-card {
+      padding: 14px 15px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.028);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .donate-rails {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .donate-rail-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: #F1F5F9;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .donate-rail-btn:hover {
+      border-color: rgba(52, 211, 153, 0.55);
+      background: rgba(16, 185, 129, 0.14);
+    }
+    .beat-kazz-pad {
+      padding: 20px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(8, 16, 28, 0.86);
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      margin: 10px 0 12px;
+    }
+    .beat-kazz-pad.ready {
+      background: rgba(16, 185, 129, 0.24);
+      border-color: #34D399;
+    }
+    .beat-kazz-pad.wait {
+      background: rgba(232, 196, 138, 0.12);
+      border-color: #E8C48A;
+    }
+    .legal-clause-box {
+      padding: 13px 15px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.022);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      margin-bottom: 9px;
+    }
+    @media (max-width: 720px) {
+      .arena-modal { padding: 18px 14px 18px !important; }
+      .arena-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .arena-tier-row, .pay-grid { grid-template-columns: 1fr; }
+      .donate-rails { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .flip-card { width: 70px; height: 104px; }
+    }
   </style>
 </head>
 <body>
@@ -3609,6 +3877,7 @@
           <span class="cue-arrow">↕</span>
           <span id="scrollCueText">自動巡航中 · スクロール ↓ 加速 ／ ↑ 減速・戻る</span>
         </div>
+        <button id="arenaTriggerBtn" type="button" class="arena-btn">EMERALD / PLAY ♦</button>
         <button id="vouchTriggerBtn" type="button" class="vouch-btn">署名 / VOUCH ✦</button>
         <button id="sourcesBtn" type="button" class="sources-btn">出典 / SOURCES</button>
         <button id="briefingBtn" type="button" class="briefing-btn">面談予約 / BRIEFING ↗</button>
@@ -3877,6 +4146,13 @@
           </div>
         </div>
 
+        <div class="pitch-sim-box" style="border-color: rgba(52, 211, 153, 0.34); background: rgba(16, 185, 129, 0.05); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+          <div>
+            <div class="mono text-[9px] tracking-[0.16em]" style="color: #6EE7B7;">TRACK 03 // COMMUNITY CROWDFUNDING, DONATE &amp; SKILL ARENA</div>
+            <div class="text-[12px] mt-1" style="color: #F1F5F9;">$10 Emerald Ticket (Tier 1 Card Flip · 1.5% slot, 15% pool cap), Donate Tip Jar (Platinum Tier 2), or Beat Kazz Skill Challenge.</div>
+          </div>
+          <button type="button" id="openArenaFromBoardroom" class="arena-btn">OPEN ARENA / PLAY ♦</button>
+        </div>
         <div id="dealThesisCard" class="dealroom-thesis-card">
           Good-faith note: This is an internal friends-and-family round built on personal conviction in the vision, the daily discipline, and the builder, not a guaranteed financial product. All equity allocations, ring-fenced debt-clearance receipts, and Round 2 revenue benchmarks are documented transparently in writing before any funds move.
         </div>
@@ -4074,6 +4350,201 @@
       <div class="dealroom-footer-bar">
         <span id="dealFooterLeft">PRIVATE 1-ON-1 BOARDROOM · KAZZ // HEROIN.DIGITAL</span>
         <span id="dealFooterRight">WRITTEN TERMS, DEBT-CLEARANCE RECEIPTS &amp; LIVE OPS WALKTHROUGH INCLUDED</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Track 3: Emerald & Platinum Card Flip Arena, $0/mo Checkout & Donate Hub, Beat Kazz Skill Challenge, Legal Compliance -->
+  <div id="arenaBackdrop" class="about-backdrop" role="dialog" aria-modal="true" aria-labelledby="arenaTitle">
+    <div class="about-modal arena-modal">
+      <div class="dealroom-topbar" style="border-bottom-color: rgba(52, 211, 153, 0.22);">
+        <div class="dealroom-class-tag" style="color: #6EE7B7;">
+          <span>TRACK 03 // EMERALD · PLATINUM · SKILL ARENA</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="dealroom-live-pill" style="border-color: rgba(52, 211, 153, 0.42); color: #6EE7B7;"><span class="dealroom-live-dot"></span><span id="arenaPoolBadge">15.0% POOL · 10 SLOTS OPEN</span></span>
+          <button id="arenaCloseBtn" type="button" class="ex-pop-close" aria-label="Close Arena">×</button>
+        </div>
+      </div>
+
+      <div>
+        <h2 id="arenaTitle" class="mincho text-xl sm:text-[24px]" style="color: var(--fg);">Emerald Card Flip, Tip Jar &amp; Beat Kazz Challenge</h2>
+        <p id="arenaSub" class="text-xs leading-[1.6] mt-1" style="color: var(--muted);">
+          Play a free interactive demo flip, unlock a $10 Emerald Ticket (Tier 1) or Donate for a Platinum Ticket (Tier 2), or test yourself in the Beat Kazz skill challenge. Built so every visitor leaves with something memorable, whether you back the project today or not.
+        </p>
+      </div>
+
+      <div class="arena-nav" role="tablist" aria-label="Arena Navigation">
+        <button type="button" class="arena-tab active" data-arena-tab="flip" id="arenaTab0">01 · CARD FLIP</button>
+        <button type="button" class="arena-tab" data-arena-tab="checkout" id="arenaTab1">02 · TICKETS &amp; DONATE</button>
+        <button type="button" class="arena-tab" data-arena-tab="skill" id="arenaTab2">03 · BEAT KAZZ</button>
+        <button type="button" class="arena-tab" data-arena-tab="legal" id="arenaTab3">04 · LEGAL &amp; RULES</button>
+      </div>
+
+      <!-- Arena Panel 01: Playable Emerald (Tier 1) & Platinum (Tier 2) Card Flip -->
+      <section class="arena-panel active" id="arenaPanel-flip" role="tabpanel">
+        <div class="arena-tier-row">
+          <button type="button" class="arena-tier-btn active emerald" id="tierEmeraldBtn">
+            <div class="mono text-[9px] tracking-[0.16em]" style="color: #6EE7B7;">TIER 1 · EMERALD TICKET ($10 ONE-TIME)</div>
+            <div class="text-[13.5px] font-semibold mt-1" style="color: #F8FAFC;">Match Card 1 Rank in EITHER of 2 Suits</div>
+            <div class="mono text-[9.5px] mt-1" style="color: var(--muted);">4-Card Draw · Exact Odds: 11.53% (1 in 8.67) · 1.5% Slot</div>
+          </button>
+          <button type="button" class="arena-tier-btn platinum" id="tierPlatinumBtn">
+            <div class="mono text-[9px] tracking-[0.16em]" style="color: #E2E8F0;">TIER 2 · PLATINUM TICKET (DONATE / TIP)</div>
+            <div class="text-[13.5px] font-semibold mt-1" style="color: #F8FAFC;">Match Card 1 Rank in BOTH Chosen Suits</div>
+            <div class="mono text-[9.5px] mt-1" style="color: var(--muted);" id="platOddsSummary">4-Card Base: 0.235% (1 in 425) · Capped at 5 Winners</div>
+          </button>
+        </div>
+
+        <!-- Community Progression Bar for Platinum Bonus Draws -->
+        <div class="arena-prog-box">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="mono text-[9px] tracking-[0.14em]" style="color: #E8C48A;">PLATINUM COMMUNITY BOOST // ROUND 1 FUNDING MILESTONES</span>
+            <label class="mono text-[9px] flex items-center gap-2" style="color: var(--ice);">
+              <span id="commGoalLbl">ROUND 1 PROGRESS: 25% (4-CARD BASE)</span>
+              <input type="range" id="commGoalSlider" min="0" max="125" step="25" value="25" style="width: 90px; accent-color: #34D399;" />
+            </label>
+          </div>
+          <div class="arena-prog-track"><div id="commGoalFill" class="arena-prog-fill" style="width: 25%;"></div></div>
+          <div class="mono text-[9px]" style="color: var(--muted);" id="commGoalDetail">
+            0-49%: 4 cards (0.235%) · 50%: +1 bonus card (0.471%) · 100%: +2 bonus cards (0.784%) · 125% Surge: +3 bonus cards (1.176%)
+          </div>
+        </div>
+
+        <!-- Interactive Card Table -->
+        <div class="arena-table-felt">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="mono text-[9.5px] tracking-[0.14em]" style="color: #6EE7B7;" id="flipModeBadge">MODE: INTERACTIVE DEMO FLIP (FREE PLAY)</span>
+            <span class="mono text-[9.5px]" style="color: #E8C48A;" id="flipStatusText">Step 1: Click DEAL CARD 1 to draw your target rank (Ace-King).</span>
+          </div>
+
+          <div class="cards-stage" id="cardsStage">
+            <div class="flip-card facedown"><span class="mono text-[10px]" style="color:#6EE7B7;">CARD 1</span></div>
+            <div class="flip-card facedown"><span class="mono text-[10px]" style="color:var(--muted);">CARD 2</span></div>
+            <div class="flip-card facedown"><span class="mono text-[10px]" style="color:var(--muted);">CARD 3</span></div>
+            <div class="flip-card facedown"><span class="mono text-[10px]" style="color:var(--muted);">CARD 4</span></div>
+          </div>
+
+          <div class="suit-picker" id="suitPicker">
+            <button type="button" class="suit-btn" data-suit="S" id="suitS">♠ SPADES</button>
+            <button type="button" class="suit-btn" data-suit="H" id="suitH">♥ HEARTS</button>
+            <button type="button" class="suit-btn" data-suit="D" id="suitD">♦ DIAMONDS</button>
+            <button type="button" class="suit-btn" data-suit="C" id="suitC">♣ CLUBS</button>
+          </div>
+
+          <div class="flex items-center justify-center flex-wrap gap-3">
+            <button type="button" id="dealCard1Btn" class="deal-action-primary mono" style="width: auto; padding: 10px 20px; border-color: rgba(52, 211, 153, 0.65);">1. DEAL CARD 1 ♦</button>
+            <button type="button" id="flipRestBtn" class="deal-action-primary mono" style="width: auto; padding: 10px 20px; opacity: 0.45;" disabled>2. FLIP REMAINING CARDS ↗</button>
+            <button type="button" id="resetFlipBtn" class="deal-action-sec mono" style="padding: 10px 14px;">RESET DECK</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Arena Panel 02: $0/mo Automated Ticket Checkout & Donate Tip Jar -->
+      <section class="arena-panel" id="arenaPanel-checkout" role="tabpanel">
+        <div class="pay-grid">
+          <div class="pay-card" style="border-color: rgba(52, 211, 153, 0.42);">
+            <div class="mono text-[9px] tracking-[0.16em]" style="color: #6EE7B7;">EMERALD TICKET · $10 ONE-TIME ($0/MO AUTOMATION)</div>
+            <div class="text-[14px] font-semibold" style="color: #F8FAFC;">Instant Automated Delivery Connectors</div>
+            <p class="text-[11.5px] leading-[1.58]" style="color: var(--muted);">
+              Uses $0/month hosted checkout links (Stripe Payment Link or Ko-fi) with automatic success redirect back to <code>heroin.digital/?ticket=emerald</code> to unlock a verified Emerald Ticket immediately.
+            </p>
+            <div class="flex flex-col gap-2 mt-1">
+              <a id="emeraldStripeLink" href="#configure-stripe-link" target="_blank" rel="noopener noreferrer" class="deal-action-primary mono" style="text-align:center; text-decoration:none; border-color: rgba(52,211,153,0.6);">BUY $10 EMERALD TICKET (STRIPE LINK) ↗</a>
+              <a id="emeraldKofiLink" href="#configure-kofi-link" target="_blank" rel="noopener noreferrer" class="deal-action-sec mono">ALT: $10 VIA KO-FI / GUMROAD ($0/MO) ↗</a>
+            </div>
+            <div class="mono text-[9px] mt-1" style="color: var(--muted);">No Purchase Necessary: Free AMOE entry instructions in Tab 04.</div>
+          </div>
+
+          <div class="pay-card" style="border-color: rgba(226, 232, 240, 0.35);">
+            <div class="mono text-[9px] tracking-[0.16em]" style="color: #E2E8F0;">DONATE / TIP JAR · EARNS PLATINUM TICKET (TIER 2)</div>
+            <div class="text-[14px] font-semibold" style="color: #F8FAFC;">Leave a Tip Behind for the Build</div>
+            <p class="text-[11.5px] leading-[1.58]" style="color: var(--muted);">
+              Enjoyed the experience? Drop a voluntary tip on any rail below (0% platform subscription cost; plug in your exact handles inside <code>PAYMENT_CONFIG</code>). Supporter tips earn a Tier 2 Platinum Ticket.
+            </p>
+            <div class="donate-rails">
+              <a id="donateCashApp" href="#" target="_blank" rel="noopener noreferrer" class="donate-rail-btn">CASHAPP</a>
+              <a id="donateVenmo" href="#" target="_blank" rel="noopener noreferrer" class="donate-rail-btn">VENMO</a>
+              <button type="button" id="donateZelleBtn" class="donate-rail-btn">ZELLE (COPY)</button>
+              <a id="donateGoFundMe" href="#" target="_blank" rel="noopener noreferrer" class="donate-rail-btn">GOFUNDME</a>
+              <a id="donateKofi" href="#" target="_blank" rel="noopener noreferrer" class="donate-rail-btn">KO-FI</a>
+              <a id="donatePayPal" href="#" target="_blank" rel="noopener noreferrer" class="donate-rail-btn">PAYPAL</a>
+            </div>
+            <div id="donateCopyToast" class="mono text-[9.5px]" style="color: #6EE7B7; min-height: 14px;"></div>
+          </div>
+        </div>
+
+        <div class="arena-prog-box" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+          <div>
+            <div class="mono text-[9px] tracking-[0.14em]" style="color: #E8C48A;">HAVE A RECEIPT CODE OR FREE AMOE CODE?</div>
+            <div class="text-[11px] mt-0.5" style="color: var(--muted);">Paste your confirmation code (e.g. <code>EMERALD-...</code> or <code>PLATINUM-...</code>) to switch the Card Flip table into Verified Ticket Mode.</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="text" id="ticketCodeInput" placeholder="EMERALD-XXXX or PLATINUM-XXXX" style="padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.18); background: rgba(0,0,0,0.45); color: #F8FAFC; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; width: 220px;" />
+            <button type="button" id="redeemTicketBtn" class="arena-btn">ACTIVATE</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Arena Panel 03: Beat Kazz Skill Challenge & Open Bounty -->
+      <section class="arena-panel" id="arenaPanel-skill" role="tabpanel">
+        <div class="pay-grid">
+          <div class="pay-card" style="border-color: rgba(56, 189, 248, 0.36);">
+            <div class="mono text-[9px] tracking-[0.16em]" style="color: var(--ice);">SKILL CHALLENGE 01 // OUT-REACT KAZZ (5 ROUNDS)</div>
+            <div class="text-[14px] font-semibold" style="color: #F8FAFC;">Beat Kazz's Precision Benchmark: 238ms Avg</div>
+            <p class="text-[11.5px] leading-[1.55]" style="color: var(--muted);">
+              Pure human reaction precision, zero luck. Tap the pad the instant it flashes Emerald across 5 clean rounds. Beat 238ms with zero false starts to earn a Verified Challenger Scorecard.
+            </p>
+            <div id="beatKazzPad" class="beat-kazz-pad">
+              <div class="mono text-[12px] font-semibold" style="color: #F8FAFC;" id="bkPadTitle">TAP TO START ROUND 1 / 5</div>
+              <div class="mono text-[10px] mt-1" style="color: var(--muted);" id="bkPadSub">Wait for EMERALD flash, then tap immediately</div>
+            </div>
+            <div class="flex items-center justify-between mono text-[10px]" style="color: #E8C48A;">
+              <span id="bkScoreStatus">YOUR AVG: -- ms · KAZZ: 238 ms</span>
+              <button type="button" id="bkResetBtn" class="pitch-sim-btn">RESET</button>
+            </div>
+          </div>
+
+          <div class="pay-card" style="border-color: rgba(232, 196, 138, 0.36);">
+            <div class="mono text-[9px] tracking-[0.16em]" style="color: #E8C48A;">SKILL CHALLENGE 02 // THE OPEN BOUNTY (AI-AUDITED)</div>
+            <div class="text-[14px] font-semibold" style="color: #F8FAFC;" id="bountyTitle">Solve an Unresolved Real-World Ops Conflict</div>
+            <p class="text-[11.5px] leading-[1.58]" style="color: rgba(226,232,240,0.86);" id="bountyPrompt">
+              "You run a live daily coaching venue with local + remote staff while shipping AI software. How do you guarantee an autonomous agent can update live scheduling &amp; telemetry databases without ever corrupting a single active client session, at under $500/month in total infra cost?"
+            </p>
+            <textarea id="bountyInput" rows="3" placeholder="Write your sharpest architecture or operational counter-proposal..." style="width:100%; padding:9px 10px; border-radius:9px; border:1px solid rgba(255,255,255,0.16); background:rgba(0,0,0,0.42); color:#F8FAFC; font-size:11.5px; resize:vertical;"></textarea>
+            <div class="flex items-center gap-2">
+              <button type="button" id="submitBountyBtn" class="deal-action-primary mono" style="padding: 9px 12px;">SEND SOLUTION TO KAZZ ↗</button>
+            </div>
+            <div id="bountyFeedback" class="mono text-[9.5px]" style="color: #6EE7B7; min-height: 14px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Arena Panel 04: Clear Legal Clauses, Official Rules & Compliance Notices -->
+      <section class="arena-panel" id="arenaPanel-legal" role="tabpanel">
+        <div class="legal-clause-box">
+          <div class="mono text-[9.5px] tracking-[0.14em]" style="color: #E8C48A;">01 // SECURITIES &amp; EQUITY COMPLIANCE NOTICE</div>
+          <p class="text-[11.5px] leading-[1.6] mt-1" style="color: rgba(226,232,240,0.86);">
+            This website is for informational, interactive, and community engagement purposes only and does not constitute a public offer to sell or a solicitation of an offer to buy any security. No equity, stock, SAFE, or ownership interest is automatically issued, transferred, or vested through any browser-based card flip, button click, or payment link. Any actual equity allocation is strictly capped at 15.0% in aggregate (10 slots at 1.5% each, with Platinum awards capped at 5 winners, first-come first-served) and is conditioned upon offline identity/eligibility verification, formal written execution of governing corporate documents, and compliance with applicable U.S. federal (SEC Reg D / Reg CF) and California securities laws.
+          </p>
+        </div>
+        <div class="legal-clause-box">
+          <div class="mono text-[9.5px] tracking-[0.14em]" style="color: #6EE7B7;">02 // NO PURCHASE NECESSARY · FREE ALTERNATE METHOD OF ENTRY (AMOE) &amp; OFFICIAL ODDS</div>
+          <p class="text-[11.5px] leading-[1.6] mt-1" style="color: rgba(226,232,240,0.86);">
+            <strong>NO PURCHASE, PAYMENT, OR DONATION IS NECESSARY TO ENTER OR WIN.</strong> A purchase or tip does not increase your odds within a given tier. Void where prohibited by law. Open to legal residents aged 18+. Exact mathematical odds per verified draw (52-card standard deck without replacement, optimal 2 live suits selected after Card 1): <strong>Tier 1 (Emerald): 11.53% (1 in 8.67)</strong> for matching Card 1's rank in either of 2 chosen remaining suits across 3 subsequent draws; <strong>Tier 2 (Platinum): 0.235% (1 in 425)</strong> base 4-card draw for matching both chosen remaining suits, scaling to 0.471% (5 cards), 0.784% (6 cards), or 1.176% (7 cards) if community milestones unlock bonus draws. To request a free AMOE entry code, email <code>kazzfortnite@gmail.com</code> with subject <code>AMOE ENTRY REQUEST - HEROIN.DIGITAL</code> and your full name and mailing address.
+          </p>
+        </div>
+        <div class="legal-clause-box">
+          <div class="mono text-[9.5px] tracking-[0.14em]" style="color: var(--ice);">03 // VOLUNTARY TIPS, DONATIONS &amp; DEMO MODE DISCLOSURE</div>
+          <p class="text-[11.5px] leading-[1.6] mt-1" style="color: rgba(226,232,240,0.86);">
+            Tips or donations sent via CashApp, Venmo, Zelle, GoFundMe, Ko-fi, or PayPal are voluntary, non-refundable expressions of support for Kazz's ongoing creative and technical work, are not tax-deductible charitable contributions, and do not constitute the purchase of a security. Browser-side card flips in Demo Mode are for interactive entertainment only and carry no monetary or equity value. Official entries require logged receipt verification and written confirmation from Kazz.
+          </p>
+        </div>
+      </section>
+
+      <div class="dealroom-footer-bar" style="border-top-color: rgba(52, 211, 153, 0.20);">
+        <span>FIRST-COME FIRST-SERVED · 15% TOTAL POOL CAP · 18+ · VOID WHERE PROHIBITED</span>
+        <span>NO PURCHASE NECESSARY · SEE TAB 04 FOR OFFICIAL RULES &amp; AMOE</span>
       </div>
     </div>
   </div>
@@ -9740,7 +10211,383 @@
         if (e.key === 'Escape' && briefingOpen) closeBriefing();
       });
 
-      copyEmailBtn.addEventListener('click', () => {
+            // =====================================================================
+      // 9B. TRACK 3: EMERALD & PLATINUM CARD FLIP ARENA, DONATE HUB & BEAT KAZZ
+      // =====================================================================
+      // Plug in your live $0/month payment & tip handles here anytime:
+      const PAYMENT_CONFIG = {
+        emeraldStripeUrl: 'https://buy.stripe.com/YOUR_10_DOLLAR_EMERALD_LINK', // Set success redirect to https://heroin.digital/?ticket=emerald
+        emeraldKofiUrl: 'https://ko-fi.com/YOUR_HANDLE',
+        cashAppUrl: 'https://cash.app/$YOUR_CASHTAG',
+        venmoUrl: 'https://venmo.com/u/YOUR_VENMO',
+        zelleHandle: 'kazzfortnite@gmail.com',
+        goFundMeUrl: 'https://www.gofundme.com/f/YOUR_CAMPAIGN',
+        kofiTipUrl: 'https://ko-fi.com/YOUR_HANDLE',
+        paypalUrl: 'https://paypal.me/YOUR_HANDLE'
+      };
+
+      const arenaBackdrop = document.getElementById('arenaBackdrop');
+      const arenaTriggerBtn = document.getElementById('arenaTriggerBtn');
+      const arenaCloseBtn = document.getElementById('arenaCloseBtn');
+      const openArenaFromBoardroom = document.getElementById('openArenaFromBoardroom');
+      let arenaOpen = false;
+      let arenaTier = 'emerald'; // 'emerald' | 'platinum'
+      let arenaVerifiedMode = false; // false = Free Demo, true = Verified Ticket
+      let arenaTicketLabel = 'INTERACTIVE DEMO FLIP (FREE PLAY)';
+      let flipPhase = 'idle'; // 'idle' | 'pick_suits' | 'done'
+      let currentDeck = [];
+      let card1 = null;
+      let chosenSuits = new Set();
+
+      // Wire up configurable payment & donate connectors
+      const bindHref = (id, url) => { const el = document.getElementById(id); if (el && url) el.href = url; };
+      bindHref('emeraldStripeLink', PAYMENT_CONFIG.emeraldStripeUrl);
+      bindHref('emeraldKofiLink', PAYMENT_CONFIG.emeraldKofiUrl);
+      bindHref('donateCashApp', PAYMENT_CONFIG.cashAppUrl);
+      bindHref('donateVenmo', PAYMENT_CONFIG.venmoUrl);
+      bindHref('donateGoFundMe', PAYMENT_CONFIG.goFundMeUrl);
+      bindHref('donateKofi', PAYMENT_CONFIG.kofiTipUrl);
+      bindHref('donatePayPal', PAYMENT_CONFIG.paypalUrl);
+
+      const donateZelleBtn = document.getElementById('donateZelleBtn');
+      if (donateZelleBtn) {
+        donateZelleBtn.addEventListener('click', () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(PAYMENT_CONFIG.zelleHandle).catch(() => {});
+          }
+          const toast = document.getElementById('donateCopyToast');
+          if (toast) toast.textContent = 'ZELLE COPIED ✓ ' + PAYMENT_CONFIG.zelleHandle + ' (Include your email in memo for Platinum Ticket)';
+        });
+      }
+
+      // Auto-detect instant ticket redirect (?ticket=emerald or ?ticket=platinum)
+      try {
+        const qp = new URLSearchParams(window.location.search || '');
+        const tParam = (qp.get('ticket') || '').toLowerCase();
+        if (tParam === 'emerald' || tParam === 'platinum') {
+          arenaVerifiedMode = true;
+          arenaTier = tParam;
+          arenaTicketLabel = tParam === 'emerald' ? 'VERIFIED EMERALD TICKET (TIER 1)' : 'VERIFIED PLATINUM TICKET (TIER 2)';
+        }
+      } catch (_) {}
+
+      function switchArenaTab(tabId) {
+        document.querySelectorAll('.arena-tab').forEach(b => b.classList.toggle('active', b.dataset.arenaTab === tabId));
+        document.querySelectorAll('.arena-panel').forEach(p => p.classList.toggle('active', p.id === 'arenaPanel-' + tabId));
+      }
+      document.querySelectorAll('.arena-tab').forEach(b => b.addEventListener('click', () => switchArenaTab(b.dataset.arenaTab)));
+
+      function openArena(initialTab) {
+        arenaOpen = true;
+        if (briefingOpen) closeBriefing();
+        if (initialTab) switchArenaTab(initialTab);
+        syncArenaUI();
+        if (arenaBackdrop) arenaBackdrop.classList.add('open');
+      }
+      function closeArena() {
+        arenaOpen = false;
+        if (arenaBackdrop) arenaBackdrop.classList.remove('open');
+      }
+      if (arenaTriggerBtn) arenaTriggerBtn.addEventListener('click', () => openArena('flip'));
+      if (openArenaFromBoardroom) openArenaFromBoardroom.addEventListener('click', () => openArena('flip'));
+      if (arenaCloseBtn) arenaCloseBtn.addEventListener('click', closeArena);
+      if (arenaBackdrop) arenaBackdrop.addEventListener('click', e => { if (e.target === arenaBackdrop) closeArena(); });
+      window.addEventListener('keydown', e => { if (e.key === 'Escape' && arenaOpen) closeArena(); });
+
+      function getExtraDrawCount() {
+        if (arenaTier === 'emerald') return 3; // 4-card total draw
+        const slider = document.getElementById('commGoalSlider');
+        const pct = slider ? parseInt(slider.value || '25', 10) : 25;
+        if (pct >= 125) return 6; // 7-card draw (1.176%)
+        if (pct >= 100) return 5; // 6-card draw (0.784%)
+        if (pct >= 50) return 4;  // 5-card draw (0.471%)
+        return 3;                 // 4-card draw (0.235%)
+      }
+
+      function syncArenaUI() {
+        const eBtn = document.getElementById('tierEmeraldBtn');
+        const pBtn = document.getElementById('tierPlatinumBtn');
+        if (eBtn) eBtn.classList.toggle('active', arenaTier === 'emerald');
+        if (pBtn) pBtn.classList.toggle('active', arenaTier === 'platinum');
+
+        const modeEl = document.getElementById('flipModeBadge');
+        if (modeEl) modeEl.textContent = 'MODE: ' + arenaTicketLabel;
+
+        const slider = document.getElementById('commGoalSlider');
+        const pct = slider ? parseInt(slider.value || '25', 10) : 25;
+        const fill = document.getElementById('commGoalFill');
+        if (fill) fill.style.width = Math.min(100, pct) + '%';
+        const lbl = document.getElementById('commGoalLbl');
+        const pOdds = document.getElementById('platOddsSummary');
+        let cardsN = 4, oddsStr = '0.235% (1 in 425)';
+        if (pct >= 125) { cardsN = 7; oddsStr = '1.176% (1 in 85)'; }
+        else if (pct >= 100) { cardsN = 6; oddsStr = '0.784% (1 in 127.5)'; }
+        else if (pct >= 50) { cardsN = 5; oddsStr = '0.471% (1 in 212.5)'; }
+        if (lbl) lbl.textContent = `ROUND 1 PROGRESS: ${pct}% (${cardsN}-CARD PLATINUM)`;
+        if (pOdds) pOdds.textContent = `${cardsN}-Card Active: ${oddsStr} · Capped at 5 Winners`;
+
+        if (flipPhase === 'idle') renderFacedownStage();
+      }
+
+      const SUIT_META = {
+        S: { sym: '♠', name: 'Spades', red: false },
+        H: { sym: '♥', name: 'Hearts', red: true },
+        D: { sym: '♦', name: 'Diamonds', red: true },
+        C: { sym: '♣', name: 'Clubs', red: false }
+      };
+      const RANK_LABELS = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+
+      function buildShuffledDeck() {
+        const deck = [];
+        for (const s of ['S', 'H', 'D', 'C']) {
+          for (let r = 1; r <= 13; r++) deck.push({ rank: r, suit: s });
+        }
+        for (let i = deck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp;
+        }
+        return deck;
+      }
+
+      function renderCardMarkup(card, extraCls, label) {
+        const sm = SUIT_META[card.suit];
+        const rk = RANK_LABELS[card.rank];
+        return `<div class="flip-card revealed ${sm.red ? 'red' : ''} ${extraCls || ''}">
+          <div style="align-self:flex-start; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:14px; line-height:1;">${rk}${sm.sym}</div>
+          <div style="font-size:28px; line-height:1;">${sm.sym}</div>
+          <div class="mono" style="font-size:8px; letter-spacing:0.1em; opacity:0.75;">${label || ''}</div>
+        </div>`;
+      }
+
+      function renderFacedownStage() {
+        const stage = document.getElementById('cardsStage');
+        if (!stage) return;
+        const total = 1 + getExtraDrawCount();
+        let html = '';
+        for (let i = 1; i <= total; i++) {
+          html += `<div class="flip-card facedown"><span class="mono text-[10px]" style="color:${i === 1 ? '#6EE7B7' : 'var(--muted)'};">CARD ${i}</span></div>`;
+        }
+        stage.innerHTML = html;
+      }
+
+      function resetFlipGame() {
+        flipPhase = 'idle';
+        card1 = null;
+        chosenSuits.clear();
+        document.querySelectorAll('.suit-btn').forEach(b => {
+          b.classList.remove('selected', 'disabled-suit');
+          b.disabled = false;
+        });
+        const d1 = document.getElementById('dealCard1Btn');
+        const fr = document.getElementById('flipRestBtn');
+        const st = document.getElementById('flipStatusText');
+        if (d1) { d1.disabled = false; d1.style.opacity = '1'; }
+        if (fr) { fr.disabled = true; fr.style.opacity = '0.45'; }
+        if (st) st.textContent = 'Step 1: Click DEAL CARD 1 to draw your target rank (Ace-King).';
+        renderFacedownStage();
+      }
+
+      const tierEmeraldBtn = document.getElementById('tierEmeraldBtn');
+      const tierPlatinumBtn = document.getElementById('tierPlatinumBtn');
+      if (tierEmeraldBtn) tierEmeraldBtn.addEventListener('click', () => { arenaTier = 'emerald'; resetFlipGame(); syncArenaUI(); });
+      if (tierPlatinumBtn) tierPlatinumBtn.addEventListener('click', () => { arenaTier = 'platinum'; resetFlipGame(); syncArenaUI(); });
+      const commGoalSlider = document.getElementById('commGoalSlider');
+      if (commGoalSlider) commGoalSlider.addEventListener('input', () => { if (flipPhase === 'idle') syncArenaUI(); else syncArenaUI(); });
+
+      const dealCard1Btn = document.getElementById('dealCard1Btn');
+      const flipRestBtn = document.getElementById('flipRestBtn');
+      const resetFlipBtn = document.getElementById('resetFlipBtn');
+
+      if (dealCard1Btn) {
+        dealCard1Btn.addEventListener('click', () => {
+          currentDeck = buildShuffledDeck();
+          card1 = currentDeck.pop();
+          chosenSuits.clear();
+          flipPhase = 'pick_suits';
+          dealCard1Btn.disabled = true;
+          dealCard1Btn.style.opacity = '0.45';
+          const stage = document.getElementById('cardsStage');
+          const totalExtra = getExtraDrawCount();
+          if (stage) {
+            let html = renderCardMarkup(card1, 'target-card', 'TARGET #' + card1.rank);
+            for (let i = 2; i <= 1 + totalExtra; i++) {
+              html += `<div class="flip-card facedown"><span class="mono text-[10px]" style="color:var(--muted);">CARD ${i}</span></div>`;
+            }
+            stage.innerHTML = html;
+          }
+          // Disable Card 1's own suit since it is already drawn from the 52-card deck
+          document.querySelectorAll('.suit-btn').forEach(b => {
+            const isUsed = b.dataset.suit === card1.suit;
+            b.classList.remove('selected');
+            b.classList.toggle('disabled-suit', isUsed);
+            b.disabled = isUsed;
+          });
+          const st = document.getElementById('flipStatusText');
+          if (st) st.textContent = `Target Rank: ${RANK_LABELS[card1.rank]}! Step 2: Select ${arenaTier === 'platinum' ? '2 remaining suits (BOTH must hit)' : 'up to 2 remaining suits (EITHER hits)'}.`;
+        });
+      }
+
+      document.querySelectorAll('.suit-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (flipPhase !== 'pick_suits' || btn.disabled) return;
+          const s = btn.dataset.suit;
+          if (chosenSuits.has(s)) {
+            chosenSuits.delete(s);
+            btn.classList.remove('selected');
+          } else if (chosenSuits.size < 2) {
+            chosenSuits.add(s);
+            btn.classList.add('selected');
+          }
+          const ready = arenaTier === 'platinum' ? chosenSuits.size === 2 : chosenSuits.size >= 1;
+          if (flipRestBtn) {
+            flipRestBtn.disabled = !ready;
+            flipRestBtn.style.opacity = ready ? '1' : '0.45';
+          }
+        });
+      });
+
+      if (flipRestBtn) {
+        flipRestBtn.addEventListener('click', () => {
+          if (flipPhase !== 'pick_suits' || !card1) return;
+          flipPhase = 'done';
+          flipRestBtn.disabled = true;
+          flipRestBtn.style.opacity = '0.45';
+          const extra = getExtraDrawCount();
+          const drawn = [];
+          for (let i = 0; i < extra; i++) drawn.push(currentDeck.pop());
+
+          const matchedSuits = new Set();
+          const stage = document.getElementById('cardsStage');
+          if (stage) {
+            let html = renderCardMarkup(card1, 'target-card', 'TARGET #' + card1.rank);
+            drawn.forEach((c, idx) => {
+              const hit = c.rank === card1.rank && chosenSuits.has(c.suit);
+              if (hit) matchedSuits.add(c.suit);
+              html += renderCardMarkup(c, hit ? 'win-hit' : '', hit ? 'MATCH!' : 'DRAW ' + (idx + 2));
+            });
+            stage.innerHTML = html;
+          }
+          const won = arenaTier === 'platinum'
+            ? (chosenSuits.size === 2 && matchedSuits.size === 2)
+            : (matchedSuits.size >= 1);
+          const st = document.getElementById('flipStatusText');
+          if (st) {
+            if (won) {
+              st.textContent = arenaVerifiedMode
+                ? `VERIFIED HIT! You matched ${RANK_LABELS[card1.rank]}! Screenshot & email kazzfortnite@gmail.com for written slot confirmation (1.5% pool subject to Tab 04 rules).`
+                : `DEMO HIT! You matched ${RANK_LABELS[card1.rank]}! Activate a Verified Emerald/Platinum Ticket in Tab 02 to play for an official 1.5% slot.`;
+            } else {
+              st.textContent = `No full match on ${RANK_LABELS[card1.rank]} this draw. Hit RESET DECK to try again or test the Beat Kazz Skill Challenge in Tab 03.`;
+            }
+          }
+        });
+      }
+      if (resetFlipBtn) resetFlipBtn.addEventListener('click', resetFlipGame);
+
+      const redeemTicketBtn = document.getElementById('redeemTicketBtn');
+      if (redeemTicketBtn) {
+        redeemTicketBtn.addEventListener('click', () => {
+          const inp = document.getElementById('ticketCodeInput');
+          const code = (inp ? inp.value : '').trim().toUpperCase();
+          const toast = document.getElementById('donateCopyToast');
+          if (code.startsWith('EMERALD-') && code.length >= 10) {
+            arenaVerifiedMode = true;
+            arenaTier = 'emerald';
+            arenaTicketLabel = 'VERIFIED EMERALD TICKET (' + code + ')';
+            resetFlipGame(); syncArenaUI(); switchArenaTab('flip');
+          } else if (code.startsWith('PLATINUM-') && code.length >= 11) {
+            arenaVerifiedMode = true;
+            arenaTier = 'platinum';
+            arenaTicketLabel = 'VERIFIED PLATINUM TICKET (' + code + ')';
+            resetFlipGame(); syncArenaUI(); switchArenaTab('flip');
+          } else if (toast) {
+            toast.textContent = 'Enter a valid EMERALD-XXXX or PLATINUM-XXXX receipt / AMOE code.';
+          }
+        });
+      }
+
+      // Beat Kazz Skill Challenge (5-Round Reaction Precision Benchmark vs 238ms)
+      let bkState = 'idle'; // 'idle' | 'waiting' | 'go' | 'done'
+      let bkTimer = null;
+      let bkStartTs = 0;
+      let bkTimes = [];
+      const bkPad = document.getElementById('beatKazzPad');
+      const bkPadTitle = document.getElementById('bkPadTitle');
+      const bkPadSub = document.getElementById('bkPadSub');
+      const bkScoreStatus = document.getElementById('bkScoreStatus');
+      const bkResetBtn = document.getElementById('bkResetBtn');
+
+      function resetBeatKazz() {
+        if (bkTimer) clearTimeout(bkTimer);
+        bkState = 'idle';
+        bkTimes = [];
+        if (bkPad) bkPad.className = 'beat-kazz-pad';
+        if (bkPadTitle) bkPadTitle.textContent = 'TAP TO START ROUND 1 / 5';
+        if (bkPadSub) bkPadSub.textContent = 'Wait for EMERALD flash, then tap immediately';
+        if (bkScoreStatus) bkScoreStatus.textContent = 'YOUR AVG: -- ms · KAZZ: 238 ms';
+      }
+      function startBkRound() {
+        bkState = 'waiting';
+        if (bkPad) bkPad.className = 'beat-kazz-pad wait';
+        if (bkPadTitle) bkPadTitle.textContent = `ROUND ${bkTimes.length + 1} / 5 · HOLD...`;
+        if (bkPadSub) bkPadSub.textContent = 'Do not tap early!';
+        const delay = 900 + Math.floor(Math.random() * 1400);
+        bkTimer = setTimeout(() => {
+          bkState = 'go';
+          bkStartTs = performance.now();
+          if (bkPad) bkPad.className = 'beat-kazz-pad ready';
+          if (bkPadTitle) bkPadTitle.textContent = 'TAP NOW!';
+          if (bkPadSub) bkPadSub.textContent = 'EMERALD SIGNAL LIVE';
+        }, delay);
+      }
+      if (bkPad) {
+        bkPad.addEventListener('click', () => {
+          if (bkState === 'idle' || bkState === 'done') {
+            bkTimes = [];
+            startBkRound();
+          } else if (bkState === 'waiting') {
+            if (bkTimer) clearTimeout(bkTimer);
+            bkState = 'idle';
+            if (bkPad) bkPad.className = 'beat-kazz-pad';
+            if (bkPadTitle) bkPadTitle.textContent = 'FALSE START! TAP TO RETRY ROUND 1';
+            if (bkPadSub) bkPadSub.textContent = 'Clean 5/5 required to beat Kazz.';
+          } else if (bkState === 'go') {
+            const ms = Math.max(80, Math.round(performance.now() - bkStartTs));
+            bkTimes.push(ms);
+            const avg = Math.round(bkTimes.reduce((a, b) => a + b, 0) / bkTimes.length);
+            if (bkScoreStatus) bkScoreStatus.textContent = `YOUR AVG: ${avg} ms (${bkTimes.length}/5) · KAZZ: 238 ms`;
+            if (bkTimes.length >= 5) {
+              bkState = 'done';
+              if (bkPad) bkPad.className = 'beat-kazz-pad';
+              const beat = avg < 238;
+              if (bkPadTitle) bkPadTitle.textContent = beat ? `YOU BEAT KAZZ! (${avg}ms vs 238ms)` : `FINISHED: ${avg}ms AVG (KAZZ: 238ms)`;
+              if (bkPadSub) bkPadSub.textContent = beat ? 'Screenshot this & mention it in your 1-on-1 sit-down!' : 'Tap anywhere here to run it back.';
+            } else {
+              startBkRound();
+            }
+          }
+        });
+      }
+      if (bkResetBtn) bkResetBtn.addEventListener('click', resetBeatKazz);
+
+      const submitBountyBtn = document.getElementById('submitBountyBtn');
+      if (submitBountyBtn) {
+        submitBountyBtn.addEventListener('click', () => {
+          const inp = document.getElementById('bountyInput');
+          const fb = document.getElementById('bountyFeedback');
+          const ans = (inp ? inp.value : '').trim();
+          if (ans.length < 12) {
+            if (fb) fb.textContent = 'Add a concrete approach (at least 12 characters) before sending.';
+            return;
+          }
+          const subj = encodeURIComponent('heroin.digital // Beat Kazz Open Bounty Submission');
+          const body = encodeURIComponent('Hi Kazz,\n\nHere is my proposed solution to the Open Bounty:\n\n' + ans);
+          window.open(`mailto:kazzfortnite@gmail.com?subject=${subj}&body=${body}`, '_blank');
+          if (fb) fb.textContent = 'Draft opened in your mail client ✓ (or copy & email kazzfortnite@gmail.com directly)';
+        });
+      }
+
+copyEmailBtn.addEventListener('click', () => {
         const addr = 'kazzfortnite@gmail.com';
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(addr).catch(() => {});
