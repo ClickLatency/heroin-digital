@@ -157,8 +157,8 @@
       z-index: 3;
       pointer-events: none;
       background:
-        radial-gradient(ellipse at 50% 34%, rgba(2, 4, 9, 0) 35%, rgba(2, 4, 9, 0.42) 100%),
-        linear-gradient(180deg, rgba(2, 4, 9, 0.38) 0%, rgba(2, 4, 9, 0) 16%, rgba(2, 4, 9, 0.05) 56%, rgba(2, 4, 9, 0.89) 81%, rgba(2, 4, 9, 0.97) 100%);
+        radial-gradient(ellipse at 50% 30%, rgba(2, 4, 9, 0) 32%, rgba(2, 4, 9, 0.48) 100%),
+        linear-gradient(180deg, rgba(2, 4, 9, 0.46) 0%, rgba(2, 4, 9, 0) 15%, rgba(2, 4, 9, 0.08) 46%, rgba(2, 4, 9, 0.84) 68%, rgba(2, 4, 9, 0.95) 84%, rgba(2, 4, 9, 0.99) 100%);
     }
 
     #apertureTransition {
@@ -416,20 +416,743 @@
     }
 
     @media (max-width: 860px) {
-      .offshoot-grid { grid-template-columns: 1fr; gap: 7px; }
-      .offshoot-card:nth-child(3) { display: none; }
+      .offshoot-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 10px;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .offshoot-card {
+        flex: 0 0 82vw;
+        scroll-snap-align: start;
+      }
+      .offshoot-card:nth-child(3) { display: flex; }
       .plane-scale { display: none; }
       .spatial-pin { display: none; }
-      .story-stage { margin-left: 20px; width: calc(100vw - 56px); }
-      .vol-slider { width: 62px; }
+      .pace-rail { right: 6px; opacity: 0.68; transform: translateY(-50%) scale(0.86); }
+      .story-stage { margin-left: 14px; width: calc(100vw - 44px); }
+      .vol-slider { width: 58px; }
+      .about-trigger span.about-lbl-long { display: none; }
+      .example-popup {
+        right: 12px;
+        bottom: auto;
+        top: 98px;
+        width: calc(100vw - 24px);
+        max-width: 310px;
+      }
+      .values-ticker-wrap { display: none; }
     }
+
+    /* About Me Trigger & Subtle Non-Conflicting Values Ticker */
+    .about-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 255, 198, 0.08);
+      border: 1px solid rgba(0, 255, 198, 0.36);
+      color: #5efce8;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .about-trigger:hover {
+      background: rgba(0, 255, 198, 0.16);
+      box-shadow: 0 0 18px rgba(0, 255, 198, 0.26);
+      transform: translateY(-1px);
+    }
+    .about-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #00ffc6;
+      box-shadow: 0 0 8px #00ffc6;
+      animation: dotPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 0.55; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+
+    .values-ticker-wrap {
+      pointer-events: auto;
+      cursor: pointer;
+      position: fixed;
+      top: clamp(58px, 7.6vh, 72px);
+      left: clamp(64px, 7vw, 96px);
+      right: clamp(72px, 10vw, 120px);
+      z-index: 9;
+      overflow: hidden;
+      height: 20px;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      opacity: 0.58;
+      transition: opacity 0.25s ease;
+    }
+    .values-ticker-wrap:hover { opacity: 0.96; }
+    .values-ticker {
+      display: inline-flex;
+      white-space: nowrap;
+      gap: 28px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      color: #5efce8;
+      animation: tickerMove 38s linear infinite;
+    }
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* See More Button Inside Offshoot Cards */
+    .offshoot-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 6px;
+      margin-top: 2px;
+    }
+    .offshoot-footer .offshoot-gate {
+      border-top: none;
+      padding-top: 0;
+    }
+    .see-more-btn {
+      pointer-events: auto;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(144, 224, 239, 0.10);
+      border: 1px solid rgba(144, 224, 239, 0.38);
+      color: var(--ice);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.2px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .see-more-btn:hover {
+      background: rgba(248, 196, 113, 0.18);
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    /* Contextual Animated Floating Reference Popup (Auto-Dissipates on Plane Switch) */
+    .example-popup {
+      position: fixed;
+      right: clamp(46px, 5vw, 72px);
+      bottom: clamp(190px, 26vh, 250px);
+      width: min(338px, 84vw);
+      z-index: 25;
+      background: rgba(5, 10, 20, 0.90);
+      border: 1px solid rgba(144, 224, 239, 0.40);
+      border-left: 3px solid var(--gold);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72), 0 0 28px rgba(144, 224, 239, 0.12);
+      opacity: 0;
+      transform: translateY(18px) scale(0.92);
+      pointer-events: none;
+      transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), filter 0.34s ease;
+    }
+    .example-popup.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .example-popup.dissipating {
+      opacity: 0;
+      transform: translateY(-20px) scale(0.88);
+      filter: blur(6px);
+      pointer-events: none;
+    }
+    .example-popup.expanded {
+      right: 50%;
+      bottom: 50%;
+      transform: translate(50%, 50%) scale(1);
+      width: min(680px, 92vw);
+      max-height: 86vh;
+      overflow-y: auto;
+      z-index: 45;
+    }
+    .ex-pop-media {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: zoom-in;
+      background: #02050c;
+      margin: 8px 0;
+      transition: max-height 0.25s ease;
+    }
+    .example-popup.expanded .ex-pop-media {
+      max-height: 62vh;
+      object-fit: contain;
+      cursor: zoom-out;
+    }
+    .ex-pop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ex-pop-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--fg);
+      border-radius: 999px;
+      width: 24px;
+      height: 24px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+    .ex-pop-close:hover { background: rgba(251, 113, 133, 0.28); border-color: var(--crimson); }
+    .ex-wireframe-box {
+      position: relative;
+      height: 170px;
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 8px 0;
+      background: radial-gradient(circle at 50% 42%, rgba(20, 62, 92, 0.36), #02050c 78%);
+      border: 1px solid rgba(94, 252, 232, 0.28);
+    }
+
+    /* About Me Neon-Cyan Modal Drawer (Uses All 3 Uploaded Screenshots) */
+    .about-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(1, 3, 8, 0.80);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .about-backdrop.open { opacity: 1; pointer-events: auto; }
+    .about-modal {
+      width: min(860px, 96vw);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #02060a;
+      border: 1px solid rgba(0, 255, 198, 0.42);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.88), 0 0 42px rgba(0, 255, 198, 0.14);
+      border-radius: 16px;
+      padding: 20px 22px;
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .about-backdrop.open .about-modal { transform: translateY(0) scale(1); }
+    .about-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 12px;
+    }
+    .about-tab {
+      background: rgba(0, 255, 198, 0.06);
+      border: 1px solid rgba(0, 255, 198, 0.28);
+      color: rgba(190, 255, 240, 0.78);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .about-tab.active {
+      background: rgba(0, 255, 198, 0.20);
+      border-color: #00ffc6;
+      color: #00ffc6;
+      box-shadow: 0 0 16px rgba(0, 255, 198, 0.22);
+    }
+    .about-shot-frame {
+      background: #000;
+      border: 1px solid rgba(0, 255, 198, 0.26);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+    }
+    .about-shot-frame img {
+      width: 100%;
+      max-height: 60vh;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    /* First-Visit Arrival Gate (Language + Volume Selection) */
+    .arrival-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: radial-gradient(circle at 50% 40%, rgba(16, 26, 48, 0.88) 0%, rgba(2, 4, 9, 0.96) 72%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.45s ease;
+    }
+    .arrival-gate.hidden { opacity: 0; pointer-events: none; }
+    .gate-card {
+      width: min(460px, 94vw);
+      background: rgba(5, 9, 18, 0.88);
+      border: 1px solid rgba(248, 196, 113, 0.36);
+      border-radius: 18px;
+      padding: 30px 26px;
+      text-align: center;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.85), 0 0 50px rgba(244, 162, 97, 0.10);
+    }
+    .gate-lang-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 16px 0 18px;
+    }
+    .gate-lang-btn {
+      padding: 12px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--fg);
+      cursor: pointer;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      transition: all 0.2s ease;
+    }
+    .gate-lang-btn.active {
+      border-color: var(--gold);
+      background: rgba(248, 196, 113, 0.16);
+      color: var(--gold);
+      box-shadow: 0 0 22px rgba(248, 196, 113, 0.22);
+    }
+    .gate-vol-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+    }
+    .gate-enter-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 196, 113, 0.8);
+      background: linear-gradient(90deg, rgba(244, 162, 97, 0.92), rgba(248, 196, 113, 0.92));
+      color: #05080f;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(244, 162, 97, 0.34);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .gate-enter-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(248, 196, 113, 0.48); }
+
+    /* One-Time ~5s Grand Reveal Reverse Civilization Flashback */
+    .grand-reveal {
+      position: fixed;
+      inset: 0;
+      z-index: 88;
+      background: rgba(2, 4, 9, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .grand-reveal.active { opacity: 1; pointer-events: auto; }
+    #revealCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.68;
+    }
+    .reveal-hud {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 20px;
+      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.95);
+    }
+    .reveal-num {
+      font-family: 'Shippori Mincho', 'Space Grotesk', serif;
+      font-size: clamp(64px, 14vw, 132px);
+      line-height: 0.95;
+      color: var(--gold);
+      letter-spacing: -0.03em;
+      margin: 8px 0;
+    }
+    .reveal-bar-track {
+      width: min(320px, 72vw);
+      height: 2px;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      margin: 18px auto 0;
+      overflow: hidden;
+    }
+    .reveal-bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--ice), var(--gold));
+      transform-origin: left center;
+      transform: scaleX(1);
+    }
+
+
+    /* === V4 PMV CINEMATIC EDIT & FOUNDING AGE LAYER === */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+      mix-blend-mode: screen;
+    }
+
+    .beat-pulse-frame {
+      position: fixed;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(ellipse at 50% 42%, rgba(248, 196, 113, 0) 48%, rgba(248, 196, 113, 0.24) 100%);
+      transition: opacity 0.06s linear;
+    }
+
+    .anamorphic-sweep {
+      position: fixed;
+      top: 34%;
+      left: -40%;
+      width: 180%;
+      height: 2px;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(90deg, transparent 0%, rgba(144, 224, 239, 0.0) 28%, rgba(248, 196, 113, 0.92) 50%, rgba(144, 224, 239, 0.0) 72%, transparent 100%);
+      box-shadow: 0 0 28px 6px rgba(248, 196, 113, 0.42), 0 0 70px 14px rgba(144, 224, 239, 0.22);
+      transform: translateX(-25%) scaleY(1);
+    }
+    .anamorphic-sweep.fire {
+      animation: anamSweep 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes anamSweep {
+      0% { opacity: 0; transform: translateX(-30%) scaleY(0.6); }
+      22% { opacity: 0.95; transform: translateX(0%) scaleY(1.8); }
+      100% { opacity: 0; transform: translateX(30%) scaleY(0.4); }
+    }
+
+    .pmv-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+      opacity: 0;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(255, 245, 220, 0.42) 0%, rgba(144, 224, 239, 0.14) 36%, rgba(2, 4, 9, 0.0) 72%),
+        repeating-conic-gradient(from 0deg at 50% 42%, rgba(248, 196, 113, 0.14) 0deg 1.1deg, transparent 1.1deg 9deg);
+      transition: opacity 0.18s ease-out;
+    }
+    .pmv-flash.hit { opacity: 1; transition: opacity 0.04s linear; }
+
+    /* Ultra-subtle Ghosted Founding Age Monument Typography in Sky */
+    .founding-watermark {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: clamp(92px, 14vh, 148px);
+      overflow: hidden;
+    }
+    .fw-huge {
+      font-family: 'Space Grotesk', 'Shippori Mincho', sans-serif;
+      font-size: clamp(34px, 8.8vw, 116px);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      line-height: 0.94;
+      text-transform: uppercase;
+      color: rgba(248, 196, 113, 0.048);
+      white-space: nowrap;
+      user-select: none;
+      transition: opacity 0.8s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+      text-shadow: 0 0 60px rgba(248, 196, 113, 0.08);
+    }
+    .fw-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(9px, 1.1vw, 12px);
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: rgba(144, 224, 239, 0.14);
+      margin-top: 8px;
+      white-space: nowrap;
+    }
+
+    /* Crisp Subtle PMV Quote Strip — Upper-Left/Center Quiet Horizon */
+    .pmv-quote-wrap {
+      position: fixed;
+      top: clamp(86px, 12.2vh, 116px);
+      left: clamp(56px, 6.2vw, 94px);
+      max-width: min(440px, 64vw);
+      z-index: 8;
+      pointer-events: none;
+      opacity: 0.86;
+      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .pmv-quote-wrap.swapping {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    .pmv-quote-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      color: rgba(248, 196, 113, 0.72);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 4px;
+    }
+    .pmv-quote-eyebrow::before {
+      content: '';
+      width: 14px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+    .pmv-quote-text {
+      font-family: 'Shippori Mincho', 'Space Grotesk', serif;
+      font-size: clamp(12.5px, 1.45vw, 16px);
+      line-height: 1.42;
+      color: rgba(247, 249, 253, 0.88);
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.92), 0 0 24px rgba(144, 224, 239, 0.16);
+      letter-spacing: 0.02em;
+    }
+    html[data-lang="en"] .pmv-quote-text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    .pmv-quote-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      color: rgba(144, 224, 239, 0.56);
+      margin-top: 3px;
+    }
+
+    /* Make left kanji plane rail interactive for loop/repeat jumps */
+    .plane-rail { pointer-events: auto; }
+    .plane-node {
+      cursor: pointer;
+      padding: 2px 6px 2px 0;
+      border-radius: 4px;
+    }
+    .plane-node:hover { opacity: 0.92; transform: translateX(5px); }
+
+    @media (max-width: 860px) {
+      .founding-watermark { padding-top: 94px; }
+      .fw-huge { font-size: clamp(28px, 10vw, 48px); }
+      .pmv-quote-wrap {
+        top: 76px;
+        left: 42px;
+        max-width: calc(100vw - 88px);
+      }
+      .pmv-quote-text { font-size: 11.5px; }
+    }
+
+
+    /* === V5: WARP BURST, GUITAR TOGGLE, QUICK-JUMP BAR, SOURCES & BRIEFING === */
+    #warpCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+    #warpCanvas.active { opacity: 0.92; }
+
+    .mix-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--ice);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .mix-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .mix-btn.guitar-only {
+      background: rgba(248, 196, 113, 0.18);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .jump-segments {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .jump-seg {
+      width: 20px;
+      height: 4px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.2s ease, width 0.25s ease, box-shadow 0.2s ease;
+    }
+    .jump-seg:hover { background: rgba(144, 224, 239, 0.72); }
+    .jump-seg.active {
+      width: 30px;
+      background: linear-gradient(90deg, var(--gold), var(--ice));
+      box-shadow: 0 0 10px rgba(248, 196, 113, 0.65);
+    }
+
+    .footer-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sources-btn, .briefing-btn {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .sources-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--muted);
+    }
+    .sources-btn:hover { border-color: var(--ice); color: var(--ice); }
+    .briefing-btn {
+      background: rgba(244, 162, 97, 0.16);
+      border: 1px solid rgba(248, 196, 113, 0.55);
+      color: var(--gold);
+    }
+    .briefing-btn:hover {
+      background: rgba(248, 196, 113, 0.28);
+      box-shadow: 0 0 18px rgba(248, 196, 113, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .sources-popover {
+      position: fixed;
+      left: clamp(18px, 3.6vw, 48px);
+      bottom: 54px;
+      width: min(440px, 92vw);
+      z-index: 40;
+      background: rgba(5, 10, 20, 0.94);
+      border: 1px solid rgba(144, 224, 239, 0.34);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.8);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .sources-popover.open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .sources-list {
+      list-style: none;
+      margin: 8px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 11px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+    .sources-list a {
+      color: var(--ice);
+      text-decoration: none;
+      border-bottom: 1px dotted rgba(144, 224, 239, 0.45);
+    }
+    .sources-list a:hover { color: var(--gold); border-color: var(--gold); }
+
+    @media (max-width: 860px) {
+      .jump-seg { width: 12px; }
+      .jump-seg.active { width: 20px; }
+      .scroll-cue { display: none; }
+      .mix-btn { display: none; }
+    }
+
   </style>
 </head>
 <body>
   <div id="planeCanvas" aria-label="Six Independent Sovereign 3D Worlds"></div>
+  <div class="founding-watermark" aria-hidden="true">
+    <div id="fwHuge" class="fw-huge">FOUNDING AGE</div>
+    <div id="fwSub" class="fw-sub">DIGITAL GOLD RUSH · ERA OF IDEAS &amp; BUILDERS</div>
+  </div>
   <div id="spatialOverlay" aria-hidden="true"></div>
   <div class="cinema-grade" aria-hidden="true"></div>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div id="beatPulseFrame" class="beat-pulse-frame" aria-hidden="true"></div>
+  <div id="anamorphicSweep" class="anamorphic-sweep" aria-hidden="true"></div>
+  <canvas id="warpCanvas" aria-hidden="true"></canvas>
+  <div id="pmvFlash" class="pmv-flash" aria-hidden="true"></div>
   <div id="apertureTransition" aria-hidden="true"></div>
+
+  <!-- Subtle Founding Age / PMV Quote Card -->
+  <div id="pmvQuoteWrap" class="pmv-quote-wrap" aria-hidden="true">
+    <div id="pmvQuoteEyebrow" class="pmv-quote-eyebrow">FOUNDING AGE · 01</div>
+    <div id="pmvQuoteText" class="pmv-quote-text">歴史が振り返るとき、ここが「本当の建国時代」だったと語る。</div>
+    <div id="pmvQuoteTag" class="pmv-quote-tag">DIGITAL GOLD RUSH // ONLY TIME IS NOW</div>
+  </div>
 
   <!-- Non-clickable Left Independent World Rail -->
   <nav class="plane-rail" aria-hidden="true" id="planeRail"></nav>
@@ -466,8 +1189,13 @@
         </div>
       </div>
 
-      <!-- THE ONLY TWO INTERACTIVE CONTROLS -->
+      <!-- TOP-RIGHT CONTROL DOCK: ABOUT + VOLUME + JP/EN -->
       <div class="interactive control-dock">
+        <button id="aboutTrigger" type="button" class="about-trigger mono" aria-label="About Kazz Values Personality Blind Spots">
+          <span class="about-dot" aria-hidden="true"></span>
+          <span class="about-lbl-long" id="aboutBtnLabel">人物像 / ABOUT</span>
+        </button>
+        <span class="dock-sep" aria-hidden="true"></span>
         <div class="vol-wrap" title="Volume / 音量">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--gold); opacity: 0.92;" aria-hidden="true">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -475,6 +1203,7 @@
             <path id="volWave2" d="M19.07 4.93a10 10 0 0 1 0 14.14" opacity="0.15"></path>
           </svg>
           <input id="volumeSlider" class="vol-slider" type="range" min="0" max="100" value="0" aria-label="Audio Volume" />
+          <button id="mixToggleBtn" type="button" class="mix-btn" title="Toggle Full Mix / Ambient Guitar Only">FULL</button>
         </div>
         <span class="dock-sep" aria-hidden="true"></span>
         <button id="langToggle" type="button" class="lang-btn" aria-label="Switch Language Japanese or English">
@@ -507,18 +1236,138 @@
 
     <!-- Footer Progress & Scroll Speed/Rewind Guidance -->
     <footer class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pl-8 sm:pl-14">
-      <div class="flex items-center gap-4">
-        <div class="voyage-bar">
+      <div class="flex items-center gap-3">
+        <div class="jump-segments" id="jumpSegments" aria-label="Jump to plane"></div>
+        <div class="voyage-bar" style="width: min(120px, 26vw);">
           <div id="voyageFill" class="voyage-fill"></div>
         </div>
         <span id="planeCounter" class="mono text-[10px] tracking-[0.16em]" style="color: var(--faint);">01 / 06</span>
       </div>
 
-      <div class="scroll-cue">
-        <span class="cue-arrow">↕</span>
-        <span id="scrollCueText">自動巡航中 · スクロール ↓ 加速 ／ ↑ 減速・前の次元へ戻る</span>
+      <div class="footer-actions">
+        <div class="scroll-cue" style="margin-right: 6px;">
+          <span class="cue-arrow">↕</span>
+          <span id="scrollCueText">自動巡航中 · スクロール ↓ 加速 ／ ↑ 減速・戻る</span>
+        </div>
+        <button id="sourcesBtn" type="button" class="sources-btn">出典 / SOURCES</button>
+        <a id="briefingBtn" href="mailto:kazzfortnite@gmail.com?subject=heroin.digital%20Executive%20Briefing%20Request&body=Hi%20Kazz%2C%0A%0AI%20just%20reviewed%20heroin.digital%20and%20would%20like%20to%20request%20a%20briefing.%0A" class="briefing-btn">面談予約 / BRIEFING ↗</a>
       </div>
     </footer>
+  </div>
+
+
+  <!-- Subtle Non-Conflicting Core Values Ticker (Click to Open About Me) -->
+  <div id="valuesTickerWrap" class="values-ticker-wrap" title="About Kazz / 人物像">
+    <div class="values-ticker">
+      <span>INTEGRITY · Doing what is right</span>
+      <span>LOYALTY · Standing by people you commit to</span>
+      <span>COMPETENCE · Genuine results over appearances</span>
+      <span>AUTONOMY · Respecting informed decisions</span>
+      <span>GROWTH · Continuously improving systems</span>
+      <span>FAIRNESS · Real value proportional to circumstances</span>
+      <span>STEWARDSHIP · Owning people &amp; resources entrusted</span>
+      <span>TRUTH · Accurate reality over comfort</span>
+      <span>INTEGRITY · Doing what is right</span>
+      <span>LOYALTY · Standing by people you commit to</span>
+      <span>COMPETENCE · Genuine results over appearances</span>
+      <span>AUTONOMY · Respecting informed decisions</span>
+      <span>GROWTH · Continuously improving systems</span>
+      <span>FAIRNESS · Real value proportional to circumstances</span>
+      <span>STEWARDSHIP · Owning people &amp; resources entrusted</span>
+      <span>TRUTH · Accurate reality over comfort</span>
+    </div>
+  </div>
+
+  <!-- Contextual Animated "See More" Floating Popup -->
+  <aside id="examplePopup" class="example-popup" aria-live="polite">
+    <div class="ex-pop-head">
+      <span id="exPopTag" class="mono text-[10px] tracking-[0.12em]" style="color: var(--gold);">REFERENCE</span>
+      <button id="exPopClose" type="button" class="ex-pop-close" aria-label="Close reference">×</button>
+    </div>
+    <h3 id="exPopTitle" class="text-[13px]" style="color: var(--fg); font-weight: 600; margin-top: 4px;"></h3>
+    <div id="exPopBody"></div>
+    <p id="exPopCaption" class="text-[11px] leading-[1.45]" style="color: var(--muted);"></p>
+  </aside>
+
+  <!-- About Me Overlay Modal (3 Neon Green-Blue Screenshots) -->
+  <div id="aboutBackdrop" class="about-backdrop" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+    <div class="about-modal">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <div class="mono text-[10px] tracking-[0.18em]" style="color: #00ffc6;">KAZZ // ARCHITECT PROFILE</div>
+          <h2 id="aboutModalTitle" class="mincho text-xl" style="color: var(--fg); margin-top: 2px;">核となる価値観・性格特性・盲点</h2>
+        </div>
+        <button id="aboutCloseBtn" type="button" class="ex-pop-close" aria-label="Close About Me">×</button>
+      </div>
+      <div class="about-tabs">
+        <button type="button" class="about-tab active" data-shot="values" id="tabValues">01 · CORE VALUES</button>
+        <button type="button" class="about-tab" data-shot="personality" id="tabPersonality">02 · PERSONALITY</button>
+        <button type="button" class="about-tab" data-shot="blindspots" id="tabBlindspots">03 · BLIND SPOTS</button>
+      </div>
+      <div class="about-shot-frame">
+        <img id="aboutShotImg" src="assets/about-values.webp" alt="Kazz Core Values" />
+      </div>
+      <p id="aboutShotNote" class="text-[11.5px] leading-[1.55]" style="color: rgba(190, 255, 240, 0.82); margin-top: 10px;">
+        Integrity, Loyalty, Competence, Autonomy, Growth, Fairness, Stewardship, Truth — 原則と結果で判断する、妥協なきビルダーの思考基盤。
+      </p>
+    </div>
+  </div>
+
+  <!-- First-Visit Arrival Gate (Language + Volume -> One-Time Grand Reveal) -->
+  <div id="arrivalGate" class="arrival-gate hidden" role="dialog" aria-modal="true" aria-label="Arrival Setup">
+    <div class="gate-card">
+      <svg width="42" height="48" viewBox="0 0 60 68" fill="none" style="margin: 0 auto 12px;" aria-hidden="true">
+        <path d="M30 3L55 13V33C55 49.5 44.2 60.8 30 65C15.8 60.8 5 49.5 5 33V13L30 3Z" fill="rgba(5,9,18,0.9)" stroke="#F4A261" stroke-width="2.4"/>
+        <path d="M30 8.5L50 16.5V32.5C50 45.8 41.3 55.2 30 59C18.7 55.2 10 45.8 10 32.5V16.5L30 8.5Z" stroke="rgba(144,224,239,0.5)" stroke-width="1.2"/>
+        <path d="M21 20H27.5V31.5L37.5 20H45L33.5 33L45.5 47H38L27.5 34.5V47H21V20Z" fill="#F8FAFC"/>
+        <path d="M33.2 33.4L45.5 47H38L29.6 37L33.2 33.4Z" fill="#F4A261"/>
+      </svg>
+      <div class="mono text-[10px] tracking-[0.22em]" style="color: var(--gold);">KAZZ // HEROIN.DIGITAL</div>
+      <h2 id="gateHeadline" class="mincho text-xl" style="color: var(--fg); margin: 8px 0 4px;">言語と音量を選択して入場</h2>
+      <p id="gateSub" class="text-xs" style="color: var(--muted);">初回のみ、人類史を逆再生する5秒間のグランドリビールが再生されます。</p>
+
+      <div class="gate-lang-row">
+        <button type="button" id="gateLangJa" class="gate-lang-btn active">日本語 (Japanese)</button>
+        <button type="button" id="gateLangEn" class="gate-lang-btn">English (EN)</button>
+      </div>
+
+      <div class="gate-vol-box">
+        <div class="flex items-center justify-between mono text-[10px]" style="color: var(--ice); margin-bottom: 8px;">
+          <span id="gateVolLbl">AUDIO / 音量</span>
+          <span id="gateVolPct">55%</span>
+        </div>
+        <input id="gateVolSlider" class="vol-slider" type="range" min="0" max="100" value="55" style="width: 100%;" aria-label="Initial Audio Volume" />
+      </div>
+
+      <button type="button" id="gateEnterBtn" class="gate-enter-btn mono">BEGIN REVEAL // 開始</button>
+    </div>
+  </div>
+
+  <!-- One-Time ~5s Reverse Civilization Flashback Reveal -->
+  <div id="grandReveal" class="grand-reveal" aria-hidden="true">
+    <canvas id="revealCanvas"></canvas>
+    <div class="reveal-hud">
+      <div id="revealEpoch" class="mono text-[11px] tracking-[0.24em]" style="color: var(--ice);">2026 CE → REWINDING</div>
+      <div id="revealNum" class="reveal-num">5</div>
+      <div id="revealLabel" class="mincho text-xl" style="color: var(--fg);">摩天楼と軌道の空</div>
+      <div class="reveal-bar-track"><div id="revealBarFill" class="reveal-bar-fill"></div></div>
+    </div>
+  </div>
+
+
+  <!-- Verified Sources & Credibility Layer Popover -->
+  <div id="sourcesPopover" class="sources-popover" role="dialog" aria-label="Research Sources">
+    <div class="ex-pop-head">
+      <span class="mono text-[10px] tracking-[0.16em]" style="color: var(--ice);">VERIFIED SOURCES // 出典一覧</span>
+      <button id="sourcesCloseBtn" type="button" class="ex-pop-close" aria-label="Close sources">×</button>
+    </div>
+    <ul class="sources-list">
+      <li><strong style="color:var(--gold);">43% daily habit loop</strong> — USC Wendy Wood, <em>Good Habits, Bad Habits</em> · <a href="https://dornsife.usc.edu/wendy-wood/good-habits-bad-habits/" target="_blank" rel="noopener noreferrer">dornsife.usc.edu ↗</a></li>
+      <li><strong style="color:var(--gold);">80% disengaged ($10T / 9% GDP)</strong> — Gallup <em>State of the Global Workplace 2026</em> · <a href="https://www.gallup.com/workplace/349484/state-of-the-global-workplace.aspx" target="_blank" rel="noopener noreferrer">gallup.com ↗</a></li>
+      <li><strong style="color:var(--gold);">49 hrs/yr ($85.8B US congestion)</strong> — INRIX <em>2025 Global Traffic Scorecard</em> · <a href="https://inrix.com/resources/traffic-scorecard-2025/?rpage=2&amp;per_page=12" target="_blank" rel="noopener noreferrer">inrix.com ↗</a></li>
+      <li><strong style="color:var(--gold);">C₂₁H₃₀O₂ isomers (Δ9-THC vs CBD / Δ8)</strong> — PubChem / Chemistry LibreTexts · <a href="https://en.wikipedia.org/wiki/%CE%948-Tetrahydrocannabinol" target="_blank" rel="noopener noreferrer">Δ8-THC Reference ↗</a> · <a href="https://chem.libretexts.org/Courses/Sonoma_State_University/SSU_Chem_335A/Material_for_Exam_2/Unit_5%3A_Stereochemistry_at_Tetrahedral_Centers/5.12_Chirality_in_Nature_and_Chiral_Environments" target="_blank" rel="noopener noreferrer">Stereochemistry ↗</a></li>
+      <li><strong style="color:var(--gold);">XPLOC 2026 Results</strong> — 68 1st-place finishes, 419 top-10, $198,500+ earnings · <a href="https://xploc.online" target="_blank" rel="noopener noreferrer">xploc.online ↗</a></li>
+    </ul>
   </div>
 
   <script>
@@ -874,7 +1723,7 @@
       ];
 
       let audioCtx = null, masterGain = null, padBus = null, drumBus = null, reverbSend = null;
-      let audioRunning = false, schedulerTimer = null, nextStepTime = 0, currentStep = 0, bassPulse = 0;
+      let audioRunning = false, schedulerTimer = null, nextStepTime = 0, currentStep = 0, bassPulse = 0, kickPulse = 0, snarePulse = 0, planeEQ = null, guitarOnlyMode = false;
 
       function buildLushHallIR(ctx, seconds, decay) {
         const rate = ctx.sampleRate, len = Math.floor(rate * seconds);
@@ -901,10 +1750,16 @@
 
         const comp = audioCtx.createDynamicsCompressor();
         comp.threshold.value = -16; comp.ratio.value = 3.2; comp.attack.value = 0.012; comp.release.value = 0.22;
-        comp.connect(masterGain);
+        planeEQ = audioCtx.createBiquadFilter();
+        planeEQ.type = 'lowpass';
+        planeEQ.frequency.value = 9500;
+        planeEQ.Q.value = 0.7;
+
+        comp.connect(planeEQ);
+        planeEQ.connect(masterGain);
         masterGain.connect(audioCtx.destination);
 
-        drumBus = audioCtx.createGain(); drumBus.gain.value = 0.86; drumBus.connect(comp);
+        drumBus = audioCtx.createGain(); drumBus.gain.value = guitarOnlyMode ? 0.0001 : 0.86; drumBus.connect(comp);
         padBus = audioCtx.createGain(); padBus.gain.value = 0.72; padBus.connect(comp);
 
         const conv = audioCtx.createConvolver();
@@ -1047,36 +1902,207 @@
         src.start(time);
       }
 
+      // Natural fingerpicked acoustic/clean-electric guitar voice (body resonance + pick transient)
+      function triggerGuitarPluck(time, freq, vel, panVal) {
+        const g = audioCtx.createGain();
+        const body = audioCtx.createBiquadFilter();
+        body.type = 'lowpass';
+        body.frequency.setValueAtTime(Math.min(3600, freq * 6.5), time);
+        body.frequency.exponentialRampToValueAtTime(Math.max(420, freq * 1.65), time + 0.85);
+        body.Q.value = 1.6;
+
+        const pan = audioCtx.createStereoPanner ? audioCtx.createStereoPanner() : null;
+        if (pan) pan.pan.setValueAtTime(panVal || 0, time);
+
+        // Warm fundamental + plucked 2nd/3rd harmonics
+        [
+          { type: 'triangle', mult: 1.0, amp: 0.72, det: 0 },
+          { type: 'sawtooth', mult: 1.0, amp: 0.24, det: 3.5 },
+          { type: 'sine', mult: 2.0, amp: 0.22, det: -2.0 }
+        ].forEach(h => {
+          const osc = audioCtx.createOscillator();
+          const hg = audioCtx.createGain();
+          osc.type = h.type;
+          osc.frequency.setValueAtTime(freq * h.mult, time);
+          osc.detune.setValueAtTime(h.det, time);
+          hg.gain.setValueAtTime(h.amp, time);
+          osc.connect(hg);
+          hg.connect(body);
+          osc.start(time);
+          osc.stop(time + 1.55);
+        });
+
+        // Subtle wooden pick transient burst
+        const tLen = Math.floor(audioCtx.sampleRate * 0.014);
+        const tBuf = audioCtx.createBuffer(1, tLen, audioCtx.sampleRate);
+        const td = tBuf.getChannelData(0);
+        for (let i = 0; i < tLen; i++) td[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / tLen, 3.2);
+        const pSrc = audioCtx.createBufferSource(); pSrc.buffer = tBuf;
+        const pBP = audioCtx.createBiquadFilter(); pBP.type = 'bandpass'; pBP.frequency.value = 2400; pBP.Q.value = 1.8;
+        const pG = audioCtx.createGain(); pG.gain.value = vel * 0.55;
+        pSrc.connect(pBP); pBP.connect(pG); pG.connect(body);
+        pSrc.start(time);
+
+        g.gain.setValueAtTime(0.0001, time);
+        g.gain.linearRampToValueAtTime(vel, time + 0.008);
+        g.gain.exponentialRampToValueAtTime(vel * 0.34, time + 0.16);
+        g.gain.exponentialRampToValueAtTime(0.0001, time + 1.48);
+
+        body.connect(g);
+        if (pan) {
+          g.connect(pan);
+          pan.connect(padBus);
+          pan.connect(reverbSend);
+        } else {
+          g.connect(padBus);
+          g.connect(reverbSend);
+        }
+      }
+
+      // Evolving cinematic bell/chime melodic counterpoint
+      function triggerMelodicChime(time, freq, vel) {
+        const osc = audioCtx.createOscillator(), harm = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(freq, time);
+        harm.type = 'sine'; harm.frequency.setValueAtTime(freq * 2.0, time);
+        const hG = audioCtx.createGain(); hG.gain.value = 0.22;
+        g.gain.setValueAtTime(0.0001, time);
+        g.gain.linearRampToValueAtTime(vel, time + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, time + 1.25);
+        osc.connect(g); harm.connect(hG); hG.connect(g);
+        g.connect(padBus); g.connect(reverbSend);
+        osc.start(time); harm.start(time);
+        osc.stop(time + 1.3); harm.stop(time + 1.3);
+      }
+
+      // Live-feeling warm tom fill
+      function triggerTomFill(time, startF, endF, vel) {
+        const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(startF, time);
+        osc.frequency.exponentialRampToValueAtTime(endF, time + 0.13);
+        g.gain.setValueAtTime(0.0001, time);
+        g.gain.linearRampToValueAtTime(vel, time + 0.006);
+        g.gain.exponentialRampToValueAtTime(0.0001, time + 0.19);
+        osc.connect(g); g.connect(drumBus); g.connect(reverbSend);
+        osc.start(time); osc.stop(time + 0.22);
+      }
+
+      // Delicate snare/rim ghost hit for fills
+      function triggerGhostSnare(time, vel) {
+        const len = Math.floor(audioCtx.sampleRate * 0.055);
+        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.9);
+        const n = audioCtx.createBufferSource(); n.buffer = buf;
+        const bp = audioCtx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1950; bp.Q.value = 1.4;
+        const g = audioCtx.createGain(); g.gain.setValueAtTime(vel, time); g.gain.exponentialRampToValueAtTime(0.0001, time + 0.06);
+        n.connect(bp); bp.connect(g); g.connect(drumBus); g.connect(reverbSend);
+        n.start(time);
+      }
+
+      // Reverse cymbal swell transitioning into Bar 0 / Hook Bar 8
+      function triggerCymbalSwell(time, durSec) {
+        const len = Math.floor(audioCtx.sampleRate * durSec);
+        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(i / len, 2.4) * 0.4;
+        const src = audioCtx.createBufferSource(); src.buffer = buf;
+        const hp = audioCtx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 5400;
+        const g = audioCtx.createGain(); g.gain.setValueAtTime(0.065, time);
+        src.connect(hp); hp.connect(g); g.connect(reverbSend);
+        src.start(time);
+      }
+
+      // Expressive guitar fingerpicking step indices (16th grid)
+      const GUITAR_PATTERNS = [
+        [0, 3, 6, 8, 11, 14],   // Melancholic rolling arpeggio
+        [0, 2, 6, 10, 12, 15],  // Syncopated late-night pick
+      ];
+
       function scheduleModernStep(stepIdx, time) {
         const bar = Math.floor(stepIdx / 16), step = stepIdx % 16;
         const isHook = bar >= 8, isBreak = bar === 15;
+        const isFillBar = (bar % 4 === 3);
         const chord = MODERN_CHORDS[bar % 4];
+        const gPat = GUITAR_PATTERNS[bar % 2];
+
+        // Reverse swell into Bar 0 & Hook Bar 8
+        if ((bar === 7 || bar === 15) && step === 10) {
+          triggerCymbalSwell(time, STEP_SEC * 6);
+        }
 
         if (step === 0) {
           const delayMs = Math.max(0, (time - audioCtx.currentTime) * 1000);
           setTimeout(() => { if (audioRunning) bassPulse = isHook ? 1.0 : 0.65; }, delayMs);
           triggerAnalogSynthPad(time, chord.keys, STEP_SEC * 16, isHook);
-          triggerFeltKey(time, chord.keys[0], 0.085);
-          triggerFeltKey(time, chord.keys[2], 0.068);
-          triggerFeltKey(time, chord.keys[4], 0.058);
-        } else if (step === 6 && !isBreak) triggerFeltKey(time, chord.keys[3], 0.052);
-        else if (step === 11 && !isBreak) triggerFeltKey(time, chord.keys[4], 0.048);
+          triggerFeltKey(time, chord.keys[0], 0.072);
+          triggerFeltKey(time, chord.keys[2], 0.056);
+          triggerFeltKey(time, chord.keys[4], 0.048);
+        } else if (step === 6 && !isBreak) triggerFeltKey(time, chord.keys[3], 0.046);
+        else if (step === 11 && !isBreak) triggerFeltKey(time, chord.keys[4], 0.044);
+
+        // Natural fingerpicked guitar arpeggio (active across entire progression, brighter on hook)
+        const gIdx = gPat.indexOf(step);
+        if (gIdx !== -1 && !isBreak) {
+          const noteFreq = chord.keys[gIdx % chord.keys.length] * (gIdx >= 4 ? 2 : 1);
+          const humanVel = (isHook ? 0.095 : 0.074) * (gIdx === 0 ? 1.15 : 0.88 + Math.random() * 0.18);
+          const panPos = gIdx % 2 === 0 ? -0.34 : 0.34;
+          const microSwing = (step % 2 === 1) ? 0.011 : 0;
+          triggerGuitarPluck(time + microSwing, noteFreq, humanVel, panPos);
+        }
+
+        // Melodic chime counterpoint (cinematic sparkle)
+        if (bar >= 1 && !isBreak) {
+          if (step === 4 && (bar % 2 === 0 || isHook)) triggerMelodicChime(time, chord.keys[3] * 2, isHook ? 0.036 : 0.025);
+          if (step === 12 && isHook) triggerMelodicChime(time, chord.keys[4] * 2, 0.034);
+          if (step === 15 && bar % 2 === 1) triggerMelodicChime(time, chord.keys[2] * 2, 0.024);
+        }
 
         if (isHook && step === 2) triggerVocalFormant(time, chord.formant * 0.75, chord.formant, STEP_SEC * 10);
 
         if (bar >= 2) {
+          const hitDelayMs = Math.max(0, (time - audioCtx.currentTime) * 1000);
           if (step === 0) {
             trigger808(time, chord.sub, isHook ? chord.subSlide : chord.sub, STEP_SEC * 9.5);
             triggerModernKick(time);
+            setTimeout(() => { if (audioRunning) kickPulse = isHook ? 1.0 : 0.72; }, hitDelayMs);
+            if (bar === 8 || bar === 0) {
+              setTimeout(() => { if (audioRunning) triggerAnamorphicSweep(); }, hitDelayMs);
+            }
           } else if (step === 10 && !isBreak) {
             trigger808(time, chord.sub, chord.subSlide, STEP_SEC * 5.5);
-            if (isHook) triggerModernKick(time);
-          } else if (step === 14 && isHook && bar % 2 === 1 && !isBreak) triggerModernKick(time);
+            if (isHook) {
+              triggerModernKick(time);
+              setTimeout(() => { if (audioRunning) kickPulse = 0.85; }, hitDelayMs);
+            }
+          } else if (step === 14 && isHook && bar % 2 === 1 && !isBreak) {
+            triggerModernKick(time);
+            setTimeout(() => { if (audioRunning) kickPulse = 0.7; }, hitDelayMs);
+          }
 
-          if (step === 8 && !isBreak) triggerTrapRimSnare(time);
+          if (step === 8 && !isBreak) {
+            triggerTrapRimSnare(time);
+            setTimeout(() => { if (audioRunning) snarePulse = isHook ? 0.9 : 0.55; }, hitDelayMs);
+          }
           if (!isBreak) {
-            if (step % 2 === 0) triggerCrispHat(time, step === 4 || step === 12 ? 0.055 : 0.038, step === 14 && isHook);
-            if (isHook && (step === 6 || step === 7)) triggerCrispHat(time + STEP_SEC * 0.5, 0.028, false);
+            if (step % 2 === 0) triggerCrispHat(time, step === 4 || step === 12 ? 0.052 : 0.036, step === 14 && isHook);
+            if (isHook && (step === 6 || step === 7)) triggerCrispHat(time + STEP_SEC * 0.5, 0.026, false);
+          }
+
+          // Dynamic Percussion Fills every 4th bar (bars 3, 7, 11, 15)
+          if (isFillBar) {
+            if (step === 12) triggerTomFill(time, 185, 112, 0.14);
+            if (step === 13) triggerGhostSnare(time, 0.085);
+            if (step === 14) {
+              triggerTomFill(time, 148, 86, 0.155);
+              triggerGhostSnare(time + STEP_SEC * 0.5, 0.075);
+            }
+            if (step === 15) {
+              triggerTomFill(time, 116, 68, 0.17);
+              triggerGhostSnare(time + STEP_SEC * 0.33, 0.08);
+              triggerGhostSnare(time + STEP_SEC * 0.66, 0.105);
+            }
           }
         }
       }
@@ -1125,6 +2151,18 @@
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.setClearColor(0x03050c, 1);
+      // V5 Studio 3-Point Rim Lighting Rig for Richer Specular & Material Depth
+      const hemiLight = new THREE.HemisphereLight(0x90e0ef, 0x0b0f1c, 0.65);
+      scene.add(hemiLight);
+      const keyLight = new THREE.DirectionalLight(0xffdfb0, 1.35);
+      keyLight.position.set(14, 18, 12);
+      scene.add(keyLight);
+      const rimLight = new THREE.DirectionalLight(0x5efce8, 0.85);
+      rimLight.position.set(-16, 10, -14);
+      scene.add(rimLight);
+      const accentPoint = new THREE.PointLight(0xf4a261, 1.1, 48);
+      accentPoint.position.set(0, 6, -8);
+      scene.add(accentPoint);
       host.appendChild(renderer.domElement);
 
       const uTime = { value: 0 };
@@ -1766,9 +2804,99 @@
       PLANES.forEach((pl, i) => {
         const row = document.createElement('div');
         row.className = 'plane-node' + (i === 0 ? ' active' : '');
+        row.title = pl.scaleLabel;
         row.innerHTML = `<span class="plane-kanji">${pl.kanji}</span><span class="mono plane-scale">${pl.scaleLabel}</span>`;
+        row.addEventListener('click', () => {
+          if (i !== activePlaneIdx) activateWorld(i, false, false);
+        });
         planeRail.appendChild(row);
       });
+
+      // Founding Age / Digital Gold Rush — subtle monumental backdrop & PMV quote reel
+      const FOUNDING_QUOTES = [
+        {
+          huge: 'FOUNDING AGE',
+          sub: 'DIGITAL GOLD RUSH · ERA OF IDEAS & BUILDERS',
+          eye: 'FOUNDING AGE · 01',
+          ja: '歴史が振り返るとき、ここが「本当の建国時代」だったと語る。',
+          en: 'When history looks back, it will call this the true Founding Age.',
+          tag: 'THE WINDOW IS OPEN // BUILD NOW'
+        },
+        {
+          huge: 'GOLD RUSH',
+          sub: 'INTELLIGENCE · CHARACTER · EXECUTION',
+          eye: 'DIGITAL COLONIZATION · 02',
+          ja: 'かつて工場と巨大資本が必要だった。今は知性と品格があれば、1人が文明を動かせる。',
+          en: 'What once took factories and empires now bows to intelligence, character, and grit.',
+          tag: 'ERA OF FOUNDERS // NO PERMISSION REQUIRED'
+        },
+        {
+          huge: 'ONLY NOW',
+          sub: 'ONE HUMAN · INFINITE LEVERAGE',
+          eye: 'INFLECTION POINT · 03',
+          ja: '普通の人間が革命家・億万長者・指導者になれる唯一の扉が、今まさに開いている。',
+          en: 'If an ordinary human ever had the chance to become a revolutionary, a mogul, or a leader—the only time is now.',
+          tag: 'AI SHIFTED THE ENTIRE LANDSCAPE'
+        },
+        {
+          huge: 'NO LIMITS',
+          sub: 'IDEAS INTO INFRASTRUCTURE',
+          eye: 'NEW FRONTIER · 04',
+          ja: '言い訳の時代は終わった。地図を待つ者は消費され、航路を引く者が時代を所有する。',
+          en: 'Those who wait for maps get consumed; those who draw the roads own the century.',
+          tag: 'DIGITAL COLONIZATION // CLAIM YOUR LINE'
+        },
+        {
+          huge: 'ONE BOND',
+          sub: 'PRECISION FLIPS EMPIRES',
+          eye: 'ASYMMETRIC EDGE · 05',
+          ja: '1つの結合、1行の規律、1度の決断が、結果の桁を根底から変える。',
+          en: 'One bond flips a molecule. One disciplined system flips an entire industry.',
+          tag: 'HIGH LEVERAGE · ZERO EXCUSE'
+        },
+        {
+          huge: 'OWN THE SKY',
+          sub: 'BREAK THE LOOP · BUILD THE MONOLITH',
+          eye: 'THE VERDICT · 06',
+          ja: 'デジタル・ゴールドラッシュ。走るほど強くなる高速本線に、今すぐ乗れ。',
+          en: 'The Digital Gold Rush is live. Step off the loop and onto the expressway before the frontier closes.',
+          tag: 'KAZZ // HEROIN.DIGITAL'
+        }
+      ];
+
+      const fwHuge = document.getElementById('fwHuge');
+      const fwSub = document.getElementById('fwSub');
+      const pmvQuoteWrap = document.getElementById('pmvQuoteWrap');
+      const pmvQuoteEyebrow = document.getElementById('pmvQuoteEyebrow');
+      const pmvQuoteText = document.getElementById('pmvQuoteText');
+      const pmvQuoteTag = document.getElementById('pmvQuoteTag');
+      const beatPulseFrame = document.getElementById('beatPulseFrame');
+      const anamorphicSweep = document.getElementById('anamorphicSweep');
+      const pmvFlash = document.getElementById('pmvFlash');
+
+      function triggerAnamorphicSweep() {
+        anamorphicSweep.classList.remove('fire');
+        void anamorphicSweep.offsetWidth;
+        anamorphicSweep.classList.add('fire');
+      }
+
+      function triggerPmvFlash() {
+        pmvFlash.classList.add('hit');
+        setTimeout(() => pmvFlash.classList.remove('hit'), 110);
+      }
+
+      function updateFoundingQuote(idx) {
+        const q = FOUNDING_QUOTES[idx % FOUNDING_QUOTES.length];
+        pmvQuoteWrap.classList.add('swapping');
+        setTimeout(() => {
+          fwHuge.textContent = q.huge;
+          fwSub.textContent = q.sub;
+          pmvQuoteEyebrow.textContent = q.eye;
+          pmvQuoteText.textContent = lang === 'ja' ? q.ja : q.en;
+          pmvQuoteTag.textContent = q.tag;
+          pmvQuoteWrap.classList.remove('swapping');
+        }, 190);
+      }
 
       const storyStage = document.getElementById('storyStage');
       const planeTag = document.getElementById('planeTag');
@@ -1791,16 +2919,138 @@
         });
       }
 
+      const PLANE_EXAMPLES = {
+        '0-0': {
+          tag: 'TACTICAL MAP // LOCAL REPLAY TOOL',
+          titleJa: 'インタラクティブ戦術マップ & ローカルReplay解析',
+          titleEn: 'Interactive Tactical Map & Local Replay Upload',
+          img: 'assets/example-tactical-map.webp',
+          captionJa: 'ローカルMac上で完結する .replay 解析（最大64 MiB）と、ルート・ハザード・カスタムピンを統合した実運用UI。',
+          captionEn: 'Live local-first .replay upload (up to 64 MiB on-device) with custom markers, route layers, hazards, and focus pins.'
+        },
+        '2-1': {
+          tag: 'COACHING ECOSYSTEM // XPLOC',
+          titleJa: 'XP League OC プログラム概要 (2026)',
+          titleEn: 'XP League Orange County Program Overview',
+          img: 'assets/example-xploc-program.webp',
+          captionJa: '68回の優勝・419回のTop10・賞金累計$198,500+を記録する指導・競技フレームワークの実証資料。',
+          captionEn: 'Verified 2026 snapshot: 68 first-place finishes, 419 top-10 finishes, and $198,500+ in tournament earnings.'
+        },
+        '3-0': {
+          tag: 'TACTICAL COGNITION // DIV 03 WEEKLY',
+          titleJa: 'Division 03 週次ブリーフィング & 練習計画',
+          titleEn: 'Division 03 Competitive Weekly Poster',
+          img: 'assets/example-div03-poster.webp',
+          captionJa: '「PREPARE. POSITION. CONVERT.」— VODレビュー、練習ブロック、クリエイター動向を1枚に構造化。',
+          captionEn: 'PREPARE. POSITION. CONVERT. — Unifies VOD review, structured practice blocks, and content radar into one weekly brief.'
+        },
+        '5-0': {
+          tag: 'N3XUS / XPLOC 2.0 // 3D FIGHT LAB',
+          titleJa: '3D 戦闘リプレイビューア & 戦術再構築（参照）',
+          titleEn: '3D Fight Replay & Tactical Reconstruction (Ref)',
+          img: null,
+          captionJa: '47.7秒の実録画で確認済みの3Dワイヤーフレーム建築再構築・Orbital/Duelカメラ・ダメージHUD（※元動画は45MiB超のためUI再構成プレビュー表示）。',
+          captionEn: 'Interactive 3D wireframe combat reconstruction with Orbit/Follow/Duel cameras and Damage/Height HUD (source .mov >45 MiB — rendered schematic preview).'
+        },
+        '5-2': {
+          tag: 'TACTICAL MAP // ROUTE ARCHITECTURE',
+          titleJa: 'ルート・オフランプ設計（実運用UI）',
+          titleEn: 'Route & Off-Ramp Architecture (Live UI)',
+          img: 'assets/example-tactical-map.webp',
+          captionJa: '「どのルートに乗り、いつ離脱するか」を地図上で可視化・反復検証する実プロダクト画面。',
+          captionEn: 'Visualizes contested routes, retreat paths, and focus pins—the real-world blueprint behind our expressway & off-ramp model.'
+        }
+      };
+
+      const examplePopup = document.getElementById('examplePopup');
+      const exPopTag = document.getElementById('exPopTag');
+      const exPopTitle = document.getElementById('exPopTitle');
+      const exPopBody = document.getElementById('exPopBody');
+      const exPopCaption = document.getElementById('exPopCaption');
+      let popupOpen = false;
+      let aboutOpen = false;
+      let gateOpen = false;
+      let revealRunning = false;
+
+      function hideExamplePopup(dissipate) {
+        if (!popupOpen) return;
+        popupOpen = false;
+        examplePopup.classList.remove('open', 'expanded');
+        if (dissipate) {
+          examplePopup.classList.add('dissipating');
+          setTimeout(() => examplePopup.classList.remove('dissipating'), 360);
+        }
+      }
+
+      function showExamplePopup(refKey) {
+        const ref = PLANE_EXAMPLES[refKey];
+        if (!ref) return;
+        exPopTag.textContent = ref.tag;
+        exPopTitle.textContent = lang === 'ja' ? ref.titleJa : ref.titleEn;
+        exPopCaption.textContent = lang === 'ja' ? ref.captionJa : ref.captionEn;
+
+        if (ref.img) {
+          exPopBody.innerHTML = `<img src="${ref.img}" alt="${exPopTitle.textContent}" class="ex-pop-media" id="exPopImg" />`;
+          const im = document.getElementById('exPopImg');
+          im.addEventListener('click', () => examplePopup.classList.toggle('expanded'));
+        } else {
+          exPopBody.innerHTML = `<div class="ex-wireframe-box">
+            <svg viewBox="0 0 320 170" width="100%" height="100%" aria-hidden="true">
+              <defs>
+                <linearGradient id="wfGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#00ffc6" stop-opacity="0.7"/>
+                  <stop offset="100%" stop-color="#f4a261" stop-opacity="0.7"/>
+                </linearGradient>
+              </defs>
+              <g stroke="rgba(144,224,239,0.22)" stroke-width="1">
+                <line x1="20" y1="140" x2="300" y2="140"/>
+                <line x1="55" y1="120" x2="265" y2="120"/>
+                <line x1="90" y1="100" x2="230" y2="100"/>
+                <line x1="60" y1="140" x2="115" y2="85"/>
+                <line x1="260" y1="140" x2="205" y2="85"/>
+              </g>
+              <polygon points="105,126 160,98 215,126 160,150" fill="rgba(0,255,198,0.08)" stroke="url(#wfGrad)" stroke-width="1.4"/>
+              <rect x="128" y="64" width="64" height="44" fill="rgba(144,224,239,0.06)" stroke="#90e0ef" stroke-width="1.2" stroke-dasharray="3 2"/>
+              <circle cx="132" cy="84" r="7" fill="#00ffc6"/>
+              <circle cx="188" cy="74" r="7" fill="#fb7185"/>
+              <line x1="132" y1="84" x2="188" y2="74" stroke="#f8c471" stroke-width="1.4" stroke-dasharray="4 3"/>
+              <text x="16" y="24" fill="#00ffc6" font-family="JetBrains Mono,monospace" font-size="9">N3XUS FIGHT LAB · 3D REPLAY RECONSTRUCTION</text>
+              <text x="16" y="38" fill="rgba(255,255,255,0.65)" font-family="JetBrains Mono,monospace" font-size="8.5">ORBIT / FOLLOW A / FOLLOW B / DUEL · 0.5× 1× 2×</text>
+            </svg>
+          </div>`;
+        }
+        examplePopup.classList.remove('dissipating', 'expanded');
+        examplePopup.classList.add('open');
+        popupOpen = true;
+      }
+
+      document.getElementById('exPopClose').addEventListener('click', () => hideExamplePopup(true));
+
       function renderCards(copy) {
-        offshootGrid.innerHTML = copy.offshoots.map(c =>
-          `<div class="offshoot-card">
+        const seeMoreLbl = lang === 'ja' ? '詳細を見る' : 'See More';
+        offshootGrid.innerHTML = copy.offshoots.map((c, idx) => {
+          const refKey = activePlaneIdx + '-' + idx;
+          const btnHtml = PLANE_EXAMPLES[refKey]
+            ? `<button type="button" class="see-more-btn" data-ref="${refKey}">${seeMoreLbl} ↗</button>`
+            : '';
+          return `<div class="offshoot-card">
              <div>
                <div class="mono offshoot-seed">${c.seed}</div>
                <div class="offshoot-product">${c.product}</div>
              </div>
-             <div class="mono offshoot-gate">${c.gate}</div>
-           </div>`
-        ).join('');
+             <div class="offshoot-footer">
+               <div class="mono offshoot-gate">${c.gate}</div>
+               ${btnHtml}
+             </div>
+           </div>`;
+        }).join('');
+
+        offshootGrid.querySelectorAll('.see-more-btn').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            showExamplePopup(btn.getAttribute('data-ref'));
+          });
+        });
       }
 
       function applyLanguageChrome() {
@@ -1816,6 +3066,9 @@
         document.getElementById('scrollCueText').textContent = lang === 'ja'
           ? '自動巡航中 · スクロール ↓ 加速 ／ ↑ 減速・前の次元へ戻る'
           : 'Auto-cruising · Scroll ↓ accelerate / ↑ slow or rewind plane';
+        document.getElementById('aboutBtnLabel').textContent = lang === 'ja' ? '人物像 / ABOUT' : 'ABOUT ME';
+        document.getElementById('sourcesBtn').textContent = lang === 'ja' ? '出典 / SOURCES' : 'SOURCES';
+        document.getElementById('briefingBtn').textContent = lang === 'ja' ? '面談予約 / BRIEFING ↗' : 'REQUEST BRIEFING ↗';
         updatePinLanguage();
       }
 
@@ -1832,6 +3085,12 @@
           scene.fog.density = pl.fogDensity;
 
           Array.from(planeRail.children).forEach((el, i) => el.classList.toggle('active', i === activePlaneIdx));
+          const segWrap = document.getElementById('jumpSegments');
+          if (segWrap) Array.from(segWrap.children).forEach((el, i) => el.classList.toggle('active', i === activePlaneIdx));
+          if (planeEQ && audioCtx) {
+            const eqFreqs = [8800, 12500, 3400, 6800, 9600, 13800];
+            planeEQ.frequency.setTargetAtTime(eqFreqs[activePlaneIdx] || 9500, audioCtx.currentTime, 0.35);
+          }
           liveScaleBadge.textContent = pl.scaleLabel;
           planeCounter.textContent = String(activePlaneIdx + 1).padStart(2, '0') + ' / ' + String(PLANES.length).padStart(2, '0');
 
@@ -1841,11 +3100,16 @@
           planeTitle.textContent = copy.title;
           planeLead.textContent = copy.lead;
           renderCards(copy);
+          updateFoundingQuote(activePlaneIdx);
         };
 
         if (instant) { switchScene(); return; }
         if (isTransitioning) return;
+        hideExamplePopup(true);
         isTransitioning = true;
+        triggerPmvFlash();
+        triggerAnamorphicSweep();
+        triggerWarpBurst();
         apertureTransition.style.opacity = '1';
         storyStage.classList.add('fading');
 
@@ -1881,6 +3145,7 @@
         planeTitle.textContent = copy.title;
         planeLead.textContent = copy.lead;
         renderCards(copy);
+        updateFoundingQuote(activePlaneIdx);
       });
 
       window.addEventListener('wheel', e => {
@@ -1927,9 +3192,20 @@
 
         uTime.value += dt * (0.7 + Math.abs(paceScale) * 0.42);
         bassPulse *= 0.91;
+        kickPulse *= 0.84;
+        snarePulse *= 0.80;
+
+        // PMV Beat-Reactive Camera Micro-Punch & Golden Edge Breath
+        const targetFov = 56 - kickPulse * 1.45 - snarePulse * 0.4;
+        if (Math.abs(camera.fov - targetFov) > 0.01) {
+          camera.fov += (targetFov - camera.fov) * 0.28;
+          camera.updateProjectionMatrix();
+        }
+        beatPulseFrame.style.opacity = String(Math.min(0.92, kickPulse * 0.72 + snarePulse * 0.35));
+        fwHuge.style.transform = `translate3d(${(curLookX * -12).toFixed(1)}px, ${(Math.sin(t * 0.25) * 4).toFixed(1)}px, 0) scale(${(1 + kickPulse * 0.022).toFixed(4)})`;
 
         const curPlane = PLANES[activePlaneIdx];
-        if (!isTransitioning) planeElapsed += dt * 1000 * paceScale;
+        if (!isTransitioning && !aboutOpen && !gateOpen && !revealRunning) planeElapsed += dt * 1000 * paceScale;
 
         const progress = Math.max(0, Math.min(1, planeElapsed / curPlane.duration));
         voyageFill.style.width = (progress * 100) + '%';
@@ -2007,8 +3283,9 @@
           gpcrGroup.rotation.y = t * 0.35;
 
         } else if (activePlaneIdx === 5) {
-          camera.position.set(-1.4 + progress * 3.0, 2.05 + progress * 0.85, -1.2 - progress * 2.5);
-          camera.lookAt(0.2 + curLookX * 1.8, 1.55 + progress * 0.65 + curLookY * 0.85, -12.0);
+          const narrowLift = window.innerWidth < 860 ? -1.75 : -0.45;
+          camera.position.set(-1.4 + progress * 3.0, 2.15 + progress * 0.85, -0.6 - progress * 2.5);
+          camera.lookAt(0.2 + curLookX * 1.8, 1.55 + narrowLift + progress * 0.55 + curLookY * 0.85, -12.0);
 
           trappedCars.forEach(car => {
             car.t = (car.t + dt * car.speed * (0.7 + Math.abs(paceScale) * 0.4)) % 1;
@@ -2061,9 +3338,304 @@
         renderer.render(scene, camera);
       }
 
+      // =====================================================================
+      // 6. ABOUT ME OVERLAY (3 Neon Green-Blue Screenshots)
+      // =====================================================================
+      const ABOUT_SHOTS = {
+        values: {
+          src: 'assets/about-values.webp',
+          alt: 'Kazz Core Values',
+          ja: 'Integrity（誠実）・Loyalty（忠義）・Competence（実力）・Autonomy（自律）・Growth（成長）・Fairness（公正）・Stewardship（責任）・Truth（真実）。',
+          en: 'Integrity, Loyalty, Competence, Autonomy, Growth, Fairness, Stewardship, Truth — principles that govern every build and partnership.'
+        },
+        personality: {
+          src: 'assets/about-personality.webp',
+          alt: 'Kazz Personality Traits',
+          ja: 'システム思考・戦略設計・保護的メンター・知的独立・高い主体性・証拠主義・理想を現実に落とす野心家。',
+          en: 'Systems thinker, strategic planner, protective mentor, intellectually independent, high agency, evidence-driven, ambitious idealist.'
+        },
+        blindspots: {
+          src: 'assets/about-blindspots.webp',
+          alt: 'Kazz Potential Blind Spots',
+          ja: '「10の正当な道が同時に見える」こと自体が最大の課題。だからこそ30/60/90日の明確なゲートと優先順位で制御する。',
+          en: 'Seeing ten legitimate paths where others see one is both the superpower and the trap—managed through strict 30/60/90-day execution gates.'
+        }
+      };
+      const aboutBackdrop = document.getElementById('aboutBackdrop');
+      const aboutShotImg = document.getElementById('aboutShotImg');
+      const aboutShotNote = document.getElementById('aboutShotNote');
+      let currentAboutShot = 'values';
+
+      function setAboutShot(key) {
+        currentAboutShot = key;
+        const d = ABOUT_SHOTS[key];
+        aboutShotImg.src = d.src;
+        aboutShotImg.alt = d.alt;
+        aboutShotNote.textContent = lang === 'ja' ? d.ja : d.en;
+        document.querySelectorAll('.about-tab').forEach(t => t.classList.toggle('active', t.getAttribute('data-shot') === key));
+      }
+      function openAbout() {
+        aboutOpen = true;
+        setAboutShot(currentAboutShot);
+        aboutBackdrop.classList.add('open');
+      }
+      function closeAbout() {
+        aboutOpen = false;
+        aboutBackdrop.classList.remove('open');
+      }
+      document.getElementById('aboutTrigger').addEventListener('click', openAbout);
+      document.getElementById('valuesTickerWrap').addEventListener('click', openAbout);
+      document.getElementById('aboutCloseBtn').addEventListener('click', closeAbout);
+      aboutBackdrop.addEventListener('click', e => { if (e.target === aboutBackdrop) closeAbout(); });
+      document.querySelectorAll('.about-tab').forEach(t => t.addEventListener('click', () => setAboutShot(t.getAttribute('data-shot'))));
+      window.addEventListener('keydown', e => { if (e.key === 'Escape') { closeAbout(); hideExamplePopup(true); } });
+
+      // =====================================================================
+      // 7. FIRST-VISIT GATE & ONE-TIME 5s REVERSE CIVILIZATION REVEAL
+      // =====================================================================
+      const REVEAL_KEY = 'kazz_reveal_played_v1';
+      function hasRevealPlayed() {
+        try {
+          if (localStorage.getItem(REVEAL_KEY) === '1') return true;
+        } catch (_) {}
+        return document.cookie.indexOf(REVEAL_KEY + '=1') !== -1;
+      }
+      function markRevealPlayedForever() {
+        try { localStorage.setItem(REVEAL_KEY, '1'); } catch (_) {}
+        document.cookie = REVEAL_KEY + '=1; max-age=315360000; path=/; SameSite=Lax';
+      }
+
+      const arrivalGate = document.getElementById('arrivalGate');
+      const gateLangJa = document.getElementById('gateLangJa');
+      const gateLangEn = document.getElementById('gateLangEn');
+      const gateVolSlider = document.getElementById('gateVolSlider');
+      const gateVolPct = document.getElementById('gateVolPct');
+      const gateEnterBtn = document.getElementById('gateEnterBtn');
+
+      function syncGateCopy() {
+        document.getElementById('gateHeadline').textContent = lang === 'ja' ? '言語と音量を選択して入場' : 'Select Language & Volume';
+        document.getElementById('gateSub').textContent = lang === 'ja'
+          ? '初回のみ、人類史を逆再生する5秒間のグランドリビールが再生されます。'
+          : 'First visit only: a 5-second reverse flashback of human civilization unfolds before entry.';
+        document.getElementById('gateVolLbl').textContent = lang === 'ja' ? 'AUDIO / 音量' : 'AUDIO VOLUME';
+        gateEnterBtn.textContent = lang === 'ja' ? 'BEGIN REVEAL // 開始' : 'BEGIN REVEAL // ENTER';
+        gateLangJa.classList.toggle('active', lang === 'ja');
+        gateLangEn.classList.toggle('active', lang === 'en');
+      }
+
+      gateLangJa.addEventListener('click', () => { lang = 'ja'; applyLanguageChrome(); syncGateCopy(); });
+      gateLangEn.addEventListener('click', () => { lang = 'en'; applyLanguageChrome(); syncGateCopy(); });
+      gateVolSlider.addEventListener('input', e => {
+        gateVolPct.textContent = e.target.value + '%';
+        document.getElementById('volumeSlider').value = e.target.value;
+      });
+
+      function runOneTimeGrandReveal(chosenVol) {
+        markRevealPlayedForever();
+        revealRunning = true;
+        gateOpen = false;
+        arrivalGate.classList.add('hidden');
+        document.getElementById('volumeSlider').value = String(chosenVol);
+        setVolume(chosenVol);
+
+        const overlay = document.getElementById('grandReveal');
+        const rCanvas = document.getElementById('revealCanvas');
+        const ctx = rCanvas.getContext('2d');
+        const numEl = document.getElementById('revealNum');
+        const epochEl = document.getElementById('revealEpoch');
+        const lblEl = document.getElementById('revealLabel');
+        const barFill = document.getElementById('revealBarFill');
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        rCanvas.width = window.innerWidth * dpr;
+        rCanvas.height = window.innerHeight * dpr;
+        ctx.scale(dpr, dpr);
+        overlay.classList.add('active');
+
+        const stages = [
+          { yr: '2026 CE →', ja: '摩天楼と軌道の空', en: 'SKYSCRAPERS & ORBITAL SKIES' },
+          { yr: '1950 CE →', ja: '高速道路網と接続', en: 'HIGHWAYS & GLOBAL GRIDS' },
+          { yr: '1400 CE →', ja: '城塞と都市の構造', en: 'CASTLES & STRUCTURED TOWNS' },
+          { yr: '8,000 BCE →', ja: '定住集落と最初の道具', en: 'SETTLEMENTS & FIRST TOOLS' },
+          { yr: '300,000 BCE →', ja: '焚き火と星明かり', en: 'HOMO SAPIENS & FIRST FIRE' }
+        ];
+
+        const TOTAL_MS = 5200;
+        const startT = performance.now();
+
+        function drawReverseFlashback(p) {
+          const w = window.innerWidth, h = window.innerHeight;
+          ctx.clearRect(0, 0, w, h);
+
+          // Stage index runs 0 (modern skyscrapers) -> 4 (campfires / starlight)
+          const inv = 1 - p;
+          const idx = Math.min(4, Math.floor(p * 5));
+          const remSec = Math.max(1, Math.ceil((1 - p) * 5));
+          numEl.textContent = String(remSec);
+          epochEl.textContent = stages[idx].yr + (lang === 'ja' ? ' 逆再生' : ' REWIND');
+          lblEl.textContent = lang === 'ja' ? stages[idx].ja : stages[idx].en;
+          barFill.style.transform = `scaleX(${Math.max(0, inv)})`;
+
+          // Semi-transparent architectural silhouettes collapsing backward
+          ctx.save();
+          ctx.translate(w / 2, h * 0.72);
+          ctx.strokeStyle = `rgba(144, 224, 239, ${0.42 * (1 - p * 0.45)})`;
+          ctx.lineWidth = 1.1;
+
+          // Skyscrapers dissolving down into town roofs into campfires
+          const towerCount = Math.max(3, Math.floor(26 * (1 - p * 0.85)));
+          for (let i = 0; i < towerCount; i++) {
+            const x = ((i / towerCount) - 0.5) * w * 0.88;
+            const bw = 12 + (i % 5) * 9;
+            const bh = (60 + ((i * 73) % 210)) * Math.max(0.08, 1 - p * 0.92);
+            ctx.strokeRect(x - bw / 2, -bh, bw, bh);
+          }
+
+          // Pulling light-trail highways in reverse
+          ctx.strokeStyle = `rgba(248, 196, 113, ${0.55 * Math.sin(Math.min(1, p * 1.2) * Math.PI)})`;
+          for (let r = 0; r < 10; r++) {
+            const rad = 60 + r * 38;
+            ctx.beginPath();
+            ctx.arc(0, 60, rad * (0.4 + inv * 0.9), Math.PI * 1.1, Math.PI * 1.9);
+            ctx.stroke();
+          }
+
+          // Final embers / stars pulling to origin
+          const emberCount = Math.floor(20 + p * 55);
+          for (let e = 0; e < emberCount; e++) {
+            const ang = (e * 2.3999) + p * 4.5;
+            const dist = ((e * 19) % 260) * (1 - p * 0.55);
+            const ex = Math.cos(ang) * dist;
+            const ey = -40 + Math.sin(ang) * dist * 0.65;
+            ctx.fillStyle = e % 2 === 0 ? `rgba(244,162,97,${0.35 + p * 0.5})` : `rgba(144,224,239,${0.3 + p * 0.4})`;
+            ctx.fillRect(ex, ey, 2.2, 2.2);
+          }
+          ctx.restore();
+        }
+
+        function tickReveal(now) {
+          const p = Math.min(1, (now - startT) / TOTAL_MS);
+          drawReverseFlashback(p);
+          if (p < 1) {
+            requestAnimationFrame(tickReveal);
+          } else {
+            overlay.classList.remove('active');
+            revealRunning = false;
+            planeElapsed = 0;
+            activateWorld(0, false, true);
+          }
+        }
+        requestAnimationFrame(tickReveal);
+      }
+
+      gateEnterBtn.addEventListener('click', () => {
+        runOneTimeGrandReveal(Number(gateVolSlider.value));
+      });
+
+
+      // =====================================================================
+      // 8. V5: RADIAL STAR-WARP BURST, QUICK-JUMP SEGMENTS, MIX TOGGLE, SOURCES
+      // =====================================================================
+      const warpCanvas = document.getElementById('warpCanvas');
+      const wCtx = warpCanvas.getContext('2d');
+      let warpActive = false, warpStart = 0;
+
+      function triggerWarpBurst() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        warpCanvas.width = window.innerWidth * dpr;
+        warpCanvas.height = window.innerHeight * dpr;
+        wCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        warpActive = true;
+        warpStart = performance.now();
+        warpCanvas.classList.add('active');
+
+        function stepWarp(now) {
+          const p = (now - warpStart) / 560;
+          const w = window.innerWidth, h = window.innerHeight;
+          wCtx.clearRect(0, 0, w, h);
+          if (p >= 1) {
+            warpActive = false;
+            warpCanvas.classList.remove('active');
+            return;
+          }
+          const cx = w / 2, cy = h * 0.44;
+          const count = 64;
+          for (let i = 0; i < count; i++) {
+            const ang = (i / count) * Math.PI * 2 + (i % 3) * 0.08;
+            const r0 = (40 + (i * 29) % 140) * (0.6 + p * 2.2);
+            const len = (35 + (i % 5) * 28) * Math.sin(p * Math.PI);
+            wCtx.strokeStyle = i % 2 === 0
+              ? `rgba(248, 196, 113, ${(1 - p) * 0.72})`
+              : `rgba(144, 224, 239, ${(1 - p) * 0.65})`;
+            wCtx.lineWidth = 1.2;
+            wCtx.beginPath();
+            wCtx.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0 * 0.78);
+            wCtx.lineTo(cx + Math.cos(ang) * (r0 + len), cy + Math.sin(ang) * (r0 + len) * 0.78);
+            wCtx.stroke();
+          }
+          requestAnimationFrame(stepWarp);
+        }
+        requestAnimationFrame(stepWarp);
+      }
+
+      // Clickable bottom segment quick-jump bar
+      const jumpSegWrap = document.getElementById('jumpSegments');
+      PLANES.forEach((pl, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'jump-seg' + (i === 0 ? ' active' : '');
+        b.title = pl.scaleLabel;
+        b.setAttribute('aria-label', 'Jump to ' + pl.scaleLabel);
+        b.addEventListener('click', () => {
+          if (i !== activePlaneIdx) activateWorld(i, false, false);
+        });
+        jumpSegWrap.appendChild(b);
+      });
+
+      // Keyboard quick-jump (ArrowLeft / ArrowRight / 1-6)
+      window.addEventListener('keydown', e => {
+        if (gateOpen || revealRunning || aboutOpen) return;
+        if (e.key === 'ArrowRight') activateWorld(activePlaneIdx + 1, false, false);
+        else if (e.key === 'ArrowLeft') activateWorld(activePlaneIdx - 1, false, false);
+        else if (e.key >= '1' && e.key <= '6') activateWorld(Number(e.key) - 1, false, false);
+      });
+
+      // Full Mix vs. Ambient Guitar-Only toggle
+      const mixToggleBtn = document.getElementById('mixToggleBtn');
+      mixToggleBtn.addEventListener('click', () => {
+        guitarOnlyMode = !guitarOnlyMode;
+        mixToggleBtn.textContent = guitarOnlyMode ? 'GTR' : 'FULL';
+        mixToggleBtn.classList.toggle('guitar-only', guitarOnlyMode);
+        if (drumBus && audioCtx) {
+          drumBus.gain.cancelScheduledValues(audioCtx.currentTime);
+          drumBus.gain.setTargetAtTime(guitarOnlyMode ? 0.0001 : 0.86, audioCtx.currentTime, 0.14);
+        }
+      });
+
+      // Verified Sources popover
+      const sourcesPopover = document.getElementById('sourcesPopover');
+      const sourcesBtn = document.getElementById('sourcesBtn');
+      sourcesBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        sourcesPopover.classList.toggle('open');
+      });
+      document.getElementById('sourcesCloseBtn').addEventListener('click', () => sourcesPopover.classList.remove('open'));
+      document.addEventListener('click', e => {
+        if (sourcesPopover.classList.contains('open') && !sourcesPopover.contains(e.target) && e.target !== sourcesBtn) {
+          sourcesPopover.classList.remove('open');
+        }
+      });
+      window.addEventListener('keydown', e => { if (e.key === 'Escape') sourcesPopover.classList.remove('open'); });
+
       applyLanguageChrome();
       activateWorld(0, false, true);
       updatePaceHUD();
+
+      if (!hasRevealPlayed()) {
+        gateOpen = true;
+        syncGateCopy();
+        arrivalGate.classList.remove('hidden');
+      }
       animate();
     })();
   </script>
