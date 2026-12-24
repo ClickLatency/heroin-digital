@@ -2118,6 +2118,150 @@
       .subfocus-pill { display: none; }
     }
 
+
+    /* === V10 MATRIX / METEOR LEXICON STREAM, TECHY HUD & MARKET PROOF BADGES === */
+    #matrixMeteorCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 4;
+      pointer-events: none;
+      opacity: 0.78;
+      mix-blend-mode: screen;
+    }
+
+    #lexiconStream {
+      z-index: 5 !important;
+    }
+    .lex-particle {
+      max-width: 280px;
+      padding: 5px 11px;
+      border-left: 2px solid rgba(0, 255, 198, 0.42);
+      border-top: 1px solid rgba(144, 224, 239, 0.14);
+      border-radius: 0 7px 7px 0;
+      background: linear-gradient(90deg, rgba(4, 14, 26, 0.56) 0%, rgba(4, 10, 20, 0.18) 78%, transparent 100%);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      box-shadow: -4px 0 16px rgba(0, 255, 198, 0.10);
+    }
+    .lex-particle.meteor-style {
+      border-left-color: rgba(248, 196, 113, 0.62);
+      box-shadow: -6px 0 20px rgba(248, 196, 113, 0.16);
+    }
+    .lex-code-prefix {
+      font-size: 8px;
+      letter-spacing: 0.18em;
+      color: rgba(0, 255, 198, 0.62);
+      margin-bottom: 1px;
+    }
+    .lex-term {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: rgba(248, 196, 113, 0.76);
+    }
+    .lex-def {
+      font-size: 9.8px;
+      line-height: 1.35;
+      color: rgba(224, 242, 254, 0.54);
+      margin-top: 2px;
+    }
+
+    /* Techy Top Azimuth Compass Tape */
+    .azimuth-tape {
+      position: fixed;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(440px, 42vw);
+      height: 16px;
+      z-index: 8;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.18em;
+      color: rgba(144, 224, 239, 0.44);
+      border-bottom: 1px solid rgba(144, 224, 239, 0.14);
+      mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+    }
+    .azimuth-center-pip {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Techy Rotating Astrolabe / Radar Reticle & Live Hex System Bus */
+    .tech-radar-widget {
+      position: fixed;
+      right: clamp(18px, 2.2vw, 32px);
+      bottom: clamp(56px, 7.8vh, 76px);
+      z-index: 8;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0.72;
+    }
+    .tech-bus-readout {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.2px;
+      line-height: 1.38;
+      letter-spacing: 0.13em;
+      color: rgba(144, 224, 239, 0.62);
+    }
+    .tech-bus-hex {
+      color: rgba(0, 255, 198, 0.75);
+    }
+    .radar-svg {
+      width: 38px;
+      height: 38px;
+    }
+    .radar-ring-spin {
+      transform-origin: 50% 50%;
+      animation: radarSpin 14s linear infinite;
+    }
+    .radar-ring-rev {
+      transform-origin: 50% 50%;
+      animation: radarSpinRev 9s linear infinite;
+    }
+    @keyframes radarSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes radarSpinRev {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* Verified Financial / Macro Market Scale Strip on Each Plane */
+    .market-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(248, 196, 113, 0.15), rgba(144, 224, 239, 0.08));
+      border: 1px solid rgba(248, 196, 113, 0.44);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.2px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      color: var(--gold);
+    }
+
+    @media (max-width: 960px) {
+      .azimuth-tape, .tech-radar-widget { display: none; }
+    }
+    @media (max-width: 680px) {
+      .market-stat-pill { font-size: 8.5px; padding: 2px 8px; }
+    }
+
   </style>
 </head>
 <body>
@@ -2126,7 +2270,35 @@
     <div id="fwHuge" class="fw-huge">FOUNDING AGE</div>
     <div id="fwSub" class="fw-sub">DIGITAL GOLD RUSH · ERA OF IDEAS &amp; BUILDERS</div>
   </div>
+  <canvas id="matrixMeteorCanvas" aria-hidden="true"></canvas>
   <div id="lexiconStream" aria-hidden="true"></div>
+
+  <!-- Techy Aerospace Azimuth & Coordinate Tape -->
+  <div class="azimuth-tape" aria-hidden="true">
+    <span id="azLeft">285° WNW</span>
+    <span>· · ·</span>
+    <span id="azCenter" class="azimuth-center-pip">▼ 000° N // LOCK</span>
+    <span>· · ·</span>
+    <span id="azRight">075° ENE</span>
+  </div>
+
+  <!-- Techy Rotating Astrolabe Radar & Live Hex Bus Telemetry -->
+  <div class="tech-radar-widget" aria-hidden="true">
+    <div class="tech-bus-readout">
+      <div id="techBusLine1" class="tech-bus-hex">SYS.BUS // 0x8F4A·C91E</div>
+      <div id="techBusLine2">LATENCY 0.42ms · 60Hz SYNC</div>
+    </div>
+    <svg class="radar-svg" viewBox="0 0 44 44" fill="none">
+      <circle cx="22" cy="22" r="19" stroke="rgba(144,224,239,0.24)" stroke-width="1"/>
+      <circle class="radar-ring-spin" cx="22" cy="22" r="15" stroke="#F8C471" stroke-width="1.1" stroke-dasharray="14 8 4 8"/>
+      <circle class="radar-ring-rev" cx="22" cy="22" r="10" stroke="#00FFC6" stroke-width="1" stroke-dasharray="8 6"/>
+      <line x1="22" y1="2" x2="22" y2="9" stroke="rgba(248,196,113,0.65)" stroke-width="1"/>
+      <line x1="22" y1="35" x2="22" y2="42" stroke="rgba(248,196,113,0.65)" stroke-width="1"/>
+      <line x1="2" y1="22" x2="9" y2="22" stroke="rgba(248,196,113,0.65)" stroke-width="1"/>
+      <line x1="35" y1="22" x2="42" y2="22" stroke="rgba(248,196,113,0.65)" stroke-width="1"/>
+      <circle cx="22" cy="22" r="2" fill="#F8C471"/>
+    </svg>
+  </div>
   <div id="spatialOverlay" aria-hidden="true"></div>
   <div class="cinema-grade" aria-hidden="true"></div>
   <div class="film-grain" aria-hidden="true"></div>
@@ -2198,8 +2370,7 @@
           <input id="volumeSlider" class="vol-slider" type="range" min="0" max="100" value="0" aria-label="Audio Volume" />
           <canvas id="fftMiniCanvas" width="28" height="14" class="fft-mini" aria-hidden="true"></canvas>
           <span id="liveBpmPill" class="bpm-pill" title="Speed-Reactive Tempo">136 BPM</span>
-          <button id="mixToggleBtn" type="button" class="mix-btn" title="Toggle Full Mix / Ambient Guitar Only">FULL</button>
-          <button id="loopLockBtn" type="button" class="mix-btn" title="Lock / Loop Current World (Spacebar)">AUTO</button>
+
         </div>
         <span class="dock-sep" aria-hidden="true"></span>
         <button id="langToggle" type="button" class="lang-btn" aria-label="Switch Language Japanese or English">
@@ -2216,6 +2387,7 @@
         <div class="flex flex-wrap items-center gap-3 mb-1">
           <span id="planeTag" class="mono text-[10.5px] tracking-[0.18em]" style="color: var(--gold);">PLANE 01 // THE ARCHITECTURAL STANCE</span>
           <span id="subFocusBadge" class="subfocus-pill">FOCUS 01 / 03</span>
+          <span id="marketStatBadge" class="market-stat-pill">$2.6T-$4.4T/YR AI VALUE · $2.41T US SW FAILURE COST</span>
           <span id="planePillar" class="mono text-[10px] tracking-[0.12em]" style="color: var(--ice);">PRODUCTS EXPIRE. THE FORGE ENDURES</span>
         </div>
 
@@ -2383,12 +2555,15 @@
       <span class="mono text-[10px] tracking-[0.16em]" style="color: var(--ice);">VERIFIED SOURCES // 出典一覧</span>
       <button id="sourcesCloseBtn" type="button" class="ex-pop-close" aria-label="Close sources">×</button>
     </div>
-    <ul class="sources-list">
-      <li><strong style="color:var(--gold);">43% daily habit loop</strong> · USC Wendy Wood, <em>Good Habits, Bad Habits</em> · <a href="https://dornsife.usc.edu/wendy-wood/good-habits-bad-habits/" target="_blank" rel="noopener noreferrer">dornsife.usc.edu ↗</a></li>
-      <li><strong style="color:var(--gold);">80% disengaged ($10T / 9% GDP)</strong> · Gallup <em>State of the Global Workplace 2026</em> · <a href="https://www.gallup.com/workplace/349484/state-of-the-global-workplace.aspx" target="_blank" rel="noopener noreferrer">gallup.com ↗</a></li>
-      <li><strong style="color:var(--gold);">49 hrs/yr ($85.8B US congestion)</strong> · INRIX <em>2025 Global Traffic Scorecard</em> · <a href="https://inrix.com/resources/traffic-scorecard-2025/?rpage=2&amp;per_page=12" target="_blank" rel="noopener noreferrer">inrix.com ↗</a></li>
-      <li><strong style="color:var(--gold);">C₂₁H₃₀O₂ isomers (Δ9-THC vs CBD / Δ8)</strong> · PubChem / Chemistry LibreTexts · <a href="https://en.wikipedia.org/wiki/%CE%948-Tetrahydrocannabinol" target="_blank" rel="noopener noreferrer">Δ8-THC Reference ↗</a> · <a href="https://chem.libretexts.org/Courses/Sonoma_State_University/SSU_Chem_335A/Material_for_Exam_2/Unit_5%3A_Stereochemistry_at_Tetrahedral_Centers/5.12_Chirality_in_Nature_and_Chiral_Environments" target="_blank" rel="noopener noreferrer">Stereochemistry ↗</a></li>
-      <li><strong style="color:var(--gold);">XPLOC 2026 Results</strong> · 68 1st-place finishes, 419 top-10, $198,500+ earnings · <a href="https://xploc.online" target="_blank" rel="noopener noreferrer">xploc.online ↗</a></li>
+    <ul class="sources-list" style="max-height: 290px; overflow-y: auto; padding-right: 4px;">
+      <li><strong style="color:var(--gold);">$2.6T-$4.4T/yr enterprise AI value ($12T-$22.9T total)</strong> · McKinsey Global Institute · <a href="https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-economic-potential-of-generative-ai-the-next-productivity-frontier" target="_blank" rel="noopener noreferrer">mckinsey.com ↗</a></li>
+      <li><strong style="color:var(--gold);">$2.41T/yr US poor software quality ($1.52T tech debt)</strong> · CISQ / Synopsys Report · <a href="https://www.it-cisq.org/the-cost-of-poor-quality-software-in-the-us-a-2022-report/" target="_blank" rel="noopener noreferrer">it-cisq.org ↗</a></li>
+      <li><strong style="color:var(--gold);">$2.887T global defense spend (2025 record, +41% decade)</strong> · SIPRI Fact Sheet 2026 · <a href="https://www.sipri.org/publications/2026/sipri-fact-sheets/trends-world-military-expenditure-2025" target="_blank" rel="noopener noreferrer">sipri.org ↗</a></li>
+      <li><strong style="color:var(--gold);">$2.67B avg drug R&amp;D cost &amp; ~91.5% preclinical attrition</strong> · Deloitte 2026 / Tufts CSDD / HHS ASPE · <a href="https://intuitionlabs.ai/articles/cost-to-bring-a-drug-to-market" target="_blank" rel="noopener noreferrer">Benchmark Table ↗</a></li>
+      <li><strong style="color:var(--gold);">$1T/yr lost productivity (12B workdays, 1B affected)</strong> · World Health Organization (WHO) · <a href="https://www.who.int/news-room/fact-sheets/detail/mental-health-at-work" target="_blank" rel="noopener noreferrer">who.int ↗</a></li>
+      <li><strong style="color:var(--gold);">$10.22M record US data breach ($4.44M global, +$670K shadow AI)</strong> · IBM 2025 Breach Report · <a href="https://www.bakerdonelson.com/webfiles/Publications/20250822_Cost-of-a-Data-Breach-Report-2025.pdf" target="_blank" rel="noopener noreferrer">IBM/Ponemon PDF ↗</a></li>
+      <li><strong style="color:var(--gold);">43% habit / 80% disengaged ($10T) / 49 hrs gridlock ($85.8B)</strong> · <a href="https://dornsife.usc.edu/wendy-wood/good-habits-bad-habits/" target="_blank" rel="noopener noreferrer">USC ↗</a> · <a href="https://www.gallup.com/workplace/349484/state-of-the-global-workplace.aspx" target="_blank" rel="noopener noreferrer">Gallup 2026 ↗</a> · <a href="https://inrix.com/resources/traffic-scorecard-2025/?rpage=2&amp;per_page=12" target="_blank" rel="noopener noreferrer">INRIX 2025 ↗</a></li>
+      <li><strong style="color:var(--gold);">C₂₁H₃₀O₂ isomers &amp; XPLOC 2026 ($198.5K+ / 68× 1st)</strong> · <a href="https://en.wikipedia.org/wiki/%CE%948-Tetrahydrocannabinol" target="_blank" rel="noopener noreferrer">Δ8/Δ9 Ref ↗</a> · <a href="https://xploc.online" target="_blank" rel="noopener noreferrer">xploc.online ↗</a></li>
     </ul>
   </div>
 
@@ -2504,6 +2679,33 @@
       //     Subquantum Math & Hex-Cryptology Layering, Human Emotion Mapping &
       //     Mental Health, Human Bio-Physiology Optimization, Self-Iterating AI)
       // =====================================================================
+      const PLANE_MARKET_STATS = [
+        {
+          ja: '市場規模: 生成AI年2.6〜4.4兆ドル創出 (McKinsey) · 米ソフト品質不良損失 年2.41兆ドル (CISQ)',
+          en: '$2.6T-$4.4T/YR AI VALUE (MCKINSEY) · $2.41T/YR US BAD-SOFTWARE COST (CISQ)'
+        },
+        {
+          ja: '市場規模: 世界防衛支出 過去最高2.887兆ドル・10年で+41%成長 (SIPRI 2025/2026)',
+          en: '$2.887T RECORD GLOBAL DEFENSE SPEND · +41% DECADE SURGE (SIPRI 2025)'
+        },
+        {
+          ja: '市場規模: 新薬開発平均26.7億ドル (Deloitte) · 前臨床から市販到達率わずか約8.5% (HHS/ASPE)',
+          en: '$2.67B AVG DRUG R&D COST (DELOITTE) · 91.5% PIPELINE ATTRITION (HHS/ASPE)'
+        },
+        {
+          ja: '市場規模: メンタル不調による世界生産性損失 年1兆ドル・年間120億労働日喪失 (WHO)',
+          en: '$1.0T/YR LOST PRODUCTIVITY · 12B WORKDAYS LOST GLOBALLY (WHO)'
+        },
+        {
+          ja: '市場規模: 米国データ侵害平均コスト過去最高 1,022万ドル・無統制AIで+67万ドル悪化 (IBM 2025)',
+          en: '$10.22M RECORD US BREACH COST · +$670K SHADOW-AI PENALTY (IBM 2025)'
+        },
+        {
+          ja: '市場規模: AI長期経済圏 年15.5〜22.9兆ドル (McKinsey) vs 非熱意損失 年10兆ドル (Gallup)',
+          en: '$15.5T-$22.9T AI FRONTIER (MCKINSEY) VS. $10T DISENGAGEMENT LOSS (GALLUP)'
+        }
+      ];
+
       const PLANES = [
         {
           id: 'gates',
@@ -2521,12 +2723,12 @@
               {
                 seed: 'PROOF 01 // COCKPIT + SCCH 自律開発エンジン',
                 product: '過去の失敗を隔離環境で再現し、自ら修正パッチとテストを積み上げる開発管制基盤。人間の最終承認のもとで開発速度が複利で跳ね上がる。',
-                gate: '実証済: 26パス記憶照合とワーカー隔離 ｜ 展開: 開発基盤ライセンス'
+                gate: '米ソフト品質不良損失 年2.41兆ドル・技術負債1.52兆ドル(CISQ)を削る26パス隔離基盤'
               },
               {
                 seed: 'PROOF 02 // 10課題ブラインド監査ハーネス',
                 product: '雰囲気や流行り言葉のAI導入を終わらせる定量監査。手戻り率、人間の所要分数、1成果あたりの実コストを冷徹な数字で可視化する。',
-                gate: '起動14日・追加インフラ費 $0 ｜ 展開: 法人向け技術監査'
+                gate: '生成AI経済価値 年2.6〜4.4兆ドル(McKinsey)の75%が集中する開発・R&D領域を14日で定量監査'
               },
               {
                 seed: 'PROOF 03 // BRIDGECONNECTOR 垂直製品化',
@@ -2544,12 +2746,12 @@
               {
                 seed: 'PROOF 01 // COCKPIT + SCCH DEV HARNESS',
                 product: 'Replays past failures inside isolated sandboxes, drafts verified fixes, and turns every mistake into permanent engineering speed under human sign-off.',
-                gate: 'Verified: 26 graph-sync passes & worker isolation | B2B dev licensing'
+                gate: 'Targets $2.41T/yr US poor-software loss & $1.52T tech debt (CISQ) | 26-pass sync'
               },
               {
                 seed: 'PROOF 02 // BLIND EVALUATION ENGINE',
                 product: 'Strips the hype out of enterprise AI by measuring hard failure rates, human review minutes, and true cost per accepted result.',
-                gate: '14-day spin-up on $0 extra infra | High-margin technical audits'
+                gate: 'Audits R&D & engineering where 75% of $2.6T-$4.4T/yr AI value concentrates (McKinsey)'
               },
               {
                 seed: 'PROOF 03 // BRIDGECONNECTOR FULL-STACK PROOF',
@@ -2575,7 +2777,7 @@
               {
                 seed: 'PROOF 01 // 通信途絶に耐える戦術・兵站台帳',
                 product: '電波が断たれた複数拠点の間でも物資や状況の二重計上を防ぎ、回線復帰と同時に矛盾なく状態を統合するフィールド同期ソフト。',
-                gate: '災害即応・非戦闘ロジスティクスから参入 ｜ 高単価デュアルユース領域'
+                gate: '世界防衛支出 過去最高2.887兆ドル・NATO 1.58兆ドル(SIPRI 2025)の非戦闘兵站・通信耐性市場'
               },
               {
                 seed: 'PROOF 02 // LINUX KVM 決定論スナップショット隔離',
@@ -2598,7 +2800,7 @@
               {
                 seed: 'PROOF 01 // DENIED-COMMS TACTICAL LOGISTICS LEDGER',
                 product: 'Prevents duplicate supply dispatch and state drift across cut-off field teams, reconciling cleanly the second signal returns.',
-                gate: 'Dual-use disaster response & logistics | High-contract-value vertical'
+                gate: 'Addresses $2.887T global defense & dual-use logistics market (+41% decade growth, SIPRI)'
               },
               {
                 seed: 'PROOF 02 // LINUX KVM DETERMINISTIC SANDBOX',
@@ -2629,7 +2831,7 @@
               {
                 seed: 'PROOF 01 // 顕微鏡タイムラプス誤検出ガード',
                 product: '培養バッチの違いで画像分類AIが起こす「見せかけの発見（偽陽性）」を論文や出荷の前に自動摘発する細胞研究用QAソフト。',
-                gate: '72標的×622枚の分割コホート検証ロジックを直転用 ｜ バイオ研究室向け'
+                gate: '1新薬平均26.7億ドル(Deloitte)・成功率約8.5%(ASPE)の創薬で偽陽性による資金焼却を阻止'
               },
               {
                 seed: 'PROOF 02 // 生体リカバリ＆競技コンディショニング基盤',
@@ -2652,7 +2854,7 @@
               {
                 seed: 'PROOF 01 // CELLULAR MICROSCOPY FALSE-POSITIVE GUARD',
                 product: 'Audits automated cell-division classifiers across imaging batches so lighting or plate artifacts never masquerade as biological discovery.',
-                gate: 'Direct port of our 72-target, 622-frame vision audit | For wet labs'
+                gate: 'Protects $2.67B/drug R&D pipelines (Deloitte) where 91.5% of candidates fail (HHS/ASPE)'
               },
               {
                 seed: 'PROOF 02 // HUMAN BIO-PHYSIOLOGY READINESS ENGINE',
@@ -2683,7 +2885,7 @@
               {
                 seed: 'PROOF 01 // 本人主権の感情・意思決定グラフ',
                 product: '不透明なAI診断を一切排し、本人が自分の感情・選択肢・結果を視覚的な地図として編集・削除でき、望む相手とだけ共有できる心理ケア基盤。',
-                gate: '隠れた心理スコアリングゼロの倫理設計 ｜ カウンセリング・EAP領域'
+                gate: '年間120億労働日・1兆ドルの世界生産性損失(WHO)を生むメンタルケア領域への高信頼アプローチ'
               },
               {
                 seed: 'PROOF 02 // COCKPIT + SCCH 自己記憶する開発頭脳',
@@ -2706,7 +2908,7 @@
               {
                 seed: 'PROOF 01 // USER-OWNED EMOTION & DECISION MAPPER',
                 product: 'Lets people author, edit, delete, and selectively share visual graphs of triggers and choices with clinicians, with zero hidden AI scoring.',
-                gate: 'Built on strict user ownership | Clinical therapy & mental health'
+                gate: 'Addresses $1T/yr in lost global productivity & 12B lost workdays (WHO) with zero hidden scoring'
               },
               {
                 seed: 'PROOF 02 // SELF-ITERATING INSTITUTIONAL MEMORY',
@@ -2737,7 +2939,7 @@
               {
                 seed: 'PROOF 01 // C₂₁H₃₀O₂ 異性体の科学と16進多層暗号監査',
                 product: '同じ C₂₁H₃₀O₂ でもピラン環1つの開閉でΔ9-THCとCBDに分かれるように、鍵派生や16進プロトコル境界の1ビットの隙を認可環境で検証・補強する。',
-                gate: '離散・サブ量子数理の応用検証 ｜ 組込機器・金融・防衛セキュリティ'
+                gate: '米国平均1,022万ドル・AI供給網悪用で拡大する過去最高データ侵害損失(IBM 2025)を境界で防ぐ'
               },
               {
                 seed: 'PROOF 02 // BRIDGECONNECTOR 署名済み診断スイート ($39)',
@@ -2760,7 +2962,7 @@
               {
                 seed: 'PROOF 01 // C₂₁H₃₀O₂ PRECISION & HEX-CRYPTOLOGY AUDITING',
                 product: 'Just as closing one pyran ring in C₂₁H₃₀O₂ flips CBD into CB1-binding Δ9-THC, our security suite stress-tests single-bit boundaries in multi-layer hex protocols.',
-                gate: 'Applies discrete & subquantum math rigor to embedded & enterprise security'
+                gate: 'Counters record $10.22M avg US breach cost & +$670K shadow-AI exposure (IBM 2025)'
               },
               {
                 seed: 'PROOF 02 // BRIDGECONNECTOR DIAGNOSTIC SUITE ($39)',
@@ -3501,7 +3703,9 @@
         el.className = 'spatial-pin';
         el.innerHTML = `<div class="pin-head"></div><div class="pin-sub"></div>`;
         document.getElementById('spatialOverlay').appendChild(el);
-        spatialPinsData.push({ planeIdx, pos: new THREE.Vector3(x, y, z), ja: [jaHead, jaSub], en: [enHead, enSub], el });
+        const rec = { planeIdx, pos: new THREE.Vector3(x, y, z), ja: [jaHead, jaSub], en: [enHead, enSub], el };
+        spatialPinsData.push(rec);
+        return rec;
       }
 
       // WORLD 0: INTERSTELLAR TESSERACT ARRIVAL GATES (Elevated Upper-Atrium Crest!)
@@ -3603,45 +3807,194 @@
         `
       })));
 
+      // COHESIVE PLANE 02 OBSERVATORY:
+      // 1) Dynamic Relativistic Spacetime Gravity-Well Tensor Fabric
+      // 2) Precision Kerr Singularity + Relativistic Polar Plasma Jets + Doppler Photon Ring
+      // 3) Denied-Comms Tactical Satellite Relay Constellation + Sync Packets
+      // 4) Translucent Sapphire KVM Hypervisor Containment Cube enclosing the Boundary Field
+      const cosmosRig = new THREE.Group();
+      cosmosRig.position.set(-0.6, 3.15, -18.5);
+      w1.add(cosmosRig);
+
+      // 1. Relativistic Spacetime Curvature Tensor Mesh (Lorentzian Funnel)
+      const stGridGeo = new THREE.PlaneGeometry(24, 24, 56, 56);
+      stGridGeo.rotateX(-Math.PI * 0.5);
+      const stShaderMat = new THREE.ShaderMaterial({
+        uniforms: { uTime },
+        wireframe: true,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        vertexShader: `
+          uniform float uTime;
+          varying float vDepth;
+          varying float vRad;
+          void main() {
+            vec3 p = position;
+            float r = length(p.xz);
+            // Relativistic gravity well funnel + propagating gravitational-wave ripple
+            float well = -4.2 / (0.68 + r * 0.52);
+            float gWave = sin(r * 2.2 - uTime * 2.6) * 0.09 * smoothstep(1.2, 8.0, r);
+            p.y += well + gWave - 0.55;
+            vDepth = clamp(-well / 4.2, 0.0, 1.0);
+            vRad = r;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+          }
+        `,
+        fragmentShader: `
+          varying float vDepth;
+          varying float vRad;
+          void main() {
+            float edgeFade = smoothstep(12.2, 3.2, vRad);
+            vec3 col = mix(vec3(0.16, 0.66, 0.92), vec3(0.98, 0.76, 0.42), pow(vDepth, 1.35));
+            gl_FragColor = vec4(col, edgeFade * (0.14 + vDepth * 0.44));
+          }
+        `
+      });
+      const spacetimeMesh = new THREE.Mesh(stGridGeo, stShaderMat);
+      cosmosRig.add(spacetimeMesh);
+
+      // 2. Central Kerr Singularity + Crisp Photon Sphere + Relativistic Polar Plasma Jets
       const gargGroup = new THREE.Group();
-      gargGroup.position.set(4.6, 3.2, -26);
-      gargGroup.add(new THREE.Mesh(new THREE.SphereGeometry(2.3, 48, 48), new THREE.MeshBasicMaterial({ color: 0x000000 })));
+      cosmosRig.add(gargGroup);
+
+      // Event Horizon Core + Fresnel Photon Horizon Rim
+      gargGroup.add(new THREE.Mesh(
+        new THREE.SphereGeometry(1.42, 48, 48),
+        new THREE.MeshBasicMaterial({ color: 0x010206 })
+      ));
+      gargGroup.add(new THREE.Mesh(
+        new THREE.SphereGeometry(1.49, 48, 48),
+        new THREE.ShaderMaterial({
+          transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+          vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vN = normalize(normalMatrix*normal); vec4 mv = modelViewMatrix*vec4(position,1.0); vV = -mv.xyz; gl_Position = projectionMatrix*mv; }`,
+          fragmentShader: `varying vec3 vN; varying vec3 vV; void main(){ float rim = pow(1.0 - max(dot(normalize(vN), normalize(vV)), 0.0), 4.2); gl_FragColor = vec4(vec3(1.0, 0.88, 0.62), rim * 0.95); }`
+        })
+      ));
+
+      // High-Definition Doppler Accretion Disk (tighter, sharper, zero encroachment on lower text)
       const accMat = new THREE.ShaderMaterial({
         uniforms: { uTime }, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
         vertexShader: `varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
         fragmentShader: `
           uniform float uTime; varying vec2 vP;
           void main() {
-            float r = length(vP); if (r < 2.32 || r > 9.2) discard;
+            float r = length(vP); if (r < 1.48 || r > 5.65) discard;
             float a = atan(vP.y, vP.x);
-            float sw = sin(r * 13.0 - uTime * 2.4 + sin(a * 3.0 + r * 2.0)) * 0.5 + 0.5;
-            float ph = exp(-(r - 2.36) * 3.4);
-            float fall = smoothstep(9.2, 2.6, r) * smoothstep(2.32, 2.55, r);
-            float dop = 0.72 + 0.44 * cos(a + 2.4);
-            vec3 col = mix(vec3(0.55,0.18,0.08), vec3(0.96,0.62,0.26), sw);
-            col = mix(col, vec3(1.0,0.96,0.88), clamp(ph * 1.2, 0.0, 1.0));
-            gl_FragColor = vec4(col, clamp(fall * (0.28 + sw * 0.48 + ph * 0.85) * dop, 0.0, 0.96));
+            float fine = sin(r * 22.0 - uTime * 3.1 + sin(a * 4.0 + r * 3.0)) * 0.5 + 0.5;
+            float inner = exp(-(r - 1.50) * 4.8);
+            float fall = smoothstep(5.65, 1.85, r) * smoothstep(1.48, 1.62, r);
+            float doppler = 0.65 + 0.52 * cos(a + 2.35);
+            vec3 col = mix(vec3(0.14, 0.52, 0.86), vec3(0.97, 0.68, 0.32), fine);
+            col = mix(col, vec3(1.0, 0.97, 0.90), clamp(inner * 1.35, 0.0, 1.0));
+            gl_FragColor = vec4(col, clamp(fall * (0.24 + fine * 0.46 + inner * 0.92) * doppler, 0.0, 0.95));
           }
         `
       });
-      const d1 = new THREE.Mesh(new THREE.PlaneGeometry(19, 19), accMat); d1.rotation.set(Math.PI * 0.43, -0.18, 0);
-      const d2 = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), accMat); d2.rotation.set(Math.PI * 0.05, 0, 0.14);
+      const d1 = new THREE.Mesh(new THREE.PlaneGeometry(11.6, 11.6), accMat);
+      d1.rotation.set(Math.PI * 0.44, -0.14, 0);
+      const d2 = new THREE.Mesh(new THREE.PlaneGeometry(9.6, 9.6), accMat);
+      d2.rotation.set(Math.PI * 0.04, 0, 0.12);
       gargGroup.add(d1); gargGroup.add(d2);
-      w1.add(gargGroup);
 
-      const CONSTS = [
-        { pts: [[-7.2, 5.4, -18], [-5.4, 4.2, -19], [-5.9, 2.8, -20], [-5.4, 2.7, -20], [-4.9, 2.6, -20], [-6.4, 1.1, -21], [-4.3, 1.3, -21]], pin: [-5.4, 5.9, -18, 'DEFENSE & TACTICAL // 防衛技術派生', '通信断絶下の戦術兵站・KVM隔離復旧', 'MILITARY & TACTICAL TECH', 'Denied-comms logistics & KVM sandboxes'] },
-        { pts: [[-2.4, 6.0, -22], [-0.9, 4.9, -22], [0.2, 5.7, -23], [1.4, 4.6, -23], [2.8, 5.9, -23]], pin: [0.2, 6.5, -22, 'APPLIED PHYSICS // 応用理論物理', '数値崩壊を防ぐマルチスケール検証網', 'APPLIED THEORETICAL PHYSICS', 'Boundary-verified simulation harnesses'] }
-      ];
-      CONSTS.forEach(c => {
-        const vs = c.pts.map(p => new THREE.Vector3(...p));
-        w1.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(vs), new THREE.LineBasicMaterial({ color: 0x90e0ef, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending })));
-        vs.forEach((v, idx) => {
-          const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: idx % 2 === 0 ? iceFlare : goldFlare, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
-          sp.scale.setScalar(idx === 0 ? 0.9 : 0.55); sp.position.copy(v); w1.add(sp);
-        });
-        registerPin(1, ...c.pin);
+      // Relativistic Polar Plasma Jets (North / South Axial Beams)
+      const jetMat = new THREE.ShaderMaterial({
+        uniforms: { uTime }, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+        vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+        fragmentShader: `
+          uniform float uTime; varying vec2 vUv;
+          void main() {
+            float core = exp(-pow(abs(vUv.x - 0.5) * 7.5, 2.0));
+            float pulse = 0.72 + 0.28 * sin(vUv.y * 18.0 - uTime * 7.0);
+            float vFade = smoothstep(0.0, 0.18, vUv.y) * smoothstep(1.0, 0.15, vUv.y);
+            vec3 col = mix(vec3(0.35, 0.88, 1.0), vec3(1.0, 0.88, 0.62), core);
+            gl_FragColor = vec4(col, core * vFade * pulse * 0.62);
+          }
+        `
       });
+      const jetN = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.06, 5.2, 16, 1, true), jetMat);
+      jetN.position.y = 3.2;
+      const jetS = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.45, 4.4, 16, 1, true), jetMat);
+      jetS.position.y = -3.0;
+      gargGroup.add(jetN); gargGroup.add(jetS);
+
+      // 3. Tactical Denied-Comms Orbital Relay Rings & Live CRDT Sync Packets
+      const orbitalSatellites = [];
+      const orbitalPackets = [];
+      const orbitSpecs = [
+        { rx: 6.4, rz: 4.8, tiltX: 0.32, tiltZ: -0.22, col: 0x00ffc6 },
+        { rx: 5.2, rz: 6.2, tiltX: -0.38, tiltZ: 0.28, col: 0x90e0ef },
+        { rx: 7.4, rz: 5.6, tiltX: 0.14, tiltZ: 0.44, col: 0xf8c471 }
+      ];
+      orbitSpecs.forEach((sp, oIdx) => {
+        const pts = [];
+        for (let k = 0; k <= 72; k++) {
+          const a = (k / 72) * Math.PI * 2;
+          const v = new THREE.Vector3(Math.cos(a) * sp.rx, 0, Math.sin(a) * sp.rz);
+          v.applyAxisAngle(new THREE.Vector3(1, 0, 0), sp.tiltX);
+          v.applyAxisAngle(new THREE.Vector3(0, 0, 1), sp.tiltZ);
+          pts.push(v);
+        }
+        const curve = new THREE.CatmullRomCurve3(pts, true);
+        cosmosRig.add(new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(pts),
+          new THREE.LineBasicMaterial({ color: sp.col, transparent: true, opacity: 0.34, blending: THREE.AdditiveBlending })
+        ));
+
+        // PBR Satellite Relay Node on each orbital plane
+        const satGroup = new THREE.Group();
+        const satBody = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.24, 0),
+          new THREE.MeshPhysicalMaterial({ color: sp.col, emissive: 0x092836, roughness: 0.2, metalness: 0.8, clearcoat: 1.0 })
+        );
+        satGroup.add(satBody);
+        const satHalo = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: oIdx === 2 ? goldFlare : iceFlare, transparent: true, opacity: 0.88, blending: THREE.AdditiveBlending, depthWrite: false
+        }));
+        satHalo.scale.setScalar(0.95);
+        satGroup.add(satHalo);
+        cosmosRig.add(satGroup);
+        orbitalSatellites.push({ group: satGroup, curve, t: oIdx * 0.33, speed: 0.085 + oIdx * 0.02 });
+
+        // High-speed Ledger Sync Telemetry Packets racing along orbits
+        for (let p = 0; p < 4; p++) {
+          const pkt = new THREE.Sprite(new THREE.SpriteMaterial({
+            map: p % 2 === 0 ? goldFlare : greenFlare, transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending, depthWrite: false
+          }));
+          pkt.scale.setScalar(0.32);
+          cosmosRig.add(pkt);
+          orbitalPackets.push({ sprite: pkt, curve, t: (p / 4 + oIdx * 0.17) % 1, speed: 0.26 + oIdx * 0.05 });
+        }
+      });
+
+      // Dynamic Laser Inter-Satellite Crosslink Mesh between the 3 Relay Nodes
+      const crosslinkGeo = new THREE.BufferGeometry();
+      crosslinkGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(3 * 2 * 3), 3));
+      const crosslinkLines = new THREE.LineSegments(
+        crosslinkGeo,
+        new THREE.LineBasicMaterial({ color: 0x00ffc6, transparent: true, opacity: 0.62, blending: THREE.AdditiveBlending })
+      );
+      cosmosRig.add(crosslinkLines);
+
+      // 4. Translucent Sapphire KVM Hypervisor Containment Cube + Laser Boundary Planes
+      const kvmCubeGroup = new THREE.Group();
+      const kvmBoxGeo = new THREE.BoxGeometry(8.2, 5.4, 8.2);
+      kvmCubeGroup.add(new THREE.LineSegments(
+        new THREE.EdgesGeometry(kvmBoxGeo),
+        new THREE.LineBasicMaterial({ color: 0x5efce8, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending })
+      ));
+      const kvmGlassMat = new THREE.MeshPhysicalMaterial({
+        color: 0x0a2540, emissive: 0x031120, roughness: 0.12, metalness: 0.35, clearcoat: 1.0, transparent: true, opacity: 0.10, depthWrite: false
+      });
+      kvmCubeGroup.add(new THREE.Mesh(kvmBoxGeo, kvmGlassMat));
+      cosmosRig.add(kvmCubeGroup);
+
+      // 3 Cohesive Spatial Pins Tied Directly to the 3 Sequential Sub-Acts of Plane 02
+      const cosmosPins = [
+        registerPin(1, -5.2, 4.3, -16.5, 'ORBITAL C2 MESH // 通信途絶耐性ノード', '電波断絶下でも無矛盾で状態統合する戦術兵站網', 'DENIED-COMMS ORBITAL C2 MESH', 'Fault-tolerant tactical relay & CRDT ledger sync'),
+        registerPin(1, -0.6, 5.5, -18.5, 'KVM CONTAINMENT CUBE // 決定論的隔離境界', '数秒でクリーン状態へ完全復旧する仮想化サンドボックス', 'KVM HYPERVISOR ISOLATION CUBE', 'Zero-persistence boundary & instant snapshot rollback'),
+        registerPin(1, 2.4, 4.7, -18.5, 'LORENTZIAN SOLVER // 応用理論物理境界監査', '重力場・軌道・流体の数値発散を検知する物理検証網', 'RELATIVISTIC SOLVER HARNESS', 'Multi-scale boundary verification on spacetime tensors')
+      ];
 
       // WORLD 2: LIVE CELLULAR MITOSIS, CELLULAR STUDY & BIO-PHYSIOLOGY
       const w2 = new THREE.Group();
@@ -4659,6 +5012,10 @@
           planePillar.textContent = copy.pillar;
           planeTitle.textContent = copy.title;
           planeLead.textContent = copy.lead;
+        const msEl2 = document.getElementById('marketStatBadge');
+        if (msEl2 && PLANE_MARKET_STATS[activePlaneIdx]) msEl2.textContent = PLANE_MARKET_STATS[activePlaneIdx][lang];
+          const msEl = document.getElementById('marketStatBadge');
+          if (msEl && PLANE_MARKET_STATS[activePlaneIdx]) msEl.textContent = PLANE_MARKET_STATS[activePlaneIdx][lang];
           activeDockRefKey = (PLANE_DOCK_KEYS[activePlaneIdx] || ['0-0'])[0];
           renderCards(copy);
           renderHoloDock(activePlaneIdx);
@@ -4796,10 +5153,13 @@
         if (!isTransitioning) {
           if (planeElapsed >= curPlane.duration) {
             if (activePlaneIdx === PLANES.length - 1 && !hasPromptedVouchOnce) {
+              // Pause voyage right at completion of Plane 06 while music keeps looping smoothly!
               hasPromptedVouchOnce = true;
+              planeElapsed = curPlane.duration;
               openVouchModal(true);
+            } else {
+              activateWorld(activePlaneIdx + 1, false, false);
             }
-            activateWorld(activePlaneIdx + 1, false, false);
           }
           else if (planeElapsed < -150) activateWorld(activePlaneIdx - 1, true, false);
         }
@@ -4824,12 +5184,72 @@
           w0Flare.material.opacity = (1.0 - openT * 0.75) * (0.68 + 0.25 * Math.sin(t * 2.4));
 
         } else if (activePlaneIdx === 1) {
-          // Sequential Fly-By: Sweep Past Tactical Constellation -> Bank Across Relativistic Gargantua Accretion Disk
-          const sweepX = THREE.MathUtils.lerp(-4.6, 3.8, THREE.MathUtils.smoothstep(progress, 0.0, 1.0));
-          const sweepZ = 3.2 - progress * 9.4;
-          const lookTargetX = THREE.MathUtils.lerp(-4.2, 3.2, THREE.MathUtils.smoothstep(progress, 0.08, 0.92));
-          camera.position.set(sweepX, 1.85 + Math.sin(progress * Math.PI) * 0.65, sweepZ);
-          camera.lookAt(lookTargetX + curLookX * 1.6, 2.55 + curLookY * 0.9, -24);
+          // Animate Orbital Relay Satellites, Inter-Satellite Laser Crosslinks & CRDT Packets
+          const spdBoost = 0.75 + Math.abs(paceScale) * 0.55;
+          orbitalSatellites.forEach((sat, idx) => {
+            sat.t = (sat.t + dt * sat.speed * spdBoost) % 1;
+            sat.curve.getPointAt(sat.t, sat.group.position);
+            sat.group.rotation.y += dt * 1.4;
+            sat.group.rotation.x += dt * 0.8;
+          });
+          // Update dynamic green/cyan inter-satellite crosslink triangle
+          const clArr = crosslinkGeo.attributes.position.array;
+          for (let i = 0; i < 3; i++) {
+            const a = orbitalSatellites[i].group.position;
+            const b = orbitalSatellites[(i + 1) % 3].group.position;
+            clArr[i * 6]     = a.x; clArr[i * 6 + 1] = a.y; clArr[i * 6 + 2] = a.z;
+            clArr[i * 6 + 3] = b.x; clArr[i * 6 + 4] = b.y; clArr[i * 6 + 5] = b.z;
+          }
+          crosslinkGeo.attributes.position.needsUpdate = true;
+
+          orbitalPackets.forEach(pkt => {
+            pkt.t = (pkt.t + dt * pkt.speed * spdBoost) % 1;
+            pkt.curve.getPointAt(pkt.t, pkt.sprite.position);
+          });
+
+          // Track Pin 0 live onto Satellite 0 in world coordinates!
+          cosmosRig.updateMatrixWorld();
+          if (cosmosPins[0]) {
+            cosmosPins[0].pos.copy(orbitalSatellites[0].group.position).add(new THREE.Vector3(0, 0.85, 0)).applyMatrix4(cosmosRig.matrixWorld);
+          }
+
+          // Pulse KVM Hypervisor Containment Cube visibility cleanly during Act 2 (0.33-0.67)
+          const kvmFocus = 1.0 - Math.min(1.0, Math.abs(progress - 0.50) / 0.28);
+          kvmCubeGroup.rotation.y = t * 0.16;
+          kvmCubeGroup.scale.setScalar(0.94 + kvmFocus * 0.10 + kickPulse * 0.025);
+
+          // 3-Act Sequential Camera Flight Keep Headline Zone Crystal-Clear:
+          // Act 1 (0.00-0.34): Track Tactical Orbital Relay Mesh from Wide Left-High Vantage
+          // Act 2 (0.34-0.67): Orbit Into the Translucent Sapphire KVM Hypervisor Containment Cube
+          // Act 3 (0.67-1.00): Dive Over the Lorentzian Spacetime Gravity-Well Tensor & Kerr Photon Ring
+          let cX, cY, cZ, lX, lY, lZ;
+          if (progress < 0.34) {
+            const u = THREE.MathUtils.smoothstep(progress, 0.0, 0.34);
+            cX = THREE.MathUtils.lerp(-5.4, -2.2, u);
+            cY = THREE.MathUtils.lerp(4.4, 4.9, u);
+            cZ = THREE.MathUtils.lerp(-4.2, -5.8, u);
+            lX = THREE.MathUtils.lerp(-1.6, -0.8, u);
+            lY = THREE.MathUtils.lerp(2.4, 2.7, u);
+            lZ = -18.5;
+          } else if (progress < 0.67) {
+            const u = THREE.MathUtils.smoothstep(progress, 0.34, 0.67);
+            cX = THREE.MathUtils.lerp(-2.2, 1.4, u);
+            cY = THREE.MathUtils.lerp(4.9, 5.2, u);
+            cZ = THREE.MathUtils.lerp(-5.8, -6.4, u);
+            lX = -0.6;
+            lY = THREE.MathUtils.lerp(2.7, 2.9, u);
+            lZ = -18.5;
+          } else {
+            const u = THREE.MathUtils.smoothstep(progress, 0.67, 1.0);
+            cX = THREE.MathUtils.lerp(1.4, 3.6, u);
+            cY = THREE.MathUtils.lerp(5.2, 4.1, u);
+            cZ = THREE.MathUtils.lerp(-6.4, -7.8, u);
+            lX = THREE.MathUtils.lerp(-0.6, -0.4, u);
+            lY = THREE.MathUtils.lerp(2.9, 2.5, u);
+            lZ = -18.5;
+          }
+          camera.position.set(cX, cY, cZ);
+          camera.lookAt(lX + curLookX * 1.25, lY + curLookY * 0.75, lZ);
 
         } else if (activePlaneIdx === 2) {
           // Sequential Biological Fly-By:
@@ -5367,17 +5787,7 @@
         else if (e.key >= '1' && e.key <= '6') activateWorld(Number(e.key) - 1, false, false);
       });
 
-      // Full Mix vs. Ambient Guitar-Only toggle
-      const mixToggleBtn = document.getElementById('mixToggleBtn');
-      mixToggleBtn.addEventListener('click', () => {
-        guitarOnlyMode = !guitarOnlyMode;
-        mixToggleBtn.textContent = guitarOnlyMode ? 'GTR' : 'FULL';
-        mixToggleBtn.classList.toggle('guitar-only', guitarOnlyMode);
-        if (drumBus && audioCtx) {
-          drumBus.gain.cancelScheduledValues(audioCtx.currentTime);
-          drumBus.gain.setTargetAtTime(guitarOnlyMode ? 0.0001 : 0.86, audioCtx.currentTime, 0.14);
-        }
-      });
+
 
       // Verified Sources popover
       const sourcesPopover = document.getElementById('sourcesPopover');
@@ -5412,23 +5822,7 @@
         }
       }
 
-      // Pause / Loop Current World toggle + Spacebar shortcut
-      const loopLockBtn = document.getElementById('loopLockBtn');
-      function toggleWorldLock() {
-        worldLocked = !worldLocked;
-        if (loopLockBtn) {
-          loopLockBtn.textContent = worldLocked ? 'LOOP' : 'AUTO';
-          loopLockBtn.classList.toggle('locked', worldLocked);
-        }
-      }
-      if (loopLockBtn) loopLockBtn.addEventListener('click', toggleWorldLock);
-      window.addEventListener('keydown', e => {
-        if (e.code === 'Space' && !gateOpen && !revealRunning && !aboutOpen && !briefingOpen) {
-          if (document.activeElement && (document.activeElement.tagName === 'BUTTON' || document.activeElement.tagName === 'INPUT')) return;
-          e.preventDefault();
-          toggleWorldLock();
-        }
-      });
+
 
       // Executive Deal-Room Modal + One-Click Copy Email
       const briefingBackdrop = document.getElementById('briefingBackdrop');
@@ -5503,70 +5897,214 @@
         }
       }
 
-      // Passive Educational AI / Agentic / LLM / Systems Lexicon Stream
+      // Passive Educational AI / Agentic / LLM / Systems Lexicon + Matrix Rain & Shooting-Star Engine
       const AI_TECH_LEXICON = [
-        { t: 'AGENTIC HARNESS', en: 'Deterministic execution loop wrapping LLM reasoning with tool sandboxes and verification gates.', ja: '推論モデルを隔離実行環境と検証ゲートで統御する自律制御骨格。' },
-        { t: 'SPLIT-COHORT EVAL', en: 'Auditing vision or LLM outputs across isolated batches to catch false-positive distribution drift.', ja: 'バッチ間の分布ドリフトと偽陽性を暴く分割コホート検証法。' },
-        { t: 'KV-CACHE LOCALITY', en: 'Retaining attention key-value tensors across turns for sub-second low-cost agent context reuse.', ja: '注意機構のKVテンソルを再利用し応答遅延と推論コストを圧縮する技術。' },
-        { t: 'DETERMINISTIC KVM SNAPSHOT', en: 'Sub-second hypervisor state rollback guaranteeing zero persistence after untrusted tool runs.', ja: '未検証コード実行後に数秒でクリーン状態へ戻す仮想化スナップショット。' },
-        { t: 'GRAPH-SYNC MEMORY (SCCH)', en: 'Multi-pass AST and repository state reconciliation preventing stale context hallucinations.', ja: 'コード構造と記憶グラフを多段階照合し古い文脈による幻覚を防ぐ機構。' },
-        { t: 'EGRESS DIFF PREVIEW', en: 'Human-in-the-loop payload inspection before an autonomous agent transmits external data.', ja: '自律エージェントが外部通信を行う前に差分を人間へ提示する安全境界。' },
-        { t: 'REGRESSION FLYWHEEL', en: 'Converting every production failure automatically into a permanent unit evaluation case.', ja: '現場で起きた失敗を自動的に恒久的な回帰テストへ変換する自己進化ループ。' },
-        { t: 'STEREOSPECIFIC ISOMERISM', en: 'Identical molecular formula yielding opposite biological signaling from a single bond geometry.', ja: '同一化学式でも単一結合の立体配置で生理作用が反転する分子幾何学。' },
-        { t: 'CRDT STATE RECONCILIATION', en: 'Conflict-free ledger merging across disconnected tactical nodes without central coordination.', ja: '通信断絶下の複数拠点データを復帰時に無矛盾で統合する分散台帳理論。' },
-        { t: 'HEX-PROTOCOL WRAPPING', en: 'Layered cryptographic framing and bit-level boundary validation for firmware and pairing.', ja: 'ファームウェア署名とペアリング境界を保護する多層16進暗号フレーミング。' },
-        { t: 'SPECULATIVE DECODING', en: 'Drafting token sequences with a fast model verified in parallel by a frontier oracle.', ja: '高速ドラフト生成と上位モデル並列検証を組み合わせる推論高速化手法。' },
-        { t: 'ATTRIBUTION SEPARATION', en: 'Keeping subjective human self-reports structurally isolated from sensor telemetry.', ja: '人間の主観申告とセンサー客観計測値をデータ構造レベルで分離する設計。' },
-        { t: 'TOOL-CALL SANDBOXING', en: 'Isolating filesystem, network, and process privileges per autonomous worker invocation.', ja: '並列AIワーカーごとにファイル・通信権限を最小隔離する実行制御。' },
-        { t: 'SOVEREIGN OFF-RAMP', en: 'Pre-committed 30/60/90-day unit-economics gate governing scale, spin-out, or clean pivot.', ja: '30/60/90日ごとの採算指標に基づき拡張・派生・撤退を決める資本規律。' }
+        { code: '0x01 // AGENTIC', t: 'AGENTIC HARNESS', en: 'Deterministic loop wrapping LLM reasoning with isolated tool sandboxes and verification gates.', ja: '推論モデルを隔離実行環境と検証ゲートで統御する自律制御骨格。' },
+        { code: '0x02 // VISION QA', t: 'SPLIT-COHORT EVAL', en: 'Auditing models across isolated batches to expose false-positive distribution drift.', ja: 'バッチ間の分布ドリフトと偽陽性を暴く分割コホート検証法。' },
+        { code: '0x03 // INFERENCE', t: 'KV-CACHE LOCALITY', en: 'Retaining attention key-value tensors across turns for sub-second agent memory reuse.', ja: '注意機構のKVテンソルを再利用し応答遅延と推論コストを圧縮する技術。' },
+        { code: '0x04 // HYPERVISOR', t: 'KVM SNAPSHOT ISOLATION', en: 'Sub-second bare-metal state rollback guaranteeing zero persistence after untrusted runs.', ja: '未検証コード実行後に数秒でクリーン状態へ戻す仮想化スナップショット。' },
+        { code: '0x05 // MEMORY', t: 'GRAPH-SYNC (SCCH)', en: 'Multi-pass AST and repo reconciliation preventing stale context hallucinations.', ja: 'コード構造と記憶グラフを多段階照合し古い文脈の幻覚を防ぐ機構。' },
+        { code: '0x06 // SECURITY', t: 'EGRESS DIFF PREVIEW', en: 'Human sign-off gate inspecting exact outbound payloads before external transmission.', ja: '自律エージェントの外部送信前に差分を人間へ提示する安全境界。' },
+        { code: '0x07 // COMPOUNDING', t: 'REGRESSION FLYWHEEL', en: 'Converting every production failure automatically into a permanent evaluation test.', ja: '現場の失敗を自動的に恒久的な回帰テストへ変える自己進化ループ。' },
+        { code: '0x08 // MOLECULAR', t: 'STEREOSPECIFIC ISOMERISM', en: 'Identical chemical formula yielding opposite receptor action from one bond angle.', ja: '同一化学式でも単一結合の立体配置で生理作用が反転する分子幾何学。' },
+        { code: '0x09 // DISTRIBUTED', t: 'CRDT RECONCILIATION', en: 'Conflict-free ledger merging across disconnected tactical nodes without data loss.', ja: '通信断絶下の複数拠点データを復帰時に無矛盾で統合する分散台帳。' },
+        { code: '0x0A // CRYPTO', t: 'HEX-PROTOCOL WRAPPING', en: 'Multi-layer bit-boundary framing and signature checks for firmware and pairing.', ja: 'ファームウェア署名とペアリング境界を守る多層16進暗号フレーミング。' },
+        { code: '0x0B // LATENCY', t: 'SPECULATIVE DECODING', en: 'Drafting fast candidate tokens verified in one parallel pass by a frontier model.', ja: '高速ドラフト生成と上位モデル並列検証を束ねる推論高速化手法。' },
+        { code: '0x0C // CLINICAL', t: 'ATTRIBUTION SEPARATION', en: 'Structurally isolating subjective human logs from objective sensor biomarkers.', ja: '主観申告とセンサー客観計測値をデータ構造レベルで分離する設計。' },
+        { code: '0x0D // SANDBOX', t: 'LEAST-PRIVILEGE WORKER', en: 'Scoping filesystem, network, and syscall rights per autonomous sub-agent task.', ja: '並列AIワーカーごとに権限を最小隔離するゼロトラスト実行制御。' },
+        { code: '0x0E // CAPITAL', t: 'SOVEREIGN OFF-RAMP', en: 'Hard 30/60/90-day unit-margin gates governing scale, spin-out, or zero-ego pivot.', ja: '30/60/90日ごとの採算指標に基づき拡張・派生・撤退を決める資本規律。' },
+        { code: '0x0F // ROUTING', t: 'MIXTURE-OF-EXPERTS (MoE)', en: 'Activating sparse specialized neural sub-networks per token for massive efficiency.', ja: 'トークンごとに専門サブ回路のみを疎活性化し計算効率を高める構造。' },
+        { code: '0x10 // RETRIEVAL', t: 'HYBRID VECTOR + AST RAG', en: 'Combining semantic embeddings with exact syntax-tree graph traversal.', ja: '意味ベクトル検索と構文木グラフ走査を融合した高精度知識検索。' },
+        { code: '0x11 // ALIGNMENT', t: 'CONSTITUTIONAL GUARDRAIL', en: 'Explicit policy invariants verified deterministically before tool execution.', ja: 'ツール実行前に決定論的ルールで安全不変条件を検証する制御層。' },
+        { code: '0x12 // QUANTIZATION', t: 'FP8 / INT4 WEIGHT PACKING', en: 'Compressing model weights for local edge execution without reasoning collapse.', ja: '推論精度を維持したままエッジ端末での高速実行を可能にする量子化。' },
+        { code: '0x13 // TELEMETRY', t: 'DETERMINISTIC REPLAY LOG', en: 'Bit-exact event stream capturing state transitions for 3D spatial reconstruction.', ja: '空間状態をミリ秒単位で完全再現するための決定論的イベント記録。' },
+        { code: '0x14 // ORCHESTRATION', t: 'DAG TASK DECOMPOSITION', en: 'Breaking complex goals into parallel acyclic verification nodes with rollback.', ja: '複雑課題を並列検証可能な有向非巡回グラフへ分解する実行計画。' },
+        { code: '0x15 // ATTENTION', t: 'RING / FLASH ATTENTION', en: 'IO-aware GPU kernel tiling enabling million-token context windows cleanly.', ja: 'メモリ帯域を最適化し長大文脈を高速処理する注意計算カーネル。' },
+        { code: '0x16 // EVALUATION', t: 'BLIND GOLDEN BENCHMARK', en: 'Held-out ground-truth test suite measuring human rework minutes and error rate.', ja: '人間の手戻り時間と誤答率を盲検データで冷徹に測る基準テスト群。' },
+        { code: '0x17 // SILICON', t: 'INLINE FIRMWARE SIGNING', en: 'Cryptographic boot verification ensuring zero tampered microcontroller code.', ja: '組込マイコンの改ざんを物理起動段階で遮断する暗号署名検証。' },
+        { code: '0x18 // SYNTHESIS', t: 'NEURO-SYMBOLIC SOLVER', en: 'Pairing neural pattern intuition with formal mathematical constraint checking.', ja: 'ニューラル推論の直観と数理制約ソルバーの厳密証明を結合する手法。' },
+        { code: '0x19 // ECONOMICS', t: 'TOKEN-MARGIN ARBITRAGE', en: 'Converting pennies of compute into high-margin verified enterprise deliverables.', ja: '極小の計算資源を高付加価値の検証済み成果物へ転換する経済構造。' },
+        { code: '0x1A // BIOMETRICS', t: 'HRV AUTONOMIC READINESS', en: 'Heart-rate variability spectral tracking quantifying neural recovery capacity.', ja: '心拍変動スペクトルから自律神経の回復度と集中準備度を測る指標。' },
+        { code: '0x1B // TOPOLOGY', t: 'ZERO-TRUST MESH SYNC', en: 'Peer-authenticated encrypted state channels operating across untrusted links.', ja: '信頼できない通信路でも相互認証と暗号化で状態同期するメッシュ網。' },
+        { code: '0x1C // COMPILER', t: 'SELF-HEALING DIFF LOOP', en: 'Automated static-analysis + test harness verifying patches prior to human review.', ja: '人間レビュー前に静的解析と自動テストで修正案を自己検証する回路。' }
       ];
 
+      // Canvas Layer: Matrix Binary/Hex Digital Rain Columns + Diagonal Shooting-Star Meteors
+      const mmCanvas = document.getElementById('matrixMeteorCanvas');
+      const mmCtx = mmCanvas ? mmCanvas.getContext('2d') : null;
+      const matrixDrops = [];
+      const shootingStars = [];
+      const GLYPHS = '0101011001HEX∇∆λΣΩ01AIKVM0xFF01';
+
+      function initMatrixMeteorCanvas() {
+        if (!mmCanvas || !mmCtx) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        mmCanvas.width = window.innerWidth * dpr;
+        mmCanvas.height = window.innerHeight * dpr;
+        mmCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        matrixDrops.length = 0;
+        const colCount = window.innerWidth < 680 ? 14 : 28;
+        for (let i = 0; i < colCount; i++) {
+          matrixDrops.push({
+            x: (window.innerWidth * (0.06 + (i / colCount) * 0.88)),
+            y: Math.random() * window.innerHeight * 0.65,
+            speed: 26 + Math.random() * 38,
+            len: 5 + Math.floor(Math.random() * 7),
+            seed: Math.floor(Math.random() * 100),
+            maxY: window.innerHeight * (0.48 + Math.random() * 0.16)
+          });
+        }
+      }
+      initMatrixMeteorCanvas();
+      window.addEventListener('resize', initMatrixMeteorCanvas);
+
+      function spawnShootingStar() {
+        if (!mmCanvas || gateOpen || revealRunning || document.hidden) return;
+        if (shootingStars.length >= 4) return;
+        const w = window.innerWidth, h = window.innerHeight;
+        const fromLeft = Math.random() < 0.65;
+        const startX = fromLeft ? w * (0.08 + Math.random() * 0.55) : w * (0.45 + Math.random() * 0.48);
+        const startY = h * (0.06 + Math.random() * 0.22);
+        const angle = fromLeft ? (0.32 + Math.random() * 0.28) : (Math.PI - 0.32 - Math.random() * 0.28);
+        const spd = 420 + Math.random() * 320;
+        const termObj = AI_TECH_LEXICON[Math.floor(Math.random() * AI_TECH_LEXICON.length)];
+        shootingStars.push({
+          x: startX,
+          y: startY,
+          vx: Math.cos(angle) * spd,
+          vy: Math.sin(angle) * spd,
+          tail: 85 + Math.random() * 70,
+          age: 0,
+          life: 0.85 + Math.random() * 0.55,
+          gold: Math.random() < 0.5,
+          tag: termObj.t
+        });
+      }
+      setInterval(spawnShootingStar, 2100);
+
+      // DOM Layer: Crisp AI Term + Definition Cards Gliding & Falling Like Matrix / Shooting-Star Telemetry
       const lexiconHost = document.getElementById('lexiconStream');
       const activeLexParticles = [];
-      let lexCursor = 0;
+      let lexCursor = Math.floor(Math.random() * AI_TECH_LEXICON.length);
 
       function spawnLexiconParticle() {
         if (!lexiconHost || gateOpen || revealRunning || document.hidden) return;
-        if (activeLexParticles.length >= (window.innerWidth < 680 ? 3 : 6)) return;
+        const maxCount = window.innerWidth < 680 ? 3 : 7;
+        if (activeLexParticles.length >= maxCount) return;
 
         const item = AI_TECH_LEXICON[lexCursor % AI_TECH_LEXICON.length];
         lexCursor++;
 
+        const mode = lexCursor % 3; // 0: Matrix vertical data drop, 1: Diagonal shooting-star glide, 2: Horizon drift
         const el = document.createElement('div');
-        el.className = 'lex-particle';
-        el.innerHTML = `<div class="lex-term">${item.t}</div><div class="lex-def">${lang === 'ja' ? item.ja : item.en}</div>`;
+        el.className = 'lex-particle' + (mode === 1 ? ' meteor-style' : '');
+        el.innerHTML =
+          `<div class="lex-code-prefix">${item.code} · 010110</div>` +
+          `<div class="lex-term">${item.t}</div>` +
+          `<div class="lex-def">${lang === 'ja' ? item.ja : item.en}</div>`;
         lexiconHost.appendChild(el);
 
         const w = window.innerWidth, h = window.innerHeight;
-        // Spawn strictly inside quiet upper-mid atmospheric bands avoiding left rail, right dock, and bottom pitch cards
-        const mode = lexCursor % 3; // 0: gentle vertical fall, 1: horizontal drift right, 2: upward thermal rise
-        let x, y, vx, vy;
+        let x, y, vx, vy, life;
         if (mode === 0) {
-          x = w * (0.16 + Math.random() * 0.56);
-          y = h * 0.11;
-          vx = (Math.random() - 0.5) * 6;
-          vy = 11 + Math.random() * 9;
+          // Matrix vertical column fall in upper/mid sky
+          x = w * (0.14 + Math.random() * 0.60);
+          y = h * 0.09;
+          vx = 0;
+          vy = 22 + Math.random() * 16;
+          life = 6.8 + Math.random() * 2.5;
         } else if (mode === 1) {
-          x = w * 0.12;
-          y = h * (0.16 + Math.random() * 0.30);
-          vx = 18 + Math.random() * 14;
-          vy = (Math.random() - 0.5) * 4;
+          // Diagonal shooting-star sweep across sky
+          x = w * (0.10 + Math.random() * 0.36);
+          y = h * (0.11 + Math.random() * 0.16);
+          vx = 54 + Math.random() * 32;
+          vy = 16 + Math.random() * 12;
+          life = 5.4 + Math.random() * 2.0;
         } else {
-          x = w * (0.18 + Math.random() * 0.52);
-          y = h * 0.48;
-          vx = (Math.random() - 0.5) * 7;
-          vy = -(10 + Math.random() * 8);
+          // Crisp horizontal telemetry stream
+          x = w * (0.12 + Math.random() * 0.25);
+          y = h * (0.18 + Math.random() * 0.26);
+          vx = 30 + Math.random() * 18;
+          vy = -4 + Math.random() * 8;
+          life = 7.2 + Math.random() * 2.8;
         }
 
-        activeLexParticles.push({
-          el, x, y, vx, vy,
-          age: 0,
-          life: 8.5 + Math.random() * 4.5
-        });
+        activeLexParticles.push({ el, x, y, vx, vy, age: 0, life });
       }
 
+      let techHexTick = 0;
       function updateLexiconParticles(dt) {
-        const speedMult = 0.75 + Math.min(1.8, Math.abs(paceScale)) * 0.35;
+        const speedMult = 0.8 + Math.min(2.0, Math.abs(paceScale)) * 0.42;
+
+        // 1. Render Matrix 0/1 Digital Rain + Shooting-Star Trails on Canvas
+        if (mmCtx && mmCanvas) {
+          const w = window.innerWidth, h = window.innerHeight;
+          mmCtx.clearRect(0, 0, w, h);
+          mmCtx.font = '10px "JetBrains Mono", monospace';
+
+          for (let i = 0; i < matrixDrops.length; i++) {
+            const d = matrixDrops[i];
+            d.y += d.speed * dt * speedMult;
+            if (d.y - d.len * 13 > d.maxY) {
+              d.y = 44 + Math.random() * 30;
+              d.seed = Math.floor(Math.random() * 100);
+            }
+            for (let k = 0; k < d.len; k++) {
+              const gy = d.y - k * 13;
+              if (gy < 52 || gy > d.maxY) continue;
+              const isHead = (k === 0);
+              const fade = (1 - k / d.len) * (1 - Math.max(0, (gy - d.maxY * 0.75) / (d.maxY * 0.25)));
+              mmCtx.fillStyle = isHead
+                ? `rgba(180, 255, 242, ${(fade * 0.48).toFixed(3)})`
+                : `rgba(0, 255, 198, ${(fade * 0.20).toFixed(3)})`;
+              const ch = GLYPHS[(d.seed + k + Math.floor(d.y * 0.08)) % GLYPHS.length];
+              mmCtx.fillText(ch, d.x, gy);
+            }
+          }
+
+          // Shooting-star meteors with glowing binary/term wake
+          for (let s = shootingStars.length - 1; s >= 0; s--) {
+            const st = shootingStars[s];
+            st.age += dt;
+            if (st.age >= st.life) {
+              shootingStars.splice(s, 1);
+              continue;
+            }
+            st.x += st.vx * dt * speedMult;
+            st.y += st.vy * dt * speedMult;
+            const p = st.age / st.life;
+            const alpha = p < 0.2 ? (p / 0.2) : (1 - (p - 0.2) / 0.8);
+            const mag = Math.hypot(st.vx, st.vy) || 1;
+            const tx = st.x - (st.vx / mag) * st.tail;
+            const ty = st.y - (st.vy / mag) * st.tail;
+
+            const grad = mmCtx.createLinearGradient(st.x, st.y, tx, ty);
+            if (st.gold) {
+              grad.addColorStop(0, `rgba(255, 244, 214, ${(alpha * 0.92).toFixed(3)})`);
+              grad.addColorStop(0.35, `rgba(248, 196, 113, ${(alpha * 0.48).toFixed(3)})`);
+              grad.addColorStop(1, 'rgba(248, 196, 113, 0)');
+            } else {
+              grad.addColorStop(0, `rgba(220, 255, 250, ${(alpha * 0.92).toFixed(3)})`);
+              grad.addColorStop(0.35, `rgba(0, 255, 198, ${(alpha * 0.48).toFixed(3)})`);
+              grad.addColorStop(1, 'rgba(0, 255, 198, 0)');
+            }
+            mmCtx.strokeStyle = grad;
+            mmCtx.lineWidth = 1.6;
+            mmCtx.beginPath();
+            mmCtx.moveTo(st.x, st.y);
+            mmCtx.lineTo(tx, ty);
+            mmCtx.stroke();
+
+            mmCtx.fillStyle = st.gold
+              ? `rgba(248, 196, 113, ${(alpha * 0.62).toFixed(3)})`
+              : `rgba(144, 224, 239, ${(alpha * 0.62).toFixed(3)})`;
+            mmCtx.font = '8.5px "JetBrains Mono", monospace';
+            mmCtx.fillText('01 · ' + st.tag, st.x + 6, st.y - 5);
+          }
+        }
+
+        // 2. Update Drifting AI Term + Definition DOM Cards
         for (let i = activeLexParticles.length - 1; i >= 0; i--) {
           const p = activeLexParticles[i];
           p.age += dt;
@@ -5578,16 +6116,32 @@
           p.x += p.vx * dt * speedMult;
           p.y += p.vy * dt * speedMult;
           const lifeRatio = p.age / p.life;
-          const alpha = lifeRatio < 0.18
-            ? (lifeRatio / 0.18)
-            : (lifeRatio > 0.78 ? (1 - (lifeRatio - 0.78) / 0.22) : 1);
+          const alpha = lifeRatio < 0.16
+            ? (lifeRatio / 0.16)
+            : (lifeRatio > 0.76 ? (1 - (lifeRatio - 0.76) / 0.24) : 1);
           p.el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0)`;
-          p.el.style.opacity = (alpha * 0.86).toFixed(3);
+          p.el.style.opacity = (alpha * 0.92).toFixed(3);
+        }
+
+        // 3. Live Techy Azimuth & Hex Bus Telemetry Readout
+        techHexTick += dt;
+        if (techHexTick > 0.18) {
+          techHexTick = 0;
+          const azC = document.getElementById('azCenter');
+          if (azC) {
+            const heading = (((Math.round(curLookX * 45) + activePlaneIdx * 60) % 360) + 360) % 360;
+            azC.textContent = `▼ ${String(heading).padStart(3, '0')}° // PLANE 0${activePlaneIdx + 1}`;
+          }
+          const tb1 = document.getElementById('techBusLine1');
+          if (tb1) {
+            const hVal = ((Math.floor(performance.now() * 1.7) ^ (activePlaneIdx * 0x9E37)) >>> 0).toString(16).toUpperCase().padStart(8, '0');
+            tb1.textContent = `SYS.BUS // 0x${hVal.slice(0, 4)}·${hVal.slice(4, 8)}`;
+          }
         }
       }
 
-      setInterval(spawnLexiconParticle, 1950);
-      setTimeout(spawnLexiconParticle, 600);
+      setInterval(spawnLexiconParticle, 1250);
+      setTimeout(() => { spawnLexiconParticle(); spawnLexiconParticle(); spawnShootingStar(); }, 350);
 
       // Signed Vouch Ledger System (140-char limit, Preset Archetypes, Persistent Storage + Cryptographic Seal Hash)
       const VOUCH_STORAGE_KEY = 'kazz_signed_vouches_v1';
@@ -5665,9 +6219,31 @@
         vouchBackdrop.classList.add('open');
       }
 
-      function closeVouchModal() {
+      function restartVoyageAndResyncAudio() {
         vouchOpen = false;
         vouchBackdrop.classList.remove('open');
+        // Re-sync BGM step clock cleanly to Bar 0 Step 0 downbeat while keeping audio seamlessly alive
+        if (audioRunning && audioCtx) {
+          currentStep = 0;
+          nextStepTime = audioCtx.currentTime + 0.06;
+          bassPulse = 1.0;
+          kickPulse = 0.95;
+        }
+        targetPace = 1.0;
+        paceScale = 1.0;
+        planeElapsed = 0;
+        lastSubStageKey = '';
+        activateWorld(0, false, false);
+      }
+
+      function closeVouchModal() {
+        const wasAtVoyageEnd = (activePlaneIdx === PLANES.length - 1 && planeElapsed >= PLANES[activePlaneIdx].duration * 0.98);
+        vouchOpen = false;
+        vouchBackdrop.classList.remove('open');
+        if (wasAtVoyageEnd) {
+          planeElapsed = 0;
+          activateWorld(0, false, false);
+        }
       }
 
       if (vouchTriggerBtn) vouchTriggerBtn.addEventListener('click', () => openVouchModal(false));
@@ -5698,8 +6274,11 @@
           vouchBodyInput.value = '';
           vouchCharCount.textContent = '0 / 140';
           const btn = document.getElementById('vouchSubmitBtn');
-          btn.textContent = lang === 'ja' ? `署名完了 ✓ ${seal}` : `SEALED ON LEDGER ✓ ${seal}`;
-          setTimeout(() => { btn.textContent = 'SIGN & SEAL VOUCH ✦'; }, 2600);
+          btn.textContent = lang === 'ja' ? `署名完了 · 再起動中 ✓ ${seal}` : `SEALED · RESTARTING VOYAGE ✓ ${seal}`;
+          setTimeout(() => {
+            btn.textContent = 'SIGN & SEAL VOUCH ✦';
+            restartVoyageAndResyncAudio();
+          }, 950);
         });
       }
 
