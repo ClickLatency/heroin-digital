@@ -944,8 +944,8 @@
       z-index: 4;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(ellipse at 50% 42%, rgba(248, 196, 113, 0) 48%, rgba(248, 196, 113, 0.24) 100%);
-      transition: opacity 0.06s linear;
+      background: radial-gradient(ellipse at 50% 42%, rgba(248, 196, 113, 0) 56%, rgba(248, 196, 113, 0.12) 100%);
+      transition: opacity 0.22s ease-out;
     }
 
     .anamorphic-sweep {
@@ -977,11 +977,10 @@
       pointer-events: none;
       opacity: 0;
       background:
-        radial-gradient(circle at 50% 42%, rgba(255, 245, 220, 0.42) 0%, rgba(144, 224, 239, 0.14) 36%, rgba(2, 4, 9, 0.0) 72%),
-        repeating-conic-gradient(from 0deg at 50% 42%, rgba(248, 196, 113, 0.14) 0deg 1.1deg, transparent 1.1deg 9deg);
-      transition: opacity 0.18s ease-out;
+        radial-gradient(circle at 50% 42%, rgba(255, 245, 220, 0.16) 0%, rgba(144, 224, 239, 0.06) 38%, rgba(2, 4, 9, 0.0) 72%);
+      transition: opacity 0.26s ease-out;
     }
-    .pmv-flash.hit { opacity: 1; transition: opacity 0.04s linear; }
+    .pmv-flash.hit { opacity: 0.72; transition: opacity 0.07s ease-out; }
 
     /* Ultra-subtle Ghosted Founding Age Monument Typography in Sky */
     .founding-watermark {
@@ -1962,36 +1961,80 @@
     }
 
     @keyframes latchCardPulse {
-      0%   { border-color: rgba(248, 196, 113, 0.96); box-shadow: 0 18px 44px rgba(0,0,0,0.68), 0 0 28px rgba(248, 196, 113, 0.34); transform: translateY(-4px) scale(1.012); }
-      100% { border-color: rgba(255, 255, 255, 0.12); box-shadow: 0 14px 36px rgba(0,0,0,0.52); transform: translateY(0) scale(1); }
+      0%   { border-color: rgba(248, 196, 113, 0.44); box-shadow: 0 14px 36px rgba(0,0,0,0.56), 0 0 14px rgba(248, 196, 113, 0.12); }
+      100% { border-color: rgba(255, 255, 255, 0.12); box-shadow: 0 14px 36px rgba(0,0,0,0.52); }
     }
     .offshoot-card.sound-latched {
-      animation: latchCardPulse 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: latchCardPulse 0.95s ease-out;
     }
 
     @keyframes latchPinPing {
-      0%   { border-color: #00ffc6; box-shadow: 0 0 22px rgba(0, 255, 198, 0.52); transform: translate(-50%, -50%) scale(1.07); }
-      100% { border-color: rgba(144, 224, 239, 0.30); box-shadow: 0 6px 20px rgba(0,0,0,0.48); transform: translate(-50%, -50%) scale(1); }
+      0%   { border-color: rgba(0, 255, 198, 0.58); box-shadow: 0 0 12px rgba(0, 255, 198, 0.22); }
+      100% { border-color: rgba(144, 224, 239, 0.30); box-shadow: 0 6px 20px rgba(0,0,0,0.48); }
     }
     .spatial-pin.sound-latched {
-      animation: latchPinPing 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: latchPinPing 0.85s ease-out;
     }
 
     @keyframes latchDockPop {
-      0%   { border-color: rgba(248, 196, 113, 0.85); box-shadow: 0 18px 48px rgba(0,0,0,0.5), 0 0 34px rgba(248, 196, 113, 0.28); transform: scale(1.026); }
-      100% { border-color: rgba(144, 224, 239, 0.18); box-shadow: none; transform: scale(1); }
+      0%   { border-color: rgba(248, 196, 113, 0.45); box-shadow: 0 16px 40px rgba(0,0,0,0.45), 0 0 16px rgba(248, 196, 113, 0.12); }
+      100% { border-color: rgba(144, 224, 239, 0.18); box-shadow: none; }
     }
     .holo-dock.sound-latched {
-      animation: latchDockPop 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: latchDockPop 1.05s ease-out;
     }
 
     @keyframes latchTitleGlow {
-      0%   { filter: drop-shadow(0 10px 26px rgba(0,0,0,0.92)) drop-shadow(0 0 22px rgba(248, 196, 113, 0.52)); }
+      0%   { filter: drop-shadow(0 10px 26px rgba(0,0,0,0.92)) drop-shadow(0 0 10px rgba(248, 196, 113, 0.20)); }
       100% { filter: drop-shadow(0 10px 26px rgba(0,0,0,0.92)); }
     }
     #planeTitle.sound-latched {
-      animation: latchTitleGlow 0.85s ease-out;
+      animation: latchTitleGlow 1.1s ease-out;
     }
+
+    /* V12.3 Second-Pass Encore Lock Banner & Badge */
+    .bpm-pill.encore {
+      color: #F8C471;
+      border-color: rgba(248, 196, 113, 0.62);
+      box-shadow: 0 0 14px rgba(248, 196, 113, 0.22);
+    }
+    .vouch-encore-gate {
+      margin-top: 12px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(248, 196, 113, 0.44);
+      background: linear-gradient(135deg, rgba(248, 196, 113, 0.10), rgba(0, 255, 198, 0.06) 55%, rgba(8, 14, 28, 0.88));
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48), inset 0 0 24px rgba(248, 196, 113, 0.06);
+    }
+    .vouch-encore-gate.hidden { display: none; }
+    .vouch-pass-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .vouch-pass-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 196, 113, 0.55);
+      color: #F8C471;
+      background: rgba(248, 196, 113, 0.12);
+    }
+    .vouch-audio-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 255, 198, 0.45);
+      color: #00ffc6;
+      background: rgba(0, 255, 198, 0.09);
+    }
+    .vouch-form-locked { display: none; }
 
     @media (max-width: 860px) {
       .bpm-pill { display: none; }
@@ -2435,6 +2478,319 @@
     .lex-particle:not(.lex-hovered) .lex-term { color: rgba(248, 196, 113, 0.58); font-weight: 500; }
     .lex-particle:not(.lex-hovered) .lex-def { color: rgba(210, 234, 252, 0.36); }
 
+
+
+    /* === V12.4 SIMPLE AUDIO MUTE BUTTON (MOBILE+TABLET) & HIGH-CLASS EXECUTIVE DEAL ROOM === */
+    .audio-mute-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      color: var(--gold);
+      padding: 3px 5px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .audio-mute-btn:hover {
+      background: rgba(248, 196, 113, 0.12);
+      border-color: rgba(248, 196, 113, 0.35);
+    }
+    .audio-mute-btn.is-muted {
+      color: rgba(226, 232, 240, 0.52);
+    }
+    .audio-mute-lbl {
+      display: none;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      line-height: 1;
+    }
+    .gate-mute-toggle {
+      display: none;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(248, 196, 113, 0.45);
+      background: rgba(248, 196, 113, 0.12);
+      color: #F8C471;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .gate-mute-toggle.is-muted {
+      border-color: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(226, 232, 240, 0.6);
+    }
+
+    /* Hide volume slider on ALL Mobile & Tablet viewports (<= 1180px): simple mute/unmute button only */
+    @media (max-width: 1180px) {
+      #volumeSlider, .vol-slider, .gate-vol-slider {
+        display: none !important;
+      }
+      .gate-mute-toggle {
+        display: block !important;
+      }
+      .audio-mute-btn {
+        min-height: 28px;
+        min-width: 32px;
+        padding: 4px 8px;
+        border: 1px solid rgba(248, 196, 113, 0.38);
+        background: rgba(248, 196, 113, 0.10);
+        color: #F8C471;
+      }
+      .audio-mute-btn.is-muted {
+        border-color: rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.04);
+        color: rgba(226, 232, 240, 0.55);
+      }
+    }
+    @media (min-width: 681px) and (max-width: 1180px) {
+      .audio-mute-lbl { display: inline-block; }
+      .audio-mute-btn { padding: 5px 10px; min-height: 32px; }
+      .footer-actions { gap: 8px; }
+      .sources-btn, .briefing-btn, .vouch-btn { min-height: 36px; padding: 6px 12px; }
+    }
+    @media (max-width: 680px) {
+      .audio-mute-btn {
+        padding: 3px 6px !important;
+        min-width: 30px !important;
+        min-height: 26px !important;
+      }
+      .audio-mute-lbl { display: none !important; }
+    }
+
+    /* High-Class Private Institutional Executive Deal Room */
+    .dealroom-modal {
+      position: relative;
+      width: min(820px, 94vw) !important;
+      max-width: 820px !important;
+      max-height: 88dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 26px 28px 24px !important;
+      border-radius: 18px !important;
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(232, 196, 138, 0.09) 0%, transparent 52%),
+        radial-gradient(ellipse at 92% 100%, rgba(144, 224, 239, 0.06) 0%, transparent 48%),
+        linear-gradient(165deg, rgba(8, 12, 22, 0.97) 0%, rgba(3, 6, 13, 0.99) 100%) !important;
+      border: 1px solid rgba(232, 196, 138, 0.36) !important;
+      box-shadow:
+        0 34px 100px rgba(0, 0, 0, 0.94),
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+        0 0 54px rgba(232, 196, 138, 0.08) !important;
+    }
+    .dealroom-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(232, 196, 138, 0.16);
+      flex-wrap: wrap;
+    }
+    .dealroom-class-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.2em;
+      color: #E8C48A;
+    }
+    .dealroom-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      color: #8CF5D5;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(140, 245, 213, 0.30);
+      background: rgba(140, 245, 213, 0.06);
+    }
+    .dealroom-live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #8CF5D5;
+      box-shadow: 0 0 8px rgba(140, 245, 213, 0.85);
+    }
+    .dealroom-nav {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin: 16px 0 18px;
+      padding: 5px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .dealroom-tab {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: rgba(226, 232, 240, 0.62);
+      cursor: pointer;
+      transition: all 0.22s ease;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dealroom-tab:hover {
+      color: #F8FAFC;
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .dealroom-tab.active {
+      color: #E8C48A;
+      background: linear-gradient(135deg, rgba(232, 196, 138, 0.14), rgba(232, 196, 138, 0.04));
+      border-color: rgba(232, 196, 138, 0.42);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    .dealroom-panel {
+      display: none;
+      animation: dealFadeIn 0.28s ease-out;
+    }
+    .dealroom-panel.active { display: block; }
+    @keyframes dealFadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .dealroom-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .dealroom-kpi {
+      padding: 15px 16px;
+      border-radius: 12px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012));
+      border: 1px solid rgba(232, 196, 138, 0.18);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .dealroom-kpi:hover {
+      border-color: rgba(232, 196, 138, 0.42);
+    }
+    .dealroom-kpi-lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      color: #E8C48A;
+      opacity: 0.9;
+    }
+    .dealroom-kpi-val {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #F8FAFC;
+      line-height: 1.42;
+      margin-top: 5px;
+    }
+    .dealroom-thesis-card {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border-left: 2px solid #E8C48A;
+      background: rgba(232, 196, 138, 0.045);
+      font-size: 12px;
+      line-height: 1.65;
+      color: rgba(226, 232, 240, 0.88);
+    }
+    .dealroom-horizon-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .dealroom-horizon-btn {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(255, 255, 255, 0.025);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    .dealroom-horizon-btn.active {
+      border-color: rgba(232, 196, 138, 0.52);
+      background: linear-gradient(145deg, rgba(232, 196, 138, 0.14), rgba(8, 12, 22, 0.6));
+    }
+    .dealroom-horizon-detail {
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(232, 196, 138, 0.22);
+      background: rgba(5, 9, 18, 0.72);
+    }
+    .dealroom-vertical-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .dealroom-vertical-card {
+      padding: 15px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: linear-gradient(170deg, rgba(255, 255, 255, 0.03), rgba(5, 9, 18, 0.65));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .dealroom-lane-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .dealroom-lane-btn {
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.025);
+      color: rgba(226, 232, 240, 0.82);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .dealroom-lane-btn.active {
+      border-color: #E8C48A;
+      background: rgba(232, 196, 138, 0.14);
+      color: #E8C48A;
+    }
+    .dealroom-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      color: rgba(226, 232, 240, 0.5);
+      flex-wrap: wrap;
+    }
+    @media (max-width: 760px) {
+      .dealroom-modal { padding: 18px 15px 18px !important; }
+      .dealroom-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dealroom-kpi-grid, .dealroom-horizon-row, .dealroom-vertical-grid, .dealroom-lane-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
 
     /* === V11.5 DEVICE-SPECIFIC OPTIMIZATION: TABLET (681-1180px) & MOBILE (<=680px) === */
     @media (min-width: 681px) and (max-width: 1180px) {
@@ -2954,15 +3310,19 @@
         </button>
         <span class="dock-sep" aria-hidden="true"></span>
         <div class="vol-wrap" title="Volume / 音量">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--gold); opacity: 0.92;" aria-hidden="true">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-            <path id="volWave1" d="M15.54 8.46a5 5 0 0 1 0 7.07" opacity="0.28"></path>
-            <path id="volWave2" d="M19.07 4.93a10 10 0 0 1 0 14.14" opacity="0.15"></path>
-          </svg>
+          <button id="audioMuteBtn" type="button" class="audio-mute-btn is-muted" aria-label="Mute or Unmute Audio" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path id="volWave1" d="M15.54 8.46a5 5 0 0 1 0 7.07" opacity="0.28"></path>
+              <path id="volWave2" d="M19.07 4.93a10 10 0 0 1 0 14.14" opacity="0.15"></path>
+              <line id="volMuteX1" x1="16" y1="9" x2="22" y2="15" opacity="0.9"></line>
+              <line id="volMuteX2" x1="22" y1="9" x2="16" y2="15" opacity="0.9"></line>
+            </svg>
+            <span id="audioMuteLbl" class="audio-mute-lbl mono">MUTE</span>
+          </button>
           <input id="volumeSlider" class="vol-slider" type="range" min="0" max="100" value="0" aria-label="Audio Volume" />
           <canvas id="fftMiniCanvas" width="28" height="14" class="fft-mini" aria-hidden="true"></canvas>
           <span id="liveBpmPill" class="bpm-pill" title="Speed-Reactive Tempo">136 BPM</span>
-
         </div>
         <span class="dock-sep" aria-hidden="true"></span>
         <button id="langToggle" type="button" class="lang-btn" aria-label="Switch Language Japanese or English">
@@ -3108,7 +3468,8 @@
           <span id="gateVolLbl">AUDIO / 音量</span>
           <span id="gateVolPct">55%</span>
         </div>
-        <input id="gateVolSlider" class="vol-slider" type="range" min="0" max="100" value="55" style="width: 100%;" aria-label="Initial Audio Volume" />
+        <input id="gateVolSlider" class="vol-slider gate-vol-slider" type="range" min="0" max="100" value="55" style="width: 100%;" aria-label="Initial Audio Volume" />
+        <button type="button" id="gateMuteToggle" class="gate-mute-toggle mono" aria-pressed="true">AUDIO ON · TAP TO MUTE</button>
       </div>
 
       <div class="gate-action-slot" id="gateActionSlot">
@@ -3171,48 +3532,144 @@
   </div>
 
 
-  <!-- Executive Briefing & Investor Deal-Room Modal -->
+  <!-- Executive Briefing & Investor Deal-Room Modal (V12.4 High-Class Institutional Pitch Room) -->
   <div id="briefingBackdrop" class="about-backdrop" role="dialog" aria-modal="true" aria-labelledby="briefingTitle">
-    <div class="about-modal" style="max-width: 620px; border-color: rgba(248, 196, 113, 0.48); box-shadow: 0 28px 80px rgba(0,0,0,0.9), 0 0 42px rgba(244,162,97,0.16);">
-      <div class="flex items-center justify-between gap-3">
-        <div>
-          <div class="mono text-[10px] tracking-[0.2em]" style="color: var(--gold);">EXECUTIVE DEAL ROOM // KAZZ</div>
-          <h2 id="briefingTitle" class="mincho text-xl" style="color: var(--fg); margin-top: 2px;">エグゼクティブ面談・投資ブリーフィング</h2>
+    <div class="about-modal dealroom-modal">
+      <div class="dealroom-topbar">
+        <div class="dealroom-class-tag">
+          <svg width="16" height="18" viewBox="0 0 60 68" fill="none" aria-hidden="true">
+            <path d="M30 3L55 13V33C55 49.5 44.2 60.8 30 65C15.8 60.8 5 49.5 5 33V13L30 3Z" fill="rgba(5,9,18,0.9)" stroke="#E8C48A" stroke-width="3"/>
+            <path d="M21 20H27.5V31.5L37.5 20H45L33.5 33L45.5 47H38L27.5 34.5V47H21V20Z" fill="#F8FAFC"/>
+          </svg>
+          <span id="dealTopClassification">PRIVATE BRIEFING // KAZZ SOVEREIGN DEAL ROOM</span>
         </div>
-        <button id="briefingCloseBtn" type="button" class="ex-pop-close" aria-label="Close Deal Room">×</button>
-      </div>
-
-      <p id="briefingSub" class="text-xs leading-[1.6]" style="color: var(--muted); margin-top: 10px;">
-        単一アプリの資金調達ではなく、稼働中の検証・隔離・ハードウェア基盤から複数産業へ高速展開する母体への参画案内です。30 / 60 / 90日ゲートと単体採算データを個別開示します。
-      </p>
-
-      <div class="deal-metrics-grid">
-        <div class="deal-metric-box">
-          <div class="mono text-[9.5px]" style="color: var(--ice);">CURRENT ACTIVE HARNESS(ES):</div>
-          <div class="text-[12.5px] leading-[1.38]" style="color: var(--fg); font-weight: 600; margin-top: 3px;">Cockpit · SCCH · KVM · CV Guard</div>
-        </div>
-        <div class="deal-metric-box">
-          <div class="mono text-[9.5px]" style="color: var(--gold);">CAPITAL DISCIPLINE</div>
-          <div class="text-[12.5px] leading-[1.38]" style="color: var(--fg); font-weight: 600; margin-top: 3px;">3 Months, 6 Months, and 1 Year</div>
-        </div>
-        <div class="deal-metric-box">
-          <div class="mono text-[9.5px]" style="color: var(--emerald);">VERTICAL SPAN</div>
-          <div class="text-[12.2px] leading-[1.4]" style="color: var(--fg); font-weight: 600; margin-top: 3px;">AI Systems &amp; Software Factories, Hardware (FPGA, PCB, Silicon), Proprietary Technology (In Development)</div>
-        </div>
-        <div class="deal-metric-box">
-          <div class="mono text-[9.5px]" style="color: var(--ice);">MANAGEMENT OPS REVENUE TO-DATE</div>
-          <div class="text-[12.5px] leading-[1.38]" style="color: var(--fg); font-weight: 600; margin-top: 3px;">$350K+ (Client Revenue)</div>
+        <div class="flex items-center gap-3">
+          <span class="dealroom-live-pill"><span class="dealroom-live-dot"></span><span id="dealStatusPill">SEED &amp; STRATEGIC ACCESS</span></span>
+          <button id="briefingCloseBtn" type="button" class="ex-pop-close" aria-label="Close Deal Room">×</button>
         </div>
       </div>
 
-      <div class="deal-actions">
-        <button type="button" id="copyEmailBtn" class="deal-action-primary mono">
-          <span id="copyEmailLbl">COPY DIRECT EMAIL · kazzfortnite@gmail.com</span>
-        </button>
-        <div class="deal-action-row">
-          <a id="gmailComposeLink" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kazzfortnite%40gmail.com&amp;su=heroin.digital%20-%20Executive%20Briefing%20Request" target="_blank" rel="noopener noreferrer" class="deal-action-sec mono">OPEN IN GMAIL WEB ↗</a>
-          <a href="mailto:kazzfortnite@gmail.com?subject=heroin.digital%20-%20Executive%20Briefing%20Request" class="deal-action-sec mono">DEFAULT MAIL APP ↗</a>
+      <div>
+        <h2 id="briefingTitle" class="mincho text-2xl sm:text-[26px]" style="color: var(--fg); letter-spacing: 0.01em;">エグゼクティブ面談・投資ブリーフィング</h2>
+        <p id="briefingSub" class="text-xs sm:text-[13px] leading-[1.65]" style="color: var(--muted); margin-top: 6px; max-width: 720px;">
+          単一アプリの資金調達ではなく、稼働中のAIシステム・ソフトウェア工場・ハードウェア(FPGA/PCB/Silicon)・独自開発技術へ展開する母体への参画案内です。
+        </p>
+      </div>
+
+      <!-- Interactive 4-Chapter Institutional Pitch Navigation -->
+      <div class="dealroom-nav" role="tablist" aria-label="Deal Room Chapters">
+        <button type="button" class="dealroom-tab active" data-deal-tab="overview" id="dealTab0">01 · OVERVIEW</button>
+        <button type="button" class="dealroom-tab" data-deal-tab="milestones" id="dealTab1">02 · CAPITAL GATES</button>
+        <button type="button" class="dealroom-tab" data-deal-tab="verticals" id="dealTab2">03 · VERTICALS</button>
+        <button type="button" class="dealroom-tab" data-deal-tab="access" id="dealTab3">04 · DIRECT ACCESS</button>
+      </div>
+
+      <!-- Panel 01: Executive Overview & Verified Metrics -->
+      <section class="dealroom-panel active" id="dealPanel-overview" role="tabpanel">
+        <div class="dealroom-kpi-grid">
+          <div class="dealroom-kpi">
+            <div class="dealroom-kpi-lbl">CURRENT ACTIVE HARNESS(ES)</div>
+            <div class="dealroom-kpi-val">Cockpit · SCCH · KVM · CV Guard</div>
+          </div>
+          <div class="dealroom-kpi">
+            <div class="dealroom-kpi-lbl">CAPITAL DISCIPLINE</div>
+            <div class="dealroom-kpi-val">3 Months, 6 Months, and 1 Year</div>
+          </div>
+          <div class="dealroom-kpi">
+            <div class="dealroom-kpi-lbl">VERTICAL SPAN</div>
+            <div class="dealroom-kpi-val">AI Systems &amp; Software Factories, Hardware (FPGA, PCB, Silicon), Proprietary Technology (In Development)</div>
+          </div>
+          <div class="dealroom-kpi">
+            <div class="dealroom-kpi-lbl">MANAGEMENT OPS REVENUE TO-DATE</div>
+            <div class="dealroom-kpi-val">$350K+ (Client Revenue)</div>
+          </div>
         </div>
+        <div id="dealThesisCard" class="dealroom-thesis-card">
+          Most ventures bet everything on a single feature that commoditizes in six months. Kazz builds the compounding verification, isolation, and hardware-software factory underneath: every shipped system permanently upgrades the shared harnesses for the next vertical.
+        </div>
+      </section>
+
+      <!-- Panel 02: Interactive 3M / 6M / 1Y Capital Discipline Explorer -->
+      <section class="dealroom-panel" id="dealPanel-milestones" role="tabpanel">
+        <div class="dealroom-horizon-row">
+          <button type="button" class="dealroom-horizon-btn active" data-horizon="3m" id="dealH3m">
+            <div class="mono text-[9.5px] tracking-[0.16em]" style="color: #E8C48A;">HORIZON 01</div>
+            <div class="text-[14px] font-semibold mt-1" style="color: var(--fg);">3 Months</div>
+            <div class="text-[10.5px] mt-1" style="color: var(--muted);" id="dealH3mSub">Verification &amp; Commercial Proof</div>
+          </button>
+          <button type="button" class="dealroom-horizon-btn" data-horizon="6m" id="dealH6m">
+            <div class="mono text-[9.5px] tracking-[0.16em]" style="color: var(--ice);">HORIZON 02</div>
+            <div class="text-[14px] font-semibold mt-1" style="color: var(--fg);">6 Months</div>
+            <div class="text-[10.5px] mt-1" style="color: var(--muted);" id="dealH6mSub">Factory Scale &amp; Pilot Contracts</div>
+          </button>
+          <button type="button" class="dealroom-horizon-btn" data-horizon="1y" id="dealH1y">
+            <div class="mono text-[9.5px] tracking-[0.16em]" style="color: #8CF5D5;">HORIZON 03</div>
+            <div class="text-[14px] font-semibold mt-1" style="color: var(--fg);">1 Year</div>
+            <div class="text-[10.5px] mt-1" style="color: var(--muted);" id="dealH1ySub">Multi-Vertical Institutional Expansion</div>
+          </button>
+        </div>
+        <div class="dealroom-horizon-detail">
+          <div id="dealHorizonTag" class="mono text-[9.5px] tracking-[0.16em]" style="color: #E8C48A;">GATE 01 // 3-MONTH DISCIPLINE</div>
+          <h3 id="dealHorizonTitle" class="text-[15px] font-semibold mt-1" style="color: var(--fg);">Hard Unit-Margin Proof &amp; Blind Evaluation Sign-Off</h3>
+          <p id="dealHorizonBody" class="text-xs leading-[1.65] mt-2" style="color: var(--muted);"></p>
+          <div id="dealHorizonExit" class="mono text-[10px] mt-3 pt-2.5" style="color: #8CF5D5; border-top: 1px solid rgba(255,255,255,0.08);"></div>
+        </div>
+      </section>
+
+      <!-- Panel 03: 3-Pillar Vertical Architecture -->
+      <section class="dealroom-panel" id="dealPanel-verticals" role="tabpanel">
+        <div class="dealroom-vertical-grid">
+          <div class="dealroom-vertical-card">
+            <div>
+              <div class="mono text-[9px] tracking-[0.16em]" style="color: #E8C48A;">PILLAR 01 // SOFTWARE</div>
+              <div class="text-[13.5px] font-semibold mt-1" style="color: var(--fg);" id="dealV1Title">AI Systems &amp; Software Factories</div>
+              <p class="text-[11.5px] leading-[1.55] mt-2" style="color: var(--muted);" id="dealV1Desc">Isolated KVM sandboxes, 26-pass SCCH memory reconciliation, and blind-cohort eval harnesses turning agentic coding into deterministic enterprise output.</p>
+            </div>
+            <div class="mono text-[9.5px] pt-2" style="color: var(--ice); border-top: 1px solid rgba(255,255,255,0.08);">$2.41T/yr US Poor-SW Cost (CISQ)</div>
+          </div>
+          <div class="dealroom-vertical-card">
+            <div>
+              <div class="mono text-[9px] tracking-[0.16em]" style="color: var(--ice);">PILLAR 02 // SILICON</div>
+              <div class="text-[13.5px] font-semibold mt-1" style="color: var(--fg);" id="dealV2Title">Hardware (FPGA, PCB, Silicon)</div>
+              <p class="text-[11.5px] leading-[1.55] mt-2" style="color: var(--muted);" id="dealV2Desc">Signed inline firmware, custom small-batch PCBs, and deterministic hardware-level control graduated strictly after software demand is proven.</p>
+            </div>
+            <div class="mono text-[9.5px] pt-2" style="color: #E8C48A; border-top: 1px solid rgba(255,255,255,0.08);">Zero Blind Inventory Risk</div>
+          </div>
+          <div class="dealroom-vertical-card">
+            <div>
+              <div class="mono text-[9px] tracking-[0.16em]" style="color: #8CF5D5;">PILLAR 03 // R&amp;D</div>
+              <div class="text-[13.5px] font-semibold mt-1" style="color: var(--fg);" id="dealV3Title">Proprietary Technology (In Development)</div>
+              <p class="text-[11.5px] leading-[1.55] mt-2" style="color: var(--muted);" id="dealV3Desc">Next-generation systems spanning Maslow Tier-3 human cohesion, cryptographic protocol framing, and clinical/tactical verification disclosed under NDA.</p>
+            </div>
+            <div class="mono text-[9.5px] pt-2" style="color: #8CF5D5; border-top: 1px solid rgba(255,255,255,0.08);">NDA Data Room Available</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 04: Concierge Direct Access & Tailored Briefing Request -->
+      <section class="dealroom-panel" id="dealPanel-access" role="tabpanel">
+        <div class="mono text-[9.5px] tracking-[0.16em] mb-2" style="color: #E8C48A;" id="dealLanePrompt">SELECT BRIEFING TRACK // 面談テーマを選択</div>
+        <div class="dealroom-lane-grid">
+          <button type="button" class="dealroom-lane-btn active" data-lane="Seed / Lead Capital">01 · SEED / LEAD CAPITAL ALLOCATION</button>
+          <button type="button" class="dealroom-lane-btn" data-lane="Strategic Partnership">02 · STRATEGIC / ENTERPRISE PARTNERSHIP</button>
+          <button type="button" class="dealroom-lane-btn" data-lane="Software Factory Audit">03 · AI HARNESS &amp; BLIND EVAL AUDIT</button>
+          <button type="button" class="dealroom-lane-btn" data-lane="Hardware & Proprietary Tech">04 · HARDWARE / PROPRIETARY TECH NDA</button>
+        </div>
+
+        <div class="deal-actions">
+          <button type="button" id="copyEmailBtn" class="deal-action-primary mono">
+            <span id="copyEmailLbl">COPY DIRECT EMAIL · kazzfortnite@gmail.com</span>
+          </button>
+          <div class="deal-action-row">
+            <a id="gmailComposeLink" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kazzfortnite%40gmail.com&amp;su=heroin.digital%20-%20Executive%20Briefing%20Request" target="_blank" rel="noopener noreferrer" class="deal-action-sec mono">OPEN IN GMAIL WEB ↗</a>
+            <a id="mailtoComposeLink" href="mailto:kazzfortnite@gmail.com?subject=heroin.digital%20-%20Executive%20Briefing%20Request" class="deal-action-sec mono">DEFAULT MAIL APP ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="dealroom-footer-bar">
+        <span id="dealFooterLeft">DIRECT FOUNDER LINE · KAZZ // HEROIN.DIGITAL</span>
+        <span id="dealFooterRight">NDA &amp; VERIFIED TELEMETRY AVAILABLE ON REQUEST</span>
       </div>
     </div>
   </div>
@@ -3232,6 +3689,20 @@
       <p id="vouchLead" class="text-xs leading-[1.58]" style="color: var(--muted); margin-top: 8px;">
         全7つの技術領域をご覧いただきありがとうございます。私（Kazz）につけるならどの称号かを選び、140文字以内で署名を刻んでください。
       </p>
+
+      <div id="vouchEncoreGate" class="vouch-encore-gate hidden">
+        <div class="vouch-pass-pills">
+          <span id="vouchPassPill" class="vouch-pass-pill">PASS 1 / 2 COMPLETE</span>
+          <span id="vouchAudioPill" class="vouch-audio-pill">ENCORE SCORE LIVE · STRINGS + BRASS + PERC + TECH-HOUSE</span>
+        </div>
+        <p id="vouchEncoreCopy" class="text-xs leading-[1.6]" style="color: var(--fg); margin-bottom: 12px;">
+          Watch the voyage a second time to unlock your Signature &amp; Vouch. New strings, brass, percussion, and tech-house layers are now live in the score.
+        </p>
+        <div class="deal-action-row">
+          <button type="button" id="beginSecondPassBtn" class="deal-action-primary mono">BEGIN SECOND PASS (2 / 2) ✦</button>
+          <button type="button" id="vouchContinueBtn" class="deal-action-sec mono">RETURN TO PLANE</button>
+        </div>
+      </div>
 
       <form id="vouchForm" autocomplete="off">
         <div class="vouch-form-grid">
@@ -3648,7 +4119,7 @@
           ja: {
             tag: 'PLANE 07 // THE FOUNDING AGE & THE EXPRESSWAY',
             pillar: '群衆は降りては戻る同じループを回り続ける。歴史を動かすのは新しい本線を敷く人間だ',
-            title: '世界が同じランプを周回している間に、俺たちは未来へ抜ける高速本線を敷く。',
+            title: '昨日の出口を回り続けるな。時代を超える本線を、今ここから敷け。',
             lead: '焚き火を囲んでいた人類は、城塞を築き、都市を広げ、摩天楼から空へと手を伸ばしてきた。それでもいつの時代も、大半の人間は昨日と同じ惰性の輪の中をぐるぐると回り続ける。今、知性と気概と泥臭い実行力さえあれば、一人の人間が歴史の地形を塗り替えられる希有な開拓期が来ている。回る側から降りて、走るほど加速する本線に乗れ。',
             offshoots: [
               {
@@ -3671,7 +4142,7 @@
           en: {
             tag: 'PLANE 07 // THE FOUNDING AGE & THE EXPRESSWAY',
             pillar: 'MOST OF HUMANITY CIRCLES THE SAME RAMP FOREVER. HISTORY BELONGS TO THOSE WHO LAY NEW ROADS',
-            title: 'While the crowd circles the same tired loop, we are laying the expressway to the skies.',
+            title: 'Stop circling yesterday’s exit. Build the road that outlives the cycle.',
             lead: 'From the first campfire under naked stars to stone citadels, steel bridges, and towers brushing orbit, human progress has never come from people repeating yesterday. Most spend their lives taking an exit just to merge right back into the same traffic. We are standing inside a rare founding window where sharp minds with real backbone can build generational institutions. Step off the loop.',
             offshoots: [
               {
@@ -4146,9 +4617,13 @@
         }
       }
 
-      // Soundmarker -> GUI Visual Latch Dispatcher (synchronizes audio motifs to live DOM highlights)
+      // Soundmarker -> GUI Visual Latch Dispatcher (tasteful occasional luminance accents, never jittery)
+      let lastGuiLatchMs = 0;
       function fireGuiSoundLatch(kind) {
         if (gateOpen || revealRunning) return;
+        const nowMs = performance.now();
+        if (nowMs - lastGuiLatchMs < 6500) return;
+        lastGuiLatchMs = nowMs;
         if (kind === 'card') {
           const cards = offshootGrid ? offshootGrid.querySelectorAll('.offshoot-card') : [];
           if (cards.length) {
@@ -4181,6 +4656,166 @@
             pt.classList.add('sound-latched');
           }
         }
+      }
+
+
+      // =====================================================================
+      // V12.3 ENCORE / SECOND-PASS MUSICAL LAYERS
+      // (Lush Strings Ensemble, Cinematic Brass, Extra Percussion & Tech-House)
+      // Activates on the Second-Pass Prompt screen & continues through Pass 2!
+      // =====================================================================
+      let encoreAudioActive = false;
+
+      // 1. Lush 4-Voice Detuned Strings Ensemble Swell
+      function triggerEncoreStrings(time, chordKeys, durSec) {
+        const notes = [chordKeys[0] * 2, chordKeys[2] * 2, chordKeys[3] * 2, chordKeys[4] * 2];
+        const lp = audioCtx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(420, time);
+        lp.frequency.exponentialRampToValueAtTime(2450, time + durSec * 0.42);
+        lp.frequency.exponentialRampToValueAtTime(920, time + durSec);
+        lp.Q.value = 0.85;
+
+        const busG = audioCtx.createGain();
+        busG.gain.setValueAtTime(0.0001, time);
+        busG.gain.linearRampToValueAtTime(0.052, time + durSec * 0.34);
+        busG.gain.setValueAtTime(0.048, time + durSec * 0.76);
+        busG.gain.exponentialRampToValueAtTime(0.0001, time + durSec + 0.35);
+
+        lp.connect(busG);
+        busG.connect(padBus);
+        busG.connect(reverbSend);
+
+        notes.forEach((freq, idx) => {
+          [-7, 7].forEach((det) => {
+            const osc = audioCtx.createOscillator();
+            osc.type = idx % 2 === 0 ? 'sawtooth' : 'triangle';
+            osc.frequency.setValueAtTime(freq, time);
+            osc.detune.setValueAtTime(det + (idx - 1.5) * 3, time);
+            osc.connect(lp);
+            osc.start(time);
+            osc.stop(time + durSec + 0.4);
+          });
+        });
+      }
+
+      // 2. Cinematic French Horn / Analog Brass Swell & Stabs
+      function triggerEncoreBrass(time, rootFreq, durSec, vel) {
+        const freqs = [rootFreq, rootFreq * 1.498, rootFreq * 2.0];
+        const lp = audioCtx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(240, time);
+        lp.frequency.exponentialRampToValueAtTime(1950, time + Math.min(0.28, durSec * 0.32));
+        lp.frequency.exponentialRampToValueAtTime(620, time + durSec);
+        lp.Q.value = 1.6;
+
+        const g = audioCtx.createGain();
+        g.gain.setValueAtTime(0.0001, time);
+        g.gain.linearRampToValueAtTime(vel, time + Math.min(0.14, durSec * 0.22));
+        g.gain.exponentialRampToValueAtTime(vel * 0.65, time + durSec * 0.72);
+        g.gain.exponentialRampToValueAtTime(0.0001, time + durSec + 0.18);
+
+        lp.connect(g);
+        g.connect(padBus);
+        g.connect(reverbSend);
+
+        freqs.forEach((f, i) => {
+          const osc = audioCtx.createOscillator();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(f, time);
+          osc.detune.setValueAtTime(i === 1 ? 4 : -4, time);
+          osc.connect(lp);
+          osc.start(time);
+          osc.stop(time + durSec + 0.22);
+        });
+      }
+
+      // 3. Extra Percussion: Tuned Conga/Bongo + 16th Shaker
+      function triggerEncoreConga(time, high, vel) {
+        const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+        osc.type = 'triangle';
+        const startF = high ? 430 : 285;
+        const endF = high ? 255 : 162;
+        osc.frequency.setValueAtTime(startF, time);
+        osc.frequency.exponentialRampToValueAtTime(endF, time + 0.085);
+        g.gain.setValueAtTime(0.0001, time);
+        g.gain.linearRampToValueAtTime(vel, time + 0.004);
+        g.gain.exponentialRampToValueAtTime(0.0001, time + 0.14);
+        const pan = audioCtx.createStereoPanner ? audioCtx.createStereoPanner() : null;
+        osc.connect(g);
+        if (pan) {
+          pan.pan.setValueAtTime(high ? 0.42 : -0.42, time);
+          g.connect(pan); pan.connect(drumBus); pan.connect(reverbSend);
+        } else {
+          g.connect(drumBus);
+        }
+        osc.start(time); osc.stop(time + 0.16);
+      }
+
+      function triggerEncoreShaker(time, vel) {
+        const len = Math.floor(audioCtx.sampleRate * 0.042);
+        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.2);
+        const src = audioCtx.createBufferSource(); src.buffer = buf;
+        const hp = audioCtx.createBiquadFilter(); hp.type = 'bandpass'; hp.frequency.value = 7800; hp.Q.value = 1.1;
+        const g = audioCtx.createGain();
+        g.gain.setValueAtTime(vel, time);
+        g.gain.exponentialRampToValueAtTime(0.0001, time + 0.042);
+        src.connect(hp); hp.connect(g); g.connect(drumBus);
+        src.start(time);
+      }
+
+      // 4. Tech-House Drive: Punchy 4-on-the-Floor Kick, Off-Beat Open Hat & Rolling Tech-House Bassline
+      function triggerTechHouseKick(time) {
+        const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(148, time);
+        osc.frequency.exponentialRampToValueAtTime(48, time + 0.065);
+        osc.frequency.exponentialRampToValueAtTime(38, time + 0.19);
+        g.gain.setValueAtTime(0.0001, time);
+        g.gain.linearRampToValueAtTime(0.32, time + 0.004);
+        g.gain.exponentialRampToValueAtTime(0.0001, time + 0.21);
+        osc.connect(g); g.connect(drumBus);
+        osc.start(time); osc.stop(time + 0.23);
+      }
+
+      function triggerTechHouseOffHat(time, vel) {
+        const len = Math.floor(audioCtx.sampleRate * 0.11);
+        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 1.5);
+        const src = audioCtx.createBufferSource(); src.buffer = buf;
+        const hp = audioCtx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 6800;
+        const g = audioCtx.createGain();
+        g.gain.setValueAtTime(vel, time);
+        g.gain.exponentialRampToValueAtTime(0.0001, time + 0.11);
+        src.connect(hp); hp.connect(g); g.connect(drumBus);
+        src.start(time);
+      }
+
+      function triggerTechHouseBass(time, freq, durSec, accent) {
+        const osc = audioCtx.createOscillator();
+        const sub = audioCtx.createOscillator();
+        const lp = audioCtx.createBiquadFilter();
+        const g = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, time);
+        sub.type = 'sine';
+        sub.frequency.setValueAtTime(freq * 0.5, time);
+
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(accent ? 820 : 480, time);
+        lp.frequency.exponentialRampToValueAtTime(125, time + durSec);
+        lp.Q.value = accent ? 4.2 : 2.6;
+
+        g.gain.setValueAtTime(0.0001, time);
+        g.gain.linearRampToValueAtTime(accent ? 0.16 : 0.11, time + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0001, time + durSec);
+
+        osc.connect(lp); sub.connect(lp); lp.connect(g); g.connect(drumBus);
+        osc.start(time); sub.start(time);
+        osc.stop(time + durSec + 0.03); sub.stop(time + durSec + 0.03);
       }
 
       // Expressive guitar fingerpicking step indices (16th grid)
@@ -4309,8 +4944,42 @@
               triggerTomFill(time, 116, 68, 0.17);
               triggerGhostSnare(time + sSec * 0.33, 0.08);
               triggerGhostSnare(time + sSec * 0.66, 0.105);
-              setTimeout(() => { if (audioRunning) triggerAnamorphicSweep(); }, latchDelayMs);
             }
+          }
+        }
+
+        // V12.3 Encore / Second-Pass Layers: Strings, Brass, Extra Percussion & Tech-House Drive
+        if (encoreAudioActive && !guitarOnlyMode) {
+          // 1. Lush Strings Ensemble on every bar downbeat
+          if (step === 0) {
+            triggerEncoreStrings(time, chord.keys, sSec * 15.5);
+          }
+          // 2. Cinematic Brass swells on even bars + rhythmic stabs on hook syncopation
+          if (step === 0 && bar % 2 === 0) {
+            triggerEncoreBrass(time, chord.keys[0], sSec * 11.5, 0.052);
+          } else if (step === 10 && bar % 2 === 1 && !isBreak) {
+            triggerEncoreBrass(time, chord.keys[1], sSec * 3.8, 0.044);
+          } else if (step === 14 && isHook && !isBreak) {
+            triggerEncoreBrass(time, chord.keys[2], sSec * 2.4, 0.040);
+          }
+          // 3. Tech-House 4-on-the-floor Kick + Off-Beat Open Hi-Hat
+          if (!isBreak) {
+            if (step % 4 === 0) {
+              triggerTechHouseKick(time);
+              if (step !== 0) setTimeout(() => { if (audioRunning) kickPulse = Math.max(kickPulse, 0.45); }, latchDelayMs);
+            }
+            if (step % 4 === 2) {
+              triggerTechHouseOffHat(time, 0.052);
+            }
+            // Rolling Filtered Tech-House Bassline
+            if (step === 2 || step === 3 || step === 6 || step === 10 || step === 11 || step === 14) {
+              const bassF = (step === 6 || step === 14) ? chord.sub * 2.0 : (step === 10 ? chord.sub * 1.498 : chord.sub * 2.0);
+              triggerTechHouseBass(time, bassF, sSec * 1.65, step === 3 || step === 11);
+            }
+            // 4. Extra Percussion: 16th Shakers + Syncopated Conga/Bongo Groove
+            triggerEncoreShaker(time, step % 2 === 1 ? 0.032 : 0.018);
+            if (step === 3 || step === 11) triggerEncoreConga(time, false, 0.105);
+            if (step === 6 || step === 13 || step === 15) triggerEncoreConga(time, true, 0.088);
           }
         }
       }
@@ -4330,10 +4999,28 @@
         }
       }
 
+      let lastUnmutedVol = 55;
+      function syncMuteButtonUI(norm) {
+        const isMuted = norm <= 0.01;
+        const btn = document.getElementById('audioMuteBtn');
+        const lbl = document.getElementById('audioMuteLbl');
+        const x1 = document.getElementById('volMuteX1');
+        const x2 = document.getElementById('volMuteX2');
+        if (x1) x1.setAttribute('opacity', isMuted ? '0.9' : '0');
+        if (x2) x2.setAttribute('opacity', isMuted ? '0.9' : '0');
+        if (btn) {
+          btn.classList.toggle('is-muted', isMuted);
+          btn.setAttribute('aria-pressed', String(!isMuted));
+        }
+        if (lbl) lbl.textContent = isMuted ? 'MUTE' : 'ON';
+      }
+
       function setVolume(val0to100) {
         const norm = Math.max(0, Math.min(1, val0to100 / 100));
-        document.getElementById('volWave1').setAttribute('opacity', norm > 0.05 ? '0.95' : '0.28');
-        document.getElementById('volWave2').setAttribute('opacity', norm > 0.45 ? '0.95' : '0.15');
+        if (val0to100 > 1) lastUnmutedVol = Math.round(val0to100);
+        document.getElementById('volWave1').setAttribute('opacity', norm > 0.05 ? '0.95' : '0');
+        document.getElementById('volWave2').setAttribute('opacity', norm > 0.45 ? '0.95' : '0');
+        syncMuteButtonUI(norm);
         if (norm > 0.01) {
           if (!audioCtx && !initModernAudio()) return;
           if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -4383,7 +5070,7 @@
         tDiffuse: { value: optRT.texture },
         uRes: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
         uTime: uTime,
-        uChroma: { value: 0.0012 },
+        uChroma: { value: 0.00022 },
         uBloom: { value: 0.42 },
         uVignette: { value: 0.34 },
         uPunch: { value: 0.0 }
@@ -4423,7 +5110,7 @@
 
             // Subtle Z-punch barrel zoom + speed-coupled radial chromatic aberration
             vec2 uv = 0.5 + centered * (1.0 - uPunch * 0.075);
-            vec2 dir = centered * (uChroma + uPunch * 0.011) * (0.35 + dist * 1.45);
+            vec2 dir = centered * (uChroma + uPunch * 0.0045) * (0.35 + dist * 1.35);
             float r = texture2D(tDiffuse, uv + dir).r;
             float g = texture2D(tDiffuse, uv).g;
             float b = texture2D(tDiffuse, uv - dir).b;
@@ -6411,11 +7098,10 @@
         if (isTransitioning) return;
         hideExamplePopup(true);
         isTransitioning = true;
-        triggerPmvFlash();
         triggerAnamorphicSweep();
         triggerWarpBurst();
-        transitionPunch = 1.0;
-        apertureTransition.style.opacity = '0.55';
+        transitionPunch = 0.65;
+        apertureTransition.style.opacity = '0.32';
         storyStage.classList.add('fading');
 
         setTimeout(() => {
@@ -6438,16 +7124,46 @@
         if (bpmEl) {
           const tf = computeTempoFactorFromPace(paceScale);
           const shownBpm = Math.round(BPM * tf);
-          bpmEl.textContent = (paceScale < -0.05 ? '↺ ' : '') + shownBpm + ' BPM';
+          bpmEl.textContent = (paceScale < -0.05 ? '↺ ' : '') + shownBpm + ' BPM' + (encoreAudioActive ? ' · ENCORE' : '');
           bpmEl.classList.toggle('fast', paceScale > 1.32);
           bpmEl.classList.toggle('reverse', paceScale < -0.05);
+          bpmEl.classList.toggle('encore', encoreAudioActive);
         }
       }
 
-      // THE ONLY TWO INTERACTIVE CONTROLS:
-      document.getElementById('volumeSlider').addEventListener('input', e => {
+      // AUDIO CONTROLS: Slider (Desktop) + Simple Mute/Unmute Toggle (Mobile, Tablet & Desktop)
+      const volumeSliderEl = document.getElementById('volumeSlider');
+      const audioMuteBtnEl = document.getElementById('audioMuteBtn');
+      const gateMuteToggleEl = document.getElementById('gateMuteToggle');
+
+      volumeSliderEl.addEventListener('input', e => {
         setVolume(Number(e.target.value));
       });
+      if (audioMuteBtnEl) {
+        audioMuteBtnEl.addEventListener('click', () => {
+          const cur = Number(volumeSliderEl.value || 0);
+          const nextVol = cur > 1 ? 0 : (lastUnmutedVol || 55);
+          volumeSliderEl.value = String(nextVol);
+          setVolume(nextVol);
+        });
+      }
+      if (gateMuteToggleEl) {
+        gateMuteToggleEl.addEventListener('click', () => {
+          const gs = document.getElementById('gateVolSlider');
+          const cur = Number(gs ? gs.value : 55);
+          const nextVol = cur > 1 ? 0 : 55;
+          if (gs) gs.value = String(nextVol);
+          const pctEl = document.getElementById('gateVolPct');
+          if (pctEl) pctEl.textContent = nextVol > 0 ? (nextVol + '%') : 'MUTED';
+          gateMuteToggleEl.classList.toggle('is-muted', nextVol === 0);
+          gateMuteToggleEl.setAttribute('aria-pressed', String(nextVol > 0));
+          gateMuteToggleEl.textContent = nextVol > 0
+            ? (lang === 'ja' ? '音声 ON · タップでミュート' : 'AUDIO ON · TAP TO MUTE')
+            : (lang === 'ja' ? 'ミュート中 · タップで音声 ON' : 'MUTED · TAP TO UNMUTE');
+          volumeSliderEl.value = String(nextVol);
+          setVolume(nextVol);
+        });
+      }
 
       document.getElementById('langToggle').addEventListener('click', () => {
         lang = lang === 'ja' ? 'en' : 'ja';
@@ -6566,14 +7282,14 @@
           drawMiniFFT(fftData);
         }
 
-        // PMV Beat-Reactive Camera Micro-Punch & Golden Edge Breath
-        const targetFov = (56 + getPortraitFovOffset()) - kickPulse * 1.45 - snarePulse * 0.4;
+        // Subtle Cinema-Grade Camera Breath & Edge Glow (steady UI, zero strobe/jitter)
+        const targetFov = (56 + getPortraitFovOffset()) - kickPulse * 0.28;
         if (Math.abs(camera.fov - targetFov) > 0.01) {
-          camera.fov += (targetFov - camera.fov) * 0.28;
+          camera.fov += (targetFov - camera.fov) * 0.16;
           camera.updateProjectionMatrix();
         }
-        beatPulseFrame.style.opacity = String(Math.min(0.92, kickPulse * 0.72 + snarePulse * 0.35));
-        fwHuge.style.transform = `translate3d(${(curLookX * -12).toFixed(1)}px, ${(Math.sin(t * 0.25) * 4).toFixed(1)}px, 0) scale(${(1 + kickPulse * 0.022).toFixed(4)})`;
+        beatPulseFrame.style.opacity = String(Math.min(0.28, kickPulse * 0.20 + snarePulse * 0.06));
+        fwHuge.style.transform = `translate3d(${(curLookX * -12).toFixed(1)}px, ${(Math.sin(t * 0.25) * 4).toFixed(1)}px, 0)`;
 
         const curPlane = PLANES[activePlaneIdx];
         if (!isTransitioning && !aboutOpen && !briefingOpen && !vouchOpen && !gateOpen && !revealRunning && !worldLocked) planeElapsed += dt * 1000 * paceScale;
@@ -6583,11 +7299,22 @@
 
         if (!isTransitioning) {
           if (planeElapsed >= curPlane.duration) {
-            if (activePlaneIdx === PLANES.length - 1 && !hasPromptedVouchOnce) {
-              // Pause voyage right at completion of Plane 06 while music keeps looping smoothly!
-              hasPromptedVouchOnce = true;
+            if (activePlaneIdx === PLANES.length - 1 && voyagePasses === 0 && !hasPromptedPass2) {
+              // End of Pass 1: activate Encore audio layers & prompt user to watch Pass 2 to unlock Signature/Vouch!
+              voyagePasses = 1;
+              hasPromptedPass2 = true;
+              encoreAudioActive = true;
+              updatePaceHUD();
               planeElapsed = curPlane.duration;
-              openVouchModal(true);
+              openVouchModal('pass1_complete');
+            } else if (activePlaneIdx === PLANES.length - 1 && voyagePasses === 1 && !hasPromptedVouchOnce) {
+              // End of Pass 2: unlock Signature / Vouch!
+              voyagePasses = 2;
+              hasPromptedVouchOnce = true;
+              encoreAudioActive = true;
+              updatePaceHUD();
+              planeElapsed = curPlane.duration;
+              openVouchModal('pass2_unlocked');
             } else {
               activateWorld(activePlaneIdx + 1, false, false);
             }
@@ -7017,8 +7744,8 @@
           camera.position.z -= transitionPunch * 1.45;
         }
         const speedStress = Math.min(1.0, Math.max(0, (Math.abs(paceScale) - 1.0) / 2.2));
-        optUniforms.uChroma.value = 0.0010 + speedStress * 0.0042 + kickPulse * 0.0012;
-        optUniforms.uBloom.value = 0.38 + kickPulse * 0.14 + (activePlaneIdx === 2 ? 0.12 : 0.0);
+        optUniforms.uChroma.value = 0.00022 + speedStress * 0.0020;
+        optUniforms.uBloom.value = 0.36 + kickPulse * 0.05 + (activePlaneIdx === 2 ? 0.10 : 0.0);
         optUniforms.uVignette.value = activePlaneIdx === 3 ? 0.56 : 0.32;
         optUniforms.uPunch.value = transitionPunch;
 
@@ -7786,21 +8513,131 @@
 
 
 
-      // Executive Deal-Room Modal + One-Click Copy Email
+      // V12.4 High-Class Interactive Executive Deal Room
       const briefingBackdrop = document.getElementById('briefingBackdrop');
       const briefingBtn = document.getElementById('briefingBtn');
       const briefingCloseBtn = document.getElementById('briefingCloseBtn');
       const copyEmailBtn = document.getElementById('copyEmailBtn');
       const copyEmailLbl = document.getElementById('copyEmailLbl');
+      const gmailComposeLink = document.getElementById('gmailComposeLink');
+      const mailtoComposeLink = document.getElementById('mailtoComposeLink');
+
+      const DEAL_HORIZONS = {
+        '3m': {
+          en: {
+            tag: 'GATE 01 // 3-MONTH CAPITAL DISCIPLINE',
+            title: 'Commercial Proof, Blind Eval Sign-Off & Software Unit Margin',
+            body: 'Ship signed software builds, execute 10-task blind evaluation audits with zero additional infrastructure overhead, and validate direct unit economics before committing physical or headcount burn.',
+            exit: 'GATE RULE: Hard revenue & rework-reduction proof required before unlocking hardware/scale allocation'
+          },
+          ja: {
+            tag: 'GATE 01 // 3ヶ月 資本規律ゲート',
+            title: '商用実証・ブラインド監査・ソフトウェア単体粗利の確立',
+            body: '署名済みソフトウェア出荷と10課題ブラインド監査をゼロ追加インフラ費で稼働させ、固定費や在庫リスクを負う前に単体採算を冷徹に検証します。',
+            exit: 'ゲート基準: 実需と手戻り削減の定量証明を通過した車線のみ次段階の資本を解放'
+          }
+        },
+        '6m': {
+          en: {
+            tag: 'GATE 02 // 6-MONTH CAPITAL DISCIPLINE',
+            title: 'Software Factory Scale, Pilot Contracts & Inline Hardware Bench',
+            body: 'Expand Cockpit + SCCH + KVM autonomous harnesses into paid enterprise pilots, compound recurring client operations beyond $350K+, and graduate proven firmware into small-batch custom PCBs.',
+            exit: 'GATE RULE: Self-sustaining pilot cashflow + zero-ego off-ramp on any underperforming cohort'
+          },
+          ja: {
+            tag: 'GATE 02 // 6ヶ月 資本規律ゲート',
+            title: 'ソフトウェア工場の量産稼働・法人パイロット・専用基板移行',
+            body: 'Cockpit・SCCH・KVM自律ハーネスを法人有償パイロットへ展開し、既存35万ドル超の運用実績を複利拡張。実需確認後に小ロット専用PCB・FWへ昇格します。',
+            exit: 'ゲート基準: パイロット収益による自走と、未達コホートの即時オフランプ遮断'
+          }
+        },
+        '1y': {
+          en: {
+            tag: 'GATE 03 // 1-YEAR CAPITAL DISCIPLINE',
+            title: 'Multi-Vertical Institutional Expansion & Proprietary Tech Launch',
+            body: 'Operate a sovereign multi-vertical parent architecture spanning AI Software Factories, Hardware (FPGA/PCB/Silicon), and Proprietary Technology with shared isolation, verification, and legal-commercial rails.',
+            exit: 'GATE RULE: Compounding institutional moat where each vertical lowers spin-up cost for the next'
+          },
+          ja: {
+            tag: 'GATE 03 // 1年 資本規律ゲート',
+            title: '複数産業への同時拡張と独自開発技術の本格ローンチ',
+            body: 'AIソフトウェア工場、ハードウェア（FPGA/PCB/Silicon）、独自開発技術の3本柱を共通の隔離・検証・法務骨格の上で並列稼働させ、参入障壁を複利拡大します。',
+            exit: 'ゲート基準: 1事業ごとの成果が次の垂直立ち上げコストを恒久的に圧縮する複合母体構造'
+          }
+        }
+      };
+
+      let activeDealTab = 'overview';
+      let activeDealHorizon = '3m';
+      let activeDealLane = 'Seed / Lead Capital';
+
+      function renderDealHorizon(key) {
+        activeDealHorizon = key;
+        document.querySelectorAll('.dealroom-horizon-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.horizon === key);
+        });
+        const d = (DEAL_HORIZONS[key] || DEAL_HORIZONS['3m'])[lang];
+        const tagEl = document.getElementById('dealHorizonTag');
+        const titleEl = document.getElementById('dealHorizonTitle');
+        const bodyEl = document.getElementById('dealHorizonBody');
+        const exitEl = document.getElementById('dealHorizonExit');
+        if (tagEl) tagEl.textContent = d.tag;
+        if (titleEl) titleEl.textContent = d.title;
+        if (bodyEl) bodyEl.textContent = d.body;
+        if (exitEl) exitEl.textContent = d.exit;
+      }
+
+      function syncDealMailLinks() {
+        const subj = encodeURIComponent(`heroin.digital // Executive Briefing [${activeDealLane}]`);
+        const body = encodeURIComponent(
+          lang === 'ja'
+            ? `Kazz様\n\nheroin.digital のエグゼクティブ・ディールルームよりご連絡いたします。\n希望テーマ: ${activeDealLane}\n\n面談・詳細資料開示のご相談を希望します。`
+            : `Hi Kazz,\n\nReaching out from the heroin.digital Executive Deal Room.\nBriefing Track: ${activeDealLane}\n\nWould like to schedule a direct executive briefing and review the data room.`
+        );
+        if (gmailComposeLink) gmailComposeLink.href = `https://mail.google.com/mail/?view=cm&fs=1&to=kazzfortnite%40gmail.com&su=${subj}&body=${body}`;
+        if (mailtoComposeLink) mailtoComposeLink.href = `mailto:kazzfortnite@gmail.com?subject=${subj}&body=${body}`;
+      }
+
+      function switchDealTab(tabId) {
+        activeDealTab = tabId;
+        document.querySelectorAll('.dealroom-tab').forEach(b => {
+          b.classList.toggle('active', b.dataset.dealTab === tabId);
+        });
+        document.querySelectorAll('.dealroom-panel').forEach(p => {
+          p.classList.toggle('active', p.id === 'dealPanel-' + tabId);
+        });
+      }
+
+      document.querySelectorAll('.dealroom-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchDealTab(btn.dataset.dealTab));
+      });
+      document.querySelectorAll('.dealroom-horizon-btn').forEach(btn => {
+        btn.addEventListener('click', () => renderDealHorizon(btn.dataset.horizon));
+      });
+      document.querySelectorAll('.dealroom-lane-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeDealLane = btn.dataset.lane || 'Seed / Lead Capital';
+          document.querySelectorAll('.dealroom-lane-btn').forEach(b => b.classList.toggle('active', b === btn));
+          syncDealMailLinks();
+        });
+      });
 
       function openBriefing() {
         briefingOpen = true;
         document.getElementById('briefingTitle').textContent = lang === 'ja'
           ? 'エグゼクティブ面談・投資ブリーフィング'
-          : 'Executive Briefing & Investor Access';
+          : 'Executive Briefing & Private Deal Room';
         document.getElementById('briefingSub').textContent = lang === 'ja'
           ? '単一アプリの資金調達ではなく、稼働中のAIシステム・ソフトウェア工場・ハードウェア(FPGA/PCB/Silicon)・独自開発技術へ展開する母体への参画案内です。3ヶ月・6ヶ月・1年の資本マイルストーンと実績収益データを個別開示します。'
-          : 'Direct access to Kazz for seed and strategic partners backing the sovereign venture engine. Review active harnesses, 3-month / 6-month / 1-year capital milestones, and verified operational revenue.';
+          : 'Private institutional briefing for seed and strategic partners backing Kazz’s sovereign build engine. Inspect active harnesses, 3-month / 6-month / 1-year capital gates, vertical span, and verified operational revenue.';
+        const thesisEl = document.getElementById('dealThesisCard');
+        if (thesisEl) {
+          thesisEl.textContent = lang === 'ja'
+            ? '多くのスタートアップは半年で陳腐化する単機能に社運を賭ける。Kazzが築いているのは、その下層にある検証・隔離・ハードウェア融合型の構築母体だ。1つの出荷が次の産業立ち上げコストを恒久的に圧縮する。'
+            : 'Most ventures bet everything on a single feature that commoditizes in six months. Kazz builds the compounding verification, isolation, and hardware-software factory underneath: every shipped system permanently upgrades the shared harnesses for the next vertical.';
+        }
+        renderDealHorizon(activeDealHorizon);
+        syncDealMailLinks();
         briefingBackdrop.classList.add('open');
       }
       function closeBriefing() {
@@ -7810,7 +8647,9 @@
       briefingBtn.addEventListener('click', openBriefing);
       briefingCloseBtn.addEventListener('click', closeBriefing);
       briefingBackdrop.addEventListener('click', e => { if (e.target === briefingBackdrop) closeBriefing(); });
-      window.addEventListener('keydown', e => { if (e.key === 'Escape') closeBriefing(); });
+      window.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && briefingOpen) closeBriefing();
+      });
 
       copyEmailBtn.addEventListener('click', () => {
         const addr = 'kazzfortnite@gmail.com';
@@ -7828,6 +8667,8 @@
       // 10. V9: SEQUENTIAL SUB-STAGE SYNC, PASSIVE AI LEXICON STREAM & VOUCH
       // =====================================================================
       const visitedPlanesSet = new Set([0]);
+      let voyagePasses = 0;
+      let hasPromptedPass2 = false;
       let hasPromptedVouchOnce = false;
 
       function updateSequentialStageFocus(planeIdx, subIdx, progress) {
@@ -7846,6 +8687,9 @@
         cards.forEach((c, idx) => {
           c.classList.toggle('stage-focused', idx === subIdx);
           c.classList.toggle('stage-dimmed', idx !== subIdx);
+          if (idx === subIdx && window.innerWidth <= 680 && offshootGrid && offshootGrid.scrollTo) {
+            offshootGrid.scrollTo({ left: Math.max(0, c.offsetLeft - 12), behavior: 'smooth' });
+          }
         });
 
         // Auto-rotate desktop 3D holographic dock view if plane has multiple artifacts
@@ -8281,23 +9125,87 @@
         ).join('');
       }
 
-      function openVouchModal(fromCompletion) {
+      const vouchEncoreGate = document.getElementById('vouchEncoreGate');
+      const vouchPassPill = document.getElementById('vouchPassPill');
+      const vouchAudioPill = document.getElementById('vouchAudioPill');
+      const vouchEncoreCopy = document.getElementById('vouchEncoreCopy');
+      const beginSecondPassBtn = document.getElementById('beginSecondPassBtn');
+      const vouchContinueBtn = document.getElementById('vouchContinueBtn');
+
+      function openVouchModal(mode) {
         vouchOpen = true;
-        document.getElementById('vouchEyebrow').textContent = fromCompletion
-          ? (lang === 'ja' ? 'ALL 7 PLANES COMPLETED // SIGNED VOUCH' : 'ALL 7 PLANES COMPLETED // LEAVE A SIGNED VOUCH')
-          : 'SOVEREIGN LEDGER // LEAVE A SIGNED VOUCH';
-        document.getElementById('vouchModalTitle').textContent = lang === 'ja'
-          ? '署名付き Vouch（推薦・証言）を刻む'
-          : 'Sign & Seal a 140-Character Vouch';
+        const unlocked = (voyagePasses >= 2);
+        const isPass1Prompt = (mode === 'pass1_complete') || (!unlocked && voyagePasses === 1);
+
+        if (isPass1Prompt) {
+          // Ensure Encore orchestral + tech-house layers are live during the Second-Pass prompt screen!
+          encoreAudioActive = true;
+          updatePaceHUD();
+        }
+
+        if (unlocked) {
+          if (vouchEncoreGate) vouchEncoreGate.classList.add('hidden');
+          if (vouchForm) vouchForm.classList.remove('vouch-form-locked');
+          document.getElementById('vouchEyebrow').textContent = lang === 'ja'
+            ? 'PASS 2 / 2 COMPLETED // SIGNATURE UNLOCKED'
+            : 'PASS 2 / 2 COMPLETED // SIGNATURE & VOUCH UNLOCKED';
+          document.getElementById('vouchModalTitle').textContent = lang === 'ja'
+            ? '2周目の航海を完了 · 署名付き Vouch を刻む'
+            : 'Voyage Verified · Sign & Seal Your Vouch';
+          document.getElementById('vouchLead').textContent = lang === 'ja'
+            ? '全7領域を2度体験いただきありがとうございます。私（Kazz）をどんな称号で呼びますか？最も当てはまる称号を選び、140文字以内で署名を刻んでください。'
+            : 'You completed both passes of the full architecture. Pick the title you would label me with and leave your signed 140-character vouch.';
+        } else {
+          if (vouchEncoreGate) vouchEncoreGate.classList.remove('hidden');
+          if (vouchForm) vouchForm.classList.add('vouch-form-locked');
+          document.getElementById('vouchEyebrow').textContent = isPass1Prompt
+            ? (lang === 'ja' ? 'PASS 1 / 2 COMPLETE // ENCORE REQUIRED' : 'PASS 1 / 2 COMPLETE // SECOND PASS UNLOCKS VOUCH')
+            : (lang === 'ja' ? 'SOVEREIGN LEDGER // 2周目完了で署名解放' : 'SOVEREIGN LEDGER // COMPLETE 2 PASSES TO SIGN');
+          document.getElementById('vouchModalTitle').textContent = isPass1Prompt
+            ? (lang === 'ja' ? 'もう一度この航海を体験して署名を解放' : 'Watch the Voyage a Second Time to Vouch')
+            : (lang === 'ja' ? '署名付き Vouch（2周目で解放）' : 'Signed Vouch (Unlocks After Pass 2)');
+          document.getElementById('vouchLead').textContent = isPass1Prompt
+            ? (lang === 'ja'
+                ? '1周目の踏破ありがとうございます。本当に記憶に残る証明だけを刻むため、署名 / Vouch は2周目の完了で解放されます。'
+                : 'First pass complete. To keep every signature intentional, leaving a Signature / Vouch unlocks once you experience the voyage a second time.')
+            : (lang === 'ja'
+                ? '現在 0 / 2 周目です。全7次元を2周体験すると、あなた自身の署名とVouchを刻めます。既存の署名は下から閲覧できます。'
+                : 'You are currently on Pass 1. Complete two full passes through all 7 planes to unlock leaving your own Signature / Vouch. Existing vouches are readable below.');
+          if (vouchPassPill) {
+            vouchPassPill.textContent = lang === 'ja'
+              ? `航海カウント ${voyagePasses} / 2 完了`
+              : `VOYAGE PROGRESS: ${voyagePasses} / 2 PASSES`;
+          }
+          if (vouchAudioPill) {
+            vouchAudioPill.textContent = encoreAudioActive
+              ? (lang === 'ja' ? '新レイヤー稼働中 · ストリングス・ブラス・打楽器・テックハウス' : 'ENCORE LIVE · STRINGS · BRASS · PERCUSSION · TECH-HOUSE')
+              : (lang === 'ja' ? '1周目完了でオーケストラ＆テックハウス層が解放' : 'ENCORE LAYERS UNLOCK AFTER PASS 1');
+          }
+          if (vouchEncoreCopy) {
+            vouchEncoreCopy.textContent = isPass1Prompt
+              ? (lang === 'ja'
+                  ? '今この瞬間から楽曲にストリングス、ブラス、追加パーカッション、テックハウスの推進レイヤーが重なっています。新しい音像のまま2周目を巡り、最後に署名を刻んでください。'
+                  : 'Additional strings, brass, layered percussion, and tech-house drive are now live in the score. Ride the second pass with the expanded mix to unlock your Signature & Vouch.')
+              : (lang === 'ja'
+                  ? 'まずは1周目を最後までご覧ください。1周目完了時にオーケストラ＆テックハウスの新レイヤーが加わり、2周目の案内が表示されます。'
+                  : 'Finish your first pass to unlock the expanded strings, brass, percussion, and tech-house encore mix, then ride Pass 2 to sign.');
+          }
+          if (beginSecondPassBtn) {
+            beginSecondPassBtn.textContent = isPass1Prompt
+              ? (lang === 'ja' ? '2周目の航海を開始する (2 / 2) ✦' : 'BEGIN SECOND PASS (2 / 2) ✦')
+              : (lang === 'ja' ? '航海を続ける →' : 'CONTINUE VOYAGE →');
+          }
+          if (vouchContinueBtn) {
+            vouchContinueBtn.textContent = lang === 'ja' ? '閉じる' : 'CLOSE';
+          }
+        }
+
         const roleLblEl = document.getElementById('vouchRoleLbl');
         if (roleLblEl) {
           roleLblEl.textContent = lang === 'ja'
             ? '私につける称号 // TITLE YOU’D LABEL ME'
             : 'TITLE YOU’D LABEL ME // 私につける称号';
         }
-        document.getElementById('vouchLead').textContent = lang === 'ja'
-          ? '全領域をご覧いただきありがとうございます。私（Kazz）をどんな称号で呼びますか？最も当てはまる称号を選び、140文字以内で署名を刻んでください。'
-          : 'You experienced the full architecture. Pick the title you would label me with (Visionary, Protector, Designer, Optimizer, Founder, etc.) and leave a signed 140-character vouch.';
         renderVouchWall();
         vouchBackdrop.classList.add('open');
       }
@@ -8309,8 +9217,8 @@
         if (audioRunning && audioCtx) {
           currentStep = 0;
           nextStepTime = audioCtx.currentTime + 0.06;
-          bassPulse = 1.0;
-          kickPulse = 0.95;
+          bassPulse = 0.85;
+          kickPulse = 0.72;
         }
         targetPace = 1.0;
         paceScale = 1.0;
@@ -8324,12 +9232,23 @@
         vouchOpen = false;
         vouchBackdrop.classList.remove('open');
         if (wasAtVoyageEnd) {
-          planeElapsed = 0;
-          activateWorld(0, false, false);
+          restartVoyageAndResyncAudio();
         }
       }
 
-      if (vouchTriggerBtn) vouchTriggerBtn.addEventListener('click', () => openVouchModal(false));
+      if (beginSecondPassBtn) {
+        beginSecondPassBtn.addEventListener('click', () => {
+          if (voyagePasses === 1) {
+            encoreAudioActive = true;
+            updatePaceHUD();
+            restartVoyageAndResyncAudio();
+          } else {
+            closeVouchModal();
+          }
+        });
+      }
+      if (vouchContinueBtn) vouchContinueBtn.addEventListener('click', closeVouchModal);
+      if (vouchTriggerBtn) vouchTriggerBtn.addEventListener('click', () => openVouchModal('manual'));
       if (vouchCloseBtn) vouchCloseBtn.addEventListener('click', closeVouchModal);
       if (vouchBackdrop) vouchBackdrop.addEventListener('click', e => { if (e.target === vouchBackdrop) closeVouchModal(); });
       window.addEventListener('keydown', e => { if (e.key === 'Escape' && vouchOpen) closeVouchModal(); });
@@ -8345,6 +9264,7 @@
       if (vouchForm) {
         vouchForm.addEventListener('submit', e => {
           e.preventDefault();
+          if (voyagePasses < 2) { openVouchModal('manual'); return; }
           const role = vouchRoleSelect.value || 'Visionary';
           const name = vouchNameInput.value.trim().slice(0, 42);
           const body = vouchBodyInput.value.trim().slice(0, 140);
