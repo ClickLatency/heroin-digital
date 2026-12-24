@@ -2653,7 +2653,7 @@
 
   <!-- Executive Briefing & Investor Deal-Room Modal -->
   <div id="briefingBackdrop" class="about-backdrop" role="dialog" aria-modal="true" aria-labelledby="briefingTitle">
-    <div class="about-modal" style="max-width: 560px; border-color: rgba(248, 196, 113, 0.48); box-shadow: 0 28px 80px rgba(0,0,0,0.9), 0 0 42px rgba(244,162,97,0.16);">
+    <div class="about-modal" style="max-width: 620px; border-color: rgba(248, 196, 113, 0.48); box-shadow: 0 28px 80px rgba(0,0,0,0.9), 0 0 42px rgba(244,162,97,0.16);">
       <div class="flex items-center justify-between gap-3">
         <div>
           <div class="mono text-[10px] tracking-[0.2em]" style="color: var(--gold);">EXECUTIVE DEAL ROOM // KAZZ</div>
@@ -2668,20 +2668,20 @@
 
       <div class="deal-metrics-grid">
         <div class="deal-metric-box">
-          <div class="mono text-[9.5px]" style="color: var(--ice);">ACTIVE HARNESSES</div>
-          <div class="text-[13px]" style="color: var(--fg); font-weight: 600; margin-top: 2px;">Cockpit · SCCH · KVM · CV Guard</div>
+          <div class="mono text-[9.5px]" style="color: var(--ice);">CURRENT ACTIVE HARNESS(ES):</div>
+          <div class="text-[12.5px] leading-[1.38]" style="color: var(--fg); font-weight: 600; margin-top: 3px;">Cockpit · SCCH · KVM · CV Guard</div>
         </div>
         <div class="deal-metric-box">
           <div class="mono text-[9.5px]" style="color: var(--gold);">CAPITAL DISCIPLINE</div>
-          <div class="text-[13px]" style="color: var(--fg); font-weight: 600; margin-top: 2px;">30 / 60 / 90-Day Sovereign Gates</div>
+          <div class="text-[12.5px] leading-[1.38]" style="color: var(--fg); font-weight: 600; margin-top: 3px;">3 Months, 6 Months, and 1 Year</div>
         </div>
         <div class="deal-metric-box">
           <div class="mono text-[9.5px]" style="color: var(--emerald);">VERTICAL SPAN</div>
-          <div class="text-[13px]" style="color: var(--fg); font-weight: 600; margin-top: 2px;">AI · Silicon/PCB · Bio · Defense</div>
+          <div class="text-[12.2px] leading-[1.4]" style="color: var(--fg); font-weight: 600; margin-top: 3px;">AI Systems &amp; Software Factories, Hardware (FPGA, PCB, Silicon), Proprietary Technology (In Development)</div>
         </div>
         <div class="deal-metric-box">
-          <div class="mono text-[9.5px]" style="color: var(--ice);">PROVEN COACHING OPS</div>
-          <div class="text-[13px]" style="color: var(--fg); font-weight: 600; margin-top: 2px;">68× 1st · 419 Top-10 · $198.5K+</div>
+          <div class="mono text-[9.5px]" style="color: var(--ice);">MANAGEMENT OPS REVENUE TO-DATE</div>
+          <div class="text-[12.5px] leading-[1.38]" style="color: var(--fg); font-weight: 600; margin-top: 3px;">$350K+ (Client Revenue)</div>
         </div>
       </div>
 
@@ -6293,8 +6293,8 @@
           ? 'エグゼクティブ面談・投資ブリーフィング'
           : 'Executive Briefing & Investor Access';
         document.getElementById('briefingSub').textContent = lang === 'ja'
-          ? '単一アプリの資金調達ではなく、稼働中の検証・隔離・ハードウェア基盤から複数産業へ高速展開する母体への参画案内です。30 / 60 / 90日ゲートと単体採算データを個別開示します。'
-          : 'Direct access to Kazz for seed/strategic partners backing the sovereign venture engine. Review live Cockpit/SCCH harnesses, 30/60/90-day capital gates, and unit-margin proofs.';
+          ? '単一アプリの資金調達ではなく、稼働中のAIシステム・ソフトウェア工場・ハードウェア(FPGA/PCB/Silicon)・独自開発技術へ展開する母体への参画案内です。3ヶ月・6ヶ月・1年の資本マイルストーンと実績収益データを個別開示します。'
+          : 'Direct access to Kazz for seed and strategic partners backing the sovereign venture engine. Review active harnesses, 3-month / 6-month / 1-year capital milestones, and verified operational revenue.';
         briefingBackdrop.classList.add('open');
       }
       function closeBriefing() {
