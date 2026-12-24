@@ -2648,7 +2648,7 @@
     }
     .dealroom-nav {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 6px;
       margin: 16px 0 18px;
       padding: 5px;
@@ -2901,6 +2901,123 @@
       color: rgba(148, 163, 184, 0.78);
       flex-wrap: wrap;
     }
+
+    .pitch-terms-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .pitch-term-card {
+      padding: 14px 15px;
+      border-radius: 12px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.036), rgba(255, 255, 255, 0.012));
+      border: 1px solid rgba(232, 196, 138, 0.22);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pitch-term-card.featured {
+      background: linear-gradient(155deg, rgba(232, 196, 138, 0.12), rgba(232, 196, 138, 0.025));
+      border-color: rgba(232, 196, 138, 0.52);
+    }
+    .pitch-term-big {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #F8FAFC;
+      line-height: 1.15;
+    }
+    .pitch-sim-box {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.024);
+      border: 1px solid rgba(140, 245, 213, 0.24);
+      margin-bottom: 12px;
+    }
+    .pitch-sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .pitch-sim-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.03);
+      color: rgba(226, 232, 240, 0.78);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .pitch-sim-btn.active {
+      color: #F3D9A7;
+      border-color: rgba(232, 196, 138, 0.55);
+      background: rgba(232, 196, 138, 0.14);
+    }
+    .pitch-sim-out {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .path-compare-table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(232, 196, 138, 0.20);
+      background: rgba(255, 255, 255, 0.018);
+      margin-bottom: 12px;
+    }
+    .path-compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      text-align: left;
+    }
+    .path-compare-table th {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      color: #E8C48A;
+      padding: 10px 11px;
+      border-bottom: 1px solid rgba(232, 196, 138, 0.22);
+      background: rgba(232, 196, 138, 0.06);
+      white-space: nowrap;
+    }
+    .path-compare-table td {
+      padding: 10px 11px;
+      color: rgba(226, 232, 240, 0.86);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    .path-compare-table tr.kazz-row td {
+      background: rgba(140, 245, 213, 0.05);
+      color: #F8FAFC;
+    }
+    .path-parallels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .path-parallel-card {
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+    @media (max-width: 820px) {
+      .dealroom-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .pitch-terms-grid, .pitch-sim-out, .path-parallels-grid { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 720px) {
       .dealroom-modal { padding: 18px 16px 18px !important; }
       .dealroom-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -3666,52 +3783,102 @@
           <span id="dealTopClassification">PRIVATE BOARDROOM // RESERVED FOR ONE INVESTOR</span>
         </div>
         <div class="flex items-center gap-3">
-          <span class="dealroom-live-pill"><span class="dealroom-live-dot"></span><span id="dealStatusPill">1-ON-1 PRIVATE SHOWING</span></span>
+          <span class="dealroom-live-pill"><span class="dealroom-live-dot"></span><span id="dealStatusPill">FRIENDS &amp; FAMILY CONVICTION ROUND</span></span>
           <button id="briefingCloseBtn" type="button" class="ex-pop-close" aria-label="Close Executive Boardroom">×</button>
         </div>
       </div>
 
       <div>
-        <h2 id="briefingTitle" class="mincho text-2xl sm:text-[26px]" style="color: var(--fg); letter-spacing: 0.01em;">プライベート・ボードルーム · 1対1 投資家ブリーフィング</h2>
+        <h2 id="briefingTitle" class="mincho text-2xl sm:text-[26px]" style="color: var(--fg); letter-spacing: 0.01em;">プライベート・ボードルーム · 創業初期パートナー案内</h2>
         <div class="boardroom-host-card">
           <div id="boardroomHostLabel" class="boardroom-host-label">FROM KAZZ · PERSONAL SIT-DOWN</div>
           <p id="briefingSub" class="boardroom-host-text">
-            どうぞお掛けください。このボードルームは「投資家であるあなた1人」のために設計しました。私を支えるXP League Orange Countyの現場・オンラインスタッフ陣、2年以上毎日欠かさず現場で指揮を執り続けている実務プログラム、そして現在構築中のソフトウェア・ハードウェア・プロセス・知識基盤・データベースの現実的な実社会応用を静かに共有します。
+            Pull up a chair. This room was built for one person: you. I am raising internally from friends and family who are backing the idea, the vision, and me as an operator, rather than a polished corporate sales pitch. Below are the exact, transparent numbers, the live daily team behind me, and the real-world systems we are building.
           </p>
         </div>
       </div>
 
-      <!-- Interactive 5-Chapter Private Boardroom Navigation -->
+      <!-- Interactive 6-Chapter Private Boardroom Navigation -->
       <div class="dealroom-nav" role="tablist" aria-label="Executive Boardroom Chapters">
-        <button type="button" class="dealroom-tab active" data-deal-tab="overview" id="dealTab0">01 · THE SIT-DOWN</button>
-        <button type="button" class="dealroom-tab" data-deal-tab="team" id="dealTab1">02 · TEAM &amp; DAILY OPS</button>
-        <button type="button" class="dealroom-tab" data-deal-tab="apps" id="dealTab2">03 · REAL-WORLD APPS</button>
-        <button type="button" class="dealroom-tab" data-deal-tab="milestones" id="dealTab3">04 · CAPITAL GATES</button>
-        <button type="button" class="dealroom-tab" data-deal-tab="access" id="dealTab4">05 · PRIVATE BRIEFING</button>
+        <button type="button" class="dealroom-tab active" data-deal-tab="overview" id="dealTab0">01 · THE ASK</button>
+        <button type="button" class="dealroom-tab" data-deal-tab="team" id="dealTab1">02 · TEAM &amp; OPS</button>
+        <button type="button" class="dealroom-tab" data-deal-tab="apps" id="dealTab2">03 · REAL APPS</button>
+        <button type="button" class="dealroom-tab" data-deal-tab="paths" id="dealTab3">04 · FOUNDER PATHS</button>
+        <button type="button" class="dealroom-tab" data-deal-tab="milestones" id="dealTab4">05 · ROADMAP</button>
+        <button type="button" class="dealroom-tab" data-deal-tab="access" id="dealTab5">06 · SIT-DOWN</button>
       </div>
 
-      <!-- Panel 01: The Sit-Down (Executive Overview & Verified Foundation) -->
+      <!-- Panel 01: The Actual Ask, Transparent Terms & Interactive Equity Calculator -->
       <section class="dealroom-panel active" id="dealPanel-overview" role="tabpanel">
-        <div class="dealroom-kpi-grid">
-          <div class="dealroom-kpi">
-            <div class="dealroom-kpi-lbl" id="brKpi1Lbl">DAILY OPERATIONAL TRACK RECORD</div>
-            <div class="dealroom-kpi-val" id="brKpi1Val">2+ Years Live Daily Leadership · Present &amp; Engaged Every Day</div>
+        <div class="pitch-terms-grid">
+          <div class="pitch-term-card featured">
+            <div>
+              <div class="mono text-[9px] tracking-[0.16em]" style="color: #E8C48A;" id="pt1Tag">FOUNDING INVESTOR · ONE-TIME</div>
+              <div class="pitch-term-big mt-1">$1,500 <span style="font-size: 13px; color: #E8C48A;">→ 15%</span></div>
+              <p class="text-[11.5px] leading-[1.55] mt-2" style="color: rgba(241,245,249,0.88);" id="pt1Desc">
+                100% ring-fenced directly toward clearing current debt and credit stack so I can move forward with a clear, focused financial path. I will not be able to spend a single dime of this on discretionary expenses.
+              </p>
+            </div>
+            <div class="mono text-[9px] pt-2" style="color: #E8C48A; border-top: 1px solid rgba(232,196,138,0.22);" id="pt1Foot">100% DEBT/CREDIT CLEARANCE · $10K FOUNDING BASE</div>
           </div>
-          <div class="dealroom-kpi">
-            <div class="dealroom-kpi-lbl" id="brKpi2Lbl">STAFF TEAM BEHIND THE FOUNDER</div>
-            <div class="dealroom-kpi-val" id="brKpi2Val">XP League Orange County Staff &amp; Coaches (Local &amp; Online)</div>
+
+          <div class="pitch-term-card">
+            <div>
+              <div class="mono text-[9px] tracking-[0.16em]" style="color: var(--ice);" id="pt2Tag">ROUND 1 · 3-MONTH COMMITMENT</div>
+              <div class="pitch-term-big mt-1">$250/mo <span style="font-size: 13px; color: var(--ice);">→ 2.5%</span></div>
+              <p class="text-[11.5px] leading-[1.55] mt-2" style="color: var(--muted);" id="pt2Desc">
+                Funds live AI Technology Stack coverage (models, compute, APIs, harnesses). Capped at $500/month per investor for up to 5% equity over the 3-month Round 1 commitment ($750 for 2.5% or $1,500 for 5%).
+              </p>
+            </div>
+            <div class="mono text-[9px] pt-2" style="color: var(--ice); border-top: 1px solid rgba(255,255,255,0.08);" id="pt2Foot">CAP: $500/MO MAX (5% EQUITY) · 3 MONTHS</div>
           </div>
-          <div class="dealroom-kpi">
-            <div class="dealroom-kpi-lbl" id="brKpi3Lbl">ACTIVE TECHNICAL HARNESSES</div>
-            <div class="dealroom-kpi-val" id="brKpi3Val">Cockpit · SCCH · KVM · CV Guard</div>
-          </div>
-          <div class="dealroom-kpi">
-            <div class="dealroom-kpi-lbl" id="brKpi4Lbl">MANAGEMENT OPS REVENUE TO-DATE</div>
-            <div class="dealroom-kpi-val" id="brKpi4Val">$350K+ (Client Revenue) · 3M / 6M / 1Y Capital Discipline</div>
+
+          <div class="pitch-term-card">
+            <div>
+              <div class="mono text-[9px] tracking-[0.16em]" style="color: #8CF5D5;" id="pt3Tag">ROUND 2 · 6-MONTH COMMITMENT</div>
+              <div class="pitch-term-big mt-1" style="font-size: 17px;">2.5% <span style="font-size: 12px; color: #8CF5D5;">REVENUE-INDEXED</span></div>
+              <p class="text-[11.5px] leading-[1.55] mt-2" style="color: var(--muted);" id="pt3Desc">
+                Requires a 6-month commitment. The same 2.5% tranche is only attainable at an adjusted rate scaled directly by revenue growth compared to Month 1 revenue, rewarding Round 1 conviction objectively.
+              </p>
+            </div>
+            <div class="mono text-[9px] pt-2" style="color: #8CF5D5; border-top: 1px solid rgba(255,255,255,0.08);" id="pt3Foot">RATE = BASE × (CURRENT REV / MONTH 1 REV)</div>
           </div>
         </div>
+
+        <!-- Live Interactive Commitment & Round 2 Revenue-Index Calculator -->
+        <div class="pitch-sim-box">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="mono text-[9.5px] tracking-[0.16em]" style="color: #8CF5D5;" id="simTitle">TRANSPARENT TERMS CALCULATOR // ROUND 1 &amp; ROUND 2 INDEX</span>
+            <span class="mono text-[9px]" style="color: var(--muted);" id="simSub">Adjust allocation &amp; Month-1 revenue growth multiple</span>
+          </div>
+          <div class="pitch-sim-controls">
+            <button type="button" class="pitch-sim-btn active" id="simFoundingBtn">FOUNDING ($1,500 · 15%): ON</button>
+            <button type="button" class="pitch-sim-btn active" data-stack="0" id="simStack0">AI STACK: $0/mo</button>
+            <button type="button" class="pitch-sim-btn" data-stack="250" id="simStack250">$250/mo (2.5%)</button>
+            <button type="button" class="pitch-sim-btn" data-stack="500" id="simStack500">$500/mo (5.0%)</button>
+            <label class="mono text-[9.5px] flex items-center gap-2" style="color: #E8C48A; margin-left: auto;">
+              <span id="simMultLbl">R2 REV MULTIPLE: 2.0x</span>
+              <input type="range" id="simRevRange" min="1" max="5" step="0.5" value="2" style="width: 88px; accent-color: #E8C48A;" />
+            </label>
+          </div>
+          <div class="pitch-sim-out">
+            <div>
+              <div class="mono text-[8.5px] tracking-[0.14em]" style="color: var(--muted);" id="simOut1Lbl">YOUR TOTAL COMMITMENT</div>
+              <div class="text-[15px] font-semibold mt-0.5" style="color: #F8FAFC;" id="simOutCapital">$1,500</div>
+            </div>
+            <div>
+              <div class="mono text-[8.5px] tracking-[0.14em]" style="color: var(--muted);" id="simOut2Lbl">YOUR EQUITY OWNERSHIP</div>
+              <div class="text-[15px] font-semibold mt-0.5" style="color: #E8C48A;" id="simOutEquity">15.0%</div>
+            </div>
+            <div>
+              <div class="mono text-[8.5px] tracking-[0.14em]" style="color: var(--muted);" id="simOut3Lbl">ROUND 2 COST FOR 2.5% (6 MO)</div>
+              <div class="text-[15px] font-semibold mt-0.5" style="color: #8CF5D5;" id="simOutR2">$500/mo ($3,000 total)</div>
+            </div>
+          </div>
+        </div>
+
         <div id="dealThesisCard" class="dealroom-thesis-card">
-          Most pitches ask you to trust a solo slide deck. Here, you are sitting across from an operator who runs a live, daily program with real local and online staff, real families and clients, and real revenue, while engineering the software, hardware, processes, and databases that turn hard-won operational discipline into scalable infrastructure.
+          Good-faith note: This is an internal friends-and-family round built on personal conviction in the vision, the daily discipline, and the builder, not a guaranteed financial product. All equity allocations, ring-fenced debt-clearance receipts, and Round 2 revenue benchmarks are documented transparently in writing before any funds move.
         </div>
       </section>
 
@@ -3720,16 +3887,16 @@
         <div class="boardroom-ops-grid">
           <div class="boardroom-ops-card">
             <div class="mono text-[9px] tracking-[0.16em]" style="color: #E8C48A;" id="brTeam1Tag">THE TEAM BEHIND ME // REAL HUMAN EXECUTION</div>
-            <h3 class="text-[15px] font-semibold" style="color: var(--fg);" id="brTeam1Title">XP League Orange County Staff &amp; Coaches</h3>
+            <h3 class="text-[15px] font-semibold" style="color: var(--fg);" id="brTeam1Title">XP League Orange County Staff &amp; Coaches (Local &amp; Online)</h3>
             <p class="text-[12px] leading-[1.65]" style="color: rgba(226,232,240,0.84);" id="brTeam1Body">
-              I am not building in isolation. Behind me is a battle-tested team of XP League Orange County staff and coaches operating both locally on-site and online. They run structured youth coaching, tournament operations, player development, and live client engagement every single week, giving our software and processes an immediate real-world proving ground.
+              I am not building in isolation. Behind me is a real team of XP League Orange County staff and coaches operating both locally on-site and online. They run structured coaching, tournament operations, player development, and live client communication every week, giving our software, processes, and databases an immediate real-world proving ground.
             </p>
           </div>
           <div class="boardroom-ops-card">
             <div class="mono text-[9px] tracking-[0.16em]" style="color: #8CF5D5;" id="brTeam2Tag">LIVE DAILY PROGRAM // 2+ YEARS CONTINUOUS PRESENCE</div>
             <h3 class="text-[15px] font-semibold" style="color: var(--fg);" id="brTeam2Title">Present, Accountable &amp; Engaged Every Single Day</h3>
             <p class="text-[12px] leading-[1.65]" style="color: rgba(226,232,240,0.84);" id="brTeam2Body">
-              This is a live, daily operational program that demands real-time leadership, floor presence, schedule reliability, and problem-solving every day. I have upheld this responsibility consistently for over 2 years, proving that I do not disappear when operations get heavy: I show up, deliver for staff and clients, and build systems that relieve bottlenecks from the inside out.
+              This is a live, daily operational program that requires me to be present, responsive, and actively engaged every single day. Holding this role up consistently for over 2 years proves operational durability: I show up when things get heavy, deliver for staff and clients, and engineer systems that remove friction from the inside out.
             </p>
           </div>
         </div>
@@ -3760,7 +3927,7 @@
             <div>
               <div class="mono text-[9px] tracking-[0.16em]" style="color: #E8C48A;" id="brApp1Tag">01 // SOFTWARE SYSTEMS</div>
               <div class="text-[13.5px] font-semibold mt-1" style="color: var(--fg);" id="brApp1Title">Deterministic AI &amp; Ops Harnesses</div>
-              <p class="text-[11.5px] leading-[1.58] mt-1.5" style="color: var(--muted);" id="brApp1Desc">Cockpit, SCCH, KVM sandboxes, and CV Guard automate session scheduling, coaching review, QA testing, and multi-agent code shipping with zero blind drift. Immediately deployable across esports academies, SMB service operators, and engineering teams.</p>
+              <p class="text-[11.5px] leading-[1.58] mt-1.5" style="color: var(--muted);" id="brApp1Desc">Cockpit, SCCH, KVM sandboxes, and CV Guard automate session scheduling, coaching review, QA testing, and multi-agent code shipping with zero blind drift. Immediately deployable across academies, SMB service operators, and engineering teams.</p>
             </div>
             <div class="mono text-[9px] pt-2" style="color: var(--ice); border-top: 1px solid rgba(255,255,255,0.08);" id="brApp1Foot">LIVE IN INTERNAL OPS · READY FOR CLIENT PILOTS</div>
           </div>
@@ -3768,7 +3935,7 @@
             <div>
               <div class="mono text-[9px] tracking-[0.16em]" style="color: var(--ice);" id="brApp2Tag">02 // HARDWARE (FPGA · PCB · SILICON)</div>
               <div class="text-[13.5px] font-semibold mt-1" style="color: var(--fg);" id="brApp2Title">Edge Telemetry &amp; Signed Control Units</div>
-              <p class="text-[11.5px] leading-[1.58] mt-1.5" style="color: var(--muted);" id="brApp2Desc">Low-latency local capture nodes, signed inline firmware, and small-batch custom PCBs tested first inside live Orange County venue stations before expanding to commercial training labs and industrial edge environments.</p>
+              <p class="text-[11.5px] leading-[1.58] mt-1.5" style="color: var(--muted);" id="brApp2Desc">Low-latency local capture nodes, signed inline firmware, and small-batch custom PCBs tested first inside live Orange County venue stations before scaling to commercial training labs and industrial edge environments.</p>
             </div>
             <div class="mono text-[9px] pt-2" style="color: #E8C48A; border-top: 1px solid rgba(255,255,255,0.08);" id="brApp2Foot">SOFTWARE-VALIDATED DEMAND FIRST · ZERO BLIND INVENTORY</div>
           </div>
@@ -3792,30 +3959,87 @@
             <div>
               <div class="mono text-[9px] tracking-[0.16em]" style="color: #8CF5D5;" id="brApp5Tag">05 // DATABASES &amp; TELEMETRY LEDGERS</div>
               <div class="text-[13.5px] font-semibold mt-1" style="color: var(--fg);" id="brApp5Title">Attribution-Separated Performance &amp; Operational Databases</div>
-              <p class="text-[11.5px] leading-[1.58] mt-1.5" style="color: rgba(226,232,240,0.85);" id="brApp5Desc">Clean relational and graph databases that strictly separate objective sensor/match telemetry from subjective human coaching notes. This powers verifiable player progression reports for families, auditable client ROI dashboards, and high-signal proprietary evaluation datasets for downstream AI models.</p>
+              <p class="text-[11.5px] leading-[1.58] mt-1.5" style="color: rgba(226,232,240,0.85);" id="brApp5Desc">Clean relational and graph databases that strictly separate objective sensor/match telemetry from subjective human coaching notes. Powers verifiable progression reports for clients, auditable ROI dashboards, and high-signal proprietary datasets for AI evaluation.</p>
             </div>
             <div class="mono text-[9px] pt-2" style="color: #E8C48A; border-top: 1px solid rgba(232,196,138,0.18);" id="brApp5Foot">PROPRIETARY DATA MOAT · REAL-WORLD GROUND TRUTH</div>
           </div>
         </div>
       </section>
 
-      <!-- Panel 04: Interactive 3M / 6M / 1Y Capital Discipline Explorer -->
+      <!-- Panel 04: Path Comparison (Kazz vs. Apple, Meta, Ramp) -->
+      <section class="dealroom-panel" id="dealPanel-paths" role="tabpanel">
+        <div class="path-compare-table-wrap">
+          <table class="path-compare-table">
+            <thead>
+              <tr>
+                <th id="pcTh1">VENTURE &amp; FOUNDER</th>
+                <th id="pcTh2">DAY-1 CAPITAL &amp; TERMS</th>
+                <th id="pcTh3">FIRST PROVING GROUND</th>
+                <th id="pcTh4">CORE DISCIPLINE</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="kazz-row">
+                <td><strong style="color:#8CF5D5;">KAZZ (2026)</strong><br/><span style="font-size:10px;color:var(--muted);">heroin.digital</span></td>
+                <td id="pcKazzCap">$1,500 ring-fenced debt clear (15%) + $250-$500/mo AI stack (2.5%-5%). Round 2 indexed to revenue.</td>
+                <td id="pcKazzGround">XP League OC local &amp; online staff, 2+ yrs daily live ops, $350K+ client ops revenue.</td>
+                <td id="pcKazzDisc">Zero-burn debt clearance first; build software, hardware &amp; DBs directly from live daily operations.</td>
+              </tr>
+              <tr>
+                <td><strong>APPLE (1976)</strong><br/><span style="font-size:10px;color:var(--muted);">Jobs &amp; Wozniak</span></td>
+                <td id="pcAppleCap">$1,300 from selling a VW Microbus &amp; HP-65 calculator; then $250K from Mike Markkula (1977) for ~1/3.</td>
+                <td id="pcAppleGround">Homebrew Computer Club &amp; 50 hand-built Apple I boards for a local shop (Byte Shop).</td>
+                <td id="pcAppleDisc">Tight hardware + software integration proven inside a real local community before mass scale.</td>
+              </tr>
+              <tr>
+                <td><strong>META (2004)</strong><br/><span style="font-size:10px;color:var(--muted);">Mark Zuckerberg</span></td>
+                <td id="pcMetaCap">Founders paid initial dorm server costs out of pocket; Peter Thiel put in $500K in June 2004.</td>
+                <td id="pcMetaGround">Live daily campus usage at Harvard before expanding school by school.</td>
+                <td id="pcMetaDisc">Early backers bet on the builder's daily shipping speed and vision long before ad revenue scaled.</td>
+              </tr>
+              <tr>
+                <td><strong>RAMP (2019-2026)</strong><br/><span style="font-size:10px;color:var(--muted);">Glyman, Atiyeh, Lee</span></td>
+                <td id="pcRampCap">$7M-$8M seed after Paribus exit; even took a 28% down round in 2023 on the way to $2B+ ARR &amp; $78B (Dec 2026).</td>
+                <td id="pcRampGround">Insider credit &amp; finance experience from Paribus / Capital One applied directly to business spend.</td>
+                <td id="pcRampDisc">Financial discipline over hype: build systems that save time and money, and keep shipping through pressure.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="path-parallels-grid">
+          <div class="path-parallel-card">
+            <div class="mono text-[9px] tracking-[0.14em]" style="color: #E8C48A;" id="pp1Tag">SHARED TRAIT 01 // COMMUNITY-FIRST LAB</div>
+            <p class="text-[11.5px] leading-[1.58] mt-1.5" style="color: var(--muted);" id="pp1Desc">Like Apple starting inside the Homebrew Computer Club, Kazz tests every harness, database, and edge unit inside a real Orange County community and live daily operation first.</p>
+          </div>
+          <div class="path-parallel-card">
+            <div class="mono text-[9px] tracking-[0.14em]" style="color: var(--ice);" id="pp2Tag">SHARED TRAIT 02 // BUILDER OVER DECK</div>
+            <p class="text-[11.5px] leading-[1.58] mt-1.5" style="color: var(--muted);" id="pp2Desc">Early Facebook and Apple angels did not buy a finished conglomerate; they backed an obsessed builder who shipped daily and owned the product end to end.</p>
+          </div>
+          <div class="path-parallel-card">
+            <div class="mono text-[9px] tracking-[0.14em]" style="color: #8CF5D5;" id="pp3Tag">SHARED TRAIT 03 // CAPITAL HONESTY</div>
+            <p class="text-[11.5px] leading-[1.58] mt-1.5" style="color: var(--muted);" id="pp3Desc">Like Ramp's focus on real unit economics and honest repricing, Kazz ring-fences 100% of the $1,500 founding ask to debt clearance and ties Round 2 strictly to revenue growth.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 05: Interactive 3M / 6M / 1Y Capital Discipline Explorer -->
       <section class="dealroom-panel" id="dealPanel-milestones" role="tabpanel">
         <div class="dealroom-horizon-row">
           <button type="button" class="dealroom-horizon-btn active" data-horizon="3m" id="dealH3m">
-            <div class="mono text-[9.5px] tracking-[0.16em]" style="color: #E8C48A;">HORIZON 01</div>
+            <div class="mono text-[9.5px] tracking-[0.16em]" style="color: #E8C48A;">HORIZON 01 · ROUND 1</div>
             <div class="text-[14px] font-semibold mt-1" style="color: var(--fg);">3 Months</div>
-            <div class="text-[10.5px] mt-1" style="color: var(--muted);" id="dealH3mSub">Verification &amp; Commercial Proof</div>
+            <div class="text-[10.5px] mt-1" style="color: var(--muted);" id="dealH3mSub">Debt-Free Focus &amp; AI Stack Live</div>
           </button>
           <button type="button" class="dealroom-horizon-btn" data-horizon="6m" id="dealH6m">
-            <div class="mono text-[9.5px] tracking-[0.16em]" style="color: var(--ice);">HORIZON 02</div>
+            <div class="mono text-[9.5px] tracking-[0.16em]" style="color: var(--ice);">HORIZON 02 · ROUND 2</div>
             <div class="text-[14px] font-semibold mt-1" style="color: var(--fg);">6 Months</div>
-            <div class="text-[10.5px] mt-1" style="color: var(--muted);" id="dealH6mSub">Factory Scale &amp; Pilot Contracts</div>
+            <div class="text-[10.5px] mt-1" style="color: var(--muted);" id="dealH6mSub">Revenue-Indexed Expansion &amp; Pilots</div>
           </button>
           <button type="button" class="dealroom-horizon-btn" data-horizon="1y" id="dealH1y">
-            <div class="mono text-[9.5px] tracking-[0.16em]" style="color: #8CF5D5;">HORIZON 03</div>
+            <div class="mono text-[9.5px] tracking-[0.16em]" style="color: #8CF5D5;">HORIZON 03 · SCALE</div>
             <div class="text-[14px] font-semibold mt-1" style="color: var(--fg);">1 Year</div>
-            <div class="text-[10.5px] mt-1" style="color: var(--muted);" id="dealH1ySub">Multi-Vertical Institutional Expansion</div>
+            <div class="text-[10.5px] mt-1" style="color: var(--muted);" id="dealH1ySub">Multi-Vertical Institutional Readiness</div>
           </button>
         </div>
         <div class="dealroom-horizon-detail">
@@ -3826,14 +4050,14 @@
         </div>
       </section>
 
-      <!-- Panel 05: Private 1-on-1 Sit-Down & Direct Access -->
+      <!-- Panel 06: Private 1-on-1 Sit-Down & Direct Access -->
       <section class="dealroom-panel" id="dealPanel-access" role="tabpanel">
-        <div class="mono text-[9.5px] tracking-[0.16em] mb-2" style="color: #E8C48A;" id="dealLanePrompt">SELECT YOUR 1-ON-1 SIT-DOWN AGENDA // 個別面談テーマを選択</div>
+        <div class="mono text-[9.5px] tracking-[0.16em] mb-2" style="color: #E8C48A;" id="dealLanePrompt">SELECT YOUR 1-ON-1 SIT-DOWN AGENDA</div>
         <div class="dealroom-lane-grid">
-          <button type="button" class="dealroom-lane-btn active" data-lane="Seed / Lead Capital Sit-Down" id="brLane1">01 · SEED / LEAD CAPITAL SIT-DOWN</button>
-          <button type="button" class="dealroom-lane-btn" data-lane="Live Ops & XPLOC Walkthrough" id="brLane2">02 · LIVE OPS &amp; XPLOC TEAM WALKTHROUGH</button>
-          <button type="button" class="dealroom-lane-btn" data-lane="Software, Hardware & Data Audit" id="brLane3">03 · SOFTWARE, HARDWARE &amp; DATA ROOM AUDIT</button>
-          <button type="button" class="dealroom-lane-btn" data-lane="Strategic Partnership & NDA" id="brLane4">04 · STRATEGIC PARTNERSHIP &amp; NDA</button>
+          <button type="button" class="dealroom-lane-btn active" data-lane="Founding Investor ($1,500 / 15%)" id="brLane1">01 · FOUNDING INVESTOR ($1,500 · 15%)</button>
+          <button type="button" class="dealroom-lane-btn" data-lane="Round 1 AI Stack ($250-$500/mo)" id="brLane2">02 · ROUND 1 AI STACK ($250-$500/MO · 3 MO)</button>
+          <button type="button" class="dealroom-lane-btn" data-lane="Live Ops & XPLOC Walkthrough" id="brLane3">03 · LIVE OPS &amp; XPLOC TEAM WALKTHROUGH</button>
+          <button type="button" class="dealroom-lane-btn" data-lane="Round 2 / Strategic Sit-Down" id="brLane4">04 · ROUND 2 (6 MO) &amp; DATA ROOM</button>
         </div>
 
         <div class="deal-actions">
@@ -3849,7 +4073,7 @@
 
       <div class="dealroom-footer-bar">
         <span id="dealFooterLeft">PRIVATE 1-ON-1 BOARDROOM · KAZZ // HEROIN.DIGITAL</span>
-        <span id="dealFooterRight">LIVE OPS WALKTHROUGH &amp; NDA DATA ROOM AVAILABLE ON REQUEST</span>
+        <span id="dealFooterRight">WRITTEN TERMS, DEBT-CLEARANCE RECEIPTS &amp; LIVE OPS WALKTHROUGH INCLUDED</span>
       </div>
     </div>
   </div>
@@ -9286,6 +9510,66 @@
         });
       });
 
+      let simFoundingOn = true;
+      let simStackMonthly = 0;
+
+      function updatePitchSim() {
+        const rangeEl = document.getElementById('simRevRange');
+        const mult = rangeEl ? parseFloat(rangeEl.value || '2') : 2;
+        const foundingCash = simFoundingOn ? 1500 : 0;
+        const foundingEq = simFoundingOn ? 15.0 : 0.0;
+        const stackCash3m = simStackMonthly * 3;
+        const stackEq = simStackMonthly === 500 ? 5.0 : (simStackMonthly === 250 ? 2.5 : 0.0);
+        const totalCash = foundingCash + stackCash3m;
+        const totalEq = foundingEq + stackEq;
+        const r2Monthly = Math.round(250 * mult);
+        const r2Total6m = r2Monthly * 6;
+        const isJa = lang === 'ja';
+
+        const fBtn = document.getElementById('simFoundingBtn');
+        if (fBtn) {
+          fBtn.classList.toggle('active', simFoundingOn);
+          fBtn.textContent = isJa
+            ? `創業投資 ($1,500 · 15%): ${simFoundingOn ? 'ON' : 'OFF'}`
+            : `FOUNDING ($1,500 · 15%): ${simFoundingOn ? 'ON' : 'OFF'}`;
+        }
+        [0, 250, 500].forEach(val => {
+          const b = document.getElementById('simStack' + val);
+          if (b) b.classList.toggle('active', simStackMonthly === val);
+        });
+        const multLbl = document.getElementById('simMultLbl');
+        if (multLbl) multLbl.textContent = (isJa ? 'R2 売上倍率: ' : 'R2 REV MULTIPLE: ') + mult.toFixed(1) + 'x';
+        const capEl = document.getElementById('simOutCapital');
+        if (capEl) capEl.textContent = '$' + totalCash.toLocaleString();
+        const eqEl = document.getElementById('simOutEquity');
+        if (eqEl) eqEl.textContent = totalEq.toFixed(1) + '%';
+        const r2El = document.getElementById('simOutR2');
+        if (r2El) r2El.textContent = isJa
+          ? `$${r2Monthly.toLocaleString()}/月 (6ヶ月計 $${r2Total6m.toLocaleString()})`
+          : `$${r2Monthly.toLocaleString()}/mo ($${r2Total6m.toLocaleString()} total)`;
+      }
+
+      const simFoundingBtn = document.getElementById('simFoundingBtn');
+      if (simFoundingBtn) {
+        simFoundingBtn.addEventListener('click', () => {
+          simFoundingOn = !simFoundingOn;
+          updatePitchSim();
+        });
+      }
+      [0, 250, 500].forEach(val => {
+        const b = document.getElementById('simStack' + val);
+        if (b) {
+          b.addEventListener('click', () => {
+            simStackMonthly = val;
+            updatePitchSim();
+          });
+        }
+      });
+      const simRevRange = document.getElementById('simRevRange');
+      if (simRevRange) {
+        simRevRange.addEventListener('input', updatePitchSim);
+      }
+
       function syncBoardroomCopy() {
         const isJa = lang === 'ja';
         const setTxt = (id, jaVal, enVal) => {
@@ -9293,39 +9577,58 @@
           if (el) el.textContent = isJa ? jaVal : enVal;
         };
         setTxt('dealTopClassification', 'PRIVATE BOARDROOM // 投資家1名様専属ブリーフィング', 'PRIVATE BOARDROOM // RESERVED FOR ONE INVESTOR');
-        setTxt('dealStatusPill', '1対1 専属シットダウン', '1-ON-1 PRIVATE SHOWING');
-        setTxt('briefingTitle', 'プライベート・ボードルーム · 1対1 投資家ブリーフィング', 'Private Executive Boardroom · 1-on-1 Investor Showing');
-        setTxt('boardroomHostLabel', 'FROM KAZZ · 創業者からの直接案内', 'FROM KAZZ · PERSONAL SIT-DOWN');
+        setTxt('dealStatusPill', 'フレンズ＆ファミリー創業初期ラウンド', 'FRIENDS & FAMILY CONVICTION ROUND');
+        setTxt('briefingTitle', 'プライベート・ボードルーム · 創業初期パートナー案内', 'Private Executive Boardroom · Founding Conviction Round');
+        setTxt('boardroomHostLabel', 'FROM KAZZ · 創業者からの率直なご案内', 'FROM KAZZ · PERSONAL SIT-DOWN');
         setTxt('briefingSub',
-          'どうぞお掛けください。このボードルームは「投資家であるあなた1人」のために設計しました。私を支えるXP League Orange Countyの現場・オンラインスタッフ陣、2年以上毎日欠かさず現場で指揮を執り続けている実務プログラム、そして現在構築中のソフトウェア・ハードウェア・プロセス・知識基盤・データベースの現実的な実社会応用を静かに共有します。',
-          'Pull up a chair. This boardroom was built for one person: you. No hype deck, no crowded demo day. Just a transparent sit-down covering the XP League Orange County local and online team behind me, the live daily operational program I have led every day for over 2 years, and the practical software, hardware, processes, knowledge bases, and databases we are building right now.'
+          'どうぞお掛けください。このボードルームは「あなた1人」のために用意しました。誇張された営業ピッチではなく、アイデア・ビジョン・そして実務家としての私自身に共感してくださる身近な方々（フレンズ＆ファミリー）へ向けた、透明な創業初期ラウンドの条件・現場チーム・実績・ロードマップの全てを正直に共有します。',
+          'Pull up a chair. This room was built for one person: you. I am seeking internal backing from friends and family who are investing in the idea, the vision, and me as a builder and daily operator, rather than a polished corporate sales pitch. Everything below is transparent, grounded in real numbers, and structured in good faith.'
         );
 
-        setTxt('dealTab0', '01 · 全体像', '01 · THE SIT-DOWN');
-        setTxt('dealTab1', '02 · チームと毎日稼働', '02 · TEAM & DAILY OPS');
-        setTxt('dealTab2', '03 · 実社会応用', '03 · REAL-WORLD APPS');
-        setTxt('dealTab3', '04 · 資本規律', '04 · CAPITAL GATES');
-        setTxt('dealTab4', '05 · 個別面談', '05 · PRIVATE BRIEFING');
+        setTxt('dealTab0', '01 · 募集条件', '01 · THE ASK');
+        setTxt('dealTab1', '02 · チーム実績', '02 · TEAM & OPS');
+        setTxt('dealTab2', '03 · 実社会応用', '03 · REAL APPS');
+        setTxt('dealTab3', '04 · 先駆比較', '04 · FOUNDER PATHS');
+        setTxt('dealTab4', '05 · 計画ゲート', '05 · ROADMAP');
+        setTxt('dealTab5', '06 · 個別面談', '06 · SIT-DOWN');
 
-        setTxt('brKpi1Lbl', 'DAILY OPERATIONAL TRACK RECORD // 毎日稼働実績', 'DAILY OPERATIONAL TRACK RECORD');
-        setTxt('brKpi1Val', '2年以上・毎日現場稼働のライブ運営プログラムを継続指揮', '2+ Years Live Daily Leadership · Present & Engaged Every Day');
-        setTxt('brKpi2Lbl', 'STAFF TEAM BEHIND THE FOUNDER // 実行チーム体制', 'STAFF TEAM BEHIND THE FOUNDER');
-        setTxt('brKpi2Val', 'XP League Orange County スタッフ＆コーチ陣（現地＆オンライン）', 'XP League Orange County Staff & Coaches (Local & Online)');
-        setTxt('brKpi3Lbl', 'ACTIVE TECHNICAL HARNESSES // 稼働中ハーネス', 'ACTIVE TECHNICAL HARNESSES');
-        setTxt('brKpi3Val', 'Cockpit · SCCH · KVM · CV Guard', 'Cockpit · SCCH · KVM · CV Guard');
-        setTxt('brKpi4Lbl', 'MANAGEMENT OPS REVENUE // 運用実績と資本規律', 'MANAGEMENT OPS REVENUE TO-DATE');
-        setTxt('brKpi4Val', '$350K+（クライアント収益） · 3ヶ月 / 6ヶ月 / 1年ゲート', '$350K+ (Client Revenue) · 3M / 6M / 1Y Capital Discipline');
+        setTxt('pt1Tag', '創業投資家（1回限り） // FOUNDING INVESTOR', 'FOUNDING INVESTOR · ONE-TIME');
+        setTxt('pt1Desc',
+          '現在の負債・クレジット残高を整理し、雑音のない健全な財務基盤へ移行するための初期$1,500。100%を財務整理へ直接充当し、私自身が私的消費に1セントも使えない形で厳格に管理します。これにより初期15%の持分を付与します。',
+          '100% ring-fenced directly toward clearing current debt and credit stack so I can move forward with a clear, focused financial path. I will not be able to spend a single dime of this on discretionary expenses. Earns 15% Founding Investor ownership.'
+        );
+        setTxt('pt1Foot', '100% 財務整理に限定充当 · 初期評価基準 $10K', '100% DEBT/CREDIT CLEARANCE · $10K FOUNDING BASE');
+
+        setTxt('pt2Tag', 'ラウンド1 · 3ヶ月コミット（AI基盤費）', 'ROUND 1 · 3-MONTH COMMITMENT');
+        setTxt('pt2Desc',
+          'AI技術スタック（推論モデル・API・計算資源・検証環境）の月額カバー。月$250（3ヶ月計$750）で2.5%、投資家1名あたり上限月$500（3ヶ月計$1,500）で最大5%の持分を取得できます。',
+          'Funds live AI Technology Stack coverage (models, compute, APIs, harnesses). $250/month yields 2.5%, capped at $500/month per investor for up to 5% equity over the 3-month Round 1 commitment ($750 for 2.5% or $1,500 for 5%).'
+        );
+        setTxt('pt2Foot', '上限: 月$500（最大5%持分） · 3ヶ月契約', 'CAP: $500/MO MAX (5% EQUITY) · 3 MONTHS');
+
+        setTxt('pt3Tag', 'ラウンド2 · 6ヶ月コミット（売上連動）', 'ROUND 2 · 6-MONTH COMMITMENT');
+        setTxt('pt3Desc',
+          '6ヶ月間のコミットが必要となり、同じ2.5%の持分は「初月（Month 1）売上に対する売上成長率」に応じて調整された評価額でのみ取得可能になります。早期参画者のリスクテイクを客観数値で保護する設計です。',
+          'Requires a 6-month commitment. The same 2.5% tranche is only attainable at an adjusted rate scaled directly by revenue growth compared to Month 1 revenue, rewarding Round 1 conviction objectively.'
+        );
+        setTxt('pt3Foot', '算出式: 基準額 ×（現在月商 ÷ 初月月商）', 'RATE = BASE × (CURRENT REV / MONTH 1 REV)');
+
+        setTxt('simTitle', '透明シミュレーション // ラウンド1・2 持分＆売上連動試算', 'TRANSPARENT TERMS CALCULATOR // ROUND 1 & ROUND 2 INDEX');
+        setTxt('simSub', '初期枠・AI基盤枠・初月比の売上倍率を自由に確認できます', 'Adjust allocation & Month-1 revenue growth multiple');
+        setTxt('simOut1Lbl', '合計コミット額', 'YOUR TOTAL COMMITMENT');
+        setTxt('simOut2Lbl', '取得持分比率', 'YOUR EQUITY OWNERSHIP');
+        setTxt('simOut3Lbl', 'R2で2.5%取得時の費用（6ヶ月）', 'ROUND 2 COST FOR 2.5% (6 MO)');
 
         setTxt('dealThesisCard',
-          '多くのピッチは実体のないスライドへの信頼を求めます。ここであなたが向き合っているのは、現地・オンラインのスタッフ陣と共に毎日稼働する現場プログラムを2年以上継続運用し、確かな顧客収益を生み出しながら、その実務規律をソフトウェア・ハードウェア・プロセス・知識基盤へと昇華させている実務家です。',
-          'Most pitches ask you to trust a solo slide deck. Here, you are sitting across from an operator who runs a live, daily program with real local and online staff, real clients, and real revenue, while engineering the software, hardware, processes, and databases that turn hard-won operational discipline into scalable infrastructure.'
+          '誠実な開示: 本件は保証された金融商品ではなく、アイデア・ビジョン・そして毎日現場で手を動かし続ける創業者自身への信頼に基づく身近な初期参画ラウンドです。資金移動の前に、持分条件・負債整理の領収証明・売上連動基準をすべて書面で明確化します。',
+          'Good-faith note: This is an internal friends-and-family round built on personal conviction in the vision, the daily discipline, and the builder, not a guaranteed financial product. All equity allocations, ring-fenced debt-clearance receipts, and Round 2 revenue benchmarks are documented transparently in writing before any funds move.'
         );
 
         setTxt('brTeam1Tag', 'THE TEAM BEHIND ME // 現場とオンラインの実行体制', 'THE TEAM BEHIND ME // REAL HUMAN EXECUTION');
         setTxt('brTeam1Title', 'XP League Orange County スタッフ＆コーチ陣（現地・オンライン）', 'XP League Orange County Staff & Coaches (Local & Online)');
         setTxt('brTeam1Body',
-          '私は1人で空論を描いているのではありません。背後にはXP League Orange Countyの現地スタッフおよびオンライン・コーチ陣という実働チームが控えています。毎週の育成指導、大会運営、選手管理、保護者・顧客対応を現場で回しており、私たちが開発するツールやプロセスを即座に実戦検証できる生きた環境がすでに存在します。',
-          'I am not building in isolation. Behind me is a dedicated team of XP League Orange County staff and coaches operating both locally on-site and online. They execute structured coaching, tournament operations, player development, and live client communication every week, giving our software, processes, and databases an immediate real-world proving ground.'
+          '私は1人で空論を描いているのではありません。背後にはXP League Orange Countyの現地スタッフおよびオンライン・コーチ陣という実働チームが控えています。毎週の育成指導、大会運営、選手管理、顧客対応を現場で回しており、私たちが開発するツールやプロセスを即座に実戦検証できる生きた環境がすでに存在します。',
+          'I am not building in isolation. Behind me is a real team of XP League Orange County staff and coaches operating both locally on-site and online. They run structured coaching, tournament operations, player development, and live client communication every week, giving our software, processes, and databases an immediate real-world proving ground.'
         );
         setTxt('brTeam2Tag', 'LIVE DAILY PROGRAM // 2年以上の毎日現場コミットメント', 'LIVE DAILY PROGRAM // 2+ YEARS CONTINUOUS PRESENCE');
         setTxt('brTeam2Title', '毎日欠かさず現場に立ち続ける責任と継続力', 'Present, Accountable & Engaged Every Single Day');
@@ -9341,7 +9644,7 @@
         setTxt('brApp1Tag', '01 // ソフトウェア実装', '01 // SOFTWARE SYSTEMS');
         setTxt('brApp1Title', '自律検証ハーネス＆現場運用ソフトウェア', 'Deterministic AI & Ops Harnesses');
         setTxt('brApp1Desc',
-          'Cockpit・SCCH・KVM隔離環境・CV Guardにより、指導レビュー、シフト・日程調整、自動回帰テスト、AIコード検証を決定論的に実行。eスポーツ施設、中小サービス事業者、開発チームへ即座に導入可能です。',
+          'Cockpit・SCCH・KVM隔離環境・CV Guardにより、指導レビュー、日程調整、自動回帰テスト、AIコード検証を決定論的に実行。eスポーツ施設、中小サービス事業者、開発チームへ即座に導入可能です。',
           'Cockpit, SCCH, KVM sandboxes, and CV Guard automate session scheduling, coaching review, QA testing, and multi-agent code shipping with zero blind drift. Immediately deployable across academies, SMB service operators, and engineering teams.'
         );
         setTxt('brApp1Foot', '社内実務で稼働中 · 法人パイロット対応可', 'LIVE IN INTERNAL OPS · READY FOR CLIENT PILOTS');
@@ -9378,16 +9681,45 @@
         );
         setTxt('brApp5Foot', '現場の一次データから生まれる独自のデータ障壁', 'PROPRIETARY DATA MOAT · REAL-WORLD GROUND TRUTH');
 
-        setTxt('dealH3mSub', '検証と商用実績の確立', 'Verification & Commercial Proof');
-        setTxt('dealH6mSub', '工場拡張と有償パイロット', 'Factory Scale & Pilot Contracts');
-        setTxt('dealH1ySub', '複数産業への本格展開', 'Multi-Vertical Institutional Expansion');
+        setTxt('pcTh1', '企業・創業者', 'VENTURE & FOUNDER');
+        setTxt('pcTh2', '初期資金と条件', 'DAY-1 CAPITAL & TERMS');
+        setTxt('pcTh3', '最初の検証現場', 'FIRST PROVING GROUND');
+        setTxt('pcTh4', '核となる規律', 'CORE DISCIPLINE');
+
+        setTxt('pcKazzCap', '負債整理$1,500（15%）＋AI基盤月$250〜$500（2.5%〜5%）。第2ラウンドは初月比売上連動。', '$1,500 ring-fenced debt clear (15%) + $250-$500/mo AI stack (2.5%-5%). Round 2 indexed to revenue.');
+        setTxt('pcKazzGround', 'XP League OC現地・オンラインチーム、2年以上の毎日稼働、$350K+運用実績。', 'XP League OC local & online staff, 2+ yrs daily live ops, $350K+ client ops revenue.');
+        setTxt('pcKazzDisc', 'まず負債をゼロ化し、毎日動く現場実務からソフト・ハード・DBを直接鍛え上げる。', 'Zero-burn debt clearance first; build software, hardware & DBs directly from live daily operations.');
+
+        setTxt('pcAppleCap', 'VWバスとHP-65売却で$1,300調達（1976年）。翌年マークラ氏が$250K出資し約1/3取得。', '$1,300 from selling a VW Microbus & HP-65 calculator; then $250K from Mike Markkula (1977) for ~1/3.');
+        setTxt('pcAppleGround', 'Homebrew Computer Clubと地元店舗Byte ShopからのApple I 50台受注。', 'Homebrew Computer Club & 50 hand-built Apple I boards for a local shop (Byte Shop).');
+        setTxt('pcAppleDisc', '小さな実コミュニティでハードとソフトの統合価値を実証してから量産へ移行。', 'Tight hardware + software integration proven inside a real local community before mass scale.');
+
+        setTxt('pcMetaCap', '創業メンバーが寮のサーバー費を自腹負担。2004年6月にピーター・ティールが$500K出資。', 'Founders paid initial dorm server costs out of pocket; Peter Thiel put in $500K in June 2004.');
+        setTxt('pcMetaGround', 'ハーバード大学内の毎日利用から始まり、1校ずつ確実に拡張。', 'Live daily campus usage at Harvard before expanding school by school.');
+        setTxt('pcMetaDisc', '完成された営業資料ではなく、毎日実装し続ける創業者の開発速度とビジョンに賭けた。', 'Early backers bet on the builder’s daily shipping speed and vision long before ad revenue scaled.');
+
+        setTxt('pcRampCap', 'Paribus売却後のシード$7M-$8M。2023年の28%ダウンラウンドも乗り越え年商$2B超・評価額$78B（2026年12月）。', '$7M-$8M seed after Paribus exit; even took a 28% down round in 2023 on the way to $2B+ ARR & $78B (Dec 2026).');
+        setTxt('pcRampGround', 'Paribus/Capital Oneで培った現場の財務・カード実務知識を直接法人支出管理へ応用。', 'Insider credit & finance experience from Paribus / Capital One applied directly to business spend.');
+        setTxt('pcRampDisc', '誇張よりも財務規律と実益。逆風でも現実的な価格調整を受け入れ実装を止めない。', 'Financial discipline over hype: build systems that save time and money, and keep shipping through pressure.');
+
+        setTxt('pp1Tag', '共通点 01 // 実コミュニティが実験室', 'SHARED TRAIT 01 // COMMUNITY-FIRST LAB');
+        setTxt('pp1Desc', 'Appleが地元クラブから始めたように、KazzもOrange Countyの現場と毎日稼働する実運営の中で全システムを検証しています。', 'Like Apple starting inside the Homebrew Computer Club, Kazz tests every harness, database, and edge unit inside a real Orange County community and live daily operation first.');
+        setTxt('pp2Tag', '共通点 02 // 資料より「創る人」への信頼', 'SHARED TRAIT 02 // BUILDER OVER DECK');
+        setTxt('pp2Desc', '初期AppleやFacebookの支援者は完成品を買ったのではなく、毎日現場で手を動かしやり抜く創業者の執念と実行力に投資しました。', 'Early Facebook and Apple angels did not buy a finished conglomerate; they backed an obsessed builder who shipped daily and owned the product end to end.');
+        setTxt('pp3Tag', '共通点 03 // 資本と数字への誠実さ', 'SHARED TRAIT 03 // CAPITAL HONESTY');
+        setTxt('pp3Desc', 'Rampが徹底した財務規律を貫いたように、Kazzも初期$1,500を負債整理に100%限定し、第2ラウンドは売上実績に完全連動させています。', 'Like Ramp’s focus on real unit economics and honest repricing, Kazz ring-fences 100% of the $1,500 founding ask to debt clearance and ties Round 2 strictly to revenue growth.');
+
+        setTxt('dealH3mSub', '財務整理とAIスタック本格稼働', 'Debt-Free Focus & AI Stack Live');
+        setTxt('dealH6mSub', '売上連動R2と有償パイロット拡張', 'Revenue-Indexed Expansion & Pilots');
+        setTxt('dealH1ySub', '複数産業への本格展開準備', 'Multi-Vertical Institutional Readiness');
         setTxt('dealLanePrompt', '個別シットダウンの議題を選択 // SELECT YOUR 1-ON-1 AGENDA', 'SELECT YOUR 1-ON-1 SIT-DOWN AGENDA');
-        setTxt('brLane1', '01 · シード／リード出資の個別対話', '01 · SEED / LEAD CAPITAL SIT-DOWN');
-        setTxt('brLane2', '02 · 現場運用＆XPLOCチーム体制のご紹介', '02 · LIVE OPS & XPLOC TEAM WALKTHROUGH');
-        setTxt('brLane3', '03 · ソフトウェア・ハード・DB技術監査', '03 · SOFTWARE, HARDWARE & DATA ROOM AUDIT');
-        setTxt('brLane4', '04 · 戦略提携およびNDA資料開示', '04 · STRATEGIC PARTNERSHIP & NDA');
+        setTxt('brLane1', '01 · 創業投資家枠（$1,500 · 15%持分）', '01 · FOUNDING INVESTOR ($1,500 · 15%)');
+        setTxt('brLane2', '02 · ラウンド1 AI基盤枠（月$250-$500 · 3ヶ月）', '02 · ROUND 1 AI STACK ($250-$500/MO · 3 MO)');
+        setTxt('brLane3', '03 · 現場運営＆XPLOCチーム視察', '03 · LIVE OPS & XPLOC TEAM WALKTHROUGH');
+        setTxt('brLane4', '04 · ラウンド2（6ヶ月）＆個別資料開示', '04 · ROUND 2 (6 MO) & DATA ROOM');
         setTxt('dealFooterLeft', 'PRIVATE 1-ON-1 BOARDROOM · KAZZ // HEROIN.DIGITAL', 'PRIVATE 1-ON-1 BOARDROOM · KAZZ // HEROIN.DIGITAL');
-        setTxt('dealFooterRight', '現場視察・個別NDAデータルームは随時開示可能', 'LIVE OPS WALKTHROUGH & NDA DATA ROOM AVAILABLE ON REQUEST');
+        setTxt('dealFooterRight', '書面契約・負債整理領収開示・現場視察を標準提供', 'WRITTEN TERMS, DEBT-CLEARANCE RECEIPTS & LIVE OPS WALKTHROUGH INCLUDED');
+        updatePitchSim();
       }
 
       function openBriefing() {
