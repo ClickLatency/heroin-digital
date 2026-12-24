@@ -2563,40 +2563,42 @@
       .audio-mute-lbl { display: none !important; }
     }
 
-    /* High-Class Private Institutional Executive Deal Room */
+    /* Private Executive Boardroom (Designed for 1 Investor: Personal Sit-Down Experience) */
     .dealroom-modal {
       position: relative;
-      width: min(820px, 94vw) !important;
-      max-width: 820px !important;
-      max-height: 88dvh;
+      width: min(880px, 95vw) !important;
+      max-width: 880px !important;
+      max-height: 90dvh;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 26px 28px 24px !important;
+      padding: 28px 30px 24px !important;
       border-radius: 18px !important;
       background:
-        radial-gradient(ellipse at 12% 0%, rgba(232, 196, 138, 0.09) 0%, transparent 52%),
+        radial-gradient(ellipse at 14% 0%, rgba(232, 196, 138, 0.13) 0%, transparent 50%),
+        radial-gradient(ellipse at 86% 14%, rgba(164, 116, 68, 0.08) 0%, transparent 45%),
         radial-gradient(ellipse at 92% 100%, rgba(144, 224, 239, 0.06) 0%, transparent 48%),
-        linear-gradient(165deg, rgba(8, 12, 22, 0.97) 0%, rgba(3, 6, 13, 0.99) 100%) !important;
-      border: 1px solid rgba(232, 196, 138, 0.36) !important;
+        linear-gradient(168deg, rgba(13, 12, 16, 0.98) 0%, rgba(6, 8, 14, 0.99) 55%, rgba(3, 5, 11, 0.995) 100%) !important;
+      border: 1px solid rgba(232, 196, 138, 0.42) !important;
       box-shadow:
-        0 34px 100px rgba(0, 0, 0, 0.94),
-        0 0 0 1px rgba(255, 255, 255, 0.04) inset,
-        0 0 54px rgba(232, 196, 138, 0.08) !important;
+        0 38px 110px rgba(0, 0, 0, 0.95),
+        0 0 0 1px rgba(232, 196, 138, 0.08) inset,
+        0 1px 0 rgba(255, 236, 200, 0.16) inset,
+        0 0 64px rgba(232, 196, 138, 0.09) !important;
     }
     .dealroom-topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid rgba(232, 196, 138, 0.16);
+      padding-bottom: 13px;
+      margin-bottom: 15px;
+      border-bottom: 1px solid rgba(232, 196, 138, 0.20);
       flex-wrap: wrap;
     }
     .dealroom-class-tag {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 9.5px;
       letter-spacing: 0.2em;
@@ -2609,11 +2611,11 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 9px;
       letter-spacing: 0.14em;
-      color: #8CF5D5;
-      padding: 4px 10px;
+      color: #F3D9A7;
+      padding: 4px 11px;
       border-radius: 999px;
-      border: 1px solid rgba(140, 245, 213, 0.30);
-      background: rgba(140, 245, 213, 0.06);
+      border: 1px solid rgba(232, 196, 138, 0.36);
+      background: rgba(232, 196, 138, 0.08);
     }
     .dealroom-live-dot {
       width: 6px;
@@ -2622,21 +2624,43 @@
       background: #8CF5D5;
       box-shadow: 0 0 8px rgba(140, 245, 213, 0.85);
     }
+    .boardroom-host-card {
+      margin-top: 12px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(232, 196, 138, 0.08), rgba(255, 255, 255, 0.015));
+      border: 1px solid rgba(232, 196, 138, 0.22);
+      border-left: 3px solid #E8C48A;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .boardroom-host-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      color: #E8C48A;
+    }
+    .boardroom-host-text {
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: rgba(241, 245, 249, 0.90);
+    }
     .dealroom-nav {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
       margin: 16px 0 18px;
       padding: 5px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(232, 196, 138, 0.14);
     }
     .dealroom-tab {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      padding: 9px 10px;
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      padding: 9px 7px;
       border-radius: 8px;
       border: 1px solid transparent;
       background: transparent;
@@ -2653,9 +2677,9 @@
       background: rgba(255, 255, 255, 0.04);
     }
     .dealroom-tab.active {
-      color: #E8C48A;
-      background: linear-gradient(135deg, rgba(232, 196, 138, 0.14), rgba(232, 196, 138, 0.04));
-      border-color: rgba(232, 196, 138, 0.42);
+      color: #F3D9A7;
+      background: linear-gradient(135deg, rgba(232, 196, 138, 0.17), rgba(232, 196, 138, 0.05));
+      border-color: rgba(232, 196, 138, 0.45);
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     }
     .dealroom-panel {
@@ -2676,35 +2700,100 @@
     .dealroom-kpi {
       padding: 15px 16px;
       border-radius: 12px;
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012));
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.036), rgba(255, 255, 255, 0.012));
       border: 1px solid rgba(232, 196, 138, 0.18);
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      transition: border-color 0.2s ease;
     }
     .dealroom-kpi:hover {
-      border-color: rgba(232, 196, 138, 0.42);
+      border-color: rgba(232, 196, 138, 0.44);
     }
     .dealroom-kpi-lbl {
       font-family: 'JetBrains Mono', monospace;
       font-size: 9px;
       letter-spacing: 0.16em;
       color: #E8C48A;
-      opacity: 0.9;
+      opacity: 0.92;
     }
     .dealroom-kpi-val {
       font-size: 13.5px;
       font-weight: 600;
       color: #F8FAFC;
-      line-height: 1.42;
+      line-height: 1.44;
       margin-top: 5px;
     }
     .dealroom-thesis-card {
       padding: 14px 16px;
       border-radius: 12px;
       border-left: 2px solid #E8C48A;
-      background: rgba(232, 196, 138, 0.045);
-      font-size: 12px;
-      line-height: 1.65;
-      color: rgba(226, 232, 240, 0.88);
+      background: rgba(232, 196, 138, 0.05);
+      font-size: 12.2px;
+      line-height: 1.68;
+      color: rgba(226, 232, 240, 0.90);
+    }
+    .boardroom-ops-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .boardroom-ops-card {
+      padding: 16px 17px;
+      border-radius: 13px;
+      background: linear-gradient(160deg, rgba(232, 196, 138, 0.055), rgba(255, 255, 255, 0.015));
+      border: 1px solid rgba(232, 196, 138, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .boardroom-proof-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(140, 245, 213, 0.04);
+      border: 1px solid rgba(140, 245, 213, 0.22);
+    }
+    .boardroom-proof-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .boardroom-proof-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #F8FAFC;
+    }
+    .boardroom-proof-lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5px;
+      letter-spacing: 0.12em;
+      color: #8CF5D5;
+    }
+    .boardroom-apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .boardroom-app-card {
+      padding: 14px 15px;
+      border-radius: 12px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.032), rgba(255, 255, 255, 0.01));
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 0.2s ease;
+    }
+    .boardroom-app-card:hover {
+      border-color: rgba(232, 196, 138, 0.38);
+    }
+    .boardroom-app-card.span-2 {
+      grid-column: span 2;
+      background: linear-gradient(145deg, rgba(232, 196, 138, 0.06), rgba(144, 224, 239, 0.03));
+      border-color: rgba(232, 196, 138, 0.24);
     }
     .dealroom-horizon-row {
       display: grid;
@@ -2722,29 +2811,14 @@
       transition: all 0.22s ease;
     }
     .dealroom-horizon-btn.active {
-      border-color: rgba(232, 196, 138, 0.52);
-      background: linear-gradient(145deg, rgba(232, 196, 138, 0.14), rgba(8, 12, 22, 0.6));
+      border-color: rgba(232, 196, 138, 0.55);
+      background: linear-gradient(145deg, rgba(232, 196, 138, 0.13), rgba(232, 196, 138, 0.03));
     }
     .dealroom-horizon-detail {
       padding: 16px 18px;
       border-radius: 12px;
-      border: 1px solid rgba(232, 196, 138, 0.22);
-      background: rgba(5, 9, 18, 0.72);
-    }
-    .dealroom-vertical-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .dealroom-vertical-card {
-      padding: 15px 14px;
-      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.025);
       border: 1px solid rgba(255, 255, 255, 0.10);
-      background: linear-gradient(170deg, rgba(255, 255, 255, 0.03), rgba(5, 9, 18, 0.65));
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
     }
     .dealroom-lane-grid {
       display: grid;
@@ -2753,22 +2827,65 @@
       margin-bottom: 14px;
     }
     .dealroom-lane-btn {
-      padding: 11px 13px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.025);
-      color: rgba(226, 232, 240, 0.82);
       font-family: 'JetBrains Mono', monospace;
       font-size: 10px;
       letter-spacing: 0.08em;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      background: rgba(255, 255, 255, 0.025);
+      color: rgba(226, 232, 240, 0.78);
       text-align: left;
       cursor: pointer;
       transition: all 0.2s ease;
     }
     .dealroom-lane-btn.active {
-      border-color: #E8C48A;
-      background: rgba(232, 196, 138, 0.14);
-      color: #E8C48A;
+      color: #F3D9A7;
+      border-color: rgba(232, 196, 138, 0.50);
+      background: rgba(232, 196, 138, 0.11);
+    }
+    .deal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .deal-action-primary {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(232, 196, 138, 0.55);
+      background: linear-gradient(135deg, rgba(232, 196, 138, 0.22), rgba(232, 196, 138, 0.08));
+      color: #F8FAFC;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .deal-action-primary:hover {
+      background: linear-gradient(135deg, rgba(232, 196, 138, 0.32), rgba(232, 196, 138, 0.14));
+    }
+    .deal-action-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .deal-action-sec {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.03);
+      color: #CBD5E1;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .deal-action-sec:hover {
+      border-color: rgba(232, 196, 138, 0.40);
+      color: #F8FAFC;
     }
     .dealroom-footer-bar {
       display: flex;
@@ -2777,19 +2894,24 @@
       gap: 10px;
       margin-top: 16px;
       padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 1px solid rgba(232, 196, 138, 0.16);
       font-family: 'JetBrains Mono', monospace;
       font-size: 9px;
-      letter-spacing: 0.12em;
-      color: rgba(226, 232, 240, 0.5);
+      letter-spacing: 0.14em;
+      color: rgba(148, 163, 184, 0.78);
       flex-wrap: wrap;
     }
-    @media (max-width: 760px) {
-      .dealroom-modal { padding: 18px 15px 18px !important; }
+    @media (max-width: 720px) {
+      .dealroom-modal { padding: 18px 16px 18px !important; }
       .dealroom-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .dealroom-kpi-grid, .dealroom-horizon-row, .dealroom-vertical-grid, .dealroom-lane-grid {
-        grid-template-columns: 1fr !important;
-      }
+      .dealroom-kpi-grid,
+      .boardroom-ops-grid,
+      .boardroom-apps-grid,
+      .dealroom-horizon-row,
+      .dealroom-lane-grid,
+      .deal-action-row { grid-template-columns: 1fr; }
+      .boardroom-app-card.span-2 { grid-column: span 1; }
+      .boardroom-proof-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     /* === V11.5 DEVICE-SPECIFIC OPTIMIZATION: TABLET (681-1180px) & MOBILE (<=680px) === */
@@ -3541,55 +3663,143 @@
             <path d="M30 3L55 13V33C55 49.5 44.2 60.8 30 65C15.8 60.8 5 49.5 5 33V13L30 3Z" fill="rgba(5,9,18,0.9)" stroke="#E8C48A" stroke-width="3"/>
             <path d="M21 20H27.5V31.5L37.5 20H45L33.5 33L45.5 47H38L27.5 34.5V47H21V20Z" fill="#F8FAFC"/>
           </svg>
-          <span id="dealTopClassification">PRIVATE BRIEFING // KAZZ SOVEREIGN DEAL ROOM</span>
+          <span id="dealTopClassification">PRIVATE BOARDROOM // RESERVED FOR ONE INVESTOR</span>
         </div>
         <div class="flex items-center gap-3">
-          <span class="dealroom-live-pill"><span class="dealroom-live-dot"></span><span id="dealStatusPill">SEED &amp; STRATEGIC ACCESS</span></span>
-          <button id="briefingCloseBtn" type="button" class="ex-pop-close" aria-label="Close Deal Room">×</button>
+          <span class="dealroom-live-pill"><span class="dealroom-live-dot"></span><span id="dealStatusPill">1-ON-1 PRIVATE SHOWING</span></span>
+          <button id="briefingCloseBtn" type="button" class="ex-pop-close" aria-label="Close Executive Boardroom">×</button>
         </div>
       </div>
 
       <div>
-        <h2 id="briefingTitle" class="mincho text-2xl sm:text-[26px]" style="color: var(--fg); letter-spacing: 0.01em;">エグゼクティブ面談・投資ブリーフィング</h2>
-        <p id="briefingSub" class="text-xs sm:text-[13px] leading-[1.65]" style="color: var(--muted); margin-top: 6px; max-width: 720px;">
-          単一アプリの資金調達ではなく、稼働中のAIシステム・ソフトウェア工場・ハードウェア(FPGA/PCB/Silicon)・独自開発技術へ展開する母体への参画案内です。
-        </p>
+        <h2 id="briefingTitle" class="mincho text-2xl sm:text-[26px]" style="color: var(--fg); letter-spacing: 0.01em;">プライベート・ボードルーム · 1対1 投資家ブリーフィング</h2>
+        <div class="boardroom-host-card">
+          <div id="boardroomHostLabel" class="boardroom-host-label">FROM KAZZ · PERSONAL SIT-DOWN</div>
+          <p id="briefingSub" class="boardroom-host-text">
+            どうぞお掛けください。このボードルームは「投資家であるあなた1人」のために設計しました。私を支えるXP League Orange Countyの現場・オンラインスタッフ陣、2年以上毎日欠かさず現場で指揮を執り続けている実務プログラム、そして現在構築中のソフトウェア・ハードウェア・プロセス・知識基盤・データベースの現実的な実社会応用を静かに共有します。
+          </p>
+        </div>
       </div>
 
-      <!-- Interactive 4-Chapter Institutional Pitch Navigation -->
-      <div class="dealroom-nav" role="tablist" aria-label="Deal Room Chapters">
-        <button type="button" class="dealroom-tab active" data-deal-tab="overview" id="dealTab0">01 · OVERVIEW</button>
-        <button type="button" class="dealroom-tab" data-deal-tab="milestones" id="dealTab1">02 · CAPITAL GATES</button>
-        <button type="button" class="dealroom-tab" data-deal-tab="verticals" id="dealTab2">03 · VERTICALS</button>
-        <button type="button" class="dealroom-tab" data-deal-tab="access" id="dealTab3">04 · DIRECT ACCESS</button>
+      <!-- Interactive 5-Chapter Private Boardroom Navigation -->
+      <div class="dealroom-nav" role="tablist" aria-label="Executive Boardroom Chapters">
+        <button type="button" class="dealroom-tab active" data-deal-tab="overview" id="dealTab0">01 · THE SIT-DOWN</button>
+        <button type="button" class="dealroom-tab" data-deal-tab="team" id="dealTab1">02 · TEAM &amp; DAILY OPS</button>
+        <button type="button" class="dealroom-tab" data-deal-tab="apps" id="dealTab2">03 · REAL-WORLD APPS</button>
+        <button type="button" class="dealroom-tab" data-deal-tab="milestones" id="dealTab3">04 · CAPITAL GATES</button>
+        <button type="button" class="dealroom-tab" data-deal-tab="access" id="dealTab4">05 · PRIVATE BRIEFING</button>
       </div>
 
-      <!-- Panel 01: Executive Overview & Verified Metrics -->
+      <!-- Panel 01: The Sit-Down (Executive Overview & Verified Foundation) -->
       <section class="dealroom-panel active" id="dealPanel-overview" role="tabpanel">
         <div class="dealroom-kpi-grid">
           <div class="dealroom-kpi">
-            <div class="dealroom-kpi-lbl">CURRENT ACTIVE HARNESS(ES)</div>
-            <div class="dealroom-kpi-val">Cockpit · SCCH · KVM · CV Guard</div>
+            <div class="dealroom-kpi-lbl" id="brKpi1Lbl">DAILY OPERATIONAL TRACK RECORD</div>
+            <div class="dealroom-kpi-val" id="brKpi1Val">2+ Years Live Daily Leadership · Present &amp; Engaged Every Day</div>
           </div>
           <div class="dealroom-kpi">
-            <div class="dealroom-kpi-lbl">CAPITAL DISCIPLINE</div>
-            <div class="dealroom-kpi-val">3 Months, 6 Months, and 1 Year</div>
+            <div class="dealroom-kpi-lbl" id="brKpi2Lbl">STAFF TEAM BEHIND THE FOUNDER</div>
+            <div class="dealroom-kpi-val" id="brKpi2Val">XP League Orange County Staff &amp; Coaches (Local &amp; Online)</div>
           </div>
           <div class="dealroom-kpi">
-            <div class="dealroom-kpi-lbl">VERTICAL SPAN</div>
-            <div class="dealroom-kpi-val">AI Systems &amp; Software Factories, Hardware (FPGA, PCB, Silicon), Proprietary Technology (In Development)</div>
+            <div class="dealroom-kpi-lbl" id="brKpi3Lbl">ACTIVE TECHNICAL HARNESSES</div>
+            <div class="dealroom-kpi-val" id="brKpi3Val">Cockpit · SCCH · KVM · CV Guard</div>
           </div>
           <div class="dealroom-kpi">
-            <div class="dealroom-kpi-lbl">MANAGEMENT OPS REVENUE TO-DATE</div>
-            <div class="dealroom-kpi-val">$350K+ (Client Revenue)</div>
+            <div class="dealroom-kpi-lbl" id="brKpi4Lbl">MANAGEMENT OPS REVENUE TO-DATE</div>
+            <div class="dealroom-kpi-val" id="brKpi4Val">$350K+ (Client Revenue) · 3M / 6M / 1Y Capital Discipline</div>
           </div>
         </div>
         <div id="dealThesisCard" class="dealroom-thesis-card">
-          Most ventures bet everything on a single feature that commoditizes in six months. Kazz builds the compounding verification, isolation, and hardware-software factory underneath: every shipped system permanently upgrades the shared harnesses for the next vertical.
+          Most pitches ask you to trust a solo slide deck. Here, you are sitting across from an operator who runs a live, daily program with real local and online staff, real families and clients, and real revenue, while engineering the software, hardware, processes, and databases that turn hard-won operational discipline into scalable infrastructure.
         </div>
       </section>
 
-      <!-- Panel 02: Interactive 3M / 6M / 1Y Capital Discipline Explorer -->
+      <!-- Panel 02: Team & Daily Operational Program -->
+      <section class="dealroom-panel" id="dealPanel-team" role="tabpanel">
+        <div class="boardroom-ops-grid">
+          <div class="boardroom-ops-card">
+            <div class="mono text-[9px] tracking-[0.16em]" style="color: #E8C48A;" id="brTeam1Tag">THE TEAM BEHIND ME // REAL HUMAN EXECUTION</div>
+            <h3 class="text-[15px] font-semibold" style="color: var(--fg);" id="brTeam1Title">XP League Orange County Staff &amp; Coaches</h3>
+            <p class="text-[12px] leading-[1.65]" style="color: rgba(226,232,240,0.84);" id="brTeam1Body">
+              I am not building in isolation. Behind me is a battle-tested team of XP League Orange County staff and coaches operating both locally on-site and online. They run structured youth coaching, tournament operations, player development, and live client engagement every single week, giving our software and processes an immediate real-world proving ground.
+            </p>
+          </div>
+          <div class="boardroom-ops-card">
+            <div class="mono text-[9px] tracking-[0.16em]" style="color: #8CF5D5;" id="brTeam2Tag">LIVE DAILY PROGRAM // 2+ YEARS CONTINUOUS PRESENCE</div>
+            <h3 class="text-[15px] font-semibold" style="color: var(--fg);" id="brTeam2Title">Present, Accountable &amp; Engaged Every Single Day</h3>
+            <p class="text-[12px] leading-[1.65]" style="color: rgba(226,232,240,0.84);" id="brTeam2Body">
+              This is a live, daily operational program that demands real-time leadership, floor presence, schedule reliability, and problem-solving every day. I have upheld this responsibility consistently for over 2 years, proving that I do not disappear when operations get heavy: I show up, deliver for staff and clients, and build systems that relieve bottlenecks from the inside out.
+            </p>
+          </div>
+        </div>
+        <div class="boardroom-proof-strip">
+          <div class="boardroom-proof-stat">
+            <span class="boardroom-proof-num">2+ Yrs</span>
+            <span class="boardroom-proof-lbl" id="brProof1">DAILY LIVE OPS</span>
+          </div>
+          <div class="boardroom-proof-stat">
+            <span class="boardroom-proof-num">68 / 419</span>
+            <span class="boardroom-proof-lbl" id="brProof2">1ST / TOP-10 FINISHES</span>
+          </div>
+          <div class="boardroom-proof-stat">
+            <span class="boardroom-proof-num">$198.5K+</span>
+            <span class="boardroom-proof-lbl" id="brProof3">TOURNAMENT EARNINGS</span>
+          </div>
+          <div class="boardroom-proof-stat">
+            <span class="boardroom-proof-num">$350K+</span>
+            <span class="boardroom-proof-lbl" id="brProof4">CLIENT OPS REVENUE</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 03: Practical & Feasible Real-World Applications -->
+      <section class="dealroom-panel" id="dealPanel-apps" role="tabpanel">
+        <div class="boardroom-apps-grid">
+          <div class="boardroom-app-card">
+            <div>
+              <div class="mono text-[9px] tracking-[0.16em]" style="color: #E8C48A;" id="brApp1Tag">01 // SOFTWARE SYSTEMS</div>
+              <div class="text-[13.5px] font-semibold mt-1" style="color: var(--fg);" id="brApp1Title">Deterministic AI &amp; Ops Harnesses</div>
+              <p class="text-[11.5px] leading-[1.58] mt-1.5" style="color: var(--muted);" id="brApp1Desc">Cockpit, SCCH, KVM sandboxes, and CV Guard automate session scheduling, coaching review, QA testing, and multi-agent code shipping with zero blind drift. Immediately deployable across esports academies, SMB service operators, and engineering teams.</p>
+            </div>
+            <div class="mono text-[9px] pt-2" style="color: var(--ice); border-top: 1px solid rgba(255,255,255,0.08);" id="brApp1Foot">LIVE IN INTERNAL OPS · READY FOR CLIENT PILOTS</div>
+          </div>
+          <div class="boardroom-app-card">
+            <div>
+              <div class="mono text-[9px] tracking-[0.16em]" style="color: var(--ice);" id="brApp2Tag">02 // HARDWARE (FPGA · PCB · SILICON)</div>
+              <div class="text-[13.5px] font-semibold mt-1" style="color: var(--fg);" id="brApp2Title">Edge Telemetry &amp; Signed Control Units</div>
+              <p class="text-[11.5px] leading-[1.58] mt-1.5" style="color: var(--muted);" id="brApp2Desc">Low-latency local capture nodes, signed inline firmware, and small-batch custom PCBs tested first inside live Orange County venue stations before expanding to commercial training labs and industrial edge environments.</p>
+            </div>
+            <div class="mono text-[9px] pt-2" style="color: #E8C48A; border-top: 1px solid rgba(255,255,255,0.08);" id="brApp2Foot">SOFTWARE-VALIDATED DEMAND FIRST · ZERO BLIND INVENTORY</div>
+          </div>
+          <div class="boardroom-app-card">
+            <div>
+              <div class="mono text-[9px] tracking-[0.16em]" style="color: #8CF5D5;" id="brApp3Tag">03 // OPERATIONAL PROCESSES</div>
+              <div class="text-[13.5px] font-semibold mt-1" style="color: var(--fg);" id="brApp3Title">Repeatable Daily Runbooks &amp; QA Gates</div>
+              <p class="text-[11.5px] leading-[1.58] mt-1.5" style="color: var(--muted);" id="brApp3Desc">Standardized local/online coach onboarding, blind-cohort verification, incident-to-test conversion, and 30/60/90-day unit-margin gates that turn founder intuition into a repeatable operating manual any trained lead can execute.</p>
+            </div>
+            <div class="mono text-[9px] pt-2" style="color: #8CF5D5; border-top: 1px solid rgba(255,255,255,0.08);" id="brApp3Foot">BATTLE-TESTED OVER 2+ YEARS OF DAILY OPERATIONS</div>
+          </div>
+          <div class="boardroom-app-card">
+            <div>
+              <div class="mono text-[9px] tracking-[0.16em]" style="color: #F3D9A7;" id="brApp4Tag">04 // KNOWLEDGE BASES</div>
+              <div class="text-[13.5px] font-semibold mt-1" style="color: var(--fg);" id="brApp4Title">Institutional Memory &amp; Playbook Graphs</div>
+              <p class="text-[11.5px] leading-[1.58] mt-1.5" style="color: var(--muted);" id="brApp4Desc">Structured, versioned knowledge bases capturing coaching curricula, live troubleshooting trees, hardware specs, and client-ops SOPs so new local or online staff ramp in days instead of months without tribal knowledge loss.</p>
+            </div>
+            <div class="mono text-[9px] pt-2" style="color: var(--ice); border-top: 1px solid rgba(255,255,255,0.08);" id="brApp4Foot">FEEDS BOTH HUMAN TEAMS &amp; GROUNDED AI AGENTS</div>
+          </div>
+          <div class="boardroom-app-card span-2">
+            <div>
+              <div class="mono text-[9px] tracking-[0.16em]" style="color: #8CF5D5;" id="brApp5Tag">05 // DATABASES &amp; TELEMETRY LEDGERS</div>
+              <div class="text-[13.5px] font-semibold mt-1" style="color: var(--fg);" id="brApp5Title">Attribution-Separated Performance &amp; Operational Databases</div>
+              <p class="text-[11.5px] leading-[1.58] mt-1.5" style="color: rgba(226,232,240,0.85);" id="brApp5Desc">Clean relational and graph databases that strictly separate objective sensor/match telemetry from subjective human coaching notes. This powers verifiable player progression reports for families, auditable client ROI dashboards, and high-signal proprietary evaluation datasets for downstream AI models.</p>
+            </div>
+            <div class="mono text-[9px] pt-2" style="color: #E8C48A; border-top: 1px solid rgba(232,196,138,0.18);" id="brApp5Foot">PROPRIETARY DATA MOAT · REAL-WORLD GROUND TRUTH</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 04: Interactive 3M / 6M / 1Y Capital Discipline Explorer -->
       <section class="dealroom-panel" id="dealPanel-milestones" role="tabpanel">
         <div class="dealroom-horizon-row">
           <button type="button" class="dealroom-horizon-btn active" data-horizon="3m" id="dealH3m">
@@ -3616,44 +3826,14 @@
         </div>
       </section>
 
-      <!-- Panel 03: 3-Pillar Vertical Architecture -->
-      <section class="dealroom-panel" id="dealPanel-verticals" role="tabpanel">
-        <div class="dealroom-vertical-grid">
-          <div class="dealroom-vertical-card">
-            <div>
-              <div class="mono text-[9px] tracking-[0.16em]" style="color: #E8C48A;">PILLAR 01 // SOFTWARE</div>
-              <div class="text-[13.5px] font-semibold mt-1" style="color: var(--fg);" id="dealV1Title">AI Systems &amp; Software Factories</div>
-              <p class="text-[11.5px] leading-[1.55] mt-2" style="color: var(--muted);" id="dealV1Desc">Isolated KVM sandboxes, 26-pass SCCH memory reconciliation, and blind-cohort eval harnesses turning agentic coding into deterministic enterprise output.</p>
-            </div>
-            <div class="mono text-[9.5px] pt-2" style="color: var(--ice); border-top: 1px solid rgba(255,255,255,0.08);">$2.41T/yr US Poor-SW Cost (CISQ)</div>
-          </div>
-          <div class="dealroom-vertical-card">
-            <div>
-              <div class="mono text-[9px] tracking-[0.16em]" style="color: var(--ice);">PILLAR 02 // SILICON</div>
-              <div class="text-[13.5px] font-semibold mt-1" style="color: var(--fg);" id="dealV2Title">Hardware (FPGA, PCB, Silicon)</div>
-              <p class="text-[11.5px] leading-[1.55] mt-2" style="color: var(--muted);" id="dealV2Desc">Signed inline firmware, custom small-batch PCBs, and deterministic hardware-level control graduated strictly after software demand is proven.</p>
-            </div>
-            <div class="mono text-[9.5px] pt-2" style="color: #E8C48A; border-top: 1px solid rgba(255,255,255,0.08);">Zero Blind Inventory Risk</div>
-          </div>
-          <div class="dealroom-vertical-card">
-            <div>
-              <div class="mono text-[9px] tracking-[0.16em]" style="color: #8CF5D5;">PILLAR 03 // R&amp;D</div>
-              <div class="text-[13.5px] font-semibold mt-1" style="color: var(--fg);" id="dealV3Title">Proprietary Technology (In Development)</div>
-              <p class="text-[11.5px] leading-[1.55] mt-2" style="color: var(--muted);" id="dealV3Desc">Next-generation systems spanning Maslow Tier-3 human cohesion, cryptographic protocol framing, and clinical/tactical verification disclosed under NDA.</p>
-            </div>
-            <div class="mono text-[9.5px] pt-2" style="color: #8CF5D5; border-top: 1px solid rgba(255,255,255,0.08);">NDA Data Room Available</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Panel 04: Concierge Direct Access & Tailored Briefing Request -->
+      <!-- Panel 05: Private 1-on-1 Sit-Down & Direct Access -->
       <section class="dealroom-panel" id="dealPanel-access" role="tabpanel">
-        <div class="mono text-[9.5px] tracking-[0.16em] mb-2" style="color: #E8C48A;" id="dealLanePrompt">SELECT BRIEFING TRACK // 面談テーマを選択</div>
+        <div class="mono text-[9.5px] tracking-[0.16em] mb-2" style="color: #E8C48A;" id="dealLanePrompt">SELECT YOUR 1-ON-1 SIT-DOWN AGENDA // 個別面談テーマを選択</div>
         <div class="dealroom-lane-grid">
-          <button type="button" class="dealroom-lane-btn active" data-lane="Seed / Lead Capital">01 · SEED / LEAD CAPITAL ALLOCATION</button>
-          <button type="button" class="dealroom-lane-btn" data-lane="Strategic Partnership">02 · STRATEGIC / ENTERPRISE PARTNERSHIP</button>
-          <button type="button" class="dealroom-lane-btn" data-lane="Software Factory Audit">03 · AI HARNESS &amp; BLIND EVAL AUDIT</button>
-          <button type="button" class="dealroom-lane-btn" data-lane="Hardware & Proprietary Tech">04 · HARDWARE / PROPRIETARY TECH NDA</button>
+          <button type="button" class="dealroom-lane-btn active" data-lane="Seed / Lead Capital Sit-Down" id="brLane1">01 · SEED / LEAD CAPITAL SIT-DOWN</button>
+          <button type="button" class="dealroom-lane-btn" data-lane="Live Ops & XPLOC Walkthrough" id="brLane2">02 · LIVE OPS &amp; XPLOC TEAM WALKTHROUGH</button>
+          <button type="button" class="dealroom-lane-btn" data-lane="Software, Hardware & Data Audit" id="brLane3">03 · SOFTWARE, HARDWARE &amp; DATA ROOM AUDIT</button>
+          <button type="button" class="dealroom-lane-btn" data-lane="Strategic Partnership & NDA" id="brLane4">04 · STRATEGIC PARTNERSHIP &amp; NDA</button>
         </div>
 
         <div class="deal-actions">
@@ -3661,19 +3841,18 @@
             <span id="copyEmailLbl">COPY DIRECT EMAIL · kazzfortnite@gmail.com</span>
           </button>
           <div class="deal-action-row">
-            <a id="gmailComposeLink" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kazzfortnite%40gmail.com&amp;su=heroin.digital%20-%20Executive%20Briefing%20Request" target="_blank" rel="noopener noreferrer" class="deal-action-sec mono">OPEN IN GMAIL WEB ↗</a>
-            <a id="mailtoComposeLink" href="mailto:kazzfortnite@gmail.com?subject=heroin.digital%20-%20Executive%20Briefing%20Request" class="deal-action-sec mono">DEFAULT MAIL APP ↗</a>
+            <a id="gmailComposeLink" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kazzfortnite%40gmail.com&amp;su=heroin.digital%20-%20Private%20Boardroom%20Sit-Down" target="_blank" rel="noopener noreferrer" class="deal-action-sec mono">OPEN IN GMAIL WEB ↗</a>
+            <a id="mailtoComposeLink" href="mailto:kazzfortnite@gmail.com?subject=heroin.digital%20-%20Private%20Boardroom%20Sit-Down" class="deal-action-sec mono">DEFAULT MAIL APP ↗</a>
           </div>
         </div>
       </section>
 
       <div class="dealroom-footer-bar">
-        <span id="dealFooterLeft">DIRECT FOUNDER LINE · KAZZ // HEROIN.DIGITAL</span>
-        <span id="dealFooterRight">NDA &amp; VERIFIED TELEMETRY AVAILABLE ON REQUEST</span>
+        <span id="dealFooterLeft">PRIVATE 1-ON-1 BOARDROOM · KAZZ // HEROIN.DIGITAL</span>
+        <span id="dealFooterRight">LIVE OPS WALKTHROUGH &amp; NDA DATA ROOM AVAILABLE ON REQUEST</span>
       </div>
     </div>
   </div>
-
 
   <!-- End-of-Voyage Signed Vouch Modal (Triggered Automatically After Viewing All 6 Planes + Accessible via VOUCH Button) -->
   <div id="vouchBackdrop" class="about-backdrop" role="dialog" aria-modal="true" aria-labelledby="vouchModalTitle">
@@ -5404,60 +5583,150 @@
       });
       tessCoreGroup.add(tessMandalaGroup);
 
-      // Infinite Interstellar 5th-Dimensional Golden & Prismatic Timeline Light Curtains
+      // V13.0 Plane 02: Whisper-Subtle Depth Filaments + Holographic Iridescent Swiss-Tech Design Glyphs
       const tCurtainPts = [], tCurtainCols = [];
-      for (let c = 0; c < 340; c++) {
-        const quad = c % 4;
-        let x, y, z0 = 4 - (c % 85) * 0.44;
-        if (quad === 0 || quad === 1) {
-          const side = quad === 0 ? -1 : 1;
-          x = side * (4.2 + ((c * 7) % 11) * 0.65);
-          y = -4.5 + ((c * 1.9) % 14.0);
-          tCurtainPts.push(x, y, z0, x, y, z0 - 16);
-        } else {
-          const vSide = quad === 2 ? 1 : -1;
-          x = -9.5 + ((c * 2.3) % 19.0);
-          y = 2.8 + vSide * (3.6 + ((c * 5) % 6) * 0.55);
-          tCurtainPts.push(x, -3.5, z0 - 6, x, 9.5, z0 - 6);
-        }
-        // Subtle iridescent palette: golden amber, cyan, and soft psychedelic violet-magenta
-        if (c % 5 === 0) tCurtainCols.push(0.74, 0.52, 0.96, 0.14, 0.08, 0.28);
-        else if (c % 3 === 0) tCurtainCols.push(0.36, 0.96, 0.88, 0.06, 0.24, 0.28);
-        else tCurtainCols.push(0.98, 0.74, 0.38, 0.14, 0.22, 0.36);
+      for (let c = 0; c < 48; c++) {
+        const side = c % 2 === 0 ? -1 : 1;
+        const x = side * (6.4 + (c % 7) * 0.95);
+        const y = -2.2 + ((c * 1.7) % 10.5);
+        const z0 = 2 - (c % 16) * 1.4;
+        tCurtainPts.push(x, y, z0, x, y, z0 - 10);
+        tCurtainCols.push(0.45, 0.86, 0.96, 0.05, 0.12, 0.22);
       }
       const tCurtainGeo = new THREE.BufferGeometry();
       tCurtainGeo.setAttribute('position', new THREE.Float32BufferAttribute(tCurtainPts, 3));
       tCurtainGeo.setAttribute('color', new THREE.Float32BufferAttribute(tCurtainCols, 3));
       wTess.add(new THREE.LineSegments(tCurtainGeo, new THREE.LineBasicMaterial({
-        vertexColors: true, transparent: true, opacity: 0.36, blending: THREE.AdditiveBlending, depthWrite: false
+        vertexColors: true, transparent: true, opacity: 0.09, blending: THREE.AdditiveBlending, depthWrite: false
       })));
+
+      function makeHoloTechGlyphTex(kind) {
+        const cv = document.createElement('canvas');
+        cv.width = 256; cv.height = 256;
+        const g = cv.getContext('2d');
+        g.clearRect(0, 0, 256, 256);
+        const grad = g.createLinearGradient(20, 20, 236, 236);
+        grad.addColorStop(0.0, 'rgba(130, 238, 255, 0.95)');
+        grad.addColorStop(0.35, 'rgba(196, 168, 255, 0.92)');
+        grad.addColorStop(0.68, 'rgba(255, 224, 152, 0.95)');
+        grad.addColorStop(1.0, 'rgba(94, 252, 232, 0.92)');
+        g.strokeStyle = grad;
+        g.fillStyle = grad;
+        g.lineWidth = 4.2;
+        g.lineCap = 'round';
+        g.lineJoin = 'round';
+
+        if (kind === 0) {
+          // Hexagonal HUD Reticle
+          g.beginPath();
+          for (let i = 0; i < 6; i++) {
+            const a = (i / 6) * Math.PI * 2 - Math.PI / 6;
+            const px = 128 + Math.cos(a) * 92, py = 128 + Math.sin(a) * 92;
+            if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+          }
+          g.closePath(); g.stroke();
+          g.lineWidth = 2.4;
+          g.beginPath();
+          for (let i = 0; i < 6; i++) {
+            const a = (i / 6) * Math.PI * 2 - Math.PI / 6;
+            const px = 128 + Math.cos(a) * 62, py = 128 + Math.sin(a) * 62;
+            if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+          }
+          g.closePath(); g.stroke();
+        } else if (kind === 1) {
+          // Orbital 4-Point Star + Tilted Ring
+          g.save(); g.translate(128, 128); g.rotate(-0.45);
+          g.beginPath(); g.ellipse(0, 0, 102, 34, 0, 0, Math.PI * 2); g.stroke();
+          g.restore();
+          g.beginPath();
+          g.moveTo(128, 42); g.quadraticCurveTo(132, 124, 214, 128);
+          g.quadraticCurveTo(132, 132, 128, 214); g.quadraticCurveTo(124, 132, 42, 128);
+          g.quadraticCurveTo(124, 124, 128, 42); g.closePath(); g.fill();
+        } else if (kind === 2) {
+          // Perspective Wireframe Tunnel Box
+          g.strokeRect(32, 32, 192, 192);
+          g.strokeRect(76, 76, 104, 104);
+          g.lineWidth = 2.5;
+          g.strokeRect(102, 102, 52, 52);
+          [[32,32,102,102],[224,32,154,102],[32,224,102,154],[224,224,154,154]].forEach(([x1,y1,x2,y2]) => {
+            g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2,y2); g.stroke();
+          });
+        } else if (kind === 3) {
+          // Concentric Interference Rings
+          for (let r = 20; r <= 104; r += 14) {
+            g.lineWidth = r % 28 === 0 ? 3.5 : 2.0;
+            g.beginPath(); g.arc(140, 118, r, 0, Math.PI * 2); g.stroke();
+          }
+        } else if (kind === 4) {
+          // Segmented Radar Dial + Radial Ticks
+          g.lineWidth = 9;
+          g.beginPath(); g.arc(128, 128, 86, 0.2, 4.5); g.stroke();
+          g.lineWidth = 3.2;
+          g.beginPath(); g.arc(128, 128, 60, -0.8, 2.8); g.stroke();
+          for (let i = 0; i < 16; i++) {
+            const a = (i / 16) * Math.PI * 2;
+            g.beginPath(); g.moveTo(128 + Math.cos(a) * 98, 128 + Math.sin(a) * 98);
+            g.lineTo(128 + Math.cos(a) * 112, 128 + Math.sin(a) * 112); g.stroke();
+          }
+        } else if (kind === 5) {
+          // Stepped Chevron Stack + Signal Bars
+          for (let i = 0; i < 5; i++) {
+            const y = 52 + i * 34;
+            g.beginPath(); g.moveTo(68, y + 26); g.lineTo(128, y); g.lineTo(188, y + 26); g.stroke();
+          }
+        } else if (kind === 6) {
+          // Dot Matrix + Circuit Traces
+          for (let r = 0; r < 5; r++) {
+            for (let c = 0; c < 5; c++) {
+              g.beginPath(); g.arc(54 + c * 36, 54 + r * 36, (r + c) % 3 === 0 ? 7.5 : 4.2, 0, Math.PI * 2); g.fill();
+            }
+          }
+        } else {
+          // Precision Bracket Frame + Signal Waveform
+          g.beginPath();
+          g.moveTo(68, 44); g.lineTo(40, 44); g.lineTo(40, 212); g.lineTo(68, 212);
+          g.moveTo(188, 44); g.lineTo(216, 44); g.lineTo(216, 212); g.lineTo(188, 212);
+          g.stroke();
+          for (let i = 0; i < 7; i++) {
+            const bh = 26 + ((i * 37) % 86);
+            g.fillRect(66 + i * 19, 128 - bh * 0.5, 11, bh);
+          }
+        }
+        return new THREE.CanvasTexture(cv);
+      }
+
+      const tessGlyphTextures = [];
+      for (let gk = 0; gk < 8; gk++) tessGlyphTextures.push(makeHoloTechGlyphTex(gk));
+
+      const tessTechGlyphs = [];
+      const tessGlyphGroup = new THREE.Group();
+      tessGlyphGroup.position.set(-0.4, 2.75, -10.5);
+      for (let i = 0; i < 28; i++) {
+        const ang = (i / 28) * Math.PI * 2 + (i % 3) * 0.25;
+        const rad = 4.6 + (i % 5) * 1.45;
+        const yOff = ((i % 7) - 3) * 1.15;
+        const zOff = Math.sin(ang) * rad - 1.5;
+        const xOff = Math.cos(ang) * rad;
+        const sz = 0.85 + (i % 4) * 0.42;
+        const mat = new THREE.MeshBasicMaterial({
+          map: tessGlyphTextures[i % tessGlyphTextures.length],
+          transparent: true,
+          opacity: 0.24 + (i % 3) * 0.08,
+          side: THREE.DoubleSide,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        });
+        const mesh = new THREE.Mesh(new THREE.PlaneGeometry(sz, sz), mat);
+        mesh.position.set(xOff, yOff, zOff);
+        mesh.rotation.set((i % 3 - 1) * 0.18, -ang + Math.PI * 0.5, (i % 5 - 2) * 0.12);
+        tessGlyphGroup.add(mesh);
+        tessTechGlyphs.push({ mesh, baseY: yOff, phase: i * 0.72, spin: (i % 2 === 0 ? 1 : -1) * (0.08 + (i % 4) * 0.04) });
+      }
+      wTess.add(tessGlyphGroup);
 
       registerPin(1, -2.4, 4.4, -10.5, '4D HYPERCUBE // 並列時間軸の折り畳み', '複数の未来分岐を同時に検証する高次元設計', '4D HYPERCUBE PROJECTION', 'Folds parallel execution timelines into one space');
       registerPin(1, -0.4, 4.75, -10.5, 'SCCH 26-PASS SYNC // 時間を超える記憶網', '過去バグと現在グラフを常時結合する四次元記憶', '26-PASS TEMPORAL MEMORY', 'Binds past failures & live repo state across time');
       registerPin(1, 2.0, 4.2, -10.5, 'COUNTERFACTUAL PRUNING // 死に筋の事前排除', '壊れる9本の未来をシミュレーション内で先に捨てる', 'COUNTERFACTUAL BRANCH PRUNING', 'Discards failing branches before committing capital');
-
-      // V12.0 Plane 02 Immersion: Infinite 4D Bulk Cathedral Lattice & Translucent Refractive Glass Planes
-      const tessCathedral = new THREE.Group();
-      tessCathedral.position.set(-0.4, 2.75, -10.5);
-      for (let k = -4; k <= 4; k++) {
-        if (k === 0) continue;
-        const frame = new THREE.LineSegments(
-          new THREE.EdgesGeometry(new THREE.BoxGeometry(11.5, 7.6, 0.08)),
-          new THREE.LineBasicMaterial({ color: k % 2 === 0 ? 0xf8c471 : 0x5efce8, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending })
-        );
-        frame.position.z = k * 2.9;
-        tessCathedral.add(frame);
-      }
-      for (let side of [-1, 1]) {
-        const glassWall = new THREE.Mesh(
-          new THREE.PlaneGeometry(24, 9),
-          new THREE.MeshBasicMaterial({ color: side < 0 ? 0x224a78 : 0x482868, transparent: true, opacity: 0.045, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
-        );
-        glassWall.rotation.y = Math.PI * 0.5;
-        glassWall.position.x = side * 6.2;
-        tessCathedral.add(glassWall);
-      }
-      wTess.add(tessCathedral);
 
       // WORLD 1: DEEP COSMOS ODYSSEY (ACT 1: PLANET EARTH LEO -> ACT 2: MILKY WAY GALAXY -> ACT 3: EVER-EXPANDING UNIVERSE)
       const w1 = new THREE.Group();
@@ -5902,6 +6171,83 @@
       solarFlare.scale.set(5.4, 2.4, 1);
       earthSystem.add(solarFlare);
 
+      // V13.0 Plane 03 Scale Context: Neighboring Solar Planets + Distant Swirling Spiral Galaxies
+      const neighborPlanetsGroup = new THREE.Group();
+      cosmosRig.add(neighborPlanetsGroup);
+      const planetSpecs = [
+        { r: 0.22, dist: 5.4, col: 0xd97742, ang: 0.6, ring: false },   // Mars-like
+        { r: 0.62, dist: 9.2, col: 0xd4a373, ang: 2.3, ring: false },   // Gas giant
+        { r: 0.48, dist: 12.6, col: 0xe8c48a, ang: 4.1, ring: true },   // Ringed Saturn-like
+        { r: 0.34, dist: 15.8, col: 0x56cfe1, ang: 5.2, ring: false }   // Ice giant
+      ];
+      planetSpecs.forEach(ps => {
+        const orbPts = [];
+        for (let k = 0; k <= 64; k++) {
+          const a = (k / 64) * Math.PI * 2;
+          orbPts.push(new THREE.Vector3(Math.cos(a) * ps.dist, 0, Math.sin(a) * ps.dist));
+        }
+        neighborPlanetsGroup.add(new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(orbPts),
+          new THREE.LineBasicMaterial({ color: 0x4cc9f0, transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending })
+        ));
+        const pm = new THREE.Mesh(
+          new THREE.SphereGeometry(ps.r, 24, 18),
+          new THREE.MeshStandardMaterial({ color: ps.col, roughness: 0.65, metalness: 0.15 })
+        );
+        pm.position.set(Math.cos(ps.ang) * ps.dist, 0, Math.sin(ps.ang) * ps.dist);
+        if (ps.ring) {
+          const rng = new THREE.Mesh(
+            new THREE.RingGeometry(ps.r * 1.45, ps.r * 2.35, 48),
+            new THREE.MeshBasicMaterial({ color: 0xf8c471, transparent: true, opacity: 0.48, side: THREE.DoubleSide })
+          );
+          rng.rotation.x = Math.PI * 0.42;
+          pm.add(rng);
+        }
+        neighborPlanetsGroup.add(pm);
+      });
+
+      // Procedural Swirling Spiral Galaxy Sprite Texture for dozens of distinct distant galaxies
+      function makeSpiralGalaxyTex(hueA, hueB) {
+        const cv = document.createElement('canvas');
+        cv.width = 128; cv.height = 128;
+        const g = cv.getContext('2d');
+        const radG = g.createRadialGradient(64, 64, 2, 64, 64, 58);
+        radG.addColorStop(0, 'rgba(255,250,235,0.95)');
+        radG.addColorStop(0.25, hueA);
+        radG.addColorStop(0.6, hueB);
+        radG.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = radG;
+        g.fillRect(0, 0, 128, 128);
+        g.strokeStyle = hueA;
+        g.lineWidth = 2.0;
+        for (let arm = 0; arm < 2; arm++) {
+          g.beginPath();
+          for (let s = 0; s < 28; s++) {
+            const a = arm * Math.PI + s * 0.22;
+            const rr = 4 + s * 1.85;
+            const px = 64 + Math.cos(a) * rr, py = 64 + Math.sin(a) * rr * 0.62;
+            if (s === 0) g.moveTo(px, py); else g.lineTo(px, py);
+          }
+          g.stroke();
+        }
+        return new THREE.CanvasTexture(cv);
+      }
+      const distGalTexA = makeSpiralGalaxyTex('rgba(248,196,113,0.55)', 'rgba(120,180,255,0.18)');
+      const distGalTexB = makeSpiralGalaxyTex('rgba(144,224,239,0.55)', 'rgba(179,146,240,0.18)');
+      const distantSpiralSprites = [];
+      for (let i = 0; i < 24; i++) {
+        const host = webNodes[(i * 3) % webNodes.length];
+        const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: i % 2 === 0 ? distGalTexA : distGalTexB,
+          transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false
+        }));
+        sp.position.set(host.x * 1.05, host.y * 1.05, host.z * 1.05);
+        const sc = 1.6 + (i % 5) * 0.85;
+        sp.scale.set(sc * 1.35, sc * 0.85, 1);
+        universeSystem.add(sp);
+        distantSpiralSprites.push(sp);
+      }
+
       // WORLD 2: LIVE CELLULAR MITOSIS, CELLULAR STUDY & BIO-PHYSIOLOGY
       const w2 = new THREE.Group();
       w2.visible = false;
@@ -6021,7 +6367,7 @@
       w2.add(immuneGroup);
       registerPin(3, 4.8, 4.05, -10.5, 'CLINICAL LEDGER // バイオマーカー分離', '主観症状と客観センサー値の厳格分離', 'CLINICAL BIOMARKER LEDGER', 'Separates subjective logs from sensor data');
 
-      // V12.0 Plane 04 Immersion: Darkfield Wet-Lab Foreground Bokeh Organelles drifting past camera lens
+      // V12.0 Plane 04 Immersion: Darkfield Wet-Lab Foreground Bokeh Organelles
       const bioBokehGroup = new THREE.Group();
       for (let i = 0; i < 24; i++) {
         const bk = new THREE.Sprite(new THREE.SpriteMaterial({
@@ -6036,6 +6382,67 @@
         bioBokehGroup.add(bk);
       }
       w2.add(bioBokehGroup);
+
+      // V13.0 Plane 04 Active Biology: Separating Sister Chromatids, Flowing RBC Stream, Activated Platelets & Fibrin Plasma Matrix
+      const chromatidMeshes = [];
+      const chromMat = new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0x6b4208, roughness: 0.3, metalness: 0.2 });
+      for (let c = 0; c < 10; c++) {
+        const side = c % 2 === 0 ? -1 : 1;
+        const ch = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.28, 8), chromMat);
+        ch.rotation.z = side * 0.45;
+        mitosisGroup.add(ch);
+        chromatidMeshes.push({ mesh: ch, side, ang: (Math.floor(c / 2) / 5) * Math.PI * 2 });
+      }
+
+      // Flowing laminar bloodstream of 14 biconcave RBCs drifting across the viewport
+      const flowingRbcList = [];
+      for (let r = 0; r < 14; r++) {
+        const rbc = new THREE.Mesh(new THREE.SphereGeometry(0.36 + (r % 3) * 0.12, 22, 16), rbcMat);
+        const bx = -12 + (r / 14) * 24;
+        const by = 0.6 + ((r * 1.7) % 4.6);
+        const bz = -6.5 - (r % 5) * 2.1;
+        rbc.position.set(bx, by, bz);
+        w2.add(rbc);
+        flowingRbcList.push({ mesh: rbc, speed: 0.85 + (r % 4) * 0.35, baseY: by, phase: r * 0.9 });
+      }
+
+      // 18 Activated Platelets (thrombocytes) & surrounding plasma vesicles / fibrin strands
+      const plateletList = [];
+      const platGeo = new THREE.IcosahedronGeometry(0.16, 0);
+      const platMat = new THREE.MeshStandardMaterial({ color: 0xf8c471, emissive: 0x4c2d08, roughness: 0.35, metalness: 0.25, transparent: true, opacity: 0.82 });
+      for (let p = 0; p < 18; p++) {
+        const pm = new THREE.Mesh(platGeo, platMat);
+        const px = (Math.random() - 0.5) * 16;
+        const py = 0.7 + Math.random() * 4.4;
+        const pz = -6.0 - Math.random() * 8.5;
+        pm.position.set(px, py, pz);
+        w2.add(pm);
+        plateletList.push({ mesh: pm, vx: 0.35 + Math.random() * 0.45, baseY: py, phase: p * 1.1 });
+      }
+
+      // Delicate fibrin / extracellular matrix mesh strands & dense suspended biological plasma matter
+      const fibrinPts = [];
+      for (let f = 0; f < 36; f++) {
+        const fx = (Math.random() - 0.5) * 16;
+        const fy = 0.5 + Math.random() * 4.8;
+        const fz = -6.5 - Math.random() * 8.5;
+        fibrinPts.push(fx, fy, fz, fx + (Math.random() - 0.5) * 3.2, fy + (Math.random() - 0.5) * 1.4, fz + (Math.random() - 0.5) * 2.0);
+      }
+      w2.add(new THREE.LineSegments(
+        new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(fibrinPts, 3)),
+        new THREE.LineBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending })
+      ));
+      const plasmaPos = new Float32Array(700 * 3);
+      for (let i = 0; i < 700; i++) {
+        plasmaPos[i * 3] = (Math.random() - 0.5) * 22;
+        plasmaPos[i * 3 + 1] = 0.2 + Math.random() * 6.0;
+        plasmaPos[i * 3 + 2] = -3.0 - Math.random() * 14.0;
+      }
+      const plasmaMatter = new THREE.Points(
+        new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(plasmaPos, 3)),
+        new THREE.PointsMaterial({ color: 0xfef3c7, size: 0.055, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      w2.add(plasmaMatter);
 
       // WORLD 3: ANATOMICAL 3D HUMAN BRAIN ATLAS, EMOTION MAPPING & SELF-ITERATING AI
       const w3 = new THREE.Group();
@@ -6172,6 +6579,64 @@
         maslowRings.push({ mesh: ring, phase: r / 3 });
       }
 
+      // V13.0 Plane 05 Inner Brain Density: Multi-Layer Cortical Veils + Dense White-Matter Connectome & 140 Inner Synapses
+      const innerBrainGroup = new THREE.Group();
+      brainAssembly.add(innerBrainGroup);
+
+      const innerLaminarMats = [];
+      [0.42, 0.62, 0.80].forEach((sc, idx) => {
+        const lMat = new THREE.MeshBasicMaterial({
+          color: idx === 0 ? 0x00ffc6 : (idx === 1 ? 0x90e0ef : 0xf8c471),
+          wireframe: true,
+          transparent: true,
+          opacity: 0.0,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        });
+        const lMesh = new THREE.Mesh(new THREE.IcosahedronGeometry(1.35 * sc, 2), lMat);
+        lMesh.scale.set(1.15, 0.92, 1.48);
+        innerBrainGroup.add(lMesh);
+        innerLaminarMats.push(lMat);
+      });
+
+      // 85 Dense multi-layered inner axonal tracts + corpus callosum bridges
+      const innerTractPts = [];
+      const innerTractCurves = [];
+      for (let k = 0; k < 85; k++) {
+        const th1 = Math.random() * Math.PI * 2, ph1 = Math.acos(2 * Math.random() - 1);
+        const th2 = Math.random() * Math.PI * 2, ph2 = Math.acos(2 * Math.random() - 1);
+        const r1 = 0.45 + Math.random() * 0.88, r2 = 0.45 + Math.random() * 0.88;
+        const pA = new THREE.Vector3(Math.sin(ph1) * Math.cos(th1) * r1 * 1.25, Math.cos(ph1) * r1 * 1.0, Math.sin(ph1) * Math.sin(th1) * r1 * 1.75);
+        const pB = new THREE.Vector3(Math.sin(ph2) * Math.cos(th2) * r2 * 1.25, Math.cos(ph2) * r2 * 1.0, Math.sin(ph2) * Math.sin(th2) * r2 * 1.75);
+        const mid = pA.clone().lerp(pB, 0.5).multiplyScalar(0.55);
+        const curve = new THREE.CatmullRomCurve3([pA, mid, pB]);
+        innerTractCurves.push(curve);
+        const pts = curve.getPoints(10);
+        for (let m = 0; m < pts.length - 1; m++) {
+          innerTractPts.push(pts[m].x, pts[m].y, pts[m].z, pts[m + 1].x, pts[m + 1].y, pts[m + 1].z);
+        }
+      }
+      const innerTractMat = new THREE.LineBasicMaterial({
+        color: 0x5efce8, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false
+      });
+      innerBrainGroup.add(new THREE.LineSegments(
+        new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(innerTractPts, 3)),
+        innerTractMat
+      ));
+
+      // 140 Dense Inner Synaptic Data Packets firing through the interior layers
+      const innerSynPos = new Float32Array(140 * 3);
+      const innerSynGeo = new THREE.BufferGeometry();
+      innerSynGeo.setAttribute('position', new THREE.BufferAttribute(innerSynPos, 3));
+      const innerSynMat = new THREE.PointsMaterial({
+        color: 0xffd166, size: 0.095, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false
+      });
+      innerBrainGroup.add(new THREE.Points(innerSynGeo, innerSynMat));
+      const innerSynData = [];
+      for (let i = 0; i < 140; i++) {
+        innerSynData.push({ curve: innerTractCurves[i % innerTractCurves.length], t: Math.random(), speed: 0.42 + Math.random() * 0.65 });
+      }
+
       // WORLD 4: MOLECULAR ISOMERS (Δ9-THC vs CBD), SUBQUANTUM MATH & HEX-CRYPTOLOGY
       const w4 = new THREE.Group();
       w4.visible = false;
@@ -6286,6 +6751,58 @@
       }));
       w4.add(electronCloud);
 
+      // V13.0 Plane 06 Tangible Context: Phospholipid Bilayer Cell Membrane embedding the 7-Helix GPCR Receptor
+      const lipidBilayerGroup = new THREE.Group();
+      lipidBilayerGroup.position.set(0, 1.55, -10.4);
+      const headGeo = new THREE.SphereGeometry(0.11, 10, 8);
+      const headMat = new THREE.MeshStandardMaterial({ color: 0x56cfe1, emissive: 0x0c3442, roughness: 0.3, metalness: 0.25, transparent: true, opacity: 0.78 });
+      const tailPts = [];
+      for (let gx = -5; gx <= 5; gx++) {
+        for (let gz = -2; gz <= 2; gz++) {
+          const lx = gx * 0.95, lz = gz * 0.95;
+          if (Math.hypot(lx, lz) < 1.15) continue; // opening for GPCR transmembrane receptor
+          const topH = new THREE.Mesh(headGeo, headMat);
+          topH.position.set(lx, 0.55, lz);
+          const botH = new THREE.Mesh(headGeo, headMat);
+          botH.position.set(lx, -0.55, lz);
+          lipidBilayerGroup.add(topH); lipidBilayerGroup.add(botH);
+          tailPts.push(lx - 0.04, 0.45, lz, lx - 0.04, -0.45, lz);
+          tailPts.push(lx + 0.04, 0.45, lz, lx + 0.04, -0.45, lz);
+        }
+      }
+      lipidBilayerGroup.add(new THREE.LineSegments(
+        new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(tailPts, 3)),
+        new THREE.LineBasicMaterial({ color: 0xf8c471, transparent: true, opacity: 0.24, blending: THREE.AdditiveBlending })
+      ));
+      w4.add(lipidBilayerGroup);
+
+      // V13.0 Plane 06 Movie-Like CGI DNA-Helix Unraveling Scene-Out Corridor (progress 0.72 -> 1.0)
+      const dnaExitGroup = new THREE.Group();
+      dnaExitGroup.position.set(0, 2.55, -16.5);
+      dnaExitGroup.visible = false;
+      const DNA_RUNGS = 30;
+      const dnaRungData = [];
+      const dnaStrandAMat = new THREE.MeshPhysicalMaterial({ color: 0x00ffc6, emissive: 0x064038, roughness: 0.18, metalness: 0.4, clearcoat: 0.9, transparent: true, opacity: 0.88 });
+      const dnaStrandBMat = new THREE.MeshPhysicalMaterial({ color: 0xf8c471, emissive: 0x5c3409, roughness: 0.18, metalness: 0.4, clearcoat: 0.9, transparent: true, opacity: 0.88 });
+      const dnaBaseMatA = new THREE.MeshBasicMaterial({ color: 0x90e0ef, transparent: true, opacity: 0.82 });
+      const dnaBaseMatB = new THREE.MeshBasicMaterial({ color: 0xb392f0, transparent: true, opacity: 0.82 });
+      const dnaNodeGeo = new THREE.SphereGeometry(0.14, 12, 10);
+      const dnaHalfBarGeo = new THREE.CylinderGeometry(0.036, 0.036, 1.05, 8);
+      dnaHalfBarGeo.rotateZ(Math.PI * 0.5);
+
+      for (let i = 0; i < DNA_RUNGS; i++) {
+        const zLocal = 8.0 - i * 0.78;
+        const baseAngle = i * 0.44;
+        const nodeA = new THREE.Mesh(dnaNodeGeo, dnaStrandAMat);
+        const nodeB = new THREE.Mesh(dnaNodeGeo, dnaStrandBMat);
+        const barA = new THREE.Mesh(dnaHalfBarGeo, dnaBaseMatA);
+        const barB = new THREE.Mesh(dnaHalfBarGeo, dnaBaseMatB);
+        dnaExitGroup.add(nodeA); dnaExitGroup.add(nodeB);
+        dnaExitGroup.add(barA); dnaExitGroup.add(barB);
+        dnaRungData.push({ nodeA, nodeB, barA, barB, zLocal, baseAngle, idx: i });
+      }
+      w4.add(dnaExitGroup);
+
       // WORLD 5: CIVILIZATION EVOLUTION, RED LOOP TRAP vs. KAZZ EXPRESSWAY
       const w5 = new THREE.Group();
       w5.visible = false;
@@ -6380,16 +6897,67 @@
       const skyGlassMat = new THREE.MeshPhysicalMaterial({
         color: 0x0c233c, emissive: 0x04101f, roughness: 0.12, metalness: 0.82, clearcoat: 1.0, transparent: true, opacity: 0.64
       });
-      [[3.8, -13.5, 0.85, 3.4], [5.1, -14.2, 0.95, 5.2], [6.4, -15.0, 1.1, 7.1], [4.6, -16.2, 0.8, 4.6], [7.7, -16.8, 1.15, 8.6]].forEach(([tx, tz, w, h]) => {
+      // V13.0 Plane 07 Hollywood Drone Skyline: 16 Semi-Transparent Architectural Towers + Window Grids
+      const cityTowers = [
+        [3.8, -13.5, 0.9, 3.6], [5.1, -14.2, 1.0, 5.4], [6.4, -15.0, 1.15, 7.2], [4.6, -16.2, 0.85, 4.8], [7.7, -16.8, 1.2, 8.8],
+        [-2.8, -14.8, 0.95, 3.2], [-1.2, -15.6, 1.1, 4.4], [0.8, -14.4, 0.9, 3.8], [2.2, -16.0, 1.05, 5.1],
+        [9.2, -18.2, 1.3, 9.4], [10.6, -20.0, 1.4, 10.6], [6.0, -19.2, 1.1, 6.4], [2.4, -12.6, 0.75, 2.6],
+        [-6.2, -14.5, 0.9, 2.8], [8.8, -14.2, 0.95, 4.9], [11.5, -16.5, 1.1, 7.6]
+      ];
+      cityTowers.forEach(([tx, tz, w, h], idx) => {
         const glassTower = new THREE.Mesh(new THREE.BoxGeometry(w * 0.97, h * 0.99, w * 0.97), skyGlassMat);
         glassTower.position.set(tx, 0.1 + h / 2, tz); w5.add(glassTower);
         const box = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w, h, w)), skyMat);
         box.position.set(tx, 0.1 + h / 2, tz); w5.add(box);
         const flPts = [];
-        for (let fy = 0.25; fy < h; fy += 0.48) flPts.push(tx - w * 0.48, 0.1 + fy, tz + w * 0.5, tx + w * 0.48, 0.1 + fy, tz + w * 0.5);
+        for (let fy = 0.25; fy < h; fy += 0.42) {
+          flPts.push(tx - w * 0.48, 0.1 + fy, tz + w * 0.5, tx + w * 0.48, 0.1 + fy, tz + w * 0.5);
+          flPts.push(tx + w * 0.5, 0.1 + fy, tz - w * 0.48, tx + w * 0.5, 0.1 + fy, tz + w * 0.48);
+        }
         const flGeo = new THREE.BufferGeometry(); flGeo.setAttribute('position', new THREE.Float32BufferAttribute(flPts, 3));
-        w5.add(new THREE.LineSegments(flGeo, new THREE.LineBasicMaterial({ color: 0xf8c471, transparent: true, opacity: 0.25 })));
+        w5.add(new THREE.LineSegments(flGeo, new THREE.LineBasicMaterial({ color: idx % 3 === 0 ? 0x90e0ef : 0xf8c471, transparent: true, opacity: 0.28 })));
       });
+
+      // V13.0 Human Pedestrians Walking Along Illuminated Plazas & Skywalks (For Grounded Scale)
+      const pedestrians = [];
+      const pedBodyGeo = new THREE.CylinderGeometry(0.032, 0.04, 0.18, 6);
+      const pedHeadGeo = new THREE.SphereGeometry(0.032, 8, 6);
+      const pedMat = new THREE.MeshBasicMaterial({ color: 0xe2f1ff, transparent: true, opacity: 0.88 });
+      const pedWalkways = [
+        { x0: -3.2, x1: 4.4, z: -11.6, y: 0.20 },
+        { x0: 1.5, x1: 7.2, z: -12.8, y: 0.20 },
+        { x0: -6.8, x1: -1.8, z: -10.8, y: 0.20 },
+        { x0: 2.2, x1: 6.2, z: -14.0, y: 1.45 } // elevated skybridge walkway
+      ];
+      for (let p = 0; p < 32; p++) {
+        const wk = pedWalkways[p % pedWalkways.length];
+        const pg = new THREE.Group();
+        const b = new THREE.Mesh(pedBodyGeo, pedMat); b.position.y = 0.09;
+        const hd = new THREE.Mesh(pedHeadGeo, pedMat); hd.position.y = 0.21;
+        pg.add(b); pg.add(hd);
+        const dir = p % 2 === 0 ? 1 : -1;
+        pg.position.set(wk.x0 + Math.random() * (wk.x1 - wk.x0), wk.y, wk.z + (Math.random() - 0.5) * 0.45);
+        w5.add(pg);
+        pedestrians.push({ group: pg, wk, dir, speed: 0.22 + Math.random() * 0.24, phase: p * 0.8 });
+      }
+
+      // V13.0 3D Vehicles with Headlights & Taillights Gliding Along Highway Lanes
+      const highwayVehicles = [];
+      const carBodyGeo = new THREE.BoxGeometry(0.18, 0.08, 0.34);
+      const carBodyMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, emissive: 0x0b1628, roughness: 0.25, metalness: 0.8 });
+      const hlGeo = new THREE.SphereGeometry(0.03, 6, 6);
+      const hlMat = new THREE.MeshBasicMaterial({ color: 0xfff3d6 });
+      const tlMat = new THREE.MeshBasicMaterial({ color: 0xfb7185 });
+      for (let v = 0; v < 26; v++) {
+        const cg = new THREE.Group();
+        cg.add(new THREE.Mesh(carBodyGeo, carBodyMat));
+        const hl = new THREE.Mesh(hlGeo, hlMat); hl.position.set(0, 0.01, 0.18);
+        const tl = new THREE.Mesh(hlGeo, tlMat); tl.position.set(0, 0.01, -0.18);
+        cg.add(hl); cg.add(tl);
+        w5.add(cg);
+        const crv = v % 5 === 0 ? offRamp1 : (v % 2 === 0 ? mainlineCurve : expressCurve2);
+        highwayVehicles.push({ group: cg, curve: crv, t: (v / 26) % 1, speed: 0.14 + (v % 4) * 0.045 });
+      }
 
       registerPin(6, -7.8, 2.2, -10.8, 'SAPIENS → CASTLES', '焚き火・集落から城塞都市へ', 'SAPIENS → CASTLES', 'Campfires to fortified towns');
       registerPin(6, -0.6, 2.15, -10.2, '赤の周回罠 (43%習慣 / 80%非熱意)', '年49時間渋滞損失・降りてすぐ戻るループ', 'THE LOOP TRAP (43% HABIT / 80% COASTING)', '49 hrs/yr lost · exiting just to re-enter');
@@ -7330,20 +7898,22 @@
         updateSequentialStageFocus(activePlaneIdx, subStageIdx, progress);
 
         if (activePlaneIdx === 0) {
-          // PLANE 01 (GATE): Monumental K-Shield Threshold Iris Opening & Portal Rings
-          // Penetrate deep through the obsidian threshold corridor into the opening K-Shield iris
-          const camZ = 12.2 - progress * 10.6;
-          const bankingX = Math.sin(progress * Math.PI) * 0.42;
-          camera.position.set(bankingX, 1.72 + Math.sin(progress * Math.PI) * 0.14, camZ);
-          camera.lookAt(curLookX * 1.35, 1.85 + curLookY * 0.75, -8.5);
-          const openT = THREE.MathUtils.smoothstep(progress, 0.18, 0.80);
+          // PLANE 01 (GATE): Sealed monumental K-Shield threshold -> dramatic late opening (0.66->0.96) & push-through
+          const openT = THREE.MathUtils.smoothstep(progress, 0.66, 0.96);
+          const approachZ = THREE.MathUtils.lerp(11.8, 5.4, THREE.MathUtils.smoothstep(progress, 0.0, 0.68));
+          const pushThroughZ = openT * 7.8;
+          const camZ = approachZ - pushThroughZ;
+          const bankingX = Math.sin(progress * Math.PI) * 0.36;
+          camera.position.set(bankingX, 1.78 + Math.sin(progress * Math.PI) * 0.12, camZ);
+          camera.lookAt(curLookX * 1.25, 1.92 + curLookY * 0.68, -8.5);
           gateForgeSparks.position.y = (t * 0.42) % 2.2;
-          gateLightShaft.material.opacity = 0.045 + openT * 0.085 + kickPulse * 0.03;
-          w0LeftWing.position.x = -openT * 5.0; w0LeftWing.rotation.y = openT * 0.62;
-          w0RightWing.position.x = openT * 5.0; w0RightWing.rotation.y = -openT * 0.62;
-          gateArchGroup.rotation.z = t * 0.14;
-          gateArchGroup.scale.setScalar(1.0 + openT * 0.16 + kickPulse * 0.03);
-          w0Flare.material.opacity = (1.0 - openT * 0.72) * (0.68 + 0.25 * Math.sin(t * 2.4));
+          const seamTension = THREE.MathUtils.smoothstep(progress, 0.42, 0.70);
+          gateLightShaft.material.opacity = 0.035 + seamTension * 0.04 + openT * 0.13;
+          w0LeftWing.position.x = -openT * 5.6; w0LeftWing.rotation.y = openT * 0.68;
+          w0RightWing.position.x = openT * 5.6; w0RightWing.rotation.y = -openT * 0.68;
+          gateArchGroup.rotation.z = t * (0.12 + openT * 0.22);
+          gateArchGroup.scale.setScalar(1.0 + seamTension * 0.05 + openT * 0.22);
+          w0Flare.material.opacity = (0.45 + seamTension * 0.48) * (1.0 - openT * 0.65);
 
         } else if (activePlaneIdx === 1) {
           // PLANE 02 (TESSERACT): True 4D Hypercube Stereographic Rotation (XW + YW + ZW planes)
@@ -7403,6 +7973,11 @@
           tessMandalaGroup.rotation.z = -t * 0.24;
           tessMandalaGroup.rotation.y = Math.sin(t * 0.35) * 0.45;
           tessCoreGroup.rotation.y = Math.sin(progress * Math.PI * 2) * 0.36;
+          tessGlyphGroup.rotation.y = t * 0.045;
+          tessTechGlyphs.forEach(g => {
+            g.mesh.position.y = g.baseY + Math.sin(t * 0.8 + g.phase) * 0.18;
+            g.mesh.rotation.z += dt * g.spin;
+          });
 
           // 3-Act Camera Choreography around the 4D Hypercube & Timeline Matrix
           const cAngle = THREE.MathUtils.lerp(-0.48, 0.52, progress);
@@ -7447,27 +8022,36 @@
           const toGalaxy = THREE.MathUtils.smoothstep(progress, 0.24, 0.44);
           const toUniverse = THREE.MathUtils.smoothstep(progress, 0.60, 0.80);
 
-          // 1) Planet Earth shrinks rapidly into the Orion Arm as we pull back to galactic scale
-          const earthScale = Math.max(0.015, THREE.MathUtils.lerp(1.08, 0.04, toGalaxy) * (1.0 - toUniverse * 0.7));
+          // 1) Planet Earth holds realistic scale in Act 1, then shrinks into a tiny pale blue speck as planets & galaxies emerge
+          const earthScale = Math.max(0.012, THREE.MathUtils.lerp(0.84, 0.024, toGalaxy) * (1.0 - toUniverse * 0.65));
           earthSystem.scale.setScalar(earthScale);
           earthSystem.position.set(THREE.MathUtils.lerp(0, 4.4, toGalaxy), THREE.MathUtils.lerp(0, 0.2, toGalaxy), THREE.MathUtils.lerp(0, 1.8, toGalaxy));
-          earthSystem.visible = toUniverse < 0.85;
+          earthSystem.visible = toUniverse < 0.88;
 
-          // 2) Milky Way blooms into view for Act 2, then recedes into one supercluster node in Act 3
+          // Neighboring solar planets appear as we pull out of LEO into the solar neighborhood
+          const solarFade = THREE.MathUtils.smoothstep(progress, 0.14, 0.32) * (1.0 - THREE.MathUtils.smoothstep(progress, 0.48, 0.64));
+          neighborPlanetsGroup.visible = solarFade > 0.01;
+          neighborPlanetsGroup.scale.setScalar(THREE.MathUtils.lerp(1.0, 0.16, toGalaxy));
+          neighborPlanetsGroup.rotation.y = t * 0.06;
+
+          // 2) Milky Way blooms into view for Act 2, then recedes into one supercluster node among many galaxies in Act 3
           const galAppear = THREE.MathUtils.smoothstep(progress, 0.22, 0.42);
-          const galScale = THREE.MathUtils.lerp(0.28, 1.05, galAppear) * THREE.MathUtils.lerp(1.0, 0.22, toUniverse);
+          const galScale = THREE.MathUtils.lerp(0.24, 1.05, galAppear) * THREE.MathUtils.lerp(1.0, 0.18, toUniverse);
           galaxySystem.scale.setScalar(galScale);
           galaxySystem.rotation.y = t * 0.075;
-          galAlphaU.value = galAppear * (1.0 - toUniverse * 0.32);
+          galAlphaU.value = galAppear * (1.0 - toUniverse * 0.30);
           galCoreGlow.material.opacity = galAlphaU.value * 0.72;
 
-          // 3) Ever-expanding Cosmic Web & 520 distant galaxies bloom & expand outward continuously in Act 3
-          const hubbleFlow = 0.78 + THREE.MathUtils.smoothstep(progress, 0.56, 1.0) * 0.78 + Math.sin(t * 0.4) * 0.02;
+          // 3) Ever-expanding Cosmic Web, 24 swirling spiral galaxies & 520 distant galaxies bloom continuously in Act 3
+          const hubbleFlow = 0.76 + THREE.MathUtils.smoothstep(progress, 0.54, 1.0) * 0.86 + Math.sin(t * 0.4) * 0.02;
           universeSystem.scale.setScalar(hubbleFlow);
           universeSystem.rotation.y = -t * 0.028;
           universeSystem.rotation.x = Math.sin(t * 0.12) * 0.08;
-          uniAlphaU.value = toUniverse * 0.96;
-          webLineMat.opacity = toUniverse * 0.34;
+          uniAlphaU.value = toUniverse * 0.98;
+          webLineMat.opacity = toUniverse * 0.30;
+          distantSpiralSprites.forEach((sp, idx) => {
+            sp.material.opacity = toUniverse * (0.58 + 0.22 * Math.sin(t * 0.9 + idx));
+          });
 
           // Keep Pin 0 tracking LEO Satellite 0 smoothly during Act 1
           earthSystem.updateMatrixWorld();
@@ -7549,7 +8133,25 @@
             spArr[s * 6 + 3] = sep * 1.1; spArr[s * 6 + 4] = bowY; spArr[s * 6 + 5] = bowZ;
           }
           spindleGeo.attributes.position.needsUpdate = true;
+          chromatidMeshes.forEach(cm => {
+            const pull = sep * 0.72;
+            cm.mesh.position.set(cm.side * pull, Math.cos(cm.ang) * (0.34 - div * 0.14), Math.sin(cm.ang) * (0.34 - div * 0.14));
+          });
           rbcList.forEach((m, idx) => { m.rotation.y += dt * (0.45 + idx * 0.15); m.rotation.x += dt * 0.22; });
+          flowingRbcList.forEach(fr => {
+            fr.mesh.position.x += dt * fr.speed * (0.8 + Math.abs(paceScale) * 0.4);
+            if (fr.mesh.position.x > 12) fr.mesh.position.x = -12;
+            fr.mesh.position.y = fr.baseY + Math.sin(t * 1.1 + fr.phase) * 0.22;
+            fr.mesh.rotation.x += dt * 0.65;
+            fr.mesh.rotation.z += dt * 0.48;
+          });
+          plateletList.forEach(pl => {
+            pl.mesh.position.x += dt * pl.vx;
+            if (pl.mesh.position.x > 9) pl.mesh.position.x = -9;
+            pl.mesh.position.y = pl.baseY + Math.cos(t * 1.6 + pl.phase) * 0.16;
+            pl.mesh.rotation.y += dt * 1.2;
+          });
+          plasmaMatter.rotation.y = t * 0.015;
           immuneGroup.rotation.y -= dt * 0.28;
 
         } else if (activePlaneIdx === 4) {
@@ -7576,6 +8178,23 @@
             s.sprite.scale.setScalar(0.22 + 0.16 * Math.sin(t * 8.0 + idx));
           });
 
+          // V13.0 Progressively illuminate dense inner brain networks as camera dives inward
+          const innerReveal = THREE.MathUtils.smoothstep(diveIn, 0.18, 0.85);
+          innerLaminarMats.forEach((m, idx) => { m.opacity = innerReveal * (0.14 - idx * 0.025); });
+          innerTractMat.opacity = innerReveal * 0.42;
+          innerSynMat.opacity = innerReveal * 0.92;
+          if (innerReveal > 0.01) {
+            const isArr = innerSynGeo.attributes.position.array;
+            const tmpV = new THREE.Vector3();
+            for (let i = 0; i < innerSynData.length; i++) {
+              const d = innerSynData[i];
+              d.t = (d.t + dt * d.speed * synBoost) % 1;
+              d.curve.getPointAt(d.t, tmpV);
+              isArr[i * 3] = tmpV.x; isArr[i * 3 + 1] = tmpV.y; isArr[i * 3 + 2] = tmpV.z;
+            }
+            innerSynGeo.attributes.position.needsUpdate = true;
+          }
+
           brainAssembly.updateMatrixWorld();
           brainLocalPins.forEach(bp => bp.pinRef.pos.copy(bp.local).applyMatrix4(brainAssembly.matrixWorld));
 
@@ -7590,60 +8209,105 @@
             { obj: cbdMol, pinIdx: 2, basePhase: Math.PI * 1.83, baseScale: 0.86 }     // Act 3 foreground: Open-Ring CBD
           ];
           const w4Pins = spatialPinsData.filter(p => p.planeIdx === 5);
+          const dnaOut = THREE.MathUtils.smoothstep(progress, 0.72, 1.0);
           items.forEach((it, idx) => {
             const a = it.basePhase - carouselAngle;
             const px = Math.cos(a) * radX;
-            const pz = centerZ + Math.sin(a) * radZ; // sin(a)=+1 is closest to camera (-7.55), sin(a)=-1 is deep (-13.25)
-            const depthNorm = (Math.sin(a) + 1) * 0.5; // 1 = front hero spotlight, 0 = background
-            const sc = it.baseScale * (0.62 + depthNorm * 0.56);
+            const pz = centerZ + Math.sin(a) * radZ;
+            const depthNorm = (Math.sin(a) + 1) * 0.5;
+            const sc = it.baseScale * (0.62 + depthNorm * 0.56) * (1.0 - dnaOut * 0.65);
             it.obj.position.set(px, 2.55 + depthNorm * 0.25 + Math.sin(t * 1.5 + idx) * 0.06, pz);
-            it.obj.scale.setScalar(sc);
-            it.obj.rotation.y = t * 0.45 + idx;
+            it.obj.scale.setScalar(Math.max(0.05, sc));
+            it.obj.rotation.y = t * 0.65 + idx;
+            it.obj.rotation.x = Math.sin(t * 0.48 + idx) * 0.34;
+            it.obj.rotation.z = Math.cos(t * 0.36 + idx) * 0.22;
             if (w4Pins[it.pinIdx]) {
               w4Pins[it.pinIdx].pos.set(px, 2.55 + depthNorm * 1.55, pz);
             }
           });
+          lipidBilayerGroup.rotation.y = Math.sin(t * 0.16) * 0.18;
+          lipidBilayerGroup.position.y = 1.45 - dnaOut * 2.5;
 
-          // Close-up pyran-bond skim leaning toward foreground hero molecule
+          // Movie-like CGI DNA-Helix Unraveling Scene-Out Transition (swoop down sides of unzipping helix!)
+          dnaExitGroup.visible = dnaOut > 0.01;
+          if (dnaExitGroup.visible) {
+            dnaRungData.forEach(r => {
+              // Rungs closest to the camera unzip and splay outward dramatically as we fly through!
+              const rungPhase = THREE.MathUtils.clamp((dnaOut * 1.65) - (r.idx / DNA_RUNGS) * 0.72, 0, 1);
+              const unzip = rungPhase * rungPhase;
+              const twist = r.baseAngle + t * 0.65 - unzip * 1.1;
+              const rad = 1.25 + unzip * 3.4;
+              const ax = Math.cos(twist) * rad, ay = Math.sin(twist) * rad;
+              const bx = -ax, by = -ay;
+              r.nodeA.position.set(ax, ay, r.zLocal);
+              r.nodeB.position.set(bx, by, r.zLocal);
+              r.barA.position.set(ax * 0.56, ay * 0.56, r.zLocal);
+              r.barA.rotation.z = twist;
+              r.barB.position.set(bx * 0.56, by * 0.56, r.zLocal);
+              r.barB.rotation.z = twist;
+            });
+          }
+
           const skim = Math.sin(progress * Math.PI * 3.0) * 0.5 + 0.5;
-          camera.position.set(Math.sin(t * 0.26) * 0.45, 2.42 + skim * 0.14, -2.35 - skim * 1.15);
-          camera.lookAt(curLookX * 1.15, 2.45 + curLookY * 0.65, -9.2);
+          if (dnaOut < 0.02) {
+            camera.position.set(Math.sin(t * 0.26) * 0.45, 2.42 + skim * 0.14, -2.35 - skim * 1.15);
+            camera.lookAt(curLookX * 1.15, 2.45 + curLookY * 0.65, -9.2);
+          } else {
+            // Swoop down the unraveling DNA corridor into Plane 07
+            camera.position.set(Math.sin(dnaOut * Math.PI * 1.5) * 0.85, 2.55, THREE.MathUtils.lerp(-3.2, -22.5, dnaOut));
+            camera.lookAt(curLookX * 0.9, 2.55 + curLookY * 0.5, -34.0);
+          }
           electronCloud.rotation.y = -t * 0.08;
 
         } else if (activePlaneIdx === 6) {
-          // Sequential Civilization Fly-Along:
-          // Act 1 (0.00-0.33): Low flight past Sapiens Campfire & Medieval Stone Citadel
-          // Act 2 (0.33-0.66): Sweep over Crimson Habit Loop Trap & Green Sovereign Off-Ramp
-          // Act 3 (0.66-1.00): Ascend along the Golden Expressway up past Glass Skyscrapers into Orbit
-          const narrowLift = window.innerWidth < 860 ? -1.45 : -0.25;
+          // V13.0 Hollywood Drone Flyout Choreography:
+          // Act 1 (0.00-0.32): Intimate street/pedestrian-scale sweep past citadel, glass towers & walking crowds
+          // Act 2 (0.32-0.64): Smooth banking drone orbit around the glowing skyline, traffic streams & off-ramp
+          // Act 3 (0.64-1.00): Dramatic Hollywood drone pull-up & wide outward flyout down the golden expressway
+          const narrowLift = window.innerWidth < 860 ? -1.25 : -0.20;
           let camX, camY, camZ, lookX5, lookY5, lookZ5;
-          if (progress < 0.34) {
-            const u = THREE.MathUtils.smoothstep(progress, 0.0, 0.34);
-            camX = THREE.MathUtils.lerp(-8.2, -3.6, u);
-            camY = THREE.MathUtils.lerp(1.65, 2.05, u);
-            camZ = THREE.MathUtils.lerp(-4.8, -5.4, u);
-            lookX5 = THREE.MathUtils.lerp(-8.0, -4.2, u);
-            lookY5 = THREE.MathUtils.lerp(0.85, 1.25, u);
-            lookZ5 = THREE.MathUtils.lerp(-10.8, -12.0, u);
-          } else if (progress < 0.68) {
-            const u = THREE.MathUtils.smoothstep(progress, 0.34, 0.68);
-            camX = THREE.MathUtils.lerp(-3.6, 1.8, u);
-            camY = THREE.MathUtils.lerp(2.05, 2.35, u);
-            camZ = THREE.MathUtils.lerp(-5.4, -4.2, u);
-            lookX5 = THREE.MathUtils.lerp(-4.2, 1.8, u);
-            lookY5 = THREE.MathUtils.lerp(1.25, 1.15, u);
-            lookZ5 = THREE.MathUtils.lerp(-12.0, -9.6, u);
+          if (progress < 0.32) {
+            const u = THREE.MathUtils.smoothstep(progress, 0.0, 0.32);
+            camX = THREE.MathUtils.lerp(-4.8, 0.6, u);
+            camY = THREE.MathUtils.lerp(1.15, 1.75, u);
+            camZ = THREE.MathUtils.lerp(-7.2, -6.2, u);
+            lookX5 = THREE.MathUtils.lerp(-1.2, 3.2, u);
+            lookY5 = THREE.MathUtils.lerp(0.85, 1.55, u);
+            lookZ5 = THREE.MathUtils.lerp(-12.2, -13.6, u);
+          } else if (progress < 0.64) {
+            const u = THREE.MathUtils.smoothstep(progress, 0.32, 0.64);
+            camX = THREE.MathUtils.lerp(0.6, 5.4, u);
+            camY = THREE.MathUtils.lerp(1.75, 3.4, u);
+            camZ = THREE.MathUtils.lerp(-6.2, -6.8, u);
+            lookX5 = THREE.MathUtils.lerp(3.2, 5.8, u);
+            lookY5 = THREE.MathUtils.lerp(1.55, 2.4, u);
+            lookZ5 = THREE.MathUtils.lerp(-13.6, -15.2, u);
           } else {
-            const u = THREE.MathUtils.smoothstep(progress, 0.68, 1.0);
-            camX = THREE.MathUtils.lerp(1.8, 5.2, u);
-            camY = THREE.MathUtils.lerp(1.65, 3.85, u);
-            camZ = THREE.MathUtils.lerp(-4.0, -9.2, u);
-            lookX5 = THREE.MathUtils.lerp(1.8, 6.8, u);
-            lookY5 = THREE.MathUtils.lerp(1.15, 4.85, u);
-            lookZ5 = THREE.MathUtils.lerp(-9.6, -16.2, u);
+            // Sweeping aerial Hollywood drone flyout pulling back & upward down the length of the expressway
+            const u = THREE.MathUtils.smoothstep(progress, 0.64, 1.0);
+            camX = THREE.MathUtils.lerp(5.4, -2.6, u);
+            camY = THREE.MathUtils.lerp(3.4, 8.8, u);
+            camZ = THREE.MathUtils.lerp(-6.8, 3.8, u);
+            lookX5 = THREE.MathUtils.lerp(5.8, 3.8, u);
+            lookY5 = THREE.MathUtils.lerp(2.4, 2.2, u);
+            lookZ5 = THREE.MathUtils.lerp(-15.2, -16.8, u);
           }
           camera.position.set(camX, camY, camZ);
           camera.lookAt(lookX5 + curLookX * 1.3, lookY5 + narrowLift * 0.45 + curLookY * 0.75, lookZ5);
+
+          pedestrians.forEach(p => {
+            p.group.position.x += dt * p.speed * p.dir;
+            if (p.group.position.x > p.wk.x1) p.dir = -1;
+            if (p.group.position.x < p.wk.x0) p.dir = 1;
+            p.group.position.y = p.wk.y + Math.abs(Math.sin(t * 6.5 + p.phase)) * 0.025;
+          });
+          const vehAhead = new THREE.Vector3();
+          highwayVehicles.forEach(v => {
+            v.t = (v.t + dt * v.speed * (0.75 + Math.abs(paceScale) * 0.45)) % 1;
+            v.curve.getPointAt(v.t, v.group.position);
+            v.curve.getPointAt((v.t + 0.015) % 1, vehAhead);
+            v.group.lookAt(vehAhead);
+          });
 
           trappedCars.forEach(car => {
             car.t = (car.t + dt * car.speed * (0.7 + Math.abs(paceScale) * 0.4)) % 1;
@@ -8622,20 +9286,113 @@
         });
       });
 
+      function syncBoardroomCopy() {
+        const isJa = lang === 'ja';
+        const setTxt = (id, jaVal, enVal) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = isJa ? jaVal : enVal;
+        };
+        setTxt('dealTopClassification', 'PRIVATE BOARDROOM // 投資家1名様専属ブリーフィング', 'PRIVATE BOARDROOM // RESERVED FOR ONE INVESTOR');
+        setTxt('dealStatusPill', '1対1 専属シットダウン', '1-ON-1 PRIVATE SHOWING');
+        setTxt('briefingTitle', 'プライベート・ボードルーム · 1対1 投資家ブリーフィング', 'Private Executive Boardroom · 1-on-1 Investor Showing');
+        setTxt('boardroomHostLabel', 'FROM KAZZ · 創業者からの直接案内', 'FROM KAZZ · PERSONAL SIT-DOWN');
+        setTxt('briefingSub',
+          'どうぞお掛けください。このボードルームは「投資家であるあなた1人」のために設計しました。私を支えるXP League Orange Countyの現場・オンラインスタッフ陣、2年以上毎日欠かさず現場で指揮を執り続けている実務プログラム、そして現在構築中のソフトウェア・ハードウェア・プロセス・知識基盤・データベースの現実的な実社会応用を静かに共有します。',
+          'Pull up a chair. This boardroom was built for one person: you. No hype deck, no crowded demo day. Just a transparent sit-down covering the XP League Orange County local and online team behind me, the live daily operational program I have led every day for over 2 years, and the practical software, hardware, processes, knowledge bases, and databases we are building right now.'
+        );
+
+        setTxt('dealTab0', '01 · 全体像', '01 · THE SIT-DOWN');
+        setTxt('dealTab1', '02 · チームと毎日稼働', '02 · TEAM & DAILY OPS');
+        setTxt('dealTab2', '03 · 実社会応用', '03 · REAL-WORLD APPS');
+        setTxt('dealTab3', '04 · 資本規律', '04 · CAPITAL GATES');
+        setTxt('dealTab4', '05 · 個別面談', '05 · PRIVATE BRIEFING');
+
+        setTxt('brKpi1Lbl', 'DAILY OPERATIONAL TRACK RECORD // 毎日稼働実績', 'DAILY OPERATIONAL TRACK RECORD');
+        setTxt('brKpi1Val', '2年以上・毎日現場稼働のライブ運営プログラムを継続指揮', '2+ Years Live Daily Leadership · Present & Engaged Every Day');
+        setTxt('brKpi2Lbl', 'STAFF TEAM BEHIND THE FOUNDER // 実行チーム体制', 'STAFF TEAM BEHIND THE FOUNDER');
+        setTxt('brKpi2Val', 'XP League Orange County スタッフ＆コーチ陣（現地＆オンライン）', 'XP League Orange County Staff & Coaches (Local & Online)');
+        setTxt('brKpi3Lbl', 'ACTIVE TECHNICAL HARNESSES // 稼働中ハーネス', 'ACTIVE TECHNICAL HARNESSES');
+        setTxt('brKpi3Val', 'Cockpit · SCCH · KVM · CV Guard', 'Cockpit · SCCH · KVM · CV Guard');
+        setTxt('brKpi4Lbl', 'MANAGEMENT OPS REVENUE // 運用実績と資本規律', 'MANAGEMENT OPS REVENUE TO-DATE');
+        setTxt('brKpi4Val', '$350K+（クライアント収益） · 3ヶ月 / 6ヶ月 / 1年ゲート', '$350K+ (Client Revenue) · 3M / 6M / 1Y Capital Discipline');
+
+        setTxt('dealThesisCard',
+          '多くのピッチは実体のないスライドへの信頼を求めます。ここであなたが向き合っているのは、現地・オンラインのスタッフ陣と共に毎日稼働する現場プログラムを2年以上継続運用し、確かな顧客収益を生み出しながら、その実務規律をソフトウェア・ハードウェア・プロセス・知識基盤へと昇華させている実務家です。',
+          'Most pitches ask you to trust a solo slide deck. Here, you are sitting across from an operator who runs a live, daily program with real local and online staff, real clients, and real revenue, while engineering the software, hardware, processes, and databases that turn hard-won operational discipline into scalable infrastructure.'
+        );
+
+        setTxt('brTeam1Tag', 'THE TEAM BEHIND ME // 現場とオンラインの実行体制', 'THE TEAM BEHIND ME // REAL HUMAN EXECUTION');
+        setTxt('brTeam1Title', 'XP League Orange County スタッフ＆コーチ陣（現地・オンライン）', 'XP League Orange County Staff & Coaches (Local & Online)');
+        setTxt('brTeam1Body',
+          '私は1人で空論を描いているのではありません。背後にはXP League Orange Countyの現地スタッフおよびオンライン・コーチ陣という実働チームが控えています。毎週の育成指導、大会運営、選手管理、保護者・顧客対応を現場で回しており、私たちが開発するツールやプロセスを即座に実戦検証できる生きた環境がすでに存在します。',
+          'I am not building in isolation. Behind me is a dedicated team of XP League Orange County staff and coaches operating both locally on-site and online. They execute structured coaching, tournament operations, player development, and live client communication every week, giving our software, processes, and databases an immediate real-world proving ground.'
+        );
+        setTxt('brTeam2Tag', 'LIVE DAILY PROGRAM // 2年以上の毎日現場コミットメント', 'LIVE DAILY PROGRAM // 2+ YEARS CONTINUOUS PRESENCE');
+        setTxt('brTeam2Title', '毎日欠かさず現場に立ち続ける責任と継続力', 'Present, Accountable & Engaged Every Single Day');
+        setTxt('brTeam2Body',
+          '私たちが動かしているのは、創業者自身が毎日現場に立ち、判断し、関わり続けることを求められるライブ運営プログラムです。この重責を2年以上にわたり安定して維持してきた実績は、現場の負荷が高まっても逃げず、スタッフと顧客のために仕組みでボトルネックを解消し続ける実行力の証明です。',
+          'This is a live, daily operational program that requires me to be present, responsive, and actively engaged every single day. Holding this role up consistently for over 2 years proves operational durability: I show up when things get heavy, deliver for staff and clients, and engineer systems that remove friction from the inside out.'
+        );
+        setTxt('brProof1', '毎日ライブ運営', 'DAILY LIVE OPS');
+        setTxt('brProof2', '優勝 / TOP10実績', '1ST / TOP-10 FINISHES');
+        setTxt('brProof3', '大会獲得賞金総額', 'TOURNAMENT EARNINGS');
+        setTxt('brProof4', 'クライアント運用収益', 'CLIENT OPS REVENUE');
+
+        setTxt('brApp1Tag', '01 // ソフトウェア実装', '01 // SOFTWARE SYSTEMS');
+        setTxt('brApp1Title', '自律検証ハーネス＆現場運用ソフトウェア', 'Deterministic AI & Ops Harnesses');
+        setTxt('brApp1Desc',
+          'Cockpit・SCCH・KVM隔離環境・CV Guardにより、指導レビュー、シフト・日程調整、自動回帰テスト、AIコード検証を決定論的に実行。eスポーツ施設、中小サービス事業者、開発チームへ即座に導入可能です。',
+          'Cockpit, SCCH, KVM sandboxes, and CV Guard automate session scheduling, coaching review, QA testing, and multi-agent code shipping with zero blind drift. Immediately deployable across academies, SMB service operators, and engineering teams.'
+        );
+        setTxt('brApp1Foot', '社内実務で稼働中 · 法人パイロット対応可', 'LIVE IN INTERNAL OPS · READY FOR CLIENT PILOTS');
+
+        setTxt('brApp2Tag', '02 // ハードウェア実装 (FPGA · PCB · SILICON)', '02 // HARDWARE (FPGA · PCB · SILICON)');
+        setTxt('brApp2Title', 'エッジ計測・署名付き制御ハードウェア', 'Edge Telemetry & Signed Control Units');
+        setTxt('brApp2Desc',
+          '低遅延キャプチャ端末、署名検証付きファームウェア、小ロット専用PCBをまずOrange Countyの実拠点ステーションで実戦検証し、実需が証明された設計のみを商用トレーニング施設や産業エッジへ展開します。',
+          'Low-latency local capture nodes, signed inline firmware, and small-batch custom PCBs tested first inside live Orange County venue stations before scaling to commercial training labs and industrial edge environments.'
+        );
+        setTxt('brApp2Foot', 'ソフトウェア実需検証後に量産 · 在庫リスクゼロ', 'SOFTWARE-VALIDATED DEMAND FIRST · ZERO BLIND INVENTORY');
+
+        setTxt('brApp3Tag', '03 // 運用プロセス実装', '03 // OPERATIONAL PROCESSES');
+        setTxt('brApp3Title', '再現可能な日次ランブックと品質ゲート', 'Repeatable Daily Runbooks & QA Gates');
+        setTxt('brApp3Desc',
+          '現地・オンラインコーチのオンボーディング手順、ブラインド検証、障害の自動テスト化、30/60/90日採算ゲートを標準化。創業者の暗黙知を、訓練された現場リーダー誰もが再現できる運用マニュアルへ変換しています。',
+          'Standardized local/online coach onboarding, blind-cohort verification, incident-to-test conversion, and 30/60/90-day unit-margin gates that turn founder intuition into a repeatable operating manual any trained lead can execute.'
+        );
+        setTxt('brApp3Foot', '2年以上の毎日稼働で磨き上げた実務手順', 'BATTLE-TESTED OVER 2+ YEARS OF DAILY OPERATIONS');
+
+        setTxt('brApp4Tag', '04 // ナレッジベース実装', '04 // KNOWLEDGE BASES');
+        setTxt('brApp4Title', '構造化プレイブックと組織記憶グラフ', 'Institutional Memory & Playbook Graphs');
+        setTxt('brApp4Desc',
+          '指導カリキュラム、現場トラブルシューティング手順、ハードウェア仕様、顧客対応SOPをバージョン管理された知識基盤に統合。新規の現地・オンラインスタッフが数ヶ月ではなく数日で戦力化できます。',
+          'Structured, versioned knowledge bases capturing coaching curricula, live troubleshooting trees, hardware specs, and client-ops SOPs so new local or online staff ramp in days instead of months without tribal knowledge loss.'
+        );
+        setTxt('brApp4Foot', '人間スタッフとAIエージェント双方の共通基盤', 'FEEDS BOTH HUMAN TEAMS & GROUNDED AI AGENTS');
+
+        setTxt('brApp5Tag', '05 // データベース＆テレメトリ台帳', '05 // DATABASES & TELEMETRY LEDGERS');
+        setTxt('brApp5Title', '客観計測と主観評価を分離した構造化データベース', 'Attribution-Separated Performance & Operational Databases');
+        setTxt('brApp5Desc',
+          'センサー・試合テレメトリなどの客観データと、コーチの主観評価メモをスキーマレベルで厳密分離。保護者向け成長レポート、監査可能な顧客ROIダッシュボード、高精度な独自AI評価データセットの源泉となります。',
+          'Clean relational and graph databases that strictly separate objective sensor/match telemetry from subjective human coaching notes. Powers verifiable progression reports for clients, auditable ROI dashboards, and high-signal proprietary datasets for AI evaluation.'
+        );
+        setTxt('brApp5Foot', '現場の一次データから生まれる独自のデータ障壁', 'PROPRIETARY DATA MOAT · REAL-WORLD GROUND TRUTH');
+
+        setTxt('dealH3mSub', '検証と商用実績の確立', 'Verification & Commercial Proof');
+        setTxt('dealH6mSub', '工場拡張と有償パイロット', 'Factory Scale & Pilot Contracts');
+        setTxt('dealH1ySub', '複数産業への本格展開', 'Multi-Vertical Institutional Expansion');
+        setTxt('dealLanePrompt', '個別シットダウンの議題を選択 // SELECT YOUR 1-ON-1 AGENDA', 'SELECT YOUR 1-ON-1 SIT-DOWN AGENDA');
+        setTxt('brLane1', '01 · シード／リード出資の個別対話', '01 · SEED / LEAD CAPITAL SIT-DOWN');
+        setTxt('brLane2', '02 · 現場運用＆XPLOCチーム体制のご紹介', '02 · LIVE OPS & XPLOC TEAM WALKTHROUGH');
+        setTxt('brLane3', '03 · ソフトウェア・ハード・DB技術監査', '03 · SOFTWARE, HARDWARE & DATA ROOM AUDIT');
+        setTxt('brLane4', '04 · 戦略提携およびNDA資料開示', '04 · STRATEGIC PARTNERSHIP & NDA');
+        setTxt('dealFooterLeft', 'PRIVATE 1-ON-1 BOARDROOM · KAZZ // HEROIN.DIGITAL', 'PRIVATE 1-ON-1 BOARDROOM · KAZZ // HEROIN.DIGITAL');
+        setTxt('dealFooterRight', '現場視察・個別NDAデータルームは随時開示可能', 'LIVE OPS WALKTHROUGH & NDA DATA ROOM AVAILABLE ON REQUEST');
+      }
+
       function openBriefing() {
         briefingOpen = true;
-        document.getElementById('briefingTitle').textContent = lang === 'ja'
-          ? 'エグゼクティブ面談・投資ブリーフィング'
-          : 'Executive Briefing & Private Deal Room';
-        document.getElementById('briefingSub').textContent = lang === 'ja'
-          ? '単一アプリの資金調達ではなく、稼働中のAIシステム・ソフトウェア工場・ハードウェア(FPGA/PCB/Silicon)・独自開発技術へ展開する母体への参画案内です。3ヶ月・6ヶ月・1年の資本マイルストーンと実績収益データを個別開示します。'
-          : 'Private institutional briefing for seed and strategic partners backing Kazz’s sovereign build engine. Inspect active harnesses, 3-month / 6-month / 1-year capital gates, vertical span, and verified operational revenue.';
-        const thesisEl = document.getElementById('dealThesisCard');
-        if (thesisEl) {
-          thesisEl.textContent = lang === 'ja'
-            ? '多くのスタートアップは半年で陳腐化する単機能に社運を賭ける。Kazzが築いているのは、その下層にある検証・隔離・ハードウェア融合型の構築母体だ。1つの出荷が次の産業立ち上げコストを恒久的に圧縮する。'
-            : 'Most ventures bet everything on a single feature that commoditizes in six months. Kazz builds the compounding verification, isolation, and hardware-software factory underneath: every shipped system permanently upgrades the shared harnesses for the next vertical.';
-        }
+        syncBoardroomCopy();
         renderDealHorizon(activeDealHorizon);
         syncDealMailLinks();
         briefingBackdrop.classList.add('open');
