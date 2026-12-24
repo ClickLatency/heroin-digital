@@ -4589,6 +4589,278 @@
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
       }
     }
+
+    /* === v16.0 COSMOS AI FORMULA HUD, PARTNER VECTOR LOGOS & INVESTOR PROJECT SNAPSHOTS === */
+    .dealroom-nav {
+      grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    }
+    @media (max-width: 960px) {
+      .dealroom-nav { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+    }
+    @media (max-width: 640px) {
+      .dealroom-nav { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    }
+
+    .cosmos-formula-hud {
+      position: fixed;
+      top: clamp(168px, 20.5vh, 214px);
+      left: clamp(138px, 10.8vw, 178px);
+      width: min(440px, calc(100vw - 490px));
+      z-index: 12;
+      pointer-events: none;
+      padding: 10px 13px;
+      border-radius: 13px;
+      background: linear-gradient(155deg, rgba(5, 12, 26, 0.84), rgba(3, 7, 16, 0.92));
+      border: 1px solid rgba(94, 252, 232, 0.34);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.62), 0 0 22px rgba(0, 255, 198, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 0.36s ease, transform 0.36s ease;
+    }
+    .cosmos-formula-hud.visible {
+      opacity: 0.96;
+      transform: translateY(0);
+    }
+    .cf-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.8px;
+      letter-spacing: 0.14em;
+      color: #5EFCE8;
+    }
+    .cf-status-pill {
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      background: rgba(248, 196, 113, 0.14);
+      border: 1px solid rgba(248, 196, 113, 0.42);
+      color: #F8C471;
+      font-size: 8px;
+    }
+    .cf-eq-line {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: #FFFBEB;
+      margin-top: 5px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 2px solid #F8C471;
+      overflow-x: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .cf-fact-line {
+      font-size: 11.2px;
+      line-height: 1.46;
+      color: rgba(226, 232, 240, 0.92);
+      margin-top: 5px;
+    }
+    @media (max-width: 1180px) {
+      .cosmos-formula-hud {
+        left: 56px;
+        top: calc(150px + env(safe-area-inset-top, 0px));
+        width: min(390px, calc(100vw - 275px));
+      }
+    }
+    @media (max-width: 680px) {
+      .cosmos-formula-hud {
+        left: 12px;
+        right: 12px;
+        width: auto;
+        top: calc(134px + env(safe-area-inset-top, 0px));
+        padding: 7px 10px;
+      }
+      .cf-eq-line { font-size: 9.5px; padding: 3px 6px; }
+      .cf-fact-line {
+        font-size: 10px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+    }
+
+    /* Guided Spotlight Dual Action Stack (3D Artifact + Deep Investor Project Snapshot) */
+    .spot-actions-col {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .spot-snap-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.8px;
+      letter-spacing: 0.1em;
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(248, 196, 113, 0.45);
+      background: linear-gradient(145deg, rgba(248, 196, 113, 0.16), rgba(244, 162, 97, 0.06));
+      color: #FDE68A;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .spot-snap-btn:hover {
+      border-color: #F8C471;
+      background: rgba(248, 196, 113, 0.28);
+      transform: translateY(-1px);
+    }
+    @media (max-width: 680px) {
+      .spot-actions-col { flex-direction: column; gap: 4px; }
+      .spot-snap-btn { font-size: 7.8px; padding: 5px 7px; }
+    }
+
+    /* Worked-With Brand Vector Logo Bar */
+    .worked-with-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.032), rgba(248, 196, 113, 0.04));
+      border: 1px solid rgba(232, 196, 138, 0.24);
+    }
+    .worked-logos-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 9px;
+    }
+    @media (max-width: 960px) {
+      .worked-logos-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .worked-logos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .brand-logo-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 9px 7px;
+      border-radius: 10px;
+      background: rgba(4, 8, 16, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      text-align: center;
+      transition: border-color 0.22s ease, transform 0.22s ease, background 0.22s ease;
+    }
+    .brand-logo-card:hover {
+      border-color: rgba(248, 196, 113, 0.48);
+      background: rgba(14, 22, 38, 0.88);
+      transform: translateY(-1px);
+    }
+    .brand-logo-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      color: #F8FAFC;
+      line-height: 1.2;
+    }
+    .brand-logo-sub {
+      font-size: 7.8px;
+      color: rgba(148, 163, 184, 0.88);
+      line-height: 1.15;
+    }
+
+    /* Investor Project Snapshots Explorer (Tab 07) */
+    .snap-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .snap-filter-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.03);
+      color: rgba(226, 232, 240, 0.76);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .snap-filter-btn.active {
+      border-color: rgba(94, 252, 232, 0.58);
+      background: rgba(0, 255, 198, 0.13);
+      color: #7EFFDF;
+    }
+    .snap-layout {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .snap-layout { grid-template-columns: 1fr; }
+    }
+    .snap-index-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 370px;
+      overflow-y: auto;
+      padding-right: 3px;
+    }
+    .snap-index-item {
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.025);
+      color: rgba(226, 232, 240, 0.82);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .snap-index-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #FFFFFF;
+    }
+    .snap-index-item.active {
+      border-color: rgba(248, 196, 113, 0.58);
+      background: linear-gradient(135deg, rgba(248, 196, 113, 0.16), rgba(0, 255, 198, 0.06));
+      color: #FFFBEB;
+    }
+    .snap-detail-card {
+      padding: 14px 16px;
+      border-radius: 13px;
+      background: rgba(4, 9, 18, 0.78);
+      border: 1px solid rgba(248, 196, 113, 0.30);
+    }
+    .snap-pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 11px;
+    }
+    @media (max-width: 820px) {
+      .snap-pillars-grid { grid-template-columns: 1fr; }
+    }
+    .snap-pillar-box {
+      padding: 10px 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .snap-arch-bar {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: rgba(0, 255, 198, 0.05);
+      border: 1px dashed rgba(94, 252, 232, 0.35);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.8px;
+      line-height: 1.55;
+      color: #A7F3D0;
+    }
+
   </style>
 </head>
 <body>
@@ -4601,6 +4873,14 @@
   <canvas id="matrixMeteorCanvas" aria-hidden="true"></canvas>
   <div id="lexiconStream" aria-hidden="true"></div>
   <div id="opticalScaleHud" class="optical-scale-hud" aria-hidden="true">SCALE // 10⁴ KM</div>
+  <aside id="cosmosFormulaHud" class="cosmos-formula-hud" aria-live="polite">
+    <div class="cf-top-row">
+      <span id="cfStageLabel">AI ASTROPHYSICS SOLVER // 01 · PLANET EARTH</span>
+      <span id="cfIterBadge" class="cf-status-pill">CONVERGED · 10⁻¹²</span>
+    </div>
+    <div id="cfEquation" class="cf-eq-line">v_orb = sqrt(G*M_E / r) * [1 + (3/4)*J2*(R_E/r)^2*(3*cos^2(i)-1)]</div>
+    <div id="cfDiscovery" class="cf-fact-line">AI solver locks LEO velocity at 7.66 km/s (92.6 min orbit) and uses Earth's 21.4 km equatorial J2 bulge to precess sun-synchronous relays 0.9856 deg/day.</div>
+  </aside>
 
   <!-- Techy Aerospace Azimuth & Coordinate Tape -->
   <div class="azimuth-tape" aria-hidden="true">
@@ -4843,9 +5123,11 @@
         <button type="button" class="about-tab active" data-shot="values" id="tabValues">01 · CORE VALUES</button>
         <button type="button" class="about-tab" data-shot="personality" id="tabPersonality">02 · PERSONALITY</button>
         <button type="button" class="about-tab" data-shot="blindspots" id="tabBlindspots">03 · BLIND SPOTS</button>
+        <button type="button" class="about-tab" data-shot="pedigree" id="tabPedigree">04 · TRACK RECORD &amp; LOGOS</button>
       </div>
       <p id="aboutSectionLead" class="text-xs leading-[1.6]" style="color: rgba(190, 255, 240, 0.86); margin-bottom: 10px;"></p>
       <div id="aboutDynamicGrid" class="about-grid-cards"></div>
+      <div id="aboutWorkedWithMount"></div>
       <div id="aboutExecCallout" class="about-exec-callout"></div>
     </div>
   </div>
@@ -4972,6 +5254,7 @@
         <button type="button" class="dealroom-tab" data-deal-tab="paths" id="dealTab3">04 · FOUNDER PATHS</button>
         <button type="button" class="dealroom-tab" data-deal-tab="milestones" id="dealTab4">05 · ROADMAP</button>
         <button type="button" class="dealroom-tab" data-deal-tab="access" id="dealTab5">06 · SIT-DOWN</button>
+        <button type="button" class="dealroom-tab" data-deal-tab="snapshots" id="dealTab6">07 · SNAPSHOTS</button>
       </div>
 
       <!-- Panel 01: The Actual Ask, Transparent Terms & Interactive Equity Calculator -->
@@ -5086,6 +5369,82 @@
           </div>
           <button type="button" id="openArenaFromBoardroom" class="arena-btn">OPEN ARENA / PLAY ♦</button>
         </div>
+
+        <div class="worked-with-box">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="mono text-[9px] tracking-[0.16em]" style="color: #F8C471;">PREVIOUSLY WORKED WITH // BRAND, LEAGUE &amp; PLATFORM PEDIGREE (SLOW COOKING SINCE 2020)</span>
+            <span class="mono text-[8.5px]" style="color: #7EFFDF;">1,000,000+ DISCORD MEMBERS · 1,000,000,000+ CLICKS · B2B / B2C / NON-PROFIT</span>
+          </div>
+          <div class="worked-logos-grid">
+            <!-- 1. Red Bull Gaming -->
+            <div class="brand-logo-card" title="Red Bull Gaming">
+              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">
+                <circle cx="68" cy="28" r="14" fill="#FACC15" fill-opacity="0.92"/>
+                <path d="M20 35C28 24 41 21 56 26L63 29L53 34C41 34 29 37 20 35Z" fill="#EF4444"/>
+                <path d="M55 24L64 19L60 27Z" fill="#FCA5A5"/>
+                <path d="M116 35C108 24 95 21 80 26L73 29L83 34C95 34 107 37 116 35Z" fill="#EF4444"/>
+                <path d="M81 24L72 19L76 27Z" fill="#FCA5A5"/>
+              </svg>
+              <div class="brand-logo-name">RED BULL GAMING</div>
+              <div class="brand-logo-sub">Esports &amp; Events</div>
+            </div>
+            <!-- 2. Norton Gaming -->
+            <div class="brand-logo-card" title="Norton Gaming">
+              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">
+                <circle cx="68" cy="28" r="17" stroke="#FBBF24" stroke-width="4.2" fill="rgba(251,191,36,0.10)"/>
+                <path d="M58 28.5L65.5 36L81 19.5" stroke="#FDE047" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div class="brand-logo-name">NORTON GAMING</div>
+              <div class="brand-logo-sub">Cyber &amp; Gaming</div>
+            </div>
+            <!-- 3. RESPAWN -->
+            <div class="brand-logo-card" title="RESPAWN">
+              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">
+                <polygon points="68,7 92,20 84,47 52,47 44,20" fill="rgba(239,68,68,0.15)" stroke="#F87171" stroke-width="2.6"/>
+                <path d="M57 39V17H72C77 17 80 20 80 24.5C80 28.5 77 31 72.5 31.5L81 39H73.5L66 32H63V39H57Z" fill="#F8FAFC"/>
+              </svg>
+              <div class="brand-logo-name">RESPAWN</div>
+              <div class="brand-logo-sub">Performance Gear</div>
+            </div>
+            <!-- 4. USA Games Orlando 2022 -->
+            <div class="brand-logo-card" title="2022 Special Olympics USA Games Orlando">
+              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">
+                <path d="M46 39C54 25 65 18 90 15" stroke="#38BDF8" stroke-width="3.6" stroke-linecap="round"/>
+                <path d="M50 44C61 32 73 27 94 25" stroke="#F43F5E" stroke-width="3.6" stroke-linecap="round"/>
+                <polygon points="68,9 71,17 80,17 73,22 75.5,30 68,25 60.5,30 63,22 56,17 65,17" fill="#F8C471"/>
+              </svg>
+              <div class="brand-logo-name">USA GAMES 2022</div>
+              <div class="brand-logo-sub">Orlando National Stage</div>
+            </div>
+            <!-- 5. Npay (Korea) -->
+            <div class="brand-logo-card" title="Npay (Naver Pay Korea)">
+              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">
+                <rect x="34" y="10" width="68" height="36" rx="9" fill="rgba(3,199,90,0.18)" stroke="#03C75A" stroke-width="2.6"/>
+                <path d="M47 37V19H53.5L62.5 30.5V19H68.5V37H62L53 25.5V37H47Z" fill="#03C75A"/>
+                <text x="74" y="33" fill="#E2E8F0" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="13">pay</text>
+              </svg>
+              <div class="brand-logo-name">NPAY (KOREA)</div>
+              <div class="brand-logo-sub">Cross-Border Fintech</div>
+            </div>
+            <!-- 6. COPE (Coalition of Parents in Esports) -->
+            <div class="brand-logo-card" title="COPE - Coalition of Parents in Esports">
+              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">
+                <path d="M68 9L88 17V29C88 40 79.5 47.5 68 51C56.5 47.5 48 40 48 29V17L68 9Z" fill="rgba(167,139,250,0.16)" stroke="#C4B5FD" stroke-width="2.6"/>
+                <path d="M68 38C68 38 57 31.5 57 24.5C57 21.2 59.6 19 62.6 19C65 19 66.9 20.4 68 22.2C69.1 20.4 71 19 73.4 19C76.4 19 79 21.2 79 24.5C79 31.5 68 38 68 38Z" fill="#5EFCE8"/>
+              </svg>
+              <div class="brand-logo-name">COPE</div>
+              <div class="brand-logo-sub">Parents in Esports</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pitch-sim-box" style="margin-top: 10px; border-color: rgba(94, 252, 232, 0.34); background: rgba(0, 255, 198, 0.05); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+          <div>
+            <div class="mono text-[9px] tracking-[0.16em]" style="color: #7EFFDF;">INVESTOR TECHNICAL DUE DILIGENCE // 12 LIVE PROJECT SNAPSHOTS (2020-2026)</div>
+            <div class="text-[12px] mt-1" style="color: #F1F5F9;">Inspect exact architecture, setup, pipelines &amp; operational processes across AI Coach, Nationwide U18 League Automation, Cockpit/SCCH, CV-to-Hardware, 3D Fortnite Replay Parser, and Platform Security Research.</div>
+          </div>
+          <button type="button" id="openSnapshotsFromOverview" class="spot-snap-btn" style="padding: 8px 13px; font-size: 9.5px;">INSPECT PROJECT SNAPSHOTS ↗</button>
+        </div>
         <div id="dealThesisCard" class="dealroom-thesis-card">
           Good-faith note: This is an internal friends-and-family round built on personal conviction in the vision, the daily discipline, and the builder, not a guaranteed financial product. All equity allocations, ring-fenced debt-clearance receipts, and Round 2 revenue benchmarks are documented transparently in writing before any funds move.
         </div>
@@ -5111,22 +5470,97 @@
         </div>
         <div class="boardroom-proof-strip">
           <div class="boardroom-proof-stat">
-            <span class="boardroom-proof-num">2+ Yrs</span>
-            <span class="boardroom-proof-lbl" id="brProof1">DAILY LIVE OPS</span>
+            <span class="boardroom-proof-num">5+ Yrs</span>
+            <span class="boardroom-proof-lbl" id="brProof1">DAILY OPS (SINCE 2020)</span>
           </div>
           <div class="boardroom-proof-stat">
-            <span class="boardroom-proof-num">68 / 419</span>
-            <span class="boardroom-proof-lbl" id="brProof2">1ST / TOP-10 FINISHES</span>
+            <span class="boardroom-proof-num">1M+ / 1B+</span>
+            <span class="boardroom-proof-lbl" id="brProof2">MEMBERS / CLICKS ACCRUED</span>
           </div>
           <div class="boardroom-proof-stat">
-            <span class="boardroom-proof-num">$198.5K+</span>
-            <span class="boardroom-proof-lbl" id="brProof3">TOURNAMENT EARNINGS</span>
+            <span class="boardroom-proof-num">68 / $198.5K+</span>
+            <span class="boardroom-proof-lbl" id="brProof3">1ST WINS / PRIZE EARNED</span>
           </div>
           <div class="boardroom-proof-stat">
             <span class="boardroom-proof-num">$350K+</span>
-            <span class="boardroom-proof-lbl" id="brProof4">CLIENT OPS REVENUE</span>
+            <span class="boardroom-proof-lbl" id="brProof4">B2B · B2C · NON-PROFIT OPS</span>
           </div>
         </div>
+        <div class="pitch-sim-box" style="margin-top: 10px; border-color: rgba(232,196,138,0.28);">
+          <div class="mono text-[9px] tracking-[0.15em]" style="color: #F8C471;">TIER 2 ESPORTS ORG FOUNDER (EST. 2021) → XP LEAGUE ORANGE COUNTY</div>
+          <p class="text-[11.8px] leading-[1.58] mt-1" style="color: rgba(241,245,249,0.88);">
+            Founded as an independent Tier 2 competitive gaming organization in 2021 and now operating under <strong>XP League Orange County: The Last Original Founding Organization in National U18 Esports</strong>. Backed by 5+ years of daily operational business across Competitive Gaming, Professional Talent Management (Social Media + Marketing), and P2P Coaching &amp; Mentorship Staff (Business, Competitive Gaming, and Software Engineering).
+          </p>
+        </div>
+
+        <div class="worked-with-box">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="mono text-[9px] tracking-[0.16em]" style="color: #F8C471;">PREVIOUSLY WORKED WITH // BRAND, LEAGUE &amp; PLATFORM PEDIGREE (SLOW COOKING SINCE 2020)</span>
+            <span class="mono text-[8.5px]" style="color: #7EFFDF;">1,000,000+ DISCORD MEMBERS · 1,000,000,000+ CLICKS · B2B / B2C / NON-PROFIT</span>
+          </div>
+          <div class="worked-logos-grid">
+            <!-- 1. Red Bull Gaming -->
+            <div class="brand-logo-card" title="Red Bull Gaming">
+              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">
+                <circle cx="68" cy="28" r="14" fill="#FACC15" fill-opacity="0.92"/>
+                <path d="M20 35C28 24 41 21 56 26L63 29L53 34C41 34 29 37 20 35Z" fill="#EF4444"/>
+                <path d="M55 24L64 19L60 27Z" fill="#FCA5A5"/>
+                <path d="M116 35C108 24 95 21 80 26L73 29L83 34C95 34 107 37 116 35Z" fill="#EF4444"/>
+                <path d="M81 24L72 19L76 27Z" fill="#FCA5A5"/>
+              </svg>
+              <div class="brand-logo-name">RED BULL GAMING</div>
+              <div class="brand-logo-sub">Esports &amp; Events</div>
+            </div>
+            <!-- 2. Norton Gaming -->
+            <div class="brand-logo-card" title="Norton Gaming">
+              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">
+                <circle cx="68" cy="28" r="17" stroke="#FBBF24" stroke-width="4.2" fill="rgba(251,191,36,0.10)"/>
+                <path d="M58 28.5L65.5 36L81 19.5" stroke="#FDE047" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div class="brand-logo-name">NORTON GAMING</div>
+              <div class="brand-logo-sub">Cyber &amp; Gaming</div>
+            </div>
+            <!-- 3. RESPAWN -->
+            <div class="brand-logo-card" title="RESPAWN">
+              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">
+                <polygon points="68,7 92,20 84,47 52,47 44,20" fill="rgba(239,68,68,0.15)" stroke="#F87171" stroke-width="2.6"/>
+                <path d="M57 39V17H72C77 17 80 20 80 24.5C80 28.5 77 31 72.5 31.5L81 39H73.5L66 32H63V39H57Z" fill="#F8FAFC"/>
+              </svg>
+              <div class="brand-logo-name">RESPAWN</div>
+              <div class="brand-logo-sub">Performance Gear</div>
+            </div>
+            <!-- 4. USA Games Orlando 2022 -->
+            <div class="brand-logo-card" title="2022 Special Olympics USA Games Orlando">
+              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">
+                <path d="M46 39C54 25 65 18 90 15" stroke="#38BDF8" stroke-width="3.6" stroke-linecap="round"/>
+                <path d="M50 44C61 32 73 27 94 25" stroke="#F43F5E" stroke-width="3.6" stroke-linecap="round"/>
+                <polygon points="68,9 71,17 80,17 73,22 75.5,30 68,25 60.5,30 63,22 56,17 65,17" fill="#F8C471"/>
+              </svg>
+              <div class="brand-logo-name">USA GAMES 2022</div>
+              <div class="brand-logo-sub">Orlando National Stage</div>
+            </div>
+            <!-- 5. Npay (Korea) -->
+            <div class="brand-logo-card" title="Npay (Naver Pay Korea)">
+              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">
+                <rect x="34" y="10" width="68" height="36" rx="9" fill="rgba(3,199,90,0.18)" stroke="#03C75A" stroke-width="2.6"/>
+                <path d="M47 37V19H53.5L62.5 30.5V19H68.5V37H62L53 25.5V37H47Z" fill="#03C75A"/>
+                <text x="74" y="33" fill="#E2E8F0" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="13">pay</text>
+              </svg>
+              <div class="brand-logo-name">NPAY (KOREA)</div>
+              <div class="brand-logo-sub">Cross-Border Fintech</div>
+            </div>
+            <!-- 6. COPE (Coalition of Parents in Esports) -->
+            <div class="brand-logo-card" title="COPE - Coalition of Parents in Esports">
+              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">
+                <path d="M68 9L88 17V29C88 40 79.5 47.5 68 51C56.5 47.5 48 40 48 29V17L68 9Z" fill="rgba(167,139,250,0.16)" stroke="#C4B5FD" stroke-width="2.6"/>
+                <path d="M68 38C68 38 57 31.5 57 24.5C57 21.2 59.6 19 62.6 19C65 19 66.9 20.4 68 22.2C69.1 20.4 71 19 73.4 19C76.4 19 79 21.2 79 24.5C79 31.5 68 38 68 38Z" fill="#5EFCE8"/>
+              </svg>
+              <div class="brand-logo-name">COPE</div>
+              <div class="brand-logo-sub">Parents in Esports</div>
+            </div>
+          </div>
+        </div>
+
       </section>
 
       <!-- Panel 03: Practical & Feasible Real-World Applications -->
@@ -5277,6 +5711,28 @@
             <a id="gmailComposeLink" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=kazzfortnite%40gmail.com&amp;su=heroin.digital%20-%20Private%20Boardroom%20Sit-Down" target="_blank" rel="noopener noreferrer" class="deal-action-sec mono">OPEN IN GMAIL WEB ↗</a>
             <a id="mailtoComposeLink" href="mailto:kazzfortnite@gmail.com?subject=heroin.digital%20-%20Private%20Boardroom%20Sit-Down" class="deal-action-sec mono">DEFAULT MAIL APP ↗</a>
           </div>
+        </div>
+      </section>
+
+
+      <!-- Panel 07: Investor Project Snapshots (What It Was About · How It Was Built · Architecture & Setup) -->
+      <section class="dealroom-panel" id="dealPanel-snapshots" role="tabpanel">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+          <div>
+            <div class="mono text-[9.5px] tracking-[0.16em]" style="color: #7EFFDF;" id="snapHdrTag">TECHNICAL &amp; OPERATIONAL ARCHITECTURE DOSSIER // SLOW COOKING SINCE 2020</div>
+            <p class="text-[11.5px] mt-0.5" style="color: var(--muted);" id="snapHdrSub">Select any completed or active system below to inspect what it solved, how it was engineered, and what the daily setup and architecture look like under the hood.</p>
+          </div>
+        </div>
+        <div class="snap-filter-row" id="snapFilterRow">
+          <button type="button" class="snap-filter-btn active" data-sfilter="all">ALL SYSTEMS (12)</button>
+          <button type="button" class="snap-filter-btn" data-sfilter="ai">AI &amp; AGENT HARNESSES</button>
+          <button type="button" class="snap-filter-btn" data-sfilter="esports">ESPORTS, 3D REPLAY &amp; DATA</button>
+          <button type="button" class="snap-filter-btn" data-sfilter="hardware">CV, HARDWARE &amp; SECURITY</button>
+          <button type="button" class="snap-filter-btn" data-sfilter="ops">SCALE, P2P &amp; MULTI-SECTOR OPS</button>
+        </div>
+        <div class="snap-layout">
+          <div class="snap-index-list" id="snapIndexList"></div>
+          <div class="snap-detail-card" id="snapDetailCard"></div>
         </div>
       </section>
 
@@ -5901,51 +6357,57 @@
           kanji: '門',
           scaleLabel: '01 · GATE',
           bgHex: 0x03050c,
-          fogDensity: 0.018,
-          duration: 21000,
+          fogDensity: 0.016,
+          duration: 21500,
           ja: {
-            tag: 'PLANE 01 // THE SOVEREIGN THRESHOLD',
-            pillar: '単一のプロダクトは風化する。だが「鍛冶場」を握る者は時代を超えて打ち続ける',
-            title: '一本の刀に賭けるな。名刀を打ち続ける「鍛冶場」そのものに賭けろ。',
-            lead: 'この門の向こう側にあるのは、単発のアプリや一過性の流行ではない。ほとんどの創業者は一つの思いつきに社運を預け、風向きが変われば消えていく。俺たちが築いているのは、規律と検証からあらゆる産業へ確かな武器を送り出す「母体」そのものだ。',
+            tag: 'PLANE 01 // THE AI SOFTWARE FACTORY THRESHOLD (SINCE 2020)',
+            pillar: '2020年から静かに鍛え続けた「AI鍛冶場」。門の向こうに四次元の実行空間が直結する',
+            title: '一本の刀に賭けるな。AIと人間規律で名刀を打ち続ける「鍛冶場」に賭けろ。',
+            lead: '門が開いた先にあるのは虚無ではない。そのまま第2次元・四次元テッセラクトへと貫通する「AIソフトウェア工場」の心臓部だ。2020年から現場でじっくり鍛え上げ、複数エージェント統御、事前学習・自己反復QA、将来モデルのためのMCP人間統制までを自らの手で実装してきた母体がここにある。',
             offshoots: [
               {
-                seed: 'PROOF 01 // COCKPIT + SCCH 自律開発エンジン',
-                product: '過去の失敗を隔離環境で再現し、自ら修正パッチとテストを積み上げる開発管制基盤。人間の最終承認のもとで開発速度が複利で跳ね上がる。',
-                gate: '米ソフト品質不良損失 年2.41兆ドル・技術負債1.52兆ドル(CISQ)を削る26パス隔離基盤'
+                seed: 'PROJECT 01 // AI SOFTWARE FACTORY & CROSS-AGENT HARNESS',
+                product: 'CockpitとSCCH 26パス同期で複数AIエージェントを隔離統御。失敗ログを自動で回帰テストへ変え、人間の承認下で開発速度を複利加速する。',
+                gate: '米ソフト品質不良損失 年2.41兆ドル(CISQ)を削る自律開発工場 ｜ スナップショット解剖可',
+                snapId: 'ai-factory'
               },
               {
-                seed: 'PROOF 02 // 10課題ブラインド監査ハーネス',
-                product: '雰囲気や流行り言葉のAI導入を終わらせる定量監査。手戻り率、人間の所要分数、1成果あたりの実コストを冷徹な数字で可視化する。',
-                gate: '起動14日・追加インフラ費 $0 ｜ 法人AI導入の失敗コストを事前に遮断'
+                seed: 'PROJECT 02 // LLM PRE-TRAINING, SELF-ITERATION & QA EVALS',
+                product: 'モデル事前学習データ整備、10課題ブラインド監査、自己反復QAプロトコルを構築。流行り言葉ではなく手戻り分数と正答単価でAIを鍛える。',
+                gate: '追加インフラ費 $0・14日起動 ｜ 独自評価データセットと盲検ゲートで幻覚を遮断',
+                snapId: 'llm-pretrain-qa'
               },
               {
-                seed: 'PROOF 03 // BRIDGECONNECTOR 垂直製品化',
-                product: 'OS上の診断ソフトからインラインFW、専用基板の設計までを一気通貫で形にする実装力。机上の空論ではなく実機とキャッシュフローで語る。',
-                gate: '90日ゲートで実需と粗利を検証し、勝てる車線のみを拡張'
+                seed: 'PROJECT 03 // BASELINE MCP & HUMAN REGULATION SYSTEMS',
+                product: '次世代フロンティアモデルのためのMCP権限境界と人間最終承認（Egress Diff Preview）を実装。AIが暴走せず人間の判断力を拡張する安全骨格。',
+                gate: '最小権限サンドボックス＋人間統制プロトコル ｜ 次世代AI運用の標準規格',
+                snapId: 'mcp-regulation'
               }
             ]
           },
           en: {
-            tag: 'PLANE 01 // THE SOVEREIGN THRESHOLD',
-            pillar: 'PRODUCTS EXPIRE. THE FORGE THAT BUILDS THEM ENDURES',
-            title: 'Never bet on a single blade. Bet on the forge that keeps striking steel.',
-            lead: 'Step across the threshold. Most startups gamble their entire life on one fragile idea and pray the wind holds. A single product is a moment; a disciplined engine is an empire. When you master verification, isolation, and raw craft at the root, nothing boxes you in except time and fuel.',
+            tag: 'PLANE 01 // THE AI SOFTWARE FACTORY THRESHOLD (SINCE 2020)',
+            pillar: 'SLOW COOKING SINCE 2020. STEP THROUGH THE K-SHIELD STRAIGHT INTO THE 4D FORGE',
+            title: 'Never bet on a single blade. Bet on the AI forge that keeps striking steel.',
+            lead: 'When these wings part, they no longer open onto empty black air; you fly straight down a luminous 4D corridor into the Tesseract chamber ahead. Slow cooking since 2020, this is AI in the hands of a daily operator: cross-agent software factories, model pre-training and QA evaluation loops, and human regulation harnesses built from scratch.',
             offshoots: [
               {
-                seed: 'PROOF 01 // COCKPIT + SCCH DEV HARNESS',
-                product: 'Replays past failures inside isolated sandboxes, drafts verified fixes, and turns every mistake into permanent engineering speed under human sign-off.',
-                gate: 'Targets $2.41T/yr US poor-software loss & $1.52T tech debt (CISQ) | 26-pass sync'
+                seed: 'PROJECT 01 // AI SOFTWARE FACTORY & CROSS-AGENT HARNESS',
+                product: 'Orchestrates isolated multi-agent workers via Cockpit and 26-pass SCCH graph sync, converting every defect into permanent regression speed under human sign-off.',
+                gate: 'Targets $2.41T/yr US poor-software loss (CISQ) | Full architecture snapshot inside',
+                snapId: 'ai-factory'
               },
               {
-                seed: 'PROOF 02 // BLIND EVALUATION ENGINE',
-                product: 'Strips the hype out of enterprise AI by measuring hard failure rates, human review minutes, and true cost per accepted result.',
-                gate: '14-day spin-up on $0 extra infra | High-margin technical audits'
+                seed: 'PROJECT 02 // MODEL PRE-TRAINING, SELF-ITERATION & QA EVALS',
+                product: 'Custom LLM/agent pre-training curation, self-iteration flywheels, and 10-task blind QA protocols measuring human rework minutes and true cost per accepted output.',
+                gate: '14-day spin-up on $0 extra infra | Eliminates prompt-wrapper fragility',
+                snapId: 'llm-pretrain-qa'
               },
               {
-                seed: 'PROOF 03 // BRIDGECONNECTOR FULL-STACK PROOF',
-                product: 'Proves our reach spans from $39 desktop diagnostic software straight down to compiled inline firmware and custom circuit boards.',
-                gate: '90-day gates confirm real unit profit before scaling spend'
+                seed: 'PROJECT 03 // BASELINE MCP & HUMAN REGULATION SYSTEMS',
+                product: 'Deterministic Model Context Protocol (MCP) permission rails, syscall sandboxes, and human-in-the-loop egress gates built to govern future frontier models safely.',
+                gate: 'Human remains the hero and final authority | Production-tested governance',
+                snapId: 'mcp-regulation'
               }
             ]
           }
@@ -5955,51 +6417,57 @@
           kanji: '超',
           scaleLabel: '02 · TESSERACT',
           bgHex: 0x04030e,
-          fogDensity: 0.014,
-          duration: 21000,
+          fogDensity: 0.013,
+          duration: 21500,
           ja: {
-            tag: 'PLANE 02 // THE 4D TESSERACT & PARALLEL TIMELINES',
-            pillar: '凡人は1本の時間軸を順番に歩く。高次元の設計者は無数の未来を同時に折り畳み、最良の線だけを選び取る',
-            title: '時間を直線として生きるな。すべての可能性が交差する「高次元の部屋」から手を打て。',
-            lead: '三次元の住人は、失敗してから後悔し、一つの選択肢に何年も縛られる。テッセラクト（四次元超立方体）の視点に立てば、過去・現在・無数の分岐シナリオは同じ空間に並ぶ弦にすぎない。無数の試行を並列に走らせ、壊れる未来を先に捨て、勝つ時間軸だけを現実へ引きずり出す。意識の枠組みが変われば、世界の解像度は別次元へ跳ぶ。',
+            tag: 'PLANE 02 // 4D TESSERACT: PARALLEL AGENTS, 3D REPLAY PARSERS & AI COACH',
+            pillar: '裏返る四次元セルと分岐する子テッセラクト。壊れる未来を刈り取り、勝つ時間軸だけを現実化する',
+            title: '時間を直線で歩くのをやめろ。無数の分岐を同時に検証する四次元の部屋から手を打て。',
+            lead: '中央の超立方体が四次元回転で内側と外側を反転させ、周囲に分岐した子テッセラクト群が「失敗ルートの赤き消滅」と「検証通過ルートの黄金統合」を実演する。64MiBのFortniteバイナリを空間再構築する独自3DリプレイパーサーとAI競技コーチは、まさにこの四次元思考から生まれた。',
             offshoots: [
               {
-                seed: 'PROOF 01 // 並列ワーカー時間軸圧縮 (COCKPIT MULTI-AGENT)',
-                product: '1人の人間が1本ずつ試す代わりに、隔離された複数の自律ワーカーが異なる解法を同時に検証し、検証ゲートを通過した最良の未来だけを本線へ統合する。',
-                gate: '生成AI経済価値 年2.6〜4.4兆ドル(McKinsey)の中核である開発・R&D速度を桁違いに圧縮'
+                seed: 'PROJECT 04 // UNOFFICIAL 3D REPLAY PARSERS (FORTNITE)',
+                product: '大型タイトル（Fortnite等）の非公式3Dリプレイバイナリをローカル解析。建築・弾道・2名の交戦軌道を3D空間に完全再現し、ミリ秒単位で検証する。',
+                gate: '64 MiBオンデバイス高速解析・クラウド流出ゼロ ｜ 感覚論を終わらせる空間真実',
+                snapId: 'replay-parser-3d'
               },
               {
-                seed: 'PROOF 02 // SCCH 26パス多次元コンテキスト同期',
-                product: 'コード構造、過去の失敗履歴、依存グラフを26パスの照合網で常に同期。時間をまたいでも文脈が風化しない「生きた四次元記憶」を維持する。',
-                gate: '長期プロジェクトでの手戻りと記憶劣化を構造的にゼロへ近づける独自技術'
+                seed: 'PROJECT 05 // AI COMPETITIVE GAMING COACH',
+                product: '3Dリプレイと生体反応データをAIコーチが統合解析。「もし0.4秒早く高所を取っていたら」という反事実分岐を提示し、選手の判断を劇的に進化させる。',
+                gate: '68回優勝・419回Top10・賞金$198.5K+の現場知見をAIコーチングアルゴリズムへ結晶化',
+                snapId: 'ai-gaming-coach'
               },
               {
-                seed: 'PROOF 03 // 決定論的タイムライン分岐シミュレーション',
-                product: '戦術マップや事業ゲートの分岐を事前に複数シミュレートし、どのルートが詰まり、どのオフランプが生き残るかを実行前に見極める。',
-                gate: '時間と資本という唯一の制約を、高次元の並列設計で突破する'
+                seed: 'PROJECT 06 // PARALLEL TIMELINE PRUNING (MULTI-AGENT)',
+                product: '子テッセラクトが示す通り、複数のAIワーカーが競合する解法や30/60/90日事業ルートを同時試行し、壊れる分岐をシミュレーション内で先に捨てる。',
+                gate: '生成AI経済価値 年2.6〜4.4兆ドル(McKinsey)の本丸であるR&D時間軸を圧縮',
+                snapId: 'ai-factory'
               }
             ]
           },
           en: {
-            tag: 'PLANE 02 // THE 4D TESSERACT & PARALLEL TIMELINES',
-            pillar: 'ORDINARY OPERATORS WALK ONE TIMELINE BLIND. ARCHITECTS FOLD PARALLEL FUTURES AT ONCE',
-            title: 'Stop living inside a single flat line. Step into the room where every timeline meets.',
-            lead: 'Most people only discover a path is broken after spending years walking down it. Inside the Tesseract, time is no longer a trap you march through single-file; it becomes an architecture of living strings you can inspect, test, and pluck from above. Once your perception expands past flat habit, you run ten futures in parallel, discard the nine that fracture, and materialize the one that holds.',
+            tag: 'PLANE 02 // 4D TESSERACT: PARALLEL AGENTS, 3D REPLAY PARSERS & AI COACH',
+            pillar: 'HYPER-CELLS FOLD INSIDE-OUT WHILE CHILD TESSERACTS PRUNE BROKEN FUTURES IN REAL TIME',
+            title: 'Stop marching down one flat timeline. Command the 4D room where every branch is tested at once.',
+            lead: 'Watch the translucent 4D hyper-cells turn inside-out while orbiting child-tesseracts simulate competing timelines: crimson dead-ends prune away automatically while emerald-gold verified branches lock into the core. In my hands, that 4D mindset powers custom 3D Fortnite replay parsers, counterfactual AI coaching, and parallel agent orchestration.',
             offshoots: [
               {
-                seed: 'PROOF 01 // PARALLEL TIMELINE EXECUTION (COCKPIT)',
-                product: 'Spawns isolated multi-agent workers to explore competing technical solutions simultaneously, merging strictly the branch that clears verification.',
-                gate: 'Captures the R&D core where 75% of $2.6T-$4.4T/yr AI value concentrates (McKinsey)'
+                seed: 'PROJECT 04 // UNOFFICIAL 3D REPLAY PARSERS (FORTNITE)',
+                product: 'Custom binary parsers and interactive 3D wireframe viewers for major titles like Fortnite, reconstructing multi-story builds, sightlines, and combat trajectories locally.',
+                gate: 'Parses 64 MiB .replay streams on-device with zero cloud egress | Orbit & Duel cams',
+                snapId: 'replay-parser-3d'
               },
               {
-                seed: 'PROOF 02 // 26-PASS HYPER-DIMENSIONAL MEMORY (SCCH)',
-                product: 'Binds past defects, live syntax graphs, and architectural invariants across time so institutional knowledge never decays between sessions.',
-                gate: 'Eliminates context drift across sprawling multi-repository systems'
+                seed: 'PROJECT 05 // AI COMPETITIVE GAMING COACH',
+                product: 'Feeds 3D spatial replay states and reaction telemetry into an AI tactical coach that maps counterfactual fight branches and prescribes one high-leverage habit fix.',
+                gate: 'Forged inside operations behind 68x 1st-place wins, 419 Top-10s & $198.5K+ earned',
+                snapId: 'ai-gaming-coach'
               },
               {
-                seed: 'PROOF 03 // COUNTERFACTUAL BRANCH & ROUTE SIMULATION',
-                product: 'Models contested routes, failure cascades, and 30/60/90-day capital branches ahead of commitment so dead ends die in simulation, not in market.',
-                gate: 'Turns time itself from a bottleneck into a compounding weapon'
+                seed: 'PROJECT 06 // PARALLEL MULTI-AGENT BRANCH PRUNING',
+                product: 'Spawns isolated sub-agent tesseracts to test rival code architectures and 30/60/90-day venture routes in parallel, merging strictly the branch that passes hard gates.',
+                gate: 'Captures the R&D core of McKinsey’s $2.6T-$4.4T/yr AI productivity frontier',
+                snapId: 'ai-factory'
               }
             ]
           }
@@ -6010,50 +6478,56 @@
           scaleLabel: '03 · COSMOS',
           bgHex: 0x010206,
           fogDensity: 0.008,
-          duration: 21000,
+          duration: 22000,
           ja: {
-            tag: 'PLANE 03 // LAWS OF RESILIENCE',
-            pillar: '平時にしか動かない技術は玩具だ。嵐と通信途絶の中で動いてこそ本物のインフラになる',
-            title: '真空と極限の圧力の中でこそ、本物の構造だけが生き残る。',
-            lead: '穏やかな部屋で動くだけのシステムに価値はない。重力場が歪み、通信が途絶え、ノイズが押し寄せる極限環境では、曖昧な設計は一瞬で崩壊する。最初から過酷な境界条件に耐えるよう鍛え抜かれた骨格だけが、現場の命綱にも、未知の物理法則を解き明かす羅針盤にもなる。',
+            tag: 'PLANE 03 // AI ASTROPHYSICS SOLVERS & NATIONWIDE SCALE INFRASTRUCTURE',
+            pillar: 'AIが地球軌道・太陽系共鳴・銀河暗黒物質・930億光年の膨張方程式をリアルタイム解読する',
+            title: '惑星から930億光年の宇宙網まで、極限の数式と100万人規模の現場をAIで統御する。',
+            lead: '左上のライブ数理解析HUDを見てほしい。AIが地球J2摂動軌道（秒速7.66km）、太陽系リアプノフ安定限界、天の川銀河の暗黒物質ハロー（質量比84%）、観測可能な宇宙（直径930億光年）のフリードマン方程式を順次収束させる。この計算規律と同じ骨格で、全米U18リーグ自動化と100万人超のコミュニティ基盤を動かしてきた。',
             offshoots: [
               {
-                seed: 'PROOF 01 // 通信途絶に耐える戦術・兵站台帳',
-                product: '電波が断たれた複数拠点の間でも物資や状況の二重計上を防ぎ、回線復帰と同時に矛盾なく状態を統合するフィールド同期ソフト。',
-                gate: '世界防衛支出 過去最高2.887兆ドル・NATO 1.58兆ドル(SIPRI 2025)の非戦闘兵站・通信耐性市場'
+                seed: 'PROJECT 07 // AUTOMATED NATIONWIDE U18 ESPORTS LEAGUE OPS',
+                product: '全米規模のU18 eスポーツリーグにおけるロスター照合、対戦表生成、年齢・規約監査、結果集計、配信テレメトリをAIと決定論ワークフローで一気通貫自動化。',
+                gate: '数週間かかっていた大会運営手作業を数分へ圧縮 ｜ 人的ミスと不正エントリーを排除',
+                snapId: 'u18-league-automation'
               },
               {
-                seed: 'PROOF 02 // LINUX KVM 決定論スナップショット隔離',
-                product: '未知の挙動や異常が起きた瞬間、数秒で検証済みのクリーンな状態へ巻き戻せる使い捨て仮想サンドボックス基盤。',
-                gate: '自社所有ハイパーバイザで稼働中 ｜ 重要インフラ・防衛請負向け'
+                seed: 'PROJECT 08 // AI COMPLEX FORMULA SOLVERS & LINUX KVM LAB',
+                product: 'ケプラーJ2軌道摂動から銀河回転曲線、フリードマン宇宙膨張まで多階層方程式の境界破綻をAIで監査し、自社ベアメタルLinux KVM隔離環境で安全に並列計算する。',
+                gate: '世界防衛・宇宙・重要インフラ市場(2.887兆ドル SIPRI)に通じる決定論ソルバー基盤',
+                snapId: 'kvm-physics-solver'
               },
               {
-                seed: 'PROOF 03 // 応用理論物理ソルバー境界監査',
-                product: '流体・軌道・電磁シミュレーションにおける境界条件の破綻や非物理的な数値ドリフトを早期検知し、計算資源の浪費を食い止める。',
-                gate: '回帰テスト規律をそのまま科学計算へ接続 ｜ 航空宇宙・エネルギーR&D'
+                seed: 'PROJECT 09 // 1M+ DISCORD MEMBERS & 1 BILLION+ CLICKS SCALE',
+                product: 'オンラインプラットフォーム（Discord等）で累計100万人以上のメンバーを管理・統制し、タレント・組織・企業との協業で累計10億回（1 BILLION+）以上のクリックを創出。',
+                gate: '極限トラフィックと実コミュニティ統治の両方を実証済みの圧倒的ディストリビューション力',
+                snapId: 'million-community-billion-clicks'
               }
             ]
           },
           en: {
-            tag: 'PLANE 03 // LAWS OF RESILIENCE',
-            pillar: 'SYSTEMS BUILT FOR CALM WEATHER ARE TOYS. REAL INFRASTRUCTURE SURVIVES THE BLACKOUT',
-            title: 'In deep vacuum and extreme pressure, only honest engineering survives.',
-            lead: 'Anyone can ship software that works when the signal is clean and the room is quiet. Out where lines go dark, noise floods the channel, and physics pushes back, sloppy systems shatter. Build for the harshest boundary conditions first, and everything downstream becomes unshakeable.',
+            tag: 'PLANE 03 // AI ASTROPHYSICS SOLVERS & NATIONWIDE SCALE INFRASTRUCTURE',
+            pillar: 'LIVE AI EQUATION SOLVERS UNLOCK PLANETARY, SOLAR, GALACTIC & 93B-LIGHT-YEAR TRUTHS',
+            title: 'From Earth’s equatorial bulge to a 93-billion-light-year web, AI computes what naked intuition misses.',
+            lead: 'Watch the AI Astrophysics Solver compute four ascending scales live: Earth’s 7.66 km/s J2 sun-synchronous precession, the Solar System’s 99.86% solar mass lock, the Milky Way’s 230 km/s rotation curve proving an 84% dark-matter halo, and Friedmann’s 93-billion-light-year horizon. That exact computational rigor runs our nationwide league automation and million-member infrastructure.',
             offshoots: [
               {
-                seed: 'PROOF 01 // DENIED-COMMS TACTICAL LOGISTICS LEDGER',
-                product: 'Prevents duplicate supply dispatch and state drift across cut-off field teams, reconciling cleanly the second signal returns.',
-                gate: 'Addresses $2.887T global defense & dual-use logistics market (+41% decade growth, SIPRI)'
+                seed: 'PROJECT 07 // AUTOMATED NATIONWIDE U18 ESPORTS LEAGUE OPS',
+                product: 'End-to-end automation for national U18 esports league operations: roster eligibility, bracket scheduling, anti-smurf telemetry verification, match arbitration, and standings.',
+                gate: 'Compresses weeks of manual league administration into deterministic automated pipelines',
+                snapId: 'u18-league-automation'
               },
               {
-                seed: 'PROOF 02 // LINUX KVM DETERMINISTIC SANDBOX',
-                product: 'Runs untrusted workloads inside disposable virtualized guests that roll back to a clean cryptographic snapshot in seconds.',
-                gate: 'Running on owned bare-metal lab hardware | Built for critical infra'
+                seed: 'PROJECT 08 // AI SCIENTIFIC FORMULA SOLVERS & KVM SANDBOX',
+                product: 'Pairs neuro-symbolic AI equation solvers (orbital J2 harmonics, NFW dark-matter fits, Friedmann expansion) with sub-second rollback Linux KVM bare-metal isolation.',
+                gate: 'Built on owned hypervisor hardware | Addresses $2.887T defense & aerospace R&D rigor',
+                snapId: 'kvm-physics-solver'
               },
               {
-                seed: 'PROOF 03 // APPLIED PHYSICS BOUNDARY HARNESS',
-                product: 'Catches numerical divergence and broken boundary assumptions across multi-scale orbital, fluid, and electromagnetic solvers.',
-                gate: 'Brings strict regression gating to aerospace, propulsion & energy labs'
+                seed: 'PROJECT 09 // 1,000,000+ MEMBERS & 1 BILLION+ CLICKS ACCRUED',
+                product: 'Managed over 1,000,000 online community members across Discord and digital ecosystems while driving over 1,000,000,000 clicks alongside talent, orgs, and brands.',
+                gate: 'Battle-tested high-concurrency moderation, bot automation & viral audience scale',
+                snapId: 'million-community-billion-clicks'
               }
             ]
           }
@@ -6063,51 +6537,57 @@
           kanji: '胞',
           scaleLabel: '04 · MITOSIS',
           bgHex: 0x021014,
-          fogDensity: 0.022,
-          duration: 21600,
+          fogDensity: 0.020,
+          duration: 22000,
           ja: {
-            tag: 'PLANE 04 // LIVING FIDELITY',
-            pillar: '生命は検査なき増殖を許さない。一つのエラーを見逃せば成長は崩壊へ変わる',
-            title: '生命が何億年も繁栄できた理由は、分裂のたびに自らを厳格に監査するからだ。',
-            lead: '一つの親細胞が二つに分かれ、血液や免疫へと姿を変えていく。自然界で最も美しい成長は、決して無秩序な拡大ではない。コピーの瞬間に潜むわずかな異常を見抜き、ノイズと真のシグナルを切り分ける冷徹なチェック機構があるからこそ、生命は崩れずに強くなる。研究も人間の身体づくりも、同じ法則の上にある。',
+            tag: 'PLANE 04 // AI CELL MANIPULATION, COMPUTER VISION & HUMAN AUGMENTATION',
+            pillar: 'AIレーザーが分裂細胞の異常染色体を精密修復し、血流バイタルと免疫標的ロックへ連鎖する',
+            title: 'AIが細胞の異常を見抜き、精密操作で修復する。生命科学も人間の認知強化も同じ計測規律の上にある。',
+            lead: '中央の有糸分裂を見てほしい。AIコンピュータビジョンの走査リングが赤く変異した染色体部位を即座に捕捉し、2本の光ピンセット・マイクロビームが健全なエメラルド黄金へと修復してから細胞分裂を完了させる。左の血流ではHRV・酸素リカバリ波が脈打ち、右ではAI誘導免疫細胞が異常標的を無力化する。医療の進化と人間の認知増強を直結させる実演だ。',
             offshoots: [
               {
-                seed: 'PROOF 01 // 顕微鏡タイムラプス誤検出ガード',
-                product: '培養バッチの違いで画像分類AIが起こす「見せかけの発見（偽陽性）」を論文や出荷の前に自動摘発する細胞研究用QAソフト。',
-                gate: '1新薬平均26.7億ドル(Deloitte)・成功率約8.5%(ASPE)の創薬で偽陽性による資金焼却を阻止'
+                seed: 'PROJECT 10 // COMPUTER VISION PIPELINES & CELL MANIPULATION QA',
+                product: '独自CVモデル学習からソフト・ハード端末への推論パイプライン、さらに細胞操作・顕微鏡タイムラプスの偽陽性遮断までを一貫構築。創薬と再生医療の誤判定を防ぐ。',
+                gate: '1新薬平均26.7億ドル(Deloitte)・失敗率91.5%(ASPE)の創薬R&Dを守る72標的CV監査網',
+                snapId: 'cv-pipeline-hardware'
               },
               {
-                seed: 'PROOF 02 // 生体リカバリ＆競技コンディショニング基盤',
-                product: '睡眠、心拍変動、反応速度と日々の負荷を突き合わせ、感覚頼みの根性論ではなくデータで人間のピーク状態を維持する。',
-                gate: '68回優勝・賞金$198.5K+を生んだ指導現場の計測知見を製品化'
+                seed: 'PROJECT 11 // LIVE DATA & COGNITIVE AUGMENTATION VIA AI',
+                product: 'Fortnite等のリアルタイム交戦テレメトリと、睡眠・HRV・238ms反応速度などの生体データをAIで統合解析。人間の集中力・回復力・意思決定速度を科学的に増強する。',
+                gate: 'ウェルネスと競技現場で実証済み ｜ 感覚頼みの根性論を再現可能な生体工学へ変換',
+                snapId: 'live-analytics-cognitive'
               },
               {
-                seed: 'PROOF 03 // 主観ログと客観バイオマーカーの分離台帳',
-                product: '本人の自己申告とセンサー・臨床計測値を構造的に分離したまま記録し、思い込みに惑わされず介入の本当の効果を割り出す。',
-                gate: '38項目検査済みのGoal Lab分離コアを85%流用 ｜ 予防医療・臨床向け'
+                seed: 'PROJECT 12 // AI-AUGMENTED MEDICINE & BIOMARKER LEDGERS',
+                product: 'AI誘導による標的免疫ロックと、患者の主観ログ／センサー客観バイオマーカーをスキーマレベルで完全分離する臨床台帳により、次世代予防医療と長寿研究を加速する。',
+                gate: '38項目検証済みコアを85%流用 ｜ 医療・ウェルネス・ヒューマンパフォーマンス横断基盤',
+                snapId: 'clinical-bio-medicine'
               }
             ]
           },
           en: {
-            tag: 'PLANE 04 // LIVING FIDELITY',
-            pillar: 'NATURE NEVER SCALES WITHOUT AN AUDIT. UNCHECKED GROWTH IS DISEASE, NOT PROGRESS',
-            title: 'Life endures because every single division demands proof before it multiplies.',
-            lead: 'Watch a living cell divide and specialize into blood and immunity. Nature never confuses speed with carelessness. Before life copies itself, it checks every strand and separates real signal from fatal noise. Whether we are reading microscopy plates or tuning the human body, truth lives in clean measurement.',
+            tag: 'PLANE 04 // AI CELL MANIPULATION, COMPUTER VISION & HUMAN AUGMENTATION',
+            pillar: 'WATCH AI CV SCAN & OPTICAL-TWEEZER BEAMS REPAIR A MUTATED CHROMATID BEFORE CELL CLEAVAGE',
+            title: 'AI spots the cellular flaw, repairs the strand in flight, and elevates human health and medicine.',
+            lead: 'Watch the dividing cell dead-center: an AI computer-vision scan ring detects a crimson mutated chromatid locus, locks dual optical-tweezer micro-beams onto the lesion, and reprograms it to healthy emerald-gold before division finishes. To the left, biometric readiness rings pulse across oxygenating blood cells; to the right, an AI-guided immune leukocyte neutralizes a rogue target.',
             offshoots: [
               {
-                seed: 'PROOF 01 // CELLULAR MICROSCOPY FALSE-POSITIVE GUARD',
-                product: 'Audits automated cell-division classifiers across imaging batches so lighting or plate artifacts never masquerade as biological discovery.',
-                gate: 'Protects $2.67B/drug R&D pipelines (Deloitte) where 91.5% of candidates fail (HHS/ASPE)'
+                seed: 'PROJECT 10 // COMPUTER VISION TRAINING & ENDPOINT PIPELINES',
+                product: 'End-to-end CV dataset curation, model training, split-cohort false-positive guards (72 targets / 622 frames), and low-latency deployment to software and hardware endpoints.',
+                gate: 'Protects $2.67B/drug R&D assays (Deloitte) & powers real-time biological manipulation QA',
+                snapId: 'cv-pipeline-hardware'
               },
               {
-                seed: 'PROOF 02 // HUMAN BIO-PHYSIOLOGY READINESS ENGINE',
-                product: 'Connects sleep, HRV, motor latency, and training load into repeatable recovery protocols backed by real competitive outcomes.',
-                gate: 'Forged alongside coaching systems behind 68 wins & $198.5K+ earned'
+                seed: 'PROJECT 11 // LIVE ANALYTICS & AI COGNITIVE AUGMENTATION',
+                product: 'Fuses live high-speed Fortnite telemetry with HRV, sleep recovery, and 238ms neuromotor latency to augment cognitive performance, wellness, and stress resilience.',
+                gate: 'Proven across 5+ years of human performance ops | Turns wellness into clean telemetry',
+                snapId: 'live-analytics-cognitive'
               },
               {
-                seed: 'PROOF 03 // CLINICAL SUBJECTIVE-OBJECTIVE LEDGER',
-                product: 'Keeps patient self-reports structurally separate from sensor and clinician biomarkers all the way through trial export.',
-                gate: 'Reuses 85% of our 38-check Goal Lab core | Built for longevity clinics'
+                seed: 'PROJECT 12 // AI-AUGMENTED PRECISION MEDICINE LEDGERS',
+                product: 'Keeps subjective patient symptom logs structurally separated from objective sensor and cellular biomarkers so AI-assisted clinical interventions measure real biological truth.',
+                gate: '85% shared core with our 38-check verification engine | Ready for longevity & health labs',
+                snapId: 'clinical-bio-medicine'
               }
             ]
           }
@@ -6120,48 +6600,54 @@
           fogDensity: 0.015,
           duration: 22200,
           ja: {
-            tag: 'PLANE 05 // SOVEREIGNTY OF MIND & MASLOW’S THIRD TIER',
-            pillar: '生存と安全の次に人間が渇望する「マズロー第3階層（帰属と愛・本物の繋がり）」を、既存のSNSは広告で破壊した',
-            title: 'なぜ世界中のどの企業もソフトウェアも、マズローの「第3の段」を解けていないのか。',
-            lead: '食と安全が満たされた現代で、人類が最も深く傷ついているのはピラミッドの3段目、すなわち「帰属・信頼・誰かと本物で繋がる感覚」だ。既存の巨大SNSやAI企業がことごとく失敗した理由は明白だ。人間の孤独を癒やす方が儲からず、孤立を引き延ばして画面に縛りつける方が広告売上が伸びるからだ。俺たちはエンゲージメント搾取を捨て、本人主権の認知地図と「現実に人と人が肩を並べて育つ現場」の両方を持っているからこそ、この第3階層を本気で反復・解決できる。',
+            tag: 'PLANE 05 // INNER NEURAL CONNECTOME, 5+ YRS DAILY OPS & P2P MENTORSHIP',
+            pillar: 'カメラが脳へ迫るほど外皮は透け落ち、深部の神経回路と「人と人が育ち合う真実」が浮かび上がる',
+            title: '表面の殻を透かした奥にある深層ネットワーク。AIと5年超の人間育成現場がマズロー第3階層を解く。',
+            lead: 'カメラが接近するにつれ、外側の皮質点群が静かに透過し、内部で発火し続ける85本の白質神経束・視床リレー核・140個のシナプス信号が主役へと躍り出る。2021年創設のTier 2組織からXP League Orange County（全米U18 eスポーツ最後のオリジナル創設組織）へ至る5年超の毎日運営とP2P指導スタッフ陣が、AIに人間の魂を宿らせる。',
             offshoots: [
               {
-                seed: 'PROOF 01 // マズロー第3階層の突破 (BELONGING & CONNECTION)',
-                product: '世界の6人に1人が孤独を抱え年87.1万人が命を落とし（WHO 2025）、孤独の死亡リスクは1日タバコ15本に匹敵する（米公衆衛生局長官）。依存させるフィードではなく、共通の目標・役割・信頼で人を現実の共同体へ繋ぎ直す設計を反復する。',
-                gate: '既存の広告型SNSには構造上絶対に作れない「卒業と自立を祝う」帰属アーキテクチャ'
+                seed: 'PROJECT 13 // 5+ YRS DAILY OPS & LAST FOUNDING U18 ESPORTS ORG',
+                product: '競技eスポーツ・タレントマネジメント（SNS＋マーケティング）・育成の毎日運営を5年以上継続。2021年Tier 2組織を創設し、現在は全米U18最後のオリジナル創設組織XPLOCを率いる。',
+                gate: '$350K+運用収益・毎日現場コミット ｜ 広告型SNSが壊したマズロー第3階層（帰属）の実働解',
+                snapId: 'xploc-founding-org'
               },
               {
-                seed: 'PROOF 02 // 本人主権の感情・意思決定グラフ (ZERO BLACK-BOX)',
-                product: '不透明なAIスコアリングで人を操るのではなく、本人が自分の感情・価値観・選択の癖を視覚地図として所有し、信頼できる仲間や臨床家とだけ安全に共有できる心理基盤。',
-                gate: '年間120億労働日・1兆ドルの世界生産性損失(WHO)を生むメンタル領域への誠実な解答'
+                seed: 'PROJECT 14 // P2P COACHING & MENTORSHIP STAFF TEAM',
+                product: 'ビジネス・競技ゲーミング・ソフトウェア工学の3領域で、人と人が直接向き合うP2Pコーチング＆メンター陣を組織。AIが準備を整え、人間コーチが人生を変える対話を担う。',
+                gate: '世界の6人に1人が孤独(WHO 2025)・年1兆ドル損失に対し、本物の師弟と仲間の結束を提供',
+                snapId: 'p2p-mentorship-staff'
               },
               {
-                seed: 'PROOF 03 // すでに現実で証明済みの育成コミュニティ＋自己反復AI',
-                product: '口先だけの理論ではない。現実の育成・競技現場で居場所と規律を築き、35万ドル超のクライアント収益と全米実績を生んできた人間理解を、Cockpit/SCCHの自己反復AIへと結晶化している。',
-                gate: '「本物の人間の絆」と「最先端の自律ハーネス」の両輪を持つ唯一の創業者ポジション'
+                seed: 'PROJECT 15 // INNER NEURAL COGNITIVE GRAPHS & SELF-ITERATION',
+                product: '外皮の奥で輝く神経網のように、ブラックボックス採点を排して本人が思考・感情・意思決定の内部グラフを所有し、AIと共に自己反復成長できる認知基盤。',
+                gate: '人間理解の現場実績 × 26パス自己反復AIハーネスを両方持つ唯一の創業者ポジション',
+                snapId: 'mcp-regulation'
               }
             ]
           },
           en: {
-            tag: 'PLANE 05 // SOVEREIGNTY OF MIND & MASLOW’S THIRD TIER',
-            pillar: 'TECH SOLVED FOOD AND SHELTER DELIVERY, THEN SHATTERED ROW THREE OF MASLOW’S PYRAMID FOR AD YIELD',
-            title: 'No software company on earth has solved the third row of Maslow’s hierarchy. We know why, and we are built to crack it.',
-            lead: 'Once survival and safety are met, every human life hinges on the third tier of Maslow’s pyramid: genuine belonging, loyalty, and brotherhood. Every social giant and AI chatbot studio has failed here because their business model punishes the cure. If you actually heal isolation, screen-time drops; so Silicon Valley engineered synthetic parasocial loops that monetize loneliness instead. Because we pair user-owned cognitive mapping with real-world team trenches and refuse ad-engagement extraction, we can iterate genuine human belonging like an engineering discipline.',
+            tag: 'PLANE 05 // INNER NEURAL CONNECTOME, 5+ YRS DAILY OPS & P2P MENTORSHIP',
+            pillar: 'AS WE DIVE CLOSER, THE OUTER CORTEX DISSOLVES TO REVEAL THE FIRING INNER CONNECTOME',
+            title: 'Look past the outer shell into the living neural core. AI amplifies human mentorship; it never replaces it.',
+            lead: 'As the camera glides closer to the brain, the outer cortical shell drops to near-transparency so your eye locks straight onto the deep white-matter tracts, relay nuclei, and firing inner neural networks. That inner truth mirrors 5+ years of daily operational business: founding a Tier 2 org in 2021, leading XP League Orange County (the Last Original Founding Organization in National U18 Esports), and running a real P2P coaching staff.',
             offshoots: [
               {
-                seed: 'PROOF 01 // SOLVING MASLOW’S 3RD ROW (LOVE & BELONGING)',
-                product: '1 in 6 people worldwide live in loneliness tied to 871,000 deaths/yr (WHO 2025), carrying mortality risk equal to 15 cigarettes a day (US Surgeon General). We engineer shared-mission cohorts and role accountability, never dopamine feeds.',
-                gate: 'Incumbent social platforms are financially incentivized never to solve the metric we optimize'
+                seed: 'PROJECT 13 // 5+ YRS DAILY OPS & LAST ORIGINAL FOUNDING U18 ORG',
+                product: '5+ years running daily operations across Competitive Gaming, Talent Management (Social + Marketing), and Mentorship; Tier 2 Org Founder (est. 2021) now operating XP League Orange County.',
+                gate: 'The Last Original Founding Organization in National U18 Esports | $350K+ client ops revenue',
+                snapId: 'xploc-founding-org'
               },
               {
-                seed: 'PROOF 02 // USER-SOVEREIGN EMOTION & COGNITIVE GRAPHS',
-                product: 'Zero hidden algorithmic manipulation: individuals author, own, and edit visual maps of their triggers, values, and decisions to build real mutual understanding with mentors and clinicians.',
-                gate: 'Targets $1T/yr in lost global productivity & 12B lost workdays (WHO) through radical trust'
+                seed: 'PROJECT 14 // P2P COACHING & MENTORSHIP STAFF TEAM',
+                product: 'Live Person-to-Person (P2P) coaching and mentorship staff spanning Business, Competitive Gaming, and Software Engineering, backed by AI prep harnesses so mentors give 100% human presence.',
+                gate: 'Cracks Maslow’s 3rd Row (Belonging) where 1 in 6 face loneliness & $1T/yr productivity loss',
+                snapId: 'p2p-mentorship-staff'
               },
               {
-                seed: 'PROOF 03 // BATTLE-TESTED IN REAL HUMAN COMMUNITIES + AI',
-                product: 'Pure software founders miss human soul; pure coaches lack systems scale. Having built real youth and adult high-trust teams ($350K+ ops revenue) alongside 26-pass self-iterating AI harnesses gives us the missing closed loop.',
-                gate: 'Unites lived mentorship physics with Cockpit & SCCH agentic software factories'
+                seed: 'PROJECT 15 // SOVEREIGN COGNITIVE GRAPHS & MODEL SELF-ITERATION',
+                product: 'Transparent inner decision and emotion graphs authored and owned by the human user, paired with self-iterating agent memory so growth compounds without manipulative feeds.',
+                gate: 'Unites 5+ years of real human team-building with 26-pass agentic software architecture',
+                snapId: 'mcp-regulation'
               }
             ]
           }
@@ -6171,51 +6657,57 @@
           kanji: '原',
           scaleLabel: '06 · ISOMERS',
           bgHex: 0x060412,
-          fogDensity: 0.017,
-          duration: 22200,
+          fogDensity: 0.016,
+          duration: 22500,
           ja: {
-            tag: 'PLANE 06 // GEOMETRY OF CONSEQUENCE',
-            pillar: '巨大な結果の差は、いつも目に見えない最小単位の「1つの結合」から生まれる',
-            title: '原子の並びがひとつ変わるだけで、薬にも毒にも、鍵にも盾にもなる。',
-            lead: '同じ材料を同じ数だけ持っていても、どこを結び、どこを開くかで性質は真逆に反転する。自然界の分子も、通信を守る暗号も、指先に触れるハードウェアも同じだ。「だいたい合っている」が通用しないミクロの境界を支配する者だけが、誰にも真似できない堅牢さと手触りを世に出せる。',
+            tag: 'PLANE 06 // MOLECULAR STORYLINE IN ACTION, SECURITY RESEARCH & CUSTOM HARDWARE',
+            pillar: '第1幕：結合スキャン → 第2幕：受容体ドッキングと反発 → 第3幕：細胞内シグナル発火からDNA螺旋へ',
+            title: '閉じた環は受容体の鍵を開け、開いた環は外側から調整する。1結合・1ビットの精度が世界を分ける。',
+            lead: '分子が実際に働く物語を見てほしい。まず同一化学式 C₂₁H₃₀O₂ の2分子をAIレーザーが走査する。次に閉環Δ9-THCが中央の7回膜貫通GPCRポケットへ物理的にドッキングして細胞内へ黄金のGタンパク信号カスケードを発火させる一方、開環CBDは主ポケットで弾かれて側面の別部位（アロステリック枠）へ穏やかに結合する。この1ビットの境界支配こそが、低レイヤ安全性研究と専用基板開発の核だ。',
             offshoots: [
               {
-                seed: 'PROOF 01 // C₂₁H₃₀O₂ 異性体の科学と16進多層暗号監査',
-                product: '同じ C₂₁H₃₀O₂ でもピラン環1つの開閉でΔ9-THCとCBDに分かれるように、鍵派生や16進プロトコル境界の1ビットの隙を認可環境で検証・補強する。',
-                gate: '米国平均1,022万ドル・AI供給網悪用で拡大する過去最高データ侵害損失(IBM 2025)を境界で防ぐ'
+                seed: 'PROJECT 16 // SECURITY TESTING RESEARCH (SONY → WINDOWS)',
+                product: 'ゲームおよびプラットフォームの低レイヤ境界・耐改ざん・カーネル保護のセキュリティ検証研究（検証達成: Sony境界 ｜ 次期研究対象: Windows / Microsoft保護境界）。攻撃手法を知り尽くすからこそ堅牢な盾が作れる。',
+                gate: '米国平均1,022万ドルの過去最高データ侵害損失(IBM 2025)に対抗する実践的バイナリ・境界監査力',
+                snapId: 'security-research-kernel'
               },
               {
-                seed: 'PROOF 02 // BRIDGECONNECTOR 署名済み診断スイート ($39)',
-                product: '無料ツールでは手が届かないMac Remote Playのペアリング不整合、USB音声競合、Bluetoothスロット問題を即座に診断・復旧する実用ソフト。',
-                gate: '30日権利確認＋顧客ヒアリング → 90日以内に単体黒字($25粗利/件)を実証'
+                seed: 'PROJECT 17 // HARDWARE DEV: CV ENDPOINTS, FIRMWARE & PCBS',
+                product: 'Mac用ペアリング診断スイートBridgeConnector($39)から、署名済みインラインFW、CVハードエンドポイント、小ロット追跡可能な専用基板(PCB/FPGA)までを一気通貫で開発。',
+                gate: 'ソフト実需と単体粗利($25/件)を証明した後にのみハード製造へ進む在庫リスクゼロ設計',
+                snapId: 'hardware-pcb-endpoints'
               },
               {
-                seed: 'PROOF 03 // インラインFW＆カスタムPCBハードウェア',
-                product: '検証済みファームウェアと実機ベンチから、小ロット追跡可能な専用基板・物理デバイスへ展開。ソフトで実需を確かめてから製造資本を投じる。',
-                gate: '在庫リスクゼロの段階投資 ｜ ソフトの顧客基盤から高粗利ハードへ直結'
+                seed: 'PROJECT 18 // MOLECULAR LOCK PRECISION & HEX-CRYPTOLOGY',
+                product: 'ピラン環1つの開閉が受容体ロックと細胞内カスケードを180度変えるように、多層16進プロトコルと鍵派生の1ビット境界をAIファジングで徹底検証する。',
+                gate: '分子幾何学からファームウェア暗号署名まで貫く「1結合・1ビット」の職人規律',
+                snapId: 'security-research-kernel'
               }
             ]
           },
           en: {
-            tag: 'PLANE 06 // GEOMETRY OF CONSEQUENCE',
-            pillar: 'MASSIVE OUTCOMES PIVOT ON MICROSCOPIC STRUCTURE. CLOSE ONE RING AND THE WORLD FLIPS',
-            title: 'Identical parts can build completely opposite worlds. Precision decides which.',
-            lead: 'At the deepest layer of nature and engineering, "almost the same" means nothing. Take the exact same set of atoms, shift one connection, and the entire biological response turns upside down. That reverence for the smallest joint is how you harden cryptographic protocols and ship physical hardware people trust.',
+            tag: 'PLANE 06 // MOLECULAR STORYLINE IN ACTION, SECURITY RESEARCH & CUSTOM HARDWARE',
+            pillar: 'ACT I: BOND SCAN -> ACT II: GPCR RECEPTOR LOCK VS. DEFLECTION -> ACT III: INTRACELLULAR CASCADE',
+            title: 'Watch identical formulas act out opposite destinies: one unlocks the receptor, one modulates the shield.',
+            lead: 'Follow the live 3-act molecular storyline: first, an AI quantum beam scans both C₂₁H₃₀O₂ isomers side by side. Second, closed-ring Δ9-THC descends into the 7-helix GPCR membrane pocket and fires a golden intracellular G-protein cascade deep into the cell, while open-ring CBD rebounds from the primary lock and docks cleanly at the side allosteric shield site. Mastering single-bond, single-bit boundaries is how we conquer low-level security research and custom hardware.',
             offshoots: [
               {
-                seed: 'PROOF 01 // C₂₁H₃₀O₂ PRECISION & HEX-CRYPTOLOGY AUDITING',
-                product: 'Just as closing one pyran ring in C₂₁H₃₀O₂ flips CBD into CB1-binding Δ9-THC, our security suite stress-tests single-bit boundaries in multi-layer hex protocols.',
-                gate: 'Counters record $10.22M avg US breach cost & +$670K shadow-AI exposure (IBM 2025)'
+                seed: 'PROJECT 16 // SECURITY TESTING RESEARCH (DEFEATED: SONY | NEXT: WINDOWS)',
+                product: 'Deep low-level game and platform security testing research auditing hardware-software trust boundaries, anti-tamper handshakes, and kernel telemetry (Defeated: Sony | Next: Windows / Microsoft).',
+                gate: 'Offensive-grade boundary comprehension turned into defensive armor against $10.22M breaches',
+                snapId: 'security-research-kernel'
               },
               {
-                seed: 'PROOF 02 // BRIDGECONNECTOR DIAGNOSTIC SUITE ($39)',
-                product: 'Signed Mac Remote Play recovery software resolving controller pairing, USB-audio collisions, and Bluetooth slot deadlocks at $25 unit margin.',
-                gate: '30-day license clearance + user interviews -> 90-day commercial proof'
+                seed: 'PROJECT 17 // HARDWARE DEV: CV ENDPOINTS, FIRMWARE & CUSTOM PCBS',
+                product: 'Full-stack hardware pipeline from BridgeConnector ($39 signed Mac diagnostic suite) and compiled inline controller firmware down to CV hardware endpoints, FPGA logic, and custom PCBs.',
+                gate: '90-day software unit-margin proof ($25 margin) required before committing PCB batch capital',
+                snapId: 'hardware-pcb-endpoints'
               },
               {
-                seed: 'PROOF 03 // INLINE FIRMWARE & TRACEABLE CUSTOM PCBS',
-                product: 'Graduates compiled DualSense bench firmware and housings into small-batch custom circuit boards strictly after software demand is proven.',
-                gate: 'Zero blind inventory gamble | Unlocks high-margin physical hardware'
+                seed: 'PROJECT 18 // ISOMER LOCK PRECISION & MULTI-LAYER HEX AUDITING',
+                product: 'Applies the exact stereospecific rigor witnessed in our GPCR receptor docking storyline to multi-layer hexadecimal protocol framing, pairing keys, and signed bootloaders.',
+                gate: 'One ring closure flips biology; one bit boundary flips platform security',
+                snapId: 'security-research-kernel'
               }
             ]
           }
@@ -6228,48 +6720,54 @@
           fogDensity: 0.011,
           duration: 22500,
           ja: {
-            tag: 'PLANE 07 // THE FOUNDING AGE & THE EXPRESSWAY',
-            pillar: '群衆は降りては戻る同じループを回り続ける。歴史を動かすのは新しい本線を敷く人間だ',
-            title: '昨日の出口を回り続けるな。時代を超える本線を、今ここから敷け。',
-            lead: '焚き火を囲んでいた人類は、城塞を築き、都市を広げ、摩天楼から空へと手を伸ばしてきた。それでもいつの時代も、大半の人間は昨日と同じ惰性の輪の中をぐるぐると回り続ける。今、知性と気概と泥臭い実行力さえあれば、一人の人間が歴史の地形を塗り替えられる希有な開拓期が来ている。回る側から降りて、走るほど加速する本線に乗れ。',
+            tag: 'PLANE 07 // SLOW COOKING SINCE 2020: B2B · B2C · NON-PROFIT & GLOBAL PARTNERS',
+            pillar: '2020年から仕込み続け、Red Bull・Norton・RESPAWN・Npay・USA Games・COPEと実績を刻み、今コミュニティと加速する',
+            title: '2020年から静かに火を絶やさず仕込んできた。今こそ、仲間と共に本線へフル加速する時だ。',
+            lead: '昨日の出口を回る群衆のループを抜け、俺たちはB2B・B2C・非営利の3領域すべてで実働できる複合エンジンを築き上げた。Red Bull Gaming、Norton Gaming、RESPAWN、USA Games Orlando 2022、韓国Npay、COPEとの協業実績、100万人超のコミュニティ管理、10億クリックの到達力。基礎工事は終わった。ここから先はあなたと共に走る。',
             offshoots: [
               {
-                seed: 'PROOF 01 // 統計が暴く「人類の周回ループ」の現実',
-                product: '日常行動の43%は無意識の習慣（USC）、世界の労働者の80%は熱意を失い年10兆ドルの損失（Gallup 2026）、米国の渋滞損失は年49時間・858億ドル（INRIX 2025）。構造でしかループは破れない。',
-                gate: '検証済みの一次統計が示す通り、規律ある自動化と導線設計こそが最大の武器になる'
+                seed: 'PROJECT 19 // B2B, B2C & NON-PROFIT OPERATIONAL CAPACITY',
+                product: '法人向けAI監査・リーグ自動化(B2B)、個人向けコーチング・診断ソフト・ハード(B2C)、青少年育成・保護者連合連携(Non-Profit)の3車線を同一基盤で自在に運用できる実行体制。',
+                gate: '単一市場の景気変動に左右されない3セクター横断キャッシュフロー＆社会的信用構造',
+                snapId: 'multi-sector-b2b-b2c-np'
               },
               {
-                seed: 'PROOF 02 // 自在に切れる主権オフランプ（30/60/90日ゲート）',
-                product: '一度乗ったら降りられない暴走列車ではない。数字が出なければ未練なく次の車線へ切り替え、手厚い導入支援が求められれば即座に高単価枠として収益化する。',
-                gate: '赤字コホートの罠を事前に遮断し、資本と時間を常に最も伸びる本線へ集中'
+                seed: 'PROJECT 20 // PROVEN BRAND PEDIGREE & 1 BILLION+ REACH',
+                product: 'Red Bull Gaming、Norton Gaming、RESPAWN、USA Games Orlando 2022、Npay(Korea)、COPEと協業。100万人超のDiscord統治と10億回超のクリック実績が新製品の初速を保証する。',
+                gate: 'ゼロから集客に苦しむスタートアップとは一線を画す「実証済みの展開チャネルとブランド信頼」',
+                snapId: 'million-community-billion-clicks'
               },
               {
-                seed: 'PROOF 03 // KAZZという開拓母体への早期合流',
-                product: '1つ目の事業で鍛えた隔離・照合・法務・決済の共通骨格が、2つ目以降の立ち上げ時間とコストを劇的に圧縮する。今この瞬間が最も入り口に近い。',
-                gate: '月曜日からすでに走っている実働エンジン ｜ エグゼクティブ面談受付中'
+                seed: 'PROJECT 21 // SLOW COOKING SINCE 2020 → ACCELERATE TOGETHER',
+                product: '6年間の現場鍛錬と30/60/90日オフランプ規律の上に、直接出資（$1,500創業枠 / R1 AI基盤枠）、$10エメラルド挑戦、チップ支援、$4.99市民評議会まで全ての入口を開いた。',
+                gate: '下の「支援・出資 / Donate | Invest」から全12案件の設計スナップショットとパートナーロゴを確認可能',
+                snapId: 'multi-sector-b2b-b2c-np'
               }
             ]
           },
           en: {
-            tag: 'PLANE 07 // THE FOUNDING AGE & THE EXPRESSWAY',
-            pillar: 'MOST OF HUMANITY CIRCLES THE SAME RAMP FOREVER. HISTORY BELONGS TO THOSE WHO LAY NEW ROADS',
-            title: 'Stop circling yesterday’s exit. Build the road that outlives the cycle.',
-            lead: 'From the first campfire under naked stars to stone citadels, steel bridges, and towers brushing orbit, human progress has never come from people repeating yesterday. Most spend their lives taking an exit just to merge right back into the same traffic. We are standing inside a rare founding window where sharp minds with real backbone can build generational institutions. Step off the loop.',
+            tag: 'PLANE 07 // SLOW COOKING SINCE 2020: B2B · B2C · NON-PROFIT & GLOBAL PARTNERS',
+            pillar: 'RED BULL · NORTON · RESPAWN · USA GAMES 2022 · NPAY KOREA · COPE // READY TO ACCELERATE',
+            title: 'Slow cooking since 2020, and still here, ready to accelerate forward alongside the community.',
+            lead: 'While hype tourists burned out every twelve months, we stayed on the floor building across B2B, B2C, and Non-Profit lanes, managing 1,000,000+ online members, accruing over 1 BILLION clicks, and working alongside Red Bull Gaming, Norton Gaming, RESPAWN, USA Games Orlando 2022, Npay (Korea), and COPE. The foundation is poured. Step off the loop and build the mainline with us.',
             offshoots: [
               {
-                seed: 'PROOF 01 // HARD DATA ON THE HUMAN LOOP TRAP',
-                product: '43% of daily behavior runs on autopilot habit (USC), 80% of global workers coast disengaged at a $10T loss (Gallup 2026), and US drivers burn 49 hrs/yr in $85.8B gridlock (INRIX 2025).',
-                gate: 'Compounding systems beat human inertia every single day of the week'
+                seed: 'PROJECT 19 // B2B, B2C (D2C) & NON-PROFIT OPERATIONAL CAPACITY',
+                product: 'Full-spectrum operational execution spanning B2B enterprise AI audits and league automation, D2C tools/coaching/hardware, and Non-Profit youth and parent advocacy programs.',
+                gate: 'Three resilient revenue and impact engines running on one shared verification core',
+                snapId: 'multi-sector-b2b-b2c-np'
               },
               {
-                seed: 'PROOF 02 // SOVEREIGN 30 / 60 / 90-DAY OFF-RAMPS',
-                product: 'Speed never means losing control. Every venture carries built-in off-ramps: self-serve scale, paid concierge tiers, hardware spin-outs, or clean zero-ego pivots when metrics say stop.',
-                gate: 'Protects downside capital while keeping upside completely uncapped'
+                seed: 'PROJECT 20 // WORKED-WITH BRAND PEDIGREE & 1B+ CLICK REACH',
+                product: 'Proven execution history alongside Red Bull Gaming, Norton Gaming, RESPAWN, USA Games Orlando 2022, Npay (Korea), and COPE, backed by 1M+ Discord members managed and 1B+ clicks.',
+                gate: 'Built-in distribution & partner trust that raw first-time startups cannot buy',
+                snapId: 'million-community-billion-clicks'
               },
               {
-                seed: 'PROOF 03 // GROUND-FLOOR ENTRY INTO THE ENGINE',
-                product: 'Every tool we ship permanently upgrades our shared harnesses, cutting spin-up time and cost across software, silicon, bio-systems, and defense.',
-                gate: 'The highway is already pouring concrete | Request a direct briefing below'
+                seed: 'PROJECT 21 // 2020-2026 FOUNDATION → GROUND-FLOOR COMMUNITY ENTRY',
+                product: 'Governed by hard 30/60/90-day off-ramps and open to every conviction level: $1,500 Founding Debt-Clear (15.25%), $250-$500/mo R1 AI Stack, $10 Emerald Flip, Tip Jar, or $4.99 Citizen Council.',
+                gate: 'Open "Donate | Invest" below for all 6 partner logos & 12 deep technical project snapshots',
+                snapId: 'multi-sector-b2b-b2c-np'
               }
             ]
           }
@@ -7441,6 +7939,78 @@
       gateCorridor.add(gateForgeSparks);
       w0.add(gateCorridor);
 
+      // V16.0 Plane 01 Redo: Continuous 4D Hyper-Portal Tunnel & Live Preview Tesseract Sanctum behind the K-Shield
+      // Eliminates the empty dark void when the wings part and bridges directly into Plane 02's 4D Tesseract chamber!
+      const gatePortalSanctum = new THREE.Group();
+      w0.add(gatePortalSanctum);
+
+      const gateTunnelFrames = [];
+      for (let f = 0; f < 16; f++) {
+        const zPos = -1.2 - f * 1.18;
+        const tNorm = f / 15;
+        const rad = THREE.MathUtils.lerp(4.4, 2.35, tNorm);
+        const octPts = [];
+        for (let k = 0; k <= 8; k++) {
+          const a = (k / 8) * Math.PI * 2 + Math.PI / 8;
+          octPts.push(new THREE.Vector3(Math.cos(a) * rad * 1.18, Math.sin(a) * rad, 0));
+        }
+        const frameMat = new THREE.LineBasicMaterial({
+          color: f % 3 === 0 ? 0xf8c471 : (f % 2 === 0 ? 0x00ffc6 : 0xb392f0),
+          transparent: true,
+          opacity: 0.14 + (1.0 - tNorm) * 0.24,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        });
+        const frameLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(octPts), frameMat);
+        frameLine.position.set(THREE.MathUtils.lerp(0, -0.35, tNorm), THREE.MathUtils.lerp(2.15, 2.65, tNorm), zPos);
+        gatePortalSanctum.add(frameLine);
+        gateTunnelFrames.push({ line: frameLine, baseOp: 0.14 + (1.0 - tNorm) * 0.24, idx: f, tNorm });
+      }
+
+      // Longitudinal golden-cyan 4D warp rails linking the K-Shield threshold directly to the inner Tesseract chamber
+      const gateWarpRailPts = [], gateWarpRailCols = [];
+      for (let r = 0; r < 24; r++) {
+        const a = (r / 24) * Math.PI * 2;
+        const x0 = Math.cos(a) * 4.8, y0 = 2.15 + Math.sin(a) * 3.9;
+        const x1 = -0.35 + Math.cos(a + 0.55) * 2.5, y1 = 2.68 + Math.sin(a + 0.55) * 2.2;
+        gateWarpRailPts.push(x0, y0, -0.8, x1, y1, -19.2);
+        gateWarpRailCols.push(0.98, 0.77, 0.44, 0.05, 0.96, 0.82);
+      }
+      const gateWarpRailsGeo = new THREE.BufferGeometry();
+      gateWarpRailsGeo.setAttribute('position', new THREE.Float32BufferAttribute(gateWarpRailPts, 3));
+      gateWarpRailsGeo.setAttribute('color', new THREE.Float32BufferAttribute(gateWarpRailCols, 3));
+      const gateWarpRailsMat = new THREE.LineBasicMaterial({
+        vertexColors: true, transparent: true, opacity: 0.18, blending: THREE.AdditiveBlending, depthWrite: false
+      });
+      gatePortalSanctum.add(new THREE.LineSegments(gateWarpRailsGeo, gateWarpRailsMat));
+
+      // Live Stereographic 4D Preview Tesseract suspended at (-0.35, 2.68, -13.8) beyond the parting wings
+      const gatePreviewTessGroup = new THREE.Group();
+      gatePreviewTessGroup.position.set(-0.35, 2.68, -13.8);
+      gatePortalSanctum.add(gatePreviewTessGroup);
+
+      const gatePreviewGlow = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: iceFlare, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false
+      }));
+      gatePreviewGlow.scale.set(9.5, 9.5, 1);
+      gatePreviewTessGroup.add(gatePreviewGlow);
+
+      const gatePreviewGoldCore = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: goldFlare, transparent: true, opacity: 0.28, blending: THREE.AdditiveBlending, depthWrite: false
+      }));
+      gatePreviewGoldCore.scale.set(5.4, 5.4, 1);
+      gatePreviewTessGroup.add(gatePreviewGoldCore);
+
+      const gatePrevEdgePos = new Float32Array(32 * 2 * 3);
+      const gatePrevEdgeCol = new Float32Array(32 * 2 * 3);
+      const gatePrevEdgeGeo = new THREE.BufferGeometry();
+      gatePrevEdgeGeo.setAttribute('position', new THREE.BufferAttribute(gatePrevEdgePos, 3));
+      gatePrevEdgeGeo.setAttribute('color', new THREE.BufferAttribute(gatePrevEdgeCol, 3));
+      const gatePrevTessMat = new THREE.LineBasicMaterial({
+        vertexColors: true, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false
+      });
+      gatePreviewTessGroup.add(new THREE.LineSegments(gatePrevEdgeGeo, gatePrevTessMat));
+
       // WORLD 0.5 (INDEX 1): STANDALONE 4D TESSERACT HYPERCUBE & INFINITE TIMELINE MATRIX
       // Real 4D (x,y,z,w) -> 3D stereographic projection rotating through XW & YW hyperspace planes
       // paired with Interstellar golden/prismatic timeline light curtains & sacred octagram geometry!
@@ -7659,6 +8229,86 @@
       registerPin(1, -2.4, 4.4, -10.5, '4D HYPERCUBE // 並列時間軸の折り畳み', '複数の未来分岐を同時に検証する高次元設計', '4D HYPERCUBE PROJECTION', 'Folds parallel execution timelines into one space');
       registerPin(1, -0.4, 4.75, -10.5, 'SCCH 26-PASS SYNC // 時間を超える記憶網', '過去バグと現在グラフを常時結合する四次元記憶', '26-PASS TEMPORAL MEMORY', 'Binds past failures & live repo state across time');
       registerPin(1, 2.0, 4.2, -10.5, 'COUNTERFACTUAL PRUNING // 死に筋の事前排除', '壊れる9本の未来をシミュレーション内で先に捨てる', 'COUNTERFACTUAL BRANCH PRUNING', 'Discards failing branches before committing capital');
+
+      // V16.0 Plane 02 Tesseract Iteration:
+      // 1) 12 Live-Deforming Translucent 4D Hyper-Cell Glass Faces turning inside-out in hyperspace
+      const TESS_QUAD_FACES = [
+        // Inner W=-1 cell faces
+        [0, 1, 3, 2], [4, 5, 7, 6], [0, 1, 5, 4], [2, 3, 7, 6],
+        // Outer W=+1 cell faces
+        [8, 9, 11, 10], [12, 13, 15, 14],
+        // 4D W-bridging hyper-frustum faces connecting W=-1 to W=+1!
+        [0, 1, 9, 8], [2, 3, 11, 10], [4, 5, 13, 12], [6, 7, 15, 14], [0, 2, 10, 8], [5, 7, 15, 13]
+      ];
+      const tessFacePos = new Float32Array(TESS_QUAD_FACES.length * 6 * 3);
+      const tessFaceCol = new Float32Array(TESS_QUAD_FACES.length * 6 * 3);
+      const tessFaceGeo = new THREE.BufferGeometry();
+      tessFaceGeo.setAttribute('position', new THREE.BufferAttribute(tessFacePos, 3));
+      tessFaceGeo.setAttribute('color', new THREE.BufferAttribute(tessFaceCol, 3));
+      const tessFaceMesh = new THREE.Mesh(tessFaceGeo, new THREE.MeshBasicMaterial({
+        vertexColors: true, transparent: true, opacity: 0.13, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false
+      }));
+      tessCoreGroup.add(tessFaceMesh);
+
+      // 2) 4D Spatial Replay Laser Slicing Plane sweeping across the hypercube (echoing 3D Fortnite Replay Parser + SCCH)
+      const tessSliceGroup = new THREE.Group();
+      const tessSlicePlane = new THREE.Mesh(
+        new THREE.PlaneGeometry(4.6, 4.6),
+        new THREE.MeshBasicMaterial({ color: 0x00ffc6, transparent: true, opacity: 0.08, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      tessSlicePlane.rotation.x = Math.PI * 0.5;
+      const tessSliceBorder = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.PlaneGeometry(4.6, 4.6)),
+        new THREE.LineBasicMaterial({ color: 0x7effdf, transparent: true, opacity: 0.52, blending: THREE.AdditiveBlending })
+      );
+      tessSliceBorder.rotation.x = Math.PI * 0.5;
+      tessSliceGroup.add(tessSlicePlane);
+      tessSliceGroup.add(tessSliceBorder);
+      tessCoreGroup.add(tessSliceGroup);
+
+      // 3) 6 Orbiting Counterfactual Child-Tesseracts (Multi-Agent Parallel Branching: 2 Verified Emerald-Gold, 4 Pruned Crimson)
+      const tessChildBranches = [];
+      const tessBranchTetherPos = new Float32Array(6 * 2 * 3);
+      const tessBranchTetherCol = new Float32Array(6 * 2 * 3);
+      const tessBranchTetherGeo = new THREE.BufferGeometry();
+      tessBranchTetherGeo.setAttribute('position', new THREE.BufferAttribute(tessBranchTetherPos, 3));
+      tessBranchTetherGeo.setAttribute('color', new THREE.BufferAttribute(tessBranchTetherCol, 3));
+      tessCoreGroup.add(new THREE.LineSegments(tessBranchTetherGeo, new THREE.LineBasicMaterial({
+        vertexColors: true, transparent: true, opacity: 0.65, blending: THREE.AdditiveBlending, depthWrite: false
+      })));
+
+      for (let b = 0; b < 6; b++) {
+        const isVerifiedWinner = (b === 0 || b === 3);
+        const childG = new THREE.Group();
+        const outerBox = new THREE.LineSegments(
+          new THREE.EdgesGeometry(new THREE.BoxGeometry(0.62, 0.62, 0.62)),
+          new THREE.LineBasicMaterial({
+            color: isVerifiedWinner ? 0x00ffc6 : 0xfb7185,
+            transparent: true, opacity: 0.78, blending: THREE.AdditiveBlending
+          })
+        );
+        const innerBox = new THREE.LineSegments(
+          new THREE.EdgesGeometry(new THREE.BoxGeometry(0.30, 0.30, 0.30)),
+          new THREE.LineBasicMaterial({
+            color: isVerifiedWinner ? 0xf8c471 : 0xf43f5e,
+            transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending
+          })
+        );
+        const childFlare = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: isVerifiedWinner ? greenFlare : redFlare,
+          transparent: true, opacity: 0.65, blending: THREE.AdditiveBlending, depthWrite: false
+        }));
+        childFlare.scale.setScalar(1.15);
+        childG.add(outerBox); childG.add(innerBox); childG.add(childFlare);
+        tessCoreGroup.add(childG);
+        tessChildBranches.push({
+          group: childG, outerBox, innerBox, childFlare,
+          isVerifiedWinner,
+          baseAng: (b / 6) * Math.PI * 2,
+          yBias: (b % 2 === 0 ? 1 : -1) * (0.85 + (b % 3) * 0.35),
+          rad: 3.45 + (b % 2) * 0.55
+        });
+      }
 
       // WORLD 1: DEEP COSMOS ODYSSEY (ACT 1: PLANET EARTH LEO -> ACT 2: MILKY WAY GALAXY -> ACT 3: EVER-EXPANDING UNIVERSE)
       const w1 = new THREE.Group();
@@ -8180,6 +8830,57 @@
         distantSpiralSprites.push(sp);
       }
 
+      // V16.0 Plane 03 AI Astrophysics Solver Overlays:
+      // 1) Earth J2 Spherical Harmonic Geodesic Cage
+      const earthHarmonicCage = new THREE.Mesh(
+        new THREE.SphereGeometry(3.08, 18, 12),
+        new THREE.MeshBasicMaterial({ color: 0x5efce8, wireframe: true, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      earthSystem.add(earthHarmonicCage);
+
+      // 2) Solar System Keplerian Resonance & Hohmann Transfer Solver Arcs
+      const solarSolverGroup = new THREE.Group();
+      neighborPlanetsGroup.add(solarSolverGroup);
+      for (let aIdx = 0; aIdx < 3; aIdx++) {
+        const rStart = aIdx === 0 ? 3.2 : (aIdx === 1 ? 5.4 : 9.2);
+        const rEnd = aIdx === 0 ? 5.4 : (aIdx === 1 ? 9.2 : 12.6);
+        const arcPts = [];
+        for (let s = 0; s <= 40; s++) {
+          const u = s / 40;
+          const ang = aIdx * 1.7 + u * Math.PI;
+          const rr = THREE.MathUtils.lerp(rStart, rEnd, Math.sin(u * Math.PI * 0.5));
+          arcPts.push(new THREE.Vector3(Math.cos(ang) * rr, Math.sin(u * Math.PI) * 0.65, Math.sin(ang) * rr));
+        }
+        solarSolverGroup.add(new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(arcPts),
+          new THREE.LineBasicMaterial({ color: 0xf8c471, transparent: true, opacity: 0.46, blending: THREE.AdditiveBlending })
+        ));
+      }
+
+      // 3) Milky Way Flat Rotation Curve Velocity Rings & Invisible Dark-Matter NFW Halo Wireframe
+      const galaxySolverGroup = new THREE.Group();
+      galaxySystem.add(galaxySolverGroup);
+      const galSolverMats = [];
+      [4.5, 8.5, 12.8, 16.4].forEach((rad, idx) => {
+        const rPts = [];
+        for (let k = 0; k <= 72; k++) {
+          const a = (k / 72) * Math.PI * 2;
+          rPts.push(new THREE.Vector3(Math.cos(a) * rad, 0.05, Math.sin(a) * rad));
+        }
+        const m = new THREE.LineBasicMaterial({
+          color: idx % 2 === 0 ? 0x00ffc6 : 0xf8c471,
+          transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false
+        });
+        galaxySolverGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(rPts), m));
+        galSolverMats.push(m);
+      });
+      const nfwHaloMat = new THREE.MeshBasicMaterial({
+        color: 0xb392f0, wireframe: true, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false
+      });
+      const nfwHaloMesh = new THREE.Mesh(new THREE.IcosahedronGeometry(16.8, 2), nfwHaloMat);
+      nfwHaloMesh.scale.set(1.0, 0.58, 1.0);
+      galaxySolverGroup.add(nfwHaloMesh);
+
       // WORLD 2: LIVE CELLULAR MITOSIS, CELLULAR STUDY & BIO-PHYSIOLOGY
       const w2 = new THREE.Group();
       w2.visible = false;
@@ -8376,6 +9077,83 @@
       );
       w2.add(plasmaMatter);
 
+      // V16.0 Plane 04 AI Cell Manipulation, Wellness Readiness & AI-Augmented Immunotherapy:
+      // 1) Mutated Chromatid Locus + AI CV Scan Reticle + Dual Optical-Tweezer Repair Micro-Beams on Dividing Cell
+      const cellManipGroup = new THREE.Group();
+      mitosisGroup.add(cellManipGroup);
+
+      const mutantLocusMat = new THREE.MeshStandardMaterial({
+        color: 0xfb7185, emissive: 0x881337, roughness: 0.2, metalness: 0.3, transparent: true, opacity: 0.96
+      });
+      const mutantLocusMesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.16, 1), mutantLocusMat);
+      cellManipGroup.add(mutantLocusMesh);
+
+      const mutantLocusFlare = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: redFlare, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false
+      }));
+      mutantLocusFlare.scale.setScalar(0.95);
+      cellManipGroup.add(mutantLocusFlare);
+
+      const repairedLocusFlare = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: greenFlare, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false
+      }));
+      repairedLocusFlare.scale.setScalar(1.25);
+      cellManipGroup.add(repairedLocusFlare);
+
+      const cvScanRingMat = new THREE.MeshBasicMaterial({
+        color: 0x00ffc6, transparent: true, opacity: 0.68, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false
+      });
+      const cvScanRing = new THREE.Mesh(new THREE.RingGeometry(1.48, 1.56, 64), cvScanRingMat);
+      cvScanRing.rotation.x = Math.PI * 0.5;
+      cellManipGroup.add(cvScanRing);
+
+      // Dual Optical-Tweezer / CRISPR Micro-Beam Cones converging from upper left & right probes
+      const manipBeamGeo = new THREE.BufferGeometry();
+      manipBeamGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(4 * 3), 3));
+      const manipBeamMat = new THREE.LineBasicMaterial({
+        color: 0x5efce8, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending
+      });
+      const manipBeamLines = new THREE.LineSegments(manipBeamGeo, manipBeamMat);
+      cellManipGroup.add(manipBeamLines);
+
+      const manipProbeMat = new THREE.MeshPhysicalMaterial({ color: 0x90e0ef, emissive: 0x0b3b4c, roughness: 0.2, metalness: 0.8, clearcoat: 1.0 });
+      const manipProbeL = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.45, 12), manipProbeMat);
+      const manipProbeR = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.45, 12), manipProbeMat);
+      manipProbeL.position.set(-1.65, 1.85, 0.55); manipProbeL.rotation.z = -0.68;
+      manipProbeR.position.set(1.65, 1.85, 0.55);  manipProbeR.rotation.z = 0.68;
+      cellManipGroup.add(manipProbeL); cellManipGroup.add(manipProbeR);
+
+      // 2) Health & Cognitive Wellness Biometric Readiness Wave Rings around Erythrocyte Cluster
+      const wellnessRings = [];
+      for (let wr = 0; wr < 3; wr++) {
+        const wRing = new THREE.Mesh(
+          new THREE.RingGeometry(0.85, 0.92, 48),
+          new THREE.MeshBasicMaterial({ color: wr % 2 === 0 ? 0x00ffc6 : 0xf8c471, transparent: true, opacity: 0.0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
+        );
+        wRing.position.set(-4.8, 2.25, -11.2);
+        w2.add(wRing);
+        wellnessRings.push({ mesh: wRing, phase: wr / 3 });
+      }
+
+      // 3) AI-Augmented Immunotherapy Target Lock & Rogue Cell Neutralization next to Immune Leukocyte
+      const rogueTargetGroup = new THREE.Group();
+      rogueTargetGroup.position.set(1.65, -0.35, 0.25);
+      const rogueCoreMat = new THREE.MeshStandardMaterial({
+        color: 0xf43f5e, emissive: 0x7f1d1d, roughness: 0.35, metalness: 0.2, transparent: true, opacity: 0.9
+      });
+      const rogueCoreMesh = new THREE.Mesh(new THREE.IcosahedronGeometry(0.42, 1), rogueCoreMat);
+      const rogueTargetReticle = new THREE.Mesh(
+        new THREE.RingGeometry(0.56, 0.62, 32),
+        new THREE.MeshBasicMaterial({ color: 0x00ffc6, transparent: true, opacity: 0.75, side: THREE.DoubleSide, blending: THREE.AdditiveBlending })
+      );
+      rogueTargetGroup.add(rogueCoreMesh);
+      rogueTargetGroup.add(rogueTargetReticle);
+      immuneGroup.add(rogueTargetGroup);
+
+      const immuneLockBeamGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, 0, 0), new THREE.Vector3(1.65, -0.35, 0.25)]);
+      const immuneLockBeamMat = new THREE.LineBasicMaterial({ color: 0x00ffc6, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending });
+      immuneGroup.add(new THREE.Line(immuneLockBeamGeo, immuneLockBeamMat));
+
       // WORLD 3: ANATOMICAL 3D HUMAN BRAIN ATLAS, EMOTION MAPPING & SELF-ITERATING AI
       const w3 = new THREE.Group();
       w3.visible = false;
@@ -8420,6 +9198,7 @@
       brainAssembly.add(new THREE.Points(createAnatomicalHemispherePoints(-1), brainPointMat));
       brainAssembly.add(new THREE.Points(createAnatomicalHemispherePoints(1), brainPointMat));
 
+      const corticalShellFadeU = { value: 1.0 };
       function createCorticalShell(sideSign) {
         const geo = new THREE.SphereGeometry(1.0, 44, 34), p = geo.attributes.position;
         for (let i = 0; i < p.count; i++) {
@@ -8430,9 +9209,10 @@
         }
         geo.computeVertexNormals();
         return new THREE.Mesh(geo, new THREE.ShaderMaterial({
+          uniforms: { uShellFade: corticalShellFadeU },
           transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
           vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vN = normalize(normalMatrix*normal); vec4 mv = modelViewMatrix*vec4(position,1.0); vV = -mv.xyz; gl_Position = projectionMatrix*mv; }`,
-          fragmentShader: `varying vec3 vN; varying vec3 vV; void main(){ float r = pow(1.0 - max(dot(normalize(vN), normalize(vV)), 0.0), 2.3); gl_FragColor = vec4(mix(vec3(0.18,0.62,0.88), vec3(0.96,0.68,0.38), r), r * 0.34); }`
+          fragmentShader: `uniform float uShellFade; varying vec3 vN; varying vec3 vV; void main(){ float r = pow(1.0 - max(dot(normalize(vN), normalize(vV)), 0.0), 2.3); gl_FragColor = vec4(mix(vec3(0.18,0.62,0.88), vec3(0.96,0.68,0.38), r), r * 0.34 * uShellFade); }`
         }));
       }
       brainAssembly.add(createCorticalShell(-1));
@@ -8447,12 +9227,14 @@
       }
       const cerebGeo = new THREE.BufferGeometry();
       cerebGeo.setAttribute('position', new THREE.BufferAttribute(cerebPts, 3));
-      brainAssembly.add(new THREE.Points(cerebGeo, new THREE.PointsMaterial({
+      const cerebPointMat = new THREE.PointsMaterial({
         color: 0x5eead4, size: 0.045, transparent: true, opacity: 0.76, blending: THREE.AdditiveBlending, depthWrite: false
-      })));
+      });
+      brainAssembly.add(new THREE.Points(cerebGeo, cerebPointMat));
 
       const stemCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(0, -0.2, -0.3), new THREE.Vector3(0, -1.0, -0.45), new THREE.Vector3(0, -1.9, -0.6)]);
-      brainAssembly.add(new THREE.Mesh(new THREE.TubeGeometry(stemCurve, 18, 0.22, 10, false), new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, emissive: 0x092438, roughness: 0.25, metalness: 0.3, clearcoat: 0.8, transparent: true, opacity: 0.42 })));
+      const outerStemMat = new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, emissive: 0x092438, roughness: 0.25, metalness: 0.3, clearcoat: 0.8, transparent: true, opacity: 0.42 });
+      brainAssembly.add(new THREE.Mesh(new THREE.TubeGeometry(stemCurve, 18, 0.22, 10, false), outerStemMat));
 
       const brainHubs = [
         new THREE.Vector3(0.55, 0.45, 1.75),  new THREE.Vector3(-0.55, 0.45, 1.75),
@@ -8568,6 +9350,43 @@
       for (let i = 0; i < 140; i++) {
         innerSynData.push({ curve: innerTractCurves[i % innerTractCurves.length], t: Math.random(), speed: 0.42 + Math.random() * 0.65 });
       }
+
+      // V16.0 Plane 05 Deep Inner Neural Relay Nuclei & Thalamic Connectome Hubs (shine brightly as outer cortex fades!)
+      const innerNucleiList = [];
+      const innerNucleiCoords = [
+        [0.0, 0.12, 0.05, 0xf8c471],    // Central Thalamus Relay
+        [-0.42, -0.05, 0.22, 0x00ffc6], // Left Hippocampal Memory Core
+        [0.42, -0.05, 0.22, 0x00ffc6],  // Right Hippocampal Memory Core
+        [-0.38, 0.38, 1.05, 0x90e0ef],  // Left Prefrontal Executive Node
+        [0.38, 0.38, 1.05, 0x90e0ef],   // Right Prefrontal Executive Node
+        [0.0, 0.48, -0.55, 0xb392f0],   // Cingulate Integration Hub
+        [-0.45, 0.18, -1.05, 0xf8c471], // Left Visual Association Core
+        [0.45, 0.18, -1.05, 0xf8c471]   // Right Visual Association Core
+      ];
+      const innerHubBridgePts = [];
+      innerNucleiCoords.forEach((nc, idx) => {
+        const nMat = new THREE.MeshBasicMaterial({ color: nc[3], transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false });
+        const nMesh = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 14), nMat);
+        nMesh.position.set(nc[0], nc[1], nc[2]);
+        const nHalo = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: idx % 2 === 0 ? goldFlare : greenFlare, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false
+        }));
+        nHalo.position.set(nc[0], nc[1], nc[2]);
+        nHalo.scale.setScalar(0.85);
+        innerBrainGroup.add(nMesh);
+        innerBrainGroup.add(nHalo);
+        innerNucleiList.push({ mesh: nMesh, mat: nMat, halo: nHalo, phase: idx * 0.9 });
+        for (let j = idx + 1; j < innerNucleiCoords.length; j++) {
+          innerHubBridgePts.push(nc[0], nc[1], nc[2], innerNucleiCoords[j][0], innerNucleiCoords[j][1], innerNucleiCoords[j][2]);
+        }
+      });
+      const innerHubBridgeMat = new THREE.LineBasicMaterial({
+        color: 0xf8c471, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false
+      });
+      innerBrainGroup.add(new THREE.LineSegments(
+        new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(innerHubBridgePts, 3)),
+        innerHubBridgeMat
+      ));
 
       // WORLD 4: MOLECULAR ISOMERS (Δ9-THC vs CBD), SUBQUANTUM MATH & HEX-CRYPTOLOGY
       const w4 = new THREE.Group();
@@ -8734,6 +9553,66 @@
         dnaRungData.push({ nodeA, nodeB, barA, barB, zLocal, baseAngle, idx: i });
       }
       w4.add(dnaExitGroup);
+
+      // V16.0 Plane 06 Molecular Storyline Actors (Bond Scan -> Receptor Lock vs. Allosteric Deflection -> Intracellular Signal Cascade)
+      // 1) AI Quantum Bond-Angle Scanner Ring (highlights atom #13 pyran ring difference in Chapter 1)
+      const isomerScanRingMat = new THREE.MeshBasicMaterial({
+        color: 0x00ffc6, transparent: true, opacity: 0.0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false
+      });
+      const isomerScanRingL = new THREE.Mesh(new THREE.RingGeometry(0.45, 0.54, 40), isomerScanRingMat);
+      const isomerScanRingR = new THREE.Mesh(new THREE.RingGeometry(0.45, 0.54, 40), isomerScanRingMat);
+      w4.add(isomerScanRingL);
+      w4.add(isomerScanRingR);
+
+      // 2) Orthosteric Primary Pocket Lock Halo (top of 7-helix GPCR where closed-ring Δ9-THC docks)
+      const orthostericLockRingMat = new THREE.MeshBasicMaterial({
+        color: 0xf8c471, transparent: true, opacity: 0.0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false
+      });
+      const orthostericLockRing = new THREE.Mesh(new THREE.RingGeometry(0.68, 0.84, 48), orthostericLockRingMat);
+      orthostericLockRing.rotation.x = Math.PI * 0.5;
+      orthostericLockRing.position.set(0, 0.92, 0);
+      gpcrGroup.add(orthostericLockRing);
+
+      // 3) Side Allosteric Modulator Site Ring (outer side of GPCR where open-ring CBD binds after rebounding from primary pocket)
+      const allostericPocketMat = new THREE.MeshBasicMaterial({
+        color: 0x4ade80, transparent: true, opacity: 0.0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false
+      });
+      const allostericPocketRing = new THREE.Mesh(new THREE.RingGeometry(0.42, 0.52, 36), allostericPocketMat);
+      allostericPocketRing.rotation.y = Math.PI * 0.38;
+      allostericPocketRing.position.set(1.05, 0.15, 0.35);
+      gpcrGroup.add(allostericPocketRing);
+
+      // 4) Intracellular G-Protein & Second-Messenger Signal Cascade shooting below the phospholipid bilayer into the cell!
+      const CASCADE_N = 54;
+      const gpcrCascadeList = [];
+      const gpcrCascadeGroup = new THREE.Group();
+      w4.add(gpcrCascadeGroup);
+      for (let c = 0; c < CASCADE_N; c++) {
+        const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: c % 3 === 0 ? greenFlare : goldFlare,
+          transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false
+        }));
+        sp.scale.setScalar(0.32 + (c % 3) * 0.14);
+        gpcrCascadeGroup.add(sp);
+        gpcrCascadeList.push({
+          sprite: sp,
+          phase: c / CASCADE_N,
+          ang: (c * 2.39996),
+          spread: 0.45 + (c % 7) * 0.38,
+          speed: 0.65 + (c % 5) * 0.18
+        });
+      }
+      const cascadeWaveRings = [];
+      for (let cw = 0; cw < 3; cw++) {
+        const cMat = new THREE.MeshBasicMaterial({
+          color: cw % 2 === 0 ? 0xf8c471 : 0x00ffc6,
+          transparent: true, opacity: 0.0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false
+        });
+        const cMesh = new THREE.Mesh(new THREE.RingGeometry(0.75, 0.86, 48), cMat);
+        cMesh.rotation.x = Math.PI * 0.5;
+        gpcrCascadeGroup.add(cMesh);
+        cascadeWaveRings.push({ mesh: cMesh, mat: cMat, phase: cw / 3 });
+      }
 
       // WORLD 5: CIVILIZATION EVOLUTION, RED LOOP TRAP vs. KAZZ EXPRESSWAY
       const w5 = new THREE.Group();
@@ -9307,7 +10186,164 @@
         }
       };
 
-      // Map each plane index (0..5) to its primary & secondary 3D holographic artifacts for the desktop dock
+      // Ensure every spotlight slot (0-0..6-2) maps cleanly to a rich 3D visual breakdown
+      const EXTRA_PLANE_EXAMPLES = {
+        '0-1': {
+          tag: 'PLANE 01 // MODEL PRE-TRAINING, SELF-ITERATION & BLIND QA',
+          titleJa: 'LLM事前学習キュレーション & 10課題ブラインドQA監査基盤',
+          titleEn: 'Model Pre-Training, Self-Iteration & 10-Task Blind QA Engine',
+          img: 'assets/showcase-tesseract-3d.webp',
+          kpis: ['PRE-TRAIN CURATION', '10-TASK BLIND QA', '$0 EXTRA INFRA'],
+          bulletsJa: [
+            'ドメイン特化コーパス選別・合成軌道生成から自己反復ファインチューニングまで一貫設計',
+            '人間の手戻り分数・失敗率・1承認成果あたり実コストを盲検テストで定量測定',
+            '本番失敗ログを自動で評価ベンチマークへ還流させる自己進化ループ'
+          ],
+          bulletsEn: [
+            'Curates high-signal pre-training trajectories and synthetic verification pairs',
+            'Measures hard failure rates, human review minutes, and cost per accepted output',
+            'Feeds every production edge case back into permanent blind regression suites'
+          ],
+          captionJa: 'AIを雰囲気ではなく冷徹な計測プロトコルで鍛え上げる評価工場。',
+          captionEn: 'Turns model evaluation and self-iteration into a measurable engineering discipline.'
+        },
+        '1-2': {
+          tag: 'PLANE 02 // AI COMPETITIVE GAMING COACH & FIGHT LAB',
+          titleJa: 'AI競技ゲーミングコーチ & 反事実ファイトラボ分岐解析',
+          titleEn: 'AI Competitive Gaming Coach & Counterfactual Fight-Lab Engine',
+          img: 'assets/showcase-fightlab-3d.webp',
+          kpis: ['68× 1ST PLACE', '$198,500+ EARNED', 'COUNTERFACTUAL AI'],
+          bulletsJa: [
+            '3D空間リプレイから交戦前の角度・高所・資源消費・反応遅延を自動抽出',
+            '「どの1手を変えれば勝率が反転したか」をAIコーチが反事実シミュレーションで提示',
+            '全米トップ水準の育成実績（68回優勝・419回Top10）をソフトウェアへ体系化'
+          ],
+          bulletsEn: [
+            'Extracts sightlines, layer control, resource burn, and reaction timing from 3D replays',
+            'Simulates counterfactual micro-decisions to isolate the single highest-EV adjustment',
+            'Encodes coaching methodology behind 68 first-place finishes and $198.5K+ prize earnings'
+          ],
+          captionJa: 'トップ選手の頭脳とコーチの眼をAI推論パイプラインへ落とし込んだ実戦システム。',
+          captionEn: ' Championship coaching intelligence distilled into an interactive 3D AI coach.'
+        },
+        '2-1': {
+          tag: 'PLANE 03 // NATIONWIDE U18 LEAGUE AUTOMATION & 1M+ SCALE',
+          titleJa: '全米U18 eスポーツリーグ自動化 & 100万人コミュニティ基盤',
+          titleEn: 'Nationwide U18 League Automation & 1M+ Community Infrastructure',
+          img: 'assets/showcase-physics-3d.webp',
+          kpis: ['NATIONWIDE U18', '1M+ DISCORD MEMBERS', '1 BILLION+ CLICKS'],
+          bulletsJa: [
+            '全米規模のロスター資格照合、対戦表自動編成、試合テレメトリ回収、裁定ログを一元自動化',
+            'Discord等で累計100万人超のメンバーを管理してきた高負荷ボット＆モデレーション網',
+            'タレント・組織・ブランド協業で累計10億クリック超を生み出した配信導線と直結'
+          ],
+          bulletsEn: [
+            'Automates national U18 roster verification, bracket ops, match telemetry, and standings',
+            'Backed by battle-tested Discord architecture that has managed over 1,000,000 members',
+            'Connected directly to media and talent engines with over 1,000,000,000 clicks accrued'
+          ],
+          captionJa: '全国規模の大会運営と100万人規模のコミュニティを少人数で回す自動化インフラ。',
+          captionEn: 'High-concurrency league and community automation proven at nationwide scale.'
+        },
+        '3-2': {
+          tag: 'PLANE 04 // AI-AUGMENTED PRECISION MEDICINE & CELL REPAIR',
+          titleJa: 'AI誘導セルマニピュレーション & 臨床バイオマーカー分離台帳',
+          titleEn: 'AI-Guided Cell Manipulation QA & Clinical Biomarker Ledger',
+          img: 'assets/showcase-mitosis-3d.webp',
+          kpis: ['OPTICAL-TWEEZER QA', 'SUBJECTIVE ≠ SENSOR', 'LONGEVITY & MED'],
+          bulletsJa: [
+            '顕微鏡CVスキャンで分裂異常を即座に特定し、精密操作プロセスの偽陽性を遮断',
+            '患者の主観申告とウェアラブル・血液・細胞センサー値をスキーマレベルで完全分離',
+            '創薬R&Dから予防医療・コンディショニングまで応用可能な高信頼バイオ台帳'
+          ],
+          bulletsEn: [
+            'Real-time CV anomaly detection guiding micro-manipulation and wet-lab assay QA',
+            'Structurally separates subjective patient logs from objective clinical sensor biomarkers',
+            'Bridges precision cellular medicine, recovery science, and longitudinal health tracking'
+          ],
+          captionJa: 'AIの視覚精度と厳格なデータ分離で医療とウェルネスの再現性を引き上げる。',
+          captionEn: 'Brings deterministic CV verification and clean attribution to AI-augmented medicine.'
+        },
+        '4-2': {
+          tag: 'PLANE 05 // 5+ YRS DAILY OPS & P2P MENTORSHIP TEAM',
+          titleJa: '5年超の毎日運営（XPLOC）& P2P専門コーチングスタッフ陣',
+          titleEn: '5+ Yrs Daily Live Ops (XPLOC) & P2P Mentorship Staff Team',
+          img: 'assets/showcase-maslow-3d.webp',
+          kpis: ['EST. 2020 / 2021', 'LAST FOUNDING U18 ORG', 'P2P STAFF TEAM'],
+          bulletsJa: [
+            '2021年創設Tier 2組織から発展し、全米U18最後のオリジナル創設組織XPLOCを毎日運営',
+            'ビジネス・競技ゲーミング・ソフトウェア工学のP2P（対人密着）指導スタッフ陣を統括',
+            'AIが事務と分析を黒子として担い、人間メンターが100%の熱量で向き合う理想の分業'
+          ],
+          bulletsEn: [
+            'Founded Tier 2 org in 2021 -> operating XP League OC, Last Original Founding U18 Org',
+            'Staffed P2P mentorship across Business, Competitive Gaming, and Software Engineering',
+            'Ambient AI handles prep and telemetry so human coaches deliver 100% personal presence'
+          ],
+          captionJa: '画面の向こうのアルゴリズムではなく、毎日顔を合わせる人間の信頼をAIで支える。',
+          captionEn: 'Real daily human mentorship supercharged by ambient AI harnesses.'
+        },
+        '5-1': {
+          tag: 'PLANE 06 // HARDWARE ENDPOINTS, FIRMWARE & SECURITY RESEARCH',
+          titleJa: 'プラットフォーム境界セキュリティ研究 & 専用ハードウェア開発',
+          titleEn: 'Platform Security Boundary Research & Custom Hardware Stack',
+          img: 'assets/showcase-isomers-3d.webp',
+          kpis: ['SONY → WINDOWS', '$39 MAC SUITE', 'FPGA / CUSTOM PCB'],
+          bulletsJa: [
+            'コンソールからOSカーネル境界（Sony達成 → 次期Windows）まで踏み込む低レイヤ検証力',
+            'BridgeConnector($39)から署名済みインラインFW、CVハードエンドポイントへ垂直展開',
+            '1ビットのプロトコル不整合も見逃さない防御・ハードウェア一体設計'
+          ],
+          bulletsEn: [
+            'Low-level platform & anti-tamper security testing research (Defeated: Sony | Next: Windows)',
+            'Graduates $39 signed diagnostic software into inline firmware, CV endpoints & custom PCBs',
+            'Bit-exact hardware-software boundary mastery turned into commercial defensive products'
+          ],
+          captionJa: '最深部のバイナリと物理基板の両方を触れる稀有なフルスタック実装力。',
+          captionEn: 'Rare full-stack reach from kernel/protocol boundaries straight down to custom silicon.'
+        },
+        '5-2': {
+          tag: 'PLANE 06 // RECEPTOR DOCKING STORYLINE & HEX-CRYPTOLOGY',
+          titleJa: 'GPCR受容体ロック・細胞内カスケードと多層16進暗号監査',
+          titleEn: 'GPCR Receptor Docking Cascade & Multi-Layer Hex-Cryptology',
+          img: 'assets/showcase-isomers-3d.webp',
+          kpis: ['ORTHOSTERIC LOCK', 'ALLOSTERIC SHIELD', 'HEX BIT AUDIT'],
+          bulletsJa: [
+            '閉環Δ9-THCが7回膜貫通ポケットを起動し細胞内シグナルを発火させる一方、開環CBDは側面調整枠へ結合',
+            '「同じ材料でも1結合で役割が激変する」原理をそのまま暗号鍵派生と署名監査へ応用',
+            '平均1,022万ドルのデータ侵害リスク(IBM 2025)をプロトコル境界で封じ込める'
+          ],
+          bulletsEn: [
+            'Closed-ring THC locks the 7-helix pocket & fires G-protein cascades; open-ring CBD modulates the side pocket',
+            'Mirrors how a single bit flip in hex-protocol framing separates valid auth from total breach',
+            'Hardens pairing handshakes, firmware signatures, and enterprise agent egress boundaries'
+          ],
+          captionJa: '分子の立体選択性と暗号のビット境界を一つの美しい物語として可視化。',
+          captionEn: 'Visualizes why microscopic structural fidelity governs both pharmacology and security.'
+        },
+        '6-2': {
+          tag: 'PLANE 07 // B2B · B2C · NON-PROFIT & PARTNER ECOSYSTEM',
+          titleJa: '2020年からの蓄積：3セクター運用力とグローバル協業実績',
+          titleEn: 'Slow Cooking Since 2020: B2B/B2C/Non-Profit & Partner Pedigree',
+          img: 'assets/showcase-tactical-3d.webp',
+          kpis: ['RED BULL · NORTON', 'RESPAWN · NPAY', 'USA GAMES · COPE'],
+          bulletsJa: [
+            'Red Bull Gaming, Norton Gaming, RESPAWN, USA Games 2022, Npay(Korea), COPEとの実績',
+            'B2B法人契約・B2C消費者製品・Non-Profit青少年/保護者活動の全車線で実働可能',
+            '6年間の仕込みを終え、初期パートナー・コミュニティと共に一気にスケールする転換点'
+          ],
+          bulletsEn: [
+            'Worked alongside Red Bull Gaming, Norton Gaming, RESPAWN, USA Games 2022, Npay (Korea) & COPE',
+            'Proven operational capacity across B2B enterprise, B2C direct-to-consumer, and Non-Profit lanes',
+            '6 years of foundation-laying since 2020 now ready to compound alongside early backers'
+          ],
+          captionJa: '一過性の思いつきではない。2020年から積み上げた実績と信用が次の飛躍を支える。',
+          captionEn: 'Six years of real partnerships, audience scale, and daily execution ready to accelerate.'
+        }
+      };
+      Object.assign(PLANE_EXAMPLES, EXTRA_PLANE_EXAMPLES);
+
+      // Map each plane index (0..6) to its primary & secondary 3D holographic artifacts for the desktop dock
       const PLANE_DOCK_KEYS = [
         ['0-0', '0-2'],
         ['1-0', '1-1'],
@@ -9483,9 +10519,11 @@
           });
         }
 
+        const snapBtnLbl = lang === 'ja' ? '案件解剖 ↗' : 'Snapshot ↗';
         offshootGrid.innerHTML = copy.offshoots.map((c, idx) => {
           const refKey = activePlaneIdx + '-' + idx;
           const refObj = PLANE_EXAMPLES[refKey];
+          const snapId = c.snapId || 'ai-factory';
           let thumbHtml = '';
           if (refObj && refObj.img) {
             thumbHtml = `<button type="button" class="spot-thumb-btn see-more-btn" data-ref="${refKey}" title="${escapeHtmlSafe(seeMoreLbl)}">` +
@@ -9495,6 +10533,10 @@
           } else if (refObj) {
             thumbHtml = `<button type="button" class="see-more-btn" data-ref="${refKey}">${seeMoreLbl}</button>`;
           }
+          const actionsHtml = `<div class="spot-actions-col">` +
+            `<button type="button" class="spot-snap-btn open-snap-btn" data-snap="${escapeHtmlSafe(snapId)}" title="Open Investor Technical Project Snapshot">${snapBtnLbl}</button>` +
+            thumbHtml +
+          `</div>`;
           return `<div class="offshoot-card ${idx === 0 ? 'stage-focused' : 'stage-dimmed'}">` +
              `<div class="spot-card-main">` +
                `<div class="flex items-center justify-between gap-2">` +
@@ -9506,7 +10548,7 @@
                  `<div class="mono offshoot-gate">${escapeHtmlSafe(c.gate)}</div>` +
                `</div>` +
              `</div>` +
-             thumbHtml +
+             actionsHtml +
            `</div>`;
         }).join('');
 
@@ -9526,6 +10568,14 @@
           btn.addEventListener('click', e => {
             e.stopPropagation();
             showExamplePopup(btn.dataset.ref);
+          });
+        });
+        offshootGrid.querySelectorAll('.open-snap-btn').forEach(btn => {
+          btn.addEventListener('click', e => {
+            e.stopPropagation();
+            if (typeof window.openInvestorProjectSnapshot === 'function') {
+              window.openInvestorProjectSnapshot(btn.dataset.snap, e);
+            }
           });
         });
 
@@ -9659,11 +10709,18 @@
         if (instant) { switchScene(); return; }
         if (isTransitioning) return;
         hideExamplePopup(true);
+        const isSeamlessGateToTess = (activePlaneIdx === 0 && wrappedIdx === 1 && !startNearEnd);
         isTransitioning = true;
         triggerAnamorphicSweep();
-        triggerWarpBurst();
-        transitionPunch = 0.65;
-        apertureTransition.style.opacity = '0.32';
+        if (!isSeamlessGateToTess) {
+          triggerWarpBurst();
+          transitionPunch = 0.65;
+          apertureTransition.style.opacity = '0.32';
+        } else {
+          // Seamless continuous portal fly-through from parted K-Shield straight into 4D Tesseract chamber!
+          transitionPunch = 0.16;
+          apertureTransition.style.opacity = '0.06';
+        }
         storyStage.classList.add('fading');
 
         setTimeout(() => {
@@ -9924,49 +10981,103 @@
         updateSequentialStageFocus(activePlaneIdx, subStageIdx, progress);
 
         if (activePlaneIdx === 0) {
-          // PLANE 01 (GATE): Sealed monumental K-Shield threshold -> dramatic late opening (0.66->0.96) & push-through
-          const openT = THREE.MathUtils.smoothstep(progress, 0.66, 0.96);
-          const approachZ = THREE.MathUtils.lerp(11.8, 5.4, THREE.MathUtils.smoothstep(progress, 0.0, 0.68));
-          const pushThroughZ = openT * 7.8;
-          const camZ = approachZ - pushThroughZ;
-          const bankingX = Math.sin(progress * Math.PI) * 0.36;
-          camera.position.set(bankingX, 1.78 + Math.sin(progress * Math.PI) * 0.12, camZ);
-          camera.lookAt(curLookX * 1.25, 1.92 + curLookY * 0.68, -8.5);
+          // V16.0 PLANE 01 (GATE): Approach sealed K-Shield (0.00-0.38) -> Wings part wide onto blazing 4D Hyper-Portal Tunnel
+          // & live Preview Tesseract (0.38-0.72) -> Fly smoothly through the portal into Plane 02's exact spatial entry (0.72-1.00)!
+          const seamTension = THREE.MathUtils.smoothstep(progress, 0.18, 0.44);
+          const openT = THREE.MathUtils.smoothstep(progress, 0.38, 0.74);
+          const flyThroughT = THREE.MathUtils.smoothstep(progress, 0.60, 1.00);
+
+          const approachZ = THREE.MathUtils.lerp(11.4, 5.8, THREE.MathUtils.smoothstep(progress, 0.0, 0.58));
+          const camZ = THREE.MathUtils.lerp(approachZ, -3.55, flyThroughT);
+          const camX = THREE.MathUtils.lerp(Math.sin(progress * Math.PI) * 0.28, -2.55, flyThroughT * 0.85);
+          const camY = THREE.MathUtils.lerp(1.86, 2.68, flyThroughT);
+          camera.position.set(camX, camY, camZ);
+          camera.lookAt(
+            THREE.MathUtils.lerp(0, -0.4, flyThroughT) + curLookX * 1.15,
+            THREE.MathUtils.lerp(2.05, 2.75, flyThroughT) + curLookY * 0.65,
+            THREE.MathUtils.lerp(-9.5, -10.5, flyThroughT)
+          );
+
           gateForgeSparks.position.y = (t * 0.42) % 2.2;
-          const seamTension = THREE.MathUtils.smoothstep(progress, 0.42, 0.70);
-          gateLightShaft.material.opacity = 0.035 + seamTension * 0.04 + openT * 0.13;
-          w0LeftWing.position.x = -openT * 5.6; w0LeftWing.rotation.y = openT * 0.68;
-          w0RightWing.position.x = openT * 5.6; w0RightWing.rotation.y = -openT * 0.68;
-          gateArchGroup.rotation.z = t * (0.12 + openT * 0.22);
-          gateArchGroup.scale.setScalar(1.0 + seamTension * 0.05 + openT * 0.22);
-          w0Flare.material.opacity = (0.45 + seamTension * 0.48) * (1.0 - openT * 0.65);
+          gateLightShaft.material.opacity = 0.04 + seamTension * 0.05 + openT * 0.11;
+          w0LeftWing.position.x = -openT * 6.4;  w0LeftWing.rotation.y = openT * 0.76;
+          w0RightWing.position.x = openT * 6.4;  w0RightWing.rotation.y = -openT * 0.76;
+          gateArchGroup.rotation.z = t * (0.14 + openT * 0.28);
+          gateArchGroup.scale.setScalar(1.0 + seamTension * 0.06 + openT * 0.28);
+          w0Flare.material.opacity = (0.42 + seamTension * 0.50) * (1.0 - openT * 0.78);
+
+          // Animate the 4D Hyper-Portal Tunnel & Live Preview Tesseract revealed behind the parting wings!
+          const portalReveal = 0.22 + openT * 0.78;
+          gateTunnelFrames.forEach(fr => {
+            fr.line.rotation.z = (fr.idx % 2 === 0 ? 1 : -1) * (t * 0.18 + fr.tNorm * 0.65);
+            fr.line.material.opacity = fr.baseOp * portalReveal * (0.82 + 0.18 * Math.sin(t * 2.4 - fr.idx * 0.4));
+          });
+          gateWarpRailsMat.opacity = 0.08 + openT * 0.34;
+          gatePreviewGlow.material.opacity = 0.12 + openT * 0.48;
+          gatePreviewGoldCore.material.opacity = 0.14 + openT * 0.52;
+          gatePrevTessMat.opacity = 0.18 + openT * 0.76;
+          gatePreviewTessGroup.position.z = THREE.MathUtils.lerp(-14.2, -10.5, flyThroughT);
+
+          // Live 4D stereographic rotation on the Preview Tesseract so it matches Plane 02's hypercube seamlessly!
+          const pAXW = t * 0.52, pAYW = t * 0.37, pAXY = t * 0.21;
+          const cXW0 = Math.cos(pAXW), sXW0 = Math.sin(pAXW);
+          const cYW0 = Math.cos(pAYW), sYW0 = Math.sin(pAYW);
+          const cXY0 = Math.cos(pAXY), sXY0 = Math.sin(pAXY);
+          const prevProj = [];
+          for (let i = 0; i < 16; i++) {
+            let [x, y, z, w4] = TESS_VERTS_4D[i];
+            let nx = x * cXW0 - w4 * sXW0, nw = x * sXW0 + w4 * cXW0; x = nx; w4 = nw;
+            let ny = y * cYW0 - w4 * sYW0; nw = y * sYW0 + w4 * cYW0; y = ny; w4 = nw;
+            nx = x * cXY0 - y * sXY0; ny = x * sXY0 + y * cXY0; x = nx; y = ny;
+            const persp = (1.65 + openT * 0.50) / (2.85 - w4 * 0.85);
+            prevProj.push([x * persp, y * persp, z * persp]);
+          }
+          const gpPos = gatePrevEdgeGeo.attributes.position.array;
+          const gpCol = gatePrevEdgeGeo.attributes.color.array;
+          for (let e = 0; e < TESS_EDGES.length; e++) {
+            const [ia, ib, dimBit] = TESS_EDGES[e];
+            const va = prevProj[ia], vb = prevProj[ib];
+            gpPos[e * 6] = va[0]; gpPos[e * 6 + 1] = va[1]; gpPos[e * 6 + 2] = va[2];
+            gpPos[e * 6 + 3] = vb[0]; gpPos[e * 6 + 4] = vb[1]; gpPos[e * 6 + 5] = vb[2];
+            if (dimBit === 3) {
+              gpCol[e * 6] = 0.76; gpCol[e * 6 + 1] = 0.54; gpCol[e * 6 + 2] = 0.98;
+              gpCol[e * 6 + 3] = 0.0; gpCol[e * 6 + 4] = 1.0; gpCol[e * 6 + 5] = 0.78;
+            } else {
+              gpCol[e * 6] = 0.98; gpCol[e * 6 + 1] = 0.77; gpCol[e * 6 + 2] = 0.44;
+              gpCol[e * 6 + 3] = 0.56; gpCol[e * 6 + 4] = 0.88; gpCol[e * 6 + 5] = 0.96;
+            }
+          }
+          gatePrevEdgeGeo.attributes.position.needsUpdate = true;
+          gatePrevEdgeGeo.attributes.color.needsUpdate = true;
 
         } else if (activePlaneIdx === 1) {
-          // PLANE 02 (TESSERACT): True 4D Hypercube Stereographic Rotation (XW + YW + ZW planes)
+          // V16.0 PLANE 02 (TESSERACT): True 4D Hypercube Stereographic Rotation + Translucent Hyper-Cell Faces
+          // + 6 Parallel-Agent Branch Child-Tesseracts (pruning crimson dead-ends, merging verified emerald-gold) + 4D Replay Slicer!
           const aXW = t * 0.52 + progress * 1.6;
           const aYW = t * 0.37 - progress * 1.1;
+          const aZW = Math.sin(t * 0.29) * 0.65;
           const aXY = t * 0.21;
           const cosXW = Math.cos(aXW), sinXW = Math.sin(aXW);
           const cosYW = Math.cos(aYW), sinYW = Math.sin(aYW);
+          const cosZW = Math.cos(aZW), sinZW = Math.sin(aZW);
           const cosXY = Math.cos(aXY), sinXY = Math.sin(aXY);
 
           const projected3D = [];
           for (let i = 0; i < 16; i++) {
             let [x, y, z, w4d] = TESS_VERTS_4D[i];
-            // Rotate in XW hyperspace plane (turns inner cube smoothly inside-out through outer cube!)
             let nx = x * cosXW - w4d * sinXW;
             let nw = x * sinXW + w4d * cosXW;
             x = nx; w4d = nw;
-            // Rotate in YW hyperspace plane
             let ny = y * cosYW - w4d * sinYW;
             nw = y * sinYW + w4d * cosYW;
             y = ny; w4d = nw;
-            // Gentle 3D XY spin
+            let nz = z * cosZW - w4d * sinZW;
+            nw = z * sinZW + w4d * cosZW;
+            z = nz; w4d = nw;
             nx = x * cosXY - y * sinXY;
             ny = x * sinXY + y * cosXY;
             x = nx; y = ny;
 
-            // Stereographic perspective projection from 4D -> 3D
             const wDist = 2.85;
             const persp = 2.15 / (wDist - w4d * 0.85);
             const px = x * persp, py = y * persp, pz = z * persp;
@@ -9982,10 +11093,8 @@
             const va = projected3D[ia], vb = projected3D[ib];
             ePos[e * 6]     = va[0]; ePos[e * 6 + 1] = va[1]; ePos[e * 6 + 2] = va[2];
             ePos[e * 6 + 3] = vb[0]; ePos[e * 6 + 4] = vb[1]; ePos[e * 6 + 5] = vb[2];
-            // Prismatic psychedelic shift along 4th-dimension W bridges
             const hueShift = 0.5 + 0.5 * Math.sin(t * 1.6 + e * 0.25);
             if (dimBit === 3) {
-              // 4D W-connectors glow iridescent violet-cyan-gold
               eCol[e * 6] = 0.72 + hueShift * 0.26; eCol[e * 6 + 1] = 0.45 + (1 - hueShift) * 0.48; eCol[e * 6 + 2] = 0.96;
               eCol[e * 6 + 3] = 0.24; eCol[e * 6 + 4] = 0.96; eCol[e * 6 + 5] = 0.88;
             } else {
@@ -9995,6 +11104,70 @@
           }
           tessEdgeGeo.attributes.position.needsUpdate = true;
           tessEdgeGeo.attributes.color.needsUpdate = true;
+
+          // Update translucent 4D hyper-cell glass faces dynamically as cells invert through hyperspace
+          const fPos = tessFaceGeo.attributes.position.array;
+          const fCol = tessFaceGeo.attributes.color.array;
+          for (let f = 0; f < TESS_QUAD_FACES.length; f++) {
+            const [i0, i1, i2, i3] = TESS_QUAD_FACES[f];
+            const triOrder = [i0, i1, i2, i0, i2, i3];
+            const isWBridgeFace = f >= 6;
+            for (let k = 0; k < 6; k++) {
+              const v = projected3D[triOrder[k]];
+              const base = (f * 6 + k) * 3;
+              fPos[base] = v[0]; fPos[base + 1] = v[1]; fPos[base + 2] = v[2];
+              if (isWBridgeFace) {
+                fCol[base] = 0.08; fCol[base + 1] = 0.92; fCol[base + 2] = 0.82;
+              } else {
+                fCol[base] = 0.96; fCol[base + 1] = 0.74; fCol[base + 2] = 0.40;
+              }
+            }
+          }
+          tessFaceGeo.attributes.position.needsUpdate = true;
+          tessFaceGeo.attributes.color.needsUpdate = true;
+
+          // Sweep 4D Spatial Replay Slicing Laser Plane vertically through the hypercube
+          tessSliceGroup.position.y = Math.sin(t * 1.15) * 1.85;
+          tessSliceGroup.rotation.z = Math.sin(t * 0.4) * 0.16;
+
+          // Animate 6 Counterfactual Parallel-Agent Child-Tesseracts:
+          // Act 1 (0.0-0.38): All 6 spawn & test branches in parallel
+          // Act 2-3 (0.38-1.0): 4 faulty crimson branches prune & shrink away; 2 verified emerald-gold branches lock in!
+          const prunePhase = THREE.MathUtils.smoothstep(progress, 0.36, 0.76);
+          const btPos = tessBranchTetherGeo.attributes.position.array;
+          const btCol = tessBranchTetherGeo.attributes.color.array;
+          tessChildBranches.forEach((cb, bIdx) => {
+            const orbitA = cb.baseAng + t * 0.28;
+            const curRad = cb.isVerifiedWinner
+              ? THREE.MathUtils.lerp(cb.rad, 2.75, prunePhase)
+              : THREE.MathUtils.lerp(cb.rad, 4.45, prunePhase);
+            const bx = Math.cos(orbitA) * curRad;
+            const by = cb.yBias + Math.sin(t * 1.1 + bIdx) * 0.26;
+            const bz = Math.sin(orbitA) * curRad * 0.72;
+            cb.group.position.set(bx, by, bz);
+            cb.outerBox.rotation.set(t * 0.8 + bIdx, t * 0.6, 0);
+            cb.innerBox.rotation.set(-t * 1.1, t * 0.9 + bIdx, t * 0.5);
+
+            const aliveAlpha = cb.isVerifiedWinner ? 1.0 : Math.max(0.06, 1.0 - prunePhase * 0.94);
+            const sc = cb.isVerifiedWinner ? (1.0 + prunePhase * 0.32) : Math.max(0.22, 1.0 - prunePhase * 0.78);
+            cb.group.scale.setScalar(sc);
+            cb.outerBox.material.opacity = 0.82 * aliveAlpha;
+            cb.innerBox.material.opacity = 0.90 * aliveAlpha;
+            cb.childFlare.material.opacity = (cb.isVerifiedWinner ? 0.85 : 0.55) * aliveAlpha;
+
+            const anchorV = projected3D[(bIdx * 3) % 16];
+            btPos[bIdx * 6] = anchorV[0]; btPos[bIdx * 6 + 1] = anchorV[1]; btPos[bIdx * 6 + 2] = anchorV[2];
+            btPos[bIdx * 6 + 3] = bx;     btPos[bIdx * 6 + 4] = by;         btPos[bIdx * 6 + 5] = bz;
+            if (cb.isVerifiedWinner) {
+              btCol[bIdx * 6] = 0.98; btCol[bIdx * 6 + 1] = 0.80; btCol[bIdx * 6 + 2] = 0.44;
+              btCol[bIdx * 6 + 3] = 0.0; btCol[bIdx * 6 + 4] = 1.0; btCol[bIdx * 6 + 5] = 0.78;
+            } else {
+              btCol[bIdx * 6] = 0.98 * aliveAlpha; btCol[bIdx * 6 + 1] = 0.26 * aliveAlpha; btCol[bIdx * 6 + 2] = 0.38 * aliveAlpha;
+              btCol[bIdx * 6 + 3] = 0.55 * aliveAlpha; btCol[bIdx * 6 + 4] = 0.12 * aliveAlpha; btCol[bIdx * 6 + 5] = 0.20 * aliveAlpha;
+            }
+          });
+          tessBranchTetherGeo.attributes.position.needsUpdate = true;
+          tessBranchTetherGeo.attributes.color.needsUpdate = true;
 
           tessMandalaGroup.rotation.z = -t * 0.24;
           tessMandalaGroup.rotation.y = Math.sin(t * 0.35) * 0.45;
@@ -10007,7 +11180,6 @@
             g.mesh.material.opacity = glyphActReveal;
           });
 
-          // 3-Act Camera Choreography around the 4D Hypercube & Timeline Matrix
           const cAngle = THREE.MathUtils.lerp(-0.48, 0.52, progress);
           const cDist = 7.4 - Math.sin(progress * Math.PI) * 1.65;
           camera.position.set(
@@ -10018,16 +11190,14 @@
           camera.lookAt(-0.4 + curLookX * 1.15, 2.75 + curLookY * 0.65, -10.5);
 
         } else if (activePlaneIdx === 2) {
-          // POWERS-OF-TEN COSMIC PULLOUT:
-          // Act 1 (0.00-0.34): Orbiting Planet Earth & Live LEO Satellite Laser Mesh
-          // Act 2 (0.34-0.68): Rocket outward as Earth becomes a pale-blue star inside the Milky Way Spiral Galaxy
-          // Act 3 (0.68-1.00): Pull out of the Milky Way into the ever-expanding Cosmic Web & Observable Universe
+          // V16.0 PLANE 03 (COSMOS): Powers-of-Ten Odyssey + AI Astrophysics Complex Formula Solvers
+          // Computing real facts across Planet Earth -> Solar System -> Milky Way Galaxy -> Observable Universe!
           const spdBoost = 0.75 + Math.abs(paceScale) * 0.55;
           deepStarfield.rotation.y = t * 0.012;
           earthSphere.rotation.y = t * 0.14;
           earthClouds.rotation.y = t * 0.19;
+          earthHarmonicCage.rotation.y = -t * 0.22;
 
-          // Animate LEO satellites & inter-satellite laser crosslinks around Earth
           orbitalSatellites.forEach(sat => {
             sat.t = (sat.t + dt * sat.speed * spdBoost) % 1;
             sat.curve.getPointAt(sat.t, sat.group.position);
@@ -10046,60 +11216,57 @@
             pkt.curve.getPointAt(pkt.t, pkt.sprite.position);
           });
 
-          // Smooth scale & visibility transitions across the 3 cosmic orders of magnitude
-          const toGalaxy = THREE.MathUtils.smoothstep(progress, 0.24, 0.44);
-          const toUniverse = THREE.MathUtils.smoothstep(progress, 0.60, 0.80);
+          const toGalaxy = THREE.MathUtils.smoothstep(progress, 0.28, 0.48);
+          const toUniverse = THREE.MathUtils.smoothstep(progress, 0.66, 0.84);
 
-          // 1) Planet Earth holds realistic scale in Act 1, then shrinks into a tiny pale blue speck as planets & galaxies emerge
           const earthScale = Math.max(0.012, THREE.MathUtils.lerp(0.84, 0.024, toGalaxy) * (1.0 - toUniverse * 0.65));
           earthSystem.scale.setScalar(earthScale);
           earthSystem.position.set(THREE.MathUtils.lerp(0, 4.4, toGalaxy), THREE.MathUtils.lerp(0, 0.2, toGalaxy), THREE.MathUtils.lerp(0, 1.8, toGalaxy));
           earthSystem.visible = toUniverse < 0.88;
 
-          // Neighboring solar planets appear as we pull out of LEO into the solar neighborhood
-          const solarFade = THREE.MathUtils.smoothstep(progress, 0.14, 0.32) * (1.0 - THREE.MathUtils.smoothstep(progress, 0.48, 0.64));
+          // Keep Solar System & Keplerian Transfer Arcs prominently visible across Stage 2 (0.20 -> 0.56)
+          const solarFade = THREE.MathUtils.smoothstep(progress, 0.16, 0.30) * (1.0 - THREE.MathUtils.smoothstep(progress, 0.50, 0.66));
           neighborPlanetsGroup.visible = solarFade > 0.01;
-          neighborPlanetsGroup.scale.setScalar(THREE.MathUtils.lerp(1.0, 0.16, toGalaxy));
-          neighborPlanetsGroup.rotation.y = t * 0.06;
+          neighborPlanetsGroup.scale.setScalar(THREE.MathUtils.lerp(1.0, 0.20, toGalaxy));
+          neighborPlanetsGroup.rotation.y = t * 0.08;
 
-          // 2) Milky Way blooms into view for Act 2, then recedes into one supercluster node among many galaxies in Act 3
-          const galAppear = THREE.MathUtils.smoothstep(progress, 0.22, 0.42);
+          const galAppear = THREE.MathUtils.smoothstep(progress, 0.28, 0.46);
           const galScale = THREE.MathUtils.lerp(0.24, 1.05, galAppear) * THREE.MathUtils.lerp(1.0, 0.18, toUniverse);
           galaxySystem.scale.setScalar(galScale);
           galaxySystem.rotation.y = t * 0.075;
           galAlphaU.value = galAppear * (1.0 - toUniverse * 0.30);
           galCoreGlow.material.opacity = galAlphaU.value * 0.72;
+          const galSolverVis = galAppear * (1.0 - toUniverse * 0.85);
+          galSolverMats.forEach((m, idx) => { m.opacity = galSolverVis * (0.28 + 0.12 * Math.sin(t * 2.0 + idx)); });
+          nfwHaloMat.opacity = galSolverVis * 0.11;
 
-          // 3) Ever-expanding Cosmic Web, 24 swirling spiral galaxies & 520 distant galaxies bloom continuously in Act 3
-          const hubbleFlow = 0.76 + THREE.MathUtils.smoothstep(progress, 0.54, 1.0) * 0.86 + Math.sin(t * 0.4) * 0.02;
+          const hubbleFlow = 0.76 + THREE.MathUtils.smoothstep(progress, 0.58, 1.0) * 0.86 + Math.sin(t * 0.4) * 0.02;
           universeSystem.scale.setScalar(hubbleFlow);
           universeSystem.rotation.y = -t * 0.028;
           universeSystem.rotation.x = Math.sin(t * 0.12) * 0.08;
           uniAlphaU.value = toUniverse * 0.98;
-          webLineMat.opacity = toUniverse * 0.30;
+          webLineMat.opacity = toUniverse * 0.32;
           distantSpiralSprites.forEach((sp, idx) => {
             sp.material.opacity = toUniverse * (0.58 + 0.22 * Math.sin(t * 0.9 + idx));
           });
 
-          // Keep Pin 0 tracking LEO Satellite 0 smoothly during Act 1
           earthSystem.updateMatrixWorld();
           if (cosmosPins[0] && earthSystem.visible) {
             cosmosPins[0].pos.copy(orbitalSatellites[0].group.position).add(new THREE.Vector3(0, 0.65, 0)).applyMatrix4(earthSystem.matrixWorld);
           }
 
-          // Sweeping Camera Pull-Out Trajectory: LEO Close-Up -> Galactic Overflight -> Intergalactic Deep Drift
           let cX, cY, cZ, lX, lY, lZ;
           if (progress < 0.34) {
             const u = THREE.MathUtils.smoothstep(progress, 0.0, 0.34);
             cX = THREE.MathUtils.lerp(-2.4, 0.8, u);
-            cY = THREE.MathUtils.lerp(3.1, 4.2, u);
-            cZ = THREE.MathUtils.lerp(-6.8, -4.4, u);
+            cY = THREE.MathUtils.lerp(3.1, 4.6, u);
+            cZ = THREE.MathUtils.lerp(-6.8, -3.6, u);
             lX = 0.0; lY = 2.4; lZ = -15.0;
           } else if (progress < 0.68) {
             const u = THREE.MathUtils.smoothstep(progress, 0.34, 0.68);
             cX = THREE.MathUtils.lerp(0.8, -3.2, u);
-            cY = THREE.MathUtils.lerp(4.2, 9.6, u);
-            cZ = THREE.MathUtils.lerp(-4.4, 4.5, u);
+            cY = THREE.MathUtils.lerp(4.6, 9.6, u);
+            cZ = THREE.MathUtils.lerp(-3.6, 4.5, u);
             lX = 0.0; lY = THREE.MathUtils.lerp(2.4, 2.7, u); lZ = -15.0;
           } else {
             const u = THREE.MathUtils.smoothstep(progress, 0.68, 1.0);
@@ -10112,24 +11279,24 @@
           camera.lookAt(lX + curLookX * 1.35, lY + curLookY * 0.80, lZ);
 
         } else if (activePlaneIdx === 3) {
-          // Sequential Biological Fly-By:
-          // Act 1 (0.00-0.34): Close-up on Live Mitosis Cleavage (Center)
-          // Act 2 (0.34-0.67): Glide Left to Biconcave Erythrocytes (Bio-Physiology)
-          // Act 3 (0.67-1.00): Glide Right to Immune Leukocyte (Clinical Biomarker Separation)
+          // V16.0 PLANE 04 (MITOSIS): AI-Guided Cell Manipulation & Health / Precision Medicine Applications
+          // Act 1 (0.00-0.36): CV Scan & Dual Optical-Tweezer Micro-Beams repair crimson mutated chromatid -> healthy emerald-gold!
+          // Act 2 (0.36-0.68): Biometric O2 / HRV Cognitive & Physical Wellness Readiness across Erythrocyte bloodstream
+          // Act 3 (0.68-1.00): AI-Augmented Precision Immunotherapy locking & neutralizing rogue pathogen cell
           let targetX = 0, targetZ = -9.5, camX = 0, camZ = -1.6;
-          if (progress < 0.34) {
-            const u = THREE.MathUtils.smoothstep(progress, 0.0, 0.34);
-            camX = THREE.MathUtils.lerp(0.0, -0.8, u);
-            camZ = THREE.MathUtils.lerp(-1.2, -3.2, u);
+          if (progress < 0.36) {
+            const u = THREE.MathUtils.smoothstep(progress, 0.0, 0.36);
+            camX = THREE.MathUtils.lerp(0.0, -0.7, u);
+            camZ = THREE.MathUtils.lerp(-1.3, -3.1, u);
             targetX = 0.0; targetZ = -9.5;
-          } else if (progress < 0.67) {
-            const u = THREE.MathUtils.smoothstep(progress, 0.34, 0.67);
-            camX = THREE.MathUtils.lerp(-0.8, -4.6, u);
-            camZ = THREE.MathUtils.lerp(-3.2, -4.2, u);
+          } else if (progress < 0.68) {
+            const u = THREE.MathUtils.smoothstep(progress, 0.36, 0.68);
+            camX = THREE.MathUtils.lerp(-0.7, -4.6, u);
+            camZ = THREE.MathUtils.lerp(-3.1, -4.2, u);
             targetX = THREE.MathUtils.lerp(0.0, -4.8, u);
             targetZ = THREE.MathUtils.lerp(-9.5, -10.8, u);
           } else {
-            const u = THREE.MathUtils.smoothstep(progress, 0.67, 1.0);
+            const u = THREE.MathUtils.smoothstep(progress, 0.68, 1.0);
             camX = THREE.MathUtils.lerp(-4.6, 4.5, u);
             camZ = THREE.MathUtils.lerp(-4.2, -3.8, u);
             targetX = THREE.MathUtils.lerp(-4.8, 4.8, u);
@@ -10138,20 +11305,71 @@
           camera.position.set(camX, 2.35 + Math.sin(t * 0.6) * 0.08, camZ);
           camera.lookAt(targetX + curLookX * 1.1, 2.35 + curLookY * 0.65, targetZ);
 
-          // Scale spotlighted biological assembly subtly in sync with active act
-          const sMit = progress < 0.36 ? 1.12 : 0.78;
+          const sMit = progress < 0.38 ? 1.14 : 0.78;
           mitosisGroup.scale.lerp(new THREE.Vector3(sMit, sMit, sMit), 0.08);
-          const sImm = progress >= 0.64 ? 1.18 : 0.76;
+          const sImm = progress >= 0.66 ? 1.18 : 0.76;
           immuneGroup.scale.lerp(new THREE.Vector3(sImm, sImm, sImm), 0.08);
 
-          // Mitosis cleavage synced directly to layer timer so viewers watch full division!
-          const div = THREE.MathUtils.smoothstep((progress * 1.8) % 1.0, 0.06, 0.92);
-          const sep = 0.18 + div * 1.48;
+          // Hold cleavage slightly while AI optical-tweezers repair the mutated chromatid (0.0 -> 0.22), then divide cleanly!
+          const repairPct = THREE.MathUtils.smoothstep(progress, 0.08, 0.28);
+          const div = THREE.MathUtils.smoothstep(progress, 0.20, 0.58);
+          const sep = 0.16 + div * 1.48;
           daughterL.position.x = -sep; daughterR.position.x = sep;
           const stretch = 1.0 + Math.sin(div * Math.PI) * 0.28;
           daughterL.scale.set(stretch, 1.0 - div * 0.12, 1.0 - div * 0.12);
           daughterR.scale.set(stretch, 1.0 - div * 0.12, 1.0 - div * 0.12);
           nucleusL.position.set(-sep * 1.05, 0, 0.2); nucleusR.position.set(sep * 1.05, 0, 0.2);
+
+          // Animate AI CV Scan Ring & Optical-Tweezer Micro-Manipulation Beams onto the mutant locus!
+          const locusX = sep * 0.68, locusY = 0.22, locusZ = 0.28;
+          mutantLocusMesh.position.set(locusX, locusY, locusZ);
+          mutantLocusMesh.rotation.set(t * 1.8, t * 1.4, 0);
+          mutantLocusMat.color.setRGB(
+            THREE.MathUtils.lerp(0.98, 0.0, repairPct),
+            THREE.MathUtils.lerp(0.28, 1.0, repairPct),
+            THREE.MathUtils.lerp(0.42, 0.78, repairPct)
+          );
+          mutantLocusMat.emissive.setRGB(
+            THREE.MathUtils.lerp(0.55, 0.04, repairPct),
+            THREE.MathUtils.lerp(0.06, 0.45, repairPct),
+            THREE.MathUtils.lerp(0.14, 0.36, repairPct)
+          );
+          mutantLocusFlare.position.set(locusX, locusY, locusZ);
+          mutantLocusFlare.material.opacity = (1.0 - repairPct) * 0.92;
+          repairedLocusFlare.position.set(locusX, locusY, locusZ);
+          repairedLocusFlare.material.opacity = repairPct * 0.95;
+
+          const beamActive = THREE.MathUtils.smoothstep(progress, 0.03, 0.10) * (1.0 - THREE.MathUtils.smoothstep(progress, 0.32, 0.42));
+          cvScanRing.position.y = Math.sin(t * 2.2) * 0.95;
+          cvScanRingMat.opacity = beamActive * 0.62;
+          manipBeamMat.opacity = beamActive * (0.65 + 0.35 * Math.sin(t * 14.0));
+          const mbArr = manipBeamGeo.attributes.position.array;
+          mbArr[0] = -1.55; mbArr[1] = 1.65; mbArr[2] = 0.52;
+          mbArr[3] = locusX; mbArr[4] = locusY; mbArr[5] = locusZ;
+          mbArr[6] = 1.55;  mbArr[7] = 1.65; mbArr[8] = 0.52;
+          mbArr[9] = locusX; mbArr[10] = locusY; mbArr[11] = locusZ;
+          manipBeamGeo.attributes.position.needsUpdate = true;
+
+          // Act 2 Biometric Wellness Readiness Rings pulsing around Erythrocytes
+          const wellVis = THREE.MathUtils.smoothstep(progress, 0.32, 0.44) * (1.0 - THREE.MathUtils.smoothstep(progress, 0.64, 0.74));
+          wellnessRings.forEach(wr => {
+            const cyc = (t * 0.48 + wr.phase) % 1.0;
+            wr.mesh.scale.setScalar(0.65 + cyc * 2.4);
+            wr.mesh.material.opacity = wellVis * (1.0 - cyc) * 0.55;
+            wr.mesh.lookAt(camera.position);
+          });
+
+          // Act 3 AI-Guided Immune Leukocyte locking & neutralizing Rogue Pathogen Cell
+          const immAct = THREE.MathUtils.smoothstep(progress, 0.68, 0.94);
+          immuneLockBeamMat.opacity = THREE.MathUtils.smoothstep(progress, 0.66, 0.75) * 0.85;
+          rogueTargetReticle.rotation.z = t * 2.2;
+          rogueCoreMesh.scale.setScalar(Math.max(0.18, 1.0 - immAct * 0.78));
+          rogueCoreMat.opacity = Math.max(0.15, 0.92 - immAct * 0.72);
+          rogueCoreMat.color.setRGB(
+            THREE.MathUtils.lerp(0.96, 0.34, immAct),
+            THREE.MathUtils.lerp(0.24, 0.92, immAct),
+            THREE.MathUtils.lerp(0.36, 0.88, immAct)
+          );
 
           const spArr = spindleGeo.attributes.position.array;
           for (let s = 0; s < SPINDLE_STRANDS; s++) {
@@ -10180,87 +11398,166 @@
             pl.mesh.rotation.y += dt * 1.2;
           });
           plasmaMatter.rotation.y = t * 0.015;
-          immuneGroup.rotation.y -= dt * 0.28;
+          immuneGroup.rotation.y = Math.sin(t * 0.35) * 0.24;
 
         } else if (activePlaneIdx === 4) {
-          // Sequential 360-Degree Cortical Tour:
-          // Rotates smoothly from Prefrontal Frontal Lobe -> Hippocampus Temporal -> Occipital Visual & Cerebellum
-          // Fly inside the neural canopy during mid-act so firing axons streak past viewport edges
-          const diveIn = Math.sin(progress * Math.PI);
-          camera.position.set(Math.sin(progress * Math.PI * 1.5) * 1.05, 2.32 - diveIn * 0.18, -2.0 - diveIn * 3.85);
-          camera.lookAt(curLookX * 1.25, 2.15 + curLookY * 0.72, -10.2);
+          // V16.0 PLANE 05 (CORTEX): As camera pans/dives closer to the brain, outer cortical opacity lowers
+          // dramatically (~0.84 -> ~0.07) so visual focus shifts cleanly to the deep inner neural networks & relay nuclei!
+          const diveIn = THREE.MathUtils.smoothstep(progress, 0.16, 0.62) * (1.0 - THREE.MathUtils.smoothstep(progress, 0.88, 1.0));
+          camera.position.set(Math.sin(progress * Math.PI * 1.4) * 0.95, 2.34 - diveIn * 0.16, -1.85 - diveIn * 4.35);
+          camera.lookAt(curLookX * 1.15, 2.22 + curLookY * 0.68, -9.4);
+
+          // Lower outside cortex opacity smoothly as camera moves inward
+          const outerFade = THREE.MathUtils.lerp(1.0, 0.08, diveIn);
+          brainPointMat.opacity = 0.84 * outerFade;
+          corticalShellFadeU.value = THREE.MathUtils.lerp(1.0, 0.06, diveIn);
+          cerebPointMat.opacity = 0.76 * THREE.MathUtils.lerp(1.0, 0.12, diveIn);
+          outerStemMat.opacity = 0.42 * THREE.MathUtils.lerp(1.0, 0.16, diveIn);
+
           maslowRings.forEach(mr => {
             const cyc = (t * 0.28 + mr.phase) % 1.0;
             mr.mesh.scale.setScalar(0.8 + cyc * 3.4);
-            mr.mesh.material.opacity = (1.0 - cyc) * 0.34;
+            mr.mesh.material.opacity = (1.0 - cyc) * 0.30 * THREE.MathUtils.lerp(1.0, 0.35, diveIn);
           });
 
-          const tourAngle = THREE.MathUtils.lerp(-0.45, Math.PI * 1.28, THREE.MathUtils.smoothstep(progress, 0.0, 1.0));
+          const tourAngle = THREE.MathUtils.lerp(-0.42, Math.PI * 1.18, THREE.MathUtils.smoothstep(progress, 0.0, 1.0));
           brainAssembly.rotation.y = tourAngle + curLookX * 0.18;
-          brainAssembly.rotation.x = 0.14 + Math.sin(progress * Math.PI * 2) * 0.08;
+          brainAssembly.rotation.x = 0.14 + Math.sin(progress * Math.PI * 2) * 0.07;
 
           const synBoost = 0.65 + Math.abs(paceScale) * 0.6;
           brainSynapses.forEach((s, idx) => {
             s.t = (s.t + dt * s.speed * synBoost) % 1;
             s.curve.getPointAt(s.t, s.sprite.position);
-            s.sprite.scale.setScalar(0.22 + 0.16 * Math.sin(t * 8.0 + idx));
+            s.sprite.scale.setScalar(0.20 + 0.14 * Math.sin(t * 8.0 + idx));
+            s.sprite.material.opacity = THREE.MathUtils.lerp(0.92, 0.22, diveIn);
           });
 
-          // V13.0 Progressively illuminate dense inner brain networks as camera dives inward
-          const innerReveal = THREE.MathUtils.smoothstep(diveIn, 0.18, 0.85);
-          innerLaminarMats.forEach((m, idx) => { m.opacity = innerReveal * (0.14 - idx * 0.025); });
-          innerTractMat.opacity = innerReveal * 0.42;
-          innerSynMat.opacity = innerReveal * 0.92;
-          if (innerReveal > 0.01) {
-            const isArr = innerSynGeo.attributes.position.array;
-            const tmpV = new THREE.Vector3();
-            for (let i = 0; i < innerSynData.length; i++) {
-              const d = innerSynData[i];
-              d.t = (d.t + dt * d.speed * synBoost) % 1;
-              d.curve.getPointAt(d.t, tmpV);
-              isArr[i * 3] = tmpV.x; isArr[i * 3 + 1] = tmpV.y; isArr[i * 3 + 2] = tmpV.z;
-            }
-            innerSynGeo.attributes.position.needsUpdate = true;
+          // Shift hero illumination onto the inner white-matter tracts, 140 firing inner synapses, & 8 deep relay nuclei!
+          const innerFocus = THREE.MathUtils.smoothstep(diveIn, 0.08, 0.78);
+          innerLaminarMats.forEach((m, idx) => { m.opacity = 0.03 + innerFocus * (0.20 - idx * 0.04); });
+          innerTractMat.opacity = 0.10 + innerFocus * 0.78;
+          innerSynMat.opacity = 0.18 + innerFocus * 0.82;
+          innerHubBridgeMat.opacity = innerFocus * 0.44;
+          innerNucleiList.forEach(nd => {
+            const pulse = 0.75 + 0.25 * Math.sin(t * 3.6 + nd.phase);
+            nd.mat.opacity = (0.12 + innerFocus * 0.86) * pulse;
+            nd.halo.material.opacity = innerFocus * 0.88 * pulse;
+            nd.mesh.scale.setScalar(0.85 + innerFocus * 0.35 * pulse);
+          });
+
+          const isArr = innerSynGeo.attributes.position.array;
+          const tmpV = new THREE.Vector3();
+          for (let i = 0; i < innerSynData.length; i++) {
+            const d = innerSynData[i];
+            d.t = (d.t + dt * d.speed * synBoost) % 1;
+            d.curve.getPointAt(d.t, tmpV);
+            isArr[i * 3] = tmpV.x; isArr[i * 3 + 1] = tmpV.y; isArr[i * 3 + 2] = tmpV.z;
           }
+          innerSynGeo.attributes.position.needsUpdate = true;
 
           brainAssembly.updateMatrixWorld();
           brainLocalPins.forEach(bp => bp.pinRef.pos.copy(bp.local).applyMatrix4(brainAssembly.matrixWorld));
 
         } else if (activePlaneIdx === 5) {
-          // Revolving 3D Turntable Carousel (Fixes side-by-side overcrowding in 1C04D16A...png!):
-          // Each molecule / GPCR helix orbits smoothly into foreground center-stage hero spotlight one by one!
-          const carouselAngle = progress * Math.PI * 2 * 0.92;
-          const radX = 4.35, radZ = 2.85, centerZ = -10.4;
-          const items = [
-            { obj: thcMol, pinIdx: 0, basePhase: Math.PI * 0.5, baseScale: 0.86 },     // Act 1 foreground: Closed-Ring Δ9-THC
-            { obj: gpcrGroup, pinIdx: 1, basePhase: Math.PI * 1.16, baseScale: 1.05 }, // Act 2 foreground: 7-Helix GPCR & Hex-Crypto
-            { obj: cbdMol, pinIdx: 2, basePhase: Math.PI * 1.83, baseScale: 0.86 }     // Act 3 foreground: Open-Ring CBD
-          ];
+          // V16.0 PLANE 06 (ISOMERS): 4-Chapter Molecular Storyline in Action!
+          // Ch. 1 (0.00-0.28): Side-by-side stereoisomer laser scan contrasting closed pyran ring (Δ9-THC) vs. open hydroxyl ring (CBD)
+          // Ch. 2 (0.28-0.55): Active receptor docking: Δ9-THC descends into the 7-helix GPCR pocket & locks in;
+          //                    CBD approaches, sterically rebounds from primary lock, and binds the side allosteric shield pocket!
+          // Ch. 3 (0.55-0.78): Locked GPCR fires a golden-emerald intracellular G-protein signal cascade into the cell below the membrane!
+          // Ch. 4 (0.78-1.00): Macro synthesis -> swoop down the unzipping CGI DNA double-helix corridor into Plane 07!
           const w4Pins = spatialPinsData.filter(p => p.planeIdx === 5);
-          const dnaOut = THREE.MathUtils.smoothstep(progress, 0.72, 1.0);
-          items.forEach((it, idx) => {
-            const a = it.basePhase - carouselAngle;
-            const px = Math.cos(a) * radX;
-            const pz = centerZ + Math.sin(a) * radZ;
-            const depthNorm = (Math.sin(a) + 1) * 0.5;
-            const heroWeight = Math.pow(depthNorm, 2.2); const sc = it.baseScale * (0.34 + heroWeight * 0.86) * (1.0 - dnaOut * 0.88);
-            it.obj.position.set(px, 2.55 + depthNorm * 0.25 + Math.sin(t * 1.5 + idx) * 0.06, pz);
-            it.obj.scale.setScalar(Math.max(0.05, sc));
-            it.obj.rotation.y = t * 0.65 + idx;
-            it.obj.rotation.x = Math.sin(t * 0.48 + idx) * 0.34;
-            it.obj.rotation.z = Math.cos(t * 0.36 + idx) * 0.22;
-            if (w4Pins[it.pinIdx]) {
-              w4Pins[it.pinIdx].pos.set(px, 2.55 + depthNorm * 1.55, pz);
-            }
-          });
-          lipidBilayerGroup.rotation.y = Math.sin(t * 0.16) * 0.18;
-          lipidBilayerGroup.position.y = 1.45 - dnaOut * 2.5;
+          const dnaOut = THREE.MathUtils.smoothstep(progress, 0.78, 1.0);
+          const fadeForDna = 1.0 - dnaOut * 0.92;
 
-          // Movie-like CGI DNA-Helix Unraveling Scene-Out Transition (swoop down sides of unzipping helix!)
+          // Keep 7-Helix GPCR receptor anchored cleanly inside the phospholipid cell membrane at center stage
+          const dockingPulse = THREE.MathUtils.smoothstep(progress, 0.42, 0.56);
+          gpcrGroup.position.set(0, 2.25 - dnaOut * 2.2, -10.4);
+          gpcrGroup.scale.set(
+            (1.0 + dockingPulse * 0.12) * fadeForDna,
+            (1.0 - dockingPulse * 0.05) * fadeForDna,
+            (1.0 + dockingPulse * 0.12) * fadeForDna
+          );
+          gpcrGroup.rotation.y = t * 0.35 + dockingPulse * 0.45;
+          lipidBilayerGroup.position.set(0, 1.55 - dnaOut * 2.4, -10.4);
+          lipidBilayerGroup.rotation.y = Math.sin(t * 0.16) * 0.12;
+
+          // Chapter 1 -> 2 -> 3 Trajectory for Closed-Ring Δ9-THC (Orthosteric Agonist Key)
+          const thcDockT = THREE.MathUtils.smoothstep(progress, 0.26, 0.48);
+          const thcX = THREE.MathUtils.lerp(-3.35, 0.0, thcDockT);
+          const thcY = THREE.MathUtils.lerp(3.45, 3.08, thcDockT) + (1.0 - thcDockT) * Math.sin(t * 1.6) * 0.08 - dnaOut * 2.2;
+          const thcZ = THREE.MathUtils.lerp(-8.8, -10.4, thcDockT);
+          thcMol.position.set(thcX, thcY, thcZ);
+          thcMol.scale.setScalar(Math.max(0.05, THREE.MathUtils.lerp(0.76, 0.52, thcDockT) * fadeForDna));
+          thcMol.rotation.set(
+            THREE.MathUtils.lerp(0.25, 0.05, thcDockT),
+            THREE.MathUtils.lerp(t * 0.55, 0.22, thcDockT),
+            THREE.MathUtils.lerp(-0.15, -Math.PI * 0.18, thcDockT)
+          );
+
+          // Chapter 1 -> 2 -> 3 Trajectory for Open-Ring CBD (Approaches primary pocket -> rebounds -> binds side Allosteric Shield Pocket!)
+          let cbdX, cbdY, cbdZ;
+          if (progress < 0.28) {
+            cbdX = 3.45; cbdY = 3.45 + Math.sin(t * 1.6 + 1.2) * 0.08; cbdZ = -8.8;
+          } else if (progress < 0.43) {
+            // Approach primary orthosteric pocket to test fit
+            const u = THREE.MathUtils.smoothstep(progress, 0.28, 0.43);
+            cbdX = THREE.MathUtils.lerp(3.45, 0.95, u);
+            cbdY = THREE.MathUtils.lerp(3.45, 3.25, u);
+            cbdZ = THREE.MathUtils.lerp(-8.8, -9.9, u);
+          } else {
+            // Steric deflection from narrow primary lock -> glides cleanly into outer side allosteric modulator site!
+            const u = THREE.MathUtils.smoothstep(progress, 0.43, 0.56);
+            cbdX = THREE.MathUtils.lerp(0.95, 1.55, u) + Math.sin(u * Math.PI) * 0.55;
+            cbdY = THREE.MathUtils.lerp(3.25, 2.38, u);
+            cbdZ = THREE.MathUtils.lerp(-9.9, -10.1, u);
+          }
+          cbdMol.position.set(cbdX, cbdY - dnaOut * 2.2, cbdZ);
+          cbdMol.scale.setScalar(Math.max(0.05, THREE.MathUtils.lerp(0.76, 0.56, THREE.MathUtils.smoothstep(progress, 0.28, 0.54)) * fadeForDna));
+          cbdMol.rotation.set(0.28 * (1 - dnaOut), t * 0.48, 0.22);
+
+          // Update Spatial Pins to track the live storyline actors cleanly
+          if (w4Pins[0]) w4Pins[0].pos.set(thcX, thcY + 1.05, thcZ);
+          if (w4Pins[1]) w4Pins[1].pos.set(0.0, 3.85, -10.4);
+          if (w4Pins[2]) w4Pins[2].pos.set(cbdX, cbdY + 1.05, cbdZ);
+
+          // Chapter 1 Quantum Bond-Angle Scanner Rings around atom #13 on both isomers
+          const scanVis = (1.0 - THREE.MathUtils.smoothstep(progress, 0.24, 0.32));
+          isomerScanRingMat.opacity = scanVis * (0.55 + 0.35 * Math.sin(t * 6.0));
+          isomerScanRingL.position.set(thcX + 0.42, thcY - 0.32, thcZ + 0.2);
+          isomerScanRingR.position.set(cbdX + 0.42, cbdY - 0.45, cbdZ + 0.2);
+          isomerScanRingL.rotation.z = t * 1.8;
+          isomerScanRingR.rotation.z = -t * 1.8;
+
+          // Chapter 2 Pocket Lock & Side Allosteric Shield Highlights
+          orthostericLockRingMat.opacity = dockingPulse * fadeForDna * (0.68 + 0.28 * Math.sin(t * 8.0));
+          orthostericLockRing.scale.setScalar(0.92 + 0.14 * Math.sin(t * 5.0));
+          const alloLock = THREE.MathUtils.smoothstep(progress, 0.48, 0.58);
+          allostericPocketMat.opacity = alloLock * fadeForDna * 0.78;
+          allostericPocketRing.rotation.z = t * 1.6;
+
+          // Chapter 3 Intracellular G-Protein & Neurotransmitter Signal Cascade firing below the membrane!
+          const cascadeVis = THREE.MathUtils.smoothstep(progress, 0.47, 0.56) * fadeForDna;
+          gpcrCascadeList.forEach(cp => {
+            const cyc = (t * cp.speed + cp.phase) % 1.0;
+            const rSpread = cyc * cp.spread * 2.2;
+            cp.sprite.position.set(
+              Math.cos(cp.ang + cyc * 1.4) * rSpread,
+              1.35 - cyc * 2.65,
+              -10.4 + Math.sin(cp.ang + cyc * 1.4) * rSpread * 0.65
+            );
+            cp.sprite.material.opacity = cascadeVis * (1.0 - cyc * 0.85) * 0.88;
+          });
+          cascadeWaveRings.forEach(cw => {
+            const cyc = (t * 0.62 + cw.phase) % 1.0;
+            cw.mesh.position.set(0, 1.32 - cyc * 2.1, -10.4);
+            cw.mesh.scale.setScalar(0.7 + cyc * 2.8);
+            cw.mat.opacity = cascadeVis * (1.0 - cyc) * 0.56;
+          });
+
+          // Chapter 4 Movie-like CGI DNA-Helix Unraveling Scene-Out Transition (0.78 -> 1.0)
           dnaExitGroup.visible = dnaOut > 0.01;
           if (dnaExitGroup.visible) {
             dnaRungData.forEach(r => {
-              // Rungs closest to the camera unzip and splay outward dramatically as we fly through!
               const rungPhase = THREE.MathUtils.clamp((dnaOut * 1.65) - (r.idx / DNA_RUNGS) * 0.72, 0, 1);
               const unzip = rungPhase * rungPhase;
               const twist = r.baseAngle + t * 0.65 - unzip * 1.1;
@@ -10276,13 +11573,22 @@
             });
           }
 
-          const skim = Math.sin(progress * Math.PI * 3.0) * 0.5 + 0.5;
           if (dnaOut < 0.02) {
-            camera.position.set(Math.sin(t * 0.26) * 0.45, 2.42 + skim * 0.14, -2.35 - skim * 1.15);
-            camera.lookAt(curLookX * 1.15, 2.45 + curLookY * 0.65, -9.2);
+            // Storyline camera: wide framing in Ch.1 -> push closer to GPCR docking in Ch.2 -> dip slightly to watch intracellular cascade in Ch.3
+            const camPush = THREE.MathUtils.smoothstep(progress, 0.25, 0.55);
+            const cascadeDip = THREE.MathUtils.smoothstep(progress, 0.54, 0.74);
+            camera.position.set(
+              Math.sin(progress * Math.PI * 2) * 0.48,
+              THREE.MathUtils.lerp(2.75, 2.38, camPush) - cascadeDip * 0.42,
+              THREE.MathUtils.lerp(-1.55, -3.45, camPush)
+            );
+            camera.lookAt(
+              curLookX * 1.05,
+              THREE.MathUtils.lerp(2.85, 2.15, camPush) - cascadeDip * 0.65 + curLookY * 0.55,
+              -10.2
+            );
           } else {
-            // Swoop down the unraveling DNA corridor into Plane 07
-            camera.position.set(Math.sin(dnaOut * Math.PI * 1.5) * 0.85, 2.55, THREE.MathUtils.lerp(-3.2, -22.5, dnaOut));
+            camera.position.set(Math.sin(dnaOut * Math.PI * 1.5) * 0.85, 2.55, THREE.MathUtils.lerp(-3.45, -22.5, dnaOut));
             camera.lookAt(curLookX * 0.9, 2.55 + curLookY * 0.5, -34.0);
           }
           electronCloud.rotation.y = -t * 0.08;
@@ -10409,24 +11715,44 @@
         updateLexiconParticles(dt);
         // V12.0 Live Optical Scale Telemetry (Plane 03 Cosmos powers-of-ten & Plane 04 Mitosis darkfield)
         const scaleHud = document.getElementById('opticalScaleHud');
+        const cfHud = document.getElementById('cosmosFormulaHud');
         if (scaleHud) {
           if (activePlaneIdx === 2) {
             scaleHud.classList.add('visible');
-            if (progress < 0.34) {
-              const km = Math.round(12742 * (1 + progress * 12));
+            if (progress < 0.25) {
+              const km = Math.round(12742 * (1 + progress * 8));
               scaleHud.textContent = `SCALE // ${km.toLocaleString()} KM · PLANET EARTH LEO`;
-            } else if (progress < 0.68) {
-              const exp = (15 + ((progress - 0.34) / 0.34) * 3.5).toFixed(1);
-              scaleHud.textContent = `SCALE // 10^${exp} KM · MILKY WAY GALAXY`;
+            } else if (progress < 0.50) {
+              scaleHud.textContent = `SCALE // 4.5 × 10^9 KM · SOLAR SYSTEM RESONANCE`;
+            } else if (progress < 0.75) {
+              scaleHud.textContent = `SCALE // 1.0 × 10^18 KM (105,700 LY) · MILKY WAY`;
             } else {
-              const exp = (18.5 + ((progress - 0.68) / 0.32) * 4.5).toFixed(1);
-              scaleHud.textContent = `SCALE // 10^${exp} KM · EXPANDING UNIVERSE`;
+              scaleHud.textContent = `SCALE // 8.8 × 10^23 KM (93B LY) · OBSERVABLE UNIVERSE`;
             }
           } else if (activePlaneIdx === 3) {
             scaleHud.classList.add('visible');
-            scaleHud.textContent = 'OPTICS // DARKFIELD 400× · 10 µm SCALE';
+            if (progress < 0.36) scaleHud.textContent = 'BIO-AI // CV SCAN & OPTICAL-TWEEZER CHROMATID REPAIR';
+            else if (progress < 0.68) scaleHud.textContent = 'WELLNESS // HRV · O2 & 238ms COGNITIVE READINESS';
+            else scaleHud.textContent = 'PRECISION MED // AI-GUIDED LEUKOCYTE TARGET NEUTRALIZATION';
+          } else if (activePlaneIdx === 4) {
+            scaleHud.classList.add('visible');
+            const pctShell = Math.round(corticalShellFadeU.value * 100);
+            scaleHud.textContent = `CORTEX SHELL OPACITY: ${pctShell}% · INNER CONNECTOME FOCUS`;
+          } else if (activePlaneIdx === 5) {
+            scaleHud.classList.add('visible');
+            if (progress < 0.28) scaleHud.textContent = 'ACT I // C21H30O2 STEREOISOMER QUANTUM BOND SCAN';
+            else if (progress < 0.55) scaleHud.textContent = 'ACT II // GPCR ORTHOSTERIC LOCK VS. ALLOSTERIC SHIELD';
+            else if (progress < 0.78) scaleHud.textContent = 'ACT III // INTRACELLULAR G-PROTEIN SIGNAL CASCADE';
+            else scaleHud.textContent = 'ACT IV // DNA HELIX SYNTHESIS CORRIDOR';
           } else {
             scaleHud.classList.remove('visible');
+          }
+        }
+        if (cfHud) {
+          const showCf = (activePlaneIdx === 2 && !isTransitioning && !gateOpen && !revealRunning);
+          cfHud.classList.toggle('visible', showCf);
+          if (showCf && typeof updateCosmosFormulaTelemetry === 'function') {
+            updateCosmosFormulaTelemetry(progress, t);
           }
         }
 
@@ -10508,6 +11834,21 @@
             { num: 'RISK 05', blind: true, enT: 'AMBITION', jaT: 'AMBITION // 多正面の野心', enD: 'Shadow: Pursuing too many worthwhile initiatives simultaneously.', jaD: '裏返し: 価値ある複数の構想を同時に走らせたくなる（直列キャッシュフロー規律で統制）。' },
             { num: 'RISK 06', blind: true, enT: 'LOYALTY', jaT: 'LOYALTY // 深いコミット', enD: 'Shadow: Investing disproportionately in people who may not reciprocate commitment.', jaD: '裏返し: 同じ熱量で応えない相手にも過剰に時間と資源を投資してしまうリスク。' }
           ]
+        },
+        pedigree: {
+          leadJa: '2020年から火を絶やさず積み上げた5年超の毎日事業運営、100万人超のコミュニティ統治、10億クリック超の実績、そしてグローバル協業ブランド。',
+          leadEn: 'Slow cooking since 2020: 5+ years of daily operational business, 1M+ online members managed, 1 BILLION+ clicks accrued, and proven partner execution.',
+          calloutJa: '2020年からじっくり仕込み続け、今も最前線に立っている。ここからはコミュニティと初期パートナーと共に一気に前へ加速する。',
+          calloutEn: 'Slow cooking since 2020, and still here, ready to accelerate forward alongside the community.',
+          showLogos: true,
+          items: [
+            { num: 'SINCE 2020', enT: '5+ YEARS DAILY OPERATIONAL BUSINESS', jaT: '5年超の毎日事業運営 (2020-2026)', enD: 'Continuous daily execution across Competitive Gaming (Esports), Professional Talent Management (Social Media + Marketing), and Content/Pro Mentorship.', jaD: '競技eスポーツ・プロタレントマネジメント（SNS＋マーケ）・育成指導の毎日運営を5年以上継続。' },
+            { num: 'EST. 2021', enT: 'LAST ORIGINAL FOUNDING U18 ORG', jaT: '全米U18最後のオリジナル創設組織', enD: 'Tier 2 Esports Organization Founder (est. 2021), now operating under XP League Orange County: The Last Original Founding Organization in National U18 Esports.', jaD: '2021年にTier 2組織を創設し、現在は全米U18最後のオリジナル創設組織XP League Orange Countyを運営。' },
+            { num: '1M+ / 1B+', enT: '1M+ MEMBERS & 1 BILLION+ CLICKS', jaT: '100万人超管理 & 10億クリック達成', enD: 'Managed over 1,000,000 online members via Discord/platforms and worked with talent, orgs, and businesses accruing over 1,000,000,000 clicks.', jaD: 'Discord等で100万人超を統治し、タレント・企業・組織協業で累計10億回以上のクリックを創出。' },
+            { num: '3 SECTORS', enT: 'B2B, B2C & NON-PROFIT CAPACITY', jaT: 'B2B・B2C・非営利の3領域実行力', enD: 'Full operational capacity across enterprise B2B automation/audits, direct-to-consumer (B2C) tools/hardware, and Non-Profit youth/parent initiatives.', jaD: '法人B2B・消費者直販B2C・非営利(青少年/保護者支援)の全3セクターで実働実績を持つ稀有な母体。' },
+            { num: 'P2P TEAM', enT: 'P2P COACHING & MENTORSHIP STAFF', jaT: 'P2P専門コーチング＆メンター陣', enD: 'Live person-to-person coaching staff spanning Business, Competitive Gaming, and Software Engineering, augmented by custom AI harnesses.', jaD: 'ビジネス・競技ゲーミング・ソフトウェア工学を担う対人密着スタッフ陣とAI基盤の融合。' },
+            { num: 'FULL-STACK', enT: 'AI AGENTS, CV, 3D PARSERS & SECURITY', jaT: 'AI工場・CV・3D解析・低レイヤ研究', enD: 'Built AI gaming coach, nationwide U18 league automation, Cockpit/SCCH factory, CV-to-hardware endpoints, 3D Fortnite replay parsers, and kernel security research.', jaD: 'AIコーチ、全米リーグ自動化、AI開発工場、CVハード端末、3Dリプレイ解析、境界セキュリティ研究を自力実装。' }
+          ]
         }
       };
       const aboutBackdrop = document.getElementById('aboutBackdrop');
@@ -10534,6 +11875,10 @@
             `<div class="about-item-desc">${lang === 'ja' ? it.jaD : it.enD}</div>` +
           `</div>`
         ).join('');
+        const mount = document.getElementById('aboutWorkedWithMount');
+        if (mount) {
+          mount.innerHTML = d.showLogos ? window.PARTNER_LOGOS_TEMPLATE_HTML || '' : '';
+        }
         document.querySelectorAll('.about-tab').forEach(t => t.classList.toggle('active', t.getAttribute('data-shot') === key));
       }
       function openAbout() {
@@ -11423,6 +12768,7 @@
         setTxt('dealTab3', '04 · 先駆比較', '04 · FOUNDER PATHS');
         setTxt('dealTab4', '05 · 計画ゲート', '05 · ROADMAP');
         setTxt('dealTab5', '06 · 個別面談', '06 · SIT-DOWN');
+        setTxt('dealTab6', '07 · 案件解剖', '07 · SNAPSHOTS');
 
         setTxt('pt1Tag', '創業投資家（1回限り） // FOUNDING INVESTOR', 'FOUNDING INVESTOR · ONE-TIME');
         setTxt('pt1Desc',
@@ -11468,10 +12814,10 @@
           '私たちが動かしているのは、創業者自身が毎日現場に立ち、判断し、関わり続けることを求められるライブ運営プログラムです。この重責を2年以上にわたり安定して維持してきた実績は、現場の負荷が高まっても逃げず、スタッフと顧客のために仕組みでボトルネックを解消し続ける実行力の証明です。',
           'This is a live, daily operational program that requires me to be present, responsive, and actively engaged every single day. Holding this role up consistently for over 2 years proves operational durability: I show up when things get heavy, deliver for staff and clients, and engineer systems that remove friction from the inside out.'
         );
-        setTxt('brProof1', '毎日ライブ運営', 'DAILY LIVE OPS');
-        setTxt('brProof2', '優勝 / TOP10実績', '1ST / TOP-10 FINISHES');
-        setTxt('brProof3', '大会獲得賞金総額', 'TOURNAMENT EARNINGS');
-        setTxt('brProof4', 'クライアント運用収益', 'CLIENT OPS REVENUE');
+        setTxt('brProof1', '毎日運営 (2020〜)', 'DAILY OPS (SINCE 2020)');
+        setTxt('brProof2', '管理規模 / 累計到達', 'MEMBERS / CLICKS ACCRUED');
+        setTxt('brProof3', '優勝回数 / 獲得賞金', '1ST WINS / PRIZE EARNED');
+        setTxt('brProof4', 'B2B·B2C·非営利実績', 'B2B · B2C · NON-PROFIT OPS');
 
         setTxt('brApp1Tag', '01 // ソフトウェア実装', '01 // SOFTWARE SYSTEMS');
         setTxt('brApp1Title', '自律検証ハーネス＆現場運用ソフトウェア', 'Deterministic AI & Ops Harnesses');
@@ -11554,6 +12900,341 @@
         updatePitchSim();
       }
 
+
+      // =====================================================================
+      // V16.0 ENGINE A: LIVE 4-SCALE AI ASTROPHYSICS FORMULA & DISCOVERY HUD
+      // =====================================================================
+      window.PARTNER_LOGOS_TEMPLATE_HTML = '\n        <div class="worked-with-box">\n          <div class="flex items-center justify-between flex-wrap gap-2">\n            <span class="mono text-[9px] tracking-[0.16em]" style="color: #F8C471;">PREVIOUSLY WORKED WITH // BRAND, LEAGUE &amp; PLATFORM PEDIGREE (SLOW COOKING SINCE 2020)</span>\n            <span class="mono text-[8.5px]" style="color: #7EFFDF;">1,000,000+ DISCORD MEMBERS · 1,000,000,000+ CLICKS · B2B / B2C / NON-PROFIT</span>\n          </div>\n          <div class="worked-logos-grid">\n            <!-- 1. Red Bull Gaming -->\n            <div class="brand-logo-card" title="Red Bull Gaming">\n              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">\n                <circle cx="68" cy="28" r="14" fill="#FACC15" fill-opacity="0.92"/>\n                <path d="M20 35C28 24 41 21 56 26L63 29L53 34C41 34 29 37 20 35Z" fill="#EF4444"/>\n                <path d="M55 24L64 19L60 27Z" fill="#FCA5A5"/>\n                <path d="M116 35C108 24 95 21 80 26L73 29L83 34C95 34 107 37 116 35Z" fill="#EF4444"/>\n                <path d="M81 24L72 19L76 27Z" fill="#FCA5A5"/>\n              </svg>\n              <div class="brand-logo-name">RED BULL GAMING</div>\n              <div class="brand-logo-sub">Esports &amp; Events</div>\n            </div>\n            <!-- 2. Norton Gaming -->\n            <div class="brand-logo-card" title="Norton Gaming">\n              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">\n                <circle cx="68" cy="28" r="17" stroke="#FBBF24" stroke-width="4.2" fill="rgba(251,191,36,0.10)"/>\n                <path d="M58 28.5L65.5 36L81 19.5" stroke="#FDE047" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>\n              </svg>\n              <div class="brand-logo-name">NORTON GAMING</div>\n              <div class="brand-logo-sub">Cyber &amp; Gaming</div>\n            </div>\n            <!-- 3. RESPAWN -->\n            <div class="brand-logo-card" title="RESPAWN">\n              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">\n                <polygon points="68,7 92,20 84,47 52,47 44,20" fill="rgba(239,68,68,0.15)" stroke="#F87171" stroke-width="2.6"/>\n                <path d="M57 39V17H72C77 17 80 20 80 24.5C80 28.5 77 31 72.5 31.5L81 39H73.5L66 32H63V39H57Z" fill="#F8FAFC"/>\n              </svg>\n              <div class="brand-logo-name">RESPAWN</div>\n              <div class="brand-logo-sub">Performance Gear</div>\n            </div>\n            <!-- 4. USA Games Orlando 2022 -->\n            <div class="brand-logo-card" title="2022 Special Olympics USA Games Orlando">\n              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">\n                <path d="M46 39C54 25 65 18 90 15" stroke="#38BDF8" stroke-width="3.6" stroke-linecap="round"/>\n                <path d="M50 44C61 32 73 27 94 25" stroke="#F43F5E" stroke-width="3.6" stroke-linecap="round"/>\n                <polygon points="68,9 71,17 80,17 73,22 75.5,30 68,25 60.5,30 63,22 56,17 65,17" fill="#F8C471"/>\n              </svg>\n              <div class="brand-logo-name">USA GAMES 2022</div>\n              <div class="brand-logo-sub">Orlando National Stage</div>\n            </div>\n            <!-- 5. Npay (Korea) -->\n            <div class="brand-logo-card" title="Npay (Naver Pay Korea)">\n              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">\n                <rect x="34" y="10" width="68" height="36" rx="9" fill="rgba(3,199,90,0.18)" stroke="#03C75A" stroke-width="2.6"/>\n                <path d="M47 37V19H53.5L62.5 30.5V19H68.5V37H62L53 25.5V37H47Z" fill="#03C75A"/>\n                <text x="74" y="33" fill="#E2E8F0" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="13">pay</text>\n              </svg>\n              <div class="brand-logo-name">NPAY (KOREA)</div>\n              <div class="brand-logo-sub">Cross-Border Fintech</div>\n            </div>\n            <!-- 6. COPE (Coalition of Parents in Esports) -->\n            <div class="brand-logo-card" title="COPE - Coalition of Parents in Esports">\n              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">\n                <path d="M68 9L88 17V29C88 40 79.5 47.5 68 51C56.5 47.5 48 40 48 29V17L68 9Z" fill="rgba(167,139,250,0.16)" stroke="#C4B5FD" stroke-width="2.6"/>\n                <path d="M68 38C68 38 57 31.5 57 24.5C57 21.2 59.6 19 62.6 19C65 19 66.9 20.4 68 22.2C69.1 20.4 71 19 73.4 19C76.4 19 79 21.2 79 24.5C79 31.5 68 38 68 38Z" fill="#5EFCE8"/>\n              </svg>\n              <div class="brand-logo-name">COPE</div>\n              <div class="brand-logo-sub">Parents in Esports</div>\n            </div>\n          </div>\n        </div>\n';
+
+      const COSMOS_AI_FORMULAS = [
+        {
+          stageEn: 'AI ASTROPHYSICS SOLVER // 01 · PLANET EARTH & LEO',
+          stageJa: 'AI天体物理ソルバー // 01 · 地球低軌道・J2重力摂動',
+          eq: 'v_orb = √(GM_⊕/r) = 7.66 km/s  |  dΩ/dt = -(3/2)·J₂·(R_⊕/p)²·n·cos(i)',
+          factEn: 'AI harmonic solver locks LEO relay speed at 7.66 km/s (92.6-min orbit) and exploits Earth’s 21.4 km equatorial bulge (J2 = 1.0826e-3) to precess sun-synchronous satellites +0.9856°/day so solar panels never lose constant sunlight.',
+          factJa: 'AI重力場ソルバーが低軌道速度 7.66 km/s（周期92.6分）を算出し、地球赤道の21.4km膨らみ（J2扁平率）を利用して軌道を毎日+0.9856度歳差回転させ、年間を通じた太陽同期通信を維持する。'
+        },
+        {
+          stageEn: 'AI ASTROPHYSICS SOLVER // 02 · SOLAR SYSTEM DYNAMICS',
+          stageJa: 'AI天体物理ソルバー // 02 · 太陽系角運動量とカオス境界',
+          eq: 'T² = (4π² / G(M_☉ + m))·a³   |   λ_Lyapunov = lim (1/t)·ln|δx(t)/δx(0)|',
+          factEn: 'Symplectic N-body AI integration reveals a striking paradox: the Sun holds 99.86% of Solar System mass, yet Jupiter and Saturn carry ~86% of total orbital angular momentum, stabilizing Earth inside a ~5-Myr Lyapunov chaos horizon.',
+          factJa: 'AIシンプレクティック多体計算が暴く太陽系の逆説：全質量の99.86%は太陽に集中するが、軌道角運動量の約86%は木星と土星が握り、その共鳴シールドが地球軌道のカオス発散を抑え込んでいる。'
+        },
+        {
+          stageEn: 'AI ASTROPHYSICS SOLVER // 03 · MILKY WAY DARK-MATTER HALO',
+          stageJa: 'AI天体物理ソルバー // 03 · 天の川銀河と暗黒物質ハロー',
+          eq: 'v(r) = √(G·[M_disk(r) + 4π∫ρ_NFW(r)r²dr] / r) ≈ 230 km/s (FLAT)',
+          factEn: 'Our Solar System orbits Sagittarius A* (26,000 ly away) at ~230 km/s (1 Galactic Year = 225 Myr). Because outer spiral stars refuse to slow down by Kepler’s law, AI NFW curve-fitting proves ~84% of Milky Way mass (~1.15×10¹² M_☉) is invisible dark matter.',
+          factJa: '太陽系は秒速約230kmで銀河中心を2.25億年かけて公転する。外縁の星々がケプラー減速せず平坦速度を保つ観測値から、AI曲線適合は天の川銀河質量の約84%（太陽1.15兆個分）が見えない暗黒物質であることを証明する。'
+        },
+        {
+          stageEn: 'AI ASTROPHYSICS SOLVER // 04 · OBSERVABLE UNIVERSE (93B LY)',
+          stageJa: 'AI天体物理ソルバー // 04 · 観測可能な宇宙とフリードマン膨張',
+          eq: 'H(z)² = H₀²[Ω_m(1+z)³ + Ω_r(1+z)⁴ + Ω_Λ]  |  D_obs = 2c∫₀^∞ dz/H(z) = 93B ly',
+          factEn: 'Integrating Friedmann’s expansion tensor across 13.8B years shows spacetime stretched the Observable Universe to 93 Billion light-years across (~2 Trillion galaxies), while all ordinary atoms (Ω_b = 4.9%) make up less than 1/20th of cosmic energy alongside 26.8% dark matter & 68.3% dark energy.',
+          factJa: 'AIがフリードマン膨張積分を解くと、138億年の時空伸張により観測可能な宇宙は直径930億光年（銀河約2兆個）に達し、私たちが知る通常の原子（4.9%）は宇宙全体の20分の1未満（暗黒物質26.8%・暗黒エネルギー68.3%）に過ぎない。'
+        }
+      ];
+
+      let lastCosmosFormulaSlot = -1;
+      let lastCosmosLang = '';
+      function updateCosmosFormulaTelemetry(progress, timeSec) {
+        const slot = Math.min(3, Math.floor(progress * 4));
+        const iterBadge = document.getElementById('cfIterBadge');
+        if (iterBadge) {
+          const localP = (progress * 4) - slot;
+          if (localP < 0.22) {
+            const iterN = Math.max(1, Math.floor(localP * 180));
+            const expN = Math.min(12, 3 + Math.floor(localP * 42));
+            iterBadge.textContent = `SOLVING · ITER ${iterN} · 10⁻${expN}`;
+          } else {
+            iterBadge.textContent = (lang === 'ja' ? '収束完了 · 誤差 10⁻¹²' : 'CONVERGED · 10⁻¹²');
+          }
+        }
+        if (slot === lastCosmosFormulaSlot && lang === lastCosmosLang) return;
+        lastCosmosFormulaSlot = slot;
+        lastCosmosLang = lang;
+        const item = COSMOS_AI_FORMULAS[slot];
+        const stEl = document.getElementById('cfStageLabel');
+        const eqEl = document.getElementById('cfEquation');
+        const fcEl = document.getElementById('cfDiscovery');
+        if (stEl) stEl.textContent = lang === 'ja' ? item.stageJa : item.stageEn;
+        if (eqEl) eqEl.textContent = item.eq;
+        if (fcEl) fcEl.textContent = lang === 'ja' ? item.factJa : item.factEn;
+      }
+
+      // =====================================================================
+      // V16.0 ENGINE B: 12 DEEP INVESTOR PROJECT SNAPSHOTS (ARCHITECTURE, SETUP & PROCESS)
+      // =====================================================================
+      const INVESTOR_PROJECT_SNAPSHOTS = [
+        {
+          id: 'ai-factory',
+          cat: 'ai',
+          code: 'SNAP 01 // AI SOFTWARE FACTORY',
+          titleEn: 'AI Software Factory & Cross-Agent Orchestration + Harness Design',
+          titleJa: 'AIソフトウェア工場 ＆ クロスエージェント統御・ハーネス設計',
+          status: 'LIVE INTERNAL PRODUCTION · COCKPIT + SCCH 26-PASS',
+          kpis: ['MULTI-AGENT DAG', '26-PASS AST SYNC', 'HUMAN SIGN-OFF GATE'],
+          aboutEn: 'Eliminates single-agent context drift and broken AI code dumps by turning software engineering into an isolated multi-agent assembly line where planners, implementers, and adversarial verifiers work in parallel sandboxes.',
+          aboutJa: '単一AIプロンプトの文脈劣化と手戻りを根絶するため、設計・実装・敵対的テスト検証の各エージェントを隔離並列稼働させる自律ソフトウェア製造ライン。',
+          howEn: 'Built around Cockpit (task DAG router & worker supervisor) and SCCH (26-pass syntax-tree, dependency-graph, and historical-bug reconciliation engine) so every worker inherits exact repo invariants before touching a line of code.',
+          howJa: 'タスク分解・監視を担うCockpitと、構文木・依存グラフ・過去不具合を26段階で照合するSCCHを中核に実装。全ワーカーが不変条件を共有した状態で並列実装を行う。',
+          setupEn: 'SETUP & DAILY FLOW: [Spec Intake] -> [SCCH 26-Pass Repo Graph Snapshot] -> [3-6 Isolated Ephemeral Agent Branches] -> [Automated Build + Headless Browser/Unit Regression Gate] -> [Human Egress Diff Sign-Off] -> [Auto-Convert Any Defect into Permanent Test].',
+          setupJa: '構成・日次フロー: [要件入力] → [SCCH 26パス構造同期] → [3〜6本の隔離並列ワーカー実行] → [自動ビルド＆実ブラウザ回帰ゲート] → [人間による差分最終承認] → [不具合の恒久テスト自動変換]。'
+        },
+        {
+          id: 'ai-gaming-coach',
+          cat: 'esports',
+          code: 'SNAP 02 // AI COMPETITIVE COACH',
+          titleEn: 'AI Competitive Gaming Coach (Tactical, Mechanical & Counterfactual)',
+          titleJa: 'AI競技ゲーミングコーチ（空間戦術・メカニクス・反事実分岐指導）',
+          status: 'SHIPPED & ITERATING · BACKED BY 68× 1ST PLACE WINS',
+          kpis: ['68× 1ST / 419 TOP-10', '$198.5K+ EARNINGS', 'COUNTERFACTUAL SIM'],
+          aboutEn: 'An AI coaching engine that moves competitive esports review beyond vague VOD opinions into frame-accurate spatial diagnostics, identifying the single decision pivot that flips fight survival and tournament placement.',
+          aboutJa: '感覚的な動画反省会を脱却し、フレーム単位の空間位置・資源・交戦判断から「勝敗を分けた決定的な1手」を特定して処方するAI競技コーチシステム。',
+          howEn: 'Ingests parsed 3D match telemetry (height advantage, build/material burn rate, damage trade delta, storm surge pressure, and reaction latency) and scores player choices against championship heuristic trees and LLM coaching rubrics.',
+          howJa: '3Dリプレイから抽出した高低差・資材消費率・被弾ダメージ差・安置移動タイミング・反応遅延を特徴量化し、優勝68回の指導ヒューリスティック木とAI推論で評価する。',
+          setupEn: 'SETUP & DAILY FLOW: [Local .replay Binary Drop] -> [3D Feature Extractor] -> [Engagement Window Segmentation] -> [Counterfactual Branch Scorer ("0.4s earlier high-ground retake = +38% win EV")] -> [1-Page Drill Prescription for Player & Human Coach].',
+          setupJa: '構成・日次フロー: [ローカル.replay投入] → [3D交戦特徴量抽出] → [交戦区間自動切り出し] → [反事実分岐スコア算出] → [選手と人間コーチ用の1枚反復ドリル処方箋出力]。'
+        },
+        {
+          id: 'u18-league-automation',
+          cat: 'esports',
+          code: 'SNAP 03 // NATIONWIDE U18 AUTOMATION',
+          titleEn: 'Automated Nationwide U18 Esports League Management & Operations',
+          titleJa: '全米U18 eスポーツリーグ運営・管理フルオートメーション',
+          status: 'BATTLE-TESTED IN NATIONAL U18 LEAGUE OPERATIONS',
+          kpis: ['NATIONWIDE ROSTERS', 'ANTI-SMURF AUDIT', 'ZERO MANUAL BOTTLENECK'],
+          aboutEn: 'Running youth U18 competition across dozens of cities normally drowns staff in roster checks, age/parent consent verification, scheduling conflicts, smurf disputes, and score tabulation. We engineered automation to run the backbone cleanly.',
+          aboutJa: '全米規模のU18大会で膨大に発生する年齢・保護者同意確認、ロスター資格監査、日程編成、不正アカウント検知、集計作業を一気通貫で自動化するリーグ運営基盤。',
+          howEn: 'Combines automated intake pipelines, account-ID cross-reference checks, deterministic bracket/lobby dispatch bots, replay-verified score ingestion, and instant parent/coach notification webhooks.',
+          howJa: '登録フォーム自動検証、アカウント履歴クロス照合によるスマーフ検知、ロビー自動案内ボット、リプレイ照合スコア集計、保護者・コーチ通知Webhookを統合実装。',
+          setupEn: 'SETUP & DAILY FLOW: [Team & Parent Consent Intake] -> [Automated Eligibility & Smurf-Anomaly Check] -> [Bracket & Lobby Code Dispatch via Discord API] -> [Replay/Screenshot Telemetry Verification] -> [Live Standings DB + Escalation Queue for Human Referee Only on Edge Disputes].',
+          setupJa: '構成・日次フロー: [選手・保護者同意登録] → [資格・不正履歴自動監査] → [Discord APIロビー自動配信] → [リプレイ結果自動照合] → [順位DB即時更新＋例外紛争のみ人間審判へエスカレーション]。'
+        },
+        {
+          id: 'replay-parser-3d',
+          cat: 'esports',
+          code: 'SNAP 04 // 3D REPLAY PARSER & VIEWER',
+          titleEn: 'Unofficial 3rd-Party 3D Replay Parsers & Viewers (Fortnite & Large Titles)',
+          titleJa: '大型タイトル（Fortnite等）向け非公式サードパーティ3Dリプレイ解析・ビューア',
+          status: 'WORKING 64 MIB LOCAL BINARY PARSER + 3D WIREFRAME ARENA',
+          kpis: ['64 MIB ON-DEVICE', 'ORBIT / FOLLOW / DUEL', '0 CLOUD DATA LEAK'],
+          aboutEn: 'Official game clients lock match replays inside slow, heavy engines that coaches cannot scrub cleanly on laptops or query as structured data. We built lightweight 3rd-party binary parsers and interactive 3D browser/desktop viewers.',
+          aboutJa: '重いゲーム本体を起動せずに試合バイナリを数秒で構造化データへ展開し、ノートPCやブラウザ上で自在に3D視点切替・可変速検証できる独自リプレイパーサー＆3Dビューア。',
+          howEn: 'Decodes compressed binary replay chunks, net-field exports, actor transform streams, build-piece placements, and weapon/damage events into normalized time-series buffers rendered via WebGL/Three.js wireframe arenas.',
+          howJa: '圧縮バイナリチャンクとネットワーク状態ストリームから座標・建築ピース・射線・ダメージイベントを時系列バッファへ復号し、WebGL 3D空間に高速描画する。',
+          setupEn: 'SETUP & DAILY FLOW: [Raw .replay File (up to 64 MiB)] -> [Local Binary Chunk Decoder & NetField Unpacker] -> [Normalized Spatial Event Timeline JSON/TypedArrays] -> [Interactive 3D Arena (0.5x/1x/2x Scrub + Orbit/Follow/Duel Cams)] -> [Feeds AI Coach & Fight Lab].',
+          setupJa: '構成・日次フロー: [最大64MiB .replay読込] → [ローカルバイナリ復号・NetField展開] → [正規化3D時系列バッファ] → [3Dワイヤーフレーム空間再生(Orbit/Duelカメラ)] → [AIコーチ解析へ直結]。'
+        },
+        {
+          id: 'cv-pipeline-hardware',
+          cat: 'hardware',
+          code: 'SNAP 05 // CV TRAINING TO HARDWARE',
+          titleEn: 'Computer Vision Training & CV Pipelines to Software/Hardware Endpoints',
+          titleJa: 'コンピュータビジョン学習・偽陽性監査からソフト／ハード端末への推論パイプライン',
+          status: 'VERIFIED 72-TARGET / 622-FRAME SPLIT-COHORT PIPELINE',
+          kpis: ['72 TARGETS / 622 FRAMES', 'FALSE-POSITIVE GUARD', 'SW + HW ENDPOINTS'],
+          aboutEn: 'Standard vision models silently overfit lighting, HUD overlays, or microscopy plate batches, triggering costly false-positive cascades. We build end-to-end CV training, adversarial split-cohort QA, and low-latency edge deployment.',
+          aboutJa: '照明差やUI重畳で視覚AIが起こす「見せかけの高精度（偽陽性）」を排除するため、データ作成・学習・分割コホート監査からエッジ端末実装までを一貫構築したCV基盤。',
+          howEn: 'Trains quantized vision detectors against strict held-out cohort splits (catching +13-style false-positive traps early), then compiles inference streams to feed both desktop/web software overlays and physical hardware microcontroller/FPGA endpoints.',
+          howJa: '厳格なバッチ分離テストで偽陽性ドリフトを事前摘発し、量子化した軽量推論ストリームをデスクトップソフトおよび物理マイコン／FPGAエンドポイント双方へ低遅延配信する。',
+          setupEn: 'SETUP & DAILY FLOW: [Frame Capture & Clean Labeling] -> [Split-Cohort Training + CV Guard False-Positive Audit] -> [INT8/FP16 Edge Quantization] -> [Sub-10ms Frame Inference Pipeline] -> [Software Telemetry HUD OR Signed Hardware Endpoint Actuation].',
+          setupJa: '構成・日次フロー: [フレーム収集・精密ラベル] → [分割コホート学習＋CV Guard偽陽性監査] → [エッジ量子化] → [10ms未満リアルタイム推論] → [ソフトHUD表示および物理ハード端末制御]。'
+        },
+        {
+          id: 'llm-pretrain-qa',
+          cat: 'ai',
+          code: 'SNAP 06 // PRE-TRAINING & QA PROTOCOLS',
+          titleEn: 'Model / LLM / Agent Pre-Training, Self-Iteration & Blind QA Protocols',
+          titleJa: 'モデル／LLM／エージェント事前学習・自己反復進化・ブラインドQA監査プロトコル',
+          status: '10-TASK BLIND AUDIT HARNESS · ZERO EXTRA INFRA SPIN-UP',
+          kpis: ['CORPUS CURATION', 'SELF-ITERATION LOOP', 'REWORK-MINUTE METRIC'],
+          aboutEn: 'Moves beyond naive API prompting into curating pre-training/post-training reasoning traces, self-play verification loops, and blind enterprise QA benchmarks that measure real economic reliability.',
+          aboutJa: '単なるAPI呼び出しを超え、事前・事後学習用の高品質推論軌跡キュレーション、自己反復改善ループ、および実務採算を測るブラインドQA監査を統合したモデル育成体系。',
+          howEn: 'Filters noisy raw corpora into verified step-by-step execution traces, pairs candidate generations against deterministic verifiers (compilers, math solvers, schema checks), and scores models blindly on failure rate and human rework minutes.',
+          howJa: '生データから検証済みの推論・実行トレースのみを抽出し、コンパイラや数理ソルバーによる決定論チェックを通過した出力で自己反復。手戻り分数と失敗率で盲検評価する。',
+          setupEn: 'SETUP & DAILY FLOW: [Domain Corpus & Failure Logs] -> [Deterministic Verifier Filtering] -> [Pre-Train / Post-Train Trajectory Packing] -> [10-Task Blind Golden Benchmark] -> [Cost-Per-Accepted-Task & Human-Rework Scorecard].',
+          setupJa: '構成・日次フロー: [領域データ・失敗ログ] → [決定論ベリファイア選別] → [学習用軌跡パッキング] → [10課題ブラインド基準監査] → [承認1件あたり実コスト＆手戻り時間スコア算出]。'
+        },
+        {
+          id: 'mcp-regulation',
+          cat: 'ai',
+          code: 'SNAP 07 // BASELINE MCP & HUMAN REGULATION',
+          titleEn: 'Baseline MCP & Human Regulation Systems for Future Frontier Models',
+          titleJa: '次世代モデルのためのベースラインMCP（Model Context Protocol）＆人間統制システム',
+          status: 'ACTIVE GOVERNANCE LAYER · LEAST-PRIVILEGE + EGRESS PREVIEW',
+          kpis: ['BASELINE MCP RAILS', 'SYSCALL SCOPING', 'HUMAN EGRESS LOCK'],
+          aboutEn: 'As models gain tool, browser, filesystem, and payment agency, unrestricted autonomy becomes an existential operational liability. We build baseline MCP servers and human regulation harnesses that keep humans firmly in command.',
+          aboutJa: 'AIがファイル・通信・決済ツールを直接動かす時代において、無制限の自律暴走を防ぐためのベースラインMCP権限境界と「人間最終統制」ガバナンス基盤。',
+          howEn: 'Wraps every MCP tool capability in explicit capability tokens, read/write path jails, dry-run diff previews for any external mutation (email, git push, payment, DB write), and immutable audit logs.',
+          howJa: '全MCPツール呼び出しに最小権限スコープ、パス隔離、外部副作用（送信・書込・決済）発生前のDry-Run差分プレビュー、改ざん不能監査ログを強制する。',
+          setupEn: 'SETUP & DAILY FLOW: [Future Model Tool Request] -> [Baseline MCP Policy & Schema Gate] -> [Read-Only Tasks Auto-Execute in Sandbox | Mutating Tasks Pause at Human Diff Card] -> [Cryptographic Approval Receipt + Instant Rollback Hook].',
+          setupJa: '構成・日次フロー: [モデルからのMCPツール要求] → [ポリシー＆スキーマ検証ゲート] → [読取系は隔離環境で即時実行 ／ 変更・外部送信系は人間承認カードで一時停止] → [監査証跡記録＋即時ロールバック保証]。'
+        },
+        {
+          id: 'security-research-kernel',
+          cat: 'hardware',
+          code: 'SNAP 08 // PLATFORM SECURITY RESEARCH',
+          titleEn: 'Game & Platform Security Testing Research (Defeated: Sony | Next: Windows)',
+          titleJa: 'ゲーム＆プラットフォーム低レイヤセキュリティ検証研究（Sony境界突破 → 次期Windows研究）',
+          status: 'LOW-LEVEL BOUNDARY & ANTI-TAMPER RESEARCH LAB',
+          kpis: ['SONY BOUNDARY AUDITED', 'NEXT: WINDOWS KERNEL', 'DEFENSIVE HARDENING'],
+          aboutEn: 'You cannot build unbreakable anti-cheat, anti-tamper, or enterprise isolation if you only study high-level web code. Our security testing research probes real console, controller, protocol, and OS kernel trust boundaries.',
+          aboutJa: '表層コードだけでは本物の防御は作れない。コンソール実機・コントローラ通信・暗号ハンドシェイクからOSカーネル保護境界までを実地検証する低レイヤセキュリティ研究（Sony境界検証達成、次期研究対象Windows）。',
+          howEn: 'Conducts isolated lab analysis of USB/Bluetooth HID protocol framing, signed firmware handshakes, memory/DMA boundary assumptions, and Windows kernel/hypervisor telemetry integrity inside owned offline test benches.',
+          howJa: '隔離オフライン実機ベンチ内でUSB/BTプロトコル境界、ファームウェア署名検証、メモリ／DMA信頼境界、Windowsカーネル・仮想化保護機構の整合性を解析し、防御設計へ還元する。',
+          setupEn: 'SETUP & DAILY FLOW: [Air-Gapped Hardware Bench + Disposable Linux KVM Host] -> [Protocol / Bus Logic Capture & Hex Fuzzing] -> [Trust-Boundary Fault Identification] -> [Defensive Patch, Anti-Tamper Check & Signed Firmware Architecture].',
+          setupJa: '構成・日次フロー: [完全オフライン実機ベンチ＋使い捨てKVM隔離ホスト] → [バス通信キャプチャ＆16進境界ファジング] → [信頼境界の隙を特定] → [耐改ざん防御・署名検証プロダクト設計へ転換]。'
+        },
+        {
+          id: 'hardware-pcb-endpoints',
+          cat: 'hardware',
+          code: 'SNAP 09 // BRIDGECONNECTOR & CUSTOM PCBS',
+          titleEn: 'Hardware Development: BridgeConnector ($39), Inline Firmware & Custom PCBs',
+          titleJa: 'ハードウェア垂直開発：BridgeConnector($39)からインラインFW・専用基板(PCB)まで',
+          status: 'STAGE 1 SW READY ($25 MARGIN) -> INLINE FW & PCB BENCH',
+          kpis: ['$39 DIAGNOSTIC SW', 'SIGNED INLINE FW', 'CUSTOM PCB / FPGA'],
+          aboutEn: 'Bridges desktop diagnostic software straight down to physical electronics without burning capital on blind inventory: software proves daily customer pain and funds small-batch traceable hardware.',
+          aboutJa: 'いきなり大量在庫を抱えるハードスタートアップの罠を避け、まず高粗利な診断ソフトで実需と顧客を掴み、検証されたボトルネックだけを専用基板・物理デバイスへ昇華させる垂直モデル。',
+          howEn: 'Starts with signed macOS controller/USB-audio pairing recovery software ($39, ~$25 unit margin), graduates into compiled microcontroller inline firmware on DualSense test benches, and targets traceable small-batch PCBs.',
+          howJa: 'Mac Remote Playのペアリング・USB音声競合を直す署名済みソフト($39・粗利$25)を第1段とし、実機ベンチ済みマイコンFWから小ロット追跡可能な専用PCB／FPGA端末へ段階拡張する。',
+          setupEn: 'SETUP & DAILY FLOW: [30-Day License & Customer Pain Validation] -> [Ship Signed $39 Software Suite] -> [90-Day Unit-Margin Gate] -> [Inline Microcontroller Firmware Bench] -> [Small-Batch Traceable Custom PCB Manufacturing].',
+          setupJa: '構成・日次フロー: [30日権利確認＆顧客検証] → [$39署名ソフト出荷] → [90日単体黒字ゲート] → [実機インラインFWベンチ検証] → [在庫リスクゼロの小ロット専用PCB製造]。'
+        },
+        {
+          id: 'live-analytics-cognitive',
+          cat: 'esports',
+          code: 'SNAP 10 // LIVE ANALYTICS & COGNITION',
+          titleEn: 'Live Data & Analytics Processing: Fortnite & AI Cognitive Augmentation',
+          titleJa: 'ライブデータ解析：Fortnite高速テレメトリ ＆ AI認知パフォーマンス増強',
+          status: 'PROVEN IN HIGH-PRESSURE COMPETITION · 238ms BENCHMARK',
+          kpis: ['LIVE MATCH STREAM', 'HRV + SLEEP + 238ms', 'COGNITIVE READINESS'],
+          aboutEn: 'High-stakes human performance collapses under fatigue and cognitive overload long before raw skill disappears. We fuse live game analytics with biometric readiness to augment human focus, recovery, and decision speed.',
+          aboutJa: '極限の競技や経営判断では、技術不足より先に脳疲労と自律神経の乱れがミスを生む。リアルタイム試合解析と生体指標をAIで結合し、人間の認知と回復を増強するシステム。',
+          howEn: 'Correlates sub-second neuromotor reaction tests (238ms founder baseline), sleep/HRV recovery curves, and in-match decision error spikes inside an attribution-separated relational ledger.',
+          howJa: 'ミリ秒単位の神経反応計測（基準238ms）、睡眠・心拍変動（HRV）、試合後半の判断エラー率上昇を客観・主観分離データベース上で相関解析し、最適負荷と休息を導き出す。',
+          setupEn: 'SETUP & DAILY FLOW: [Pre-Session 238ms Motor & HRV Check] -> [Live Match Telemetry Stream Ingestion] -> [AI Fatigue & Tilt Drift Detector] -> [Targeted Recovery / Focus Protocol -> Measurable Win-Rate & Longevity Lift].',
+          setupJa: '構成・日次フロー: [練習前の反応速度・HRV計測] → [ライブ試合テレメトリ収集] → [AIによる疲労・判断ドリフト検知] → [個別リカバリ＆集中プロトコル処方]。'
+        },
+        {
+          id: 'xploc-founding-org',
+          cat: 'ops',
+          code: 'SNAP 11 // 5+ YRS OPS & XPLOC PEDIGREE',
+          titleEn: '5+ Yrs Daily Operational Business & Last Original Founding National U18 Org',
+          titleJa: '5年超の毎日事業運営 ＆ 全米U18 eスポーツ「最後のオリジナル創設組織」XPLOC',
+          status: 'EST. 2020 / TIER 2 ORG 2021 -> XP LEAGUE ORANGE COUNTY LIVE',
+          kpis: ['5+ YRS DAILY OPS', 'LAST FOUNDING U18 ORG', '$350K+ CLIENT OPS'],
+          aboutEn: 'While peers churned out of esports and creator management every year, Kazz has run daily operational business for 5+ years (est. 2020), founded a Tier 2 Esports Org in 2021, and now operates XP League Orange County, the Last Original Founding Organization still standing in National U18 Esports.',
+          aboutJa: '多くの組織が数年で消える中、2020年から5年以上にわたり競技・タレントマネジメント・育成の毎日運営を継続。2021年Tier 2組織創設を経て、現在も全米U18 eスポーツで唯一生き残る「最後のオリジナル創設組織」XP League Orange Countyを率いる。',
+          howEn: 'Operates a hybrid local Orange County venue + online national coaching staff with standardized SOPs, parent communication SLAs, talent marketing funnels, and live weekly competition.',
+          howJa: 'Orange County実拠点とオンライン指導陣のハイブリッド体制を標準SOP、保護者レポーティング、SNSタレントマーケ導線、毎週の公式戦運営で安定稼働させている。',
+          setupEn: 'SETUP & DAILY FLOW: [Daily On-Site & Online Floor Leadership] -> [Structured Youth & Pro Curriculum] -> [Attribution-Separated Progress DB] -> [$350K+ Cumulative Client/Management Ops Revenue & Live Proving Ground for Every AI Tool].',
+          setupJa: '構成・日次フロー: [毎日の現地＋オンライン現場統括] → [体系化された育成・プロ指導] → [成長記録DBによる可視化] → [累計$350K+運用実績＋全自社AIツールの即時実証ラボ]。'
+        },
+        {
+          id: 'million-community-billion-clicks',
+          cat: 'ops',
+          code: 'SNAP 12 // 1M+ MEMBERS, 1B+ CLICKS & MULTI-SECTOR',
+          titleEn: '1M+ Members Managed, 1B+ Clicks, P2P Staff & B2B/B2C/Non-Profit Pedigree',
+          titleJa: '100万人管理・10億クリック・P2P指導陣・B2B/B2C/非営利＆グローバル協業実績',
+          status: 'RED BULL · NORTON · RESPAWN · USA GAMES · NPAY · COPE',
+          kpis: ['1,000,000+ MEMBERS', '1,000,000,000+ CLICKS', 'B2B · B2C · NON-PROFIT'],
+          aboutEn: 'Combines massive digital distribution (1M+ online members managed via Discord/platforms; 1 BILLION+ clicks with talent, orgs, and businesses) with high-touch P2P coaching staff and cross-sector B2B, B2C, and Non-Profit execution.',
+          aboutJa: 'Discord等で100万人超を管理し累計10億クリック超を生んだ圧倒的リーチと、ビジネス・競技・ソフト工学のP2P対人指導チーム、さらにB2B・B2C・非営利を横断する事業遂行力を統合。',
+          howEn: 'Executed campaigns, events, fintech/gaming activations, and parent-youth advocacy alongside Red Bull Gaming, Norton Gaming, RESPAWN, USA Games Orlando 2022, Npay (Korea), and COPE (Coalition of Parents in Esports).',
+          howJa: 'Red Bull Gaming、Norton Gaming、RESPAWN、USA Games Orlando 2022、韓国Npay、COPE（eスポーツ保護者連合）との協業を通じ、国際決済・大型イベント・ブランド施策・非営利啓発まで実戦遂行。',
+          setupEn: 'SETUP & DAILY FLOW: [1B+ Click Media & Talent Funnel] -> [1M+ Member Discord/Community Governance] -> [P2P Mentorship Staff (Business / Esports / SWE)] -> [Monetized Cleanly Across B2B Contracts, B2C Tools/Hardware & Non-Profit Programs].',
+          setupJa: '構成・日次フロー: [10億クリック級メディア・タレント導線] → [100万人級コミュニティ自動統治] → [ビジネス・競技・SWEのP2P指導スタッフ陣] → [B2B法人・B2C直販・非営利プログラムの3車線展開]。'
+        }
+      ];
+      // Alias map so secondary plane spotlight snapIds resolve cleanly to the exact matching dossier entry
+      const SNAPSHOT_ALIASES = {
+        'kvm-physics-solver': 'ai-factory',
+        'clinical-bio-medicine': 'cv-pipeline-hardware',
+        'p2p-mentorship-staff': 'xploc-founding-org',
+        'multi-sector-b2b-b2c-np': 'million-community-billion-clicks'
+      };
+
+      let activeSnapFilter = 'all';
+      let activeSnapshotId = 'ai-factory';
+
+      function renderInvestorSnapshots() {
+        const listEl = document.getElementById('snapIndexList');
+        const detailEl = document.getElementById('snapDetailCard');
+        if (!listEl || !detailEl) return;
+        const isJa = lang === 'ja';
+        const filtered = INVESTOR_PROJECT_SNAPSHOTS.filter(s => activeSnapFilter === 'all' || s.cat === activeSnapFilter);
+        if (!filtered.some(s => s.id === activeSnapshotId) && filtered.length) {
+          activeSnapshotId = filtered[0].id;
+        }
+        listEl.innerHTML = filtered.map(s =>
+          `<button type="button" class="snap-index-item${s.id === activeSnapshotId ? ' active' : ''}" data-sid="${s.id}">` +
+            `<div class="mono text-[8.5px] tracking-[0.12em]" style="color:${s.id === activeSnapshotId ? '#F8C471' : '#7EFFDF'};">${escapeHtmlSafe(s.code)}</div>` +
+            `<div class="text-[11.5px] font-semibold mt-0.5" style="line-height:1.3;">${escapeHtmlSafe(isJa ? s.titleJa : s.titleEn)}</div>` +
+          `</button>`
+        ).join('');
+
+        listEl.querySelectorAll('.snap-index-item').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeSnapshotId = btn.getAttribute('data-sid');
+            renderInvestorSnapshots();
+          });
+        });
+
+        const cur = INVESTOR_PROJECT_SNAPSHOTS.find(s => s.id === activeSnapshotId) || INVESTOR_PROJECT_SNAPSHOTS[0];
+        const kpiHtml = cur.kpis.map(k => `<span class="ex-kpi-pill">${escapeHtmlSafe(k)}</span>`).join('');
+        detailEl.innerHTML =
+          `<div class="flex items-center justify-between flex-wrap gap-2">` +
+            `<span class="mono text-[9px] tracking-[0.15em]" style="color:#F8C471;">${escapeHtmlSafe(cur.code)}</span>` +
+            `<span class="mono text-[8.5px]" style="color:#7EFFDF;">${escapeHtmlSafe(cur.status)}</span>` +
+          `</div>` +
+          `<h3 class="mincho text-[17px] sm:text-[19px] mt-1" style="color:#F8FAFC; line-height:1.3;">${escapeHtmlSafe(isJa ? cur.titleJa : cur.titleEn)}</h3>` +
+          `<div class="ex-kpi-strip" style="margin-top:8px;">${kpiHtml}</div>` +
+          `<div class="snap-pillars-grid">` +
+            `<div class="snap-pillar-box">` +
+              `<div class="mono text-[8.5px] tracking-[0.14em]" style="color:#F8C471;">${isJa ? '01 // プロジェクトの本質' : '01 // WHAT IT WAS REALLY ABOUT'}</div>` +
+              `<p class="text-[11.3px] leading-[1.58] mt-1.5" style="color:rgba(241,245,249,0.9);">${escapeHtmlSafe(isJa ? cur.aboutJa : cur.aboutEn)}</p>` +
+            `</div>` +
+            `<div class="snap-pillar-box">` +
+              `<div class="mono text-[8.5px] tracking-[0.14em]" style="color:#7EFFDF;">${isJa ? '02 // 実装・技術アプローチ' : '02 // HOW IT WAS ENGINEERED'}</div>` +
+              `<p class="text-[11.3px] leading-[1.58] mt-1.5" style="color:rgba(241,245,249,0.9);">${escapeHtmlSafe(isJa ? cur.howJa : cur.howEn)}</p>` +
+            `</div>` +
+            `<div class="snap-pillar-box">` +
+              `<div class="mono text-[8.5px] tracking-[0.14em]" style="color:#C4B5FD;">${isJa ? '03 // 投資家への意味・参入障壁' : '03 // WHY IT COMPOUNDS FOR INVESTORS'}</div>` +
+              `<p class="text-[11.3px] leading-[1.58] mt-1.5" style="color:rgba(241,245,249,0.9);">${isJa ? '単発の外注デモではなく、毎日の現場実務とデータの上で鍛えられた自社資産であるため、次の事業車線へほぼゼロ限界費用で転用できる。' : 'Built and battle-tested inside live daily operations rather than outsourced demo theater, allowing its core modules to port into adjacent verticals at near-zero marginal spin-up cost.'}</p>` +
+            `</div>` +
+          `</div>` +
+          `<div class="snap-arch-bar">${escapeHtmlSafe(isJa ? cur.setupJa : cur.setupEn)}</div>`;
+      }
+
+      document.querySelectorAll('.snap-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeSnapFilter = btn.getAttribute('data-sfilter') || 'all';
+          document.querySelectorAll('.snap-filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+          renderInvestorSnapshots();
+        });
+      });
+
+      const openSnapFromOvBtn = document.getElementById('openSnapshotsFromOverview');
+      if (openSnapFromOvBtn) {
+        openSnapFromOvBtn.addEventListener('click', () => {
+          switchDealTab('snapshots');
+          renderInvestorSnapshots();
+        });
+      }
+
+      window.openInvestorProjectSnapshot = function(rawSnapId, ev) {
+        const resolved = SNAPSHOT_ALIASES[rawSnapId] || rawSnapId || 'ai-factory';
+        activeSnapFilter = 'all';
+        document.querySelectorAll('.snap-filter-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-sfilter') === 'all'));
+        activeSnapshotId = resolved;
+        openBriefing(ev);
+        switchDealTab('snapshots');
+        renderInvestorSnapshots();
+      };
+
       function openBriefing(e) {
         if (e && e.isTrusted === false) return;
         if (window.top !== window.self) {
@@ -11563,6 +13244,7 @@
         briefingOpen = true;
         syncBoardroomCopy();
         renderDealHorizon(activeDealHorizon);
+        renderInvestorSnapshots();
         syncDealMailLinks();
         briefingBackdrop.classList.add('open');
       }
