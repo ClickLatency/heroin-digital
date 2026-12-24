@@ -21,6 +21,51 @@
   <link rel="preload" as="image" href="assets/rev10-09-settlement.webp" />
   <link rel="preload" as="image" href="assets/rev10-10-primordial.webp" />
   <link rel="canonical" href="https://heroin.digital/" />
+  <link rel="alternate" type="text/html" title="Kazz Sovereign Dispatches & Forum" href="https://heroin.digital/blog/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Kazz Sovereign Dispatches & Operator Forum",
+    "url": "https://heroin.digital/blog/",
+    "description": "Field notes, technical viewpoints, and daily operational lessons on deterministic AI harnesses, hardware discipline, and human belonging by Kazz.",
+    "author": {
+      "@type": "Person",
+      "name": "Kazz",
+      "url": "https://heroin.digital/"
+    },
+    "blogPost": [
+      {
+        "@type": "BlogPosting",
+        "headline": "Why Most AI Startups Die on the Next Model Update (And Why We Build Verification Harnesses)",
+        "datePublished": "2026-12-24",
+        "url": "https://heroin.digital/blog/#post-harnesses",
+        "author": { "@type": "Person", "name": "Kazz" }
+      },
+      {
+        "@type": "BlogPosting",
+        "headline": "Maslow's Third Row: What 2+ Years of Daily Youth & Esports Operations Taught Me About Belonging",
+        "datePublished": "2026-12-24",
+        "url": "https://heroin.digital/blog/#post-maslow-belonging",
+        "author": { "@type": "Person", "name": "Kazz" }
+      },
+      {
+        "@type": "BlogPosting",
+        "headline": "Zero Blind Inventory: Why Hardware Should Never Precede Software Proof",
+        "datePublished": "2026-12-24",
+        "url": "https://heroin.digital/blog/#post-hardware-discipline",
+        "author": { "@type": "Person", "name": "Kazz" }
+      },
+      {
+        "@type": "BlogPosting",
+        "headline": "Clearing the Deck First: Why Honest Early-Stage Math Beats Inflated Pitch Theater",
+        "datePublished": "2026-12-24",
+        "url": "https://heroin.digital/blog/#post-honest-capital",
+        "author": { "@type": "Person", "name": "Kazz" }
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2060%2068%22%3E%3Cpath%20d%3D%22M30%203L55%2013V33C55%2049.5%2044.2%2060.8%2030%2065C15.8%2060.8%205%2049.5%205%2033V13L30%203Z%22%20fill%3D%22%23050912%22%20stroke%3D%22%23F4A261%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M21%2020H27.5V31.5L37.5%2020H45L33.5%2033L45.5%2047H38L27.5%2034.5V47H21V20Z%22%20fill%3D%22%23F8FAFC%22/%3E%3Cpath%20d%3D%22M33.2%2033.4L45.5%2047H38L29.6%2037L33.2%2033.4Z%22%20fill%3D%22%23F4A261%22/%3E%3C/svg%3E" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://heroin.digital/" />
@@ -3905,6 +3950,177 @@
         font-size: 16px !important;
       }
     }
+
+    /* === v13.4 SEO DISPATCH BLOG, $4.99/MO MEMBERS FORUM, FOUNDER SYSTEM & TICKET VAULT === */
+    .dispatch-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      background: rgba(56, 189, 248, 0.09);
+      color: #BAE6FD;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .dispatch-trigger:hover {
+      border-color: rgba(56, 189, 248, 0.72);
+      background: rgba(56, 189, 248, 0.18);
+      color: #F8FAFC;
+    }
+    .dispatch-modal {
+      width: min(940px, 95vw) !important;
+      max-width: 940px !important;
+      max-height: 91dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 26px 28px 24px !important;
+      border-radius: 18px !important;
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(56, 189, 248, 0.11) 0%, transparent 48%),
+        radial-gradient(ellipse at 88% 100%, rgba(232, 196, 138, 0.09) 0%, transparent 48%),
+        linear-gradient(168deg, rgba(7, 12, 20, 0.985) 0%, rgba(3, 6, 12, 0.995) 100%) !important;
+      border: 1px solid rgba(56, 189, 248, 0.38) !important;
+      box-shadow: 0 38px 110px rgba(0, 0, 0, 0.96) !important;
+    }
+    .dispatch-layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 14px;
+    }
+    .dispatch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .dispatch-item-btn {
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(255, 255, 255, 0.025);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .dispatch-item-btn.active {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: linear-gradient(145deg, rgba(56, 189, 248, 0.14), rgba(56, 189, 248, 0.03));
+    }
+    .dispatch-reader {
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.022);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+    .dispatch-article-body p {
+      font-size: 12.6px;
+      line-height: 1.74;
+      color: rgba(226, 232, 240, 0.90);
+      margin-top: 10px;
+    }
+    .forum-thread-box {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+    }
+    .forum-comment {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(4, 10, 18, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 8px;
+    }
+    .member-crest-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.8px;
+      letter-spacing: 0.12em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: #F3D9A7;
+      background: rgba(232, 196, 138, 0.13);
+      border: 1px solid rgba(232, 196, 138, 0.42);
+    }
+    .member-crest-pill.founder-crest {
+      color: #6EE7B7;
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(52, 211, 153, 0.48);
+    }
+    .member-id-card {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(232, 196, 138, 0.18), transparent 48%),
+        linear-gradient(145deg, rgba(14, 22, 36, 0.96), rgba(5, 10, 18, 0.98));
+      border: 1px solid rgba(232, 196, 138, 0.48);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+    }
+    .founder-pity-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(232, 196, 138, 0.08), rgba(16, 185, 129, 0.05));
+      border: 1px solid rgba(232, 196, 138, 0.34);
+      margin-bottom: 12px;
+    }
+    .founder-pity-steps {
+      display: grid;
+      grid-template-columns: repeat(9, minmax(0, 1fr));
+      gap: 4px;
+      margin: 8px 0 6px;
+    }
+    .fp-cell {
+      height: 7px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.10);
+      transition: background 0.22s ease, box-shadow 0.22s ease;
+    }
+    .fp-cell.filled {
+      background: linear-gradient(90deg, #E8C48A, #34D399);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.45);
+    }
+    .fp-cell.milestone {
+      border: 1px solid rgba(232, 196, 138, 0.55);
+    }
+    .arena-nav-5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    }
+    .vault-entry {
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      line-height: 1.5;
+      color: #CBD5E1;
+      margin-bottom: 6px;
+      word-break: break-all;
+    }
+    .seo-crawl-archive {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    @media (max-width: 820px) {
+      .dispatch-layout { grid-template-columns: 1fr; }
+      .arena-nav-5 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    }
+    @media (max-width: 680px) {
+      .dispatch-modal { padding: 16px 14px 18px !important; }
+      .dispatch-trigger { padding: 3px 6px !important; font-size: 8.5px !important; }
+      .arena-nav-5 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      #forumReplyInput, #memberHandleInput, #memberCodeInput { font-size: 16px !important; }
+    }
   </style>
 </head>
 <body>
@@ -4004,6 +4220,9 @@
         <button id="aboutTrigger" type="button" class="about-trigger mono" aria-label="About Kazz Values Personality Blind Spots">
           <span class="about-dot" aria-hidden="true"></span>
           <span class="about-lbl-long" id="aboutBtnLabel">人物像 / ABOUT</span>
+        </button>
+        <button id="dispatchTrigger" type="button" class="dispatch-trigger mono" aria-label="Read Dispatches Blog and Members Forum">
+          <span id="dispatchBtnLabel">論考 / BLOG</span>
         </button>
         <span class="dock-sep" aria-hidden="true"></span>
         <div class="vol-wrap" title="Volume / 音量">
@@ -4288,7 +4507,7 @@
                 100% ring-fenced directly toward clearing current debt and credit stack so I can move forward with a clear, focused financial path. I will not be able to spend a single dime of this on discretionary expenses.
               </p>
             </div>
-            <div class="mono text-[9px] pt-2" style="color: #E8C48A; border-top: 1px solid rgba(232,196,138,0.22);" id="pt1Foot">100% DEBT/CREDIT CLEARANCE · $10K FOUNDING BASE</div>
+            <div class="mono text-[9px] pt-2" style="color: #E8C48A; border-top: 1px solid rgba(232,196,138,0.22);" id="pt1Foot">100% DEBT CLEAR · +12 BONUS TICKETS + LIFETIME MEMBER</div>
           </div>
 
           <div class="pitch-term-card">
@@ -4299,7 +4518,7 @@
                 Funds live AI Technology Stack coverage (models, compute, APIs, harnesses). Capped at $500/month per investor for up to 5% equity over the 3-month Round 1 commitment ($750 for 2.5% or $1,500 for 5%).
               </p>
             </div>
-            <div class="mono text-[9px] pt-2" style="color: var(--ice); border-top: 1px solid rgba(255,255,255,0.08);" id="pt2Foot">CAP: $500/MO MAX (5% EQUITY) · 3 MONTHS</div>
+            <div class="mono text-[9px] pt-2" style="color: var(--ice); border-top: 1px solid rgba(255,255,255,0.08);" id="pt2Foot">+6 TO +15 BONUS TICKETS (SEPARATE 5% INVESTOR POOL)</div>
           </div>
 
           <div class="pitch-term-card">
@@ -4330,19 +4549,26 @@
               <input type="range" id="simRevRange" min="1" max="5" step="0.5" value="2" style="width: 88px; accent-color: #E8C48A;" />
             </label>
           </div>
-          <div class="pitch-sim-out">
+          <div class="pitch-sim-out" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
             <div>
-              <div class="mono text-[8.5px] tracking-[0.14em]" style="color: var(--muted);" id="simOut1Lbl">YOUR TOTAL COMMITMENT</div>
-              <div class="text-[15px] font-semibold mt-0.5" style="color: #F8FAFC;" id="simOutCapital">$1,500</div>
+              <div class="mono text-[8.5px] tracking-[0.14em]" style="color: var(--muted);" id="simOut1Lbl">TOTAL COMMITMENT</div>
+              <div class="text-[14.5px] font-semibold mt-0.5" style="color: #F8FAFC;" id="simOutCapital">$1,500</div>
             </div>
             <div>
-              <div class="mono text-[8.5px] tracking-[0.14em]" style="color: var(--muted);" id="simOut2Lbl">YOUR EQUITY OWNERSHIP</div>
-              <div class="text-[15px] font-semibold mt-0.5" style="color: #E8C48A;" id="simOutEquity">15.0%</div>
+              <div class="mono text-[8.5px] tracking-[0.14em]" style="color: var(--muted);" id="simOut2Lbl">GUARANTEED FLOOR</div>
+              <div class="text-[14.5px] font-semibold mt-0.5" style="color: #E8C48A;" id="simOutEquity">15.25%</div>
             </div>
             <div>
-              <div class="mono text-[8.5px] tracking-[0.14em]" style="color: var(--muted);" id="simOut3Lbl">ROUND 2 COST FOR 2.5% (6 MO)</div>
-              <div class="text-[15px] font-semibold mt-0.5" style="color: #8CF5D5;" id="simOutR2">$500/mo ($3,000 total)</div>
+              <div class="mono text-[8.5px] tracking-[0.14em]" style="color: #6EE7B7;" id="simOutBonusLbl">INVESTOR BONUS TICKETS</div>
+              <div class="text-[13.5px] font-semibold mt-0.5" style="color: #6EE7B7;" id="simOutBonus">+12 Draws (16.63% EV)</div>
             </div>
+            <div>
+              <div class="mono text-[8.5px] tracking-[0.14em]" style="color: var(--muted);" id="simOut3Lbl">R2 COST FOR 2.5% (6M)</div>
+              <div class="text-[13.5px] font-semibold mt-0.5" style="color: #8CF5D5;" id="simOutR2">$500/mo ($3,000)</div>
+            </div>
+          </div>
+          <div class="mono text-[9.5px] mt-2.5 pt-2" style="color: rgba(226,232,240,0.82); border-top: 1px solid rgba(255,255,255,0.07);" id="simMathProofNote">
+            WHY DIRECT INVESTING MATHS OUT #1: Direct pledges lock in 0.333% to 1.017% GUARANTEED equity per $100 + free Investor Bonus Draws from a SEPARATE 5.0% Investor Bonus Vault (1.0% per hit) + complimentary Sovereign Forum Membership. Standalone $10 crowd tickets carry 0% single-flip guarantee (0.278% per $100 floor at 9/9 Founder System) and cap at 1 crowd win per individual.
           </div>
         </div>
 
@@ -4554,6 +4780,128 @@
     </div>
   </div>
 
+  <!-- SEO Dispatch Blog, Personal Viewpoints & $4.99/mo Members-Only Forum + Non-Monetary Status System -->
+  <div id="dispatchBackdrop" class="about-backdrop" role="dialog" aria-modal="true" aria-labelledby="dispatchModalTitle">
+    <div class="about-modal dispatch-modal">
+      <div class="dealroom-topbar" style="border-bottom-color: rgba(56, 189, 248, 0.24);">
+        <div class="dealroom-class-tag" style="color: #7DD3FC;">
+          <span>SOVEREIGN DISPATCH &amp; FORUM // THOUGHTS · EDUCATION · MEMBER COUNCIL</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="dealroom-live-pill" style="border-color: rgba(232, 196, 138, 0.42); color: #F3D9A7;" id="memberHeaderBadge">PUBLIC READER · FREE ACCESS</span>
+          <a href="blog/" target="_blank" rel="noopener noreferrer" class="mono text-[9.5px]" style="color: #7DD3FC; text-decoration: none;">SEO PERMALINK HUB ↗</a>
+          <button id="dispatchCloseBtn" type="button" class="ex-pop-close" aria-label="Close Dispatch & Forum">×</button>
+        </div>
+      </div>
+
+      <div>
+        <h2 id="dispatchModalTitle" class="mincho text-xl sm:text-[24px]" style="color: var(--fg);">Sovereign Dispatches &amp; Members Forum</h2>
+        <p id="dispatchModalSub" class="text-xs leading-[1.6] mt-1" style="color: var(--muted);">
+          Open essays, technical viewpoints, and unfiltered field notes from daily operations. Anyone can read every post for free; verified Sovereign Members ($4.99/mo, or unlocked via 3/9 Founder System / Investor backing) hold reply rights, serialized Citizen Crests, and monthly live office-hour access.
+        </p>
+      </div>
+
+      <div class="arena-nav" style="grid-template-columns: repeat(2, minmax(0, 1fr)); border-color: rgba(56, 189, 248, 0.22);" role="tablist">
+        <button type="button" class="arena-tab active" data-disp-tab="posts" id="dispTab0">01 · DISPATCHES &amp; FORUM</button>
+        <button type="button" class="arena-tab" data-disp-tab="membership" id="dispTab1">02 · MEMBER STATUS &amp; PERKS ($4.99/MO)</button>
+      </div>
+
+      <!-- Dispatch Panel 01: Blog Posts + Members-Only Reply Thread -->
+      <section class="arena-panel active" id="dispPanel-posts" role="tabpanel">
+        <div class="dispatch-layout">
+          <div class="dispatch-list" id="dispatchPostList"></div>
+          <div class="dispatch-reader">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <span class="mono text-[9px] tracking-[0.16em]" style="color: #7DD3FC;" id="dispActiveMeta">DISPATCH 01 · AI ARCHITECTURE</span>
+              <span class="mono text-[9px]" style="color: var(--muted);" id="dispActiveDate">DEC 2026 · BY KAZZ</span>
+            </div>
+            <h3 class="mincho text-lg sm:text-[21px] mt-1.5" style="color: #F8FAFC; line-height: 1.35;" id="dispActiveTitle"></h3>
+            <div class="dispatch-article-body" id="dispActiveBody"></div>
+
+            <!-- Members-Only Forum Discussion Thread -->
+            <div class="forum-thread-box">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <span class="mono text-[9.5px] tracking-[0.15em]" style="color: #E8C48A;" id="forumThreadHdr">MEMBER DISCUSSION THREAD</span>
+                <span class="mono text-[9px]" style="color: #6EE7B7;" id="forumAccessStatus">READ-ONLY · BECOME A MEMBER ($4.99/MO) TO REPLY</span>
+              </div>
+              <div id="forumCommentsList"></div>
+
+              <!-- Reply Composer (Unlocked for Active Members; Prompts Membership Tab if Guest) -->
+              <div class="mt-3 pt-3" style="border-top: 1px solid rgba(255,255,255,0.07);">
+                <textarea id="forumReplyInput" rows="2" maxlength="500" placeholder="Members only: Share a grounded counterpoint, operational lesson, or question for Kazz..." style="width:100%; padding:9px 11px; border-radius:9px; border:1px solid rgba(255,255,255,0.16); background:rgba(0,0,0,0.42); color:#F8FAFC; font-size:12px; resize:vertical;"></textarea>
+                <div class="flex items-center justify-between flex-wrap gap-2 mt-2">
+                  <span class="mono text-[9.5px]" style="color: var(--muted);" id="forumComposerHint">Active Sovereign Members post with their permanent serialized Citizen Crest.</span>
+                  <button type="button" id="forumPostReplyBtn" class="arena-btn">POST MEMBER REPLY ✦</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dispatch Panel 02: $4.99/mo Membership, Non-Monetary Status Seal & Real-World Value -->
+      <section class="arena-panel" id="dispPanel-membership" role="tabpanel">
+        <div class="pay-grid">
+          <div class="member-id-card">
+            <div class="flex items-center justify-between gap-2">
+              <span class="mono text-[9px] tracking-[0.18em]" style="color: #E8C48A;">SOVEREIGN EXISTENCE &amp; TENURE SEAL</span>
+              <span class="member-crest-pill" id="previewCrestBadge">CITIZEN #018 · COHORT I</span>
+            </div>
+            <div class="text-[17px] font-semibold mt-2" style="color: #F8FAFC;" id="previewMemberHandle">UNREGISTERED VISITOR</div>
+            <p class="text-[11.5px] leading-[1.58] mt-1.5" style="color: rgba(226,232,240,0.84);">
+              Separate from investment or financial return, Sovereign Membership ($4.99/mo) validates your place inside the living build council with a permanent serialized Citizen Number, verified tenure badge on every forum post, and tangible monthly utility.
+            </p>
+            <div class="mt-3 pt-2.5 flex flex-col gap-2" style="border-top: 1px solid rgba(232,196,138,0.20);">
+              <input type="text" id="memberHandleInput" maxlength="28" autocomplete="off" placeholder="Choose your Citizen Handle (e.g. Riku · Systems)" style="padding:8px 10px; border-radius:8px; border:1px solid rgba(255,255,255,0.18); background:rgba(0,0,0,0.45); color:#F8FAFC; font-family:'JetBrains Mono',monospace; font-size:11px;" />
+              <div class="flex items-center gap-2 flex-wrap">
+                <a id="memberStripeSubLink" href="#rail-pending-setup" class="deal-action-primary mono" style="width:auto; flex:1; text-align:center; text-decoration:none; padding:9px 12px;">JOIN $4.99/MO MEMBERSHIP ↗</a>
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="text" id="memberCodeInput" maxlength="40" autocomplete="off" placeholder="Paste Member / sub_... ID" style="flex:1; padding:7px 9px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:rgba(0,0,0,0.45); color:#F8FAFC; font-family:'JetBrains Mono',monospace; font-size:10.5px;" />
+                <button type="button" id="activateMemberBtn" class="arena-btn">VERIFY PASS</button>
+              </div>
+              <div id="memberActionToast" class="mono text-[9.5px]" style="color: #6EE7B7; min-height: 14px;"></div>
+            </div>
+          </div>
+
+          <div class="pay-card" style="border-color: rgba(56, 189, 248, 0.32);">
+            <div class="mono text-[9px] tracking-[0.16em]" style="color: #7DD3FC;">REAL-WORLD VALUE (NON-EQUITY · PURE UTILITY)</div>
+            <div class="text-[13.5px] font-semibold" style="color: #F8FAFC;">What Members Actually Receive Every Month</div>
+            <div class="text-[11.5px] leading-[1.6]" style="color: rgba(226,232,240,0.86);">
+              1. <strong>Forum Reply &amp; Agenda Vote:</strong> Comment directly on Dispatches, debate hot-takes, and vote on the next engineering breakdown or Open Bounty.<br/>
+              2. <strong>Operator Playbooks &amp; AI Harnesses:</strong> Monthly downloadable SOPs, QA verification checklists, and prompt/eval templates used inside our live daily operations.<br/>
+              3. <strong>Monthly Live Office Hours with Kazz:</strong> Bring your own technical, coaching, or operational bottleneck to a real monthly group sit-down.<br/>
+              4. <strong>Permanent Citizen Registry &amp; Release Credits:</strong> Your serialized Citizen Number and name etched in our early supporter release notes.
+            </div>
+            <div class="mono text-[9px] pt-2" style="color: #E8C48A; border-top: 1px solid rgba(255,255,255,0.08);">
+              ALSO UNLOCKED FREE AT 3/9 FOUNDER SYSTEM OR WITH ANY ROUND 1 / FOUNDING INVESTMENT
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Semantic Crawl-Ready SEO Dispatch Archive for Search Engine Indexing -->
+  <section id="seoBlogArchive" class="seo-crawl-archive" aria-label="Kazz Sovereign Dispatches Archive">
+    <article id="post-harnesses">
+      <h2>Why Most AI Startups Die on the Next Model Update (And Why We Build Verification Harnesses)</h2>
+      <p>By Kazz (2026-12-24). Wrapper startups rent a prompt and pray frontier labs do not ship their feature natively six months later. With poor software quality costing US organizations $2.41 trillion annually (CISQ), durable value lives in deterministic verification harnesses, KVM snapshot isolation, and multi-pass AST/graph reconciliation (Cockpit, SCCH, CV Guard) tested against real daily workloads.</p>
+    </article>
+    <article id="post-maslow-belonging">
+      <h2>Maslow's Third Row: What 2+ Years of Daily Youth &amp; Esports Operations Taught Me About Belonging</h2>
+      <p>By Kazz (2026-12-24). Loneliness affects 1 in 6 people globally (WHO). Leading XP League Orange County staff and coaches locally and online every single day for over two years proved that belonging is built through structured shared effort, honest feedback, and showing up consistently when operations get heavy.</p>
+    </article>
+    <article id="post-hardware-discipline">
+      <h2>Zero Blind Inventory: Why Hardware Should Never Precede Software Proof</h2>
+      <p>By Kazz (2026-12-24). Hardware startups burn millions manufacturing custom PCBs before proving anyone needs the telemetry. Our rule: validate the workflow in software inside live Orange County venue stations first, then graduate proven bottlenecks into signed firmware, FPGA logic, and small-batch custom silicon.</p>
+    </article>
+    <article id="post-honest-capital">
+      <h2>Clearing the Deck First: Why Honest Early-Stage Math Beats Inflated Pitch Theater</h2>
+      <p>By Kazz (2026-12-24). Instead of inventing a $20M pre-revenue valuation on a slide deck, we ring-fence 100% of our initial $1,500 Founding ask to clear credit drag, price Round 1 transparently around actual AI compute costs ($250-$500/mo), and index Round 2 strictly to verified revenue growth over Month 1.</p>
+    </article>
+  </section>
+
   <!-- Track 3: Emerald & Platinum Card Flip Arena, $0/mo Checkout & Donate Hub, Beat Kazz Skill Challenge, Legal Compliance -->
   <div id="arenaBackdrop" class="about-backdrop" role="dialog" aria-modal="true" aria-labelledby="arenaTitle">
     <div class="about-modal arena-modal">
@@ -4574,11 +4922,12 @@
         </p>
       </div>
 
-      <div class="arena-nav" role="tablist" aria-label="Arena Navigation">
+      <div class="arena-nav arena-nav-5" role="tablist" aria-label="Arena Navigation">
         <button type="button" class="arena-tab active" data-arena-tab="flip" id="arenaTab0">01 · CARD FLIP</button>
-        <button type="button" class="arena-tab" data-arena-tab="checkout" id="arenaTab1">02 · TICKETS &amp; DONATE</button>
+        <button type="button" class="arena-tab" data-arena-tab="checkout" id="arenaTab1">02 · TICKETS &amp; TIP</button>
         <button type="button" class="arena-tab" data-arena-tab="skill" id="arenaTab2">03 · BEAT KAZZ</button>
-        <button type="button" class="arena-tab" data-arena-tab="legal" id="arenaTab3">04 · LEGAL &amp; RULES</button>
+        <button type="button" class="arena-tab" data-arena-tab="vault" id="arenaTab3">04 · TICKET VAULT</button>
+        <button type="button" class="arena-tab" data-arena-tab="legal" id="arenaTab4">05 · LEGAL &amp; RULES</button>
       </div>
 
       <!-- Arena Panel 01: Playable Emerald (Tier 1) & Platinum (Tier 2) Card Flip -->
@@ -4608,6 +4957,28 @@
           <div class="arena-prog-track"><div id="commGoalFill" class="arena-prog-fill" style="width: 25%;"></div></div>
           <div class="mono text-[9px]" style="color: var(--muted);" id="commGoalDetail">
             0-49%: 4 cards (0.235%) · 50%: +1 bonus card (0.471%) · 100%: +2 bonus cards (0.784%) · 125% Surge: +3 bonus cards (1.176%)
+          </div>
+        </div>
+
+        <!-- THE FOUNDER SYSTEM: Deterministic Fairness & Pity Guarantee (0 / 9) -->
+        <div class="founder-pity-box">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="mono text-[9.5px] tracking-[0.15em]" style="color: #F3D9A7;" id="founderSysTitle">THE FOUNDER SYSTEM // GUARANTEED FAIRNESS PROGRESS: 0 / 9</span>
+            <span class="mono text-[9px]" style="color: #6EE7B7;" id="founderSysNext">NEXT GUARANTEE AT 3/9: FREE 1-MO SOVEREIGN MEMBERSHIP</span>
+          </div>
+          <div class="founder-pity-steps" id="founderPitySteps">
+            <span class="fp-cell" id="fpCell1"></span>
+            <span class="fp-cell" id="fpCell2"></span>
+            <span class="fp-cell milestone" id="fpCell3" title="3/9: 1-Month Sovereign Forum Membership"></span>
+            <span class="fp-cell" id="fpCell4"></span>
+            <span class="fp-cell" id="fpCell5"></span>
+            <span class="fp-cell milestone" id="fpCell6" title="6/9: Founder Focus (+1 Extra Card Draw on next flip)"></span>
+            <span class="fp-cell" id="fpCell7"></span>
+            <span class="fp-cell" id="fpCell8"></span>
+            <span class="fp-cell milestone" id="fpCell9" title="9/9: Guaranteed 0.25% Founder System Charter Reservation"></span>
+          </div>
+          <div class="mono text-[9px]" style="color: var(--muted);" id="founderSysDesc">
+            Zero empty-handed streaks: 3/9 unlocks 1-Mo Sovereign Forum Membership ($4.99 value) · 6/9 unlocks +1 Bonus Card on your next flip (15.22% Tier-1 odds) · 9/9 locks in a Guaranteed 0.25% Founder System Charter Reservation (subject to Tab 05 rules).
           </div>
         </div>
 
@@ -4721,7 +5092,41 @@
         </div>
       </section>
 
-      <!-- Arena Panel 04: Clear Legal Clauses, Official Rules & Compliance Notices -->
+      <!-- Arena Panel 04: Crash-Proof Ticket Vault, Recovery Export & Anti-Scam Triage -->
+      <section class="arena-panel" id="arenaPanel-vault" role="tabpanel">
+        <div class="pay-grid">
+          <div class="pay-card" style="border-color: rgba(52, 211, 153, 0.42);">
+            <div class="mono text-[9px] tracking-[0.16em]" style="color: #6EE7B7;">2-PHASE COMMIT VAULT // ZERO LOST TICKETS</div>
+            <div class="text-[14px] font-semibold" style="color: #F8FAFC;">Automatic Crash &amp; Refresh Protection</div>
+            <p class="text-[11.5px] leading-[1.58]" style="color: var(--muted);">
+              Your ticket is checkpointed locally BEFORE Card 1 is dealt and is never marked spent until the final draw completes. If your browser crashes, battery dies, or mobile tab reloads mid-flip, reopening the Arena automatically restores your exact active ticket and dealt Card 1 (preventing both accidental ticket loss and refresh re-rolling).
+            </p>
+            <div class="flex flex-wrap gap-2 mt-1">
+              <button type="button" id="exportVaultBtn" class="deal-action-primary mono" style="width:auto; padding: 9px 14px;">COPY VAULT BACKUP (.JSON) ✓</button>
+              <button type="button" id="reportTicketIssueBtn" class="deal-action-sec mono" style="padding: 9px 12px;">RECOVER UNUSED PAYMENT ↗</button>
+            </div>
+            <div id="vaultExportToast" class="mono text-[9.5px]" style="color: #6EE7B7; min-height: 14px;"></div>
+          </div>
+
+          <div class="pay-card" style="border-color: rgba(232, 196, 138, 0.36);">
+            <div class="mono text-[9px] tracking-[0.16em]" style="color: #E8C48A;">ANTI-SCAM VS. REAL SUPPORTER TRIAGE</div>
+            <div class="text-[14px] font-semibold" style="color: #F8FAFC;">How Real Claims Are Separated From Bots</div>
+            <p class="text-[11.5px] leading-[1.58]" style="color: var(--muted);">
+              1. <strong>Processor Ledger Truth:</strong> Every paid claim is cross-checked against Kazz's actual Stripe, Venmo, CashApp, or Zelle settlement log (<code>payment_time &lt;= draw_time</code>, 1 receipt = 1 claim). Edited screenshots without a real settled transaction ID are void.<br/>
+              2. <strong>Zero-Loss Grace Guarantee:</strong> If our payment ledger shows your settled payment with zero completed claim on file due to a device bug, we issue a fresh single-use replacement code tied to your receipt.
+            </p>
+          </div>
+        </div>
+
+        <div class="arena-prog-box">
+          <div class="mono text-[9px] tracking-[0.14em] mb-2" style="color: var(--ice);">YOUR VERIFIED CLAIM &amp; FOUNDER SYSTEM LEDGER</div>
+          <div id="ticketVaultList">
+            <div class="vault-entry">No verified single-roll draws recorded on this device yet. Free Demo flips are not logged as claims.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Arena Panel 05: Clear Legal Clauses, Official Rules & Compliance Notices -->
       <section class="arena-panel" id="arenaPanel-legal" role="tabpanel">
         <div class="legal-clause-box">
           <div class="mono text-[9.5px] tracking-[0.14em]" style="color: #E8C48A;">01 // SECURITIES &amp; EQUITY COMPLIANCE NOTICE</div>
@@ -4739,6 +5144,12 @@
           <div class="mono text-[9.5px] tracking-[0.14em]" style="color: var(--ice);">03 // VOLUNTARY TIPS, DONATIONS &amp; DEMO MODE DISCLOSURE</div>
           <p class="text-[11.5px] leading-[1.6] mt-1" style="color: rgba(226,232,240,0.86);">
             Tips or donations sent via CashApp, Venmo, Zelle, GoFundMe, Ko-fi, or PayPal are voluntary, non-refundable expressions of support for Kazz's ongoing creative and technical work, are not tax-deductible charitable contributions, and do not constitute the purchase of a security. Browser-side card flips in Demo Mode are for interactive entertainment only and carry no monetary or equity value. Official entries require logged receipt verification and written confirmation from Kazz.
+          </p>
+        </div>
+        <div class="legal-clause-box">
+          <div class="mono text-[9.5px] tracking-[0.14em]" style="color: #F3D9A7;">04 // THE FOUNDER SYSTEM, INVESTOR BONUS VAULT &amp; $4.99/MO MEMBERSHIP SEPARATION</div>
+          <p class="text-[11.5px] leading-[1.6] mt-1" style="color: rgba(226,232,240,0.86);">
+            <strong>Pool Separation &amp; Individual Caps:</strong> Public Track-3 allocations are capped at 15.0% in aggregate (max 1 crowd equity win per individual; max 5 paid standalone Emerald Tickets per individual). Direct Round-1 / Founding Investor Bonus Tickets draw from a separate 5.0% Investor Bonus Vault (5 slots at 1.0% each) so crowd tickets never dilute direct investor commitments. <strong>The Founder System (3/6/9 Milestones):</strong> Free AMOE entries accrue Founder System points on equal terms with paid tickets; any 9/9 Charter equity reservation (0.25%) remains strictly conditioned on available pool capacity, offline identity/securities eligibility review, and written corporate execution (with a non-security 1-Year Sovereign Membership + playbook alternative always guaranteed if ineligible or oversubscribed). <strong>$4.99/mo Sovereign Membership:</strong> A consumer digital content and community forum subscription (cancel anytime); it carries zero equity, profit-sharing, or investment return expectation.
           </p>
         </div>
       </section>
@@ -5255,7 +5666,7 @@
       ];
 
       let audioCtx = null, masterGain = null, padBus = null, drumBus = null, reverbSend = null, stereoDelayNode = null, liveTempoFactor = 1.0, liveStepSec = STEP_SEC, latchCardCursor = 0, latchPinCursor = 0;
-      let audioRunning = false, schedulerTimer = null, nextStepTime = 0, currentStep = 0, bassPulse = 0, kickPulse = 0, snarePulse = 0, planeEQ = null, guitarOnlyMode = false, analyser = null, fftData = null, worldLocked = false, briefingOpen = false, vouchOpen = false, lastSubStageKey = '';
+      let audioRunning = false, schedulerTimer = null, nextStepTime = 0, currentStep = 0, bassPulse = 0, kickPulse = 0, snarePulse = 0, planeEQ = null, guitarOnlyMode = false, analyser = null, fftData = null, worldLocked = false, briefingOpen = false, dispatchOpen = false, vouchOpen = false, lastSubStageKey = '';
 
       function buildLushHallIR(ctx, seconds, decay) {
         const rate = ctx.sampleRate, len = Math.floor(rate * seconds);
@@ -8515,6 +8926,12 @@
             ? (lang === 'ja' ? '署名 ✦' : 'VOUCH ✦')
             : (lang === 'ja' ? '署名 / VOUCH ✦' : 'LEAVE VOUCH ✦');
         }
+        const db = document.getElementById('dispatchBtnLabel');
+        if (db) {
+          db.textContent = cm.tier === 'mobile'
+            ? (lang === 'ja' ? '論考' : 'BLOG')
+            : (lang === 'ja' ? '論考・討論 / BLOG' : 'DISPATCH / FORUM');
+        }
         const ab = document.getElementById('arenaTriggerBtn');
         if (ab) {
           ab.textContent = cm.tier === 'mobile'
@@ -8655,7 +9072,7 @@
       }, { passive: true });
 
       let touchStartX = null, touchSwipeLocked = false;
-      const TOUCH_SCROLL_EXCLUSION = '.offshoot-grid, .about-modal, .arena-modal, .dealroom-modal, .sources-popover, .gate-card, .syringe-stage, .vouch-wall, .voyage-unlock-widget';
+      const TOUCH_SCROLL_EXCLUSION = '.offshoot-grid, .about-modal, .arena-modal, .dealroom-modal, .dispatch-modal, .sources-popover, .gate-card, .syringe-stage, .vouch-wall, .voyage-unlock-widget';
       window.addEventListener('touchstart', e => {
         if (!e.touches || e.touches.length !== 1) return;
         if (e.target && e.target.closest && e.target.closest(TOUCH_SCROLL_EXCLUSION)) {
@@ -8788,13 +9205,13 @@
         fwHuge.style.transform = `translate3d(${(curLookX * -12).toFixed(1)}px, ${(Math.sin(t * 0.25) * 4).toFixed(1)}px, 0)`;
 
         const curPlane = PLANES[activePlaneIdx];
-        if (!isTransitioning && !aboutOpen && !briefingOpen && !arenaOpen && !vouchOpen && !gateOpen && !revealRunning && !worldLocked && !document.hidden) planeElapsed += dt * 1000 * paceScale;
+        if (!isTransitioning && !aboutOpen && !briefingOpen && !arenaOpen && !dispatchOpen && !vouchOpen && !gateOpen && !revealRunning && !worldLocked && !document.hidden) planeElapsed += dt * 1000 * paceScale;
 
         const progress = Math.max(0, Math.min(1, planeElapsed / curPlane.duration));
         voyageFill.style.width = (progress * 100) + '%';
 
         // Accrue verified real wall-clock dwell exposure on the active plane (cannot be bypassed by jump-to-7 or wheel speedrun)
-        if (!isTransitioning && !aboutOpen && !briefingOpen && !arenaOpen && !vouchOpen && !gateOpen && !revealRunning && !worldLocked && !document.hidden && humanEntropyEvents > 0) {
+        if (!isTransitioning && !aboutOpen && !briefingOpen && !arenaOpen && !dispatchOpen && !vouchOpen && !gateOpen && !revealRunning && !worldLocked && !document.hidden && humanEntropyEvents > 0) {
           accrueVerifiedPlaneDwell(activePlaneIdx, rawWallDt);
         }
 
@@ -10229,10 +10646,17 @@
         const mult = rangeEl ? parseFloat(rangeEl.value || '2') : 2;
         const foundingCash = simFoundingOn ? 1500 : 0;
         const foundingEq = simFoundingOn ? 15.0 : 0.0;
+        const foundingBonusTickets = simFoundingOn ? 12 : 0;
         const stackCash3m = simStackMonthly * 3;
         const stackEq = simStackMonthly === 500 ? 5.0 : (simStackMonthly === 250 ? 2.5 : 0.0);
+        const stackBonusTickets = simStackMonthly === 500 ? 15 : (simStackMonthly === 250 ? 6 : 0);
         const totalCash = foundingCash + stackCash3m;
-        const totalEq = foundingEq + stackEq;
+        // Any $1,500+ commitment also includes the +0.25% Instant Founder System Charter floor!
+        const charterFloor = (totalCash >= 1500) ? 0.25 : 0.0;
+        const totalEq = foundingEq + stackEq + charterFloor;
+        const totalBonusTickets = foundingBonusTickets + stackBonusTickets;
+        // Each Investor Bonus Ticket draws at 11.53% from the SEPARATE 5.0% Investor Bonus Vault (1.0% per hit)
+        const expectedTotalEq = totalEq + (totalBonusTickets * 0.115296 * 1.0);
         const r2Monthly = Math.round(250 * mult);
         const r2Total6m = r2Monthly * 6;
         const isJa = lang === 'ja';
@@ -10253,7 +10677,13 @@
         const capEl = document.getElementById('simOutCapital');
         if (capEl) capEl.textContent = '$' + totalCash.toLocaleString();
         const eqEl = document.getElementById('simOutEquity');
-        if (eqEl) eqEl.textContent = totalEq.toFixed(1) + '%';
+        if (eqEl) eqEl.textContent = totalEq.toFixed(2) + '%';
+        const bonusEl = document.getElementById('simOutBonus');
+        if (bonusEl) {
+          bonusEl.textContent = isJa
+            ? `+${totalBonusTickets}枚 (期待値 ${expectedTotalEq.toFixed(2)}%)`
+            : `+${totalBonusTickets} Draws (${expectedTotalEq.toFixed(2)}% EV)`;
+        }
         const r2El = document.getElementById('simOutR2');
         if (r2El) r2El.textContent = isJa
           ? `$${r2Monthly.toLocaleString()}/月 (6ヶ月計 $${r2Total6m.toLocaleString()})`
@@ -10308,14 +10738,14 @@
           '現在の負債・クレジット残高を整理し、雑音のない健全な財務基盤へ移行するための初期$1,500。100%を財務整理へ直接充当し、私自身が私的消費に1セントも使えない形で厳格に管理します。これにより初期15%の持分を付与します。',
           '100% ring-fenced directly toward clearing current debt and credit stack so I can move forward with a clear, focused financial path. I will not be able to spend a single dime of this on discretionary expenses. Earns 15% Founding Investor ownership.'
         );
-        setTxt('pt1Foot', '100% 財務整理に限定充当 · 初期評価基準 $10K', '100% DEBT/CREDIT CLEARANCE · $10K FOUNDING BASE');
+        setTxt('pt1Foot', '100% 財務整理に限定充当 · 初期評価基準 $10K', '100% DEBT CLEAR · +12 BONUS TICKETS + LIFETIME MEMBER');
 
         setTxt('pt2Tag', 'ラウンド1 · 3ヶ月コミット（AI基盤費）', 'ROUND 1 · 3-MONTH COMMITMENT');
         setTxt('pt2Desc',
           'AI技術スタック（推論モデル・API・計算資源・検証環境）の月額カバー。月$250（3ヶ月計$750）で2.5%、投資家1名あたり上限月$500（3ヶ月計$1,500）で最大5%の持分を取得できます。',
           'Funds live AI Technology Stack coverage (models, compute, APIs, harnesses). $250/month yields 2.5%, capped at $500/month per investor for up to 5% equity over the 3-month Round 1 commitment ($750 for 2.5% or $1,500 for 5%).'
         );
-        setTxt('pt2Foot', '上限: 月$500（最大5%持分） · 3ヶ月契約', 'CAP: $500/MO MAX (5% EQUITY) · 3 MONTHS');
+        setTxt('pt2Foot', '上限: 月$500（最大5%持分） · 3ヶ月契約', '+6 TO +15 BONUS TICKETS (SEPARATE 5% INVESTOR POOL)');
 
         setTxt('pt3Tag', 'ラウンド2 · 6ヶ月コミット（売上連動）', 'ROUND 2 · 6-MONTH COMMITMENT');
         setTxt('pt3Desc',
@@ -10476,7 +10906,8 @@
         zelleHandle: 'kazzfortnite@gmail.com',
         goFundMeUrl: 'https://www.gofundme.com/f/YOUR_CAMPAIGN',
         kofiTipUrl: 'https://ko-fi.com/YOUR_HANDLE',
-        paypalUrl: 'https://paypal.me/YOUR_HANDLE'
+        paypalUrl: 'https://paypal.me/YOUR_HANDLE',
+        memberStripeSubUrl: 'https://buy.stripe.com/YOUR_499_MEMBER_SUB_LINK'
       };
 
       const ALLOWED_PAY_HOSTS = new Set([
@@ -10519,6 +10950,391 @@
       bindSafePaymentLink('donateGoFundMe', PAYMENT_CONFIG.goFundMeUrl, 'GoFundMe');
       bindSafePaymentLink('donateKofi', PAYMENT_CONFIG.kofiTipUrl, 'Ko-fi');
       bindSafePaymentLink('donatePayPal', PAYMENT_CONFIG.paypalUrl, 'PayPal');
+      bindSafePaymentLink('memberStripeSubLink', PAYMENT_CONFIG.memberStripeSubUrl, '$4.99/mo Sovereign Membership');
+
+      // === PERSISTENT FOUNDER SYSTEM (0/9 PITY), 2PC CRASH VAULT & MEMBER STATE ===
+      const VAULT_STORAGE_KEY = 'heroin_ticket_vault_v1';
+      const PENDING_ROLL_KEY = 'heroin_pending_roll_v1';
+      const MEMBER_STORAGE_KEY = 'heroin_member_pass_v1';
+      const FORUM_REPLIES_KEY = 'heroin_forum_replies_v1';
+
+      function loadVaultState() {
+        try {
+          const raw = localStorage.getItem(VAULT_STORAGE_KEY);
+          if (raw && raw.length <= 32768) {
+            const p = JSON.parse(raw);
+            if (p && typeof p === 'object') {
+              return {
+                pityCount: Math.max(0, Math.min(9, parseInt(p.pityCount || 0, 10) || 0)),
+                focusBonusDraw: Boolean(p.focusBonusDraw),
+                chartersEarned: Math.max(0, Math.min(20, parseInt(p.chartersEarned || 0, 10) || 0)),
+                history: Array.isArray(p.history) ? p.history.slice(0, 40) : []
+              };
+            }
+          }
+        } catch (_) {}
+        return { pityCount: 0, focusBonusDraw: false, chartersEarned: 0, history: [] };
+      }
+
+      function saveVaultState(st) {
+        try { localStorage.setItem(VAULT_STORAGE_KEY, JSON.stringify(st)); } catch (_) {}
+      }
+
+      function loadMemberPass() {
+        try {
+          const raw = localStorage.getItem(MEMBER_STORAGE_KEY);
+          if (raw && raw.length <= 4096) {
+            const m = JSON.parse(raw);
+            if (m && m.active && typeof m.handle === 'string') return m;
+          }
+        } catch (_) {}
+        return { active: false, handle: '', citizenId: '', source: '' };
+      }
+
+      function saveMemberPass(m) {
+        try { localStorage.setItem(MEMBER_STORAGE_KEY, JSON.stringify(m)); } catch (_) {}
+      }
+
+      let vaultState = loadVaultState();
+      let memberPass = loadMemberPass();
+
+      function grantMemberPass(handleStr, sourceLabel) {
+        const cleanHandle = (handleStr || memberPass.handle || 'Sovereign Builder').replace(/[<>]/g, '').trim().slice(0, 28) || 'Sovereign Builder';
+        const cid = memberPass.citizenId || ('#' + String(18 + (parseInt(fnv1aHex(cleanHandle).slice(0, 4), 16) % 880)).padStart(3, '0'));
+        memberPass = { active: true, handle: cleanHandle, citizenId: cid, source: sourceLabel || 'PAID_499', since: '2026-12' };
+        saveMemberPass(memberPass);
+        syncMemberUI();
+      }
+
+      function renderFounderSystemUI() {
+        const fp = vaultState.pityCount;
+        for (let i = 1; i <= 9; i++) {
+          const c = document.getElementById('fpCell' + i);
+          if (c) c.classList.toggle('filled', i <= fp);
+        }
+        const tEl = document.getElementById('founderSysTitle');
+        const nEl = document.getElementById('founderSysNext');
+        if (tEl) {
+          tEl.textContent = `THE FOUNDER SYSTEM // GUARANTEED FAIRNESS PROGRESS: ${fp} / 9` +
+            (vaultState.chartersEarned > 0 ? ` · CHARTERS EARNED: ${vaultState.chartersEarned}` : '');
+        }
+        if (nEl) {
+          if (vaultState.focusBonusDraw) {
+            nEl.textContent = 'FOUNDER FOCUS ACTIVE: +1 EXTRA CARD ON YOUR NEXT FLIP!';
+          } else if (fp < 3) {
+            nEl.textContent = `NEXT GUARANTEE IN ${3 - fp} MISS(ES): FREE 1-MO MEMBERSHIP`;
+          } else if (fp < 6) {
+            nEl.textContent = `NEXT GUARANTEE IN ${6 - fp} MISS(ES): +1 BONUS CARD DRAW`;
+          } else {
+            nEl.textContent = `HARD GUARANTEE IN ${9 - fp} MISS(ES): 0.25% FOUNDER CHARTER`;
+          }
+        }
+        const listEl = document.getElementById('ticketVaultList');
+        if (listEl) {
+          if (!vaultState.history.length) {
+            listEl.innerHTML = '<div class="vault-entry">No verified single-roll draws recorded on this device yet. Free Demo flips are not logged as claims.</div>';
+          } else {
+            listEl.innerHTML = vaultState.history.map(h =>
+              `<div class="vault-entry">[${escapeHtmlSafe(h.ts)}] ${escapeHtmlSafe(h.code)} · ${escapeHtmlSafe(h.tier)} · ${escapeHtmlSafe(h.outcome)} · FP:${escapeHtmlSafe(String(h.fpAfter))}/9 · SEAL:${escapeHtmlSafe(h.seal)}</div>`
+            ).join('');
+          }
+        }
+      }
+
+      // 2-Phase Commit Pending-Roll Checkpoint Helpers (Crash Recovery + Anti-Refresh-Scum)
+      function savePendingRoll(obj) {
+        try { localStorage.setItem(PENDING_ROLL_KEY, JSON.stringify(obj)); } catch (_) {}
+      }
+      function clearPendingRoll() {
+        try { localStorage.removeItem(PENDING_ROLL_KEY); } catch (_) {}
+      }
+      function loadPendingRoll() {
+        try {
+          const raw = localStorage.getItem(PENDING_ROLL_KEY);
+          if (raw && raw.length <= 8192) return JSON.parse(raw);
+        } catch (_) {}
+        return null;
+      }
+
+      // === DISPATCH BLOG & $4.99/MO MEMBERS FORUM ENGINE ===
+      const DISPATCH_POSTS = [
+        {
+          id: 'post-harnesses',
+          metaEn: 'DISPATCH 01 · AI SYSTEMS & VERIFICATION',
+          metaJa: '論考 01 · AI検証アーキテクチャ',
+          date: '2026-12-24 · 4 MIN READ',
+          titleEn: 'Why Most AI Startups Die on the Next Model Update (And Why We Build Verification Harnesses)',
+          titleJa: 'なぜ大半のAIスタートアップは次のモデル更新で消えるのか（私たちが検証ハーネスを築く理由）',
+          paragraphsEn: [
+            'Here is an unpopular truth in 2026: wrapping a thin UI around a frontier model prompt is not a company. It is a temporary feature waiting to be absorbed by the next base-model release.',
+            'Poor software quality already costs US organizations $2.41 trillion per year (CISQ). Generative AI multiplies code volume, which silently multiplies regression drift unless you own the verification harness underneath. That is why our work centers on Cockpit, SCCH multi-pass graph reconciliation, KVM sub-second snapshot isolation, and CV Guard split-cohort audits.',
+            'Models will keep changing every ninety days. Deterministic isolation, clean evaluation datasets, and operational harnesses that guarantee zero production corruption only grow more valuable every time models get faster.'
+          ],
+          paragraphsJa: [
+            '2026年の不都合な真実を一つ挙げます。フロンティアモデルのプロンプトに薄いUIを被せただけのものは企業ではなく、数ヶ月後の基盤モデル更新に吸収される一時的な機能に過ぎません。',
+            '米国だけでも低品質なソフトウェアによる損失は年間2.41兆ドル（CISQ調査）に達しています。生成AIはコード量を爆発させますが、下層に決定論的な検証骨格がなければ不具合も同時に増殖します。だからこそ私たちはCockpit、SCCH多段階整合、KVM高速隔離、CV Guardの構築に集中しています。',
+            'モデル自体は90日ごとに塗り替わりますが、本番環境を絶対に壊さない隔離基盤と実戦評価データの価値は、モデルが進化するほど逆に高まり続けます。'
+          ],
+          seedComments: [
+            { handle: 'Kazz // Founder', crest: 'CITIZEN #001 · ARCHITECT', founder: true, body: 'Curious where other builders are seeing multi-agent workflows break first in production: context drift or permission boundaries?' },
+            { handle: 'M. Sato · Ops Lead', crest: 'CITIZEN #004 · COHORT I', founder: false, body: 'Context drift across multi-file edits 100%. Having snapshot rollback before outbound side-effects saved us twice this month.' }
+          ]
+        },
+        {
+          id: 'post-maslow-belonging',
+          metaEn: 'DISPATCH 02 · HUMAN COHESION & DAILY OPS',
+          metaJa: '論考 02 · マズロー第3階層と現場運営',
+          date: '2026-12-24 · 5 MIN READ',
+          titleEn: 'Maslow’s Third Row: What 2+ Years of Daily Youth & Esports Operations Taught Me About Belonging',
+          titleJa: 'マズローの第3階層：2年以上の毎日現場運営が教えてくれた「居場所と結束」の作り方',
+          paragraphsEn: [
+            'According to the WHO Commission on Social Connection, 1 in 6 people worldwide now live with chronic loneliness, carrying health damage comparable to smoking 15 cigarettes a day. Modern social feeds monetize isolation by substituting passive scrolling for real shared responsibility.',
+            'For over two years, I have shown up every single day to help lead XP League Orange County alongside our local and online staff and coaches. When young players and families walk into a structured environment where coaches hold high standards, track real improvement, and stand beside them through wins and losses, isolation disappears naturally.',
+            'Technology should never try to replace human presence. Its job is to strip away scheduling friction, surface clean performance truth, and free coaches and leaders to focus 100% on the human sitting in front of them.'
+          ],
+          paragraphsJa: [
+            'WHOの報告によれば、世界の6人に1人が慢性的な孤独を抱えています。現代のSNSフィードは、現実の共同作業を受動的なスクロールに置き換えることで孤立を収益化してきました。',
+            '私は2年以上にわたり、XP League Orange Countyの現地・オンラインのスタッフ＆コーチ陣と共に毎日欠かさず現場に立ち続けてきました。規律ある目標、客観的な成長記録、勝敗を共にする仲間の存在が揃ったとき、孤立は自然に消えていきます。',
+            'テクノロジーは人間の存在を代替するべきではありません。日程調整や記録の摩擦を消し去り、現場のリーダーが目の前の人間に100%向き合える余白を作ることこそが本来の役割です。'
+          ],
+          seedComments: [
+            { handle: 'Coach Devon · XPLOC', crest: 'CITIZEN #002 · STAFF COUNCIL', founder: true, body: 'Parents notice immediately when a program runs every day with real accountability vs. casual drop-in chaos.' }
+          ]
+        },
+        {
+          id: 'post-hardware-discipline',
+          metaEn: 'DISPATCH 03 · SILICON & EDGE DISCIPLINE',
+          metaJa: '論考 03 · ハードウェアと在庫規律',
+          date: '2026-12-24 · 3 MIN READ',
+          titleEn: 'Zero Blind Inventory: Why Hardware Should Never Precede Software Proof',
+          titleJa: '在庫リスクゼロの鉄則：なぜソフトウェア実証より先にハードを量産してはいけないのか',
+          paragraphsEn: [
+            'Hardware graveyards are filled with founders who ordered five thousand custom boards before proving a daily operational bottleneck existed.',
+            'Because we operate live venue stations every week, we have an unfair advantage: we prove the workflow in pure software first, measure exact latency and telemetry requirements under real match load, and only then graduate proven bottlenecks into signed inline firmware, FPGA logic, and small-batch custom PCBs.'
+          ],
+          paragraphsJa: [
+            'ハードウェア企業の墓場には、毎日の現場ニーズを証明する前に数千枚の専用基板を発注してしまった事例が並んでいます。',
+            '私たちには毎週稼働する実拠点があります。まず純粋なソフトウェアで運用を回し、実負荷の下で遅延と計測要件を特定してから、本当に必要な箇所だけを署名付きファームウェアや小ロット専用PCBへ昇華させます。'
+          ],
+          seedComments: [
+            { handle: 'Kazz // Founder', crest: 'CITIZEN #001 · ARCHITECT', founder: true, body: 'Software proves demand; custom silicon locks the moat once unit economics are already clear.' }
+          ]
+        },
+        {
+          id: 'post-honest-capital',
+          metaEn: 'DISPATCH 04 · CAPITAL & GOOD FAITH',
+          metaJa: '論考 04 · 誠実な初期資本設計',
+          date: '2026-12-24 · 4 MIN READ',
+          titleEn: 'Clearing the Deck First: Why Honest Early-Stage Math Beats Inflated Pitch Theater',
+          titleJa: 'まず足元を澄ませる：誇張されたピッチ劇よりも正直な初期資本計算が強い理由',
+          paragraphsEn: [
+            'Early-stage fundraising has developed a bad habit of theater: founders invent eight-figure valuations on empty decks while quietly fighting personal credit drag behind the curtain.',
+            'When you invite friends, family, and early believers into your corner, radical honesty is the only foundation that ages well. Clearing $1,500 of existing credit drag with 100% ring-fenced receipts, funding live AI compute transparently at $250-$500/month, and indexing Round 2 strictly to real Month-1 revenue growth keeps incentives aligned on day one and year five.'
+          ],
+          paragraphsJa: [
+            '初期の資金調達には「劇場型」の悪癖があります。裏で個人の財務ノイズを抱えたまま、実体のないスライドに数十億円の評価額を並べるやり方です。',
+            '身近な支援者を招き入れるなら、徹底した透明性だけが5年後も信頼を守ります。初期$1,500を100%負債整理に限定して領収を開示し、AI計算資源を実費ベースで積み上げ、第2ラウンドを初月比の売上成長に完全連動させる。これが私たちの誠実さの形です。'
+          ],
+          seedComments: [
+            { handle: 'Alex K. · Early Supporter', crest: 'CITIZEN #007 · COHORT I', founder: false, body: 'Seeing exact dollar ring-fencing and revenue-indexed R2 math instead of buzzwords is genuinely refreshing.' }
+          ]
+        }
+      ];
+
+      let activeDispatchIdx = 0;
+      const dispatchBackdrop = document.getElementById('dispatchBackdrop');
+      const dispatchTrigger = document.getElementById('dispatchTrigger');
+      const dispatchCloseBtn = document.getElementById('dispatchCloseBtn');
+
+      function loadForumRepliesMap() {
+        try {
+          const raw = localStorage.getItem(FORUM_REPLIES_KEY);
+          if (raw && raw.length <= 32768) {
+            const obj = JSON.parse(raw);
+            if (obj && typeof obj === 'object') return obj;
+          }
+        } catch (_) {}
+        return {};
+      }
+      function saveForumRepliesMap(mapObj) {
+        try { localStorage.setItem(FORUM_REPLIES_KEY, JSON.stringify(mapObj)); } catch (_) {}
+      }
+
+      function syncMemberUI() {
+        const hdrBadge = document.getElementById('memberHeaderBadge');
+        const accessEl = document.getElementById('forumAccessStatus');
+        const prevHandle = document.getElementById('previewMemberHandle');
+        const prevCrest = document.getElementById('previewCrestBadge');
+        if (memberPass.active) {
+          if (hdrBadge) hdrBadge.textContent = `VERIFIED MEMBER · CITIZEN ${memberPass.citizenId}`;
+          if (accessEl) accessEl.textContent = `ACTIVE MEMBER (${memberPass.citizenId}) · REPLY RIGHTS UNLOCKED`;
+          if (prevHandle) prevHandle.textContent = memberPass.handle;
+          if (prevCrest) prevCrest.textContent = `CITIZEN ${memberPass.citizenId} · VERIFIED`;
+        } else {
+          if (hdrBadge) hdrBadge.textContent = lang === 'ja' ? '一般公開閲覧 · 無料アクセス' : 'PUBLIC READER · FREE ACCESS';
+          if (accessEl) accessEl.textContent = lang === 'ja' ? '閲覧専用 · 返信は月額$4.99会員（または3/9保証）で解放' : 'READ-ONLY · BECOME A MEMBER ($4.99/MO) TO REPLY';
+          if (prevHandle) prevHandle.textContent = lang === 'ja' ? '未登録ビジター' : 'UNREGISTERED VISITOR';
+        }
+      }
+
+      function renderDispatchView() {
+        const isJa = (lang === 'ja');
+        const listWrap = document.getElementById('dispatchPostList');
+        if (listWrap) {
+          listWrap.innerHTML = DISPATCH_POSTS.map((p, idx) =>
+            `<button type="button" class="dispatch-item-btn${idx === activeDispatchIdx ? ' active' : ''}" data-pidx="${idx}">` +
+              `<div class="mono text-[8.5px] tracking-[0.14em]" style="color:#7DD3FC;">${escapeHtmlSafe(isJa ? p.metaJa : p.metaEn)}</div>` +
+              `<div class="text-[12px] font-semibold mt-1" style="color:#F8FAFC; line-height:1.4;">${escapeHtmlSafe(isJa ? p.titleJa : p.titleEn)}</div>` +
+            `</button>`
+          ).join('');
+          listWrap.querySelectorAll('.dispatch-item-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              activeDispatchIdx = parseInt(btn.dataset.pidx || '0', 10) || 0;
+              renderDispatchView();
+            });
+          });
+        }
+        const post = DISPATCH_POSTS[activeDispatchIdx] || DISPATCH_POSTS[0];
+        const mEl = document.getElementById('dispActiveMeta');
+        const dEl = document.getElementById('dispActiveDate');
+        const tEl = document.getElementById('dispActiveTitle');
+        const bEl = document.getElementById('dispActiveBody');
+        if (mEl) mEl.textContent = isJa ? post.metaJa : post.metaEn;
+        if (dEl) dEl.textContent = post.date;
+        if (tEl) tEl.textContent = isJa ? post.titleJa : post.titleEn;
+        const paras = isJa ? post.paragraphsJa : post.paragraphsEn;
+        if (bEl) bEl.innerHTML = paras.map(txt => `<p>${escapeHtmlSafe(txt)}</p>`).join('');
+
+        const repliesMap = loadForumRepliesMap();
+        const custom = Array.isArray(repliesMap[post.id]) ? repliesMap[post.id] : [];
+        const combined = post.seedComments.concat(custom);
+        const cList = document.getElementById('forumCommentsList');
+        if (cList) {
+          cList.innerHTML = combined.map(c =>
+            `<div class="forum-comment">` +
+              `<div class="flex items-center justify-between flex-wrap gap-2">` +
+                `<span class="text-[11.5px] font-semibold" style="color:#F8FAFC;">${escapeHtmlSafe(c.handle)}</span>` +
+                `<span class="member-crest-pill${c.founder ? ' founder-crest' : ''}">${escapeHtmlSafe(c.crest)}</span>` +
+              `</div>` +
+              `<p class="text-[11.8px] leading-[1.58] mt-1.5" style="color:rgba(226,232,240,0.88);">${escapeHtmlSafe(c.body)}</p>` +
+            `</div>`
+          ).join('');
+        }
+        syncMemberUI();
+      }
+
+      function switchDispatchTab(tabId) {
+        document.querySelectorAll('[data-disp-tab]').forEach(b => b.classList.toggle('active', b.dataset.dispTab === tabId));
+        ['posts', 'membership'].forEach(k => {
+          const p = document.getElementById('dispPanel-' + k);
+          if (p) p.classList.toggle('active', k === tabId);
+        });
+      }
+      document.querySelectorAll('[data-disp-tab]').forEach(b => b.addEventListener('click', () => switchDispatchTab(b.dataset.dispTab)));
+
+      function openDispatch(tabId) {
+        dispatchOpen = true;
+        if (tabId) switchDispatchTab(tabId);
+        renderDispatchView();
+        if (dispatchBackdrop) dispatchBackdrop.classList.add('open');
+      }
+      function closeDispatch() {
+        dispatchOpen = false;
+        if (dispatchBackdrop) dispatchBackdrop.classList.remove('open');
+      }
+      if (dispatchTrigger) dispatchTrigger.addEventListener('click', () => openDispatch('posts'));
+      if (dispatchCloseBtn) dispatchCloseBtn.addEventListener('click', closeDispatch);
+      if (dispatchBackdrop) dispatchBackdrop.addEventListener('click', e => { if (e.target === dispatchBackdrop) closeDispatch(); });
+      window.addEventListener('keydown', e => { if (e.key === 'Escape' && dispatchOpen) closeDispatch(); });
+
+      const forumPostReplyBtn = document.getElementById('forumPostReplyBtn');
+      if (forumPostReplyBtn) {
+        forumPostReplyBtn.addEventListener('click', e => {
+          if (e && e.isTrusted === false) return;
+          if (!memberPass.active) {
+            switchDispatchTab('membership');
+            const mToast = document.getElementById('memberActionToast');
+            if (mToast) mToast.textContent = 'Activate a $4.99/mo Sovereign Membership (or reach 3/9 on the Founder System) to unlock Forum reply rights & your Citizen Crest.';
+            return;
+          }
+          const inp = document.getElementById('forumReplyInput');
+          const txt = (inp ? inp.value : '').replace(/[ --]/g, '').trim().slice(0, 500);
+          if (txt.length < 4) return;
+          const post = DISPATCH_POSTS[activeDispatchIdx] || DISPATCH_POSTS[0];
+          const mapObj = loadForumRepliesMap();
+          const arr = Array.isArray(mapObj[post.id]) ? mapObj[post.id] : [];
+          arr.push({
+            handle: memberPass.handle,
+            crest: `CITIZEN ${memberPass.citizenId} · VERIFIED MEMBER`,
+            founder: false,
+            body: txt
+          });
+          mapObj[post.id] = arr.slice(-25);
+          saveForumRepliesMap(mapObj);
+          if (inp) inp.value = '';
+          renderDispatchView();
+        });
+      }
+
+      const activateMemberBtn = document.getElementById('activateMemberBtn');
+      if (activateMemberBtn) {
+        activateMemberBtn.addEventListener('click', e => {
+          if (e && e.isTrusted === false) return;
+          const mToast = document.getElementById('memberActionToast');
+          if (!isVoyage2xUnlocked()) {
+            const info = getMissingPlanesSummary();
+            if (mToast) mToast.textContent = `Complete 2 voyage passes before activating paid memberships (Pass ${info.passNum}/2 · Remaining planes: ${info.missing.join(', ')}). Reading posts remains 100% free!`;
+            return;
+          }
+          const hInp = document.getElementById('memberHandleInput');
+          const cInp = document.getElementById('memberCodeInput');
+          const code = (cInp ? cInp.value : '').replace(/[^A-Za-z0-9_-]/g, '').toUpperCase();
+          if (!(code.startsWith('MEMBER-') || code.startsWith('SUB_') || code.startsWith('INV-'))) {
+            if (mToast) mToast.textContent = 'Enter a valid MEMBER-XXXX or Stripe sub_... subscription receipt ID.';
+            return;
+          }
+          grantMemberPass(hInp ? hInp.value : '', code.slice(0, 16));
+          if (cInp) cInp.value = '';
+          if (mToast) mToast.textContent = `Welcome, Citizen ${memberPass.citizenId}! Forum replies & monthly member council perks are now active.`;
+        });
+      }
+
+      // Export Ticket Vault Backup & Recover Unused Payment Helpers
+      const exportVaultBtn = document.getElementById('exportVaultBtn');
+      if (exportVaultBtn) {
+        exportVaultBtn.addEventListener('click', e => {
+          if (e && e.isTrusted === false) return;
+          const packet = JSON.stringify({
+            exportedAt: new Date().toISOString(),
+            founderSystemPity: vaultState.pityCount,
+            chartersEarned: vaultState.chartersEarned,
+            memberCitizenId: memberPass.citizenId || null,
+            verifiedClaims: vaultState.history
+          }, null, 2);
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(packet).catch(() => {});
+          }
+          const vt = document.getElementById('vaultExportToast');
+          if (vt) vt.textContent = 'Vault JSON backup copied to clipboard ✓ Save it in your notes or email for permanent proof.';
+        });
+      }
+      const reportTicketIssueBtn = document.getElementById('reportTicketIssueBtn');
+      if (reportTicketIssueBtn) {
+        reportTicketIssueBtn.addEventListener('click', e => {
+          if (e && e.isTrusted === false) return;
+          const pend = loadPendingRoll();
+          const subj = encodeURIComponent('heroin.digital // Ticket Recovery & Payment Ledger Check');
+          const body = encodeURIComponent(
+            'Hi Kazz,\n\nRequesting Zero-Loss Ticket Verification against your payment ledger.\n' +
+            'My Payment Platform (Stripe / Venmo / CashApp / Zelle): \n' +
+            'My Transaction / Receipt ID: \n' +
+            'Pending Local Checkpoint: ' + (pend ? JSON.stringify(pend) : 'None') + '\n' +
+            'Founder System Progress: ' + vaultState.pityCount + '/9\n'
+          );
+          window.open(`mailto:kazzfortnite@gmail.com?subject=${subj}&body=${body}`, '_blank', 'noopener,noreferrer');
+        });
+      }
+
 
       const arenaBackdrop = document.getElementById('arenaBackdrop');
       const arenaTriggerBtn = document.getElementById('arenaTriggerBtn');
@@ -10644,7 +11460,43 @@
         arenaOpen = true;
         if (briefingOpen) closeBriefing();
         if (initialTab) switchArenaTab(initialTab);
+        // Check 2-Phase Commit Pending Roll for Crash/Refresh Recovery
+        const pending = loadPendingRoll();
+        if (pending && pending.code && !isTicketHashSpent(pending.code) && !arenaVerifiedMode) {
+          arenaVerifiedMode = true;
+          verifiedRollsRemaining = 1;
+          activeReceiptCode = pending.code;
+          arenaTier = pending.tier || 'emerald';
+          arenaTicketLabel = 'RECOVERED TICKET (' + pending.code.slice(0, 14) + ')';
+          if (pending.card1 && Array.isArray(pending.deck)) {
+            card1 = pending.card1;
+            currentDeck = pending.deck;
+            flipPhase = 'pick_suits';
+          }
+        }
+        renderFounderSystemUI();
         syncArenaUI();
+        if (flipPhase === 'pick_suits' && card1) {
+          const d1b = document.getElementById('dealCard1Btn');
+          if (d1b) { d1b.disabled = true; d1b.style.opacity = '0.45'; }
+          const stage = document.getElementById('cardsStage');
+          const totalExtra = getExtraDrawCount();
+          if (stage) {
+            let html = renderCardMarkup(card1, 'target-card', 'RECOVERED #' + card1.rank);
+            for (let i = 2; i <= 1 + totalExtra; i++) {
+              html += `<div class="flip-card facedown"><span class="mono text-[10px]" style="color:var(--muted);">CARD ${i}</span></div>`;
+            }
+            stage.innerHTML = html;
+          }
+          document.querySelectorAll('.suit-btn').forEach(b => {
+            const isUsed = b.dataset.suit === card1.suit;
+            b.classList.remove('selected');
+            b.classList.toggle('disabled-suit', isUsed);
+            b.disabled = isUsed;
+          });
+          const st = document.getElementById('flipStatusText');
+          if (st) st.textContent = `CRASH RECOVERY: Restored active ticket & Target ${RANK_LABELS[card1.rank]}! Select suits to finish your draw.`;
+        }
         if (arenaBackdrop) arenaBackdrop.classList.add('open');
       }
       function closeArena() {
@@ -10658,13 +11510,15 @@
       window.addEventListener('keydown', e => { if (e.key === 'Escape' && arenaOpen) closeArena(); });
 
       function getExtraDrawCount() {
-        if (arenaTier === 'emerald') return 3;
+        const focusBoost = (arenaVerifiedMode && vaultState.focusBonusDraw) ? 1 : 0;
+        if (arenaTier === 'emerald' || arenaTier === 'invbonus') return 3 + focusBoost;
         const slider = document.getElementById('commGoalSlider');
         const pct = slider ? parseInt(slider.value || '25', 10) : 25;
-        if (pct >= 125) return 6;
-        if (pct >= 100) return 5;
-        if (pct >= 50) return 4;
-        return 3;
+        let base = 3;
+        if (pct >= 125) base = 6;
+        else if (pct >= 100) base = 5;
+        else if (pct >= 50) base = 4;
+        return base + focusBoost;
       }
 
       function syncArenaUI() {
@@ -10787,6 +11641,9 @@
 
           currentDeck = buildShuffledDeck();
           card1 = currentDeck.pop();
+          if (arenaVerifiedMode && activeReceiptCode) {
+            savePendingRoll({ code: activeReceiptCode, tier: arenaTier, card1, deck: currentDeck, ts: new Date().toISOString() });
+          }
           chosenSuits.clear();
           flipPhase = 'pick_suits';
           dealCard1Btn.disabled = true;
@@ -10869,13 +11726,49 @@
 
           const st = document.getElementById('flipStatusText');
           const sealBox = document.getElementById('flipAuditSealBox');
+          let pityMilestoneMsg = '';
           if (wasVerified) {
+            clearPendingRoll();
+            // Consume Founder Focus (+1 card) if it was active on this verified flip
+            if (vaultState.focusBonusDraw) vaultState.focusBonusDraw = false;
+
+            if (won) {
+              vaultState.pityCount = 0; // Reset pity counter on direct card hit
+            } else {
+              vaultState.pityCount = Math.min(9, vaultState.pityCount + 1);
+              if (vaultState.pityCount === 3) {
+                grantMemberPass(memberPass.handle || 'Founder Initiate', 'FOUNDER_SYS_3_OF_9');
+                pityMilestoneMsg = ' [FOUNDER SYSTEM 3/9 UNLOCKED: Free 1-Month Sovereign Forum Membership & Citizen Crest activated!]';
+              } else if (vaultState.pityCount === 6) {
+                vaultState.focusBonusDraw = true;
+                pityMilestoneMsg = ' [FOUNDER SYSTEM 6/9 UNLOCKED: Founder Focus (+1 Extra Card Draw) armed for your next verified flip!]';
+              } else if (vaultState.pityCount >= 9) {
+                vaultState.chartersEarned += 1;
+                vaultState.pityCount = 0;
+                grantMemberPass(memberPass.handle || 'Charter Founder', 'FOUNDER_CHARTER_9_OF_9');
+                pityMilestoneMsg = ' [FOUNDER SYSTEM 9/9 HARD GUARANTEE REACHED: 0.25% Founder Charter Reservation locked in! Export your Vault JSON in Tab 04.]';
+              }
+            }
+
             const isoTs = new Date().toISOString();
-            const drawSig = `${usedCode}|${arenaTier.toUpperCase()}|${isoTs}|C1:${RANK_LABELS[card1.rank]}${card1.suit}|SUITS:${Array.from(chosenSuits).sort().join('')}|DRAWN:${drawn.map(c => RANK_LABELS[c.rank] + c.suit).join(',')}|OUT:${won ? 'HIT' : 'MISS'}`;
+            const poolLabel = arenaTier === 'invbonus' ? 'INV_5PCT_VAULT(1.0%)' : arenaTier.toUpperCase();
+            const drawSig = `${usedCode}|${poolLabel}|${isoTs}|C1:${RANK_LABELS[card1.rank]}${card1.suit}|SUITS:${Array.from(chosenSuits).sort().join('')}|DRAWN:${drawn.map(c => RANK_LABELS[c.rank] + c.suit).join(',')}|OUT:${won ? 'HIT' : 'MISS'}|FP:${vaultState.pityCount}/9|CH:${vaultState.chartersEarned}`;
             const sha = await computeSha256Hex(drawSig);
+            vaultState.history.unshift({
+              ts: isoTs.slice(0, 19) + 'Z',
+              code: usedCode.slice(0, 20),
+              tier: poolLabel,
+              outcome: won ? 'HIT' : (pityMilestoneMsg ? 'PITY_MILESTONE' : 'MISS'),
+              fpAfter: vaultState.pityCount,
+              seal: sha.slice(0, 24)
+            });
+            vaultState.history = vaultState.history.slice(0, 40);
+            saveVaultState(vaultState);
+            renderFounderSystemUI();
+
             if (sealBox) {
               sealBox.classList.add('visible');
-              sealBox.textContent = `SINGLE-ROLL AUDIT SEAL (SHA-256): ${sha.slice(0, 32)} · PAYLOAD: ${drawSig} (Ticket consumed; offline Stripe/Venmo/Zelle payment ledger verification required for any claim)`;
+              sealBox.textContent = `SINGLE-ROLL AUDIT SEAL (SHA-256): ${sha.slice(0, 32)} · PAYLOAD: ${drawSig}${pityMilestoneMsg}`;
             }
           }
 
@@ -10935,21 +11828,23 @@
             return;
           }
 
+          const isInvBonus = rawCode.startsWith('INVBONUS-') || rawCode.startsWith('INV-');
           const isEm = rawCode.startsWith('EMERALD-') || rawCode.startsWith('PI_') || rawCode.startsWith('CS_');
           const isPl = rawCode.startsWith('PLATINUM-') || rawCode.startsWith('TIP-');
-          if (!isEm && !isPl) {
-            if (toast) toast.textContent = 'Prefix receipt ID with EMERALD- (or Stripe pi_/cs_) for Tier 1, or PLATINUM- / TIP- for Tier 2.';
+          if (!isEm && !isPl && !isInvBonus) {
+            if (toast) toast.textContent = 'Prefix receipt ID with EMERALD- (pi_/cs_), PLATINUM- (TIP-), or INVBONUS- (Separate 5% Investor Bonus Pool).';
             return;
           }
 
           arenaVerifiedMode = true;
           verifiedRollsRemaining = 1;
           activeReceiptCode = rawCode;
-          arenaTier = isPl ? 'platinum' : 'emerald';
+          arenaTier = isPl ? 'platinum' : (isInvBonus ? 'invbonus' : 'emerald');
           // Lock community slider to official 25% baseline during verified draw so client cannot self-grant 7 cards
           const cgSlider = document.getElementById('commGoalSlider');
           if (cgSlider) cgSlider.value = '25';
-          arenaTicketLabel = (isPl ? 'SINGLE-USE PLATINUM (' : 'SINGLE-USE EMERALD (') + rawCode.slice(0, 16) + ')';
+          arenaTicketLabel = (isPl ? 'SINGLE-USE PLATINUM (' : (isInvBonus ? 'INVESTOR BONUS VAULT (' : 'SINGLE-USE EMERALD (')) + rawCode.slice(0, 16) + ')';
+          savePendingRoll({ code: rawCode, tier: arenaTier, card1: null, deck: null, ts: new Date().toISOString() });
           if (inp) inp.value = '';
           if (toast) toast.textContent = 'Activated 1 single-use draw ✓ Mid-roll resets and slider edits are locked.';
           flipPhase = 'idle';
