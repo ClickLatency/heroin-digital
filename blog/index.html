@@ -3,66 +3,71 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sovereign Dispatches &amp; Operator Forum | Kazz (heroin.digital)</title>
-  <meta name="description" content="Field notes, technical viewpoints, and daily operational lessons on deterministic AI verification harnesses, zero-inventory hardware discipline, Maslow Tier-3 belonging, and transparent early-stage capital by Kazz." />
+  <title>The Rostra: Founder Manifesto &amp; Field Dispatches | Kazz (heroin.digital)</title>
+  <meta name="description" content="By the founder, for the people. Read Kazz's Founder Manifesto and unfiltered field notes on making the human the protagonist, ambient AI verification, zero-inventory hardware discipline, and genuine human belonging." />
   <link rel="canonical" href="https://heroin.digital/blog/" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://heroin.digital data:; connect-src 'none'; object-src 'none'; base-uri 'self';" />
   <meta property="og:type" content="blog" />
-  <meta property="og:title" content="Sovereign Dispatches &amp; Operator Forum | Kazz" />
-  <meta property="og:description" content="Grounded technical essays and daily operational field notes from Kazz." />
+  <meta property="og:title" content="The Rostra: Founder Manifesto &amp; Dispatches | Kazz" />
+  <meta property="og:description" content="One person plus the truth is a majority. By the founder, for the people." />
   <meta property="og:url" content="https://heroin.digital/blog/" />
   <meta property="og:image" content="https://heroin.digital/assets/og-card.png?v=16bit" />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Shippori+Mincho:wght@600&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    body { margin: 0; background: #040810; color: #E2E8F0; font-family: 'Space Grotesk', system-ui, sans-serif; line-height: 1.72; }
-    .wrap { max-width: 780px; margin: 0 auto; padding: 44px 20px 72px; }
-    .mono { font-family: 'JetBrains Mono', monospace; }
-    .mincho { font-family: 'Shippori Mincho', serif; }
-    .top-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid rgba(232,196,138,0.22); flex-wrap: wrap; }
-    .cta-link { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: #6EE7B7; border: 1px solid rgba(52,211,153,0.5); background: rgba(16,185,129,0.12); padding: 8px 14px; border-radius: 999px; text-decoration: none; }
-    article { margin-top: 34px; padding: 24px 26px; border-radius: 16px; background: rgba(255,255,255,0.024); border: 1px solid rgba(255,255,255,0.09); }
-    h1 { font-size: clamp(26px, 4vw, 36px); color: #F8FAFC; margin: 18px 0 8px; line-height: 1.25; }
-    h2 { font-size: 21px; color: #F8FAFC; margin: 6px 0 10px; line-height: 1.35; }
-    .tag { font-size: 10px; letter-spacing: 0.16em; color: #7DD3FC; }
-    .member-note { margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08); font-size: 12px; color: #E8C48A; }
+    body { margin: 0; background: #050608; color: #F4EFE6; font-family: 'Instrument Sans', system-ui, sans-serif; line-height: 1.76; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 48px 22px 84px; }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .top-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid rgba(223,184,123,0.30); flex-wrap: wrap; }
+    .cta-link { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.14em; color: #F4EFE6; border: 1px solid rgba(223,184,123,0.58); background: rgba(223,184,123,0.12); padding: 8px 14px; border-radius: 2px; text-decoration: none; }
+    .epigraph { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: clamp(20px, 2.8vw, 25px); color: #DFB87B; line-height: 1.48; margin: 28px 0; padding-bottom: 22px; border-bottom: 1px solid rgba(223,184,123,0.22); }
+    article { margin-top: 32px; padding: 26px 26px; border-radius: 2px; background: rgba(244,239,230,0.018); border: 1px solid rgba(244,239,230,0.11); border-top: 2px solid rgba(223,184,123,0.48); }
+    h1 { font-size: clamp(32px, 5vw, 46px); font-weight: 600; color: #F4EFE6; margin: 22px 0 8px; line-height: 1.12; }
+    h2 { font-size: 26px; font-weight: 600; color: #F4EFE6; margin: 6px 0 10px; line-height: 1.24; }
+    .tag { font-size: 9.5px; letter-spacing: 0.18em; color: #DFB87B; }
+    .member-note { margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(244,239,230,0.10); font-size: 11px; color: #9CC7D8; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <nav class="top-nav">
-      <span class="mono" style="font-size: 11px; letter-spacing: 0.18em; color: #E8C48A;">KAZZ // SOVEREIGN DISPATCHES</span>
-      <a href="../" class="cta-link">ENTER 3D VOYAGE &amp; MEMBER FORUM ↗</a>
+      <span class="mono" style="font-size: 10.5px; letter-spacing: 0.2em; color: #DFB87B;">KAZZ // BY THE FOUNDER · FOR THE PEOPLE</span>
+      <a href="../" class="cta-link">ENTER 3D VOYAGE &amp; CITIZEN COUNCIL →</a>
     </nav>
-    <h1 class="mincho">Field Notes on AI Verification, Daily Operations &amp; Human Belonging</h1>
-    <p style="color: #94A3B8; font-size: 14.5px;">Open essays for builders, operators, and early believers. Full interactive Members Forum ($4.99/mo Citizen Council) is hosted inside the main experience.</p>
+    <h1 class="serif">The Rostra: Founder Manifesto &amp; Field Dispatches</h1>
+    <div class="epigraph">"One person plus the truth is a majority. And as Cicero wrote two thousand years ago: it is a great joy to look up at the stars tonight, and infinitely better to look at them beside friends you trust."</div>
+
+    <article id="manifesto">
+      <div class="mono tag">THE FOUNDER MANIFESTO · GOING DIRECT · 2026-12-24</div>
+      <h2 class="serif">We Refuse to Build Another Orphan Template (Make the Human the Hero)</h2>
+      <p>Look around the internet in 2026: borrowed launch videos, rented AI prose, bought applause, and fifty-million-dollar pitch decks that have not served a single human being. Beauty, craft, and radical honesty cannot be faked. They are the scoreboard.</p>
+      <p>Every dystopian story puts the machine in the foreground and tells human beings to get out of the way. Every future worth living in puts the human being in the center and makes technology quiet, ambient, and reliable in the background, like a bicycle for human capability. For over two years alongside our local and online XP League Orange County staff and coaches, I have shown up every single day to serve real families and young competitors. Every software harness, edge unit, playbook, and transparent financial term we build comes straight off that floor, directly from me to you.</p>
+      <div class="mono member-note">Signed, Kazz · Costa Mesa / Orange County · Join the Citizen Council on heroin.digital →</div>
+    </article>
 
     <article id="post-harnesses">
       <div class="mono tag">DISPATCH 01 · AI SYSTEMS &amp; VERIFICATION · 2026-12-24</div>
-      <h2 class="mincho">Why Most AI Startups Die on the Next Model Update (And Why We Build Verification Harnesses)</h2>
-      <p>Wrapping a thin UI around a frontier model prompt is not a company; it is a temporary feature waiting to be absorbed by the next base-model release. Poor software quality already costs US organizations $2.41 trillion per year (CISQ). Generative AI multiplies code volume, which silently multiplies regression drift unless you own the deterministic verification harness underneath (Cockpit, SCCH multi-pass graph reconciliation, KVM snapshot isolation, and CV Guard split-cohort audits).</p>
-      <div class="mono member-note">Discuss this dispatch in the Interactive Members Forum on heroin.digital ↗</div>
+      <h2 class="serif">Why Most AI Startups Die on the Next Model Update (And Why We Build Verification Harnesses)</h2>
+      <p>Wrapping a thin UI around a frontier model prompt is not a company; it is a temporary feature waiting to be absorbed by the next base-model release. Poor software quality already costs US organizations $2.41 trillion per year (CISQ). Durable value lives in the deterministic verification harnesses underneath (Cockpit, SCCH multi-pass graph reconciliation, KVM snapshot isolation, and CV Guard split-cohort audits) that free human builders to ship without fear.</p>
     </article>
 
     <article id="post-maslow-belonging">
       <div class="mono tag">DISPATCH 02 · HUMAN COHESION &amp; DAILY OPS · 2026-12-24</div>
-      <h2 class="mincho">Maslow's Third Row: What 2+ Years of Daily Youth &amp; Esports Operations Taught Me About Belonging</h2>
-      <p>With 1 in 6 people worldwide experiencing chronic loneliness (WHO), passive social feeds continue to monetize isolation. Showing up every single day for over two years alongside XP League Orange County local and online coaches proved that genuine belonging comes from shared standards, structured daily effort, and tools that free leaders to focus 100% on the human in front of them.</p>
-      <div class="mono member-note">Discuss this dispatch in the Interactive Members Forum on heroin.digital ↗</div>
+      <h2 class="serif">Maslow's Third Row: What 2+ Years of Daily Youth &amp; Esports Operations Taught Me About Belonging</h2>
+      <p>With 1 in 6 people worldwide experiencing chronic loneliness (WHO), passive social feeds continue to monetize isolation. Showing up every single day for over two years alongside XP League Orange County local and online coaches proved that genuine belonging comes from shared standards, structured daily effort, and ambient tools that let leaders give 100% of their presence to the human in front of them.</p>
     </article>
 
     <article id="post-hardware-discipline">
       <div class="mono tag">DISPATCH 03 · SILICON &amp; EDGE DISCIPLINE · 2026-12-24</div>
-      <h2 class="mincho">Zero Blind Inventory: Why Hardware Should Never Precede Software Proof</h2>
+      <h2 class="serif">Zero Blind Inventory: Why Hardware Should Never Precede Software Proof</h2>
       <p>Hardware graveyards are filled with founders who manufactured thousands of boards before proving a daily bottleneck existed. Because we run live Orange County stations every week, we validate workflows in pure software first and only graduate proven latency or telemetry bottlenecks into signed firmware, FPGA logic, and small-batch custom PCBs.</p>
-      <div class="mono member-note">Discuss this dispatch in the Interactive Members Forum on heroin.digital ↗</div>
     </article>
 
     <article id="post-honest-capital">
       <div class="mono tag">DISPATCH 04 · CAPITAL &amp; GOOD FAITH · 2026-12-24</div>
-      <h2 class="mincho">Clearing the Deck First: Why Honest Early-Stage Math Beats Inflated Pitch Theater</h2>
+      <h2 class="serif">Clearing the Deck First: Why Honest Early-Stage Math Beats Inflated Pitch Theater</h2>
       <p>Instead of inventing an eight-figure valuation on an empty slide deck, radical honesty ages best: ring-fencing 100% of our initial $1,500 Founding ask to clear credit drag with receipts, pricing Round 1 transparently around real AI compute ($250-$500/mo), and indexing Round 2 strictly to verified revenue growth over Month 1.</p>
-      <div class="mono member-note">Discuss this dispatch in the Interactive Members Forum on heroin.digital ↗</div>
     </article>
   </div>
 </body>

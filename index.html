@@ -81,7 +81,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     /* Compiled Production Utility CSS (Zero Runtime CDN Overhead) */
     h1, h2, h3, p { margin: 0; font-weight: inherit; }
@@ -132,17 +132,17 @@
     }
 
     :root {
-      --bg: #020409;
-      --fg: #F7F9FD;
-      --muted: rgba(233, 240, 250, 0.88);
-      --faint: rgba(206, 218, 236, 0.50);
-      --amber: #F4A261;
-      --gold: #F8C471;
-      --ice: #90E0EF;
-      --emerald: #4ADE80;
-      --crimson: #FB7185;
-      --glass: rgba(5, 9, 18, 0.74);
-      --glass-border: rgba(244, 162, 97, 0.28);
+      --bg: #050608;
+      --fg: #F4EFE6;
+      --muted: rgba(240, 234, 222, 0.86);
+      --faint: rgba(214, 204, 188, 0.52);
+      --amber: #D99B58;
+      --gold: #DFB87B;
+      --ice: #9CC7D8;
+      --emerald: #52C49B;
+      --crimson: #E06D7A;
+      --glass: rgba(8, 9, 13, 0.80);
+      --glass-border: rgba(223, 184, 123, 0.30);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -154,19 +154,20 @@
       overflow: hidden;
       background: var(--bg);
       color: var(--fg);
-      font-family: 'Noto Sans JP', 'Space Grotesk', -apple-system, sans-serif;
+      font-family: 'Noto Sans JP', 'Instrument Sans', -apple-system, sans-serif;
       user-select: none;
     }
 
     html[data-lang="en"] body {
-      font-family: 'Space Grotesk', 'Noto Sans JP', -apple-system, sans-serif;
+      font-family: 'Instrument Sans', 'Noto Sans JP', -apple-system, sans-serif;
     }
-    .mincho { font-family: 'Shippori Mincho', 'Noto Sans JP', Georgia, serif; }
+    .mincho { font-family: 'Shippori Mincho', 'Cormorant Garamond', Georgia, serif; }
     html[data-lang="en"] .mincho {
-      font-family: 'Space Grotesk', sans-serif;
-      letter-spacing: -0.026em;
+      font-family: 'Cormorant Garamond', 'Shippori Mincho', Georgia, serif;
+      letter-spacing: -0.012em;
+      font-weight: 600;
     }
-    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
 
     #planeCanvas {
       position: fixed;
@@ -4121,6 +4122,176 @@
       .arena-nav-5 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
       #forumReplyInput, #memberHandleInput, #memberCodeInput { font-size: 16px !important; }
     }
+
+    /* === v14.0 ROSTRA EDITORIAL & ANTI-TEMPLATE VISUAL PASS (BY THE FOUNDER, FOR THE PEOPLE) === */
+    /* Tactile archival film-grain veil so nothing feels like sterile digital plastic */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      pointer-events: none;
+      opacity: 0.026;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Classical literary scale on English headlines */
+    html[data-lang="en"] #planeTitle {
+      font-family: 'Cormorant Garamond', Georgia, serif !important;
+      font-size: clamp(30px, 4.3vw, 52px);
+      line-height: 1.08;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    /* Transform stage Proof cards from generic rounded glass boxes into crisp architectural ledger columns */
+    .offshoot-card {
+      border-radius: 3px !important;
+      background: linear-gradient(180deg, rgba(12, 13, 18, 0.84) 0%, rgba(7, 8, 12, 0.90) 100%) !important;
+      border: 1px solid rgba(223, 184, 123, 0.18) !important;
+      border-top: 2px solid rgba(223, 184, 123, 0.52) !important;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.62) !important;
+    }
+    .offshoot-card.stage-focused {
+      border-top-color: #DFB87B !important;
+      background: linear-gradient(180deg, rgba(20, 19, 24, 0.90) 0%, rgba(9, 10, 15, 0.94) 100%) !important;
+    }
+
+    /* Transform all Modals from rounded SaaS cards into Museum/Broadsheet Architectural Folios */
+    .about-modal, .dealroom-modal, .dispatch-modal, .arena-modal, .gate-card {
+      border-radius: 4px !important;
+      background:
+        radial-gradient(ellipse at 15% 0%, rgba(223, 184, 123, 0.08) 0%, transparent 55%),
+        linear-gradient(175deg, #0B0C10 0%, #06070A 100%) !important;
+      border: 1px solid rgba(223, 184, 123, 0.40) !important;
+      box-shadow:
+        0 40px 120px rgba(0, 0, 0, 0.96),
+        inset 0 0 0 4px rgba(223, 184, 123, 0.045) !important;
+    }
+
+    /* Editorial overline/underline chapter tabs instead of chunky SaaS pill bars */
+    .dealroom-nav, .arena-nav {
+      border-radius: 0 !important;
+      background: transparent !important;
+      border: none !important;
+      border-top: 1px solid rgba(223, 184, 123, 0.22) !important;
+      border-bottom: 1px solid rgba(223, 184, 123, 0.22) !important;
+      padding: 0 !important;
+      gap: 0 !important;
+    }
+    .dealroom-tab, .arena-tab {
+      border-radius: 0 !important;
+      border: none !important;
+      border-bottom: 2px solid transparent !important;
+      padding: 11px 8px !important;
+      font-family: 'IBM Plex Mono', monospace !important;
+      letter-spacing: 0.11em !important;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+    .dealroom-tab.active, .arena-tab.active {
+      color: #F4EFE6 !important;
+      border-bottom-color: #DFB87B !important;
+      background: rgba(223, 184, 123, 0.06) !important;
+    }
+
+    /* Sharp editorial ledger blocks inside folios instead of bubbly cards */
+    .dealroom-kpi, .pitch-term-card, .boardroom-ops-card, .boardroom-app-card,
+    .path-parallel-card, .pay-card, .legal-clause-box, .dispatch-reader,
+    .dispatch-item-btn, .member-id-card, .pitch-sim-box, .arena-prog-box, .founder-pity-box {
+      border-radius: 2px !important;
+      background: rgba(244, 239, 230, 0.018) !important;
+      border: 1px solid rgba(244, 239, 230, 0.11) !important;
+      border-top: 1px solid rgba(223, 184, 123, 0.34) !important;
+    }
+    .pitch-term-card.featured {
+      background: rgba(223, 184, 123, 0.065) !important;
+      border-color: rgba(223, 184, 123, 0.48) !important;
+      border-top: 2px solid #DFB87B !important;
+    }
+
+    /* Top Dock Manifesto Trigger (Warm Burnished Brass) */
+    .manifesto-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 2px;
+      border: 1px solid rgba(223, 184, 123, 0.58);
+      background: rgba(223, 184, 123, 0.13);
+      color: #F4EFE6;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .manifesto-trigger:hover {
+      background: rgba(223, 184, 123, 0.26);
+      border-color: #DFB87B;
+    }
+
+    /* Manifesto Broadsheet Typography */
+    .manifesto-broadsheet {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 8px 4px 12px;
+    }
+    .manifesto-epigraph {
+      font-family: 'Cormorant Garamond', 'Shippori Mincho', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(17px, 2.2vw, 22px);
+      line-height: 1.5;
+      color: #DFB87B;
+      padding: 12px 0 16px;
+      border-bottom: 1px solid rgba(223, 184, 123, 0.24);
+      margin-bottom: 18px;
+    }
+    .manifesto-pillar-block {
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(244, 239, 230, 0.09);
+    }
+    .manifesto-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.2em;
+      color: #DFB87B;
+    }
+    .manifesto-h3 {
+      font-family: 'Cormorant Garamond', 'Shippori Mincho', Georgia, serif;
+      font-size: clamp(20px, 2.4vw, 25px);
+      font-weight: 600;
+      color: #F4EFE6;
+      margin-top: 3px;
+      line-height: 1.25;
+    }
+    .manifesto-p {
+      font-size: 13.2px;
+      line-height: 1.78;
+      color: rgba(244, 239, 230, 0.88);
+      margin-top: 8px;
+    }
+    .manifesto-signoff {
+      margin-top: 20px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .manifesto-sig {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 26px;
+      color: #DFB87B;
+      letter-spacing: 0.02em;
+    }
+
+    @media (max-width: 680px) {
+      .manifesto-trigger { padding: 3px 6px !important; font-size: 8.5px !important; }
+      html[data-lang="en"] #planeTitle { font-size: clamp(20px, 5.6vw, 24px) !important; }
+    }
   </style>
 </head>
 <body>
@@ -4147,7 +4318,7 @@
   <div class="tech-radar-widget" aria-hidden="true">
     <div class="tech-bus-readout">
       <div id="techBusLine1" class="tech-bus-hex">SYS.BUS // 0x8F4A·C91E</div>
-      <div id="techBusLine2">LATENCY 0.42ms · 60Hz SYNC</div>
+      <div id="techBusLine2">ORANGE COUNTY · GOING DIRECT</div>
     </div>
     <svg class="radar-svg" viewBox="0 0 44 44" fill="none">
       <circle cx="22" cy="22" r="19" stroke="rgba(144,224,239,0.24)" stroke-width="1"/>
@@ -4211,12 +4382,15 @@
             <span id="brandName" class="mono text-[10px] tracking-[0.22em]" style="color: var(--gold);">KAZZ // ARCHITECT-GUARDIAN</span>
             <span id="liveScaleBadge" class="mono text-[10px] px-2 py-0.5 rounded-full" style="background: rgba(244,162,97,0.13); color: var(--ice); border: 1px solid rgba(244,162,97,0.32);">01 · GATE</span>
           </div>
-          <div class="text-[11px] tracking-[0.11em] mt-0.5" style="color: var(--faint);" id="brandSub">構想・実装・検証を束ねる中枢企業体 · 境界は初期の「時間と資本」のみ</div>
+          <div class="text-[11px] tracking-[0.11em] mt-0.5" style="color: var(--faint);" id="brandSub">創業者から人々へ直接届ける運動体 · 技術は黒子となり、人間が主役になる</div>
         </div>
       </div>
 
       <!-- TOP-RIGHT CONTROL DOCK: ABOUT + VOLUME + JP/EN -->
       <div class="interactive control-dock">
+        <button id="manifestoTrigger" type="button" class="manifesto-trigger" aria-label="Read The Founder Manifesto">
+          <span id="manifestoBtnLabel">檄文 / MANIFESTO</span>
+        </button>
         <button id="aboutTrigger" type="button" class="about-trigger mono" aria-label="About Kazz Values Personality Blind Spots">
           <span class="about-dot" aria-hidden="true"></span>
           <span class="about-lbl-long" id="aboutBtnLabel">人物像 / ABOUT</span>
@@ -4260,7 +4434,7 @@
         </div>
 
         <h1 id="planeTitle" class="mincho text-xl sm:text-3xl lg:text-[32px] leading-[1.22] mb-1" style="text-shadow: 0 10px 28px rgba(0,0,0,0.92);">
-          単一製品に賭けるな。あらゆる産業へ派生する「構築中枢」に賭けろ。
+          技術が主役の時代を終わらせる。人間を再び「物語の主役」へ戻す鍛冶場。
         </h1>
 
         <p id="planeLead" class="text-xs sm:text-[13px] leading-[1.6] max-w-4xl" style="color: var(--muted); text-shadow: 0 2px 14px rgba(0,0,0,0.92);">
@@ -4801,13 +4975,63 @@
         </p>
       </div>
 
-      <div class="arena-nav" style="grid-template-columns: repeat(2, minmax(0, 1fr)); border-color: rgba(56, 189, 248, 0.22);" role="tablist">
-        <button type="button" class="arena-tab active" data-disp-tab="posts" id="dispTab0">01 · DISPATCHES &amp; FORUM</button>
-        <button type="button" class="arena-tab" data-disp-tab="membership" id="dispTab1">02 · MEMBER STATUS &amp; PERKS ($4.99/MO)</button>
+      <div class="arena-nav" style="grid-template-columns: repeat(3, minmax(0, 1fr));" role="tablist">
+        <button type="button" class="arena-tab active" data-disp-tab="manifesto" id="dispTabManifesto">I · THE MANIFESTO (檄文)</button>
+        <button type="button" class="arena-tab" data-disp-tab="posts" id="dispTab0">II · FIELD DISPATCHES &amp; FORUM</button>
+        <button type="button" class="arena-tab" data-disp-tab="membership" id="dispTab1">III · CITIZEN COUNCIL ($4.99/MO)</button>
       </div>
 
+      <!-- Dispatch Panel 00: THE FOUNDER MANIFESTO (By the Founder, For the People) -->
+      <section class="arena-panel active" id="dispPanel-manifesto" role="tabpanel">
+        <div class="manifesto-broadsheet">
+          <div class="manifesto-epigraph" id="mfEpigraph">
+            "One person plus the truth is a majority. And as Cicero wrote two thousand years ago: it is a great joy to look up at the stars tonight, and infinitely better to look at them beside friends you trust."
+          </div>
+
+          <div class="manifesto-pillar-block">
+            <div class="manifesto-num" id="mf1Num">ARTICLE I // EVERYTHING FEELS FAKE NOW</div>
+            <h3 class="manifesto-h3" id="mf1Title">We refuse to build another orphan template.</h3>
+            <p class="manifesto-p" id="mf1Body">
+              Look around the internet in 2026. Every launch uses the same borrowed video, the same rented AI prose, the same bought applause, and the same hollow pitch deck pretending to be worth fifty million dollars before serving a single human being. When a company fakes its voice, it tells you nobody actually loves what is inside. Beauty, craft, and radical honesty cannot be faked. They are the scoreboard.
+            </p>
+          </div>
+
+          <div class="manifesto-pillar-block">
+            <div class="manifesto-num" id="mf2Num">ARTICLE II // THE HUMAN IS THE HERO, NEVER THE MACHINE</div>
+            <h3 class="manifesto-h3" id="mf2Title">A bicycle for human capability, quiet in the background.</h3>
+            <p class="manifesto-p" id="mf2Body">
+              Every dystopian story puts the machine in the foreground and tells human beings to get on the tracks or get out of the way. Every future worth living in puts human beings in the center and makes technology ambient, reliable, and invisible. We do not build AI harnesses, hardware telemetry, and clean databases to replace coaches, builders, or parents. We build them to strip away administrative rot and software failure so a leader can look the person across from them in the eye and give them 100% of their presence.
+            </p>
+          </div>
+
+          <div class="manifesto-pillar-block">
+            <div class="manifesto-num" id="mf3Num">ARTICLE III // GOING DIRECT FROM THE ARENA FLOOR</div>
+            <h3 class="manifesto-h3" id="mf3Title">Two years of showing up every single day beats any press release.</h3>
+            <p class="manifesto-p" id="mf3Body">
+              Incumbents have bigger budgets, louder intermediaries, and polished credentials. An insurgent movement wins on intensity and proximity to truth. For over two years, alongside our local and online XP League Orange County staff and coaches, I have shown up every single day to serve real families and young competitors. You cannot fake daily presence. Every tool we are building grows out of real sweat on that floor, not a whiteboard fantasy.
+            </p>
+          </div>
+
+          <div class="manifesto-pillar-block" style="border-bottom: none;">
+            <div class="manifesto-num" id="mf4Num">ARTICLE IV // THE SPACE BETWEEN THE FACTS</div>
+            <h3 class="manifesto-h3" id="mf4Title">Why this is one lifelong work, by the founder, for the people.</h3>
+            <p class="manifesto-p" id="mf4Body">
+              Why connect youth coaching, Maslow's third row of human belonging, deterministic software verification, edge hardware, and a $1,500 personal-debt-clearance ask with every receipt in plain sight? Because you cannot compound something if you keep changing what you stand for. All of it is one lifelong mission: proving that sovereign, disciplined people who tell the truth and care deeply about craft can still build enduring institutions together from scratch. I am not filtering this through gatekeepers. I am coming directly to you.
+            </p>
+          </div>
+
+          <div class="manifesto-signoff">
+            <div>
+              <div class="manifesto-sig">Kazz</div>
+              <div class="mono text-[9.5px] tracking-[0.16em]" style="color: var(--faint);">FOUNDER &amp; DAILY OPERATOR · COSTA MESA / ORANGE COUNTY</div>
+            </div>
+            <button type="button" id="mfReadDispatchesBtn" class="manifesto-trigger">READ FIELD DISPATCHES &amp; FORUM →</button>
+          </div>
+        </div>
+      </section>
+
       <!-- Dispatch Panel 01: Blog Posts + Members-Only Reply Thread -->
-      <section class="arena-panel active" id="dispPanel-posts" role="tabpanel">
+      <section class="arena-panel" id="dispPanel-posts" role="tabpanel">
         <div class="dispatch-layout">
           <div class="dispatch-list" id="dispatchPostList"></div>
           <div class="dispatch-reader">
@@ -8320,61 +8544,60 @@
       // Founding Age / Digital Gold Rush · subtle monumental backdrop & PMV quote reel
       const FOUNDING_QUOTES = [
         {
-          huge: 'FOUNDING AGE',
-          sub: 'DIGITAL GOLD RUSH · STEP ACROSS THE THRESHOLD',
-          eye: 'SOVEREIGN GATE · 01',
-          ja: '歴史が振り返るとき、ここが「本当の建国時代」だったと語る。',
-          en: 'When history looks back, it will call this the true Founding Age.',
-          tag: 'THE THRESHOLD IS OPEN // ENTER THE FORGE'
+          huge: 'GO DIRECT',
+          sub: 'ONE PERSON PLUS THE TRUTH IS A MAJORITY',
+          eye: 'ROSTRA · PLANE 01',
+          ja: '仲介者も虚飾もいらない。真実と熱量を持つ1人は、巨大な既得権を上回る。',
+          en: 'Skip the gatekeepers. One builder telling the whole truth outlasts every hollow empire.',
+          tag: 'BY THE FOUNDER · FOR THE PEOPLE'
         },
         {
-          huge: 'BEYOND TIME',
-          sub: 'EXPAND PERCEPTION · FOLD TEN FUTURES INTO ONE',
-          eye: 'HYPER-DIMENSIONAL · 02',
-          ja: '言葉を超えた視座に一度触れた人間は、二度と平面の檻には戻らない。',
-          en: 'Once perception breaks past the flat wall of habit, you see ten timelines where others see a cage.',
-          tag: '4D TESSERACT // NON-LINEAR EXECUTION'
-        },
-
-        {
-          huge: 'GOLD RUSH',
-          sub: 'INTELLIGENCE · CHARACTER · EXECUTION',
-          eye: 'DIGITAL COLONIZATION · 02',
-          ja: 'かつて工場と巨大資本が必要だった。今は知性と品格があれば、1人が文明を動かせる。',
-          en: 'What once took factories and empires now bows to intelligence, character, and grit.',
-          tag: 'ERA OF FOUNDERS // NO PERMISSION REQUIRED'
+          huge: 'HUMAN HERO',
+          sub: 'TECHNOLOGY IN THE BACKGROUND · HUMAN AGENCY IN FRONT',
+          eye: 'BICYCLE FOR CAPABILITY · 02',
+          ja: '機械にひれ伏す未来はいらない。人間が主役であり続けるために、技術は静かな黒子になる。',
+          en: 'Great tools never make the human feel small. They turn a quiet workshop into an unstoppable force.',
+          tag: 'AMBIENT INFRASTRUCTURE · HUMAN PROTAGONIST'
         },
         {
-          huge: 'ONLY NOW',
-          sub: 'ONE HUMAN · INFINITE LEVERAGE',
-          eye: 'INFLECTION POINT · 03',
-          ja: '普通の人間が革命家・億万長者・指導者になれる唯一の扉が、今まさに開いている。',
-          en: 'If an ordinary human ever had the chance to become a revolutionary, a mogul, or a leader, the only time is now.',
-          tag: 'AI SHIFTED THE ENTIRE LANDSCAPE'
+          huge: 'STAY READY',
+          sub: 'BUILT FOR THE STORM · NOT FOR THE PRESS RELEASE',
+          eye: 'CONVICTION OVER HYPE · 03',
+          ja: '平時だけの見栄えは偽物だ。嵐の夜に人を守り抜く構造だけが本物と呼ばれる。',
+          en: 'Fake things collapse under real weight. Beauty and endurance are the only scoreboards that never lie.',
+          tag: 'UNFAKEABLE CRAFT · REAL-WORLD PROOF'
         },
         {
-          huge: 'NO LIMITS',
-          sub: 'IDEAS INTO INFRASTRUCTURE',
-          eye: 'NEW FRONTIER · 04',
-          ja: '言い訳の時代は終わった。地図を待つ者は消費され、航路を引く者が時代を所有する。',
-          en: 'Those who wait for maps get consumed; those who draw the roads own the century.',
-          tag: 'DIGITAL COLONIZATION // CLAIM YOUR LINE'
+          huge: 'NO ORPHANS',
+          sub: 'EVERYTHING WORTH DOING DESERVES ORIGINAL CARE',
+          eye: 'LIVING DISCIPLINE · 04',
+          ja: '誰も愛していない量産テンプレートを捨てろ。魂を込めた仕事だけが人の心を動かす。',
+          en: 'Templates are where conviction goes to die. Every detail built with care is a stamp of truth.',
+          tag: 'ANTI-TEMPLATE · EARNED SCALE'
         },
         {
-          huge: 'ONE BOND',
-          sub: 'PRECISION FLIPS EMPIRES',
-          eye: 'ASYMMETRIC EDGE · 05',
-          ja: '1つの結合、1行の規律、1度の決断が、結果の桁を根底から変える。',
-          en: 'One bond flips a molecule. One disciplined system flips an entire industry.',
-          tag: 'HIGH LEVERAGE · ZERO EXCUSE'
+          huge: 'WITH FRIENDS',
+          sub: 'CICERO 50 BC · EVEN THE STARS MEAN MORE TOGETHER',
+          eye: 'BELONGING · ROW THREE · 05',
+          ja: '星空は1人で見ても美しい。だが信頼できる仲間と見上げる星空は、人生そのものを変える。',
+          en: 'Algorithms sell isolation. Real belonging is built shoulder to shoulder, showing up every single day.',
+          tag: '2+ YEARS DAILY PRESENCE · XP LEAGUE OC'
         },
         {
-          huge: 'OWN THE SKY',
-          sub: 'BREAK THE LOOP · BUILD THE MONOLITH',
-          eye: 'THE VERDICT · 06',
-          ja: 'デジタル・ゴールドラッシュ。走るほど強くなる高速本線に、今すぐ乗れ。',
-          en: 'The Digital Gold Rush is live. Step off the loop and onto the expressway before the frontier closes.',
-          tag: 'KAZZ // HEROIN.DIGITAL'
+          huge: 'ONE TRUTH',
+          sub: 'YOU CANNOT COMPOUND WHAT YOU KEEP CHANGING',
+          eye: 'COMPOUNDING PRINCIPLE · 06',
+          ja: '信念を日替わりで変える者に複利は宿らない。一つの真実を貫くからこそ時間が味方になる。',
+          en: 'You cannot compound a shifting mask. Plant your feet in one honest mission and let years do the heavy lifting.',
+          tag: 'RADICAL FINANCIAL & TECHNICAL HONESTY'
+        },
+        {
+          huge: 'OUR ROAD',
+          sub: 'THE LAST MISSION YOU WOULD EVER NEED TO BUILD',
+          eye: 'FOUNDING MOVEMENT · 07',
+          ja: '昨日の出口を回り続けるな。仲間と共に、時代を超える本線を今ここから敷け。',
+          en: 'Stop circling yesterday’s exit. Stand with people you trust and lay the road that outlives us.',
+          tag: 'JOIN THE MOVEMENT · GO DIRECT'
         }
       ];
 
@@ -8898,7 +9121,7 @@
         document.getElementById('lblJa').className = lang === 'ja' ? 'lang-active' : 'lang-dim';
         document.getElementById('lblEn').className = lang === 'en' ? 'lang-active' : 'lang-dim';
         document.getElementById('brandSub').textContent = lang === 'ja'
-          ? '構想・実装・検証を束ねる中枢企業体 · 境界は初期の「時間と資本」のみ'
+          ? '創業者から人々へ直接届ける運動体 · 技術は黒子となり、人間が主役になる'
           : 'SOVEREIGN VENTURE ARCHITECTURE · ONLY VARIABLES ARE TIME & CAPITAL';
         document.getElementById('paceSlowLbl').textContent = lang === 'ja' ? '戻/緩' : 'REV';
         document.getElementById('paceFastLbl').textContent = lang === 'ja' ? '加速' : 'FAST';
@@ -8925,6 +9148,18 @@
           vb.textContent = cm.tier === 'mobile'
             ? (lang === 'ja' ? '署名 ✦' : 'VOUCH ✦')
             : (lang === 'ja' ? '署名 / VOUCH ✦' : 'LEAVE VOUCH ✦');
+        }
+        const mfb = document.getElementById('manifestoBtnLabel');
+        if (mfb) {
+          mfb.textContent = cm.tier === 'mobile'
+            ? (lang === 'ja' ? '檄文' : 'MANIFESTO')
+            : (lang === 'ja' ? '檄文 / MANIFESTO' : 'MANIFESTO');
+        }
+        const bSub = document.getElementById('brandSub');
+        if (bSub) {
+          bSub.textContent = lang === 'ja'
+            ? '創業者から人々へ直接届ける運動体 · 技術は黒子となり、人間が主役になる'
+            : 'BY THE FOUNDER, FOR THE PEOPLE · HUMAN PROTAGONIST, AMBIENT TECHNOLOGY';
         }
         const db = document.getElementById('dispatchBtnLabel');
         if (db) {
@@ -10999,7 +11234,7 @@
       let memberPass = loadMemberPass();
 
       function grantMemberPass(handleStr, sourceLabel) {
-        const cleanHandle = (handleStr || memberPass.handle || 'Sovereign Builder').replace(/[<>]/g, '').trim().slice(0, 28) || 'Sovereign Builder';
+        const cleanHandle = (handleStr || memberPass.handle || 'Sovereign Builder').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, 28) || 'Sovereign Builder';
         const cid = memberPass.citizenId || ('#' + String(18 + (parseInt(fnv1aHex(cleanHandle).slice(0, 4), 16) % 880)).padStart(3, '0'));
         memberPass = { active: true, handle: cleanHandle, citizenId: cid, source: sourceLabel || 'PAID_499', since: '2026-12' };
         saveMemberPass(memberPass);
@@ -11177,8 +11412,49 @@
         }
       }
 
+      function syncManifestoCopy(isJa) {
+        const setM = (id, ja, en) => { const el = document.getElementById(id); if (el) el.textContent = isJa ? ja : en; };
+        setM('dispatchModalTitle', '創業者檄文（マニフェスト）と論考・市民評議会', 'The Rostra · Founder Manifesto, Dispatches & Citizen Council');
+        setM('dispatchModalSub',
+          '創業者からあなたへ、仲介者を挟まず直接届ける言葉。檄文と全論考はどなたでも無料で読めます。返信と議論への参加は市民評議会メンバー（月額$4.99、またはFounder System 3/9達成）に開かれています。',
+          'Spoken directly from the founder to you, with zero intermediaries. The Manifesto and all Field Dispatches are free for everyone to read; Citizen Council members ($4.99/mo or unlocked at 3/9 Founder System) hold reply rights and permanent crests.'
+        );
+        setM('dispTabManifesto', 'I · 創業者檄文', 'I · THE MANIFESTO');
+        setM('dispTab0', 'II · 現場論考と討論', 'II · DISPATCHES & FORUM');
+        setM('dispTab1', 'III · 市民評議会 ($4.99)', 'III · CITIZEN COUNCIL ($4.99)');
+        setM('mfEpigraph',
+          '「真実を持つ1人は、それだけで多数派である。そして2000年前にキケロが記した通り、夜空の星を見上げるのは素晴らしい喜びだが、信頼する友と並んで見上げる星は何倍も美しい。」',
+          '“One person plus the truth is a majority. And as Cicero wrote two thousand years ago: it is a great joy to look up at the stars tonight, and infinitely better to look at them beside friends you trust.”'
+        );
+        setM('mf1Num', '第一条 // 偽物とテンプレートが溢れる時代に', 'ARTICLE I // EVERYTHING FEELS FAKE NOW');
+        setM('mf1Title', '私たちは「誰も愛していない量産品」を作らない。', 'We refuse to build another orphan template.');
+        setM('mf1Body',
+          '2026年のインターネットを見渡せば、同じような借物の映像、AIが自動生成した無機質な美辞麗句、買われた拡散数、そして1人の人間も幸せにしていないうちから数十億円の価値を装うスライドばかりが並んでいます。言葉を偽る組織は、中身に愛がないことを自ら告白しています。美意識、手触りのある職人技、そして徹底した正直さだけは偽装できません。それこそが本物を見分ける唯一のスコアボードです。',
+          'Look around the internet in 2026. Every launch uses the same borrowed video, the same rented AI prose, the same bought applause, and the same hollow pitch deck pretending to be worth fifty million dollars before serving a single human being. When a company fakes its voice, it tells you nobody actually loves what is inside. Beauty, craft, and radical honesty cannot be faked. They are the scoreboard.'
+        );
+        setM('mf2Num', '第二条 // 主役は常に「人間」であり、技術ではない', 'ARTICLE II // THE HUMAN IS THE HERO, NEVER THE MACHINE');
+        setM('mf2Title', '人間の可能性を拡張する「知性の自転車」を、静かな黒子として。', 'A bicycle for human capability, quiet in the background.');
+        setM('mf2Body',
+          'ディストピアの物語はいつも「機械」を主役に据え、人間に「乗り遅れるな、さもなくば轢かれるぞ」と脅しをかけます。しかし私たちが本当に生きたい未来では、主役はいつだって人間であり、優れた技術は電気や空気のように静かに背後へ溶け込みます。私たちがAI検証基盤やエッジ機器やデータベースを築くのは、指導者や親や作り手を置き換えるためではありません。雑務とシステム障害を取り除き、目の前の人間に100%の熱量で向き合える時間を取り戻すためです。',
+          'Every dystopian story puts the machine in the foreground and tells human beings to get on the tracks or get out of the way. Every future worth living in puts human beings in the center and makes technology ambient, reliable, and invisible. We do not build AI harnesses, hardware telemetry, and clean databases to replace coaches, builders, or parents. We build them to strip away administrative rot and software failure so a leader can look the person across from them in the eye and give them 100% of their presence.'
+        );
+        setM('mf3Num', '第三条 // 現場の床から、直接あなたへ（GO DIRECT）', 'ARTICLE III // GOING DIRECT FROM THE ARENA FLOOR');
+        setM('mf3Title', '2年以上、毎日現場に立ち続けた事実だけが言葉に重みを与える。', 'Two years of showing up every single day beats any press release.');
+        setM('mf3Body',
+          '巨大な既存企業は資金も人員も広報網も持っています。小さな挑戦者がそれを覆す唯一の武器は、圧倒的な熱量と現場の真実です。私はXP League Orange Countyの現地・オンラインのスタッフとコーチ陣と共に、2年以上にわたり毎日欠かさず現場に立ち、家族や若い選手たちと向き合い続けてきました。毎日の継続だけは誰にも偽装できません。私たちが作るすべての仕組みは、机上の空論ではなくこの現場の汗から生まれています。',
+          'Incumbents have bigger budgets, louder intermediaries, and polished credentials. An insurgent movement wins on intensity and proximity to truth. For over two years, alongside our local and online XP League Orange County staff and coaches, I have shown up every single day to serve real families and young competitors. You cannot fake daily presence. Every tool we are building grows out of real sweat on that floor, not a whiteboard fantasy.'
+        );
+        setM('mf4Num', '第四条 // 点と点を結ぶ「一つの生涯事業」', 'ARTICLE IV // THE SPACE BETWEEN THE FACTS');
+        setM('mf4Title', '創業者から、人々へ。生涯をかけて積み上げる最後の城。', 'Why this is one lifelong work, by the founder, for the people.');
+        setM('mf4Body',
+          'なぜ日々の育成現場、マズロー第3階層の「居場所と結束」、決定論的AIハーネス、エッジ基板、そして領収書まで100%公開する初期$1,500の負債整理ラウンドが一つに繋がっているのか。それは、立ち位置を日替わりで変える者に「複利」は決して宿らないからです。誠実に働き、真実を語り、仲間に報いる人間がゼロから永続する機構を築けることを証明する。仲介者は使いません。私自身の言葉と責任で、直接あなたをこの旅へ招きます。',
+          'Why connect youth coaching, Maslow’s third row of human belonging, deterministic software verification, edge hardware, and a $1,500 personal-debt-clearance ask with every receipt in plain sight? Because you cannot compound something if you keep changing what you stand for. All of it is one lifelong mission: proving that sovereign, disciplined people who tell the truth and care deeply about craft can still build enduring institutions together from scratch. I am not filtering this through gatekeepers. I am coming directly to you.'
+        );
+      }
+
       function renderDispatchView() {
         const isJa = (lang === 'ja');
+        syncManifestoCopy(isJa);
         const listWrap = document.getElementById('dispatchPostList');
         if (listWrap) {
           listWrap.innerHTML = DISPATCH_POSTS.map((p, idx) =>
@@ -11225,7 +11501,7 @@
 
       function switchDispatchTab(tabId) {
         document.querySelectorAll('[data-disp-tab]').forEach(b => b.classList.toggle('active', b.dataset.dispTab === tabId));
-        ['posts', 'membership'].forEach(k => {
+        ['manifesto', 'posts', 'membership'].forEach(k => {
           const p = document.getElementById('dispPanel-' + k);
           if (p) p.classList.toggle('active', k === tabId);
         });
@@ -11242,7 +11518,11 @@
         dispatchOpen = false;
         if (dispatchBackdrop) dispatchBackdrop.classList.remove('open');
       }
+      const manifestoTrigger = document.getElementById('manifestoTrigger');
+      if (manifestoTrigger) manifestoTrigger.addEventListener('click', () => openDispatch('manifesto'));
       if (dispatchTrigger) dispatchTrigger.addEventListener('click', () => openDispatch('posts'));
+      const mfReadDispatchesBtn = document.getElementById('mfReadDispatchesBtn');
+      if (mfReadDispatchesBtn) mfReadDispatchesBtn.addEventListener('click', () => switchDispatchTab('posts'));
       if (dispatchCloseBtn) dispatchCloseBtn.addEventListener('click', closeDispatch);
       if (dispatchBackdrop) dispatchBackdrop.addEventListener('click', e => { if (e.target === dispatchBackdrop) closeDispatch(); });
       window.addEventListener('keydown', e => { if (e.key === 'Escape' && dispatchOpen) closeDispatch(); });
@@ -11258,7 +11538,7 @@
             return;
           }
           const inp = document.getElementById('forumReplyInput');
-          const txt = (inp ? inp.value : '').replace(/[ --]/g, '').trim().slice(0, 500);
+          const txt = (inp ? inp.value : '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, 500);
           if (txt.length < 4) return;
           const post = DISPATCH_POSTS[activeDispatchIdx] || DISPATCH_POSTS[0];
           const mapObj = loadForumRepliesMap();
@@ -11288,7 +11568,7 @@
           }
           const hInp = document.getElementById('memberHandleInput');
           const cInp = document.getElementById('memberCodeInput');
-          const code = (cInp ? cInp.value : '').replace(/[^A-Za-z0-9_-]/g, '').toUpperCase();
+          const code = (cInp ? cInp.value : '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').toUpperCase();
           if (!(code.startsWith('MEMBER-') || code.startsWith('SUB_') || code.startsWith('INV-'))) {
             if (mToast) mToast.textContent = 'Enter a valid MEMBER-XXXX or Stripe sub_... subscription receipt ID.';
             return;
@@ -11818,7 +12098,7 @@
           redeemAttemptTimestamps.push(now);
 
           const inp = document.getElementById('ticketCodeInput');
-          const rawCode = (inp ? inp.value : '').replace(/[^A-Za-z0-9_-]/g, '').toUpperCase().slice(0, 48);
+          const rawCode = (inp ? inp.value : '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').toUpperCase().slice(0, 48);
           if (rawCode.length < 10) {
             if (toast) toast.textContent = 'Enter a valid payment transaction receipt or AMOE code (e.g. EMERALD-8F4AC91E or PLATINUM-8F4AC91E).';
             return;
@@ -11935,7 +12215,7 @@
           if (e && e.isTrusted === false) return;
           const inp = document.getElementById('bountyInput');
           const fb = document.getElementById('bountyFeedback');
-          const ans = (inp ? inp.value : '').replace(/[ --]/g, '').trim().slice(0, 800);
+          const ans = (inp ? inp.value : '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, 800);
           if (ans.length < 12) {
             if (fb) fb.textContent = 'Add a concrete approach (at least 12 characters) before sending.';
             return;
