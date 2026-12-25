@@ -13835,6 +13835,253 @@
       skyBridgeGrp.add(sbDeck); skyBridgeGrp.add(sbGlass); skyBridgeGrp.add(sbTruss);
       w5.add(skyBridgeGrp);
 
+      // =====================================================================
+      // 4B. V25.0 LOS ANGELES & ORANGE COUNTY HQ LANDMARK RENDITION
+      //     (DTLA Skyline · Wilshire Grand · U.S. Bank Tower · Crypto.com Arena ·
+      //      Irvine Spectrum Giant Wheel · Honda Center · Pacific Coast & Pier ·
+      //      San Gabriel & Santa Ana Mountains · California Fan Palms)
+      // =====================================================================
+      const laOcGroup = new THREE.Group();
+      w5.add(laOcGroup);
+
+      // Subtle Southern California Twilight Rim Lighting (Golden Pacific Sunset + Cool Marine Layer)
+      const laSunsetLight = new THREE.DirectionalLight(0xffb878, 1.35);
+      laSunsetLight.position.set(-28, 14, -10);
+      laOcGroup.add(laSunsetLight);
+      const laMarineLight = new THREE.HemisphereLight(0x4ea8de, 0x1b2234, 0.72);
+      laOcGroup.add(laMarineLight);
+
+      // 1) Pacific Ocean Coastline & Sandy Beach (West / South Edge)
+      const pacificMat = new THREE.MeshPhysicalMaterial({
+        color: 0x061b33, emissive: 0x031124, roughness: 0.14, metalness: 0.45,
+        clearcoat: 1.0, clearcoatRoughness: 0.08, envMap: pbrStudioEnv, envMapIntensity: 1.6
+      });
+      const pacificPlane = new THREE.Mesh(new THREE.PlaneGeometry(34, 76), pacificMat);
+      pacificPlane.rotation.x = -Math.PI / 2;
+      pacificPlane.position.set(-29.5, 0.02, -18.0);
+      laOcGroup.add(pacificPlane);
+
+      const beachMat = new THREE.MeshStandardMaterial({ color: 0x3b3328, roughness: 0.92, metalness: 0.02 });
+      const beachStrip = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.025, 76), beachMat);
+      beachStrip.position.set(-12.8, 0.012, -18.0);
+      laOcGroup.add(beachStrip);
+
+      // Subtle surf foam line along shoreline
+      const surfLine = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.45, 76),
+        new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.24, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      surfLine.rotation.x = -Math.PI / 2;
+      surfLine.position.set(-14.2, 0.032, -18.0);
+      laOcGroup.add(surfLine);
+
+      // Santa Monica / Huntington Beach Style Wooden Pier extending into the Pacific
+      const pierDeck = new THREE.Mesh(
+        new THREE.BoxGeometry(7.2, 0.08, 0.92),
+        new THREE.MeshStandardMaterial({ color: 0x4b382a, roughness: 0.85 })
+      );
+      pierDeck.position.set(-17.4, 0.24, -15.5);
+      laOcGroup.add(pierDeck);
+      const pierPilingMat = new THREE.MeshStandardMaterial({ color: 0x2e231c, roughness: 0.92 });
+      for (let px = -14.2; px >= -20.6; px -= 1.05) {
+        [-0.36, 0.36].forEach(pz => {
+          const pil = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.055, 0.26, 6), pierPilingMat);
+          pil.position.set(px, 0.11, -15.5 + pz);
+          laOcGroup.add(pil);
+          if (Math.abs(px % 2.1) < 0.6) {
+            const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffd280 }));
+            lamp.position.set(px, 0.36, -15.5 + pz);
+            laOcGroup.add(lamp);
+          }
+        });
+      }
+      // Pier end pavilion glow
+      const pierPav = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.42, 0.46, 0.34, 12),
+        new THREE.MeshPhysicalMaterial({ color: 0x1e293b, emissive: 0x38bdf8, emissiveIntensity: 0.35, clearcoat: 0.9 })
+      );
+      pierPav.position.set(-20.4, 0.44, -15.5);
+      laOcGroup.add(pierPav);
+
+      // 2) San Gabriel Mountains, Hollywood Hills & Santa Ana (Saddleback) Horizon Backdrop
+      const mtnMat = new THREE.MeshStandardMaterial({
+        color: 0x101726, emissive: 0x0b1220, roughness: 0.95, metalness: 0.08, flatShading: true
+      });
+      const ridgeSpecs = [
+        [-22, -33, 9.5, 5.2, 6.0], [-14, -34, 10.5, 6.8, 6.5], [-6, -34.5, 11.0, 7.6, 7.0],
+        [3, -35, 12.0, 6.4, 7.2], [12, -34.5, 11.5, 5.8, 6.8], [21, -33.5, 12.5, 7.4, 7.5],
+        [29, -32.5, 10.0, 6.2, 6.5]
+      ];
+      ridgeSpecs.forEach(([mx, mz, mw, mh, md], idx) => {
+        const peak = new THREE.Mesh(new THREE.ConeGeometry(mw * 0.65, mh, 7), mtnMat);
+        peak.scale.set(1.35, 1.0, md / Math.max(1, mw * 0.65));
+        peak.position.set(mx, mh * 0.44, mz);
+        peak.rotation.y = idx * 0.7;
+        laOcGroup.add(peak);
+      });
+
+      // 3) DTLA SIGNATURE SKYLINE (Northwest / Left-Center, sited safely clear of the I-110/I-5 freeway!)
+      const dtlaGlassBlue = new THREE.MeshPhysicalMaterial({
+        color: 0x1d3557, emissive: 0x0b1e36, roughness: 0.14, metalness: 0.85,
+        clearcoat: 1.0, envMap: pbrStudioEnv, envMapIntensity: 1.65
+      });
+      const dtlaGoldMat = new THREE.MeshPhysicalMaterial({
+        color: 0x2c3648, emissive: 0x452c10, emissiveIntensity: 0.35, roughness: 0.16, metalness: 0.82,
+        clearcoat: 0.95, envMap: pbrStudioEnv, envMapIntensity: 1.5
+      });
+      const dtlaWhiteRim = new THREE.MeshBasicMaterial({ color: 0xfff8e7 });
+      const dtlaCyanLed = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+
+      // 3A) WILSHIRE GRAND CENTER (Tallest building west of Chicago: curved sail crown + LED spire)
+      const wgGrp = new THREE.Group();
+      wgGrp.position.set(-11.2, 0.03, -24.2);
+      const wgShaft = new THREE.Mesh(new THREE.BoxGeometry(2.15, 11.4, 1.55), dtlaGlassBlue);
+      wgShaft.position.y = 5.7;
+      wgGrp.add(wgShaft);
+      // Curved diagonal sail crown
+      const wgSail = new THREE.Mesh(new THREE.BoxGeometry(2.05, 2.2, 1.45), dtlaGoldMat);
+      wgSail.position.set(0, 11.8, 0);
+      wgSail.rotation.z = -0.18;
+      wgGrp.add(wgSail);
+      // Iconic glowing LED accent strip along top sail edge
+      const wgLed = new THREE.Mesh(new THREE.BoxGeometry(2.12, 0.12, 0.14), dtlaCyanLed);
+      wgLed.position.set(0.05, 12.82, 0.72);
+      wgLed.rotation.z = -0.18;
+      wgGrp.add(wgLed);
+      // Illuminated tall spire (1,100 ft landmark profile)
+      const wgSpire = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.09, 3.2, 8), dtlaWhiteRim);
+      wgSpire.position.set(0.68, 13.8, 0);
+      wgGrp.add(wgSpire);
+      laOcGroup.add(wgGrp);
+
+      // 3B) U.S. BANK TOWER (Iconic stepped cylindrical crown + glowing white/gold halo)
+      const usbGrp = new THREE.Group();
+      usbGrp.position.set(-8.1, 0.03, -24.8);
+      const usbBase = new THREE.Mesh(new THREE.BoxGeometry(2.0, 7.6, 2.0), dtlaGoldMat);
+      usbBase.position.y = 3.8;
+      usbGrp.add(usbBase);
+      const usbMid = new THREE.Mesh(new THREE.CylinderGeometry(0.88, 1.05, 2.8, 16), dtlaGlassBlue);
+      usbMid.position.y = 8.9;
+      usbGrp.add(usbMid);
+      const usbCrown = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.78, 1.6, 16), dtlaGlassBlue);
+      usbCrown.position.y = 11.0;
+      usbGrp.add(usbCrown);
+      const usbHalo = new THREE.Mesh(new THREE.TorusGeometry(0.58, 0.055, 8, 28), dtlaWhiteRim);
+      usbHalo.rotation.x = Math.PI / 2;
+      usbHalo.position.y = 11.82;
+      usbGrp.add(usbHalo);
+      laOcGroup.add(usbGrp);
+
+      // 3C) AON CENTER (Sleek dark obsidian-bronze rectangular monolith)
+      const aonMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(1.72, 10.2, 1.48),
+        new THREE.MeshPhysicalMaterial({ color: 0x0f172a, roughness: 0.14, metalness: 0.9, clearcoat: 1.0, envMap: pbrStudioEnv, envMapIntensity: 1.4 })
+      );
+      aonMesh.position.set(-5.2, 5.13, -25.4);
+      laOcGroup.add(aonMesh);
+      const aonRim = new THREE.Mesh(new THREE.BoxGeometry(1.76, 0.09, 1.52), new THREE.MeshBasicMaterial({ color: 0xf8c471 }));
+      aonRim.position.set(-5.2, 10.24, -25.4);
+      laOcGroup.add(aonRim);
+
+      // 3D) Crypto.com Arena / L.A. Live entertainment dome
+      const cryptoArena = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.55, 1.72, 0.92, 24),
+        new THREE.MeshPhysicalMaterial({ color: 0x1e293b, emissive: 0x1d4ed8, emissiveIntensity: 0.36, roughness: 0.2, metalness: 0.75, clearcoat: 1.0 })
+      );
+      cryptoArena.position.set(-10.4, 0.49, -18.8);
+      laOcGroup.add(cryptoArena);
+      const cryptoRing = new THREE.Mesh(new THREE.TorusGeometry(1.58, 0.04, 8, 36), new THREE.MeshBasicMaterial({ color: 0x5efce8 }));
+      cryptoRing.rotation.x = Math.PI / 2;
+      cryptoRing.position.set(-10.4, 0.95, -18.8);
+      laOcGroup.add(cryptoRing);
+
+      // 4) ORANGE COUNTY ICONIC LANDMARKS (Southeast / Right-Center, Costa Mesa · Anaheim · Irvine)
+      // 4A) Honda Center / Angel Stadium-style illuminated dome flanking Anaheim I-5
+      const ocArena = new THREE.Mesh(
+        new THREE.SphereGeometry(1.38, 22, 14, 0, Math.PI * 2, 0, Math.PI * 0.52),
+        new THREE.MeshPhysicalMaterial({ color: 0x94a3b8, emissive: 0x334155, roughness: 0.28, metalness: 0.72, clearcoat: 0.9 })
+      );
+      ocArena.position.set(14.8, 0.04, -12.6);
+      laOcGroup.add(ocArena);
+      const ocArenaGlow = new THREE.Mesh(new THREE.TorusGeometry(1.42, 0.04, 8, 32), new THREE.MeshBasicMaterial({ color: 0xfbbf24 }));
+      ocArenaGlow.rotation.x = Math.PI / 2;
+      ocArenaGlow.position.set(14.8, 0.09, -12.6);
+      laOcGroup.add(ocArenaGlow);
+
+      // 4B) Segerstrom Center / South Coast Plaza (Costa Mesa) warm amber architectural pavilion
+      const scHall = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.05, 1.32, 1.25, 18),
+        new THREE.MeshPhysicalMaterial({ color: 0x7c2d12, emissive: 0xd97706, emissiveIntensity: 0.42, roughness: 0.24, metalness: 0.35, clearcoat: 1.0 })
+      );
+      scHall.position.set(11.6, 0.65, -9.2);
+      laOcGroup.add(scHall);
+
+      // 4C) Irvine Spectrum Center Giant Wheel (glowing cyan/gold landmark wheel!)
+      const wheelGrp = new THREE.Group();
+      wheelGrp.position.set(17.6, 2.05, -16.8);
+      wheelGrp.rotation.y = -0.35;
+      const wheelRim = new THREE.Mesh(new THREE.TorusGeometry(1.55, 0.075, 10, 36), new THREE.MeshBasicMaterial({ color: 0x5efce8 }));
+      const wheelInner = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.035, 8, 28), new THREE.MeshBasicMaterial({ color: 0xfbbf24 }));
+      wheelGrp.add(wheelRim); wheelGrp.add(wheelInner);
+      for (let sp = 0; sp < 12; sp++) {
+        const spoke = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 3.05, 5), new THREE.MeshBasicMaterial({ color: 0xbae6fd }));
+        spoke.rotation.z = (sp / 12) * Math.PI;
+        wheelGrp.add(spoke);
+      }
+      // A-frame support legs grounded to y = 0
+      [-0.65, 0.65].forEach(lx => {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.075, 2.35, 6), new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.7 }));
+        leg.position.set(lx * 0.65, -1.05, 0);
+        leg.rotation.z = lx > 0 ? 0.26 : -0.26;
+        wheelGrp.add(leg);
+      });
+      laOcGroup.add(wheelGrp);
+
+      // 5) California Mexican Fan Palms lining the coastal/OC boulevard
+      const palmTrunkMat = new THREE.MeshStandardMaterial({ color: 0x5c4033, roughness: 0.9 });
+      const palmFrondMat = new THREE.MeshStandardMaterial({ color: 0x1e5c3a, roughness: 0.75, side: THREE.DoubleSide });
+      [[-11.8, -10.5], [-9.2, -12.6], [-5.4, -10.2], [-1.0, -12.7], [3.2, -10.1], [7.2, -12.6], [10.4, -10.2], [13.2, -12.4]].forEach(([px, pz], idx) => {
+        const pH = 0.85 + (idx % 3) * 0.16;
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.042, pH, 6), palmTrunkMat);
+        trunk.position.set(px, pH * 0.5 + 0.02, pz);
+        trunk.rotation.z = (idx % 2 === 0 ? 1 : -1) * 0.08;
+        laOcGroup.add(trunk);
+        for (let fr = 0; fr < 6; fr++) {
+          const ang = (fr / 6) * Math.PI * 2;
+          const frond = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.34, 4), palmFrondMat);
+          frond.position.set(px + Math.cos(ang) * 0.14, pH + 0.04, pz + Math.sin(ang) * 0.14);
+          frond.rotation.z = Math.cos(ang) * 1.15;
+          frond.rotation.x = Math.sin(ang) * 1.15;
+          laOcGroup.add(frond);
+        }
+      });
+
+      // 6) Crisp Floating District Marker Sprites (LA -> OC Geography)
+      function makeDistrictLabel(text, accentHex, x, y, z) {
+        const cv = document.createElement('canvas');
+        cv.width = 256; cv.height = 56;
+        const ctx = cv.getContext('2d');
+        ctx.fillStyle = 'rgba(4, 9, 20, 0.78)';
+        ctx.fillRect(4, 4, 248, 48);
+        ctx.strokeStyle = accentHex;
+        ctx.lineWidth = 2.2;
+        ctx.strokeRect(5, 5, 246, 46);
+        ctx.fillStyle = accentHex;
+        ctx.font = 'bold 16px monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, 128, 28);
+        const tex = new THREE.CanvasTexture(cv);
+        const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 0.90, depthWrite: false }));
+        sp.position.set(x, y, z);
+        sp.scale.set(4.2, 0.92, 1);
+        laOcGroup.add(sp);
+      }
+      makeDistrictLabel('DTLA · I-110 / I-5', '#38bdf8', -8.2, 13.8, -24.5);
+      makeDistrictLabel('COSTA MESA · OC CORE', '#f8c471', 11.6, 2.8, -9.2);
+      makeDistrictLabel('IRVINE · I-405 SPECTRUM', '#5efce8', 17.6, 4.9, -16.8);
+      makeDistrictLabel('PACIFIC COAST · PCH', '#7dd3fc', -18.2, 1.8, -15.5);
+
       // 5. STRUCTURALLY ENGINEERED ELEVATED EXPRESSWAY VIADUCT, HAMMERHEAD CONCRETE PIERS, BARRIERS & OFF-RAMP
       function buildRibbonViaduct(curve, segs, roadWidth, deckMat, barrierHex, pierStep) {
         const grp = new THREE.Group();
@@ -16774,7 +17021,7 @@
             } else if (activePlaneIdx === 6) {
               if (progress < 0.34) nextScaleTxt = 'SHOT 01 // STREET CANYON · 1:1 HUMAN & BOULEVARD SCALE';
               else if (progress < 0.68) nextScaleTxt = 'SHOT 02 // VIADUCT DRONE · 4-LANE EXPRESSWAY & 90D OFF-RAMP';
-              else nextScaleTxt = 'SHOT 03 // AERIAL METROPOLIS · B2B · B2C · NON-PROFIT ENGINE';
+              else nextScaleTxt = 'SHOT 03 // LA -> ORANGE COUNTY CORRIDOR · I-5 / I-405 / PCH';
             }
             setTextIfChanged(scaleHud, nextScaleTxt);
           }
