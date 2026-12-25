@@ -110,7 +110,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/main.css?v=35" />
+  <link rel="stylesheet" href="css/main.css?v=36" />
 </head>
 <body>
   <div id="planeCanvas" aria-label="Six Independent Sovereign 3D Worlds"></div>
@@ -342,10 +342,10 @@
         <div id="voyageUnlockWidget" class="voyage-unlock-widget" role="button" tabindex="0" aria-live="polite" title="4x Evolving Musical Voyages (click to cycle/audition Loop 1/4 to 4/4)">
           <div class="voyage-unlock-top">
             <span id="voyageUnlockLbl">♫ 4周進化スコア · LOOP 1 / 4</span>
-            <span id="voyageUnlockCount">00 / 28</span>
+            <span id="voyageUnlockCount">00 / 07</span>
           </div>
           <div class="voyage-unlock-track"><div id="voyageUnlockFill" class="voyage-unlock-fill"></div></div>
-          <div class="voyage-unlock-ticks" aria-hidden="true"><span class="voyage-tick" id="uTick0"></span><span class="voyage-tick" id="uTick1"></span><span class="voyage-tick" id="uTick2"></span><span class="voyage-tick" id="uTick3"></span><span class="voyage-tick" id="uTick4"></span><span class="voyage-tick" id="uTick5"></span><span class="voyage-tick" id="uTick6"></span><span class="voyage-tick" id="uTick7"></span><span class="voyage-tick" id="uTick8"></span><span class="voyage-tick" id="uTick9"></span><span class="voyage-tick" id="uTick10"></span><span class="voyage-tick" id="uTick11"></span><span class="voyage-tick" id="uTick12"></span><span class="voyage-tick" id="uTick13"></span></div>
+          <div class="voyage-unlock-ticks" aria-hidden="true"><span class="voyage-tick" id="uTick0"></span><span class="voyage-tick" id="uTick1"></span><span class="voyage-tick" id="uTick2"></span><span class="voyage-tick" id="uTick3"></span><span class="voyage-tick" id="uTick4"></span><span class="voyage-tick" id="uTick5"></span><span class="voyage-tick" id="uTick6"></span></div>
         </div>
         <button id="arenaTriggerBtn" type="button" class="arena-btn" title="Try Free Card Flip, Check 0/9 Founder Guarantee & Beat Kazz"><span class="emerald-gem-dot" aria-hidden="true"></span><span id="arenaTriggerLbl">FLIP · 0/9 FOUNDER</span></button>
         <button id="vouchTriggerBtn" type="button" class="vouch-btn" title="Leave a Signed Vouch as a guest to earn 1x Free Emerald Ticket! Create an account only if you win to claim.">署名+1枚TICKET / VOUCH (+1 TICKET) ✦</button>
@@ -2032,7 +2032,7 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=35"></script>
+  <script type="module" src="js/main.js?v=36"></script>
 
   <!-- V27.0 Minimal Look-Dev Glassmorphism Drawer & Capture Controls -->
   <button type="button" id="lookdevToggleBtn" title="Toggle Look-Dev Studio Controls (Shortcut: G)">LOOK-DEV [G]</button>
@@ -2070,6 +2070,18 @@
   </aside>
 
 
+    <!-- V36.0 Embedded Plane 01 Dimensional Gate Cipher Controls (Visible ONLY on Plane 01 after CRT menu) -->
+  <div id="portalCipherDock" class="portal-cipher-dock hidden-portal-dock" aria-live="polite">
+    <div class="pcd-head mono">
+      <span id="pcdTitle">GATE BARRIER // ALIGN 3 RINGS TO 12 O'CLOCK</span>
+      <span id="pcdStatus" class="pcd-status">SEALED</span>
+    </div>
+    <div class="pcd-btns mono">
+      <button type="button" class="pcd-ring-btn" data-ring="0" id="pcdRingBtn0"><span>OUTER · GOLD</span><span id="pcdRingState0">↻ 90°</span></button>
+      <button type="button" class="pcd-ring-btn" data-ring="1" id="pcdRingBtn1"><span>MIDDLE · CYAN</span><span id="pcdRingState1">↻ 90°</span></button>
+      <button type="button" class="pcd-ring-btn" data-ring="2" id="pcdRingBtn2"><span>INNER · VIOLET</span><span id="pcdRingState2">↻ 90°</span></button>
+    </div>
+  </div>
   <canvas id="arenaFxCanvas" aria-hidden="true"></canvas>
 
 </body>

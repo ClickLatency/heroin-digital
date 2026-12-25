@@ -2114,52 +2114,168 @@ export function startAppCore() {
 
       const w0LeftWing = new THREE.Group(), w0RightWing = new THREE.Group();
       function buildTesseractGateWing(wing, dir) {
-        const pts = [], cols = [];
-        for (let s = 0; s < 64; s++) {
-          const x = dir * (0.06 + s * 0.12), h = 6.4 - s * 0.035;
-          pts.push(x, -h + 0.8, (s % 5) * 0.1, x, h + 0.8, (s % 5) * 0.1);
-          const fade = Math.max(0.15, 1 - s / 66);
-          cols.push(0.98 * fade, 0.70 * fade, 0.40 * fade, 0.56 * fade, 0.88 * fade, 0.96 * fade);
-          if (s % 4 === 0) {
-            const yT = -3.4 + (s / 64) * 8.4;
-            pts.push(dir * 0.06, yT, 0.02, dir * 6.8, yT, 0.02);
-            cols.push(0.96, 0.66, 0.36, 0.08, 0.18, 0.28);
-          }
-        }
-        const g = new THREE.BufferGeometry();
-        g.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
-        g.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
-        wing.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({
-          vertexColors: true, transparent: true, opacity: 0.74, blending: THREE.AdditiveBlending, depthWrite: false
-        })));
-
-        const halfGeo = new THREE.PlaneGeometry(1.75, 3.5);
+        // V36.0: Removed legacy geometric wall of vertical lines. Keep only the parting K-Shield half-doors.
+        const halfGeo = new THREE.PlaneGeometry(1.68, 3.36);
         const uv = halfGeo.attributes.uv;
         for (let i = 0; i < uv.count; i++) uv.setX(i, dir < 0 ? uv.getX(i) * 0.5 : 0.5 + uv.getX(i) * 0.5);
-        const m = new THREE.Mesh(halfGeo, new THREE.MeshBasicMaterial({ map: kCrestTex, transparent: true, depthWrite: false }));
-        m.position.set(dir * 0.88, 2.15, 0.15);
+        const m = new THREE.Mesh(halfGeo, new THREE.MeshBasicMaterial({ map: kCrestTex, transparent: true, opacity: 0.92, depthWrite: false }));
+        m.position.set(dir * 0.84, 2.15, 0.28);
         wing.add(m);
       }
       buildTesseractGateWing(w0LeftWing, -1);
       buildTesseractGateWing(w0RightWing, 1);
       w0.add(w0LeftWing); w0.add(w0RightWing);
 
-      // Monumental Threshold Portal Archway Rings for Plane 01 (GATE)
+      // V36.0 DIMENSIONAL CROSSOVER BARRIER PORTAL + EMBEDDED 3D CIPHER RINGS
       const gateArchGroup = new THREE.Group();
-      gateArchGroup.position.set(0, 2.15, -0.4);
-      [2.6, 3.35, 4.2].forEach((rad, rIdx) => {
-        const ringGeo = new THREE.RingGeometry(rad, rad + 0.035, 72);
-        const ringMat = new THREE.MeshBasicMaterial({
-          color: rIdx === 1 ? 0x90e0ef : 0xf8c471,
-          transparent: true,
-          opacity: 0.36 - rIdx * 0.07,
-          side: THREE.DoubleSide,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false
-        });
-        gateArchGroup.add(new THREE.Mesh(ringGeo, ringMat));
-      });
+      gateArchGroup.position.set(0, 2.15, -0.25);
       w0.add(gateArchGroup);
+
+      // 1) Sculpted Obsidian-Titanium Monolith Portal Frame
+      const monolithMat = new THREE.MeshPhysicalMaterial({
+        color: 0x0b101d,
+        emissive: 0x091626,
+        metalness: 0.92,
+        roughness: 0.18,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.12
+      });
+      const portalFrame = new THREE.Mesh(new THREE.TorusGeometry(3.55, 0.15, 28, 96), monolithMat);
+      gateArchGroup.add(portalFrame);
+      const portalRimGlow = new THREE.Mesh(
+        new THREE.TorusGeometry(3.40, 0.032, 16, 96),
+        new THREE.MeshBasicMaterial({ color: 0x5efce8, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      gateArchGroup.add(portalRimGlow);
+
+      // 2) GLSL Digital-Realm Crossover Event-Horizon Membrane
+      const portalMembraneUniforms = {
+        uTime: { value: 0 },
+        uOpen: { value: 0 }
+      };
+      const portalMembraneMat = new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending,
+        uniforms: portalMembraneUniforms,
+        vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+        fragmentShader: `
+          varying vec2 vUv;
+          uniform float uTime;
+          uniform float uOpen;
+          float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+          float noise(vec2 p){
+            vec2 i = floor(p), f = fract(p);
+            f = f*f*(3.0-2.0*f);
+            return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y);
+          }
+          float fbm(vec2 p){
+            float v = 0.0, a = 0.5;
+            for(int i=0;i<5;i++){ v += a*noise(p); p *= 2.02; a *= 0.5; }
+            return v;
+          }
+          void main(){
+            vec2 uv = (vUv - 0.5) * 2.0;
+            float r = length(uv);
+            if(r > 1.0) discard;
+            float ang = atan(uv.y, uv.x);
+            float swirl = fbm(vec2(r * 4.2 - uTime * 0.45, ang * 2.5 + uTime * 0.22));
+            float ripple = sin(r * 24.0 - uTime * 2.8 + swirl * 5.0) * 0.5 + 0.5;
+            float dataScan = smoothstep(0.68, 0.96, fract(uv.y * 18.0 - uTime * 0.9 + swirl * 0.4));
+            float edge = smoothstep(0.55, 0.98, r);
+            float coreVoid = smoothstep(0.08 + uOpen * 0.65, 0.48 + uOpen * 0.45, r);
+            vec3 cyan = vec3(0.37, 0.99, 0.91);
+            vec3 gold = vec3(0.97, 0.77, 0.44);
+            vec3 violet = vec3(0.58, 0.42, 0.98);
+            vec3 col = mix(violet, cyan, swirl);
+            col = mix(col, gold, edge * 0.72 + dataScan * 0.25);
+            float alpha = (0.22 + edge * 0.52 + ripple * 0.16 + dataScan * 0.12) * coreVoid * (1.0 - smoothstep(0.95, 1.0, r));
+            gl_FragColor = vec4(col, alpha * (0.82 + uOpen * 0.35));
+          }
+        `
+      });
+      const portalMembrane = new THREE.Mesh(new THREE.CircleGeometry(3.48, 72), portalMembraneMat);
+      portalMembrane.position.z = -0.06;
+      gateArchGroup.add(portalMembrane);
+
+      // 3) 12-O'Clock Laser Alignment Seam embedded into top crown of the Gate Arch
+      const portalLaserMat = new THREE.MeshBasicMaterial({
+        color: 0x5efce8, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false
+      });
+      const portalLaserSeam = new THREE.Mesh(new THREE.PlaneGeometry(0.055, 1.95), portalLaserMat);
+      portalLaserSeam.position.set(0, 2.55, 0.18);
+      gateArchGroup.add(portalLaserSeam);
+
+      // 4) 3 Physically Embedded Concentric 3D Cipher Rings INSIDE the Gate Portal
+      const portalCipherSpec = [
+        { rad: 2.98, tube: 0.065, col: 0xf8c471, em: 0x5c3409 }, // Outer Gold
+        { rad: 2.42, tube: 0.060, col: 0x38bdf8, em: 0x0b3a55 }, // Middle Cyan
+        { rad: 1.88, tube: 0.055, col: 0xa78bfa, em: 0x2e1065 }  // Inner Violet
+      ];
+      const portalCipherRingGroups = [];
+      const portalCipherHitMeshes = [];
+      const portalCipherCurZ = [0, 0, 0];
+
+      portalCipherSpec.forEach((sp, rIdx) => {
+        const rg = new THREE.Group();
+        rg.position.z = 0.08 + rIdx * 0.03;
+        const rMat = new THREE.MeshPhysicalMaterial({
+          color: sp.col,
+          emissive: sp.em,
+          emissiveIntensity: 0.85,
+          metalness: 0.88,
+          roughness: 0.22,
+          clearcoat: 1.0
+        });
+        const rTorus = new THREE.Mesh(new THREE.TorusGeometry(sp.rad, sp.tube, 20, 72), rMat);
+        rTorus.userData.cipherRingIdx = rIdx;
+        rg.add(rTorus);
+        portalCipherHitMeshes.push(rTorus);
+
+        // Glowing 3D Crystal Alignment Beacon mounted at 12 o'clock (y = +rad)
+        const beaconMat = new THREE.MeshStandardMaterial({
+          color: sp.col, emissive: sp.col, emissiveIntensity: 1.8, metalness: 0.2, roughness: 0.1
+        });
+        const beacon = new THREE.Mesh(new THREE.OctahedronGeometry(0.16, 0), beaconMat);
+        beacon.position.set(0, sp.rad, 0.08);
+        beacon.userData.cipherRingIdx = rIdx;
+        rg.add(beacon);
+        portalCipherHitMeshes.push(beacon);
+
+        // 4 subtle machined compass ticks
+        for (let k = 1; k < 4; k++) {
+          const ka = k * Math.PI * 0.5;
+          const tk = new THREE.Mesh(
+            new THREE.BoxGeometry(0.04, 0.14, 0.05),
+            new THREE.MeshBasicMaterial({ color: sp.col, transparent: true, opacity: 0.55 })
+          );
+          tk.position.set(Math.sin(ka) * sp.rad, Math.cos(ka) * sp.rad, 0.03);
+          tk.rotation.z = -ka;
+          rg.add(tk);
+        }
+        rg.userData.beaconMat = beaconMat;
+        rg.userData.ringMat = rMat;
+        gateArchGroup.add(rg);
+        portalCipherRingGroups.push(rg);
+      });
+
+      // 5) Dimensional Threshold Particles crossing into the digital realm
+      const pCrossN = 220;
+      const pCrossPos = new Float32Array(pCrossN * 3);
+      for (let i = 0; i < pCrossN; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const r = 1.6 + Math.random() * 2.2;
+        pCrossPos[i * 3 + 0] = Math.cos(a) * r;
+        pCrossPos[i * 3 + 1] = Math.sin(a) * r;
+        pCrossPos[i * 3 + 2] = (Math.random() - 0.5) * 4.2;
+      }
+      const pCrossGeo = new THREE.BufferGeometry();
+      pCrossGeo.setAttribute('position', new THREE.BufferAttribute(pCrossPos, 3));
+      const portalDriftPts = new THREE.Points(pCrossGeo, new THREE.PointsMaterial({
+        color: 0x5efce8, size: 0.065, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending, depthWrite: false
+      }));
+      gateArchGroup.add(portalDriftPts);
 
       // V27.0 Pure-Math Procedural GLSL SDF Raymarching Singularity (Plane 01 Gate)
       // Morphing obsidian liquid metal + internal bioluminescent gold/cyan veins
@@ -2424,7 +2540,7 @@ export function startAppCore() {
         rib.position.set(0, 2.2, z);
         gateCorridor.add(rib);
       }
-      const gateFloor = new THREE.GridHelper(32, 28, 0xf4a261, 0x162436);
+      const gateFloor = new THREE.Mesh(new THREE.CircleGeometry(14, 48), new THREE.MeshPhysicalMaterial({ color: 0x040710, metalness: 0.9, roughness: 0.16, clearcoat: 1.0, transparent: true, opacity: 0.65 })); gateFloor.rotation.x = -Math.PI / 2;
       gateFloor.position.set(0, -1.85, -4.0);
       gateFloor.material.transparent = true;
       gateFloor.material.opacity = 0.24;
@@ -7946,6 +8062,36 @@ export function startAppCore() {
           const hideLock = (typeof gatePuzzleUnlocked !== 'undefined' && gatePuzzleUnlocked) || activePlaneIdx !== 0;
           _p1Lock.classList.toggle('hidden-lock', hideLock);
         }
+        // V36.0 Animate Dimensional Portal Membrane & Embedded 3D Cipher Rings
+        if (typeof portalMembraneUniforms !== 'undefined') {
+          portalMembraneUniforms.uTime.value = t;
+          const targetOpen = (typeof gatePuzzleUnlocked !== 'undefined' && gatePuzzleUnlocked) ? 1.0 : 0.0;
+          portalMembraneUniforms.uOpen.value += (targetOpen - portalMembraneUniforms.uOpen.value) * Math.min(1, dt * 3.5);
+        }
+        if (typeof portalCipherRingGroups !== 'undefined' && typeof gateRingSteps !== 'undefined') {
+          for (let ri = 0; ri < 3; ri++) {
+            const rg = portalCipherRingGroups[ri];
+            if (!rg) continue;
+            const targetAng = -((gateRingSteps[ri] || 0) * Math.PI * 0.5);
+            portalCipherCurZ[ri] += (targetAng - portalCipherCurZ[ri]) * Math.min(1, dt * 10);
+            rg.rotation.z = portalCipherCurZ[ri];
+            const aligned = ((gateRingSteps[ri] || 0) % 4) === 0;
+            if (rg.userData.beaconMat) {
+              rg.userData.beaconMat.emissive.setHex(aligned ? 0x5efce8 : portalCipherSpec[ri].col);
+              rg.userData.beaconMat.emissiveIntensity = aligned ? 2.6 : 1.5;
+            }
+          }
+          if (typeof portalDriftPts !== 'undefined') {
+            portalDriftPts.rotation.z = t * 0.14;
+          }
+        }
+        const _pcd = document.getElementById('portalCipherDock');
+        const _arrGate = document.getElementById('arrivalGate');
+        const _crtOpen = _arrGate && !_arrGate.classList.contains('hidden');
+        if (_pcd) {
+          const hidePcd = _crtOpen || activePlaneIdx !== 0 || (typeof gatePuzzleUnlocked !== 'undefined' && gatePuzzleUnlocked);
+          _pcd.classList.toggle('hidden-portal-dock', hidePcd);
+        }
         if (activePlaneIdx === 0 && typeof gatePuzzleUnlocked !== 'undefined' && !gatePuzzleUnlocked && planeElapsed > 12.0) {
           planeElapsed = 12.0; // Hold cleanly at the Gate threshold until visitor solves the 3-ring cipher
         }
@@ -10331,8 +10477,8 @@ export function startAppCore() {
         });
       });
       // V26.0 3-Ring Sovereign Gate Unlock Puzzle (Guaranteed solvable in 3-5 clicks!)
-      let gatePuzzleUnlocked = true;
-      let gateRingSteps = [0, 0, 0]; // 0 = 12 o'clock aligned! Ring 1 also nudges Ring 2 by +1 for a quick fun twist.
+      let gatePuzzleUnlocked = false;
+      let gateRingSteps = [1, 2, 3]; // 0 = 12 o'clock aligned! Ring 1 also nudges Ring 2 by +1 for a quick fun twist.
       const gatePuzzleBox = document.getElementById('plane01GateLock');
       const gatePuzzleTitle = document.getElementById('gatePuzzleTitle');
       const gatePuzzleStatus = document.getElementById('gatePuzzleStatus');
@@ -10382,6 +10528,22 @@ export function startAppCore() {
             : (isJa ? 'ゲート解除パズル // 3つの光を12時に揃えよ' : 'GATE CIPHER // ALIGN ALL 3 BEACONS TO 12 O\'CLOCK');
         }
         if (typeof syncPlaneRailLocks === 'function') syncPlaneRailLocks(allAligned);
+        const pcdTitle = document.getElementById('pcdTitle');
+        const pcdStatus = document.getElementById('pcdStatus');
+        if (pcdTitle) pcdTitle.textContent = allAligned
+          ? (isJa ? 'ゲート解放完了 // デジタル領域へ接続 ✦' : 'BARRIER OPEN // CROSSING INTO REALM ✦')
+          : (isJa ? 'ゲート境界 // 3つのリングを12時に揃えて開く' : 'GATE BARRIER // ALIGN 3 EMBEDDED RINGS TO 12 O\'CLOCK');
+        if (pcdStatus) {
+          pcdStatus.textContent = allAligned ? (isJa ? '解放済 ✦' : 'OPEN ✦') : (isJa ? '施錠中' : 'SEALED');
+          pcdStatus.style.color = allAligned ? '#5EFCE8' : '#FB7185';
+        }
+        for (let pr = 0; pr < 3; pr++) {
+          const al = (gateRingSteps[pr] % 4) === 0;
+          const pb = document.getElementById('pcdRingBtn' + pr);
+          const ps = document.getElementById('pcdRingState' + pr);
+          if (pb) pb.classList.toggle('aligned', al);
+          if (ps) ps.textContent = al ? (isJa ? '✓ 揃った' : '✓ LOCKED') : '↻ 90°';
+        }
                 if (gatePuzzleStatus) {
           gatePuzzleStatus.textContent = allAligned ? (isJa ? '解除済 ✦' : 'UNLOCKED ✦') : (isJa ? '施錠中' : 'LOCKED');
           gatePuzzleStatus.style.color = allAligned ? '#5EFCE8' : '#FB7185';
@@ -10615,9 +10777,9 @@ export function startAppCore() {
       }
 
       function resetGatePuzzle() {
-        gatePuzzleUnlocked = true;
-        gateRingSteps = [0, 0, 0];
-        if (typeof syncPlaneRailLocks === 'function') syncPlaneRailLocks(true);
+        gatePuzzleUnlocked = false;
+        gateRingSteps = [1, 2, 3];
+        renderGatePuzzle();
       }
 
       document.querySelectorAll('#plane01GateLock .gate-ring-btn').forEach(btn => {
@@ -12287,13 +12449,13 @@ export function startAppCore() {
         const railsWrap = document.getElementById('arenaPayRailsWrap');
         const qTitle = document.getElementById('questLockTitle');
         const cntEl = document.getElementById('voyageUnlockCount');
-        const curCnt = cntEl ? cntEl.textContent : '00 / 14';
+        const curCnt = cntEl ? cntEl.textContent : '00 / 07';
         if (lockBanner) lockBanner.classList.toggle('active', !unlocked);
         if (railsWrap) railsWrap.classList.toggle('locked-dim', !unlocked);
         if (qTitle && !unlocked) {
           qTitle.textContent = lang === 'ja'
             ? `🔒 実チケット購入・チップ・直接出資は全7領域×2周で解放（現在 ${curCnt}）`
-            : `🔒 REAL TICKETS, TIPS & INVESTING UNLOCK AT 14 / 14 PLANES (CURRENT: ${curCnt})`;
+            : `🔒 REAL TICKETS, TIPS & INVESTING UNLOCK AT 7 / 7 PLANES (CURRENT: ${curCnt})`;
         }
       }
 
@@ -12977,21 +13139,17 @@ copyEmailBtn.addEventListener('click', () => {
       function syncVoyageUnlockHUD() {
         let completedUnits = 0;
         let wholeDone = 0;
-        for (let p = 0; p < 4; p++) {
-          for (let i = 0; i < 7; i++) {
-            completedUnits += Math.min(1, voyageDwellPasses[p][i] / MIN_PLANE_DWELL_MS);
-            if (voyagePassMasks[p] & (1 << i)) wholeDone++;
-          }
-        }
-        // Highlight the 14 visual micro-ticks: first 7 represent Loops 1-2, next 7 represent Loops 3-4!
+        const combinedMask = (voyagePassMasks[0] | voyagePassMasks[1] | voyagePassMasks[2] | voyagePassMasks[3]);
         for (let i = 0; i < 7; i++) {
+          const maxDwell = Math.max(voyageDwellPasses[0][i], voyageDwellPasses[1][i], voyageDwellPasses[2][i], voyageDwellPasses[3][i]);
+          completedUnits += Math.min(1, maxDwell / MIN_PLANE_DWELL_MS);
+          const done = (combinedMask & (1 << i)) !== 0;
+          if (done) wholeDone++;
           const t1 = document.getElementById('uTick' + i);
-          const t2 = document.getElementById('uTick' + (7 + i));
-          if (t1) t1.classList.toggle('p1-done', ((voyagePassMasks[0] | voyagePassMasks[1]) & (1 << i)) !== 0);
-          if (t2) t2.classList.toggle('p2-done', ((voyagePassMasks[2] | voyagePassMasks[3]) & (1 << i)) !== 0);
+          if (t1) t1.classList.toggle('p1-done', done);
         }
 
-        const pct = Math.min(100, (completedUnits / 28) * 100);
+        const pct = Math.min(100, (completedUnits / 7) * 100);
         const fillEl = document.getElementById('voyageUnlockFill');
         const lblEl = document.getElementById('voyageUnlockLbl');
         const cntEl = document.getElementById('voyageUnlockCount');
@@ -13007,7 +13165,7 @@ copyEmailBtn.addEventListener('click', () => {
         const stageTitlesEn = ['JAZZ NOCTURNE', 'SYNTH & VOX CHOPS', 'STRINGS & BRASS', 'APEX MPC CHOP'];
         const stageTitlesJa = ['ジャズ夜想', 'シンセ＋声チョップ', '弦楽＋金管ジャズ', 'CHOP交響極致'];
         const stIdx = Math.max(1, Math.min(4, voyageLoopStage));
-        const wantUnlocked = (stIdx >= 4 || wholeDone >= 28);
+        const wantUnlocked = (wholeDone >= 7);
         if (widEl && widEl.classList.contains('unlocked-badge') !== wantUnlocked) {
           widEl.classList.toggle('unlocked-badge', wantUnlocked);
         }
@@ -13016,7 +13174,7 @@ copyEmailBtn.addEventListener('click', () => {
             ? `♫ LOOP ${stIdx}/4 · ${stageTitlesJa[stIdx - 1]}`
             : `♫ LOOP ${stIdx}/4 · ${stageTitlesEn[stIdx - 1]}`);
         }
-        if (cntEl) setTextIfChanged(cntEl, String(wholeDone).padStart(2, '0') + ' / 28');
+        if (cntEl) setTextIfChanged(cntEl, String(wholeDone).padStart(2, '0') + ' / 07');
       }
 
       function accrueVerifiedPlaneDwell(pIdx, wallDtMs) {
@@ -13563,8 +13721,8 @@ copyEmailBtn.addEventListener('click', () => {
             : 'Orchestral and tech-house encore layers are now live. Leave a Guest Vouch below right now to claim your 1× Free Official Ticket (create an account if you win to claim!), or ride Pass 2.';
           if (vouchPassPill) {
             vouchPassPill.textContent = lang === 'ja'
-              ? `航海カウント ${voyagePasses} / 2 完了`
-              : `VOYAGE PROGRESS: ${voyagePasses} / 2 PASSES`;
+              ? `全7次元踏破 (${Math.min(1, voyagePasses)} / 1 周完了)`
+              : `VOYAGE PROGRESS: ${Math.min(1, voyagePasses)} / 1 FULL PASS (7/7 PLANES)`;
           }
           if (vouchAudioPill) {
             vouchAudioPill.textContent = encoreAudioActive
@@ -14825,6 +14983,45 @@ Seal: ${computeVouchSeal(role + '|' + name + '|' + body)}`);
       }
       animate();
     
+
+      // V36.0 Embedded Portal Cipher Dock + Direct 3D Raycaster Click on Gate Rings
+      document.querySelectorAll('#portalCipherDock .pcd-ring-btn').forEach(btn => {
+        btn.addEventListener('click', () => rotateGateRing(Number(btn.getAttribute('data-ring'))));
+      });
+      const _gateRaycaster = new THREE.Raycaster();
+      const _gatePtr = new THREE.Vector2();
+      if (renderer && renderer.domElement) {
+        renderer.domElement.addEventListener('pointerdown', ev => {
+          const arrEl = document.getElementById('arrivalGate');
+          if (arrEl && !arrEl.classList.contains('hidden')) return;
+          if (activePlaneIdx !== 0 || gatePuzzleUnlocked) return;
+          if (typeof portalCipherHitMeshes === 'undefined' || !portalCipherHitMeshes.length) return;
+          const rc = renderer.domElement.getBoundingClientRect();
+          _gatePtr.x = ((ev.clientX - rc.left) / rc.width) * 2 - 1;
+          _gatePtr.y = -((ev.clientY - rc.top) / rc.height) * 2 + 1;
+          _gateRaycaster.setFromCamera(_gatePtr, camera);
+          const hits = _gateRaycaster.intersectObjects(portalCipherHitMeshes, false);
+          if (hits.length > 0 && typeof hits[0].object.userData.cipherRingIdx === 'number') {
+            rotateGateRing(hits[0].object.userData.cipherRingIdx);
+          }
+        });
+      }
+
+      // V36.0 Size/Scaling-Aware Platform Viewport Sync (Desktop / Tablet / Mobile)
+      function syncPlatformViewportScale() {
+        const vw = window.innerWidth || 390;
+        const vh = window.innerHeight || 844;
+        const tier = vw <= 680 ? 'mobile' : (vw <= 1180 ? 'tablet' : 'desktop');
+        const orient = vw >= vh ? 'landscape' : 'portrait';
+        const scale = Math.max(0.78, Math.min(1.12, Math.min(vw / 1280, vh / 800)));
+        document.documentElement.setAttribute('data-device', tier);
+        document.documentElement.setAttribute('data-orient', orient);
+        document.documentElement.style.setProperty('--ui-scale', scale.toFixed(3));
+        if (typeof applyLanguageChrome === 'function') applyLanguageChrome();
+      }
+      syncPlatformViewportScale();
+      window.addEventListener('resize', syncPlatformViewportScale, { passive: true });
+      window.addEventListener('orientationchange', syncPlatformViewportScale, { passive: true });
 
       // V35.0 Bulletproof Bottom-Right Footer Click Safety Net
       const _footerActions = document.querySelector('.footer-actions');

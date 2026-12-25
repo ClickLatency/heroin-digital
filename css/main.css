@@ -7234,3 +7234,174 @@ body:has(#arrivalGate:not(.hidden)) #lookDevDrawer {
   margin-top: 8px !important;
   padding-top: 4px !important;
 }
+
+
+/* === V36.0 EMBEDDED PLANE 01 PORTAL CIPHER DOCK === */
+.portal-cipher-dock {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(195px, 27vh, 255px);
+  transform: translateX(-50%);
+  z-index: 32;
+  pointer-events: auto;
+  background: rgba(5, 10, 22, 0.78);
+  border: 1px solid rgba(94, 252, 232, 0.36);
+  border-radius: 14px;
+  padding: 9px 12px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65), 0 0 24px rgba(94, 252, 232, 0.14);
+  width: min(92vw, 490px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.portal-cipher-dock.hidden-portal-dock {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateX(-50%) translateY(12px) scale(0.96);
+}
+.pcd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  color: #F8C471;
+  margin-bottom: 7px;
+}
+.pcd-status { font-weight: 700; color: #FB7185; }
+.pcd-btns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.pcd-ring-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(248, 196, 113, 0.32);
+  background: rgba(12, 20, 38, 0.9);
+  color: #E2E8F0;
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+.pcd-ring-btn:hover { border-color: #5EFCE8; background: rgba(18, 36, 58, 0.96); transform: translateY(-1px); }
+.pcd-ring-btn.aligned {
+  border-color: #5EFCE8;
+  background: rgba(16, 68, 66, 0.68);
+  color: #A7F3D0;
+}
+
+/* === V36.0 DEDICATED SIZE/SCALING-AWARE PLATFORM VIEWS === */
+
+/* 1) MOBILE PLATFORM VIEW (<= 680px) */
+html[data-device="mobile"] .plane-rail,
+html[data-device="mobile"] .holo-dock,
+html[data-device="mobile"] .pace-rail,
+html[data-device="mobile"] .values-ticker-wrap,
+html[data-device="mobile"] .scroll-cue,
+html[data-device="mobile"] .voyage-unlock-widget,
+html[data-device="mobile"] #lookdevToggleBtn {
+  display: none !important;
+}
+html[data-device="mobile"] .hud-shell {
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+}
+html[data-device="mobile"] .hud-shell > header {
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 6px !important;
+}
+html[data-device="mobile"] .hud-shell > header .control-dock {
+  max-width: 100% !important;
+  width: 100% !important;
+  overflow-x: auto !important;
+  justify-content: flex-start !important;
+  padding: 4px 8px !important;
+  gap: 6px !important;
+}
+html[data-device="mobile"] .story-stage {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 10px 12px !important;
+  max-height: 31dvh !important;
+  overflow-y: auto !important;
+}
+html[data-device="mobile"] .story-stage h1,
+html[data-device="mobile"] #planeTitle {
+  font-size: clamp(16px, 5vw, 22px) !important;
+  line-height: 1.2 !important;
+}
+html[data-device="mobile"] #planeLead {
+  font-size: 11.5px !important;
+  line-height: 1.42 !important;
+}
+html[data-device="mobile"] .hud-shell > footer {
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 6px !important;
+  padding: 0 !important;
+}
+html[data-device="mobile"] .footer-actions {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  width: 100% !important;
+}
+html[data-device="mobile"] .footer-actions > button {
+  min-height: 38px !important;
+  font-size: 9px !important;
+  padding: 6px 6px !important;
+}
+html[data-device="mobile"] .portal-cipher-dock {
+  bottom: calc(35dvh + 58px) !important;
+  width: 94vw !important;
+  padding: 7px 9px !important;
+}
+html[data-device="mobile"] .pcd-ring-btn {
+  flex-direction: column !important;
+  font-size: 8.5px !important;
+  padding: 6px 4px !important;
+}
+
+/* 2) TABLET PLATFORM VIEW (681px - 1180px) */
+html[data-device="tablet"] .holo-dock {
+  display: none !important;
+}
+html[data-device="tablet"] .plane-rail {
+  left: 10px !important;
+  gap: 6px !important;
+}
+html[data-device="tablet"] .plane-rail .plane-meta {
+  display: none !important;
+}
+html[data-device="tablet"] .story-stage {
+  width: min(82vw, 740px) !important;
+  max-width: 740px !important;
+  margin-left: 56px !important;
+  padding: 13px 16px !important;
+}
+html[data-device="tablet"] #planeTitle {
+  font-size: clamp(20px, 3.1vw, 30px) !important;
+  line-height: 1.16 !important;
+}
+html[data-device="tablet"] #planeLead {
+  font-size: clamp(12px, 1.55vw, 14px) !important;
+}
+html[data-device="tablet"] .hud-shell > footer {
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+html[data-device="tablet"] .footer-actions {
+  flex-wrap: wrap !important;
+  justify-content: flex-end !important;
+  gap: 6px !important;
+}
+html[data-device="tablet"] .portal-cipher-dock {
+  bottom: clamp(205px, 28vh, 260px) !important;
+  width: min(80vw, 480px) !important;
+}

@@ -73,7 +73,7 @@ export const PLANES = [
             offshoots: [
               {
                 seed: 'PROJECT 01 // AI SOFTWARE FACTORY & CROSS-AGENT HARNESS',
-                product: 'Orchestrates isolated multi-agent workers via Cockpit and 26-pass SCCH graph sync, converting every defect into permanent regression speed under human sign-off.',
+                product: 'Runs isolated multi-agent workers through Cockpit and 26-pass SCCH checks, turning every caught bug into a permanent regression test before human merge.',
                 gate: 'Targets $2.41T/yr US poor-software loss (CISQ) | Full architecture snapshot inside',
                 snapId: 'ai-factory'
               },
@@ -533,7 +533,7 @@ export const PLANE_EXAMPLES = {
             'Direct commercial proof of our local-first verification architecture'
           ],
           captionJa: '机上のスライドではなく、現場の意思決定をミリ秒単位で支える稼働中の空間ツール。',
-          captionEn: 'Live local spatial tooling turning raw replay binaries into actionable route decisions.'
+          captionEn: 'Runs locally on Mac. Turns raw 64 MiB replay binaries into 3D route and combat breakdowns in seconds.'
         },
         '0-2': {
           tag: 'PLANE 01 // SILICON TO SOFTWARE VERTICAL',
@@ -552,7 +552,7 @@ export const PLANE_EXAMPLES = {
             'Hardware capital unlocks strictly after software customer pull is proven'
           ],
           captionJa: 'ソフトのスピードと物理ハードの参入障壁を一つの事業体で両立する。',
-          captionEn: 'Combines software spin-up speed with the deep moat of physical hardware.'
+          captionEn: 'Software pays the bills first ($39 Mac app, $25 unit margin); custom PCBs ship only after customer demand is proven.'
         },
         '1-0': {
           tag: 'PLANE 02 // 4D HYPERCUBE & PARALLEL TIMELINES',
