@@ -61,6 +61,19 @@ export const ABOUT_DOSSIER = {
             { num: 'ALTITUDE+', enT: 'ALTITUDE SPEED+ · VOICE AGENTS · AI RED-TEAMING', jaT: 'Altitude Speed+・音声AI・AIレッドチーミング', enD: 'Built Altitude Speed+—our model-agnostic take on OpenAI\'s viral Skydive workflow that works across any LLM/AI/Agent on flat-rate subscriptions instead of metered APIs—alongside custom-trained voice agents, offline LLM stress-testing, white/red-hat pen testing, cryptographic attack research, and AI counter-defense.', jaD: 'OpenAI発のSkydive着想を任意のLLM/エージェントへ拡張しAPI従量課金ではなくサブスク枠で動かす自社製「Altitude Speed+」、独自訓練した音声エージェント、オフラインLLM限界検証、ホワイト/レッドハット侵入試験・暗号攻撃とAI防御戦略まで一貫実装。' },
             { num: 'FULL-STACK', enT: 'VERTICAL AI, 3D TELEMETRY & INFRASTRUCTURE', jaT: '垂直統合AI・3D解析・低レイヤ実装', enD: 'Vertically integrated engineering across multi-agent software factories (Cockpit/SCCH), remote tournament automation, frame-accurate 3D replay parsers, CV-to-hardware endpoints, and kernel security research—shipping production systems without third-party agency drag.', jaD: 'マルチエージェント開発工場(Cockpit/SCCH)、遠隔大会自動化、3Dリプレイ解析、CVハード端末、境界セキュリティ研究まで外部依存なく一貫実装。' }
           ]
+        },
+        repos: {
+          leadJa: '公開オープン開発と非公開ペネトレーションテスト／オフラインLLM研究を明確に分離した2アカウントGitHub体制、およびPlane 07 Pre-Viz Studioの即時起動ハブ。',
+          leadEn: 'Dual-GitHub separation between public open-book engineering and password-gated red-team/security R&D, plus direct access to the Plane 07 Pre-Viz Studio.',
+          calloutJa: '公開アカウント（ClickLatency）で透明性を担保し、攻撃・防御研究アカウントはAES-256-GCM暗号化ゲートで保護。XPLOCポータルはClickLatency配下の非公開リポジトリとして隔離運用。',
+          calloutEn: 'Public releases stay open-book on ClickLatency (with the XPLOC Website/Portal kept private on that same safe account), while offensive/defensive pen-testing R&D lives behind an AES-256-GCM password-gated vault.',
+          showLogos: false,
+          showReposHub: true,
+          items: [
+            { num: 'SAFE · PUBLIC', enT: 'GITHUB // CLICKLATENCY (OPEN-BOOK + PRIVATE XPLOC)', jaT: 'GITHUB // CLICKLATENCY（公開開発＋非公開XPLOC）', enD: 'Public open-book repositories, heroin.digital, Plane 07 Pre-Viz Studio, and shareable tooling. The XPLOC Website/Portal is hosted on this safe account as a private repository (not publicly visible).', jaD: '公開オープン開発、heroin.digital、Plane 07 Pre-Viz Studio、公開ツール群を格納。XPLOCウェブサイト／ポータルもこの安全アカウント配下の非公開リポジトリとして保護運用。' },
+            { num: 'RESTRICTED', enT: 'GITHUB // RED-TEAM & PEN-TESTING VAULT (PASSWORD-GATED)', jaT: 'GITHUB // 侵入試験・暗号研究アカウント（パスワード保護）', enD: 'Dedicated second GitHub account for white-hat/red-hat pen testing, offline LLM stress-testing, cryptographic attacks, and AI counter-defense. The handle and URL are AES-256-GCM encrypted in source and require a passphrase to unlock below.', jaD: 'ホワイト／レッドハット侵入試験、オフラインLLM限界検証、暗号攻撃・AI防御研究専用の別GitHubアカウント。ソース内はAES-256-GCMで暗号化されており、下のゲートにパスワードを入力した時のみ復号表示。' },
+            { num: 'PRE-VIZ STUDIO', enT: 'PLANE 07 // 3D TILES + .GLB/.SPLAT + OMNI / PROJECT GENIE', jaT: 'PLANE 07 // 3Dタイル＋.GLB/.SPLAT＋Omni/Project Genie出力', enD: 'Runs immediately with Procedural World + Keyless 3D Satellite Earth across 6 destinations, upgrades to Google Photorealistic 3D Tiles with a key, accepts drag-and-drop .glb/.gltf/.splat/.ply scans, and exports Start/End PNGs + Omni/Project Genie prompts & JSON manifests.', jaD: 'プロシージャル地形＋APIキー不要の3D衛星地球を6都市で即時起動。Google Photorealistic 3D Tiles対応、.glb/.gltf/.splat/.plyドロップ読込、Omni／Project Genie向けPNG・プロンプト・JSON出力を内蔵。' }
+          ]
         }
       };
 

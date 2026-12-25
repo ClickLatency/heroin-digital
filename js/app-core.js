@@ -20,6 +20,7 @@ import {
   DISPATCH_POSTS,
   DEFAULT_SEED_VOUCHES
 } from './data/investor-data.js';
+import { REDTEAM_GITHUB_VAULT } from './data/redteam-vault.js';
 import {
   MODERN_CHORDS,
   MELODIC_VOL_LADDER,
@@ -10892,7 +10893,110 @@ export function startAppCore() {
         ).join('');
         const mount = document.getElementById('aboutWorkedWithMount');
         if (mount) {
-          mount.innerHTML = d.showLogos ? window.PARTNER_LOGOS_TEMPLATE_HTML || '' : '';
+          if (d.showLogos) {
+            mount.innerHTML = window.PARTNER_LOGOS_TEMPLATE_HTML || '';
+          } else if (d.showReposHub) {
+            const isJa = (lang === 'ja');
+            const vaultReady = !!(REDTEAM_GITHUB_VAULT && REDTEAM_GITHUB_VAULT.sealed && REDTEAM_GITHUB_VAULT.ctB64);
+            mount.innerHTML = `
+              <div style="margin-top:12px; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px;">
+                <div style="padding:12px; border-radius:10px; border:1px solid rgba(52,211,153,0.35); background:rgba(6,28,24,0.68);">
+                  <div class="mono text-[9.5px] tracking-[0.14em]" style="color:#6EE7B7;">SAFE GITHUB // PUBLIC + PRIVATE XPLOC</div>
+                  <div class="text-[12px] mt-1" style="color:#F8FAFC; font-weight:600;">github.com/ClickLatency</div>
+                  <div class="text-[11px] mt-1 leading-[1.45]" style="color:#CBD5E1;">
+                    ${isJa ? '公開オープン開発＆ツール群。XPLOCポータルはこの安全アカウント配下の非公開リポジトリとして隔離運用。' : 'Open-book public builds & tooling. XPLOC Website/Portal stays private on this same safe account.'}
+                  </div>
+                  <a href="https://github.com/ClickLatency" target="_blank" rel="noopener noreferrer" class="arena-btn" style="display:inline-flex; margin-top:10px; text-decoration:none;">
+                    ${isJa ? 'CLICKLATENCY GITHUBを開く ↗' : 'OPEN CLICKLATENCY GITHUB ↗'}
+                  </a>
+                </div>
+                <div style="padding:12px; border-radius:10px; border:1px solid rgba(248,113,113,0.4); background:rgba(36,10,16,0.72);">
+                  <div class="mono text-[9.5px] tracking-[0.14em]" style="color:#FCA5A5;">RESTRICTED GITHUB // PEN-TEST &amp; RED-TEAM VAULT</div>
+                  <div class="text-[11px] mt-1 leading-[1.45]" style="color:#E2E8F0;">
+                    ${vaultReady
+                      ? (isJa ? 'AES-256-GCMで暗号化保護中。パスワードを入力して復号アクセス。' : 'Encrypted with AES-256-GCM. Enter passphrase to decrypt and reveal the private security GitHub.')
+                      : (isJa ? '暗号化ゲート待機中。ローカルで seal_redteam_vault.mjs を実行して別GitHub URLとパスワードを封印してください。' : 'Vault ready to seal. Run seal_redteam_vault.mjs locally to encrypt your second GitHub URL with a passphrase.')}
+                  </div>
+                  <div style="display:flex; gap:6px; margin-top:8px;">
+                    <input type="password" id="redteamVaultPass" autocomplete="off" placeholder="${isJa ? 'パスワードを入力...' : 'Enter vault passphrase...'}" style="flex:1; min-width:0; padding:7px 9px; border-radius:7px; border:1px solid rgba(255,255,255,0.2); background:rgba(0,0,0,0.45); color:#F8FAFC; font-family:'JetBrains Mono',monospace; font-size:11px;" />
+                    <button type="button" id="redteamVaultUnlockBtn" class="arena-btn" style="border-color:rgba(248,113,113,0.55); color:#FECACA;">${isJa ? '復号' : 'UNLOCK'}</button>
+                  </div>
+                  <div id="redteamVaultOut" class="mono text-[10.5px] mt-2" style="color:#FCA5A5;"></div>
+                </div>
+                <div style="padding:12px; border-radius:10px; border:1px solid rgba(56,189,248,0.4); background:rgba(8,22,36,0.72);">
+                  <div class="mono text-[9.5px] tracking-[0.14em]" style="color:#7DD3FC;">PLANE 07 // PRE-VIZ STUDIO</div>
+                  <div class="text-[11px] mt-1 leading-[1.45]" style="color:#CBD5E1;">
+                    ${isJa ? 'Google 3D Tiles・キー不要3D衛星地球・.glb/.splatドロップ・Omni/Project Genie出力を即時起動。' : 'Google 3D Tiles + Keyless 3D Satellite Earth + .glb/.splat/.ply drop-in + Omni/Project Genie PNG & JSON export.'}
+                  </div>
+                  <a href="plane07-drone-engine.html" target="_blank" rel="noopener noreferrer" class="arena-btn" style="display:inline-flex; margin-top:10px; text-decoration:none; border-color:rgba(56,189,248,0.55); color:#BAE6FD;">
+                    ${isJa ? 'PRE-VIZ STUDIOを起動 ↗' : 'LAUNCH PRE-VIZ STUDIO ↗'}
+                  </a>
+                </div>
+              </div>
+            `;
+            const passInput = document.getElementById('redteamVaultPass');
+            const unlockBtn = document.getElementById('redteamVaultUnlockBtn');
+            const outEl = document.getElementById('redteamVaultOut');
+            const b64ToBytes = (b64) => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+            const runUnlock = async () => {
+              if (!outEl) return;
+              if (!vaultReady) {
+                outEl.style.color = '#FDE68A';
+                outEl.textContent = isJa
+                  ? '未封印: Mac上で node seal_redteam_vault.mjs を実行してください。'
+                  : 'Not sealed yet: run node seal_redteam_vault.mjs on your Mac to lock your second GitHub URL.';
+                return;
+              }
+              const pw = (passInput?.value || '').trim();
+              if (!pw) {
+                outEl.style.color = '#FCA5A5';
+                outEl.textContent = isJa ? 'パスワードを入力してください。' : 'Enter passphrase.';
+                return;
+              }
+              try {
+                const enc = new TextEncoder();
+                const keyMat = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']);
+                const aesKey = await crypto.subtle.deriveKey(
+                  { name: 'PBKDF2', salt: b64ToBytes(REDTEAM_GITHUB_VAULT.saltB64), iterations: REDTEAM_GITHUB_VAULT.iterations || 150000, hash: 'SHA-256' },
+                  keyMat,
+                  { name: 'AES-GCM', length: 256 },
+                  false,
+                  ['decrypt']
+                );
+                const plainBuf = await crypto.subtle.decrypt(
+                  { name: 'AES-GCM', iv: b64ToBytes(REDTEAM_GITHUB_VAULT.ivB64) },
+                  aesKey,
+                  b64ToBytes(REDTEAM_GITHUB_VAULT.ctB64)
+                );
+                const payload = JSON.parse(new TextDecoder().decode(plainBuf));
+                const safeUrl = (typeof payload.url === 'string' && /^https:\/\/github\.com\//i.test(payload.url)) ? payload.url : '';
+                if (!safeUrl) throw new Error('Invalid vault payload');
+                if (passInput) passInput.value = '';
+                outEl.style.color = '#6EE7B7';
+                outEl.innerHTML = '';
+                const a = document.createElement('a');
+                a.href = safeUrl;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.style.cssText = 'color:#6EE7B7; text-decoration:underline; font-weight:700;';
+                a.textContent = (payload.handle ? `${payload.handle} — ` : '') + safeUrl + ' ↗';
+                outEl.appendChild(a);
+                if (payload.note) {
+                  const n = document.createElement('div');
+                  n.style.cssText = 'color:#CBD5E1; margin-top:4px; font-family:inherit;';
+                  n.textContent = payload.note;
+                  outEl.appendChild(n);
+                }
+              } catch (_) {
+                outEl.style.color = '#FCA5A5';
+                outEl.textContent = isJa ? 'パスワードが一致しません。' : 'Access denied: invalid passphrase.';
+              }
+            };
+            unlockBtn?.addEventListener('click', runUnlock);
+            passInput?.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); runUnlock(); } });
+          } else {
+            mount.innerHTML = '';
+          }
         }
         document.querySelectorAll('.about-tab').forEach(t => t.classList.toggle('active', t.getAttribute('data-shot') === key));
       }
