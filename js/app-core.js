@@ -2294,6 +2294,105 @@ export function startAppCore() {
         portalCipherRingGroups.push(rg);
       });
 
+      // 4B) V40.0 INTERLOCKING 3D GEARS, COGS, VERNIER DIALS & KINETIC ENERGY CONDUITS
+      const portalGearTrain = new THREE.Group();
+      portalGearTrain.position.z = 0.44;
+      gateArchGroup.add(portalGearTrain);
+
+      function makeSpurGearMesh(innerR, outerR, teeth, thickness, colorHex, emissiveHex) {
+        const shape = new THREE.Shape();
+        const step = (Math.PI * 2) / teeth;
+        const toothH = (outerR - innerR) * 0.38;
+        const baseR = outerR - toothH;
+        for (let i = 0; i < teeth; i++) {
+          const a0 = i * step;
+          const a1 = a0 + step * 0.22;
+          const a2 = a0 + step * 0.32;
+          const a3 = a0 + step * 0.62;
+          const a4 = a0 + step * 0.72;
+          const pts = [
+            [Math.cos(a0) * baseR, Math.sin(a0) * baseR],
+            [Math.cos(a1) * baseR, Math.sin(a1) * baseR],
+            [Math.cos(a2) * outerR, Math.sin(a2) * outerR],
+            [Math.cos(a3) * outerR, Math.sin(a3) * outerR],
+            [Math.cos(a4) * baseR, Math.sin(a4) * baseR]
+          ];
+          if (i === 0) shape.moveTo(pts[0][0], pts[0][1]);
+          else shape.lineTo(pts[0][0], pts[0][1]);
+          for (let p = 1; p < pts.length; p++) shape.lineTo(pts[p][0], pts[p][1]);
+        }
+        shape.closePath();
+        if (innerR > 0.08) {
+          const hole = new THREE.Path();
+          hole.absarc(0, 0, innerR, 0, Math.PI * 2, true);
+          shape.holes.push(hole);
+        }
+        const geo = new THREE.ExtrudeGeometry(shape, { depth: thickness, bevelEnabled: true, bevelThickness: 0.015, bevelSize: 0.015, bevelSegments: 1 });
+        geo.center();
+        const mat = new THREE.MeshStandardMaterial({
+          color: colorHex, emissive: emissiveHex, emissiveIntensity: 0.18,
+          metalness: 0.82, roughness: 0.24
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.renderOrder = 23;
+        return mesh;
+      }
+
+      const portalGears = [];
+      const portalEnergyConduits = [];
+      const gearSpecs = [
+        // Tier 1 (1/3 aligned — Gold flank primary drives + lower idlers)
+        { tier: 1, x: -3.55, y:  0.85, inR: 0.24, outR: 0.66, teeth: 14, dir:  1, speed: 1.4, col: 0xd4a373, em: 0xf59e0b },
+        { tier: 1, x:  3.55, y:  0.85, inR: 0.24, outR: 0.66, teeth: 14, dir: -1, speed: 1.4, col: 0xd4a373, em: 0xf59e0b },
+        { tier: 1, x: -3.45, y: -0.35, inR: 0.16, outR: 0.44, teeth: 10, dir: -1, speed: 2.0, col: 0x94a3b8, em: 0xf8c471 },
+        { tier: 1, x:  3.45, y: -0.35, inR: 0.16, outR: 0.44, teeth: 10, dir:  1, speed: 2.0, col: 0x94a3b8, em: 0xf8c471 },
+        // Tier 2 (2/3 aligned — Cyan planetary pinions & upper crown dials)
+        { tier: 2, x: -2.85, y:  2.28, inR: 0.20, outR: 0.56, teeth: 12, dir: -1, speed: 2.5, col: 0x38bdf8, em: 0x0ea5e9 },
+        { tier: 2, x:  2.85, y:  2.28, inR: 0.20, outR: 0.56, teeth: 12, dir:  1, speed: 2.5, col: 0x38bdf8, em: 0x0ea5e9 },
+        { tier: 2, x: -2.65, y: -1.85, inR: 0.22, outR: 0.58, teeth: 12, dir:  1, speed: 2.3, col: 0x64748b, em: 0x38bdf8 },
+        { tier: 2, x:  2.65, y: -1.85, inR: 0.22, outR: 0.58, teeth: 12, dir: -1, speed: 2.3, col: 0x64748b, em: 0x38bdf8 },
+        // Tier 3 (3/3 aligned — Full kinetic overdrive flywheels & crown escapement)
+        { tier: 3, x: -1.65, y:  3.25, inR: 0.18, outR: 0.48, teeth: 10, dir:  1, speed: 4.2, col: 0xa78bfa, em: 0x5efce8 },
+        { tier: 3, x:  1.65, y:  3.25, inR: 0.18, outR: 0.48, teeth: 10, dir: -1, speed: 4.2, col: 0xa78bfa, em: 0x5efce8 },
+        { tier: 3, x:  0.00, y: -3.48, inR: 0.34, outR: 0.78, teeth: 16, dir:  1, speed: 3.6, col: 0x5efce8, em: 0x10b981 },
+        { tier: 3, x:  0.00, y:  3.56, inR: 0.22, outR: 0.52, teeth: 12, dir: -1, speed: 4.8, col: 0x5efce8, em: 0x5efce8 }
+      ];
+
+      gearSpecs.forEach((gs) => {
+        const gMesh = makeSpurGearMesh(gs.inR, gs.outR, gs.teeth, 0.08, gs.col, gs.em);
+        const rad = Math.hypot(gs.x, gs.y) || 1;
+        const restX = gs.x + (gs.x / rad) * 0.42;
+        const restY = gs.y + (gs.y / rad) * 0.42;
+        gMesh.position.set(restX, restY, 0.02 * gs.tier);
+        portalGearTrain.add(gMesh);
+
+        const dialRing = new THREE.Mesh(
+          new THREE.TorusGeometry(gs.outR * 0.62, 0.018, 8, 28),
+          new THREE.MeshBasicMaterial({ color: gs.em, transparent: true, opacity: 0.35 })
+        );
+        dialRing.position.z = 0.055;
+        gMesh.add(dialRing);
+
+        portalGears.push({
+          mesh: gMesh, dialMat: dialRing.material, tier: gs.tier,
+          meshX: gs.x, meshY: gs.y, restX, restY,
+          dir: gs.dir, baseSpeed: gs.speed, curSpeed: 0, engageT: 0
+        });
+
+        const cCurve = new THREE.LineCurve3(
+          new THREE.Vector3(gs.x, gs.y, -0.02),
+          new THREE.Vector3((gs.x / rad) * 3.04, (gs.y / rad) * 3.04, 0.08)
+        );
+        const cTube = new THREE.Mesh(
+          new THREE.TubeGeometry(cCurve, 6, 0.028, 6, false),
+          new THREE.MeshBasicMaterial({ color: gs.em, transparent: true, opacity: 0.08, blending: THREE.AdditiveBlending, depthWrite: false })
+        );
+        cTube.renderOrder = 22;
+        portalGearTrain.add(cTube);
+        portalEnergyConduits.push({ mesh: cTube, tier: gs.tier });
+      });
+      let portalUnlockTimestamp = 0;
+
       // 5) Dimensional Threshold Particles crossing into the digital realm
       const pCrossN = 220;
       const pCrossPos = new Float32Array(pCrossN * 3);
@@ -8676,15 +8775,39 @@ export function startAppCore() {
               rg.userData.beaconMat.emissiveIntensity = aligned ? 2.6 : 1.5;
             }
           }
+          // V40.0 Progressive Kinetic Gear Coupling & Energy Surge Animation
+          let alignedCount = 0;
+          for (let ri = 0; ri < 3; ri++) { if (((gateRingSteps[ri] || 0) % 4) === 0) alignedCount++; }
+          if (typeof portalGears !== 'undefined') {
+            const boost = alignedCount === 3 ? 1.55 : (alignedCount === 2 ? 1.15 : 0.85);
+            for (let gi = 0; gi < portalGears.length; gi++) {
+              const g = portalGears[gi];
+              const engaged = alignedCount >= g.tier;
+              g.engageT += ((engaged ? 1.0 : 0.0) - g.engageT) * Math.min(1, dt * 6.5);
+              g.mesh.position.x = THREE.MathUtils.lerp(g.restX, g.meshX, g.engageT);
+              g.mesh.position.y = THREE.MathUtils.lerp(g.restY, g.meshY, g.engageT);
+              const targetSpd = engaged ? g.baseSpeed * boost : (g.tier === 1 ? 0.12 : 0.0);
+              g.curSpeed += (targetSpd - g.curSpeed) * Math.min(1, dt * 4.5);
+              g.mesh.rotation.z += g.curSpeed * g.dir * dt;
+              g.mesh.material.emissiveIntensity = engaged ? (1.1 + 0.55 * alignedCount + 0.25 * Math.sin(t * 6.0 + gi)) : 0.14;
+              g.dialMat.opacity = engaged ? 0.92 : 0.22;
+            }
+            for (let ci = 0; ci < portalEnergyConduits.length; ci++) {
+              const cd = portalEnergyConduits[ci];
+              const live = alignedCount >= cd.tier;
+              cd.mesh.material.opacity = live ? (0.55 + 0.35 * Math.sin(t * 8.0 + ci)) : 0.06;
+            }
+          }
           if (typeof portalDriftPts !== 'undefined') {
-            portalDriftPts.rotation.z = t * 0.14;
+            portalDriftPts.rotation.z = t * (0.14 + alignedCount * 0.18);
           }
         }
         const _pcd = document.getElementById('portalCipherDock');
         const _arrGate = document.getElementById('arrivalGate');
         const _crtOpen = _arrGate && !_arrGate.classList.contains('hidden');
         if (_pcd) {
-          const hidePcd = _crtOpen || activePlaneIdx !== 0 || (typeof gatePuzzleUnlocked !== 'undefined' && gatePuzzleUnlocked);
+          const recentlyUnlocked = (typeof portalUnlockTimestamp !== 'undefined' && portalUnlockTimestamp > 0 && (performance.now() - portalUnlockTimestamp) < 2200);
+          const hidePcd = _crtOpen || activePlaneIdx !== 0 || (typeof gatePuzzleUnlocked !== 'undefined' && gatePuzzleUnlocked && !recentlyUnlocked);
           _pcd.classList.toggle('hidden-portal-dock', hidePcd);
         }
         if (activePlaneIdx === 0 && typeof gatePuzzleUnlocked !== 'undefined' && !gatePuzzleUnlocked && planeElapsed > 12.0) {
@@ -11196,9 +11319,17 @@ export function startAppCore() {
           ? (isJa ? 'ゲート解放完了 // デジタル領域へ接続 ✦' : 'BARRIER OPEN // CROSSING INTO REALM ✦')
           : (isJa ? 'ゲート境界 // 3つのリングを12時に揃えて開く' : 'GATE BARRIER // ALIGN 3 EMBEDDED RINGS TO 12 O\'CLOCK');
         if (pcdStatus) {
-          pcdStatus.textContent = allAligned ? (isJa ? '解放済 ✦' : 'OPEN ✦') : (isJa ? '施錠中' : 'SEALED');
+          pcdStatus.textContent = allAligned ? (isJa ? '解放済 · 全機関稼働 ✦' : 'OPEN · FULL POWER ✦') : (isJa ? '施錠中' : 'SEALED');
           pcdStatus.style.color = allAligned ? '#5EFCE8' : '#FB7185';
         }
+        const _alCnt = gateRingSteps.filter(s => (s % 4) === 0).length;
+        const _pct = Math.round((_alCnt / 3) * 100);
+        const _gl = document.getElementById('pcdGearLabel');
+        const _ep = document.getElementById('pcdEnergyPct');
+        const _ef = document.getElementById('pcdEnergyFill');
+        if (_gl) _gl.textContent = isJa ? `歯車連動: ${_alCnt} / 3 段階` : `GEARS COUPLED: ${_alCnt} / 3 TIERS`;
+        if (_ep) { _ep.textContent = `${_pct}% PWR`; _ep.style.color = _alCnt === 3 ? '#5EFCE8' : '#F8C471'; }
+        if (_ef) _ef.style.width = `${_pct}%`;
         for (let pr = 0; pr < 3; pr++) {
           const al = (gateRingSteps[pr] % 4) === 0;
           const pb = document.getElementById('pcdRingBtn' + pr);
@@ -11432,9 +11563,15 @@ export function startAppCore() {
           if (el) el.textContent = 'ENTER FORGE ▸';
           if (ei) ei.textContent = '✦';
           if (typeof fireArenaSparks === 'function') fireArenaSparks(window.innerWidth * 0.78, 220, 48);
-          setTimeout(() => {
-            if (activePlaneIdx === 0 && gatePuzzleUnlocked) activateWorld(1, false, false);
-          }, 1150);
+          // V40.0: Do NOT skip Plane 01! Reset planeElapsed to 0 so the unlocked gate iterates through
+          // a complete, unhurried full reading loop (Spotlights 01 -> 02 -> 03) before advancing to Plane 02!
+          portalUnlockTimestamp = performance.now();
+          planeElapsed = 0.0;
+          if (typeof showUnlockToast === 'function') {
+            showUnlockToast(lang === 'ja'
+              ? '全ギア連動・ゲート解放 ✦ Plane 01 フルループを開始します'
+              : 'ALL GEARS ENGAGED · GATE OPEN ✦ Starting full Plane 01 read-through');
+          }
         }
       }
 

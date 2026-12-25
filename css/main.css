@@ -7817,3 +7817,34 @@ html[data-device="mobile"] .p7-drone-hud.visible {
   color: #5EFCE8;
   box-shadow: 0 0 12px rgba(94, 252, 232, 0.25);
 }
+
+/* === V40.0 GATE CIPHER KINETIC GEAR PROGRESS BAR === */
+.pcd-energy-wrap {
+  margin: 6px 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pcd-energy-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: #93C5FD;
+}
+.pcd-energy-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(94, 252, 232, 0.22);
+  overflow: hidden;
+}
+.pcd-energy-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #F8C471, #38BDF8, #5EFCE8);
+  box-shadow: 0 0 12px rgba(94, 252, 232, 0.7);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
