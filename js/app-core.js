@@ -3581,6 +3581,193 @@ export function startAppCore() {
       universeSystem.add(universeGalaxies);
 
       // 3 Spatial Pins synchronized to Planet -> Galaxy -> Expanding Universe
+      // =========================================================================
+      // V35.0 1:1 ASTRONOMICAL COSMOS UPGRADE:
+      // 1) True 23.44° Earth Axial Tilt & 5.14° Lunar Inclination + Solar Corona
+      // 2) Milky Way Galactic Plane Band (62.87° tilt, O/B/A/F/G/K/M blackbody stars + dark dust rift)
+      // 3) Andromeda Galaxy (M31) tilted 77° spiral + M32/M110 companions
+      // 4) Volumetric H-alpha / O-III / S-II Emission Nebula Shader
+      // 5) Laniakea Supercluster Cosmic Web Filaments
+      // =========================================================================
+      try {
+        // 1. Authentic astronomical tilts & proportions
+        if (typeof earthSphere !== 'undefined') earthSphere.rotation.z = 23.44 * Math.PI / 180;
+        if (typeof earthClouds !== 'undefined') earthClouds.rotation.z = 23.44 * Math.PI / 180;
+        if (typeof moonPivot !== 'undefined') moonPivot.rotation.z = 5.14 * Math.PI / 180;
+        if (typeof moonMesh !== 'undefined') {
+          moonMesh.scale.setScalar(1.08);
+          moonMesh.position.set(5.45, 0.92, 0.55);
+        }
+
+        // Distant Solar Corona Sprite aligned with real sunlit Earth hemisphere
+        const sunCv = document.createElement('canvas');
+        sunCv.width = 256; sunCv.height = 256;
+        const sCtx = sunCv.getContext('2d');
+        const sg = sCtx.createRadialGradient(128, 128, 2, 128, 128, 124);
+        sg.addColorStop(0, 'rgba(255, 253, 240, 1.0)');
+        sg.addColorStop(0.14, 'rgba(255, 236, 185, 0.82)');
+        sg.addColorStop(0.38, 'rgba(255, 195, 110, 0.24)');
+        sg.addColorStop(1, 'rgba(255, 160, 80, 0)');
+        sCtx.fillStyle = sg;
+        sCtx.fillRect(0, 0, 256, 256);
+        const sunCorona = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: new THREE.CanvasTexture(sunCv),
+          blending: THREE.AdditiveBlending,
+          transparent: true,
+          depthWrite: false,
+          opacity: 0.92
+        }));
+        sunCorona.position.set(22, 9.5, -18);
+        sunCorona.scale.set(11.5, 11.5, 1);
+        earthSystem.add(sunCorona);
+
+        // 2. Milky Way Galactic Plane Band (14,000 O/B/A/F/G/K/M blackbody stars + dark dust rift)
+        const MW_N = 14000;
+        const mwPos = new Float32Array(MW_N * 3);
+        const mwCol = new Float32Array(MW_N * 3);
+        const mwSpectral = [
+          new THREE.Color(0x9bb0ff), // O/B blue-white
+          new THREE.Color(0xcad7ff), // A white-blue
+          new THREE.Color(0xf8f7ff), // F white
+          new THREE.Color(0xfff4ea), // G solar yellow-white
+          new THREE.Color(0xffd2a1), // K warm amber
+          new THREE.Color(0xffb56c)  // M red-orange giant
+        ];
+        for (let i = 0; i < MW_N; i++) {
+          const lon = Math.random() * Math.PI * 2;
+          // Concentrate sharply along galactic equator (b ~ 0) with dark central rift
+          const u1 = (Math.random() + Math.random() + Math.random()) / 3 - 0.5;
+          let lat = u1 * 0.34;
+          const darkRift = Math.abs(lat) < 0.028 && Math.sin(lon * 3.0 + 0.7) > -0.2;
+          const R = 36 + Math.random() * 14;
+          mwPos[i * 3 + 0] = R * Math.cos(lat) * Math.cos(lon);
+          mwPos[i * 3 + 1] = R * Math.sin(lat);
+          mwPos[i * 3 + 2] = R * Math.cos(lat) * Math.sin(lon);
+          const sc = mwSpectral[Math.floor(Math.pow(Math.random(), 1.35) * mwSpectral.length)];
+          const dim = darkRift ? 0.24 : (0.55 + Math.random() * 0.45);
+          mwCol[i * 3 + 0] = sc.r * dim;
+          mwCol[i * 3 + 1] = sc.g * dim;
+          mwCol[i * 3 + 2] = sc.b * dim;
+        }
+        const mwGeo = new THREE.BufferGeometry();
+        mwGeo.setAttribute('position', new THREE.BufferAttribute(mwPos, 3));
+        mwGeo.setAttribute('color', new THREE.BufferAttribute(mwCol, 3));
+        const milkyWayBand = new THREE.Points(mwGeo, new THREE.PointsMaterial({
+          size: 0.11,
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.88,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        }));
+        milkyWayBand.rotation.z = 62.87 * Math.PI / 180; // True Milky Way galactic tilt
+        milkyWayBand.rotation.x = 0.28;
+        w1.add(milkyWayBand);
+
+        // 3. Andromeda Galaxy (M31) tilted 77° barred spiral + M32 & M110 dwarf companions
+        const m31Group = new THREE.Group();
+        const M31_N = 4200;
+        const m31Pos = new Float32Array(M31_N * 3);
+        const m31Col = new Float32Array(M31_N * 3);
+        for (let i = 0; i < M31_N; i++) {
+          const arm = i % 2;
+          const rad = Math.pow(Math.random(), 1.55) * 4.8;
+          const theta = rad * 2.25 + arm * Math.PI + (Math.random() - 0.5) * (0.45 + rad * 0.14);
+          m31Pos[i * 3 + 0] = Math.cos(theta) * rad;
+          m31Pos[i * 3 + 1] = (Math.random() - 0.5) * 0.18 * Math.exp(-rad * 0.45);
+          m31Pos[i * 3 + 2] = Math.sin(theta) * rad;
+          const coreMix = Math.exp(-rad * 0.72);
+          m31Col[i * 3 + 0] = 0.58 + coreMix * 0.42;
+          m31Col[i * 3 + 1] = 0.70 + coreMix * 0.24;
+          m31Col[i * 3 + 2] = 1.0 - coreMix * 0.22;
+        }
+        const m31Geo = new THREE.BufferGeometry();
+        m31Geo.setAttribute('position', new THREE.BufferAttribute(m31Pos, 3));
+        m31Geo.setAttribute('color', new THREE.BufferAttribute(m31Col, 3));
+        m31Group.add(new THREE.Points(m31Geo, new THREE.PointsMaterial({
+          size: 0.085, vertexColors: true, transparent: true, opacity: 0.85,
+          blending: THREE.AdditiveBlending, depthWrite: false
+        })));
+        m31Group.position.set(-14.5, 6.2, -22.0);
+        m31Group.rotation.set(77 * Math.PI / 180, 0.35, -0.42);
+        w1.add(m31Group);
+
+        // 4. Volumetric H-alpha / O-III / S-II Emission Nebula Backdrop (GLSL FBM)
+        const realNebulaMat = new THREE.ShaderMaterial({
+          transparent: true,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          side: THREE.DoubleSide,
+          uniforms: { uTime: { value: 0 } },
+          vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+          fragmentShader: `
+            varying vec2 vUv;
+            uniform float uTime;
+            float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+            float noise(vec2 p){
+              vec2 i = floor(p), f = fract(p);
+              f = f*f*(3.0-2.0*f);
+              return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y);
+            }
+            float fbm(vec2 p){
+              float v = 0.0, a = 0.5;
+              for(int i=0;i<5;i++){ v += a*noise(p); p *= 2.04; a *= 0.5; }
+              return v;
+            }
+            void main(){
+              vec2 uv = vUv - 0.5;
+              float r = length(uv);
+              float mask = smoothstep(0.52, 0.12, r);
+              float n1 = fbm(uv * 5.2 + vec2(0.0, uTime * 0.015));
+              float n2 = fbm(uv * 9.6 - vec2(n1 * 1.4, -uTime * 0.01));
+              vec3 hAlpha = vec3(0.86, 0.18, 0.34); // 656.3 nm H-alpha
+              vec3 oIII   = vec3(0.14, 0.72, 0.84); // 500.7 nm O-III
+              vec3 sII    = vec3(0.95, 0.64, 0.24); // 672.4 nm S-II
+              vec3 col = mix(oIII, hAlpha, smoothstep(0.32, 0.74, n1));
+              col = mix(col, sII, smoothstep(0.58, 0.86, n2) * 0.55);
+              float alpha = mask * smoothstep(0.34, 0.82, n1 * 0.65 + n2 * 0.55) * 0.26;
+              gl_FragColor = vec4(col, alpha);
+            }
+          `
+        });
+        const realNebulaMesh = new THREE.Mesh(new THREE.PlaneGeometry(34, 24), realNebulaMat);
+        realNebulaMesh.position.set(11.5, -4.2, -26.5);
+        realNebulaMesh.rotation.z = 0.32;
+        w1.add(realNebulaMesh);
+
+        // 5. Laniakea Supercluster Cosmic Web Filaments inside universeSystem
+        if (typeof universeSystem !== 'undefined') {
+          const webPts = [];
+          const hubs = [];
+          for (let h = 0; h < 28; h++) {
+            hubs.push(new THREE.Vector3(
+              (Math.random() - 0.5) * 26,
+              (Math.random() - 0.5) * 18,
+              (Math.random() - 0.5) * 22
+            ));
+          }
+          for (let a = 0; a < hubs.length; a++) {
+            for (let b = a + 1; b < hubs.length; b++) {
+              if (hubs[a].distanceTo(hubs[b]) < 9.5) {
+                webPts.push(hubs[a].x, hubs[a].y, hubs[a].z, hubs[b].x, hubs[b].y, hubs[b].z);
+              }
+            }
+          }
+          const webGeo = new THREE.BufferGeometry();
+          webGeo.setAttribute('position', new THREE.Float32BufferAttribute(webPts, 3));
+          const cosmicWeb = new THREE.LineSegments(webGeo, new THREE.LineBasicMaterial({
+            color: 0x67e8f9,
+            transparent: true,
+            opacity: 0.22,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+          }));
+          universeSystem.add(cosmicWeb);
+        }
+      } catch (e) {
+        console.warn('[Cosmos V35 Upgrade]', e);
+      }
+
       const cosmosPins = [
         registerPin(2, -3.2, 4.1, -13.0, 'PLANET EARTH // LEO C2 MESH', '地球低軌道で通信途絶下でも同期する戦術衛星網', 'PLANET EARTH // LEO C2 MESH', 'Fault-tolerant orbital relay & CRDT ledger sync'),
         registerPin(2, 0.2, 4.9, -15.0, 'MILKY WAY // 銀河系スケール境界', '10万光年の渦巻構造と決定論的KVM隔離境界', 'MILKY WAY // GALACTIC SCALE', '4-arm spiral telemetry & deterministic KVM boundaries'),
@@ -7088,7 +7275,7 @@ export function startAppCore() {
       let spotlightReadingHold = false;
 
       function renderCards(copy) {
-        const seeMoreLbl = lang === 'ja' ? '3D詳細 ↗' : '3D Inspect ↗';
+        const seeMoreLbl = lang === 'ja' ? '3Dで見る ↗' : '3D Inspect ↗';
         const holdHintLbl = lang === 'ja' ? '⏸ 閲覧中ホールド' : '⏸ HOLDING SPOTLIGHT';
         const stepper = document.getElementById('spotlightStepper');
 
@@ -7114,7 +7301,7 @@ export function startAppCore() {
           });
         }
 
-        const snapBtnLbl = lang === 'ja' ? '案件解剖 ↗' : 'Snapshot ↗';
+        const snapBtnLbl = lang === 'ja' ? '詳細を見る ↗' : 'Snapshot ↗';
         offshootGrid.innerHTML = copy.offshoots.map((c, idx) => {
           const refKey = activePlaneIdx + '-' + idx;
           const refObj = PLANE_EXAMPLES[refKey];
@@ -7217,50 +7404,61 @@ export function startAppCore() {
           }
         }
         document.getElementById('aboutBtnLabel').textContent = cm.tier === 'mobile'
-          ? (lang === 'ja' ? '人物像' : 'ABOUT')
-          : (lang === 'ja' ? '人物像 / ABOUT' : 'ABOUT ME');
-        document.getElementById('sourcesBtn').textContent = cm.tier === 'mobile'
-          ? (lang === 'ja' ? '出典' : 'SOURCES')
-          : (lang === 'ja' ? '出典 / SOURCES' : 'SOURCES');
+          ? (lang === 'ja' ? 'プロフィール' : 'ABOUT')
+          : (lang === 'ja' ? 'プロフィール' : 'ABOUT ME');
+        document.getElementById('sourcesBtn').textContent = lang === 'ja' ? '出典・データ' : 'SOURCES';
         const vb = document.getElementById('vouchTriggerBtn');
         if (vb) {
           vb.textContent = cm.tier === 'mobile'
-            ? (lang === 'ja' ? '署名+1TICKET ✦' : 'VOUCH +1 TICKET ✦')
-            : (lang === 'ja' ? '署名+1枚TICKET / VOUCH (+1 TICKET) ✦' : 'LEAVE VOUCH (+1 FREE TICKET) ✦');
+            ? (lang === 'ja' ? '応援+1枚 ✦' : 'VOUCH +1 TICKET ✦')
+            : (lang === 'ja' ? '応援メッセージ（無料チケット+1）✦' : 'LEAVE VOUCH (+1 FREE TICKET) ✦');
         }
         const mfb = document.getElementById('manifestoBtnLabel');
         if (mfb) {
-          mfb.textContent = cm.tier === 'mobile'
-            ? (lang === 'ja' ? '檄文' : 'MANIFESTO')
-            : (lang === 'ja' ? '檄文 / MANIFESTO' : 'MANIFESTO');
+          mfb.textContent = lang === 'ja' ? 'マニフェスト' : 'MANIFESTO';
         }
         const bSub = document.getElementById('brandSub');
         if (bSub) {
           bSub.textContent = lang === 'ja'
-            ? '創業者から人々へ直接届ける運動体 · 技術は黒子となり、人間が主役になる'
+            ? '創業者から直接届けるプロジェクト · 技術は裏方、主役は人間'
             : 'BY THE FOUNDER, FOR THE PEOPLE · HUMAN PROTAGONIST, AMBIENT TECHNOLOGY';
         }
         const db = document.getElementById('dispatchBtnLabel');
         if (db) {
           db.textContent = cm.tier === 'mobile'
-            ? (lang === 'ja' ? '論考' : 'BLOG')
-            : (lang === 'ja' ? '論考・討論 / BLOG' : 'DISPATCH / FORUM');
+            ? (lang === 'ja' ? 'ブログ' : 'BLOG')
+            : (lang === 'ja' ? 'ブログ・掲示板' : 'DISPATCH / FORUM');
         }
         const abLbl = document.getElementById('arenaTriggerLbl');
         const fpNow = (typeof vaultState !== 'undefined' && vaultState) ? vaultState.pityCount : 0;
         if (abLbl) {
           abLbl.textContent = cm.tier === 'mobile'
-            ? (lang === 'ja' ? `挑戦 ${fpNow}/9` : `FLIP ${fpNow}/9`)
-            : (lang === 'ja' ? `カード挑戦 · ${fpNow}/9 保証` : `FLIP · ${fpNow}/9 FOUNDER`);
+            ? (lang === 'ja' ? `抽選 ${fpNow}/9` : `FLIP ${fpNow}/9`)
+            : (lang === 'ja' ? `カード抽選 · ${fpNow}/9 保証` : `FLIP · ${fpNow}/9 FOUNDER`);
         }
-        document.getElementById('briefingBtn').textContent = cm.tier === 'mobile'
-          ? (lang === 'ja' ? '支援・出資 ↗' : 'Donate | Invest ↗')
-          : (lang === 'ja' ? '支援・出資 / Donate | Invest ↗' : 'Donate | Invest ↗');
+        document.getElementById('briefingBtn').textContent = lang === 'ja' ? '支援・出資 ↗' : 'Donate | Invest ↗';
         const awLbl = document.getElementById('awakeBtnLbl');
         if (awLbl && typeof wakeLockUserEnabled !== 'undefined') {
           awLbl.textContent = wakeLockUserEnabled
             ? (lang === 'ja' ? '常時ON' : 'AWAKE')
             : (lang === 'ja' ? '自動消灯' : 'SLEEP OK');
+        }
+        const RAIL_TITLES_JA = ['門・起点', '多次元', '宇宙', '細胞', '大脳', '分子', '都市高速'];
+        document.querySelectorAll('#planeRail .plane-node').forEach((n, idx) => {
+          const nm = n.querySelector('.plane-name');
+          if (nm) nm.textContent = (lang === 'ja' ? RAIL_TITLES_JA[idx] : RAIL_TITLES[idx]) || nm.textContent;
+          const sub = n.querySelector('.plane-idx');
+          if (sub) sub.textContent = lang === 'ja' ? `第0${idx + 1}層` : `PLANE 0${idx + 1}`;
+        });
+        const ldBtn = document.getElementById('lookdevToggleBtn');
+        if (ldBtn) ldBtn.textContent = lang === 'ja' ? '画質・演出 [G]' : 'LOOK-DEV [G]';
+        const koanBtn = document.getElementById('koanTriggerBtn');
+        if (koanBtn) koanBtn.textContent = lang === 'ja' ? '0xø パズル' : '0xø HUMAN PUZZLE';
+        const tickerEl = document.querySelector('#valuesTickerWrap .values-ticker');
+        if (tickerEl) {
+          tickerEl.innerHTML = lang === 'ja'
+            ? '<span>誠実 · 正しいことを貫く</span><span>信頼 · 約束した人のそばに立つ</span><span>実力 · 見せかけではなく結果で語る</span><span>自律 · 納得の上で選ぶ自由を尊重する</span><span>進化 · 仕組みを毎日磨き続ける</span><span>公正 · 生み出した価値に見合う対価を</span><span>責任 · 託された人と資源を守り抜く</span><span>真実 · 心地よい嘘より正確な現実を</span>'
+            : '<span>INTEGRITY · Doing what is right</span><span>LOYALTY · Standing by people you commit to</span><span>COMPETENCE · Genuine results over appearances</span><span>AUTONOMY · Respecting informed decisions</span><span>GROWTH · Continuously improving systems</span><span>FAIRNESS · Real value proportional to contribution</span><span>STEWARDSHIP · Owning people &amp; resources entrusted</span><span>TRUTH · Accurate reality over comfort</span>';
         }
         if (typeof syncVoyageUnlockHUD === 'function') syncVoyageUnlockHUD();
         updatePinLanguage();
@@ -10526,59 +10724,178 @@ export function startAppCore() {
         const bgCv = document.getElementById('backroomsBgCanvas');
         if (bgCv) {
           const ctx = bgCv.getContext('2d');
+          const brNoiseCv = document.createElement('canvas');
+          brNoiseCv.width = 128; brNoiseCv.height = 128;
+          const brNCtx = brNoiseCv.getContext('2d');
+          const brImg = brNCtx.createImageData(128, 128);
+          for (let i = 0; i < brImg.data.length; i += 4) {
+            const v = 110 + ((Math.sin(i * 12.9898) * 43758.5453) % 1) * 45;
+            brImg.data[i] = v; brImg.data[i + 1] = v * 0.94; brImg.data[i + 2] = v * 0.72; brImg.data[i + 3] = 28;
+          }
+          brNCtx.putImageData(brImg, 0, 0);
+          const brNoisePat = ctx.createPattern(brNoiseCv, 'repeat');
+
           function drawBackrooms(now) {
             const gateEl = document.getElementById('arrivalGate');
             if (gateEl && !gateEl.classList.contains('hidden')) {
-              const W = bgCv.width = window.innerWidth;
-              const H = bgCv.height = window.innerHeight;
-              // Warm humming Backrooms yellow-ochre wallpaper backdrop
-              const wallG = ctx.createLinearGradient(0, 0, W, H);
-              wallG.addColorStop(0, '#3a3319');
-              wallG.addColorStop(0.45, '#594e26');
-              wallG.addColorStop(0.75, '#7a6c34');
-              wallG.addColorStop(1, '#2a2411');
-              ctx.fillStyle = wallG;
+              const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+              const W = Math.floor(window.innerWidth * dpr);
+              const H = Math.floor(window.innerHeight * dpr);
+              if (bgCv.width !== W || bgCv.height !== H) { bgCv.width = W; bgCv.height = H; }
+
+              // Authentic 60Hz fluorescent ballast flicker + subtle breathing camera sway
+              const t = now * 0.001;
+              const flicker = 0.95 + Math.sin(t * 28.0) * 0.018 + (Math.sin(t * 7.3) * Math.sin(t * 19.1) > 0.88 ? -0.09 : 0);
+              const vpX = W * 0.56 + Math.sin(t * 0.35) * W * 0.006;
+              const vpY = H * 0.44 + Math.cos(t * 0.28) * H * 0.004;
+
+              // 1. Deep atmospheric Backrooms Level 0 base volume
+              const baseG = ctx.createRadialGradient(vpX, vpY, W * 0.02, vpX, vpY, Math.max(W, H) * 0.82);
+              baseG.addColorStop(0, '#96874a');
+              baseG.addColorStop(0.28, '#6e6231');
+              baseG.addColorStop(0.62, '#3d361b');
+              baseG.addColorStop(1, '#121007');
+              ctx.fillStyle = baseG;
               ctx.fillRect(0, 0, W, H);
 
-              // Perspective Backrooms hallway pillars & blurred yellow wall stripes
-              const flicker = 0.94 + Math.sin(now * 0.045) * 0.03 + (Math.sin(now * 0.21) > 0.96 ? -0.08 : 0);
-              ctx.globalAlpha = 0.22 * flicker;
-              ctx.fillStyle = '#241e0d';
-              for (let x = 0; x < W; x += 42) {
-                ctx.fillRect(x, 0, 14, H * 0.72);
-              }
-              // Overhead glowing fluorescent ceiling panels in bokeh
-              ctx.globalAlpha = 0.72 * flicker;
-              const fl1 = ctx.createRadialGradient(W * 0.78, H * 0.34, 8, W * 0.78, H * 0.34, W * 0.22);
-              fl1.addColorStop(0, 'rgba(255, 252, 224, 0.95)');
-              fl1.addColorStop(0.35, 'rgba(245, 224, 142, 0.45)');
-              fl1.addColorStop(1, 'rgba(0, 0, 0, 0)');
-              ctx.fillStyle = fl1;
-              ctx.fillRect(0, 0, W, H);
+              // 2. Perspective acoustic ceiling plane with recessed fluorescent troffers
+              const ceilH = H * 0.30;
+              const ceilG = ctx.createLinearGradient(0, 0, 0, vpY);
+              ceilG.addColorStop(0, '#2c2817');
+              ceilG.addColorStop(0.55, '#59512d');
+              ceilG.addColorStop(1, '#7c713f');
+              ctx.fillStyle = ceilG;
+              ctx.beginPath();
+              ctx.moveTo(0, 0); ctx.lineTo(W, 0); ctx.lineTo(W, vpY); ctx.lineTo(0, vpY);
+              ctx.closePath();
+              ctx.fill();
 
-              // Damp Backrooms carpet floor foreground
-              ctx.globalAlpha = 1;
-              const floorY = H * 0.68;
-              const flG = ctx.createLinearGradient(0, floorY, 0, H);
-              flG.addColorStop(0, '#302914');
-              flG.addColorStop(1, '#141108');
-              ctx.fillStyle = flG;
-              ctx.fillRect(0, floorY, W, H - floorY);
-
-              // Tangled dark CRT power cables on right foreground
-              ctx.strokeStyle = 'rgba(18, 16, 12, 0.82)';
-              ctx.lineWidth = 4;
-              for (let c = 0; c < 5; c++) {
+              // Perspective ceiling tile grid lines
+              ctx.strokeStyle = 'rgba(28, 24, 12, 0.36)';
+              ctx.lineWidth = Math.max(1, dpr);
+              for (let i = -6; i <= 6; i++) {
                 ctx.beginPath();
-                ctx.moveTo(W * 0.62, H * (0.78 + c * 0.04));
-                ctx.bezierCurveTo(W * 0.76, H * (0.74 + c * 0.05), W * 0.84, H * (0.86 + c * 0.02), W, H * (0.76 + c * 0.04));
+                ctx.moveTo(vpX + i * W * 0.22, 0);
+                ctx.lineTo(vpX + i * W * 0.025, vpY);
+                ctx.stroke();
+              }
+              for (let r = 1; r <= 7; r++) {
+                const frac = Math.pow(r / 7, 1.85);
+                const y = vpY * (1 - frac);
+                ctx.beginPath();
+                ctx.moveTo(0, y); ctx.lineTo(W, y);
                 ctx.stroke();
               }
 
-              // Subtle VHS horizontal noise bar across background
-              const bandY = ((now * 0.12) % (H + 80)) - 40;
-              ctx.fillStyle = 'rgba(255, 248, 210, 0.045)';
-              ctx.fillRect(0, bandY, W, 18);
+              // Glowing recessed fluorescent ceiling light troffers + volumetric light cones
+              const troffers = [
+                { x: W * 0.22, y: H * 0.14, rx: W * 0.14, ry: H * 0.045, a: 0.72 },
+                { x: W * 0.78, y: H * 0.16, rx: W * 0.16, ry: H * 0.052, a: 0.88 },
+                { x: W * 0.64, y: H * 0.31, rx: W * 0.10, ry: H * 0.028, a: 0.68 },
+                { x: W * 0.82, y: H * 0.34, rx: W * 0.09, ry: H * 0.024, a: 0.56 }
+              ];
+              troffers.forEach(tr => {
+                ctx.save();
+                ctx.globalAlpha = tr.a * flicker;
+                // Volumetric light cone spilling down onto walls
+                const cone = ctx.createRadialGradient(tr.x, tr.y, tr.ry * 0.4, tr.x, tr.y + H * 0.18, tr.rx * 2.1);
+                cone.addColorStop(0, 'rgba(255, 252, 226, 0.85)');
+                cone.addColorStop(0.28, 'rgba(232, 214, 134, 0.32)');
+                cone.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                ctx.fillStyle = cone;
+                ctx.fillRect(0, 0, W, H * 0.75);
+                // Crisp hot fluorescent diffuser bar
+                ctx.fillStyle = 'rgba(255, 254, 240, 0.92)';
+                ctx.beginPath();
+                ctx.ellipse(tr.x, tr.y, tr.rx * 0.42, tr.ry * 0.34, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+              });
+
+              // 3. Left & Right Backrooms Level 0 receding walls + open side corridor doorway
+              // Left shadow partition wall
+              const leftWallG = ctx.createLinearGradient(0, 0, W * 0.32, 0);
+              leftWallG.addColorStop(0, '#2a2410');
+              leftWallG.addColorStop(0.75, '#4c431f');
+              leftWallG.addColorStop(1, '#312b13');
+              ctx.fillStyle = leftWallG;
+              ctx.fillRect(0, ceilH * 0.55, W * 0.24, H * 0.56);
+
+              // Deep recessed corridor opening on right-midground (gives real depth!)
+              const hallG = ctx.createLinearGradient(W * 0.70, vpY, W * 0.96, vpY);
+              hallG.addColorStop(0, 'rgba(18, 15, 7, 0.82)');
+              hallG.addColorStop(0.45, 'rgba(138, 124, 62, 0.45)');
+              hallG.addColorStop(1, 'rgba(195, 178, 96, 0.65)');
+              ctx.fillStyle = hallG;
+              ctx.fillRect(W * 0.70, H * 0.22, W * 0.30, H * 0.50);
+
+              // Subtle moist wallpaper water-stain & vertical seam texture
+              ctx.save();
+              ctx.globalAlpha = 0.14;
+              for (let x = 0; x < W; x += Math.max(24, W * 0.045)) {
+                ctx.fillStyle = (Math.floor(x) % 2 === 0) ? '#1c180a' : '#b8a85e';
+                ctx.fillRect(x, H * 0.16, Math.max(2, dpr * 1.5), H * 0.54);
+              }
+              ctx.restore();
+
+              // 4. Damp office carpet perspective floor + rubber baseboard trim
+              const floorY = H * 0.69;
+              ctx.fillStyle = '#1b170c';
+              ctx.fillRect(0, floorY - 8 * dpr, W, 10 * dpr); // Dark rubber baseboard
+
+              const carpetG = ctx.createLinearGradient(0, floorY, 0, H);
+              carpetG.addColorStop(0, '#3a3219');
+              carpetG.addColorStop(0.35, '#272110');
+              carpetG.addColorStop(1, '#0e0c06');
+              ctx.fillStyle = carpetG;
+              ctx.fillRect(0, floorY, W, H - floorY);
+
+              // Carpet perspective weave lines
+              ctx.strokeStyle = 'rgba(12, 10, 5, 0.32)';
+              for (let r = 1; r <= 10; r++) {
+                const y = floorY + Math.pow(r / 10, 1.7) * (H - floorY);
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+              }
+
+              // Soft CRT desk/monitor contact shadow + warm amber power LED bounce on carpet
+              const deskShadow = ctx.createRadialGradient(W * 0.5, H * 0.88, W * 0.06, W * 0.5, H * 0.90, W * 0.36);
+              deskShadow.addColorStop(0, 'rgba(0, 0, 0, 0.86)');
+              deskShadow.addColorStop(0.65, 'rgba(0, 0, 0, 0.42)');
+              deskShadow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+              ctx.fillStyle = deskShadow;
+              ctx.fillRect(0, floorY, W, H - floorY);
+
+              // Coiled dark CRT power & VGA cables in right foreground with subtle rim specular
+              for (let c = 0; c < 6; c++) {
+                ctx.beginPath();
+                ctx.moveTo(W * 0.64, H * (0.76 + c * 0.036));
+                ctx.bezierCurveTo(
+                  W * (0.74 + (c % 2) * 0.04), H * (0.73 + c * 0.042),
+                  W * (0.84 - (c % 3) * 0.02), H * (0.85 + c * 0.024),
+                  W * 1.02, H * (0.75 + c * 0.038)
+                );
+                ctx.strokeStyle = 'rgba(10, 9, 7, 0.92)';
+                ctx.lineWidth = (5.5 - c * 0.35) * dpr;
+                ctx.stroke();
+                ctx.strokeStyle = 'rgba(155, 140, 95, 0.14)';
+                ctx.lineWidth = 1.2 * dpr;
+                ctx.stroke();
+              }
+
+              // 5. Fine photographic film grain + cinematic vignette
+              if (brNoisePat) {
+                ctx.save();
+                ctx.globalAlpha = 0.55;
+                ctx.translate((now * 0.17) % 128, (now * 0.11) % 128);
+                ctx.fillStyle = brNoisePat;
+                ctx.fillRect(-128, -128, W + 256, H + 256);
+                ctx.restore();
+              }
+              const vig = ctx.createRadialGradient(W * 0.5, H * 0.48, Math.min(W, H) * 0.28, W * 0.5, H * 0.5, Math.max(W, H) * 0.72);
+              vig.addColorStop(0, 'rgba(0,0,0,0)');
+              vig.addColorStop(1, 'rgba(4, 3, 1, 0.76)');
+              ctx.fillStyle = vig;
+              ctx.fillRect(0, 0, W, H);
             }
             requestAnimationFrame(drawBackrooms);
           }
@@ -12749,7 +13066,7 @@ copyEmailBtn.addEventListener('click', () => {
 
         const badge = document.getElementById('subFocusBadge');
         if (badge) {
-          badge.textContent = (lang === 'ja' ? `スポット 0${subIdx + 1} / 03` : `SPOTLIGHT 0${subIdx + 1} / 03`);
+          badge.textContent = (lang === 'ja' ? `ピックアップ 0${subIdx + 1} / 03` : `SPOTLIGHT 0${subIdx + 1} / 03`);
         }
 
         const stepper = document.getElementById('spotlightStepper');
@@ -14508,4 +14825,20 @@ Seal: ${computeVouchSeal(role + '|' + name + '|' + body)}`);
       }
       animate();
     
+
+      // V35.0 Bulletproof Bottom-Right Footer Click Safety Net
+      const _footerActions = document.querySelector('.footer-actions');
+      if (_footerActions) {
+        _footerActions.addEventListener('click', ev => {
+          const btn = ev.target && ev.target.closest ? ev.target.closest('button') : null;
+          if (!btn) return;
+          if (btn.id === 'arenaTriggerBtn' && !arenaOpen) openArena('flip', ev);
+          else if (btn.id === 'vouchTriggerBtn' && !vouchOpen) openVouchModal('manual');
+          else if (btn.id === 'briefingBtn' && !briefingOpen) openBriefing(ev);
+          else if (btn.id === 'sourcesBtn' && sourcesPopover && !sourcesPopover.classList.contains('open')) {
+            ev.stopPropagation();
+            sourcesPopover.classList.add('open');
+          }
+        }, false);
+      }
 }

@@ -7144,3 +7144,93 @@ body:has(#arrivalGate:not(.hidden)) #lookDevDrawer {
   padding: 7px 4px !important;
   font-size: 10px !important;
 }
+
+
+/* === V35.0 PHOTOREALISTIC BACKROOMS CRT FIT + BOTTOM-RIGHT BUTTONS CLICKABILITY FIX === */
+.hud-shell {
+  z-index: 25 !important;
+}
+.hud-shell > footer,
+.footer-actions,
+.footer-actions > *,
+#arenaTriggerBtn,
+#vouchTriggerBtn,
+#sourcesBtn,
+#briefingBtn,
+#voyageUnlockWidget {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  position: relative !important;
+  z-index: 40 !important;
+}
+#arenaFxCanvas,
+#webgpuTslOverlay,
+#backroomsBgCanvas,
+#matrixMeteorCanvas,
+#psychedelicCanvas {
+  pointer-events: none !important;
+}
+
+/* Zero-cutoff responsive Backrooms ProSync P70 CRT container */
+#arrivalGate {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 10px 12px !important;
+}
+#arrivalGate #backroomsBgCanvas {
+  filter: blur(1.4px) contrast(1.06) saturate(0.94);
+  transform: scale(1.02);
+}
+#arrivalGate .crt-bezel,
+#arrivalGate .gate-card {
+  width: min(94vw, 600px) !important;
+  max-width: 600px !important;
+  max-height: calc(100dvh - 20px) !important;
+  overflow-y: auto !important;
+  padding: 14px 16px 12px !important;
+  border-radius: 14px !important;
+  background: linear-gradient(155deg, #c4baa2 0%, #9b9178 32%, #787059 72%, #554f3e 100%) !important;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 250, 235, 0.45),
+    inset 0 -4px 10px rgba(20, 16, 8, 0.65),
+    0 28px 80px rgba(0, 0, 0, 0.88),
+    0 0 120px rgba(18, 40, 160, 0.22) !important;
+  border: 1px solid rgba(220, 210, 185, 0.35) !important;
+}
+#arrivalGate .crt-screen {
+  padding: 14px 16px 12px !important;
+  border-radius: 12px !important;
+  background: radial-gradient(ellipse at 50% 42%, #0c1fb8 0%, #06117a 62%, #030738 100%) !important;
+  box-shadow:
+    inset 0 0 36px rgba(0, 0, 0, 0.72),
+    inset 0 2px 14px rgba(120, 175, 255, 0.22),
+    0 0 24px rgba(16, 48, 220, 0.35) !important;
+  gap: 8px !important;
+}
+#arrivalGate .crt-screen > * {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+#arrivalGate .gate-head,
+#arrivalGate .crt-menu-head {
+  padding-bottom: 6px !important;
+  margin-bottom: 4px !important;
+}
+#arrivalGate .gate-vol-box {
+  padding: 10px 12px !important;
+  gap: 7px !important;
+}
+#arrivalGate .syringe-stage {
+  min-height: 76px !important;
+  padding: 6px 0 2px !important;
+}
+#arrivalGate .syringe-stage svg,
+#arrivalGate .syringe-stage canvas {
+  max-height: 62px !important;
+}
+#arrivalGate .crt-bottom-bezel {
+  margin-top: 8px !important;
+  padding-top: 4px !important;
+}

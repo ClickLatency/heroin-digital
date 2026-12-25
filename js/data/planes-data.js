@@ -40,25 +40,25 @@ export const PLANES = [
           fogDensity: 0.016,
           duration: 21500,
           ja: {
-            tag: 'PLANE 01 // THE AI SOFTWARE FACTORY THRESHOLD (SINCE 2020)',
+            tag: '第01層 // AI開発工房の起点（2020年〜）',
             pillar: '2020年から静かに鍛え続けた「AI鍛冶場」。門の向こうに四次元の実行空間が直結する',
             title: '一本の刀に賭けるな。AIと人間規律で名刀を打ち続ける「鍛冶場」に賭けろ。',
             lead: '門が開いた先にあるのは虚無ではない。そのまま第2次元・四次元テッセラクトへと貫通する「AIソフトウェア工場」の心臓部だ。2020年から現場でじっくり鍛え上げ、複数エージェント統御、事前学習・自己反復QA、将来モデルのためのMCP人間統制までを自らの手で実装してきた母体がここにある。',
             offshoots: [
               {
-                seed: 'PROJECT 01 // AI SOFTWARE FACTORY & CROSS-AGENT HARNESS',
+                seed: '01 // 複数AIエージェントによる自律開発ライン',
                 product: 'CockpitとSCCH 26パス同期で複数AIエージェントを隔離統御。失敗ログを自動で回帰テストへ変え、人間の承認下で開発速度を複利加速する。',
                 gate: '米ソフト品質不良損失 年2.41兆ドル(CISQ)を削る自律開発工場 ｜ スナップショット解剖可',
                 snapId: 'ai-factory'
               },
               {
-                seed: 'PROJECT 02 // LLM PRE-TRAINING, SELF-ITERATION & QA EVALS',
+                seed: '02 // モデル事前学習・自己改善・ブラインド評価',
                 product: 'モデル事前学習データ整備、10課題ブラインド監査、自己反復QAプロトコルを構築。流行り言葉ではなく手戻り分数と正答単価でAIを鍛える。',
                 gate: '追加インフラ費 $0・14日起動 ｜ 独自評価データセットと盲検ゲートで幻覚を遮断',
                 snapId: 'llm-pretrain-qa'
               },
               {
-                seed: 'PROJECT 03 // BASELINE MCP & HUMAN REGULATION SYSTEMS',
+                seed: '03 // MCP権限境界と人間による承認・安全制御',
                 product: '次世代フロンティアモデルのためのMCP権限境界と人間最終承認（Egress Diff Preview）を実装。AIが暴走せず人間の判断力を拡張する安全骨格。',
                 gate: '最小権限サンドボックス＋人間統制プロトコル ｜ 次世代AI運用の標準規格',
                 snapId: 'mcp-regulation'
@@ -100,25 +100,25 @@ export const PLANES = [
           fogDensity: 0.013,
           duration: 21500,
           ja: {
-            tag: 'PLANE 02 // 4D TESSERACT: PARALLEL AGENTS, 3D REPLAY PARSERS & AI COACH',
+            tag: '第02層 // 四次元テッセラクト：並列検証・3Dリプレイ解析・AIコーチ',
             pillar: '裏返る四次元セルと分岐する子テッセラクト。壊れる未来を刈り取り、勝つ時間軸だけを現実化する',
             title: '時間を直線で歩くのをやめろ。無数の分岐を同時に検証する四次元の部屋から手を打て。',
             lead: '中央の超立方体が四次元回転で内側と外側を反転させ、周囲に分岐した子テッセラクト群が「失敗ルートの赤き消滅」と「検証通過ルートの黄金統合」を実演する。64MiBのFortniteバイナリを空間再構築する独自3DリプレイパーサーとAI競技コーチは、まさにこの四次元思考から生まれた。',
             offshoots: [
               {
-                seed: 'PROJECT 04 // UNOFFICIAL 3D REPLAY PARSERS (FORTNITE)',
+                seed: '04 // ローカル完結型 3Dリプレイ解析エンジン',
                 product: '大型タイトル（Fortnite等）の非公式3Dリプレイバイナリをローカル解析。建築・弾道・2名の交戦軌道を3D空間に完全再現し、ミリ秒単位で検証する。',
                 gate: '64 MiBオンデバイス高速解析・クラウド流出ゼロ ｜ 感覚論を終わらせる空間真実',
                 snapId: 'replay-parser-3d'
               },
               {
-                seed: 'PROJECT 05 // AI COMPETITIVE GAMING COACH',
+                seed: '05 // 競技ゲーミング向けAI戦術コーチ',
                 product: '3Dリプレイと生体反応データをAIコーチが統合解析。「もし0.4秒早く高所を取っていたら」という反事実分岐を提示し、選手の判断を劇的に進化させる。',
                 gate: '68回優勝・419回Top10・賞金$198.5K+の現場知見をAIコーチングアルゴリズムへ結晶化',
                 snapId: 'ai-gaming-coach'
               },
               {
-                seed: 'PROJECT 06 // PARALLEL TIMELINE PRUNING (MULTI-AGENT)',
+                seed: '06 // 複数エージェントによる並列シミュレーション',
                 product: '子テッセラクトが示す通り、複数のAIワーカーが競合する解法や30/60/90日事業ルートを同時試行し、壊れる分岐をシミュレーション内で先に捨てる。',
                 gate: '生成AI経済価値 年2.6〜4.4兆ドル(McKinsey)の本丸であるR&D時間軸を圧縮',
                 snapId: 'ai-factory'
@@ -160,25 +160,25 @@ export const PLANES = [
           fogDensity: 0.008,
           duration: 22000,
           ja: {
-            tag: 'PLANE 03 // AI ASTROPHYSICS SOLVERS & NATIONWIDE SCALE INFRASTRUCTURE',
+            tag: '第03層 // 宇宙物理ソルバーと全米規模の運用インフラ',
             pillar: 'AIが地球軌道・太陽系共鳴・銀河暗黒物質・930億光年の膨張方程式をリアルタイム解読する',
             title: '惑星から930億光年の宇宙網まで、極限の数式と100万人規模の現場をAIで統御する。',
             lead: '左上のライブ数理解析HUDを見てほしい。AIが地球J2摂動軌道（秒速7.66km）、太陽系リアプノフ安定限界、天の川銀河の暗黒物質ハロー（質量比84%）、観測可能な宇宙（直径930億光年）のフリードマン方程式を順次収束させる。この計算規律と同じ骨格で、全米U18リーグ自動化と100万人超のコミュニティ基盤を動かしてきた。',
             offshoots: [
               {
-                seed: 'PROJECT 07 // AUTOMATED NATIONWIDE U18 ESPORTS LEAGUE OPS',
+                seed: '07 // 全米U18 eスポーツリーグ運営の自動化',
                 product: '全米規模のU18 eスポーツリーグにおけるロスター照合、対戦表生成、年齢・規約監査、結果集計、配信テレメトリをAIと決定論ワークフローで一気通貫自動化。',
                 gate: '数週間かかっていた大会運営手作業を数分へ圧縮 ｜ 人的ミスと不正エントリーを排除',
                 snapId: 'u18-league-automation'
               },
               {
-                seed: 'PROJECT 08 // AI COMPLEX FORMULA SOLVERS & LINUX KVM LAB',
+                seed: '08 // 複雑数式ソルバー ＆ Linux KVM検証環境',
                 product: 'ケプラーJ2軌道摂動から銀河回転曲線、フリードマン宇宙膨張まで多階層方程式の境界破綻をAIで監査し、自社ベアメタルLinux KVM隔離環境で安全に並列計算する。',
                 gate: '世界防衛・宇宙・重要インフラ市場(2.887兆ドル SIPRI)に通じる決定論ソルバー基盤',
                 snapId: 'kvm-physics-solver'
               },
               {
-                seed: 'PROJECT 09 // 1M+ DISCORD MEMBERS & 1 BILLION+ CLICKS SCALE',
+                seed: '09 // 100万人超のコミュニティ運用 ＆ 累計10億クリック',
                 product: 'オンラインプラットフォーム（Discord等）で累計100万人以上のメンバーを管理・統制し、タレント・組織・企業との協業で累計10億回（1 BILLION+）以上のクリックを創出。',
                 gate: '極限トラフィックと実コミュニティ統治の両方を実証済みの圧倒的ディストリビューション力',
                 snapId: 'million-community-billion-clicks'
@@ -220,25 +220,25 @@ export const PLANES = [
           fogDensity: 0.020,
           duration: 22000,
           ja: {
-            tag: 'PLANE 04 // AI CELL MANIPULATION, COMPUTER VISION & HUMAN AUGMENTATION',
+            tag: '第04層 // 細胞解析・コンピュータビジョン・人体最適化',
             pillar: 'AIレーザーが分裂細胞の異常染色体を精密修復し、血流バイタルと免疫標的ロックへ連鎖する',
             title: 'AIが細胞の異常を見抜き、精密操作で修復する。生命科学も人間の認知強化も同じ計測規律の上にある。',
             lead: '中央の有糸分裂を見てほしい。AIコンピュータビジョンの走査リングが赤く変異した染色体部位を即座に捕捉し、2本の光ピンセット・マイクロビームが健全なエメラルド黄金へと修復してから細胞分裂を完了させる。左の血流ではHRV・酸素リカバリ波が脈打ち、右ではAI誘導免疫細胞が異常標的を無力化する。医療の進化と人間の認知増強を直結させる実演だ。',
             offshoots: [
               {
-                seed: 'PROJECT 10 // COMPUTER VISION PIPELINES & CELL MANIPULATION QA',
+                seed: '10 // 医療・細胞解析向けコンピュータビジョン基盤',
                 product: '独自CVモデル学習からソフト・ハード端末への推論パイプライン、さらに細胞操作・顕微鏡タイムラプスの偽陽性遮断までを一貫構築。創薬と再生医療の誤判定を防ぐ。',
                 gate: '1新薬平均26.7億ドル(Deloitte)・失敗率91.5%(ASPE)の創薬R&Dを守る72標的CV監査網',
                 snapId: 'cv-pipeline-hardware'
               },
               {
-                seed: 'PROJECT 11 // LIVE DATA & COGNITIVE AUGMENTATION VIA AI',
+                seed: '11 // リアルタイムデータ解析と認知パフォーマンス支援',
                 product: 'Fortnite等のリアルタイム交戦テレメトリと、睡眠・HRV・238ms反応速度などの生体データをAIで統合解析。人間の集中力・回復力・意思決定速度を科学的に増強する。',
                 gate: 'ウェルネスと競技現場で実証済み ｜ 感覚頼みの根性論を再現可能な生体工学へ変換',
                 snapId: 'live-analytics-cognitive'
               },
               {
-                seed: 'PROJECT 12 // AI-AUGMENTED MEDICINE & BIOMARKER LEDGERS',
+                seed: '12 // AI医療支援とバイオマーカー分離台帳',
                 product: 'AI誘導による標的免疫ロックと、患者の主観ログ／センサー客観バイオマーカーをスキーマレベルで完全分離する臨床台帳により、次世代予防医療と長寿研究を加速する。',
                 gate: '38項目検証済みコアを85%流用 ｜ 医療・ウェルネス・ヒューマンパフォーマンス横断基盤',
                 snapId: 'clinical-bio-medicine'
@@ -280,25 +280,25 @@ export const PLANES = [
           fogDensity: 0.015,
           duration: 22200,
           ja: {
-            tag: 'PLANE 05 // 5 EMOTIONAL STAGES, COLOR-CODED BRAIN ATLAS & P2P MENTORSHIP',
+            tag: '第05層 // 感情マッピング・大脳アトラス・現場メンタリング',
             pillar: '恐怖（扁桃体・赤）→孤立痛（帯状回・紫）→渇望（線条体・金）→帰属（前頭内側・緑）→覚醒フロー（青）へと脳が色分け発火する',
             title: '表面の殻を透かした奥にある深層ネットワーク。AIと5年超の人間育成現場がマズロー第3階層を解く。',
             lead: '外皮が透過した脳の内部で、人間の感情5段階（①脅威と恐怖＝赤の扁桃体・脳幹 → ②孤立の痛み＝紫の帯状回・島皮質・海馬 → ③好奇心と報酬駆動＝金の側坐核・線条体 → ④帰属と信頼＝緑の内側前頭前野・TPJ → ⑤極限フロー＝青の背外側前頭前野・視覚野・小脳）が刺激ごとに色分け発火しカメラが各部位を捉える。5年超の毎日運営（全米U18最後のオリジナル創設組織XPLOC）とP2P指導陣がこの神経回路を現実の成長へ繋ぐ。',
             offshoots: [
               {
-                seed: 'PROJECT 13 // 5+ YRS DAILY OPS & LAST FOUNDING U18 ESPORTS ORG',
+                seed: '13 // 2020年から続く現役U18名門チームの現場運営',
                 product: '2020年から毎日稼働。Calvin Tampubolon・Jeffrey Okabeが率いるXP League OCは全米最長のU18全国優勝組織であり、複数名のFNCS選手・プロを輩出。PlayVS全米大学・高校Fortnite優勝も達成。現在は親ブランドBYTEの中核アンカーとして機能。',
                 gate: '$350K+運用収益・毎日現場コミット ｜ 広告型SNSが壊したマズロー第3階層（帰属）の実働解',
                 snapId: 'xploc-founding-org'
               },
               {
-                seed: 'PROJECT 14 // P2P COACHING & MENTORSHIP STAFF TEAM',
+                seed: '14 // 一人ひとりに伴走するP2Pコーチング体制',
                 product: 'ビジネス・競技ゲーミング・ソフトウェア工学の3領域で、人と人が直接向き合うP2Pコーチング＆メンター陣を組織。AIが準備を整え、人間コーチが人生を変える対話を担う。',
                 gate: '世界の6人に1人が孤独(WHO 2025)・年1兆ドル損失に対し、本物の師弟と仲間の結束を提供',
                 snapId: 'p2p-mentorship-staff'
               },
               {
-                seed: 'PROJECT 15 // INNER NEURAL COGNITIVE GRAPHS & SELF-ITERATION',
+                seed: '15 // 認知グラフによる振り返りと継続改善',
                 product: '外皮の奥で輝く神経網のように、ブラックボックス採点を排して本人が思考・感情・意思決定の内部グラフを所有し、AIと共に自己反復成長できる認知基盤。',
                 gate: '人間理解の現場実績 × 26パス自己反復AIハーネスを両方持つ唯一の創業者ポジション',
                 snapId: 'mcp-regulation'
@@ -340,25 +340,25 @@ export const PLANES = [
           fogDensity: 0.016,
           duration: 22500,
           ja: {
-            tag: 'PLANE 06 // MOLECULAR STORYLINE IN ACTION, SECURITY RESEARCH & CUSTOM HARDWARE',
+            tag: '第06層 // 分子構造の精密さ・セキュリティ研究・独自ハードウェア',
             pillar: '個別分子ショーケース（Δ9-THC → CBD → アナンダミド） → CB1受容体ロック → 次次元へ繋ぐDNA二重螺旋トランジション',
             title: '1つひとつの分子構造が固有の使命を宿す。1結合・1ビットの精度が世界を分ける。',
             lead: 'まず閉環アゴニスト鍵 Δ9-THC、次に同一化学式 C₂₁H₃₀O₂ で開環シールドとなる CBD、さらに脳内内因性神経脂質アナンダミド (C₂₂H₃₇NO₂) を1種類ずつ単独PBRモデルで精密に解剖。続いて7回膜貫通CB1受容体への選択的ロックと細胞内シグナル伝達を実証し、次の次元へ移る最後の瞬間のみ2nmのB-DNA二重螺旋が出現して次章へと誘う。',
             offshoots: [
               {
-                seed: 'PROJECT 16 // SECURITY TESTING RESEARCH (SONY → WINDOWS)',
+                seed: '16 // 実機・OSセキュリティ検証（Sony実証済・次はWindows）',
                 product: 'ゲームおよびプラットフォームの低レイヤ境界・耐改ざん・カーネル保護のセキュリティ検証研究（検証達成: Sony境界 ｜ 次期研究対象: Windows / Microsoft保護境界）。攻撃手法を知り尽くすからこそ堅牢な盾が作れる。',
                 gate: '米国平均1,022万ドルの過去最高データ侵害損失(IBM 2025)に対抗する実践的バイナリ・境界監査力',
                 snapId: 'security-research-kernel'
               },
               {
-                seed: 'PROJECT 17 // HARDWARE DEV: CV ENDPOINTS, FIRMWARE & PCBS',
+                seed: '17 // ハードウェア開発：診断ソフト・ファームウェア・独自基板',
                 product: 'Mac用ペアリング診断スイートBridgeConnector($39)から、署名済みインラインFW、CVハードエンドポイント、小ロット追跡可能な専用基板(PCB/FPGA)までを一気通貫で開発。',
                 gate: 'ソフト実需と単体粗利($25/件)を証明した後にのみハード製造へ進む在庫リスクゼロ設計',
                 snapId: 'hardware-pcb-endpoints'
               },
               {
-                seed: 'PROJECT 18 // MOLECULAR LOCK PRECISION & HEX-CRYPTOLOGY',
+                seed: '18 // 分子結合レベルの暗号設計と署名保護',
                 product: 'ピラン環1つの開閉が受容体ロックと細胞内カスケードを180度変えるように、多層16進プロトコルと鍵派生の1ビット境界をAIファジングで徹底検証する。',
                 gate: '分子幾何学からファームウェア暗号署名まで貫く「1結合・1ビット」の職人規律',
                 snapId: 'security-research-kernel'
@@ -400,25 +400,25 @@ export const PLANES = [
           fogDensity: 0.011,
           duration: 22500,
           ja: {
-            tag: 'PLANE 07 // SLOW COOKING SINCE 2020: B2B · B2C · NON-PROFIT & GLOBAL PARTNERS',
+            tag: '第07層 // 2020年からの積み上げ：B2B・B2C・非営利とパートナー実績',
             pillar: '2020年から仕込み続け、Red Bull・Norton・RESPAWN・Npay・USA Games・COPEと実績を刻み、今コミュニティと加速する',
             title: '2020年から静かに火を絶やさず仕込んできた。今こそ、仲間と共に本線へフル加速する時だ。',
             lead: '昨日の出口を回る群衆のループを抜け、俺たちはB2B・B2C・非営利の3領域すべてで実働できる複合エンジンを築き上げた。Red Bull Gaming、Norton Gaming、RESPAWN、USA Games Orlando 2022、韓国Npay、COPEとの協業実績、100万人超のコミュニティ管理、10億クリックの到達力。基礎工事は終わった。ここから先はあなたと共に走る。',
             offshoots: [
               {
-                seed: 'PROJECT 19 // B2B, B2C & NON-PROFIT OPERATIONAL CAPACITY',
+                seed: '19 // 法人・個人・非営利を横断する実務遂行力',
                 product: '法人向けAI監査・リーグ自動化(B2B)、個人向けコーチング・診断ソフト・ハード(B2C)、青少年育成・保護者連合連携(Non-Profit)の3車線を同一基盤で自在に運用できる実行体制。',
                 gate: '単一市場の景気変動に左右されない3セクター横断キャッシュフロー＆社会的信用構造',
                 snapId: 'multi-sector-b2b-b2c-np'
               },
               {
-                seed: 'PROJECT 20 // PROVEN BRAND PEDIGREE & 1 BILLION+ REACH',
+                seed: '20 // 大手ブランドとの協業実績と累計10億リーチ',
                 product: 'Red Bull Gaming、Norton Gaming、RESPAWN、USA Games Orlando 2022、Npay(Korea)、COPEと協業。100万人超のDiscord統治と10億回超のクリック実績が新製品の初速を保証する。',
                 gate: 'ゼロから集客に苦しむスタートアップとは一線を画す「実証済みの展開チャネルとブランド信頼」',
                 snapId: 'million-community-billion-clicks'
               },
               {
-                seed: 'PROJECT 21 // SLOW COOKING SINCE 2020 → ACCELERATE TOGETHER',
+                seed: '21 // 2020年から温めてきた基盤を、ここから一気に加速する',
                 product: '6年間の現場鍛錬と30/60/90日オフランプ規律の上に、直接出資（$1,500創業枠 / R1 AI基盤枠）、$10エメラルド挑戦、チップ支援、$4.99市民評議会まで全ての入口を開いた。',
                 gate: '下の「支援・出資 / Donate | Invest」から全12案件の設計スナップショットとパートナーロゴを確認可能',
                 snapId: 'multi-sector-b2b-b2c-np'
