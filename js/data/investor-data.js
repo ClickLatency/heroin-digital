@@ -58,7 +58,8 @@ export const ABOUT_DOSSIER = {
             { num: '3 SECTORS', enT: 'B2B, B2C & NON-PROFIT CAPACITY', jaT: 'B2B・B2C・非営利の3領域実行力', enD: 'Full operational capacity across enterprise B2B automation/audits, direct-to-consumer (B2C) tools/hardware, and Non-Profit youth/parent initiatives.', jaD: '法人B2B・消費者直販B2C・非営利(青少年/保護者支援)の全3セクターで実働実績を持つ稀有な母体。' },
             { num: 'P2P TEAM', enT: 'P2P COACHING & MENTORSHIP STAFF', jaT: 'P2P専門コーチング＆メンター陣', enD: 'Live person-to-person coaching staff spanning Business, Competitive Gaming, and Software Engineering, augmented by custom AI harnesses.', jaD: 'ビジネス・競技ゲーミング・ソフトウェア工学を担う対人密着スタッフ陣とAI基盤の融合。' },
             { num: 'REMOTE OPS', enT: 'REMOTE TOURNAMENT ADMIN & CLOUD BROADCAST STUDIO', jaT: '遠隔大会運営統括＆クラウド放送スタジオ', enD: 'Specialty in borderless, remote-first tournament administration—orchestrating distributed multi-region brackets, cross-timezone check-ins, remote lobby/server dispatch, and anti-cheat enforcement—paired with a cloud-native remote broadcast studio (multi-cam observer switching, live telemetry HUD overlays, and global multi-platform stream production with zero physical venue footprint).', jaD: '地域や会場に縛られない完全遠隔型の大会運営統括（多地域ブラケット管理・時差対応チェックイン・遠隔ロビー進行・不正検証）を専門とし、低遅延クラウド放送スタジオ（遠隔マルチカメラ切替・ライブHUD・グローバル同時配信）を自社一貫運用。' },
-            { num: 'FULL-STACK', enT: 'VERTICAL AI, 3D TELEMETRY & INFRASTRUCTURE', jaT: '垂直統合AI・3D解析・低レイヤ実装', enD: 'Vertically integrated engineering across multi-agent software factories (Cockpit/SCCH), nationwide U18 league automation, frame-accurate 3D replay parsers, CV-to-hardware endpoints, and kernel security research—shipping production systems without third-party agency drag.', jaD: 'マルチエージェント開発工場(Cockpit/SCCH)、全米リーグ自動化、3Dリプレイ解析、CVハード端末、境界セキュリティ研究まで外部依存なく一貫実装。' }
+            { num: 'ALTITUDE+', enT: 'ALTITUDE SPEED+ · VOICE AGENTS · AI RED-TEAMING', jaT: 'Altitude Speed+・音声AI・AIレッドチーミング', enD: 'Built Altitude Speed+—our model-agnostic take on OpenAI\'s viral Skydive workflow that works across any LLM/AI/Agent on flat-rate subscriptions instead of metered APIs—alongside custom-trained voice agents, offline LLM stress-testing, white/red-hat pen testing, cryptographic attack research, and AI counter-defense.', jaD: 'OpenAI発のSkydive着想を任意のLLM/エージェントへ拡張しAPI従量課金ではなくサブスク枠で動かす自社製「Altitude Speed+」、独自訓練した音声エージェント、オフラインLLM限界検証、ホワイト/レッドハット侵入試験・暗号攻撃とAI防御戦略まで一貫実装。' },
+            { num: 'FULL-STACK', enT: 'VERTICAL AI, 3D TELEMETRY & INFRASTRUCTURE', jaT: '垂直統合AI・3D解析・低レイヤ実装', enD: 'Vertically integrated engineering across multi-agent software factories (Cockpit/SCCH), remote tournament automation, frame-accurate 3D replay parsers, CV-to-hardware endpoints, and kernel security research—shipping production systems without third-party agency drag.', jaD: 'マルチエージェント開発工場(Cockpit/SCCH)、遠隔大会自動化、3Dリプレイ解析、CVハード端末、境界セキュリティ研究まで外部依存なく一貫実装。' }
           ]
         }
       };
@@ -364,6 +365,36 @@ export const INVESTOR_PROJECT_SNAPSHOTS = [
           howJa: '完全分散クラウド構成により、遠隔運営チームと自動化ボットが多地域の選手・オブザーバーを統括。低遅延の試合映像とリアルタイム統計をクラウドスイッチャーとWebGL HUDへ直結し、スポンサー枠を組み込んだグローバル同時配信を一貫実行します。',
           setupEn: 'REMOTE SCALE ARCHITECTURE: [Global / Multi-Region Players & Observers] -> [Remote Tournament Admin & Anti-Cheat Core] -> [Cloud Remote Broadcast Studio + Live Telemetry HUD] -> [Multi-Platform Global Distribution & Recurring Rights]',
           setupJa: '遠隔スケール構造: [多地域プレイヤー＆遠隔オブザーバー] → [遠隔大会運営＆不正対策コア] → [クラウド遠隔放送スタジオ＆ライブHUD] → [グローバル同時配信＆継続スポンサー収益]'
+        },
+        {
+          id: 'altitude-speed-plus',
+          cat: 'ai',
+          code: 'SNAP 16 // ALTITUDE SPEED+ (MODEL-AGNOSTIC SKYDIVE ENGINE)',
+          titleEn: 'Altitude Speed+: Model-Agnostic Skydive Workflow Powered by Subscriptions',
+          titleJa: 'Altitude Speed+: 任意のLLMで動作するサブスク駆動型Skydiveエンジン',
+          status: 'BUILT IN-HOUSE · ANY LLM / ANY AGENT · ZERO METERED API BURN',
+          kpis: ['WORKS WITH ANY LLM / AGENT', 'SUBSCRIPTION-POWERED (NO API BILLS)', 'CROSS-MODEL ORCHESTRATION'],
+          aboutEn: 'Inspired by OpenAI\'s viral Skydive workflow, we engineered Altitude Speed+—our own model-agnostic version that runs across any LLM, AI platform, or autonomous agent while utilizing standard flat-rate subscriptions instead of burning expensive per-token API bills.',
+          aboutJa: '話題となったOpenAIのSkydiveに着想を得て、任意のLLM・AI・自律エージェントを横断し、高額な従量課金APIではなく既存の定額サブスクリプション枠で稼働する自社版「Altitude Speed+」を開発しました。',
+          howEn: 'Abstracts multi-agent task routing, context handoffs, and parallel execution away from vendor lock-in. Teams keep full high-speed agentic velocity across frontier and local models while cutting recurring inference burn to predictable flat-rate seats.',
+          howJa: 'マルチエージェントのタスク配分・コンテキスト引継ぎ・並列実行を特定ベンダーから切り離し、最新フロンティアモデルからローカルモデルまで定額コストで高速稼働させます。',
+          setupEn: 'EXECUTION ADVANTAGE: [Any Frontier or Local LLM] -> [Altitude Speed+ Subscription Router] -> [Parallel Multi-Agent Execution] -> [Zero Per-Token API Overhead]',
+          setupJa: '実行優位性: [任意のLLM/エージェント] → [Altitude Speed+ サブスク実行ルーター] → [並列エージェント稼働] → [API従量コストを劇的に圧縮]'
+        },
+        {
+          id: 'voice-agents-red-team',
+          cat: 'security',
+          code: 'SNAP 17 // VOICE AGENTS · LOCAL LLM STRESS-TESTING · AI COUNTER-DEFENSE',
+          titleEn: 'Custom Voice Agents, Offline LLM Red-Teaming & Cryptographic AI Defense',
+          titleJa: '独自訓練音声エージェント・オフラインLLM限界検証・暗号/AI防御戦略',
+          status: 'ACTIVE R&D · OFFENSIVE & DEFENSIVE AI SECURITY · CUSTOM VOICE',
+          kpis: ['IN-HOUSE TRAINED VOICE AGENTS', 'OFFLINE LLM STRESS-TESTING', 'WHITE/RED-HAT & CRYPTO DEFENSE'],
+          aboutEn: 'Real defensive engineering requires knowing how systems break. We have trained custom voice agents in-house, systematically stress-tested and broken multiple offline local LLMs to map alignment and failure boundaries, and run white-hat/red-hat penetration testing, cryptographic attack modeling, and AI counter-defense strategies.',
+          aboutJa: '強固な防御は壊れ方を知ることから始まります。独自訓練したリアルタイム音声エージェントの構築に加え、複数のオフラインLLMの限界検証・破壊テスト、ホワイト/レッドハット侵入試験、暗号攻撃解析およびAIカウンターディフェンス戦略を実践しています。',
+          howEn: 'Combines hands-on red-team probing (prompt/model boundary testing, cryptographic attack surfaces, firmware/endpoint hardening) with live operational voice agents—giving partners production AI systems that are battle-tested before touching real users.',
+          howJa: 'モデル境界検証・暗号攻撃面の洗い出し・ハードウェア/エンドポイント堅牢化といった実戦的レッドチーム知見を、そのまま運用レベルの音声エージェントとAI防御設計へ還元しています。',
+          setupEn: 'SECURITY & VOICE STACK: [Custom-Trained Voice Agents] + [Offline LLM Boundary Audits] + [White/Red-Hat Pen Testing & Crypto Counter-Defense] -> [Hardened Production AI]',
+          setupJa: 'セキュリティ＆音声基盤: [独自音声エージェント] ＋ [オフラインLLM境界監査] ＋ [侵入試験・暗号防御] → [実戦堅牢化AI]'
         }
       ];
 
