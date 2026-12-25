@@ -1674,6 +1674,7 @@ export function startAppCore() {
       const _initW = window.innerWidth;
       const _initDev = _initW <= 680 ? 'mobile' : (_initW <= 1180 ? 'tablet' : 'desktop');
       document.documentElement.setAttribute('data-device', _initDev);
+      document.documentElement.setAttribute('data-plane', '0');
       const _initFov = _initDev === 'mobile' ? 63 : (_initDev === 'tablet' ? 58 : 56);
       const camera = new THREE.PerspectiveCamera(_initFov, _initW / Math.max(1, window.innerHeight), 0.1, 260);
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
@@ -7386,27 +7387,27 @@ export function startAppCore() {
       registerPin(6, 6.8, 5.4, -16.5, 'DTLA摩天楼と6番街バイアダクトへ加速', 'B2B・B2C・非営利の3車線が複利合流する本線', 'DTLA SKYLINE & 6TH ST VIADUCT', 'B2B, D2C & Non-Profit lanes compounding across Los Angeles');
 
       // =====================================================================
-      // WORLD 6 (PLANE 08 — SKY): LIVING 3D CITIES & MULTI-SCALE DRONE FLYOVER
-      //   01 Orange County, CA (NO LA — Costa Mesa HQ, Newport, Huntington, Irvine, Anaheim)
-      //   02 Osaka, Japan      (Dotonbori Canal Street, Osaka Castle, Umeda Sky, Abeno, Bay)
-      //   03 Sicily, Italy     (Taormina Corso Umberto, Teatro Antico, Catania, 3,357m Mt. Etna)
-      //   04 Seoul, Korea      (Gangnam Teheran-ro, Lotte World Tower, Banpo Han River, Namsan)
-      //   05 New York City     (Lower Manhattan Broadway Canyon, One WTC, Brooklyn Bridge, Empire State)
-      //   06 Paris, France     (Champs-Élysées Haussmann Boulevards, Eiffel Tower, Louvre, Notre-Dame)
+      // WORLD 6 (PLANE 08 — SKY): SCULPTED 3D TERRAIN & FULL LIVING 3D ECOSYSTEM
+      //   01 Orange County, CA (NO LA — Costa Mesa HQ, SNA Airport, Newport, Huntington, Irvine, Anaheim)
+      //   02 Osaka, Japan      (Dotonbori Canal Street, Osaka Castle, Umeda Sky, Abeno, Bay & Mt. Ikoma)
+      //   03 Sicily, Italy     (Taormina Cliffs, Teatro Antico, Catania Harbor, 3,357m 3D Mt. Etna Cone)
+      //   04 Seoul, Korea      (Gangnam Teheran-ro, Lotte World Tower, Han River Basin, Mt. Namsan & Bukhansan)
+      //   05 New York City     (Manhattan Schist Ridge, One WTC, Brooklyn Bridge, Hudson/East Rivers & Palisades)
+      //   06 Paris, France     (Seine River Valley, Champs-Élysées, Eiffel Tower, Louvre, Montmartre Butte)
       // =====================================================================
       const w6 = new THREE.Group();
       w6.visible = false;
       scene.add(w6);
       worldGroups.push(w6);
 
-      // Atmospheric Golden-Hour / Twilight Sky Dome + High-Altitude Drifting Cloud Deck
-      const w6Hemi = new THREE.HemisphereLight(0xa5d8ff, 0x1e2433, 1.05);
+      // Atmospheric Golden-Hour / Twilight Lighting Rig + Sky Dome + High-Altitude Drifting Cloud Deck
+      const w6Hemi = new THREE.HemisphereLight(0xb2e2ff, 0x222b3d, 1.18);
       w6.add(w6Hemi);
-      const w6Sun = new THREE.DirectionalLight(0xffe7c2, 2.35);
-      w6Sun.position.set(52, 74, 38);
+      const w6Sun = new THREE.DirectionalLight(0xffe7c2, 2.55);
+      w6Sun.position.set(58, 78, 42);
       w6.add(w6Sun);
-      const w6Rim = new THREE.DirectionalLight(0x5efce8, 1.05);
-      w6Rim.position.set(-48, 36, -58);
+      const w6Rim = new THREE.DirectionalLight(0x5efce8, 1.15);
+      w6Rim.position.set(-54, 40, -62);
       w6.add(w6Rim);
 
       const w6SkyMat = new THREE.ShaderMaterial({
@@ -7442,18 +7443,18 @@ export function startAppCore() {
           }
         `
       });
-      const w6SkyDome = new THREE.Mesh(new THREE.SphereGeometry(260, 32, 20), w6SkyMat);
+      const w6SkyDome = new THREE.Mesh(new THREE.SphereGeometry(280, 32, 20), w6SkyMat);
       w6SkyDome.position.set(0, 0, -28);
       w6.add(w6SkyDome);
 
-      // Soft Drifting Volumetric-Style Cloud Cards at y = 21..29 for silky sky-ascents between cities
+      // Soft Drifting Volumetric-Style Cloud Cards at y = 22..31
       const w6CloudTex = (function() {
         const cv = document.createElement('canvas');
         cv.width = 256; cv.height = 256;
         const ctx = cv.getContext('2d');
         const g = ctx.createRadialGradient(128, 128, 12, 128, 128, 120);
-        g.addColorStop(0.0, 'rgba(226, 238, 255, 0.26)');
-        g.addColorStop(0.45, 'rgba(186, 214, 248, 0.11)');
+        g.addColorStop(0.0, 'rgba(226, 238, 255, 0.24)');
+        g.addColorStop(0.45, 'rgba(186, 214, 248, 0.10)');
         g.addColorStop(1.0, 'rgba(15, 23, 42, 0.0)');
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, 256, 256);
@@ -7463,43 +7464,95 @@ export function startAppCore() {
       for (let ci = 0; ci < 18; ci++) {
         const cl = new THREE.Mesh(
           new THREE.PlaneGeometry(46 + (ci % 4) * 14, 34 + (ci % 3) * 12),
-          new THREE.MeshBasicMaterial({ map: w6CloudTex, transparent: true, opacity: 0.45, depthWrite: false, side: THREE.DoubleSide })
+          new THREE.MeshBasicMaterial({ map: w6CloudTex, transparent: true, opacity: 0.42, depthWrite: false, side: THREE.DoubleSide })
         );
         cl.rotation.x = -Math.PI / 2;
-        cl.position.set(((ci * 37) % 120) - 60, 20.5 + (ci % 5) * 2.1, -28 + (((ci * 53) % 110) - 55));
+        cl.position.set(((ci * 37) % 120) - 60, 22.0 + (ci % 5) * 2.2, -28 + (((ci * 53) % 110) - 55));
         w6.add(cl);
         w6Clouds.push({ mesh: cl, vx: (ci % 2 === 0 ? 1 : -1) * (0.45 + (ci % 3) * 0.18) });
       }
 
-      // Rich Multi-Style 3D Building Facade Textures (Modern Glass Curtain-Wall, Warm Haussmann/Mediterranean Stone, Neon/Retail Podium)
-      function makeW6FacadeTexture(bgHex, winWarmCss, winCoolCss, rows, cols) {
+      // LIVE ANIMATED BUILDING FACADE TEXTURES (Simulates Real Life Inside Office & Apartment Windows!)
+      // Individual rooms turn lights on/off, shift warm tungsten living rooms vs cyan studio monitors, and show interior silhouettes!
+      function createAnimatedW6FacadeRig(bgHex, warmA, warmB, coolCss, rows, cols) {
         const cv = document.createElement('canvas');
-        cv.width = 128; cv.height = 256;
+        cv.width = 160; cv.height = 320;
         const ctx = cv.getContext('2d');
-        ctx.fillStyle = bgHex;
-        ctx.fillRect(0, 0, 128, 256);
-        const cw = 128 / cols, rh = 256 / rows;
-        for (let r = 0; r < rows; r++) {
-          ctx.fillStyle = 'rgba(8, 13, 24, 0.55)';
-          ctx.fillRect(0, r * rh, 128, 2);
-          for (let c = 0; c < cols; c++) {
-            const h = Math.sin(r * 41.3 + c * 97.7) * 43758.5453;
-            const rnd = h - Math.floor(h);
-            if (rnd > 0.28) {
-              ctx.fillStyle = rnd > 0.72 ? winCoolCss : winWarmCss;
-              ctx.fillRect(c * cw + 2, r * rh + 3, Math.max(2, cw - 4), Math.max(2, rh - 5));
-            }
-          }
-        }
         const tex = new THREE.CanvasTexture(cv);
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.wrapS = THREE.RepeatWrapping;
         tex.wrapT = THREE.RepeatWrapping;
-        return tex;
+
+        const rooms = [];
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const h = Math.sin(r * 41.3 + c * 97.7 + rows * 3.1) * 43758.5453;
+            const rnd = h - Math.floor(h);
+            rooms.push({
+              r, c,
+              lit: rnd > 0.24,
+              mode: rnd > 0.74 ? 2 : (rnd > 0.48 ? 1 : 0),
+              hasPerson: rnd > 0.56,
+              personPhase: rnd * Math.PI * 2,
+              nextFlip: 0.4 + rnd * 3.8
+            });
+          }
+        }
+
+        const paint = (tNow) => {
+          ctx.fillStyle = bgHex;
+          ctx.fillRect(0, 0, cv.width, cv.height);
+          const cw = cv.width / cols, rh = cv.height / rows;
+          for (let r = 0; r < rows; r++) {
+            ctx.fillStyle = 'rgba(7, 11, 20, 0.72)';
+            ctx.fillRect(0, r * rh, cv.width, 2.2);
+          }
+          for (let i = 0; i < rooms.length; i++) {
+            const rm = rooms[i];
+            if (tNow >= rm.nextFlip) {
+              // Organic room occupancy toggle (apartments & offices turning lights on/off)
+              if (((i + Math.floor(tNow * 3.0)) % 7) === 0) rm.lit = !rm.lit;
+              rm.nextFlip = tNow + 0.9 + ((i * 19) % 11) * 0.35;
+            }
+            const x = rm.c * cw + 2.2;
+            const y = rm.r * rh + 3.0;
+            const w = Math.max(2.5, cw - 4.4);
+            const h = Math.max(2.5, rh - 5.2);
+            if (!rm.lit) {
+              ctx.fillStyle = 'rgba(13, 21, 36, 0.85)';
+              ctx.fillRect(x, y, w, h);
+              continue;
+            }
+            ctx.fillStyle = rm.mode === 2 ? coolCss : (rm.mode === 1 ? warmB : warmA);
+            ctx.fillRect(x, y, w, h);
+            // Subtle warm ceiling glow bar
+            ctx.fillStyle = 'rgba(255, 250, 235, 0.35)';
+            ctx.fillRect(x, y, w, Math.max(1.2, h * 0.22));
+            // Moving human silhouette / desk activity inside lit rooms!
+            if (rm.hasPerson && w >= 5) {
+              const px = x + w * (0.25 + 0.50 * (0.5 + 0.5 * Math.sin(tNow * 1.4 + rm.personPhase)));
+              ctx.fillStyle = 'rgba(14, 18, 28, 0.72)';
+              ctx.fillRect(px - 1.1, y + h * 0.36, 2.3, h * 0.64);
+              ctx.beginPath();
+              ctx.arc(px, y + h * 0.28, 1.15, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          tex.needsUpdate = true;
+        };
+        paint(0);
+        return { tex, paint };
       }
-      const w6GlassTowerTex = makeW6FacadeTexture('#101d33', 'rgba(255,216,152,0.88)', 'rgba(125,211,252,0.85)', 24, 8);
-      const w6StoneMidTex   = makeW6FacadeTexture('#2c2825', 'rgba(255,210,135,0.85)', 'rgba(254,243,199,0.72)', 10, 6);
-      const w6RetailPodTex  = makeW6FacadeTexture('#182234', 'rgba(255,224,160,0.95)', 'rgba(94,252,232,0.88)', 5, 5);
+
+      const w6GlassFacadeRig = createAnimatedW6FacadeRig(
+        '#101d33', 'rgba(255,214,142,0.92)', 'rgba(255,236,190,0.88)', 'rgba(125,211,252,0.90)', 22, 10
+      );
+      const w6StoneFacadeRig = createAnimatedW6FacadeRig(
+        '#2c2724', 'rgba(255,205,125,0.90)', 'rgba(254,240,195,0.84)', 'rgba(186,230,253,0.78)', 10, 7
+      );
+      const w6GlassTowerTex = w6GlassFacadeRig.tex;
+      const w6StoneMidTex   = w6StoneFacadeRig.tex;
+      let _w6LastFacadeTick = -1;
 
       function w6LngToTileX(lng, z) { return ((lng + 180.0) / 360.0) * Math.pow(2, z); }
       function w6LatToTileY(lat, z) {
@@ -7507,11 +7560,144 @@ export function startAppCore() {
         return ((1.0 - Math.log(Math.tan(rad) + 1.0 / Math.cos(rad)) / Math.PI) / 2.0) * Math.pow(2, z);
       }
 
+      // Deterministic Multi-Octave 2D Value/FBM Noise for Real 3D Hills, Ridges, Cliffs & Volcanoes
+      function w6Hash2(x, y) {
+        const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
+        return s - Math.floor(s);
+      }
+      function w6Noise2(x, y) {
+        const ix = Math.floor(x), iy = Math.floor(y);
+        const fx = x - ix, fy = y - iy;
+        const ux = fx * fx * (3.0 - 2.0 * fx);
+        const uy = fy * fy * (3.0 - 2.0 * fy);
+        const a = w6Hash2(ix, iy);
+        const b = w6Hash2(ix + 1, iy);
+        const c = w6Hash2(ix, iy + 1);
+        const d = w6Hash2(ix + 1, iy + 1);
+        return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+      }
+      function w6Fbm(x, y) {
+        return (
+          w6Noise2(x, y) * 0.55 +
+          w6Noise2(x * 2.13 + 5.2, y * 2.13 + 1.7) * 0.28 +
+          w6Noise2(x * 4.41 + 9.1, y * 4.41 + 3.4) * 0.17
+        );
+      }
+
+      // TRUE 3D SCULPTED CITY TOPOGRAPHY (Immediate 3D Coastal Cliffs, River Channels, Basins, Hills & Mountains!)
+      // Returns { h: worldY, water: boolean } where water basins sit below 0 and land rises in sculpted 3D relief!
+      function w6ComputeProceduralTopography(spec, u, v) {
+        const n1 = w6Fbm(u * 5.5 + 1.3, v * 5.5 + 2.7);
+        const n2 = w6Fbm(u * 13.0 + 7.1, v * 13.0 + 4.3);
+        const ridge = Math.pow(1.0 - Math.abs(n1 * 2.0 - 1.0), 1.6);
+        let h = 0.75 + n1 * 0.65 + n2 * 0.22;
+        let isW = false;
+
+        if (spec.id === 'oc') {
+          // Orange County: SW Pacific Ocean, Newport Back Bay inlet, Huntington/Newport coastal bluffs,
+          // Costa Mesa / Irvine mesa plateau, rising NE into Saddleback / Santiago Peak & SE Laguna Hills!
+          const coastLine = 0.34 + 0.36 * u + 0.04 * Math.sin(u * 14.0);
+          // v increases southward; SW corner (low u, high v) is Pacific Ocean!
+          const distInland = (1.0 - v) - (0.30 - 0.38 * u) + 0.03 * Math.sin(u * 15.0);
+          const newportBay = Math.exp(-Math.pow((u - 0.46) / 0.055, 2) - Math.pow((v - 0.73) / 0.085, 2));
+          if (distInland < 0.16 || newportBay > 0.58) {
+            isW = true;
+            h = -0.32;
+          } else {
+            const bluff = THREE.MathUtils.smoothstep(distInland, 0.16, 0.23);
+            const saddleback = Math.max(0, (u - 0.62) * 1.35 + (0.52 - v) * 0.85);
+            const lagunaHills = Math.exp(-Math.pow((u - 0.68) / 0.18, 2) - Math.pow((v - 0.78) / 0.15, 2));
+            h = 0.55 + bluff * 0.72 + n1 * 0.55
+              + Math.pow(saddleback, 1.45) * (6.8 + ridge * 3.4)
+              + lagunaHills * (4.2 + n2 * 1.6);
+          }
+        } else if (spec.id === 'osaka') {
+          // Osaka: Western Osaka Bay + Yodo River & Dotonbori Canal cutting east-west + Osaka Castle plateau + Eastern Mt. Ikoma range!
+          const bayEdge = 0.25 + 0.05 * Math.sin(v * 12.0) - 0.08 * (1.0 - v);
+          const yodoRiver = Math.abs(v - (0.34 + 0.06 * Math.sin(u * 7.5)));
+          const dotonbori = Math.abs(v - (0.56 + 0.03 * Math.sin(u * 9.0)));
+          if (u < bayEdge || yodoRiver < 0.030 || (dotonbori < 0.017 && u < 0.68)) {
+            isW = true;
+            h = -0.30;
+          } else {
+            const quay = THREE.MathUtils.smoothstep(u, bayEdge, bayEdge + 0.045);
+            const castleMound = Math.exp(-Math.pow((u - 0.58) / 0.08, 2) - Math.pow((v - 0.44) / 0.08, 2)) * 1.85;
+            const ikomaRange = Math.pow(Math.max(0, (u - 0.72) / 0.28), 1.35) * (7.8 + ridge * 3.2);
+            const northHills = Math.pow(Math.max(0, (0.22 - v) / 0.22), 1.4) * (3.6 + n1 * 1.8);
+            h = 0.52 + quay * 0.55 + n1 * 0.45 + castleMound + ikomaRange + northHills;
+          }
+        } else if (spec.id === 'sicily') {
+          // Sicily: Deep Eastern Ionian Sea, dramatic Taormina coastal cliffs, Catania port, and monumental 3D Mount Etna volcanic cone!
+          const coastU = 0.74 - 0.16 * v + 0.04 * Math.sin(v * 14.0);
+          if (u > coastU) {
+            isW = true;
+            h = -0.38;
+          } else {
+            const cliff = THREE.MathUtils.smoothstep(coastU - u, 0.0, 0.06);
+            const etnaDist = Math.hypot((u - 0.34) * 1.05, (v - 0.44) * 1.0);
+            const etnaCone = Math.max(0, 1.0 - etnaDist / 0.42);
+            const craterRim = Math.exp(-Math.pow(etnaDist / 0.042, 2)) * 2.6;
+            const taorminaRidge = Math.exp(-Math.pow((u - 0.66) / 0.12, 2) - Math.pow((v - 0.24) / 0.12, 2)) * 4.8;
+            h = 0.75 + cliff * 1.35 + n1 * 1.15 + ridge * 0.95
+              + Math.pow(etnaCone, 1.55) * 15.8 - craterRim + taorminaRidge;
+          }
+        } else if (spec.id === 'seoul') {
+          // Seoul: Winding Han River splitting Gangnam (south) & Jongno (north), central Mt. Namsan peak, northern Bukhansan granite peaks!
+          const hanCenterV = 0.53 + 0.065 * Math.sin(u * 6.2 - 0.6);
+          if (Math.abs(v - hanCenterV) < 0.042) {
+            isW = true;
+            h = -0.30;
+          } else {
+            const bank = THREE.MathUtils.smoothstep(Math.abs(v - hanCenterV), 0.042, 0.085);
+            const namsan = Math.exp(-Math.pow((u - 0.42) / 0.085, 2) - Math.pow((v - 0.38) / 0.075, 2)) * 5.2;
+            const bukhansan = Math.pow(Math.max(0, (0.28 - v) / 0.28), 1.35) * (8.4 + ridge * 3.6);
+            const gwanaksan = Math.pow(Math.max(0, (v - 0.78) / 0.22), 1.4) * (5.6 + ridge * 2.2);
+            h = 0.58 + bank * 0.55 + n1 * 0.55 + namsan + bukhansan + gwanaksan;
+          }
+        } else if (spec.id === 'newyork') {
+          // NYC: Carved Hudson River (west), East River (east), Upper NY Harbor (south), extruded Manhattan Schist Ridge, NJ Palisades cliffs!
+          const hudsonU = 0.34 + 0.04 * (1.0 - v);
+          const eastRivU = 0.62 + 0.05 * Math.sin(v * 8.0);
+          const inHudson = Math.abs(u - hudsonU) < 0.052;
+          const inEastRiver = (Math.abs(u - eastRivU) < 0.042 && v < 0.76);
+          const inHarbor = (v > 0.74 && u > 0.24 && u < 0.68);
+          const libertyIsl = Math.hypot(u - 0.32, v - 0.83) < 0.042;
+          if ((inHudson || inEastRiver || inHarbor) && !libertyIsl) {
+            isW = true;
+            h = -0.32;
+          } else {
+            const palisades = (u < hudsonU - 0.052) ? (2.2 + (hudsonU - u) * 5.8 + ridge * 1.4) : 0.0;
+            const manhattanRidge = (u > hudsonU && u < eastRivU && v < 0.74)
+              ? (0.65 + (0.74 - v) * 1.55 + n2 * 0.35)
+              : 0.45;
+            const brooklynHeights = (u > eastRivU + 0.042) ? (0.85 + n1 * 1.15) : 0.0;
+            h = 0.48 + palisades + manhattanRidge + brooklynHeights;
+          }
+        } else {
+          // Paris: Winding Seine River S-curve valley + Ile de la Cite island + northern Montmartre Butte + SW Meudon forested hills!
+          const seineV = 0.52 + 0.11 * Math.sin((u - 0.12) * 6.8);
+          const ileCite = Math.hypot((u - 0.62) * 1.3, (v - seineV) * 2.2) < 0.045;
+          if (Math.abs(v - seineV) < 0.032 && !ileCite) {
+            isW = true;
+            h = -0.28;
+          } else {
+            const quay = THREE.MathUtils.smoothstep(Math.abs(v - seineV), 0.032, 0.070);
+            const montmartre = Math.exp(-Math.pow((u - 0.52) / 0.11, 2) - Math.pow((v - 0.20) / 0.09, 2)) * 4.85;
+            const meudonHills = Math.pow(Math.max(0, (v - 0.74) / 0.26), 1.35) * (3.8 + ridge * 1.6);
+            const chaillot = Math.exp(-Math.pow((u - 0.30) / 0.10, 2) - Math.pow((v - 0.42) / 0.09, 2)) * 1.65;
+            h = 0.55 + quay * 0.52 + n1 * 0.48 + montmartre + meudonHills + chaillot;
+          }
+        }
+
+        // Gently level a natural terrace right under the Hero Living Boulevard so sidewalks & crosswalks sit flush without floating
+        return { h, water: isW };
+      }
+
       function w6MakeLandmarkCallout(title, subMeta, accentCss) {
         const cv = document.createElement('canvas');
         cv.width = 544; cv.height = 124;
         const ctx = cv.getContext('2d');
-        ctx.fillStyle = 'rgba(4, 10, 22, 0.86)';
+        ctx.fillStyle = 'rgba(4, 10, 22, 0.90)';
         ctx.beginPath();
         ctx.roundRect(8, 8, 528, 108, 14);
         ctx.fill();
@@ -7526,9 +7712,9 @@ export function startAppCore() {
         ctx.fillStyle = '#F8FAFC';
         ctx.font = '800 24px "Space Grotesk", "Noto Sans JP", sans-serif';
         ctx.fillText(title, 40, 54);
-        ctx.fillStyle = 'rgba(203, 213, 225, 0.72)';
+        ctx.fillStyle = 'rgba(203, 213, 225, 0.76)';
         ctx.font = '600 14px "JetBrains Mono", monospace';
-        ctx.fillText('3D CITY LANDMARK ◈ LIVE GPS ANCHOR', 40, 88);
+        ctx.fillText('3D TERRAIN LANDMARK ◈ LIVE GPS ANCHOR', 40, 88);
         const tex = new THREE.CanvasTexture(cv);
         tex.colorSpace = THREE.SRGBColorSpace;
         const sp = new THREE.Sprite(new THREE.SpriteMaterial({
@@ -7543,7 +7729,7 @@ export function startAppCore() {
         const g = new THREE.Group();
         const glassM = new THREE.MeshStandardMaterial({
           color: 0xcbd5e1, map: w6GlassTowerTex, emissive: 0x334155, emissiveMap: w6GlassTowerTex,
-          emissiveIntensity: 0.75, metalness: 0.82, roughness: 0.2
+          emissiveIntensity: 0.85, metalness: 0.82, roughness: 0.2
         });
         const stoneM = new THREE.MeshStandardMaterial({
           color: 0xfef3c7, emissive: 0xd97706, emissiveIntensity: 0.35, roughness: 0.45, metalness: 0.25
@@ -7551,7 +7737,6 @@ export function startAppCore() {
         const accentM = new THREE.MeshBasicMaterial({ color: colHex });
 
         if (kind === 'hq') {
-          // Costa Mesa BYTE & XP League OC HQ Campus + Glowing Unity Pedestrian Bridge & Plaza
           const t1 = new THREE.Mesh(new THREE.BoxGeometry(3.2, 6.2, 2.4), glassM);
           t1.position.set(-1.9, 3.1, 0); g.add(t1);
           const t2 = new THREE.Mesh(new THREE.BoxGeometry(2.8, 4.8, 2.2), glassM);
@@ -7561,13 +7746,11 @@ export function startAppCore() {
           const halo = new THREE.Mesh(new THREE.TorusGeometry(2.2, 0.10, 10, 32), accentM);
           halo.rotation.x = Math.PI / 2; halo.position.set(-1.9, 6.35, 0); g.add(halo);
         } else if (kind === 'wheel') {
-          // Irvine Spectrum Giant Wheel + Glass Office Towers
           const rim = new THREE.Mesh(new THREE.TorusGeometry(2.4, 0.12, 10, 36), accentM);
           rim.position.set(0, 2.7, 0); g.add(rim);
           const tw = new THREE.Mesh(new THREE.BoxGeometry(2.4, 8.6, 2.0), glassM);
           tw.position.set(3.2, 4.3, -1.2); g.add(tw);
         } else if (kind === 'pier') {
-          // Huntington Beach / Newport Wooden Pier + Red-Roof End Pavilion
           const deck = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.28, 1.1), stoneM);
           deck.position.set(-1.8, 0.55, 0); g.add(deck);
           const pav = new THREE.Mesh(new THREE.ConeGeometry(0.95, 0.9, 4), new THREE.MeshStandardMaterial({ color: 0xdc2626, emissive: 0x991b1b, emissiveIntensity: 0.4 }));
@@ -7577,11 +7760,25 @@ export function startAppCore() {
           bowl.rotation.x = Math.PI / 2; bowl.position.y = 0.85; g.add(bowl);
           const bigA = new THREE.Mesh(new THREE.ConeGeometry(0.9, 3.8, 3), new THREE.MeshBasicMaterial({ color: 0xef4444 }));
           bigA.position.set(3.4, 1.9, 0); g.add(bigA);
-        } else if (kind === 'harbor' || kind === 'airport') {
+        } else if (kind === 'airport') {
+          // 3D Airport Terminal + Illuminated Runway Strip + Air Traffic Control Tower
+          const term = new THREE.Mesh(new THREE.BoxGeometry(5.2, 1.25, 1.8), glassM);
+          term.position.set(0, 0.62, 0); g.add(term);
+          const rwy = new THREE.Mesh(new THREE.BoxGeometry(11.5, 0.08, 1.15), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 }));
+          rwy.position.set(0, 0.05, 2.2); g.add(rwy);
+          for (let rx = -5.0; rx <= 5.0; rx += 1.25) {
+            const rl = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.04, 0.08), accentM);
+            rl.position.set(rx, 0.11, 2.2); g.add(rl);
+          }
+          const ctrl = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.48, 5.2, 10), stoneM);
+          ctrl.position.set(2.8, 2.6, -0.6); g.add(ctrl);
+          const cab = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.55, 0.75, 12), accentM);
+          cab.position.set(2.8, 5.35, -0.6); g.add(cab);
+        } else if (kind === 'harbor') {
           const pav = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.8, 1.6, 12), stoneM);
           pav.position.y = 0.8; g.add(pav);
-          const ctrl = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.5, 4.8, 10), glassM);
-          ctrl.position.set(2.2, 2.4, 0); g.add(ctrl);
+          const ctrl = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.5, 4.4, 10), glassM);
+          ctrl.position.set(2.2, 2.2, 0); g.add(ctrl);
         } else if (kind === 'castle') {
           const roofM = new THREE.MeshStandardMaterial({ color: 0x0f766e, emissive: 0x2dd4bf, emissiveIntensity: 0.35 });
           const wall = new THREE.Mesh(new THREE.BoxGeometry(6.8, 1.4, 6.8), stoneM);
@@ -7601,8 +7798,10 @@ export function startAppCore() {
           const ring = new THREE.Mesh(new THREE.TorusGeometry(2.0, 0.38, 10, 28), accentM);
           ring.rotation.x = Math.PI / 2; ring.position.y = 10.0; g.add(ring);
         } else if (kind === 'volcano') {
-          const crater = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.5, 12, 32), new THREE.MeshBasicMaterial({ color: 0xff5722 }));
-          crater.rotation.x = Math.PI / 2; crater.position.y = 0.8; g.add(crater);
+          const crater = new THREE.Mesh(new THREE.TorusGeometry(2.8, 0.55, 12, 32), new THREE.MeshBasicMaterial({ color: 0xff5722 }));
+          crater.rotation.x = Math.PI / 2; crater.position.y = 0.5; g.add(crater);
+          const lava = new THREE.Mesh(new THREE.CircleGeometry(2.2, 24), new THREE.MeshBasicMaterial({ color: 0xff9800 }));
+          lava.rotation.x = -Math.PI / 2; lava.position.y = 0.35; g.add(lava);
         } else if (kind === 'theater') {
           const th = new THREE.Mesh(new THREE.TorusGeometry(2.8, 0.75, 10, 24, Math.PI), stoneM);
           th.rotation.x = Math.PI / 2; th.position.y = 0.8; g.add(th);
@@ -7663,8 +7862,7 @@ export function startAppCore() {
       }
 
       // Build a Complete, True-Scale 3D Living Neighborhood & Street Canyon inside EVERY City!
-      // Includes 3D Paved Grand Avenue, Cross-Streets, Zebra Crosswalks, Raised Sidewalks,
-      // 28 Glowing Streetlamps, 24 Signature City Trees, and 36 Multi-Story Storefront/Cafe Buildings!
+      // Upgraded with Transparent Architectural Glass Ground-Floor Atriums & Illuminated Interior Floors so visitors see PEOPLE INSIDE BUILDINGS!
       function buildW6Living3DStreetDistrict(style, accentHex) {
         const dGrp = new THREE.Group();
         const roadMat = new THREE.MeshStandardMaterial({ color: 0x111722, roughness: 0.68, metalness: 0.15 });
@@ -7672,52 +7870,47 @@ export function startAppCore() {
         const stripeYellow = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
         const stripeWhite  = new THREE.MeshBasicMaterial({ color: 0xf1f5f9 });
 
-        // Main 4-Lane Living Boulevard (length 34u along Z, width 2.5u along X) + Cross-Avenue
-        const mainRoad = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.04, 34.0), roadMat);
-        mainRoad.position.set(0, 0.02, 0);
+        const mainRoad = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.05, 34.0), roadMat);
+        mainRoad.position.set(0, 0.025, 0);
         dGrp.add(mainRoad);
-        const crossRoad = new THREE.Mesh(new THREE.BoxGeometry(28.0, 0.038, 2.2), roadMat);
-        crossRoad.position.set(0, 0.019, 0);
+        const crossRoad = new THREE.Mesh(new THREE.BoxGeometry(28.0, 0.046, 2.2), roadMat);
+        crossRoad.position.set(0, 0.023, 0);
         dGrp.add(crossRoad);
 
-        // Center divider + dashed lane lines + 4 Zebra Pedestrian Crosswalks
         const centerLine = new THREE.Mesh(new THREE.PlaneGeometry(0.08, 33.6), stripeYellow);
-        centerLine.rotation.x = -Math.PI / 2; centerLine.position.y = 0.045;
+        centerLine.rotation.x = -Math.PI / 2; centerLine.position.y = 0.055;
         dGrp.add(centerLine);
         for (let zs = -15; zs <= 15; zs += 2.0) {
           if (Math.abs(zs) < 1.8) continue;
           [-0.62, 0.62].forEach((lx) => {
             const dash = new THREE.Mesh(new THREE.PlaneGeometry(0.05, 0.85), stripeWhite);
-            dash.rotation.x = -Math.PI / 2; dash.position.set(lx, 0.045, zs);
+            dash.rotation.x = -Math.PI / 2; dash.position.set(lx, 0.055, zs);
             dGrp.add(dash);
           });
         }
-        // Zebra crosswalks at the central plaza intersection
         [-1.45, 1.45].forEach((cz) => {
           for (let cx = -1.0; cx <= 1.0; cx += 0.25) {
             const bar = new THREE.Mesh(new THREE.PlaneGeometry(0.13, 0.42), stripeWhite);
-            bar.rotation.x = -Math.PI / 2; bar.position.set(cx, 0.046, cz);
+            bar.rotation.x = -Math.PI / 2; bar.position.set(cx, 0.056, cz);
             dGrp.add(bar);
           }
         });
         [-1.55, 1.55].forEach((cx) => {
           for (let cz = -0.85; cz <= 0.85; cz += 0.24) {
             const bar = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.13), stripeWhite);
-            bar.rotation.x = -Math.PI / 2; bar.position.set(cx, 0.046, cz);
+            bar.rotation.x = -Math.PI / 2; bar.position.set(cx, 0.056, cz);
             dGrp.add(bar);
           }
         });
 
-        // Raised Sidewalk Promenades & Corner Plazas on both sides of the boulevard
         [-2.15, 2.15].forEach((sx) => {
           [-9.2, 9.2].forEach((sz) => {
-            const sw = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.075, 15.8), walkMat);
-            sw.position.set(sx, 0.038, sz);
+            const sw = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.08, 15.8), walkMat);
+            sw.position.set(sx, 0.04, sz);
             dGrp.add(sw);
           });
         });
 
-        // Warm Glowing 3D Streetlamps & City-Specific Trees along the sidewalks
         const poleMat = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.75, roughness: 0.35 });
         const bulbMat = new THREE.MeshBasicMaterial({ color: 0xffe4a8 });
         const trunkMat = new THREE.MeshStandardMaterial({ color: 0x4a3525, roughness: 0.9 });
@@ -7734,16 +7927,15 @@ export function startAppCore() {
             globe.position.set(lx, 0.61, z);
             dGrp.add(globe);
 
-            // Signature street tree midway between lamps
             const tz = z + 1.15;
             if (Math.abs(tz) > 2.2 && Math.abs(tz) < 15.0) {
               const isPalm = (style === 'oc');
-              const tH = isPalm ? 0.95 : 0.42;
+              const tH = isPalm ? 0.95 : 0.44;
               const trk = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.038, tH, 6), trunkMat);
               trk.position.set(lx + (lx > 0 ? 0.22 : -0.22), 0.07 + tH * 0.5, tz);
               dGrp.add(trk);
               const crown = new THREE.Mesh(
-                isPalm ? new THREE.ConeGeometry(0.32, 0.22, 6) : new THREE.DodecahedronGeometry(0.22, 1),
+                isPalm ? new THREE.ConeGeometry(0.32, 0.24, 6) : new THREE.DodecahedronGeometry(0.23, 1),
                 leafMat
               );
               crown.position.set(lx + (lx > 0 ? 0.22 : -0.22), 0.07 + tH + (isPalm ? 0.05 : 0.14), tz);
@@ -7752,19 +7944,25 @@ export function startAppCore() {
           });
         }
 
-        // 32 Sculpted Multi-Story Street-Wall Buildings with Warm Lit Ground-Floor Storefronts & Architectural Rooftops!
-        const shopGlassMat = new THREE.MeshStandardMaterial({
-          color: 0xffe4a3, emissive: 0xd98a2b, emissiveIntensity: 0.92, roughness: 0.2, metalness: 0.1
+        // Transparent Glass Atrium Podiums + Warm Lit Interior Floor/Backwall so 3D people walking/working INSIDE buildings are clearly visible!
+        const atriumGlassMat = new THREE.MeshPhysicalMaterial({
+          color: 0xdbeafe, emissive: 0xf59e0b, emissiveIntensity: 0.22,
+          transparent: true, opacity: 0.34, roughness: 0.12, metalness: 0.15, depthWrite: false
+        });
+        const interiorCoreMat = new THREE.MeshStandardMaterial({
+          color: 0xffedd5, emissive: 0xd97706, emissiveIntensity: 0.88, roughness: 0.55
         });
         const upperTex = (style === 'paris' || style === 'med') ? w6StoneMidTex : w6GlassTowerTex;
         const upperMat = new THREE.MeshStandardMaterial({
           color: style === 'paris' ? 0xe7dccb : (style === 'med' ? 0xdcb894 : 0xcbd5e1),
-          map: upperTex, emissive: 0x262f40, emissiveMap: upperTex, emissiveIntensity: 0.72,
-          roughness: style === 'glass' ? 0.22 : 0.58, metalness: style === 'glass' ? 0.78 : 0.18
+          map: upperTex, emissive: 0x2d3b52, emissiveMap: upperTex, emissiveIntensity: 0.86,
+          roughness: (style === 'paris' || style === 'med') ? 0.55 : 0.24,
+          metalness: (style === 'paris' || style === 'med') ? 0.18 : 0.76
         });
         const roofMat = new THREE.MeshStandardMaterial({
           color: style === 'med' ? 0x9a3412 : (style === 'paris' ? 0x334155 : 0x1e293b), roughness: 0.65
         });
+        const beaconMat = new THREE.MeshBasicMaterial({ color: 0xf43f5e });
 
         let seedIdx = 0;
         [-4.2, 4.2].forEach((bx) => {
@@ -7773,30 +7971,42 @@ export function startAppCore() {
             seedIdx++;
             const bw = 2.1 + (seedIdx % 3) * 0.25;
             const bd = 2.5 + (seedIdx % 2) * 0.35;
-            const baseH = style === 'paris' ? 2.4 : (style === 'med' ? 1.7 : (style === 'nyc' || style === 'seoul' ? 4.8 + (seedIdx % 4) * 1.9 : 2.6 + (seedIdx % 3) * 1.1));
+            const baseH = style === 'paris' ? 2.4 : (style === 'med' ? 1.7 : (style === 'nyc' || style === 'seoul' ? 4.8 + (seedIdx % 4) * 1.9 : 2.8 + (seedIdx % 3) * 1.15));
 
-            // Warm lit ground-floor cafe / shopfront podium
-            const pod = new THREE.Mesh(new THREE.BoxGeometry(bw, 0.52, bd), shopGlassMat);
-            pod.position.set(bx, 0.30, bz);
-            dGrp.add(pod);
+            // Warm interior lobby back-core + floor slab + glass storefront shell (people move inside!)
+            const core = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.52, 0.58, bd * 0.78), interiorCoreMat);
+            core.position.set(bx + (bx > 0 ? 0.36 : -0.36), 0.33, bz);
+            dGrp.add(core);
+            const podGlass = new THREE.Mesh(new THREE.BoxGeometry(bw, 0.62, bd), atriumGlassMat);
+            podGlass.position.set(bx, 0.35, bz);
+            dGrp.add(podGlass);
 
-            // Upper architectural stories
+            // Animated-life upper architectural stories
             const up = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.96, baseH, bd * 0.96), upperMat);
-            up.position.set(bx, 0.56 + baseH * 0.5, bz);
+            up.position.set(bx, 0.66 + baseH * 0.5, bz);
             dGrp.add(up);
 
-            // Pitched terracotta / Haussmann mansard / setback crown roof
             if (style === 'med' || style === 'paris') {
               const rf = new THREE.Mesh(new THREE.ConeGeometry(bw * 0.74, 0.65, 4), roofMat);
               rf.rotation.y = Math.PI / 4;
-              rf.position.set(bx, 0.56 + baseH + 0.32, bz);
+              rf.position.set(bx, 0.66 + baseH + 0.32, bz);
               dGrp.add(rf);
-            } else if (style === 'osaka') {
-              // Vibrant Dotonbori vertical neon signblade facing the avenue!
-              const signCol = (seedIdx % 2 === 0) ? accentHex : 0x38bdf8;
-              const neon = new THREE.Mesh(new THREE.BoxGeometry(0.10, 1.15, 0.42), new THREE.MeshBasicMaterial({ color: signCol }));
-              neon.position.set(bx + (bx > 0 ? -bw * 0.52 : bw * 0.52), 1.45, bz);
-              dGrp.add(neon);
+            } else {
+              // Rooftop sky-lounge terrace + aviation beacon
+              const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.06, 12), roofMat);
+              pad.position.set(bx, 0.68 + baseH, bz);
+              dGrp.add(pad);
+              if (seedIdx % 2 === 0) {
+                const bcn = new THREE.Mesh(new THREE.SphereGeometry(0.06, 6, 6), beaconMat);
+                bcn.position.set(bx, 0.78 + baseH, bz);
+                dGrp.add(bcn);
+              }
+              if (style === 'osaka') {
+                const signCol = (seedIdx % 2 === 0) ? accentHex : 0x38bdf8;
+                const neon = new THREE.Mesh(new THREE.BoxGeometry(0.10, 1.25, 0.44), new THREE.MeshBasicMaterial({ color: signCol }));
+                neon.position.set(bx + (bx > 0 ? -bw * 0.52 : bw * 0.52), 1.55, bz);
+                dGrp.add(neon);
+              }
             }
           }
         });
@@ -7804,29 +8014,39 @@ export function startAppCore() {
         return dGrp;
       }
 
-      // Shared GPU Living Citizens (180 Articulated 3D Walking People) & Street Traffic (44 Moving 3D Cars/Buses)
-      // Dynamically anchored into whichever of the 6 cities is active so every street teems with real human life!
+      // =====================================================================
+      // LIVING ECOSYSTEM ACTORS:
+      //   - 280 Articulated 3D Humans (172 Boulevard/Crosswalks + 32 INSIDE Glass Buildings + 76 Across 3D Terrain Plazas/Parks!)
+      //   - 108 Moving 3D Vehicles (44 Street Cars/Buses + 64 Terrain-Following Highway/Bridge Cars!)
+      //   - 10 Sculpted 3D Airliners / Jets Flying Overhead with Wingtip Strobes & Contrails!
+      // =====================================================================
       const w6LivingActorsGroup = new THREE.Group();
       w6.add(w6LivingActorsGroup);
+      const w6WorldActorsGroup = new THREE.Group();
+      w6.add(w6WorldActorsGroup);
 
-      const W6_PED_N = 180;
-      const w6PedScale = 1.35; // True human scale (~0.24u = ~1.75m next to 0.56u streetlamps & 0.52u storefront ground floors!)
-      const w6HeadG = new THREE.SphereGeometry(0.015 * w6PedScale, 12, 10);
-      const w6TorsoG = new THREE.CylinderGeometry(0.022 * w6PedScale, 0.017 * w6PedScale, 0.062 * w6PedScale, 10);
+      const W6_STREET_PED_N = 204; // 172 sidewalk/crosswalk + 32 visibly inside glass building lobbies/cafes!
+      const W6_TERRAIN_PED_N = 76; // Walking across 3D terrain parks, piers, plazas & hillside promenades!
+      const W6_PED_N = W6_STREET_PED_N + W6_TERRAIN_PED_N;
+
+      const w6PedScale = 1.35;
+      const w6HeadG = new THREE.SphereGeometry(0.015 * w6PedScale, 10, 8);
+      const w6TorsoG = new THREE.CylinderGeometry(0.022 * w6PedScale, 0.017 * w6PedScale, 0.062 * w6PedScale, 8);
       w6TorsoG.scale(1.15, 1.0, 0.68);
-      const w6LimbG = new THREE.CylinderGeometry(0.007 * w6PedScale, 0.0055 * w6PedScale, 0.075 * w6PedScale, 8);
+      const w6LimbG = new THREE.CylinderGeometry(0.007 * w6PedScale, 0.0055 * w6PedScale, 0.075 * w6PedScale, 6);
       w6LimbG.translate(0, -0.036 * w6PedScale, 0);
 
-      const w6PedMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55 });
+      const w6PedMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.52 });
       const w6HeadInst  = new THREE.InstancedMesh(w6HeadG, w6PedMat, W6_PED_N);
       const w6TorsoInst = new THREE.InstancedMesh(w6TorsoG, w6PedMat, W6_PED_N);
       const w6ArmLInst  = new THREE.InstancedMesh(w6LimbG, w6PedMat, W6_PED_N);
       const w6ArmRInst  = new THREE.InstancedMesh(w6LimbG, w6PedMat, W6_PED_N);
       const w6LegLInst  = new THREE.InstancedMesh(w6LimbG, w6PedMat, W6_PED_N);
       const w6LegRInst  = new THREE.InstancedMesh(w6LimbG, w6PedMat, W6_PED_N);
+      // Put instanced mesh in world-space w6WorldActorsGroup so it seamlessly renders both street-local AND full-terrain pedestrians in 1 draw call!
       [w6HeadInst, w6TorsoInst, w6ArmLInst, w6ArmRInst, w6LegLInst, w6LegRInst].forEach((im) => {
         im.frustumCulled = false;
-        w6LivingActorsGroup.add(im);
+        w6WorldActorsGroup.add(im);
       });
 
       const w6Skins = [0xf5d7be, 0xe5b892, 0xc9936b, 0x9d6844, 0x6b4228];
@@ -7847,52 +8067,71 @@ export function startAppCore() {
         if (im.instanceColor) im.instanceColor.needsUpdate = true;
       });
 
-      // Local walkway paths inside the Hero Living Street District (Sidewalks, Plazas & 4 Zebra Crosswalks)
+      // Sidewalks, Crosswalks, AND Glass-Building Interior Lobbies/Cafes (`x = +-3.55`)!
       const w6WalkLanes = [
-        { x0: -2.05, z0: -15.5, x1: -2.05, z1: 15.5, y: 0.078, spread: 0.42 },
-        { x0:  2.05, z0: -15.5, x1:  2.05, z1: 15.5, y: 0.078, spread: 0.42 },
-        { x0: -2.45, z0: -15.5, x1: -2.45, z1: 15.5, y: 0.078, spread: 0.35 },
-        { x0:  2.45, z0: -15.5, x1:  2.45, z1: 15.5, y: 0.078, spread: 0.35 },
-        { x0: -2.10, z0: -1.45, x1:  2.10, z1: -1.45, y: 0.048, spread: 0.14 }, // North Crosswalk
-        { x0: -2.10, z0:  1.45, x1:  2.10, z1:  1.45, y: 0.048, spread: 0.14 }, // South Crosswalk
-        { x0: -12.0, z0: -1.45, x1: 12.0,  z1: -1.45, y: 0.075, spread: 0.25 }  // Cross-avenue promenade
+        { x0: -2.05, z0: -15.5, x1: -2.05, z1: 15.5, y: 0.082, spread: 0.42 },
+        { x0:  2.05, z0: -15.5, x1:  2.05, z1: 15.5, y: 0.082, spread: 0.42 },
+        { x0: -2.45, z0: -15.5, x1: -2.45, z1: 15.5, y: 0.082, spread: 0.35 },
+        { x0:  2.45, z0: -15.5, x1:  2.45, z1: 15.5, y: 0.082, spread: 0.35 },
+        { x0: -2.10, z0: -1.45, x1:  2.10, z1: -1.45, y: 0.056, spread: 0.14 },
+        { x0: -2.10, z0:  1.45, x1:  2.10, z1:  1.45, y: 0.056, spread: 0.14 },
+        { x0: -12.0, z0: -1.45, x1: 12.0,  z1: -1.45, y: 0.078, spread: 0.25 }
+      ];
+      const w6IndoorLanes = [
+        { x0: -3.55, z0: -13.5, x1: -3.55, z1: -3.2, y: 0.085, spread: 0.28 },
+        { x0: -3.55, z0:   3.2, x1: -3.55, z1: 13.5, y: 0.085, spread: 0.28 },
+        { x0:  3.55, z0: -13.5, x1:  3.55, z1: -3.2, y: 0.085, spread: 0.28 },
+        { x0:  3.55, z0:   3.2, x1:  3.55, z1: 13.5, y: 0.085, spread: 0.28 }
       ];
       const w6Peds = [];
       for (let i = 0; i < W6_PED_N; i++) {
-        const lane = w6WalkLanes[i % w6WalkLanes.length];
+        const isTerrain = (i >= W6_STREET_PED_N);
+        const isIndoor = (!isTerrain && i >= 172);
+        const lane = isIndoor
+          ? w6IndoorLanes[(i - 172) % w6IndoorLanes.length]
+          : w6WalkLanes[i % w6WalkLanes.length];
         w6Peds.push({
+          isTerrain,
+          isIndoor,
+          terrSlot: isTerrain ? (i - W6_STREET_PED_N) : 0,
           lane,
           u: ((i * 59) % 100) / 100,
           dir: (i % 2 === 0) ? 1 : -1,
           lat: (((i * 31) % 100) / 100 - 0.5) * 2.0 * lane.spread,
-          spd: 0.55 + ((i * 17) % 9) * 0.05,
+          spd: (isIndoor ? 0.36 : 0.58) + ((i * 17) % 9) * 0.05,
           phase: i * 0.85,
-          hs: 0.90 + ((i * 13) % 18) * 0.012
+          hs: (isTerrain ? 1.55 : 0.92) + ((i * 13) % 18) * 0.014
         });
       }
 
-      // 44 Moving 3D Street Cars, Yellow Cabs & Buses inside the Living District
+      // 44 Street Cars/Buses + 64 Terrain-Following Highway/Bridge Cars (108 Total Moving 3D Vehicles!)
       const w6Cars = [];
+      const w6TerrainCars = [];
       const w6CarBodyGeo = new THREE.BoxGeometry(0.26, 0.11, 0.56);
       const w6CarCabGeo  = new THREE.BoxGeometry(0.22, 0.08, 0.28);
       const w6HeadlightM = new THREE.MeshBasicMaterial({ color: 0xfffbeb });
       const w6TaillightM = new THREE.MeshBasicMaterial({ color: 0xf43f5e });
       const w6CabGlassM  = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.15, metalness: 0.85 });
-      const w6CarColors  = [0xfacc15, 0xf8fafc, 0x38bdf8, 0x94a3b8, 0xf43f5e, 0x1e293b];
+      const w6CarColors  = [0xfacc15, 0xf8fafc, 0x38bdf8, 0x94a3b8, 0xf43f5e, 0x10b981];
 
-      for (let ci = 0; ci < 44; ci++) {
+      function createW6CarMesh(ci, scaleMul) {
         const cg = new THREE.Group();
         const pMat = new THREE.MeshStandardMaterial({ color: w6CarColors[ci % w6CarColors.length], metalness: 0.72, roughness: 0.24 });
         const body = new THREE.Mesh(w6CarBodyGeo, pMat);
         body.position.y = 0.075; cg.add(body);
         const cab = new THREE.Mesh(w6CarCabGeo, w6CabGlassM);
         cab.position.set(0, 0.15, -0.03); cg.add(cab);
-        const hl = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.03, 0.02), w6HeadlightM);
+        const hl = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.035, 0.025), w6HeadlightM);
         hl.position.set(0, 0.08, 0.285); cg.add(hl);
-        const tl = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.03, 0.02), w6TaillightM);
+        const tl = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.035, 0.025), w6TaillightM);
         tl.position.set(0, 0.08, -0.285); cg.add(tl);
-        w6LivingActorsGroup.add(cg);
+        if (scaleMul !== 1.0) cg.scale.setScalar(scaleMul);
+        return cg;
+      }
 
+      for (let ci = 0; ci < 44; ci++) {
+        const cg = createW6CarMesh(ci, ci % 9 === 0 ? 1.35 : 1.0);
+        w6LivingActorsGroup.add(cg);
         const onCross = (ci >= 30);
         const laneIdx = ci % 4;
         w6Cars.push({
@@ -7904,6 +8143,119 @@ export function startAppCore() {
           spd: 2.6 + (ci % 5) * 0.42
         });
       }
+
+      for (let ti = 0; ti < 64; ti++) {
+        const cg = createW6CarMesh(ti + 3, ti % 8 === 0 ? 1.85 : 1.48);
+        w6WorldActorsGroup.add(cg);
+        w6TerrainCars.push({
+          grp: cg,
+          routeIdx: ti % 4,
+          dir: (ti % 2 === 0) ? 1 : -1,
+          laneOff: (ti % 2 === 0) ? 0.28 : -0.28,
+          u: ((ti * 37) % 100) / 100,
+          spd: 0.028 + (ti % 5) * 0.006
+        });
+      }
+
+      // 10 SCULPTED 3D PASSENGER AIRLINERS / JETS FLYING IN THE SKY (Fuselage + Swept Wings + Engines + Tail + Cabin Windows + Strobes + Contrails!)
+      const w6Airplanes = [];
+      (function buildW6SkyFleet() {
+        const bodyM = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, metalness: 0.55, roughness: 0.25 });
+        const wingM = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.65, roughness: 0.28 });
+        const tailAccentColors = [0x38bdf8, 0xf59e0b, 0xf43f5e, 0x5efce8, 0xa78bfa];
+        const cabinWinM = new THREE.MeshBasicMaterial({ color: 0xffe8a3 });
+        const redNavM   = new THREE.MeshBasicMaterial({ color: 0xff2a4b });
+        const grnNavM   = new THREE.MeshBasicMaterial({ color: 0x22c55e });
+        const strobeM   = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        const trailMat  = new THREE.MeshBasicMaterial({
+          color: 0xe2e8f0, transparent: true, opacity: 0.26, side: THREE.DoubleSide, depthWrite: false
+        });
+
+        for (let ai = 0; ai < 10; ai++) {
+          const jet = new THREE.Group();
+          const sc = 0.85 + (ai % 3) * 0.24;
+
+          // Tapered cylindrical fuselage + nose cone
+          const fuse = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.14, 2.55, 12), bodyM);
+          fuse.rotation.x = Math.PI / 2;
+          jet.add(fuse);
+          const nose = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.45, 12), bodyM);
+          nose.rotation.x = Math.PI / 2;
+          nose.position.z = 1.50;
+          jet.add(nose);
+
+          // Illuminated passenger cabin window strip on both sides
+          [-0.155, 0.155].forEach((wx) => {
+            const cw = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.045, 1.65), cabinWinM);
+            cw.position.set(wx, 0.03, 0.12);
+            jet.add(cw);
+          });
+
+          // Swept main wings + winglets + twin under-wing turbofan engines
+          [-1, 1].forEach((side) => {
+            const wing = new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.035, 0.42), wingM);
+            wing.position.set(side * 0.78, -0.02, 0.05);
+            wing.rotation.y = side * -0.26;
+            wing.rotation.z = side * 0.05;
+            jet.add(wing);
+
+            const eng = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.06, 0.42, 10), wingM);
+            eng.rotation.x = Math.PI / 2;
+            eng.position.set(side * 0.52, -0.10, 0.14);
+            jet.add(eng);
+
+            // Red port / Green starboard navigation light
+            const nav = new THREE.Mesh(new THREE.SphereGeometry(0.055, 6, 6), side < 0 ? redNavM : grnNavM);
+            nav.position.set(side * 1.48, 0.02, -0.14);
+            jet.add(nav);
+
+            // Soft translucent engine vapor contrail ribbon
+            const tr = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 6.8), trailMat);
+            tr.rotation.x = -Math.PI / 2;
+            tr.position.set(side * 0.52, -0.09, -3.55);
+            jet.add(tr);
+          });
+
+          // Vertical tail fin (airline livery accent) + horizontal stabilizers
+          const tailM = new THREE.MeshStandardMaterial({
+            color: tailAccentColors[ai % tailAccentColors.length],
+            emissive: tailAccentColors[ai % tailAccentColors.length],
+            emissiveIntensity: 0.45, roughness: 0.3
+          });
+          const vFin = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.56, 0.48), tailM);
+          vFin.position.set(0, 0.30, -1.06);
+          vFin.rotation.x = -0.28;
+          jet.add(vFin);
+          const hStab = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.03, 0.26), wingM);
+          hStab.position.set(0, 0.06, -1.12);
+          jet.add(hStab);
+
+          // Blinking white anti-collision strobe + warm nose landing light
+          const strobe = new THREE.Mesh(new THREE.SphereGeometry(0.075, 6, 6), strobeM.clone());
+          strobe.position.set(0, 0.58, -1.18);
+          jet.add(strobe);
+          const noseLight = new THREE.Mesh(new THREE.SphereGeometry(0.065, 6, 6), cabinWinM);
+          noseLight.position.set(0, -0.05, 1.72);
+          jet.add(noseLight);
+
+          jet.scale.setScalar(sc);
+          w6WorldActorsGroup.add(jet);
+
+          w6Airplanes.push({
+            grp: jet,
+            strobe,
+            cx: ((ai % 3) - 1) * 18.0,
+            cz: -28.0 + ((ai % 2 === 0 ? -1 : 1) * 10.0),
+            rx: 26.0 + (ai % 4) * 11.5,
+            rz: 22.0 + ((ai * 3) % 4) * 10.5,
+            altBase: 7.8 + (ai % 5) * 3.1,
+            altAmp: 1.2 + (ai % 3) * 0.75,
+            ang: (ai / 10.0) * Math.PI * 2,
+            omega: (ai % 2 === 0 ? 1 : -1) * (0.095 + (ai % 4) * 0.022),
+            phase: ai * 1.37
+          });
+        }
+      })();
 
       // 6 Global Living 3D Cities Configuration (01 PURE ORANGE COUNTY — ZERO LA — + Osaka + Sicily + Seoul + NYC + Paris)
       const W6_CITIES = [
@@ -7917,10 +8269,16 @@ export function startAppCore() {
           accentCss: '#5EFCE8',
           skyHorHex: 0x7c3aed,
           centerLat: 33.705, centerLng: -117.885, zoom: 11,
-          elevScale: 0.0085,
+          elevScale: 0.0095,
           heroLandmarkIdx: 0,
           streetYaw: 0.24,
-          urbanCorridors: [[0.59, 0.56, 0.16], [0.57, 0.70, 0.13], [0.42, 0.62, 0.13], [0.78, 0.62, 0.15], [0.60, 0.38, 0.15]],
+          urbanCorridors: [[0.59, 0.56, 0.17], [0.57, 0.70, 0.14], [0.42, 0.62, 0.14], [0.78, 0.62, 0.16], [0.60, 0.38, 0.16]],
+          roadRoutesUV: [
+            [[0.18, 0.56], [0.36, 0.66], [0.52, 0.74], [0.72, 0.84], [0.88, 0.90]], // PCH Coastal Highway
+            [[0.22, 0.34], [0.45, 0.48], [0.60, 0.56], [0.78, 0.62], [0.92, 0.66]], // I-405 Corridor past Costa Mesa & SNA
+            [[0.58, 0.18], [0.59, 0.38], [0.59, 0.56], [0.56, 0.72], [0.52, 0.84]], // SR-55 Costa Mesa Freeway to Newport
+            [[0.44, 0.52], [0.58, 0.50], [0.72, 0.52], [0.85, 0.48]]                // Irvine Tech / Jamboree Arterial
+          ],
           landmarks: [
             { title: 'COSTA MESA · BYTE & XPLOC HQ', lat: 33.6885, lng: -117.8865, kind: 'hq', tag: '33.6885°N 117.8865°W · HQ & SOUTH COAST' },
             { title: 'JOHN WAYNE AIRPORT (SNA)', lat: 33.6762, lng: -117.8675, kind: 'airport', tag: '33.6762°N 117.8675°W · OC AVIATION HUB' },
@@ -7943,7 +8301,13 @@ export function startAppCore() {
           elevScale: 0.012,
           heroLandmarkIdx: 0,
           streetYaw: -0.18,
-          urbanCorridors: [[0.43, 0.50, 0.18], [0.50, 0.44, 0.18], [0.39, 0.38, 0.16], [0.46, 0.58, 0.15]],
+          urbanCorridors: [[0.43, 0.50, 0.19], [0.50, 0.44, 0.19], [0.39, 0.38, 0.17], [0.46, 0.58, 0.16]],
+          roadRoutesUV: [
+            [[0.46, 0.16], [0.46, 0.35], [0.46, 0.54], [0.48, 0.76], [0.50, 0.90]], // Midosuji Grand Boulevard + Yodo Bridge
+            [[0.16, 0.62], [0.30, 0.56], [0.48, 0.52], [0.66, 0.46], [0.84, 0.44]], // Hanshin Bay-to-Castle Viaduct
+            [[0.22, 0.36], [0.38, 0.38], [0.56, 0.40], [0.74, 0.38]],               // Umeda Northern Loop
+            [[0.30, 0.74], [0.48, 0.70], [0.66, 0.68], [0.82, 0.72]]                // Tennoji / Abeno Southern Arterial
+          ],
           landmarks: [
             { title: 'DOTONBORI CANAL & NAMBA STREET', lat: 34.6687, lng: 135.5013, kind: 'bridge', tag: '34.6687°N 135.5013°E · NEON PROMENADE' },
             { title: 'OSAKA CASTLE · TENSHUKAKU KEEP', lat: 34.6873, lng: 135.5259, kind: 'castle', tag: '34.6873°N 135.5259°E · 1583 CITADEL' },
@@ -7955,17 +8319,23 @@ export function startAppCore() {
         {
           id: 'sicily',
           code: '03 / 06',
-          name: 'SICILY, ITALY · TAORMINA PIAZZA TO MT. ETNA',
+          name: 'SICILY, ITALY · TAORMINA CLIFFS TO 3D MT. ETNA',
           streetName: 'CORSO UMBERTO PIAZZA · TAORMINA CLIFFS',
           style: 'med',
           accentHex: 0xfb7185,
           accentCss: '#FB7185',
           skyHorHex: 0x881337,
           centerLat: 37.70, centerLng: 15.14, zoom: 11,
-          elevScale: 0.0072,
+          elevScale: 0.0075,
           heroLandmarkIdx: 0,
           streetYaw: 0.35,
-          urbanCorridors: [[0.74, 0.27, 0.12], [0.45, 0.86, 0.14], [0.58, 0.56, 0.11]],
+          urbanCorridors: [[0.66, 0.27, 0.14], [0.46, 0.84, 0.16], [0.56, 0.58, 0.13]],
+          roadRoutesUV: [
+            [[0.68, 0.16], [0.64, 0.34], [0.58, 0.56], [0.52, 0.76], [0.46, 0.90]], // A18 Ionian Coastal Cliff Autostrada
+            [[0.64, 0.28], [0.52, 0.34], [0.44, 0.42], [0.48, 0.58], [0.46, 0.82]], // Etna Foothills Scenic Mountain Road
+            [[0.20, 0.78], [0.34, 0.82], [0.48, 0.84], [0.56, 0.86]],               // Catania Baroque Boulevard
+            [[0.22, 0.26], [0.38, 0.24], [0.54, 0.26], [0.66, 0.26]]                // Northern Peloritani Ridge Road
+          ],
           landmarks: [
             { title: 'TAORMINA · TEATRO ANTICO & CORSO', lat: 37.8523, lng: 15.2923, kind: 'theater', tag: '37.8523°N 15.2923°E · IONIAN CLIFF TOWN' },
             { title: 'MOUNT ETNA · 3,357M SUMMIT CRATER', lat: 37.7510, lng: 14.9934, kind: 'volcano', tag: '37.7510°N 14.9934°E · STRATOVOLCANO' },
@@ -7976,7 +8346,7 @@ export function startAppCore() {
         {
           id: 'seoul',
           code: '04 / 06',
-          name: 'SEOUL, SOUTH KOREA · GANGNAM TO HAN RIVER',
+          name: 'SEOUL, SOUTH KOREA · GANGNAM TO HAN RIVER & NAMSAN',
           streetName: 'TEHERAN-RO BOULEVARD · GANGNAM DISTRICT',
           style: 'seoul',
           accentHex: 0x38bdf8,
@@ -7986,7 +8356,13 @@ export function startAppCore() {
           elevScale: 0.014,
           heroLandmarkIdx: 0,
           streetYaw: -0.26,
-          urbanCorridors: [[0.66, 0.49, 0.17], [0.78, 0.49, 0.14], [0.48, 0.48, 0.16], [0.45, 0.31, 0.16]],
+          urbanCorridors: [[0.66, 0.64, 0.18], [0.78, 0.62, 0.15], [0.46, 0.64, 0.16], [0.44, 0.34, 0.17]],
+          roadRoutesUV: [
+            [[0.16, 0.66], [0.38, 0.66], [0.62, 0.65], [0.86, 0.64]],               // Teheran-ro / Olympic-daero Gangnam Axis
+            [[0.44, 0.20], [0.44, 0.38], [0.45, 0.54], [0.46, 0.72], [0.48, 0.88]], // Banpo Bridge Crossing Han River
+            [[0.68, 0.24], [0.68, 0.42], [0.68, 0.58], [0.70, 0.78]],               // Hannam / Jamsil Han River Bridge
+            [[0.18, 0.42], [0.38, 0.40], [0.58, 0.44], [0.82, 0.42]]                // Gangbyeonbuk-ro North Riverfront Expressway
+          ],
           landmarks: [
             { title: 'GANGNAM · TEHERAN-RO & COEX', lat: 37.5116, lng: 127.0592, kind: 'midtown', tag: '37.5116°N 127.0592°E · LIVING TECH BLVD' },
             { title: 'LOTTE WORLD TOWER · 555M SPIRE', lat: 37.5125, lng: 127.1025, kind: 'supertall', tag: '37.5125°N 127.1025°E · 123 FLOORS' },
@@ -8008,7 +8384,13 @@ export function startAppCore() {
           elevScale: 0.015,
           heroLandmarkIdx: 0,
           streetYaw: 0.42,
-          urbanCorridors: [[0.55, 0.37, 0.13], [0.47, 0.50, 0.12], [0.58, 0.29, 0.12], [0.55, 0.56, 0.14]],
+          urbanCorridors: [[0.49, 0.37, 0.14], [0.47, 0.52, 0.13], [0.48, 0.66, 0.12], [0.74, 0.58, 0.15]],
+          roadRoutesUV: [
+            [[0.51, 0.14], [0.50, 0.34], [0.48, 0.52], [0.47, 0.70]],               // Fifth Ave / Broadway Spine
+            [[0.40, 0.16], [0.39, 0.38], [0.38, 0.58], [0.42, 0.72]],               // West Side Hudson River Parkway
+            [[0.46, 0.66], [0.58, 0.65], [0.70, 0.66], [0.86, 0.68]],               // Brooklyn Bridge Crossing East River
+            [[0.18, 0.44], [0.34, 0.44], [0.50, 0.44], [0.68, 0.46], [0.84, 0.48]]  // Cross-Harbor / Queens-Midtown Span
+          ],
           landmarks: [
             { title: 'EMPIRE STATE & FIFTH AVE CANYON', lat: 40.7484, lng: -73.9857, kind: 'midtown', tag: '40.7484°N 73.9857°W · MIDTOWN STREETS' },
             { title: 'ONE WORLD TRADE CENTER · 1,776 FT', lat: 40.7127, lng: -74.0134, kind: 'supertall', tag: '40.7127°N 74.0134°W · LOWER MANHATTAN' },
@@ -8020,7 +8402,7 @@ export function startAppCore() {
         {
           id: 'france',
           code: '06 / 06',
-          name: 'PARIS, FRANCE · CHAMPS-ÉLYSÉES TO EIFFEL TOWER',
+          name: 'PARIS, FRANCE · CHAMPS-ÉLYSÉES TO EIFFEL & MONTMARTRE',
           streetName: 'AVENUE DES CHAMPS-ÉLYSÉES · HAUSSMANN PARIS',
           style: 'paris',
           accentHex: 0xfbbf24,
@@ -8030,7 +8412,13 @@ export function startAppCore() {
           elevScale: 0.018,
           heroLandmarkIdx: 0,
           streetYaw: -0.32,
-          urbanCorridors: [[0.32, 0.48, 0.18], [0.48, 0.51, 0.20], [0.58, 0.57, 0.17]],
+          urbanCorridors: [[0.32, 0.48, 0.19], [0.48, 0.51, 0.21], [0.62, 0.56, 0.18], [0.52, 0.24, 0.15]],
+          roadRoutesUV: [
+            [[0.22, 0.36], [0.36, 0.42], [0.52, 0.48], [0.68, 0.54], [0.84, 0.60]], // Champs-Élysées Axe Historique
+            [[0.34, 0.22], [0.34, 0.40], [0.35, 0.58], [0.38, 0.78]],               // Pont d'Iéna / Eiffel Seine Crossing
+            [[0.58, 0.20], [0.60, 0.38], [0.62, 0.56], [0.64, 0.78]],               // Boulevard Sébastopol / Pont Neuf Crossing
+            [[0.18, 0.64], [0.38, 0.60], [0.58, 0.64], [0.82, 0.68]]                // Left Bank Boulevard Saint-Germain
+          ],
           landmarks: [
             { title: 'EIFFEL TOWER & CHAMP DE MARS', lat: 48.8584, lng: 2.2945, kind: 'eiffel', tag: '48.8584°N 2.2945°E · 330M IRON SPIRE' },
             { title: 'ARC DE TRIOMPHE · L’ÉTOILE', lat: 48.8738, lng: 2.2950, kind: 'arch', tag: '48.8738°N 2.2950°E · 12 GRAND AVENUES' },
@@ -8043,7 +8431,7 @@ export function startAppCore() {
 
       const W6_GRID_W = 168.0;
       const W6_GRID_CZ = -28.0;
-      const W6_GRID_SEG = 112;
+      const W6_GRID_SEG = 128;
       const w6CityRigs = [];
       const w6PulseRings = [];
 
@@ -8055,76 +8443,199 @@ export function startAppCore() {
         const tx0 = Math.floor(w6LngToTileX(spec.centerLng, spec.zoom) - 2.0 + 0.5);
         const ty0 = Math.floor(w6LatToTileY(spec.centerLat, spec.zoom) - 2.0 + 0.5);
         const latLngToUV = (lat, lng) => ({
-          u: (w6LngToTileX(lng, spec.zoom) - tx0) / 4.0,
-          v: (w6LatToTileY(lat, spec.zoom) - ty0) / 4.0
+          u: THREE.MathUtils.clamp((w6LngToTileX(lng, spec.zoom) - tx0) / 4.0, 0.08, 0.92),
+          v: THREE.MathUtils.clamp((w6LatToTileY(lat, spec.zoom) - ty0) / 4.0, 0.08, 0.92)
         });
         const uvToWorldXZ = (u, v) => ({
           x: (u - 0.5) * W6_GRID_W,
           z: W6_GRID_CZ + (v - 0.5) * W6_GRID_W
         });
 
-        // 1. Natural Twilight Architectural Ground & Real Satellite Albedo (ZERO flat map-grid text or neon grid stamps!)
+        // 1. TRUE 3D SCULPTED TERRAIN SURFACE (Per-Vertex 3D Biome Relief + Procedural Architectural Surface — NEVER a Flat 2D Map Image!)
         const groundCv = document.createElement('canvas');
         groundCv.width = 1024; groundCv.height = 1024;
         const groundCtx = groundCv.getContext('2d');
-        const bgGrad = groundCtx.createRadialGradient(512, 512, 30, 512, 512, 720);
-        bgGrad.addColorStop(0, '#162032');
-        bgGrad.addColorStop(1, '#070d18');
-        groundCtx.fillStyle = bgGrad;
-        groundCtx.fillRect(0, 0, 1024, 1024);
 
-        // Warm organic urban street-light arteries painted across the city corridors
-        spec.urbanCorridors.forEach(([cu, cv, cr]) => {
-          const px = cu * 1024, py = cv * 1024, pr = cr * 1024;
-          const rg = groundCtx.createRadialGradient(px, py, 8, px, py, pr);
-          rg.addColorStop(0, 'rgba(255, 204, 128, 0.28)');
-          rg.addColorStop(1, 'rgba(0, 0, 0, 0)');
-          groundCtx.fillStyle = rg;
-          groundCtx.beginPath(); groundCtx.arc(px, py, pr, 0, Math.PI * 2); groundCtx.fill();
-        });
+        const paintArchitectural3DTerrainBase = (satImgsOpt) => {
+          groundCtx.save();
+          // Base architectural twilight terrain stone/earth
+          const bgGrad = groundCtx.createRadialGradient(512, 512, 40, 512, 512, 740);
+          bgGrad.addColorStop(0, '#1e2b3c');
+          bgGrad.addColorStop(0.65, '#152231');
+          bgGrad.addColorStop(1, '#0c1522');
+          groundCtx.fillStyle = bgGrad;
+          groundCtx.fillRect(0, 0, 1024, 1024);
+
+          // Optional micro-grain luminance hint (capped at 14% opacity so it NEVER looks like a flat 2D satellite photo!)
+          if (satImgsOpt && satImgsOpt.length) {
+            groundCtx.globalAlpha = 0.14;
+            satImgsOpt.forEach((it) => {
+              groundCtx.drawImage(it.img, it.c * 256, it.r * 256, 256, 256);
+            });
+            groundCtx.globalAlpha = 1.0;
+          }
+
+          // Subtle architectural urban parcel blocks, green parklands & hillside contour shading
+          groundCtx.strokeStyle = 'rgba(148, 163, 184, 0.11)';
+          groundCtx.lineWidth = 1.1;
+          for (let g = 32; g < 1024; g += 32) {
+            groundCtx.beginPath(); groundCtx.moveTo(g, 0); groundCtx.lineTo(g, 1024); groundCtx.stroke();
+            groundCtx.beginPath(); groundCtx.moveTo(0, g); groundCtx.lineTo(1024, g); groundCtx.stroke();
+          }
+
+          // Lush 3D parklands & warm illuminated urban district plazas
+          spec.urbanCorridors.forEach(([cu, cv, cr], idx) => {
+            const px = cu * 1024, py = cv * 1024, pr = cr * 1024;
+            const rg = groundCtx.createRadialGradient(px, py, 6, px, py, pr);
+            rg.addColorStop(0, 'rgba(255, 206, 132, 0.30)');
+            rg.addColorStop(0.55, idx % 2 === 0 ? 'rgba(34, 197, 94, 0.10)' : 'rgba(56, 189, 248, 0.08)');
+            rg.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            groundCtx.fillStyle = rg;
+            groundCtx.beginPath(); groundCtx.arc(px, py, pr, 0, Math.PI * 2); groundCtx.fill();
+          });
+          groundCtx.restore();
+        };
+        paintArchitectural3DTerrainBase(null);
 
         const groundTex = new THREE.CanvasTexture(groundCv);
         groundTex.colorSpace = THREE.SRGBColorSpace;
         groundTex.anisotropy = 8;
 
         const terrainGeo = new THREE.PlaneGeometry(W6_GRID_W, W6_GRID_W, W6_GRID_SEG, W6_GRID_SEG);
+        const vCount = (W6_GRID_SEG + 1) * (W6_GRID_SEG + 1);
+        const vColors = new Float32Array(vCount * 3);
+        terrainGeo.setAttribute('color', new THREE.BufferAttribute(vColors, 3));
+
         const terrainMat = new THREE.MeshStandardMaterial({
           map: groundTex,
-          roughness: 0.84,
-          metalness: 0.08,
-          emissive: 0x0e1726,
+          vertexColors: true,
+          roughness: 0.78,
+          metalness: 0.10,
+          emissive: 0x0a1320,
           emissiveMap: groundTex,
-          emissiveIntensity: 0.30
+          emissiveIntensity: 0.24
         });
         const terrainMesh = new THREE.Mesh(terrainGeo, terrainMat);
         terrainMesh.rotation.x = -Math.PI / 2;
         terrainMesh.position.set(0, 0, W6_GRID_CZ);
         root.add(terrainMesh);
 
-        // Physical Reflective Ocean / Bay / River Water Basin
+        // Extruded 3D Diorama Bedrock Perimeter Plinth so the sculpted terrain reads unmistakably as a solid 3D slab!
+        const plinthMesh = new THREE.Mesh(
+          new THREE.BoxGeometry(W6_GRID_W + 0.6, 2.4, W6_GRID_W + 0.6),
+          new THREE.MeshStandardMaterial({ color: 0x0b1322, roughness: 0.9, metalness: 0.15 })
+        );
+        plinthMesh.position.set(0, -1.55, W6_GRID_CZ);
+        root.add(plinthMesh);
+
+        // Physical Reflective 3D Ocean / Harbor / River Water Basin at y = 0.0
         const waterMesh = new THREE.Mesh(
-          new THREE.PlaneGeometry(W6_GRID_W, W6_GRID_W),
+          new THREE.PlaneGeometry(W6_GRID_W, W6_GRID_W, 32, 32),
           new THREE.MeshPhysicalMaterial({
-            color: 0x061d38, emissive: 0x031022, roughness: 0.14, metalness: 0.62,
-            transparent: true, opacity: 0.68, clearcoat: 1.0
+            color: 0x072a4a, emissive: 0x04182e, roughness: 0.12, metalness: 0.68,
+            transparent: true, opacity: 0.84, clearcoat: 1.0
           })
         );
         waterMesh.rotation.x = -Math.PI / 2;
-        waterMesh.position.set(0, 0.025, W6_GRID_CZ);
+        waterMesh.position.set(0, 0.0, W6_GRID_CZ);
         root.add(waterMesh);
 
-        // DEM Elevation Buffer
-        const demCv = document.createElement('canvas');
-        demCv.width = 256; demCv.height = 256;
-        const demCtx = demCv.getContext('2d', { willReadFrequently: true });
-        const elevGrid = new Float32Array((W6_GRID_SEG + 1) * (W6_GRID_SEG + 1));
-        const waterMask = new Uint8Array((W6_GRID_SEG + 1) * (W6_GRID_SEG + 1));
-        let demLoaded = 0;
+        // Elevation & Water Buffers — initialized IMMEDIATELY with rich sculpted 3D topography!
+        const baseProcGrid = new Float32Array(vCount);
+        const elevGrid = new Float32Array(vCount);
+        const waterMask = new Uint8Array(vCount);
 
+        const heroLm = spec.landmarks[spec.heroLandmarkIdx] || spec.landmarks[0];
+        const heroUV = latLngToUV(heroLm.lat, heroLm.lng);
+        const heroXZ = uvToWorldXZ(heroUV.u, heroUV.v);
+        const sYaw = spec.streetYaw || 0.0;
+        const streetX = heroXZ.x + Math.sin(sYaw) * 9.5;
+        const streetZ = heroXZ.z + Math.cos(sYaw) * 9.5;
+        const streetU = (streetX / W6_GRID_W) + 0.5;
+        const streetV = ((streetZ - W6_GRID_CZ) / W6_GRID_W) + 0.5;
+
+        const updateTerrainVertexColors = () => {
+          const posAttr = terrainGeo.attributes.position;
+          const colAttr = terrainGeo.attributes.color;
+          for (let iy = 0; iy <= W6_GRID_SEG; iy++) {
+            const v = iy / W6_GRID_SEG;
+            for (let ix = 0; ix <= W6_GRID_SEG; ix++) {
+              const u = ix / W6_GRID_SEG;
+              const vIdx = iy * (W6_GRID_SEG + 1) + ix;
+              const h = elevGrid[vIdx];
+              posAttr.setZ(vIdx, h);
+
+              // Biome & 3D Elevation Vertex Shading (Seabed -> Coastal Sand/Quay -> Urban Terrace & Lush Parks -> Foothills -> Alpine/Volcanic Peaks!)
+              let r = 0.72, g = 0.78, b = 0.86;
+              if (waterMask[vIdx] === 1 || h <= 0.02) {
+                r = 0.12; g = 0.28; b = 0.42;
+              } else if (h < 0.72) {
+                // Coastal sand / harbor stone quay
+                r = 0.84; g = 0.78; b = 0.66;
+              } else if (h < 2.1) {
+                // Urban slate & emerald parklands
+                const parkMix = w6Noise2(u * 16.0 + cityIdx, v * 16.0);
+                r = THREE.MathUtils.lerp(0.68, 0.42, parkMix * 0.65);
+                g = THREE.MathUtils.lerp(0.73, 0.76, parkMix * 0.65);
+                b = THREE.MathUtils.lerp(0.80, 0.52, parkMix * 0.65);
+              } else if (h < 6.5) {
+                // Sculpted 3D green/chaparral foothills & cliff terraces
+                const t = (h - 2.1) / 4.4;
+                r = THREE.MathUtils.lerp(0.40, 0.58, t);
+                g = THREE.MathUtils.lerp(0.68, 0.56, t);
+                b = THREE.MathUtils.lerp(0.46, 0.44, t);
+              } else {
+                // High mountain granite / volcanic basalt peak
+                const isVolc = (spec.id === 'sicily' && h > 11.5);
+                r = isVolc ? 0.68 : 0.78;
+                g = isVolc ? 0.42 : 0.76;
+                b = isVolc ? 0.36 : 0.80;
+              }
+              colAttr.setXYZ(vIdx, r, g, b);
+            }
+          }
+          posAttr.needsUpdate = true;
+          colAttr.needsUpdate = true;
+          terrainGeo.computeVertexNormals();
+        };
+
+        // Populate immediate 3D topography on frame 0 (and flatten a smooth terrace pad around streetU/streetV so the Hero Street never clips!)
+        const heroTerraceH = Math.max(0.82, w6ComputeProceduralTopography(spec, streetU, streetV).h);
+        for (let iy = 0; iy <= W6_GRID_SEG; iy++) {
+          const v = iy / W6_GRID_SEG;
+          for (let ix = 0; ix <= W6_GRID_SEG; ix++) {
+            const u = ix / W6_GRID_SEG;
+            const vIdx = iy * (W6_GRID_SEG + 1) + ix;
+            const topo = w6ComputeProceduralTopography(spec, u, v);
+            const dStreet = Math.hypot((u - streetU) * W6_GRID_W, (v - streetV) * W6_GRID_W);
+            const padBlend = 1.0 - THREE.MathUtils.smoothstep(dStreet, 11.0, 24.0);
+            const finalH = padBlend > 0.01
+              ? THREE.MathUtils.lerp(topo.h, heroTerraceH, padBlend)
+              : topo.h;
+            waterMask[vIdx] = (padBlend < 0.25 && topo.water) ? 1 : 0;
+            baseProcGrid[vIdx] = finalH;
+            elevGrid[vIdx] = finalH;
+          }
+        }
+        updateTerrainVertexColors();
+
+        // Bilinear Terrain Height Sampler so cars, pedestrians, roads & buildings glide smoothly over the 3D hills!
         const sampleH = (u, v) => {
-          const ix = Math.min(W6_GRID_SEG, Math.round(THREE.MathUtils.clamp(u, 0, 1) * W6_GRID_SEG));
-          const iy = Math.min(W6_GRID_SEG, Math.round(THREE.MathUtils.clamp(v, 0, 1) * W6_GRID_SEG));
-          return elevGrid[iy * (W6_GRID_SEG + 1) + ix] || 0;
+          const cu = THREE.MathUtils.clamp(u, 0, 1) * W6_GRID_SEG;
+          const cv = THREE.MathUtils.clamp(v, 0, 1) * W6_GRID_SEG;
+          const x0 = Math.floor(cu), y0 = Math.floor(cv);
+          const x1 = Math.min(W6_GRID_SEG, x0 + 1), y1 = Math.min(W6_GRID_SEG, y0 + 1);
+          const tx = cu - x0, ty = cv - y0;
+          const stride = W6_GRID_SEG + 1;
+          const h00 = elevGrid[y0 * stride + x0] || 0;
+          const h10 = elevGrid[y0 * stride + x1] || 0;
+          const h01 = elevGrid[y1 * stride + x0] || 0;
+          const h11 = elevGrid[y1 * stride + x1] || 0;
+          return THREE.MathUtils.lerp(
+            THREE.MathUtils.lerp(h00, h10, tx),
+            THREE.MathUtils.lerp(h01, h11, tx),
+            ty
+          );
         };
         const isWater = (u, v) => {
           const ix = Math.min(W6_GRID_SEG, Math.round(THREE.MathUtils.clamp(u, 0, 1) * W6_GRID_SEG));
@@ -8132,47 +8643,122 @@ export function startAppCore() {
           return waterMask[iy * (W6_GRID_SEG + 1) + ix] === 1;
         };
 
-        // 2. Hero Living 3D Street District (anchored next to the city's primary hero landmark!)
-        const heroLm = spec.landmarks[spec.heroLandmarkIdx] || spec.landmarks[0];
-        const heroUV = latLngToUV(heroLm.lat, heroLm.lng);
-        const heroXZ = uvToWorldXZ(heroUV.u, heroUV.v);
+        // 2. Hero Living 3D Street District (anchored flush on the sculpted 3D terrace!)
         const streetDistrict = buildW6Living3DStreetDistrict(spec.style, spec.accentHex);
-        // Offset slightly so the grand boulevard leads visually right up toward the hero landmark!
-        const sYaw = spec.streetYaw || 0.0;
-        const streetX = heroXZ.x + Math.sin(sYaw) * 9.5;
-        const streetZ = heroXZ.z + Math.cos(sYaw) * 9.5;
-        streetDistrict.position.set(streetX, 0.04, streetZ);
+        streetDistrict.position.set(streetX, Math.max(0.45, sampleH(streetU, streetV)), streetZ);
         streetDistrict.rotation.y = sYaw;
         root.add(streetDistrict);
 
-        // 3. Full-City Multi-Tier 3D Architecture (480 3D Buildings across Glass High-Rises + Stone/Terracotta Mid-Rises + Podiums!)
-        const TIER_A_N = 220; // Glass / Curtain-Wall Towers
-        const TIER_B_N = 260; // Mid-Rise Stone / Haussmann / Mediterranean / Coastal Blocks + Pitched Roofs
+        // 3. TERRAIN-HUGGING 3D ARTERIAL HIGHWAYS, COASTAL ROADS & ELEVATED RIVER BRIDGES + BRIDGE PIERS!
+        const roadGroup = new THREE.Group();
+        root.add(roadGroup);
+        const hwyDeckMat = new THREE.MeshStandardMaterial({ color: 0x182232, roughness: 0.62, metalness: 0.22 });
+        const hwyGlowMat = new THREE.MeshBasicMaterial({ color: spec.accentHex });
+        const pierMat    = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.7 });
+        const cityRoadCurves = [];
+
+        const buildTerrainRoadNetwork = () => {
+          while (roadGroup.children.length) roadGroup.remove(roadGroup.children[0]);
+          cityRoadCurves.length = 0;
+          (spec.roadRoutesUV || []).forEach((ptsUV) => {
+            const densePts = [];
+            const rawAnchors = ptsUV.map(([ru, rv]) => {
+              const { x, z } = uvToWorldXZ(ru, rv);
+              return new THREE.Vector3(x, 0, z);
+            });
+            const xzCurve = new THREE.CatmullRomCurve3(rawAnchors, false, 'centripetal', 0.5);
+            const SAMPLES = 36;
+            for (let s = 0; s <= SAMPLES; s++) {
+              const p = xzCurve.getPoint(s / SAMPLES);
+              const u = (p.x / W6_GRID_W) + 0.5;
+              const v = ((p.z - W6_GRID_CZ) / W6_GRID_W) + 0.5;
+              const overW = isWater(u, v);
+              // Automatically arches into a 3D bridge deck over rivers, harbors & bays!
+              const y = overW ? 0.68 : Math.max(0.42, sampleH(u, v) + 0.08);
+              densePts.push(new THREE.Vector3(p.x, y, p.z));
+              if (overW && s % 3 === 0) {
+                const pier = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, y + 0.5, 8), pierMat);
+                pier.position.set(p.x, (y - 0.5) * 0.5, p.z);
+                roadGroup.add(pier);
+              }
+            }
+            const roadCurve = new THREE.CatmullRomCurve3(densePts, false, 'centripetal', 0.5);
+            cityRoadCurves.push(roadCurve);
+
+            // Extruded 3D Roadway Ribbon + Glowing Median Rail
+            const tubeGeo = new THREE.TubeGeometry(roadCurve, 64, 0.44, 5, false);
+            tubeGeo.scale(1.0, 0.16, 1.0); // Flatten tube into a wide 3D highway deck!
+            // Restore Y positions after Y-scale by baking points directly into a ribbon buffer
+            const ribGeo = new THREE.BufferGeometry();
+            const SEG_N = 64;
+            const verts = [];
+            const norms = [];
+            const idxArr = [];
+            for (let k = 0; k <= SEG_N; k++) {
+              const tk = k / SEG_N;
+              const pt = roadCurve.getPointAt(tk);
+              const tg = roadCurve.getTangentAt(tk);
+              const rx = -tg.z, rz = tg.x;
+              const rl = Math.max(0.001, Math.hypot(rx, rz));
+              const nx = (rx / rl) * 0.62, nz = (rz / rl) * 0.62;
+              verts.push(pt.x - nx, pt.y, pt.z - nz, pt.x + nx, pt.y, pt.z + nz);
+              norms.push(0, 1, 0, 0, 1, 0);
+              if (k < SEG_N) {
+                const a = k * 2, b = a + 1, c = a + 2, d = a + 3;
+                idxArr.push(a, c, b, b, c, d);
+              }
+            }
+            ribGeo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+            ribGeo.setAttribute('normal', new THREE.Float32BufferAttribute(norms, 3));
+            ribGeo.setIndex(idxArr);
+            roadGroup.add(new THREE.Mesh(ribGeo, hwyDeckMat));
+            tubeGeo.dispose();
+
+            const centerLineGeo = new THREE.BufferGeometry().setFromPoints(roadCurve.getPoints(64).map(p => new THREE.Vector3(p.x, p.y + 0.03, p.z)));
+            roadGroup.add(new THREE.Line(centerLineGeo, new THREE.LineBasicMaterial({ color: 0xfacc15, transparent: true, opacity: 0.72 })));
+          });
+        };
+
+        // 4. FULL-TERRAIN MULTI-DISTRICT 3D ARCHITECTURE (620 3D Buildings + Rooftop Beacons + 220 3D Trees across Hills & Parks!)
+        const TIER_A_N = 250; // Animated-Interior Glass Curtain-Wall High-Rises
+        const TIER_B_N = 370; // Animated-Interior Stone / Haussmann / Mediterranean / Coastal Mid-Rises + Pitched Roofs
+        const TREE_N   = 220; // 3D Parkland & Hillside Trees
         const boxBaseGeo = new THREE.BoxGeometry(1, 1, 1);
         boxBaseGeo.translate(0, 0.5, 0);
         const roofPyrGeo = new THREE.ConeGeometry(0.76, 0.45, 4);
         roofPyrGeo.rotateY(Math.PI / 4);
         roofPyrGeo.translate(0, 1.22, 0);
+        const roofBeaconGeo = new THREE.SphereGeometry(0.08, 6, 6);
 
         const glassTowerMat = new THREE.MeshStandardMaterial({
           color: spec.style === 'nyc' ? 0xdbeafe : 0xcbd5e1,
-          map: w6GlassTowerTex, emissive: 0x24344d, emissiveMap: w6GlassTowerTex,
-          emissiveIntensity: 0.78, roughness: 0.24, metalness: 0.75
+          map: w6GlassTowerTex, emissive: 0x2b3e5c, emissiveMap: w6GlassTowerTex,
+          emissiveIntensity: 0.90, roughness: 0.24, metalness: 0.75
         });
         const midBlockMat = new THREE.MeshStandardMaterial({
           color: spec.style === 'paris' ? 0xe7dac6 : (spec.style === 'med' ? 0xdfb78c : 0xcbd5e1),
-          map: w6StoneMidTex, emissive: 0x292524, emissiveMap: w6StoneMidTex,
-          emissiveIntensity: 0.65, roughness: 0.58, metalness: 0.18
+          map: w6StoneMidTex, emissive: 0x332d2a, emissiveMap: w6StoneMidTex,
+          emissiveIntensity: 0.78, roughness: 0.56, metalness: 0.18
         });
         const roofCapMat = new THREE.MeshStandardMaterial({
           color: spec.style === 'med' ? 0xb45309 : (spec.style === 'paris' ? 0x334155 : 0x1e293b),
           roughness: 0.65
         });
+        const treeCrownGeo = spec.style === 'oc'
+          ? new THREE.ConeGeometry(0.42, 0.85, 6)
+          : new THREE.DodecahedronGeometry(0.44, 1);
+        treeCrownGeo.translate(0, 0.55, 0);
+        const treeCrownMat = new THREE.MeshStandardMaterial({
+          color: spec.style === 'osaka' ? 0xdb2777 : (spec.style === 'med' ? 0x3f6212 : 0x15803d),
+          roughness: 0.82
+        });
 
         const tierAInst = new THREE.InstancedMesh(boxBaseGeo, glassTowerMat, TIER_A_N);
         const tierBInst = new THREE.InstancedMesh(boxBaseGeo, midBlockMat, TIER_B_N);
         const tierBRoofInst = new THREE.InstancedMesh(roofPyrGeo, roofCapMat, TIER_B_N);
-        [tierAInst, tierBInst, tierBRoofInst].forEach((im) => { im.frustumCulled = false; root.add(im); });
+        const beaconInst = new THREE.InstancedMesh(roofBeaconGeo, new THREE.MeshBasicMaterial({ color: 0xf43f5e }), 64);
+        const treeInst = new THREE.InstancedMesh(treeCrownGeo, treeCrownMat, TREE_N);
+        [tierAInst, tierBInst, tierBRoofInst, beaconInst, treeInst].forEach((im) => { im.frustumCulled = false; root.add(im); });
 
         const citySeeds = [];
         for (let i = 0; i < TIER_A_N + TIER_B_N; i++) {
@@ -8180,29 +8766,56 @@ export function startAppCore() {
           const corr = spec.urbanCorridors[i % spec.urbanCorridors.length];
           const h1 = ((i * 0.6180339887) % 1.0) - 0.5;
           const h2 = (((i * 0.3819660112 + 0.19) * 1.732) % 1.0) - 0.5;
-          const spread = isTower ? corr[2] * 1.55 : corr[2] * 2.45;
-          const u = THREE.MathUtils.clamp(corr[0] + h1 * spread, 0.06, 0.94);
-          const v = THREE.MathUtils.clamp(corr[1] + h2 * spread, 0.06, 0.94);
+          // Distribute mid-rises across the entire 3D landscape (including coastal hillsides & outer neighborhoods!)
+          const wideTerrainSpread = (!isTower && i % 3 === 0);
+          const spread = wideTerrainSpread ? 0.78 : (isTower ? corr[2] * 1.65 : corr[2] * 2.75);
+          const baseU = wideTerrainSpread ? 0.50 : corr[0];
+          const baseV = wideTerrainSpread ? 0.50 : corr[1];
+          const u = THREE.MathUtils.clamp(baseU + h1 * spread, 0.06, 0.94);
+          const v = THREE.MathUtils.clamp(baseV + h2 * spread, 0.06, 0.94);
           const { x, z } = uvToWorldXZ(u, v);
-          // Keep buildings clear of the Hero Boulevard roadway centerline so cars/pedestrians are unobstructed!
+
           const dxS = x - streetX, dzS = z - streetZ;
           const localX = dxS * Math.cos(-sYaw) - dzS * Math.sin(-sYaw);
           const localZ = dxS * Math.sin(-sYaw) + dzS * Math.cos(-sYaw);
-          const onStreet = (Math.abs(localX) < 3.4 && Math.abs(localZ) < 17.5);
+          const onStreet = (Math.abs(localX) < 5.6 && Math.abs(localZ) < 17.8);
 
-          const distFactor = Math.max(0.3, 1.0 - Math.hypot(h1, h2) * 1.25);
+          const distFactor = Math.max(0.32, 1.0 - Math.hypot(h1, h2) * 1.18);
           let h = isTower
-            ? (2.2 + ((i * 29) % 17) * 0.38) * distFactor
-            : (0.85 + ((i * 19) % 9) * 0.20);
-          if (spec.style === 'paris' && isTower) h *= 0.45; // Keep Paris authentic Haussmann skyline height!
-          if (spec.style === 'med' && isTower) h *= 0.38;   // Keep Sicily Mediterranean hillside town scale!
-          if (spec.style === 'nyc' && isTower) h *= 1.32;   // Towering Manhattan skyline!
-          const w = isTower ? (1.05 + (i % 5) * 0.24) : (1.25 + (i % 6) * 0.28);
-          const d = isTower ? (1.05 + ((i * 3) % 5) * 0.24) : (1.25 + ((i * 7) % 6) * 0.28);
+            ? (2.3 + ((i * 29) % 17) * 0.40) * distFactor
+            : (0.90 + ((i * 19) % 9) * 0.22);
+          if (spec.style === 'paris' && isTower) h *= 0.46;
+          if (spec.style === 'med' && isTower) h *= 0.40;
+          if (spec.style === 'nyc' && isTower) h *= 1.34;
+          const w = isTower ? (1.08 + (i % 5) * 0.24) : (1.28 + (i % 6) * 0.28);
+          const d = isTower ? (1.08 + ((i * 3) % 5) * 0.24) : (1.28 + ((i * 7) % 6) * 0.28);
           citySeeds.push({ isTower, idx: isTower ? i : (i - TIER_A_N), u, v, x, z, w, d, h, rotY: ((i * 11) % 8) * (Math.PI / 4), skip: onStreet });
         }
 
-        // 4. Sculpted 3D Famous Landmarks + Subtle Vertical Leader & Floating Callouts
+        const treeSeeds = [];
+        for (let ti = 0; ti < TREE_N; ti++) {
+          const u = THREE.MathUtils.clamp(0.08 + ((ti * 0.75487766) % 0.84), 0.08, 0.92);
+          const v = THREE.MathUtils.clamp(0.08 + (((ti * 0.56984029) + 0.13) % 0.84), 0.08, 0.92);
+          const { x, z } = uvToWorldXZ(u, v);
+          const sc = 0.75 + (ti % 5) * 0.24;
+          treeSeeds.push({ u, v, x, z, sc });
+        }
+
+        // Precompute 12 Terrain-Wide Pedestrian Promenade Segments (around 3D landmarks, parks, piers & hillside viewpoints!)
+        const terrainWalkPaths = [];
+        spec.landmarks.forEach((lm, lIdx) => {
+          const { u, v } = latLngToUV(lm.lat, lm.lng);
+          for (let k = 0; k < 2; k++) {
+            const ang = lIdx * 1.1 + k * 1.57;
+            const u0 = THREE.MathUtils.clamp(u + Math.cos(ang) * 0.015, 0.08, 0.92);
+            const v0 = THREE.MathUtils.clamp(v + Math.sin(ang) * 0.015, 0.08, 0.92);
+            const u1 = THREE.MathUtils.clamp(u - Math.cos(ang) * 0.045, 0.08, 0.92);
+            const v1 = THREE.MathUtils.clamp(v - Math.sin(ang) * 0.045, 0.08, 0.92);
+            terrainWalkPaths.push({ u0, v0, u1, v1 });
+          }
+        });
+
+        // 5. Sculpted 3D Famous Landmarks + Vertical Leader & Floating Callouts
         const lmRecords = [];
         spec.landmarks.forEach((lm, lIdx) => {
           const { u, v } = latLngToUV(lm.lat, lm.lng);
@@ -8240,86 +8853,110 @@ export function startAppCore() {
 
         const _dObj = new THREE.Object3D();
         const snapAllCityMeshesToTerrain = () => {
-          const streetBaseY = Math.max(0.04, sampleH(
-            (streetX / W6_GRID_W) + 0.5,
-            ((streetZ - W6_GRID_CZ) / W6_GRID_W) + 0.5
-          ));
+          const streetBaseY = Math.max(0.45, sampleH(streetU, streetV));
           streetDistrict.position.y = streetBaseY;
 
+          let bcnCount = 0;
           for (let i = 0; i < citySeeds.length; i++) {
             const cs = citySeeds[i];
             const wy = sampleH(cs.u, cs.v);
-            const hide = cs.skip || isWater(cs.u, cs.v);
+            // Keep high volcano cones above treeline free of office towers while hillside towns stay lush!
+            const tooSteepPeak = (spec.id === 'sicily' && wy > 8.5);
+            const hide = cs.skip || isWater(cs.u, cs.v) || wy < 0.18 || tooSteepPeak;
             if (hide) {
               _dObj.position.set(cs.x, -60, cs.z);
               _dObj.scale.set(0.001, 0.001, 0.001);
             } else {
-              _dObj.position.set(cs.x, wy, cs.z);
-              _dObj.scale.set(cs.w, cs.h, cs.d);
+              // Sink foundation 0.22u so buildings root solidly into 3D sloped hillsides!
+              _dObj.position.set(cs.x, wy - 0.22, cs.z);
+              _dObj.scale.set(cs.w, cs.h + 0.22, cs.d);
             }
             _dObj.rotation.set(0, cs.rotY, 0);
             _dObj.updateMatrix();
             if (cs.isTower) {
               tierAInst.setMatrixAt(cs.idx, _dObj.matrix);
+              if (!hide && cs.h > 3.8 && bcnCount < 64) {
+                _dObj.position.set(cs.x, wy + cs.h + 0.12, cs.z);
+                _dObj.scale.set(1, 1, 1);
+                _dObj.updateMatrix();
+                beaconInst.setMatrixAt(bcnCount++, _dObj.matrix);
+              }
             } else {
               tierBInst.setMatrixAt(cs.idx, _dObj.matrix);
               tierBRoofInst.setMatrixAt(cs.idx, _dObj.matrix);
             }
           }
+          while (bcnCount < 64) {
+            _dObj.position.set(0, -60, 0);
+            _dObj.scale.setScalar(0.001);
+            _dObj.updateMatrix();
+            beaconInst.setMatrixAt(bcnCount++, _dObj.matrix);
+          }
           tierAInst.instanceMatrix.needsUpdate = true;
           tierBInst.instanceMatrix.needsUpdate = true;
           tierBRoofInst.instanceMatrix.needsUpdate = true;
+          beaconInst.instanceMatrix.needsUpdate = true;
+
+          for (let ti = 0; ti < treeSeeds.length; ti++) {
+            const ts = treeSeeds[ti];
+            const wy = sampleH(ts.u, ts.v);
+            if (isWater(ts.u, ts.v) || wy < 0.25 || wy > 10.5) {
+              _dObj.position.set(ts.x, -60, ts.z);
+              _dObj.scale.setScalar(0.001);
+            } else {
+              _dObj.position.set(ts.x, wy - 0.08, ts.z);
+              _dObj.scale.setScalar(ts.sc);
+            }
+            _dObj.rotation.set(0, ti * 0.7, 0);
+            _dObj.updateMatrix();
+            treeInst.setMatrixAt(ti, _dObj.matrix);
+          }
+          treeInst.instanceMatrix.needsUpdate = true;
 
           lmRecords.forEach((rec) => {
-            rec.holder.position.y = Math.max(0.04, sampleH(rec.u, rec.v));
+            rec.holder.position.y = Math.max(0.35, sampleH(rec.u, rec.v));
           });
+
+          buildTerrainRoadNetwork();
         };
         snapAllCityMeshesToTerrain();
 
-        // Download Real Satellite Ground Albedo + Real AWS Terrarium 3D DEM Elevation (blended softly as real 3D ground, NEVER a raw chart!)
+        // Stream Real DEM Micro-Relief (blended with our Sculpted 3D City Topography so hills/cliffs are ALWAYS rich 3D!)
+        const demCv = document.createElement('canvas');
+        demCv.width = 256; demCv.height = 256;
+        const demCtx = demCv.getContext('2d', { willReadFrequently: true });
+        let demLoaded = 0;
         let dlStarted = false;
         const satImgs = [];
+
         const repaintGround = () => {
-          groundCtx.save();
-          satImgs.forEach((it) => {
-            groundCtx.drawImage(it.img, it.c * 256, it.r * 256, 256, 256);
-          });
-          // Rich atmospheric twilight grade + warm street-light bloom so terrain integrates naturally with 3D buildings
-          groundCtx.fillStyle = 'rgba(5, 11, 24, 0.34)';
-          groundCtx.fillRect(0, 0, 1024, 1024);
-          spec.urbanCorridors.forEach(([cu, cv, cr]) => {
-            const px = cu * 1024, py = cv * 1024, pr = cr * 1024;
-            const rg = groundCtx.createRadialGradient(px, py, 6, px, py, pr);
-            rg.addColorStop(0, 'rgba(255, 206, 130, 0.24)');
-            rg.addColorStop(1, 'rgba(0, 0, 0, 0)');
-            groundCtx.fillStyle = rg;
-            groundCtx.beginPath(); groundCtx.arc(px, py, pr, 0, Math.PI * 2); groundCtx.fill();
-          });
-          groundCtx.restore();
+          paintArchitectural3DTerrainBase(satImgs);
           groundTex.needsUpdate = true;
         };
 
         const rebuildElevation = () => {
-          if (!demLoaded) return;
+          if (demLoaded < 4) return;
           const data = demCtx.getImageData(0, 0, 256, 256).data;
-          const posAttr = terrainGeo.attributes.position;
           for (let iy = 0; iy <= W6_GRID_SEG; iy++) {
             const py = Math.min(255, Math.floor((iy / W6_GRID_SEG) * 255));
+            const v = iy / W6_GRID_SEG;
             for (let ix = 0; ix <= W6_GRID_SEG; ix++) {
               const px = Math.min(255, Math.floor((ix / W6_GRID_SEG) * 255));
+              const u = ix / W6_GRID_SEG;
               const off = (py * 256 + px) * 4;
               const vIdx = iy * (W6_GRID_SEG + 1) + ix;
-              if (data[off + 3] > 10) {
+              if (data[off + 3] > 10 && waterMask[vIdx] === 0) {
                 const meters = (data[off] * 256.0 + data[off + 1] + data[off + 2] / 256.0) - 32768.0;
-                waterMask[vIdx] = meters <= 0.8 ? 1 : 0;
-                const hW = Math.max(0.0, meters) * spec.elevScale;
-                elevGrid[vIdx] = hW;
-                posAttr.setZ(vIdx, hW);
+                const demH = Math.max(0.0, meters) * spec.elevScale * 1.45;
+                const dStreet = Math.hypot((u - streetU) * W6_GRID_W, (v - streetV) * W6_GRID_W);
+                const padBlend = 1.0 - THREE.MathUtils.smoothstep(dStreet, 11.0, 24.0);
+                // Blend 68% sculpted 3D city relief + 32% real AWS Terrarium DEM micro-ridges!
+                const combined = baseProcGrid[vIdx] * 0.68 + Math.max(baseProcGrid[vIdx] * 0.5, demH) * 0.32;
+                elevGrid[vIdx] = THREE.MathUtils.lerp(combined, heroTerraceH, padBlend);
               }
             }
           }
-          posAttr.needsUpdate = true;
-          terrainGeo.computeVertexNormals();
+          updateTerrainVertexColors();
           snapAllCityMeshesToTerrain();
         };
 
@@ -8341,37 +8978,30 @@ export function startAppCore() {
             }
           }
         };
-        setTimeout(startStreamingTerrain, 300 + cityIdx * 480);
+        setTimeout(startStreamingTerrain, 320 + cityIdx * 460);
 
-        // 5. Silky-Smooth Multi-Scale Zoom-In (Sky -> Living Street) & Zoom-Out (Street -> Full 3D City Skyline) Spline!
-        // Computes street entry/exit vectors along the exact Hero Boulevard orientation `sYaw` so the drone flies cleanly DOWN THE STREET!
+        // 6. Silky-Smooth Multi-Scale Zoom-In (Sky -> Living Street) & Zoom-Out (Street -> Full Sculpted 3D City & Flying Jets!)
         const fwdX = -Math.sin(sYaw), fwdZ = -Math.cos(sYaw);
         const rightX = Math.cos(sYaw), rightZ = -Math.sin(sYaw);
         const farLm = lmRecords[Math.min(lmRecords.length - 1, 2)] || lmRecords[0];
         const endLm = lmRecords[lmRecords.length - 1] || lmRecords[0];
 
         const camWaypoints = [
-          // 0: High Golden Sky Entry overlooking coastline & full 3D city
-          new THREE.Vector3(streetX - fwdX * 34.0 + rightX * 16.0, 25.0, streetZ - fwdZ * 34.0 + rightZ * 16.0),
-          // 1: Swooping Descent aligning into the Hero Boulevard entrance
-          new THREE.Vector3(streetX - fwdX * 16.5 + rightX * 1.15, 4.2, streetZ - fwdZ * 16.5 + rightZ * 1.15),
-          // 2: Low Intimate Human-Scale Street Glide right beside walking pedestrians, crosswalks & warm cafe storefronts!
-          new THREE.Vector3(streetX - fwdX * 6.5 + rightX * 0.85, 0.82, streetZ - fwdZ * 6.5 + rightZ * 0.85),
-          // 3: Cruising past the central crosswalk intersection & passing cars, rising slightly toward the Hero Landmark!
-          new THREE.Vector3(streetX + fwdX * 5.8 - rightX * 0.75, 1.25, streetZ + fwdZ * 5.8 - rightZ * 0.75),
-          // 4: Banking Mid-Altitude Skyline Sweep across secondary 3D landmarks
-          new THREE.Vector3((heroXZ.x + farLm.x) * 0.5 + rightX * 14.0, 9.8, (heroXZ.z + farLm.z) * 0.5 + rightZ * 14.0),
-          // 5: Grand Wide-Angle Sky Pull-Out framing the entire living 3D metropolis into high clouds
-          new THREE.Vector3(endLm.x * 0.45 - rightX * 22.0, 27.5, endLm.z * 0.45 + 24.0)
+          new THREE.Vector3(streetX - fwdX * 36.0 + rightX * 18.0, 26.5, streetZ - fwdZ * 36.0 + rightZ * 18.0),
+          new THREE.Vector3(streetX - fwdX * 16.5 + rightX * 1.15, 4.4, streetZ - fwdZ * 16.5 + rightZ * 1.15),
+          new THREE.Vector3(streetX - fwdX * 6.5 + rightX * 0.85, 0.86, streetZ - fwdZ * 6.5 + rightZ * 0.85),
+          new THREE.Vector3(streetX + fwdX * 5.8 - rightX * 0.75, 1.32, streetZ + fwdZ * 5.8 - rightZ * 0.75),
+          new THREE.Vector3((heroXZ.x + farLm.x) * 0.5 + rightX * 15.0, 10.8, (heroXZ.z + farLm.z) * 0.5 + rightZ * 15.0),
+          new THREE.Vector3(endLm.x * 0.45 - rightX * 24.0, 28.5, endLm.z * 0.45 + 25.0)
         ];
 
         const lookWaypoints = [
-          new THREE.Vector3(heroXZ.x, 2.5, heroXZ.z),
-          new THREE.Vector3(streetX - fwdX * 3.0, 0.85, streetZ - fwdZ * 3.0),
-          new THREE.Vector3(streetX + fwdX * 4.5, 0.65, streetZ + fwdZ * 4.5),
-          new THREE.Vector3(heroXZ.x, 3.2, heroXZ.z),
-          new THREE.Vector3(farLm.x, 3.6, farLm.z),
-          new THREE.Vector3(0, 1.8, W6_GRID_CZ)
+          new THREE.Vector3(heroXZ.x, 2.8, heroXZ.z),
+          new THREE.Vector3(streetX - fwdX * 3.0, 0.92, streetZ - fwdZ * 3.0),
+          new THREE.Vector3(streetX + fwdX * 4.5, 0.72, streetZ + fwdZ * 4.5),
+          new THREE.Vector3(heroXZ.x, 3.4, heroXZ.z),
+          new THREE.Vector3(farLm.x, 3.9, farLm.z),
+          new THREE.Vector3(0, 2.4, W6_GRID_CZ)
         ];
 
         const camSpline = new THREE.CatmullRomCurve3(camWaypoints, false, 'centripetal', 0.5);
@@ -8380,6 +9010,8 @@ export function startAppCore() {
         w6CityRigs.push({
           spec,
           root,
+          waterMesh,
+          beaconInst,
           streetDistrict,
           streetX,
           streetZ,
@@ -8388,6 +9020,9 @@ export function startAppCore() {
           camSpline,
           lookSpline,
           sampleH,
+          uvToWorldXZ,
+          cityRoadCurves,
+          terrainWalkPaths,
           lmRecords,
           startStreamingTerrain
         });
@@ -8407,7 +9042,7 @@ export function startAppCore() {
       window.addEventListener('pointerdown', (ev) => {
         if (activePlaneIdx !== 7) return;
         if (aboutOpen || briefingOpen || arenaOpen || dispatchOpen || vouchOpen || koanOpen) return;
-        if (ev.target && ev.target.closest && ev.target.closest('button, a, input, .hud-shell header, .hud-shell footer, .story-stage, .about-backdrop')) return;
+        if (ev.target && ev.target.closest && ev.target.closest('button, a, input, textarea, .hud-shell header, .hud-shell footer, .story-stage, .about-backdrop, .koan-backdrop')) return;
         w6Dragging = true;
         w6LastX = ev.clientX;
         w6LastY = ev.clientY;
@@ -8427,6 +9062,8 @@ export function startAppCore() {
       window.addEventListener('keydown', (ev) => {
         if (activePlaneIdx !== 7) return;
         if (aboutOpen || briefingOpen || arenaOpen || dispatchOpen || vouchOpen || koanOpen) return;
+        const ae = document.activeElement;
+        if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.isContentEditable)) return;
         if (ev.code === 'ArrowLeft') w6TargetYaw += 0.10;
         else if (ev.code === 'ArrowRight') w6TargetYaw -= 0.10;
         else if (ev.code === 'ArrowUp') w6TargetPitch = Math.min(0.80, w6TargetPitch + 0.07);
@@ -8943,6 +9580,7 @@ export function startAppCore() {
 
         const switchScene = () => {
           activePlaneIdx = wrappedIdx;
+          document.documentElement.setAttribute('data-plane', String(activePlaneIdx));
           const pl = PLANES[activePlaneIdx];
           planeElapsed = startNearEnd ? pl.duration * 0.88 : 0;
 
@@ -10609,9 +11247,8 @@ export function startAppCore() {
           }
 
         } else if (activePlaneIdx === 7) {
-          // PLANE 08 (SKY): MULTI-SCALE LIVING 3D CITIES DRONE FLYTHROUGH (OC -> OSAKA -> SICILY -> SEOUL -> NYC -> PARIS)
-          // Smoothly dives & zooms from Sky -> Living Street (people walking sidewalks/crosswalks & passing cars) -> Full 3D City Skyline!
-          if (camera.far < 560) { camera.far = 560; camera.updateProjectionMatrix(); }
+          // PLANE 08 (SKY): SCULPTED 3D TERRAIN + LIVING BUILDINGS + WALKING PEOPLE + TERRAIN HIGHWAY CARS + FLYING 3D PLANES!
+          if (camera.far < 600) { camera.far = 600; camera.updateProjectionMatrix(); }
 
           const totalCities = w6CityRigs.length; // 6
           const scaledProg = THREE.MathUtils.clamp(progress, 0, 0.999999) * totalCities;
@@ -10625,68 +11262,102 @@ export function startAppCore() {
           activeRig.startStreamingTerrain();
           w6SkyMat.uniforms.uHorCol.value.setHex(activeRig.spec.skyHorHex || 0x6b3b2a);
 
-          // Drift high-altitude cloud cards softly across the sky
+          // 1. Live Animated Building Interiors (Office & Apartment rooms turning on/off + moving window silhouettes at ~10 Hz!)
+          if (t - _w6LastFacadeTick > 0.11) {
+            _w6LastFacadeTick = t;
+            w6GlassFacadeRig.paint(t);
+            w6StoneFacadeRig.paint(t);
+          }
+          if (activeRig.waterMesh) {
+            activeRig.waterMesh.position.y = Math.sin(t * 1.35) * 0.025;
+          }
+
+          // 2. Drift high-altitude cloud deck
           for (let ci = 0; ci < w6Clouds.length; ci++) {
             const cl = w6Clouds[ci];
             cl.mesh.position.x += cl.vx * dt;
-            if (cl.mesh.position.x > 75) cl.mesh.position.x = -75;
-            if (cl.mesh.position.x < -75) cl.mesh.position.x = 75;
+            if (cl.mesh.position.x > 78) cl.mesh.position.x = -78;
+            if (cl.mesh.position.x < -78) cl.mesh.position.x = 78;
           }
 
-          // Anchor the Shared 180 Living Walking Citizens & 44 Street Vehicles directly onto the active city's 3D Hero Street!
-          w6LivingActorsGroup.position.copy(activeRig.streetDistrict.position);
-          w6LivingActorsGroup.rotation.y = activeRig.sYaw;
+          // 3. Anchor street-level cars onto active city's 3D Hero Boulevard terrace
+          const stPos = activeRig.streetDistrict.position;
+          const stYaw = activeRig.sYaw;
+          const cosSt = Math.cos(stYaw), sinSt = Math.sin(stYaw);
+          w6LivingActorsGroup.position.copy(stPos);
+          w6LivingActorsGroup.rotation.y = stYaw;
 
-          // Animate 180 Living Citizens walking sidewalks, plazas & zebra crosswalks at true human scale!
+          // 4. Animate ALL 280 Articulated 3D Humans (172 Boulevard/Crosswalks + 32 INSIDE Glass Buildings + 76 Across 3D Terrain!)
           const _pObj = _pedDummy;
           const pSpdScale = 0.85 + Math.abs(paceScale) * 0.22;
+          const tPaths = activeRig.terrainWalkPaths;
           for (let i = 0; i < W6_PED_N; i++) {
             const p = w6Peds[i];
-            const ln = p.lane;
-            const dx = ln.x1 - ln.x0, dz = ln.z1 - ln.z0;
-            const pLen = Math.max(0.3, Math.hypot(dx, dz));
-            p.u += (dt * p.spd * p.dir * pSpdScale) / pLen;
-            if (p.u > 1.0) { p.u = 1.0; p.dir = -1; }
-            else if (p.u < 0.0) { p.u = 0.0; p.dir = 1; }
+            let wx = 0, wy = 0, wz = 0, heading = 0;
 
-            const nx = -dz / pLen, nz = dx / pLen;
-            const px = ln.x0 + dx * p.u + nx * p.lat;
-            const pz = ln.z0 + dz * p.u + nz * p.lat;
-            const heading = Math.atan2(dx * p.dir, dz * p.dir);
+            if (!p.isTerrain) {
+              const ln = p.lane;
+              const dx = ln.x1 - ln.x0, dz = ln.z1 - ln.z0;
+              const pLen = Math.max(0.3, Math.hypot(dx, dz));
+              p.u += (dt * p.spd * p.dir * pSpdScale) / pLen;
+              if (p.u > 1.0) { p.u = 1.0; p.dir = -1; }
+              else if (p.u < 0.0) { p.u = 0.0; p.dir = 1; }
+
+              const nx = -dz / pLen, nz = dx / pLen;
+              const lx = ln.x0 + dx * p.u + nx * p.lat;
+              const lz = ln.z0 + dz * p.u + nz * p.lat;
+              wx = stPos.x + lx * cosSt + lz * sinSt;
+              wz = stPos.z - lx * sinSt + lz * cosSt;
+              wy = stPos.y + ln.y;
+              heading = Math.atan2(dx * p.dir, dz * p.dir) + stYaw;
+            } else if (tPaths && tPaths.length > 0) {
+              const tp = tPaths[p.terrSlot % tPaths.length];
+              p.u += dt * 0.085 * p.dir * pSpdScale;
+              if (p.u > 1.0) { p.u = 1.0; p.dir = -1; }
+              else if (p.u < 0.0) { p.u = 0.0; p.dir = 1; }
+              const cu = THREE.MathUtils.lerp(tp.u0, tp.u1, p.u);
+              const cv = THREE.MathUtils.lerp(tp.v0, tp.v1, p.u);
+              const xz = activeRig.uvToWorldXZ(cu, cv);
+              wx = xz.x + p.lat * 1.4;
+              wz = xz.z + p.lat * 1.1;
+              wy = Math.max(0.36, activeRig.sampleH(cu, cv)) + 0.04;
+              heading = Math.atan2((tp.u1 - tp.u0) * p.dir, (tp.v1 - tp.v0) * p.dir);
+            }
+
             const cyc = t * 7.0 + p.phase;
             const swing = Math.sin(cyc) * 0.45;
             const bob = Math.abs(Math.sin(cyc)) * 0.010;
             const hs = p.hs;
             const cosH = Math.cos(heading), sinH = Math.sin(heading);
 
-            _pObj.position.set(px, ln.y + 0.145 * hs + bob, pz);
+            _pObj.position.set(wx, wy + 0.145 * hs + bob, wz);
             _pObj.rotation.set(0, heading, 0);
             _pObj.scale.set(hs, hs, hs);
             _pObj.updateMatrix();
             w6TorsoInst.setMatrixAt(i, _pObj.matrix);
 
-            _pObj.position.set(px, ln.y + 0.205 * hs + bob, pz);
+            _pObj.position.set(wx, wy + 0.205 * hs + bob, wz);
             _pObj.updateMatrix();
             w6HeadInst.setMatrixAt(i, _pObj.matrix);
 
             const shOff = 0.032 * hs;
-            _pObj.position.set(px - cosH * shOff, ln.y + 0.175 * hs + bob, pz + sinH * shOff);
+            _pObj.position.set(wx - cosH * shOff, wy + 0.175 * hs + bob, wz + sinH * shOff);
             _pObj.rotation.set(-swing * 0.8, heading, 0.05);
             _pObj.updateMatrix();
             w6ArmLInst.setMatrixAt(i, _pObj.matrix);
 
-            _pObj.position.set(px + cosH * shOff, ln.y + 0.175 * hs + bob, pz - sinH * shOff);
+            _pObj.position.set(wx + cosH * shOff, wy + 0.175 * hs + bob, wz - sinH * shOff);
             _pObj.rotation.set(swing * 0.8, heading, -0.05);
             _pObj.updateMatrix();
             w6ArmRInst.setMatrixAt(i, _pObj.matrix);
 
             const hipOff = 0.014 * hs;
-            _pObj.position.set(px - cosH * hipOff, ln.y + 0.105 * hs + bob * 0.5, pz + sinH * hipOff);
+            _pObj.position.set(wx - cosH * hipOff, wy + 0.105 * hs + bob * 0.5, wz + sinH * hipOff);
             _pObj.rotation.set(swing, heading, 0);
             _pObj.updateMatrix();
             w6LegLInst.setMatrixAt(i, _pObj.matrix);
 
-            _pObj.position.set(px + cosH * hipOff, ln.y + 0.105 * hs + bob * 0.5, pz - sinH * hipOff);
+            _pObj.position.set(wx + cosH * hipOff, wy + 0.105 * hs + bob * 0.5, wz - sinH * hipOff);
             _pObj.rotation.set(-swing, heading, 0);
             _pObj.updateMatrix();
             w6LegRInst.setMatrixAt(i, _pObj.matrix);
@@ -10695,37 +11366,79 @@ export function startAppCore() {
             im.instanceMatrix.needsUpdate = true;
           });
 
-          // Animate 44 Street Cars, Taxis & Buses cruising through the active city's 3D Hero Boulevard
+          // 5A. Animate 44 Street Cars, Taxis & Buses inside the Hero Boulevard
           for (let ci = 0; ci < w6Cars.length; ci++) {
             const c = w6Cars[ci];
             c.u = (c.u + (dt * c.spd * pSpdScale) / 32.0) % 1.0;
             const travel = (c.u - 0.5) * 32.0 * c.laneSign;
             if (c.onCross) {
-              c.grp.position.set(travel, 0.04, c.lanePos * 0.85);
+              c.grp.position.set(travel, 0.05, c.lanePos * 0.85);
               c.grp.rotation.y = c.laneSign > 0 ? Math.PI / 2 : -Math.PI / 2;
             } else {
-              c.grp.position.set(c.lanePos, 0.04, travel);
+              c.grp.position.set(c.lanePos, 0.05, travel);
               c.grp.rotation.y = c.laneSign > 0 ? 0 : Math.PI;
             }
           }
 
-          // C2-Continuous Quintic Easing + Dynamic Optical FOV Zoom-In (Sky -> Street) & Zoom-Out (Street -> Skyline)
+          // 5B. Animate 64 Terrain-Following Highway & Bridge Cars driving across the entire 3D City Landscape!
+          const rCurves = activeRig.cityRoadCurves;
+          if (rCurves && rCurves.length > 0) {
+            for (let ti = 0; ti < w6TerrainCars.length; ti++) {
+              const tc = w6TerrainCars[ti];
+              const curve = rCurves[tc.routeIdx % rCurves.length];
+              tc.u = (tc.u + dt * tc.spd * pSpdScale) % 1.0;
+              const sU = tc.dir > 0 ? tc.u : (1.0 - tc.u);
+              const pt = curve.getPointAt(sU);
+              const tg = curve.getTangentAt(sU);
+              const dirX = tg.x * tc.dir, dirY = tg.y * tc.dir, dirZ = tg.z * tc.dir;
+              const rx = -tg.z, rz = tg.x;
+              const rl = Math.max(0.001, Math.hypot(rx, rz));
+              tc.grp.position.set(
+                pt.x + (rx / rl) * tc.laneOff,
+                pt.y + 0.02,
+                pt.z + (rz / rl) * tc.laneOff
+              );
+              tc.grp.rotation.set(
+                -Math.asin(THREE.MathUtils.clamp(dirY, -0.45, 0.45)),
+                Math.atan2(dirX, dirZ),
+                0
+              );
+            }
+          }
+
+          // 6. Animate 10 Sculpted 3D Airliners / Jets Flying Through the Sky (Banked Flight + Blinking Strobes + Contrails!)
+          for (let ai = 0; ai < w6Airplanes.length; ai++) {
+            const ap = w6Airplanes[ai];
+            ap.ang += ap.omega * dt * pSpdScale;
+            const px = ap.cx + Math.cos(ap.ang) * ap.rx;
+            const pz = ap.cz + Math.sin(ap.ang) * ap.rz;
+            const py = ap.altBase + Math.sin(ap.ang * 2.0 + ap.phase) * ap.altAmp;
+            const vx = -Math.sin(ap.ang) * ap.rx * ap.omega;
+            const vz =  Math.cos(ap.ang) * ap.rz * ap.omega;
+            const vy =  Math.cos(ap.ang * 2.0 + ap.phase) * 2.0 * ap.altAmp * ap.omega;
+            ap.grp.position.set(px, py, pz);
+            ap.grp.rotation.set(0, Math.atan2(vx, vz), 0);
+            ap.grp.rotateX(-Math.atan2(vy, Math.max(0.01, Math.hypot(vx, vz))));
+            ap.grp.rotateZ(ap.omega > 0 ? -0.18 : 0.18);
+            // Crisp aviation anti-collision double-flash strobe!
+            const sCycle = (t * 1.45 + ap.phase) % 1.0;
+            ap.strobe.visible = (sCycle < 0.08) || (sCycle > 0.16 && sCycle < 0.22);
+          }
+
+          // 7. C2-Continuous Quintic Easing + Dynamic Optical FOV Zoom-In (Sky -> Living Street) & Zoom-Out (Street -> Full 3D Terrain Skyline)
           const qEase = legT * legT * legT * (legT * (legT * 6.0 - 15.0) + 10.0);
-          // Blend linear and quintic so middle street-level tracking never stalls while boundaries stay velvety smooth!
           const splineT = THREE.MathUtils.clamp(THREE.MathUtils.lerp(legT, qEase, 0.42), 0.0, 1.0);
           const rawCam = activeRig.camSpline.getPointAt(splineT);
           const rawLook = activeRig.lookSpline.getPointAt(splineT);
 
-          // Ground clearance clamping: allow intimate 0.72u street-canyon height inside Hero Boulevard, safe clearance over mountains
           const uCam = (rawCam.x / W6_GRID_W) + 0.5;
           const vCam = ((rawCam.z - W6_GRID_CZ) / W6_GRID_W) + 0.5;
-          const terrY = activeRig.sampleH(uCam, vCam);
+          const terrY = Math.max(0.35, activeRig.sampleH(uCam, vCam));
           const inStreetPhase = (legT > 0.16 && legT < 0.66);
-          const minClearance = inStreetPhase ? 0.68 : 3.2;
-          rawCam.y = Math.max(rawCam.y + terrY * (inStreetPhase ? 0.95 : 0.65), terrY + minClearance);
-          rawLook.y += terrY * 0.75;
+          const minClearance = inStreetPhase ? 0.76 : 3.4;
+          rawCam.y = Math.max(rawCam.y + terrY * (inStreetPhase ? 0.98 : 0.68), terrY + minClearance);
+          rawLook.y += terrY * (inStreetPhase ? 0.95 : 0.72);
 
-          // Optical Lens Zoom: 57° wide sky entry -> 42° telephoto street human-scale compression -> 59° wide skyline pull-out
           let targetFov = 54;
           if (legT < 0.32) {
             targetFov = THREE.MathUtils.lerp(57, 42, THREE.MathUtils.smoothstep(legT, 0.04, 0.30));
@@ -10735,13 +11448,11 @@ export function startAppCore() {
             targetFov = THREE.MathUtils.lerp(42, 59, THREE.MathUtils.smoothstep(legT, 0.62, 0.96));
           }
 
-          // Subtle Cinema Drone Turn Banking
           const tNow = activeRig.camSpline.getTangentAt(splineT);
           const tNext = activeRig.camSpline.getTangentAt(Math.min(1.0, splineT + 0.025));
           const turnCross = tNow.x * tNext.z - tNow.z * tNext.x;
           const targetBank = THREE.MathUtils.clamp(turnCross * 1.05, -0.10, 0.10);
 
-          // Exponential Spring-Damper Camera Smoothing (resets cleanly on city swap so there is zero cross-city smear)
           if (w6ActiveCityCache !== cityIdx) {
             w6ActiveCityCache = cityIdx;
             w6SmoothCamPos.copy(rawCam);
@@ -10769,7 +11480,6 @@ export function startAppCore() {
           );
           camera.rotateZ(w6SmoothBank);
 
-          // Visitor 360° Free-Look Gimbal Offset
           w6LookYaw += (w6TargetYaw - w6LookYaw) * Math.min(1, dt * 7.5);
           w6LookPitch += (w6TargetPitch - w6LookPitch) * Math.min(1, dt * 7.5);
           if (Math.abs(w6LookYaw) > 0.0004 || Math.abs(w6LookPitch) > 0.0004) {
@@ -10777,14 +11487,13 @@ export function startAppCore() {
             camera.rotateX(w6LookPitch);
           }
 
-          // Animate pulsing landmark reticles & hide distant callouts during intimate street-level human-scale phase so street life shines!
           for (let ri = 0; ri < w6PulseRings.length; ri++) {
             const rng = w6PulseRings[ri];
             const cyc = (t * 0.58 + rng.userData.phase) % 1.0;
             rng.scale.setScalar(0.75 + cyc * 2.0);
             rng.material.opacity = (1.0 - cyc) * 0.68;
           }
-          const calloutVis = inStreetPhase ? 0.55 : 0.94;
+          const calloutVis = inStreetPhase ? 0.52 : 0.94;
           activeRig.lmRecords.forEach((rec) => {
             const d = Math.hypot(w6SmoothCamPos.x - rec.x, w6SmoothCamPos.z - rec.z);
             const s = THREE.MathUtils.clamp(d * 0.20, 6.8, 15.5);
@@ -10793,8 +11502,8 @@ export function startAppCore() {
           });
 
           const scalePhaseLbl = inStreetPhase
-            ? `STREET SCALE · ${activeRig.spec.streetName}`
-            : `3D SKYLINE · ${activeRig.spec.name}`;
+            ? `LIVING STREET · ${activeRig.spec.streetName}`
+            : `3D TERRAIN & SKY · ${activeRig.spec.name}`;
           window.__w6ActiveScaleTag = `SKY ${activeRig.spec.code} // ${scalePhaseLbl}`;
         }
 
@@ -11664,12 +12373,12 @@ export function startAppCore() {
                   <div id="redteamVaultOut" class="mono text-[10.5px] mt-2" style="color:#FCA5A5;"></div>
                 </div>
                 <div style="padding:12px; border-radius:10px; border:1px solid rgba(56,189,248,0.4); background:rgba(8,22,36,0.72);">
-                  <div class="mono text-[9.5px] tracking-[0.14em]" style="color:#7DD3FC;">PLANE 07 // PRE-VIZ STUDIO</div>
+                  <div class="mono text-[9.5px] tracking-[0.14em]" style="color:#5EFCE8;">PLANE 08 · SKY // DRONE WORLD ENGINE</div>
                   <div class="text-[11px] mt-1 leading-[1.45]" style="color:#CBD5E1;">
                     ${isJa ? 'Google 3D Tiles・キー不要3D衛星地球・.glb/.splatドロップ・Omni/Project Genie出力を即時起動。' : 'Google 3D Tiles + Keyless 3D Satellite Earth + .glb/.splat/.ply drop-in + Omni/Project Genie PNG & JSON export.'}
                   </div>
                   <a href="plane07-drone-engine.html" target="_blank" rel="noopener noreferrer" class="arena-btn" style="display:inline-flex; margin-top:10px; text-decoration:none; border-color:rgba(56,189,248,0.55); color:#BAE6FD;">
-                    ${isJa ? 'PRE-VIZ STUDIOを起動 ↗' : 'LAUNCH PRE-VIZ STUDIO ↗'}
+                    ${isJa ? 'DRONE WORLD ENGINEを起動 ↗' : 'LAUNCH DRONE WORLD ENGINE ↗'}
                   </a>
                 </div>
               </div>
@@ -13142,7 +13851,22 @@ export function startAppCore() {
         warpRafId = requestAnimationFrame(stepWarp);
       }
 
-      // Clickable bottom segment quick-jump bar
+      // Plane 08: Sky — Dedicated Inline Drone World Engine Launch Bar (visible ONLY on Plane 08!)
+      (function mountPlane08DroneEngineBar() {
+        const stage = document.getElementById('storyStage');
+        if (!stage || document.getElementById('p8SkyEngineBar')) return;
+        const bar = document.createElement('div');
+        bar.id = 'p8SkyEngineBar';
+        bar.className = 'p8-sky-engine-bar interactive';
+        bar.innerHTML =
+          '<div class="mono text-[9.5px] tracking-[0.12em]" style="color:#A5F3FC;">' +
+            '<strong style="color:#5EFCE8;">PLANE 08 // DRONE WORLD ENGINE:</strong> 3D Tiles · Keyless 3D Earth · .glb/.splat · Omni/Genie Export' +
+          '</div>' +
+          '<a href="plane07-drone-engine.html" target="_blank" rel="noopener noreferrer" class="p8-sky-engine-link">LAUNCH DRONE ENGINE ↗</a>';
+        stage.appendChild(bar);
+      })();
+
+      // Clickable bottom segment quick-jump bar (numbered 01..08 for 1-tap Mobile/Tablet switching)
       const jumpSegWrap = document.getElementById('jumpSegments');
       PLANES.forEach((pl, i) => {
         const b = document.createElement('button');
@@ -13150,18 +13874,34 @@ export function startAppCore() {
         b.className = 'jump-seg' + (i === 0 ? ' active' : '');
         b.title = pl.scaleLabel;
         b.setAttribute('aria-label', 'Jump to ' + pl.scaleLabel);
+        b.innerHTML = `<span class="jseg-lbl">0${i + 1}</span>`;
         b.addEventListener('click', () => {
+          if (i > 0 && typeof gatePuzzleUnlocked !== 'undefined' && !gatePuzzleUnlocked) {
+            if (typeof promptSolveGateCipher === 'function') promptSolveGateCipher();
+            return;
+          }
           if (i !== activePlaneIdx) activateWorld(i, false, false);
         });
         jumpSegWrap.appendChild(b);
       });
 
-      // Keyboard quick-jump (ArrowLeft / ArrowRight / 1-6)
+      // Keyboard quick-jump (1-8 & ArrowLeft/ArrowRight — completely safe when modals or text inputs are active!)
       window.addEventListener('keydown', e => {
-        if (gateOpen || revealRunning || aboutOpen) return;
-        if (e.key === 'ArrowRight') activateWorld(activePlaneIdx + 1, false, false);
-        else if (e.key === 'ArrowLeft') activateWorld(activePlaneIdx - 1, false, false);
-        else if (e.key >= '1' && e.key <= '7') activateWorld(Number(e.key) - 1, false, false);
+        if (gateOpen || revealRunning || aboutOpen || briefingOpen || arenaOpen || dispatchOpen || vouchOpen || koanOpen) return;
+        const ae = document.activeElement;
+        if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT' || ae.isContentEditable)) return;
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        const tryJump = (targetIdx) => {
+          const wrapped = ((targetIdx % PLANES.length) + PLANES.length) % PLANES.length;
+          if (wrapped > 0 && typeof gatePuzzleUnlocked !== 'undefined' && !gatePuzzleUnlocked) {
+            if (typeof promptSolveGateCipher === 'function') promptSolveGateCipher();
+            return;
+          }
+          activateWorld(wrapped, false, false);
+        };
+        if (e.key === 'ArrowRight' && activePlaneIdx !== 7) tryJump(activePlaneIdx + 1);
+        else if (e.key === 'ArrowLeft' && activePlaneIdx !== 7) tryJump(activePlaneIdx - 1);
+        else if (e.key >= '1' && e.key <= '8') tryJump(Number(e.key) - 1);
       });
 
 
@@ -16721,6 +17461,54 @@ Seal: ${computeVouchSeal(role + '|' + name + '|' + body)}`);
         document.documentElement.style.setProperty('--ui-scale', scale.toFixed(3));
         if (typeof applyLanguageChrome === 'function') applyLanguageChrome();
       }
+
+      // V47.0 Mutual-Exclusion Menu/Overlay Coordinator & #sky Deep-Link Support
+      function closeCompetingOverlays(keepId) {
+        const modalPairs = [
+          ['aboutBackdrop', () => { if (typeof closeAbout === 'function' && aboutOpen) closeAbout(); }],
+          ['briefingBackdrop', () => { if (typeof closeBriefing === 'function' && briefingOpen) closeBriefing(); }],
+          ['dispatchBackdrop', () => { if (typeof closeDispatch === 'function' && dispatchOpen) closeDispatch(); }],
+          ['arenaBackdrop', () => { if (typeof closeArena === 'function' && arenaOpen) closeArena(); }],
+          ['vouchBackdrop', () => { if (typeof closeVouchModal === 'function' && vouchOpen) closeVouchModal(); }],
+          ['claimAccountBackdrop', () => { if (typeof closeClaimAccountModal === 'function') closeClaimAccountModal(); }],
+          ['koanBackdrop', () => { if (typeof closeKoanModal === 'function' && koanOpen) closeKoanModal(); }]
+        ];
+        modalPairs.forEach(([id, fn]) => {
+          if (id !== keepId) {
+            try { fn(); } catch (_) {}
+          }
+        });
+        if (keepId !== 'sourcesPopover' && sourcesPopover) sourcesPopover.classList.remove('open');
+        if (keepId !== 'examplePopup' && typeof hideExamplePopup === 'function') hideExamplePopup(false);
+        const ldPanel = document.getElementById('lookdevPanel');
+        if (keepId !== 'lookdevPanel' && ldPanel) ldPanel.classList.remove('open');
+      }
+
+      [
+        ['aboutTrigger', 'aboutBackdrop'],
+        ['manifestoTrigger', 'dispatchBackdrop'],
+        ['dispatchTrigger', 'dispatchBackdrop'],
+        ['koanHeaderBtn', 'koanBackdrop'],
+        ['arenaTriggerBtn', 'arenaBackdrop'],
+        ['vouchTriggerBtn', 'vouchBackdrop'],
+        ['briefingBtn', 'briefingBackdrop'],
+        ['sourcesBtn', 'sourcesPopover']
+      ].forEach(([btnId, targetId]) => {
+        const el = document.getElementById(btnId);
+        if (el) {
+          el.addEventListener('click', () => closeCompetingOverlays(targetId), true);
+        }
+      });
+
+      if (window.location.hash === '#sky' || window.location.hash === '#plane08') {
+        try {
+          gatePuzzleUnlocked = true;
+          const pcd = document.getElementById('portalCipherDock');
+          if (pcd) pcd.classList.add('hidden-portal-dock');
+          setTimeout(() => activateWorld(7, true, false), 120);
+        } catch (_) {}
+      }
+
       syncPlatformViewportScale();
       window.addEventListener('resize', syncPlatformViewportScale, { passive: true });
       window.addEventListener('orientationchange', syncPlatformViewportScale, { passive: true });

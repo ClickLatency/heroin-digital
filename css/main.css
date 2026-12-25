@@ -7853,3 +7853,539 @@ html[data-device="mobile"] .p7-drone-hud.visible {
 @media (min-width: 681px) {
   .plane-rail { gap: 8px; top: 41%; }
 }
+
+/* =========================================================================
+   V47.0 MENU/MODAL COMPOSITOR FIX + PLANE 08 SCOPING + MOBILE/TABLET AUDIT
+   ========================================================================= */
+
+/* 1. Complete Missing Production Utility Classes (Restores Modal Grids, Typography & Spacing) */
+.hidden { display: none !important; }
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: minmax(0, 1fr); }
+.justify-center { justify-content: center; }
+.font-normal { font-weight: 400; }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+.gap-1\.5 { gap: 0.375rem; }
+.mt-1\.5 { margin-top: 0.375rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-2\.5 { margin-top: 0.625rem; }
+.mt-3 { margin-top: 0.75rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.pt-2 { padding-top: 0.5rem; }
+.pt-2\.5 { padding-top: 0.625rem; }
+.pt-3 { padding-top: 0.75rem; }
+.px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+.py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.text-lg { font-size: 1.125rem; line-height: 1.65rem; }
+.text-2xl { font-size: 1.5rem; line-height: 2rem; }
+.text-\[8\.5px\] { font-size: 8.5px; }
+.text-\[8\.8px\] { font-size: 8.8px; }
+.text-\[9px\] { font-size: 9px; }
+.text-\[9\.5px\] { font-size: 9.5px; }
+.text-\[10\.8px\] { font-size: 10.8px; }
+.text-\[11\.3px\] { font-size: 11.3px; }
+.text-\[11\.5px\] { font-size: 11.5px; }
+.text-\[11\.8px\] { font-size: 11.8px; }
+.text-\[12px\] { font-size: 12px; }
+.text-\[12\.5px\] { font-size: 12.5px; }
+.text-\[13px\] { font-size: 13px; }
+.text-\[13\.5px\] { font-size: 13.5px; }
+.text-\[14px\] { font-size: 14px; }
+.text-\[14\.5px\] { font-size: 14.5px; }
+.text-\[15px\] { font-size: 15px; }
+.text-\[16px\] { font-size: 16px; }
+.text-\[17px\] { font-size: 17px; }
+.leading-\[1\.45\] { line-height: 1.45; }
+.leading-\[1\.48\] { line-height: 1.48; }
+.leading-\[1\.5\] { line-height: 1.5; }
+.leading-\[1\.52\] { line-height: 1.52; }
+.leading-\[1\.55\] { line-height: 1.55; }
+.leading-\[1\.58\] { line-height: 1.58; }
+.leading-\[1\.65\] { line-height: 1.65; }
+.tracking-\[0\.14em\] { letter-spacing: 0.14em; }
+.tracking-\[0\.15em\] { letter-spacing: 0.15em; }
+.tracking-\[0\.2em\], .tracking-\[0\.20em\] { letter-spacing: 0.20em; }
+.tracking-\[0\.24em\] { letter-spacing: 0.24em; }
+@media (min-width: 640px) {
+  .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+  .sm\:text-\[19px\] { font-size: 19px; }
+  .sm\:text-\[21px\] { font-size: 21px; }
+  .sm\:text-\[23px\] { font-size: 23px; }
+  .sm\:text-\[24px\] { font-size: 24px; }
+  .sm\:text-\[26px\] { font-size: 26px; }
+}
+
+/* 2. Definitive WebKit / Metal Modal & Menu Tile-Eviction Fix over 60fps WebGL Canvas:
+      - Zero backdrop-filter on ANY modal backdrop, modal card, popover, HUD, or mobile rail
+      - Closed backdrops use display:none (zero idle fullscreen compositor layers)
+      - Open modals use transform:none + opaque dark surface so overflow-y:auto text NEVER blanks out */
+.about-backdrop,
+.koan-backdrop,
+.about-modal,
+.koan-modal,
+.dealroom-modal,
+.dispatch-modal,
+.arena-modal,
+.sources-popover,
+.example-popup,
+#lookdevPanel,
+.portal-cipher-dock,
+.p7-drone-hud,
+.voyage-unlock-toast,
+.arrival-gate {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.about-backdrop,
+.koan-backdrop {
+  display: none !important;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 112 !important;
+  background: rgba(2, 5, 13, 0.90) !important;
+  padding: max(12px, env(safe-area-inset-top, 12px)) max(12px, env(safe-area-inset-right, 12px)) max(12px, env(safe-area-inset-bottom, 12px)) max(12px, env(safe-area-inset-left, 12px)) !important;
+}
+
+.about-backdrop.open,
+.koan-backdrop.open {
+  display: flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+.about-backdrop .about-modal,
+.about-backdrop.open .about-modal,
+.koan-backdrop .koan-modal,
+.koan-backdrop.open .koan-modal,
+.dealroom-modal,
+.dispatch-modal,
+.arena-modal {
+  transform: none !important;
+  filter: none !important;
+  will-change: auto !important;
+  perspective: none !important;
+  backface-visibility: visible !important;
+  -webkit-backface-visibility: visible !important;
+  isolation: isolate;
+  position: relative;
+  z-index: 2;
+  opacity: 1 !important;
+  visibility: visible !important;
+  color: #F8FAFC !important;
+  background-color: #060b16 !important;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  max-height: calc(100dvh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+}
+
+.koan-modal > *,
+.about-modal > *,
+.dealroom-modal > *,
+.dispatch-modal > *,
+.arena-modal > * {
+  position: relative;
+  z-index: 2;
+}
+
+.sources-popover {
+  display: none;
+  z-index: 114 !important;
+  background: #060c18 !important;
+  border: 1px solid rgba(144, 224, 239, 0.42) !important;
+  transform: none !important;
+}
+.sources-popover.open {
+  display: block !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+.example-popup {
+  z-index: 108 !important;
+  background: #070d1b !important;
+}
+.example-popup:not(.open):not(.dissipating) {
+  pointer-events: none !important;
+}
+
+#lookdevPanel {
+  z-index: 109 !important;
+  background: #070c18 !important;
+}
+
+/* Ensure touch responsiveness across all buttons & interactive pills */
+button, a, .plane-node, .jump-seg, .spot-step-btn, .offshoot-card {
+  touch-action: manipulation;
+}
+
+/* 3. Scope Drone World Engine Strictly to Plane 08: Sky (plus About Tab 05) */
+html:not([data-plane="7"]) .sky-engine-only-btn {
+  display: none !important;
+}
+.p8-sky-engine-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(8, 28, 46, 0.94), rgba(6, 15, 28, 0.96));
+  border: 1px solid rgba(94, 252, 232, 0.42);
+}
+html[data-plane="7"] .p8-sky-engine-bar {
+  display: flex;
+}
+.p8-sky-engine-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  color: #04121d;
+  background: linear-gradient(135deg, #5EFCE8, #38BDF8);
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 0 16px rgba(94, 252, 232, 0.28);
+}
+.p8-sky-engine-link:hover {
+  filter: brightness(1.08);
+}
+
+/* 4. Upgraded Thumb-Friendly 8-Plane Jump Segments (Numbers 01..08 on Mobile & Tablet) */
+.jump-segments {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.jump-seg {
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.jump-seg .jseg-lbl {
+  display: none;
+}
+
+/* 5. TABLET COMPATIBILITY HARDENING (681px - 1180px, Portrait & Landscape) */
+@media (min-width: 681px) and (max-width: 1180px) {
+  .hud-shell {
+    padding: max(10px, env(safe-area-inset-top, 10px)) max(14px, env(safe-area-inset-right, 14px)) max(10px, env(safe-area-inset-bottom, 10px)) max(14px, env(safe-area-inset-left, 14px)) !important;
+  }
+  .hud-shell > header {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+  .hud-shell > header .control-dock {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 7px !important;
+    padding: 5px 10px !important;
+  }
+  .hud-shell > header .control-dock::-webkit-scrollbar { display: none; }
+  .hud-shell > header #fftMiniCanvas,
+  .hud-shell > header #liveBpmPill {
+    display: none !important;
+  }
+  .hud-shell > header .vol-slider {
+    width: 54px !important;
+  }
+  .plane-rail {
+    left: 10px !important;
+    top: 46% !important;
+    gap: 5px !important;
+  }
+  .plane-rail .plane-seal {
+    width: 28px !important;
+    height: 28px !important;
+    font-size: 12px !important;
+  }
+  .plane-rail .plane-meta {
+    display: none !important;
+  }
+  .pace-rail {
+    right: 8px !important;
+    transform: translateY(-50%) scale(0.88) !important;
+  }
+  .story-stage {
+    margin-left: 44px !important;
+    margin-right: 26px !important;
+    width: auto !important;
+    max-width: calc(100vw - 88px) !important;
+    max-height: 36dvh !important;
+    overflow-y: auto !important;
+    padding: 11px 14px !important;
+  }
+  #portalCipherDock {
+    top: 104px !important;
+    right: 16px !important;
+    width: min(290px, 44vw) !important;
+  }
+  .optical-scale-hud {
+    top: 98px !important;
+    right: 16px !important;
+    max-width: 58vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  html[data-plane="0"] .optical-scale-hud {
+    display: none !important;
+  }
+  .cosmos-formula-hud,
+  .brain-emotion-hud {
+    top: 102px !important;
+    left: 54px !important;
+    width: min(410px, calc(100vw - 96px)) !important;
+  }
+  .isomer-compound-hud {
+    top: 102px !important;
+    right: 18px !important;
+    width: min(340px, 48vw) !important;
+  }
+  .hud-shell > footer {
+    padding-left: 44px !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+  .dispatch-layout {
+    grid-template-columns: 220px minmax(0, 1fr) !important;
+  }
+}
+
+/* 6. MOBILE COMPATIBILITY HARDENING (<= 680px, Portrait & Landscape) */
+@media (max-width: 680px) {
+  .hud-shell {
+    padding: max(8px, env(safe-area-inset-top, 8px)) 10px max(8px, env(safe-area-inset-bottom, 8px)) !important;
+  }
+  .hud-shell > header {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 5px !important;
+  }
+  #brandSubViewport {
+    display: none !important;
+  }
+  .hud-shell > header .control-dock {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    justify-content: flex-start !important;
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+    padding: 4px 7px !important;
+  }
+  .hud-shell > header .control-dock::-webkit-scrollbar {
+    display: none;
+  }
+  .hud-shell > header .control-dock > * {
+    flex-shrink: 0 !important;
+  }
+  .hud-shell > header #fftMiniCanvas,
+  .hud-shell > header #liveBpmPill,
+  .hud-shell > header #volumeSlider,
+  .hud-shell > header .dock-sep,
+  .hud-shell > header #awakeToggleBtn {
+    display: none !important;
+  }
+  .manifesto-trigger,
+  .about-trigger,
+  .dispatch-trigger,
+  .koan-trigger-btn,
+  .audio-mute-btn,
+  .voyage-loop-pill,
+  .lang-btn {
+    min-height: 32px !important;
+    padding: 5px 10px !important;
+    font-size: 9.5px !important;
+  }
+
+  /* Plane-specific floating HUDs: dock cleanly under mobile header, never collide with #storyStage */
+  #portalCipherDock {
+    top: calc(84px + env(safe-area-inset-top, 0px)) !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: translateX(-50%) !important;
+    width: calc(100vw - 20px) !important;
+    padding: 8px 10px !important;
+  }
+  #portalCipherDock .pcd-btns {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+  }
+  #portalCipherDock .pcd-ring-btn {
+    min-height: 34px !important;
+    padding: 6px 5px !important;
+    font-size: 8.8px !important;
+  }
+  .optical-scale-hud {
+    top: calc(84px + env(safe-area-inset-top, 0px)) !important;
+    left: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+    max-width: calc(100vw - 20px) !important;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 8.8px !important;
+    padding: 4px 8px !important;
+  }
+  /* Hide optical scale badge on Planes where a top card HUD is active on mobile */
+  html[data-plane="0"] .optical-scale-hud,
+  html[data-plane="2"] .optical-scale-hud,
+  html[data-plane="4"] .optical-scale-hud,
+  html[data-plane="5"] .optical-scale-hud {
+    display: none !important;
+  }
+  .cosmos-formula-hud,
+  .brain-emotion-hud,
+  .isomer-compound-hud {
+    top: calc(84px + env(safe-area-inset-top, 0px)) !important;
+    left: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+    max-width: calc(100vw - 20px) !important;
+    max-height: 22dvh !important;
+    overflow-y: auto !important;
+    padding: 8px 10px !important;
+  }
+
+  /* Story Stage & Direct Mobile 8-Plane Switcher Bar */
+  .story-stage {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 9px 11px !important;
+    max-height: 29dvh !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  #marketStatBadge,
+  #planePillar {
+    display: none !important;
+  }
+  .hud-shell > footer {
+    padding-left: 0 !important;
+    gap: 5px !important;
+  }
+  .hud-shell > footer > div:first-child {
+    width: 100% !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+  }
+  .hud-shell > footer .voyage-bar {
+    display: none !important;
+  }
+  .jump-segments {
+    flex: 1 1 auto !important;
+    display: grid !important;
+    grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+  }
+  .jump-seg {
+    height: 28px !important;
+    min-width: 0 !important;
+    border-radius: 7px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: rgba(12, 20, 36, 0.92) !important;
+    border: 1px solid rgba(148, 163, 184, 0.28) !important;
+    padding: 0 !important;
+  }
+  .jump-seg .jseg-lbl {
+    display: inline !important;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: rgba(226, 232, 240, 0.78);
+    letter-spacing: 0.02em;
+  }
+  .jump-seg.active {
+    background: rgba(248, 196, 113, 0.22) !important;
+    border-color: #F8C471 !important;
+    box-shadow: 0 0 10px rgba(248, 196, 113, 0.28) !important;
+  }
+  .jump-seg.active .jseg-lbl {
+    color: #F8C471 !important;
+  }
+
+  /* Popovers & Modals Mobile Fit + iOS 16px Input Zoom Guard */
+  .sources-popover,
+  .example-popup {
+    left: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+    max-width: none !important;
+    bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+    top: auto !important;
+    max-height: 68dvh !important;
+    overflow-y: auto !important;
+  }
+  .koan-modal,
+  .about-modal,
+  .dealroom-modal,
+  .dispatch-modal,
+  .arena-modal {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 16px 14px 18px !important;
+    border-radius: 14px !important;
+  }
+  #koanOscCanvas {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+  }
+  .koan-pulse-wrap {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .dispatch-layout {
+    grid-template-columns: 1fr !important;
+  }
+  .arena-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .dealroom-tabs,
+  .about-tabs {
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+  .dealroom-tabs > button,
+  .about-tabs > button {
+    flex-shrink: 0 !important;
+  }
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+/* Plane 08 Two-Sentence Headline Balanced Fit */
+html[data-plane="7"] #planeTitle {
+  font-size: clamp(16.5px, 1.85vw, 24px) !important;
+  line-height: 1.24 !important;
+}

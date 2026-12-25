@@ -166,7 +166,7 @@ export const PLANES = [
           ja: {
             tag: '第03層 // 宇宙・地球科学のAI · 実社会のスケール運用',
             pillar: 'AIが地球軌道・太陽系共鳴・銀河暗黒物質・930億光年の膨張方程式をリアルタイム解読する',
-            title: '遠い宇宙を読み解き、この地球を守るための現実のAI。',
+            title: 'AIは遠い世界を地図にしている…だが、私たちの世界を守るのは誰だ？',
             lead: '左上のライブ数理解析HUDを見てほしい。AIが地球J2摂動軌道（秒速7.66km）、太陽系リアプノフ安定限界、天の川銀河の暗黒物質ハロー（質量比84%）、観測可能な宇宙（直径930億光年）のフリードマン方程式を順次収束させる。この計算規律と同じ骨格で、全米U18リーグ自動化と100万人超のコミュニティ基盤を動かしてきた。',
             offshoots: [
               {
@@ -192,7 +192,7 @@ export const PLANES = [
           en: {
             tag: 'PLANE 03 // AI IN SPACE & EARTH SCIENCE · REAL-WORLD SCALE',
             pillar: 'EXOPLANET DISCOVERY · BLACK HOLE IMAGING · SATELLITE WILDFIRE DETECTION',
-            title: 'Real AI is mapping distant worlds and protecting our own.',
+            title: 'AI is mapping distant worlds… but who is protecting our own?',
             lead: 'AI already discovers exoplanets in NASA Kepler and TESS telescope data, sharpens black hole imaging, and detects wildfires from orbit before they spread. Our own work—running remote competitions and guiding 1M+ community members—comes from that same hunger to learn and build at real scale.',
             offshoots: [
               {
@@ -466,7 +466,7 @@ export const PLANES = [
           ja: {
             tag: '第08層 // SKY · オレンジカウンティから世界6都市を巡る立体都市と人間の営み',
             pillar: 'ORANGE COUNTY · OSAKA · SICILY · SEOUL · NEW YORK · PARIS // 知は力なり・人類の善のために',
-            title: '街角に生きる人々の息遣いから、世界を繋ぐ空へ。',
+            title: '自分自身も、次のソフトウェア更新も、常識外れの事業計画も、磨き続けることを止めない人間のために。なぜYC（Y Combinator）だけに全ての力を握らせるのか？',
             lead: '本拠地オレンジカウンティ（コスタメサ・ニューポート・アーバイン）の街路を歩く人々から高度を引き上げ、大阪、シチリア、ソウル、ニューヨーク、パリへ。会場に縛られない遠隔大会運営とクラウド放送スタジオ、そして実世界で機能するAIを武器に、さらなる知と自己研鑽、人類の善を求める仲間と共に未来を築く。',
             offshoots: [
               {
@@ -492,7 +492,7 @@ export const PLANES = [
           en: {
             tag: 'PLANE 08 // SKY · LIVING STREETS TO GLOBAL 3D CITIES',
             pillar: 'ORANGE COUNTY · OSAKA · SICILY · SEOUL · NEW YORK · PARIS // KNOWLEDGE IS POWER',
-            title: 'From living streets in Orange County to a connected world.',
+            title: 'Built for people who never stop iterating - whether that be themselves, their next software update, or a completely radical business plan. Why give YC (Y Combinator) all the power?',
             lead: 'Dive down to street level where real people walk and live—starting in our Orange County home across Costa Mesa, Newport Harbor, Huntington, Irvine, and Anaheim—then zoom skyward across Osaka, Sicily, Seoul, New York, and Paris. Knowledge is power. We want to work with those who seek more knowledge in the pursuit of self-betterment and the good of humankind.',
             offshoots: [
               {

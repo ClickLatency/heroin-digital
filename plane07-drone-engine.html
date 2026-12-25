@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Plane 07 // 3D Drone Fly-Through World Engine</title>
+<title>Plane 08 · Sky // 3D Drone World Engine</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -333,6 +333,59 @@
     .telemetry-stack { top: auto; bottom: 165px; left: 10px; width: 154px; }
     .compass-wrap { top: 106px; }
   }
+
+  /* V47.0 Zero-Eviction Opaque HUD Surfaces & Mobile/Tablet Responsive Compatibility */
+  .glass, .side-drawer, .prompt-dock, .telem-card, .brand-pill, .seg-group, .icon-btn, .compass-wrap, .controls-legend {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(7, 12, 24, 0.93) !important;
+  }
+  .top-bar {
+    padding-top: max(12px, env(safe-area-inset-top, 12px));
+    padding-left: max(14px, env(safe-area-inset-left, 14px));
+    padding-right: max(14px, env(safe-area-inset-right, 14px));
+  }
+  .prompt-dock {
+    bottom: max(14px, env(safe-area-inset-bottom, 14px));
+  }
+  @media (max-width: 1024px) {
+    .top-bar { flex-wrap: wrap; gap: 6px; }
+    .side-drawer { top: 108px; max-height: calc(100dvh - 124px); width: min(360px, calc(100vw - 24px)); }
+    .prompt-dock { width: min(640px, calc(100vw - 24px)); }
+  }
+  @media (max-width: 680px) {
+    .top-bar {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      justify-content: flex-start;
+      padding: max(8px, env(safe-area-inset-top, 8px)) 10px 6px;
+      gap: 6px;
+    }
+    .top-bar::-webkit-scrollbar { display: none; }
+    .top-bar > * { flex-shrink: 0; }
+    .seg-btn, .icon-btn { min-height: 34px; padding: 6px 10px; font-size: 10.5px; }
+    .compass-wrap { top: 58px; width: min(260px, 76vw); }
+    .telemetry-stack { top: auto; bottom: calc(152px + env(safe-area-inset-bottom, 0px)); left: 8px; width: 152px; }
+    .side-drawer {
+      top: 58px;
+      right: 8px;
+      left: 8px;
+      width: auto;
+      max-height: calc(100dvh - 72px - env(safe-area-inset-bottom, 0px));
+      z-index: 55;
+    }
+    .prompt-dock {
+      left: 8px;
+      right: 8px;
+      width: auto;
+      transform: none;
+      padding: 10px 11px;
+    }
+    .prompt-input, .field-input, .prompt-out { font-size: 16px !important; }
+    #pointerLockBtn { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -345,7 +398,7 @@
   <div class="top-bar">
     <div class="glass brand-pill interactive">
       <span class="brand-dot"></span>
-      <span class="mono">PLANE 07 // DRONE WORLD ENGINE</span>
+      <a href="index.html#sky" style="color:var(--amber);text-decoration:none;font-weight:700;margin-right:6px;" title="Return to heroin.digital Plane 08: Sky">← SKY</a><span class="mono">PLANE 08 · SKY // DRONE WORLD ENGINE</span>
     </div>
 
     <!-- Unified Multi-Mode World Source Switcher -->
@@ -450,7 +503,7 @@
       </div>
       <div class="preset-chips" id="presetChips">
         <button type="button" class="chip active" data-preset="Misty Norwegian coastal fjords, sunlit alpine cliffs, glass basalt coastal outpost at golden hour">Norwegian Fjord Outpost</button>
-        <button type="button" class="chip" data-preset="SoCal coastal cliffs and cyberpunk megacity skyline at blue hour with clear ocean horizon">SoCal Twilight Coast</button>
+        <button type="button" class="chip" data-preset="Orange County coastal bluffs, Newport harbor yachts, Saddleback hills and glass towers at golden twilight">Orange County Coast</button>
         <button type="button" class="chip" data-preset="Volcanic caldera with jagged obsidian ridges, glowing lava mist and heavy storm at midnight">Volcanic Caldera Storm</button>
         <button type="button" class="chip" data-preset="Red rock desert canyon spires with warm dust haze and monolith towers at dawn">Desert Canyon Dawn</button>
         <button type="button" class="chip" data-preset="Alien bioluminescent tropical archipelago with crystal towers and heavy mist at blue hour">Alien Bioluminescent</button>
@@ -514,7 +567,7 @@
       <input type="password" id="googleTilesKey" class="field-input mono" placeholder="Paste Google Maps Photorealistic 3D Tiles API key..." autocomplete="off" />
       <div class="section-lbl mono" style="margin-top:4px;">Preset Locations</div>
       <div class="row-btns" id="cesiumPresets">
-        <button type="button" class="chip active" data-lat="33.6638" data-lng="-117.9047" data-alt="420">SoCal / Costa Mesa</button>
+        <button type="button" class="chip active" data-lat="33.6885" data-lng="-117.8865" data-alt="420">Orange County · Costa Mesa HQ</button>
         <button type="button" class="chip" data-lat="34.6873" data-lng="135.5262" data-alt="380">Osaka, Japan</button>
         <button type="button" class="chip" data-lat="37.7510" data-lng="14.9934" data-alt="2600">Sicily / Mt. Etna</button>
         <button type="button" class="chip" data-lat="37.5125" data-lng="127.1025" data-alt="520">Seoul, Korea</button>
@@ -522,8 +575,8 @@
         <button type="button" class="chip" data-lat="48.8584" data-lng="2.2945" data-alt="360">France / Paris</button>
       </div>
       <div class="coord-grid">
-        <input type="number" step="0.0001" id="cesiumLat" class="field-input mono" value="33.6638" placeholder="Latitude" />
-        <input type="number" step="0.0001" id="cesiumLng" class="field-input mono" value="-117.9047" placeholder="Longitude" />
+        <input type="number" step="0.0001" id="cesiumLat" class="field-input mono" value="33.6885" placeholder="Latitude" />
+        <input type="number" step="0.0001" id="cesiumLng" class="field-input mono" value="-117.8865" placeholder="Longitude" />
       </div>
       <div class="row-btns">
         <button type="button" class="btn-primary mono" id="launchCesiumBtn">Load 3D Tileset</button>
@@ -1977,7 +2030,7 @@ document.getElementById('dlFramesBtn').addEventListener('click', () => {
   [['start', state.startFrameUrl], ['end', state.endFrameUrl]].forEach(([tag, url]) => {
     if (!url) return;
     const a = document.createElement('a');
-    a.href = url; a.download = `plane07-${tag}-frame.png`; a.click();
+    a.href = url; a.download = `plane08-sky-${tag}-frame.png`; a.click();
   });
 });
 document.getElementById('compilePromptsBtn').addEventListener('click', compileNeuralPrompts);
@@ -1986,7 +2039,7 @@ document.getElementById('copyGenieBtn').addEventListener('click', () => copyText
 document.getElementById('exportManifestBtn').addEventListener('click', () => {
   if (!document.getElementById('omniPromptOut').value) compileNeuralPrompts();
   const payload = {
-    engine: 'heroin.digital Plane 07 Pre-Viz Studio',
+    engine: 'heroin.digital Plane 08 // Sky Drone World Engine',
     exportedAt: new Date().toISOString(),
     worldMode: state.worldMode,
     biome: state.biomeLabel,
@@ -2001,9 +2054,9 @@ document.getElementById('exportManifestBtn').addEventListener('click', () => {
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'plane07-previz-manifest.json';
+  a.download = 'plane08-sky-drone-manifest.json';
   a.click();
-  showToast('Exported plane07-previz-manifest.json');
+  showToast('Exported plane08-sky-drone-manifest.json');
 });
 
 // Cesium Drawer Listeners
