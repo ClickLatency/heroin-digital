@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja" translate="no" class="notranslate">
 <head>
-  <!-- heroin.digital v28.0 // Visual Ascension Pass: PMREMGenerator Studio Env + Continuous Optical Bloom + PCFSoftShadowMap + All-Plane PBR & GLSL Shaders -->
+  <!-- heroin.digital v29.0 // Full Visual & UX Ascension: Neon INJECT + Plane 01 Gate Cipher + Realistic Sculpted Human + Earth & Moon + Zero Geometric Clutter + Expanded HUD -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>KAZZ // 超次元統括機構 · SOVEREIGN ARCHITECTURE</title>
@@ -6600,6 +6600,173 @@
       #lookdevPanel { bottom: 148px; left: 10px; width: 226px; }
     }
 
+
+    /* V29.0 Arrival Gate Neon INJECT + Tech Chevron Motion Graphics */
+    .inject-arrow-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+    .tech-chevrons {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      pointer-events: none;
+    }
+    .tech-chevrons svg {
+      width: 14px;
+      height: 18px;
+      opacity: 0.25;
+      filter: drop-shadow(0 0 6px rgba(94, 252, 232, 0.75));
+      animation: techArrowPulse 1.35s ease-in-out infinite;
+    }
+    .tech-chevrons.left svg:nth-child(1) { animation-delay: 0.00s; }
+    .tech-chevrons.left svg:nth-child(2) { animation-delay: 0.18s; }
+    .tech-chevrons.left svg:nth-child(3) { animation-delay: 0.36s; }
+    .tech-chevrons.right svg:nth-child(3) { animation-delay: 0.00s; }
+    .tech-chevrons.right svg:nth-child(2) { animation-delay: 0.18s; }
+    .tech-chevrons.right svg:nth-child(1) { animation-delay: 0.36s; }
+    @keyframes techArrowPulse {
+      0%, 100% { opacity: 0.22; transform: translateX(0px); }
+      50% { opacity: 1.0; transform: translateX(2px); }
+    }
+    .tech-chevrons.right svg {
+      animation-name: techArrowPulseR;
+    }
+    @keyframes techArrowPulseR {
+      0%, 100% { opacity: 0.22; transform: translateX(0px); }
+      50% { opacity: 1.0; transform: translateX(-2px); }
+    }
+    #gateEnterBtn.inject-mode {
+      flex: 1 1 auto;
+      position: relative;
+      border: 1.5px solid rgba(94, 252, 232, 0.82) !important;
+      background: linear-gradient(135deg, rgba(8, 28, 42, 0.92), rgba(14, 18, 34, 0.96)) !important;
+      color: #E0FFFA !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.42em !important;
+      text-shadow: 0 0 10px rgba(94, 252, 232, 0.95), 0 0 24px rgba(56, 189, 248, 0.72), 0 0 42px rgba(248, 196, 113, 0.45) !important;
+      box-shadow: 0 0 22px rgba(94, 252, 232, 0.32), inset 0 0 14px rgba(94, 252, 232, 0.16) !important;
+      animation: injectNeonBreath 2.1s ease-in-out infinite !important;
+    }
+    #gateEnterBtn.inject-mode:hover {
+      border-color: #F8C471 !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 0 32px rgba(94, 252, 232, 0.55), 0 0 18px rgba(248, 196, 113, 0.45), inset 0 0 18px rgba(94, 252, 232, 0.28) !important;
+      transform: translateY(-1px) scale(1.01);
+    }
+    @keyframes injectNeonBreath {
+      0%, 100% { box-shadow: 0 0 18px rgba(94, 252, 232, 0.28), inset 0 0 12px rgba(94, 252, 232, 0.14); }
+      50% { box-shadow: 0 0 34px rgba(94, 252, 232, 0.58), 0 0 16px rgba(248, 196, 113, 0.30), inset 0 0 20px rgba(94, 252, 232, 0.26); }
+    }
+
+    /* V29.0 Plane 01 Floating Gate Cipher Lock (Unlocks Entry to Planes 02-07) */
+    #plane01GateLock {
+      position: fixed;
+      top: 108px;
+      right: 26px;
+      z-index: 48;
+      width: 288px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      border: 1px solid rgba(248, 196, 113, 0.36);
+      background: rgba(5, 9, 18, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55), 0 0 24px rgba(248, 196, 113, 0.12);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    #plane01GateLock.hidden-lock {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-10px) scale(0.97);
+    }
+    #plane01GateLock.nudge {
+      animation: gateLockNudge 0.42s ease;
+      border-color: #FB7185;
+      box-shadow: 0 0 28px rgba(251, 113, 133, 0.45);
+    }
+    @keyframes gateLockNudge {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    @media (max-width: 768px) {
+      #plane01GateLock {
+        top: 76px;
+        right: 12px;
+        left: 12px;
+        width: auto;
+        padding: 10px 12px;
+      }
+    }
+
+    /* V29.0 Expanded Bottom-Left HUD Header, Subheader & Spotlight Card (Use Empty Right Space) */
+    @media (min-width: 1100px) {
+      .story-stage {
+        width: min(1180px, calc(100vw - 180px)) !important;
+        max-width: 1180px !important;
+        margin-left: clamp(78px, 6.4vw, 116px) !important;
+      }
+      #planeTitle {
+        max-width: 1080px !important;
+        font-size: clamp(28px, 2.35vw, 40px) !important;
+        line-height: 1.14 !important;
+      }
+      #planeLead {
+        max-width: 1020px !important;
+        font-size: clamp(13.5px, 0.98vw, 15px) !important;
+        line-height: 1.58 !important;
+      }
+      .spot-tabs {
+        max-width: 960px !important;
+      }
+      .spot-tab {
+        max-width: 310px !important;
+      }
+      .offshoot-card.stage-focused {
+        max-width: 920px !important;
+        width: min(920px, 74vw) !important;
+      }
+    }
+
+    /* V29.0 Upgraded Gacha / Card Flip Holographic Foil & Investor Board Polish */
+    .flip-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px !important;
+      border: 1px solid rgba(248, 196, 113, 0.34) !important;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease !important;
+    }
+    .flip-card::after {
+      content: '';
+      position: absolute;
+      inset: -40% -60%;
+      background: linear-gradient(118deg, transparent 36%, rgba(94, 252, 232, 0.18) 47%, rgba(248, 196, 113, 0.22) 52%, transparent 64%);
+      transform: translateX(-60%) rotate(10deg);
+      transition: transform 0.65s ease;
+      pointer-events: none;
+    }
+    .flip-card:hover::after, .flip-card.revealed::after {
+      transform: translateX(48%) rotate(10deg);
+    }
+    .flip-card.facedown {
+      background: radial-gradient(circle at 25% 20%, rgba(26, 40, 68, 0.96), rgba(7, 11, 22, 0.98)) !important;
+    }
+    .flip-card.revealed {
+      background: linear-gradient(155deg, rgba(248, 250, 252, 0.98), rgba(226, 232, 240, 0.95)) !important;
+      border-color: rgba(94, 252, 232, 0.72) !important;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.52), 0 0 22px rgba(94, 252, 232, 0.22) !important;
+    }
+    .dealroom-card, .boardroom-ops-card, .pitch-sim-box {
+      background: linear-gradient(160deg, rgba(12, 19, 34, 0.88), rgba(6, 10, 20, 0.94)) !important;
+      border: 1px solid rgba(248, 196, 113, 0.22) !important;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    }
+
   </style>
 </head>
 <body>
@@ -6931,20 +7098,13 @@
         <path d="M21 20H27.5V31.5L37.5 20H45L33.5 33L45.5 47H38L27.5 34.5V47H21V20Z" fill="#F8FAFC"/>
         <path d="M33.2 33.4L45.5 47H38L29.6 37L33.2 33.4Z" fill="#F4A261"/>
       </svg>
-      <div class="mono text-[10px] tracking-[0.22em]" style="color: var(--gold);">KAZZ // HEROIN.DIGITAL</div>
-      <h2 id="gateHeadline" class="mincho text-xl sm:text-[22px]" style="color: var(--fg); margin: 6px 0 4px; line-height: 1.3;">7つの次元と、進化する音楽の航海へ</h2>
-      <p id="gateSub" class="text-xs leading-[1.55]" style="color: var(--muted);">音量を触れるたび、楽曲の F♯m11 ジャズ和音がその場で共鳴します。準備ができたら5秒間の文明逆再生カウントダウンを起動してください。</p>
-
-      <div class="gate-journey-chips" aria-hidden="true">
-        <span class="gate-j-chip" id="gateChip1">I · JAZZ RHODES</span>
-        <span class="gate-j-chip" id="gateChip2">II · SYNTH &amp; VOCAL CHOPS</span>
-        <span class="gate-j-chip" id="gateChip3">III · STRINGS &amp; BRASS</span>
-        <span class="gate-j-chip" id="gateChip4">IV · MPC BEAT-CHOP</span>
-      </div>
+      <div class="mono text-[10px] tracking-[0.22em]" style="color: var(--gold); margin-bottom: 10px;">KAZZ // HEROIN.DIGITAL</div>
+      <h2 id="gateHeadline" style="display:none;"></h2>
+      <p id="gateSub" style="display:none;"></p>
 
       <div class="gate-lang-row">
-        <button type="button" id="gateLangJa" class="gate-lang-btn active">日本語 (Japanese)</button>
-        <button type="button" id="gateLangEn" class="gate-lang-btn">English (EN)</button>
+        <button type="button" id="gateLangEn" class="gate-lang-btn active">English (EN)</button>
+        <button type="button" id="gateLangJa" class="gate-lang-btn">日本語 (Japanese)</button>
       </div>
 
       <div class="gate-vol-box">
@@ -6984,58 +7144,27 @@
         <button type="button" id="gateMuteToggle" class="gate-mute-toggle mono" aria-pressed="true" style="margin-top:6px;">AUDIO ON · TAP TO MUTE</button>
       </div>
 
-      <div class="gate-puzzle-box" id="gatePuzzleBox" aria-live="polite">
-        <div class="gate-puzzle-head mono">
-          <span id="gatePuzzleTitle" style="color: var(--gold);">GATE CIPHER // ALIGN ALL 3 BEACONS TO 12 O'CLOCK</span>
-          <span id="gatePuzzleStatus" style="color: #FB7185; font-weight: 700;">LOCKED</span>
+      <div class="gate-action-slot" id="gateActionSlot">
+        <div class="inject-arrow-wrap">
+          <span class="tech-chevrons left" aria-hidden="true">
+            <svg viewBox="0 0 14 18" fill="none"><path d="M2 2L11 9L2 16" stroke="#5EFCE8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 14 18" fill="none"><path d="M2 2L11 9L2 16" stroke="#5EFCE8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 14 18" fill="none"><path d="M2 2L11 9L2 16" stroke="#F8C471" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <button type="button" id="gateEnterBtn" class="gate-enter-btn inject-mode mono">I N J E C T</button>
+          <span class="tech-chevrons right" aria-hidden="true">
+            <svg viewBox="0 0 14 18" fill="none"><path d="M12 2L3 9L12 16" stroke="#F8C471" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 14 18" fill="none"><path d="M12 2L3 9L12 16" stroke="#5EFCE8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 14 18" fill="none"><path d="M12 2L3 9L12 16" stroke="#5EFCE8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
         </div>
-        <div class="gate-puzzle-stage">
-          <svg id="gateDialSvg" class="gate-dial-svg" viewBox="0 0 120 120" role="img" aria-label="3-Ring Gate Alignment Lock">
-            <!-- 12 o'clock target beacon -->
-            <polygon points="60,2 55,11 65,11" fill="#5EFCE8"/>
-            <line x1="60" y1="11" x2="60" y2="52" stroke="rgba(94,252,232,0.28)" stroke-width="1" stroke-dasharray="2 2"/>
-            <!-- Outer Ring 0 -->
-            <g id="gateDialRing0" class="gate-dial-ring">
-              <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(248,196,113,0.42)" stroke-width="6"/>
-              <circle id="gateDialNotch0" cx="60" cy="14" r="5.5" fill="#F8C471" stroke="#020617" stroke-width="1.5"/>
-            </g>
-            <!-- Middle Ring 1 -->
-            <g id="gateDialRing1" class="gate-dial-ring">
-              <circle cx="60" cy="60" r="32" fill="none" stroke="rgba(56,189,248,0.45)" stroke-width="6"/>
-              <circle id="gateDialNotch1" cx="60" cy="28" r="5" fill="#38BDF8" stroke="#020617" stroke-width="1.5"/>
-            </g>
-            <!-- Inner Ring 2 -->
-            <g id="gateDialRing2" class="gate-dial-ring">
-              <circle cx="60" cy="60" r="18" fill="none" stroke="rgba(167,139,250,0.52)" stroke-width="5.5"/>
-              <circle id="gateDialNotch2" cx="60" cy="42" r="4.5" fill="#A78BFA" stroke="#020617" stroke-width="1.5"/>
-            </g>
-            <!-- Center Core -->
-            <circle id="gateDialCore" cx="60" cy="60" r="7" fill="#0F172A" stroke="#F8C471" stroke-width="1.8"/>
-          </svg>
-          <div class="gate-puzzle-btns mono">
-            <button type="button" class="gate-ring-btn" data-ring="0" id="gateRingBtn0">
-              <span>RING I · OUTER</span><span id="gateRingState0">↻ 90°</span>
-            </button>
-            <button type="button" class="gate-ring-btn" data-ring="1" id="gateRingBtn1">
-              <span>RING II · LINKED</span><span id="gateRingState1">↻ 90°</span>
-            </button>
-            <button type="button" class="gate-ring-btn" data-ring="2" id="gateRingBtn2">
-              <span>RING III · CORE</span><span id="gateRingState2">↻ 90°</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="gate-action-slot gate-locked" id="gateActionSlot">
-        <button type="button" id="gateEnterBtn" class="gate-enter-btn inject-mode mono">I N J E C T</button>
-        <div id="syringeStage" class="syringe-stage" role="button" tabindex="0" aria-label="Hold to drain syringe and begin reveal">
+        <div id="syringeStage" class="syringe-stage" role="button" tabindex="0" aria-label="Hold to drain syringe and enter">
           <canvas id="injectSyringeCanvas" width="360" height="104"></canvas>
           <div class="syringe-hint">
-            <span id="syringeHintLbl">HOLD TO DRAIN // 長押しで注入</span>
+            <span id="syringeHintLbl">HOLD TO ENTER</span>
             <span id="syringePct" class="syringe-pct">100%</span>
           </div>
         </div>
-        <button type="button" id="gateQuickLaunchBtn" class="gate-quick-launch-btn">⚡ INSTANT 5s COUNTDOWN // 即時カウントダウン突入 ↗</button>
       </div>
     </div>
   </div>
@@ -12156,6 +12285,51 @@
       });
       const earthSphere = new THREE.Mesh(new THREE.SphereGeometry(2.65, 64, 64), earthMat);
       earthSystem.add(earthSphere);
+      // V29.0 Proper Orbital Scale & Framing (full Earth + Moon clearly visible above HUD)
+      earthSystem.scale.setScalar(0.66);
+      earthSystem.position.set(1.35, 1.35, -2.4);
+
+      // V29.0 Realistic Cratered Moon Orbiting Earth (Procedural Lunar Albedo + Bump Map)
+      const moonCanvas = document.createElement('canvas');
+      moonCanvas.width = 512; moonCanvas.height = 256;
+      const mCtx = moonCanvas.getContext('2d');
+      mCtx.fillStyle = '#9ea3ab';
+      mCtx.fillRect(0, 0, 512, 256);
+      // Lunar maria (dark basalt plains)
+      for (let m = 0; m < 18; m++) {
+        const mx = ((m * 97 + 41) % 512), my = 45 + ((m * 53) % 165);
+        const mr = 22 + (m % 5) * 14;
+        const mg = mCtx.createRadialGradient(mx, my, 2, mx, my, mr);
+        mg.addColorStop(0, 'rgba(72, 76, 86, 0.55)');
+        mg.addColorStop(1, 'rgba(158, 163, 171, 0)');
+        mCtx.fillStyle = mg;
+        mCtx.beginPath(); mCtx.arc(mx, my, mr, 0, Math.PI * 2); mCtx.fill();
+      }
+      // Impact craters with bright ejecta rims
+      for (let c = 0; c < 140; c++) {
+        const cx = ((c * 137 + 19) % 512), cy = 12 + ((c * 83) % 232);
+        const cr = 2 + (c % 9) * 1.4;
+        mCtx.fillStyle = 'rgba(58, 62, 70, 0.52)';
+        mCtx.beginPath(); mCtx.arc(cx, cy, cr, 0, Math.PI * 2); mCtx.fill();
+        mCtx.strokeStyle = 'rgba(220, 224, 232, 0.45)';
+        mCtx.lineWidth = 1;
+        mCtx.beginPath(); mCtx.arc(cx - 0.6, cy - 0.6, cr + 0.8, 0, Math.PI * 2); mCtx.stroke();
+      }
+      const moonTex = new THREE.CanvasTexture(moonCanvas);
+      const moonPivot = new THREE.Group();
+      earthSystem.add(moonPivot);
+      const moonMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(0.72, 48, 36),
+        new THREE.MeshStandardMaterial({
+          map: moonTex,
+          bumpMap: moonTex,
+          bumpScale: 0.045,
+          roughness: 0.92,
+          metalness: 0.02
+        })
+      );
+      moonMesh.position.set(4.95, 0.85, 0.65);
+      moonPivot.add(moonMesh);
 
       // Animated cloud shell drifting just above Earth's surface
       const cloudMat = new THREE.ShaderMaterial({
@@ -13281,75 +13455,107 @@
       holoHumanGroup.rotation.y = -0.38;
       w3.add(holoHumanGroup);
 
+      // V29.0 Realistic Sculpted Anatomical 3D Human (Subsurface Skin PBR + Tailored Attire, Zero Wireframe)
       const holoBodyMat = new THREE.MeshPhysicalMaterial({
-        color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.45,
-        roughness: 0.18, metalness: 0.25, clearcoat: 1.0,
-        transparent: true, opacity: 0.36, depthWrite: false
+        color: 0xd9a78b,
+        emissive: 0x1a0d08,
+        emissiveIntensity: 0.14,
+        roughness: 0.44,
+        metalness: 0.02,
+        clearcoat: 0.18,
+        clearcoatRoughness: 0.48
       });
-      const holoWireMat = new THREE.MeshBasicMaterial({
-        color: 0x7dd3fc, wireframe: true, transparent: true, opacity: 0.28,
-        blending: THREE.AdditiveBlending, depthWrite: false
+      const realAttireMat = new THREE.MeshPhysicalMaterial({
+        color: 0x141b29,
+        roughness: 0.58,
+        metalness: 0.12,
+        clearcoat: 0.15
       });
-      const holoJointMat = new THREE.MeshBasicMaterial({
-        color: 0xf8fafc, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending, depthWrite: false
+      const realHairMat = new THREE.MeshStandardMaterial({
+        color: 0x161418,
+        roughness: 0.62,
+        metalness: 0.08
+      });
+      const holoWireMat = new THREE.MeshBasicMaterial({ visible: false });
+      const holoJointMat = new THREE.MeshPhysicalMaterial({
+        color: 0xd9a78b, roughness: 0.46, metalness: 0.02
       });
 
-      function addHoloPart(parent, geo, x, y, z, rx, ry, rz) {
-        const m = new THREE.Mesh(geo, holoBodyMat);
+      function addHoloPart(parent, geo, x, y, z, rx, ry, rz, matOverride) {
+        const m = new THREE.Mesh(geo, matOverride || holoBodyMat);
         m.position.set(x, y, z);
         if (rx) m.rotation.x = rx;
         if (ry) m.rotation.y = ry;
         if (rz) m.rotation.z = rz;
-        const w = new THREE.Mesh(geo, holoWireMat);
-        m.add(w);
+        m.castShadow = true;
+        m.receiveShadow = true;
         parent.add(m);
         return m;
       }
 
-      // Holographic base pedestal ring
+      // Subtle architectural floor shadow disc (no wireframe pedestal rings)
       const holoPedestalMat = new THREE.MeshBasicMaterial({
-        color: 0x38bdf8, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false
+        color: 0x050914, transparent: true, opacity: 0.42, side: THREE.DoubleSide, depthWrite: false
       });
-      const holoPedRing = new THREE.Mesh(new THREE.RingGeometry(0.46, 0.54, 48), holoPedestalMat);
+      const holoPedRing = new THREE.Mesh(new THREE.CircleGeometry(0.42, 48), holoPedestalMat);
       holoPedRing.rotation.x = -Math.PI / 2;
       holoPedRing.position.y = -0.02;
       holoHumanGroup.add(holoPedRing);
-      const holoPedInner = new THREE.Mesh(new THREE.RingGeometry(0.18, 0.22, 32), holoPedestalMat);
-      holoPedInner.rotation.x = -Math.PI / 2;
-      holoPedInner.position.y = -0.01;
+      const holoPedInner = new THREE.Mesh(new THREE.CircleGeometry(0.18, 32), holoPedestalMat);
+      holoPedInner.visible = false;
       holoHumanGroup.add(holoPedInner);
 
-      // Pelvis / Root
+      // Pelvis / Root (Sculpted organic waist-to-hip profile)
       const hPelvis = new THREE.Group();
       hPelvis.position.set(0, 1.04, 0);
       holoHumanGroup.add(hPelvis);
-      addHoloPart(hPelvis, new THREE.CylinderGeometry(0.17, 0.145, 0.22, 14), 0, 0, 0);
+      const pelvisProfile = [
+        new THREE.Vector2(0.01, -0.11),
+        new THREE.Vector2(0.145, -0.09),
+        new THREE.Vector2(0.175, 0.00),
+        new THREE.Vector2(0.155, 0.10),
+        new THREE.Vector2(0.140, 0.13)
+      ];
+      const pelvisMesh = addHoloPart(hPelvis, new THREE.LatheGeometry(pelvisProfile, 28), 0, 0, 0, 0, 0, 0, realAttireMat);
+      pelvisMesh.scale.set(1.06, 1.0, 0.72);
 
-      // Spine / Torso Pivot
+      // Spine / Sculpted Torso Pivot (Anatomical LatheGeometry chest & shoulders)
       const hSpine = new THREE.Group();
       hSpine.position.set(0, 0.12, 0);
       hPelvis.add(hSpine);
-      addHoloPart(hSpine, new THREE.CylinderGeometry(0.21, 0.155, 0.54, 16), 0, 0.29, 0);
-      // Ribcage / Chest volume
-      addHoloPart(hSpine, new THREE.SphereGeometry(0.215, 16, 12), 0, 0.44, 0.015).scale.set(1.12, 0.96, 0.72);
-      // Heart / limbic glow core inside torso
-      const hHeartGlow = new THREE.Mesh(new THREE.SphereGeometry(0.068, 12, 10), holoJointMat);
-      hHeartGlow.position.set(0.03, 0.44, 0.09);
+      const torsoProfile = [
+        new THREE.Vector2(0.142, 0.00),
+        new THREE.Vector2(0.158, 0.14),
+        new THREE.Vector2(0.192, 0.30),
+        new THREE.Vector2(0.228, 0.46),
+        new THREE.Vector2(0.205, 0.54),
+        new THREE.Vector2(0.088, 0.60)
+      ];
+      const torsoMesh = addHoloPart(hSpine, new THREE.LatheGeometry(torsoProfile, 32), 0, 0, 0, 0, 0, 0, realAttireMat);
+      torsoMesh.scale.set(1.12, 1.0, 0.72);
+      const hHeartGlow = new THREE.Mesh(new THREE.SphereGeometry(0.035, 12, 10), new THREE.MeshBasicMaterial({ color: 0xf43f5e, transparent: true, opacity: 0.45 }));
+      hHeartGlow.position.set(0.03, 0.42, 0.14);
       hSpine.add(hHeartGlow);
 
-      // Neck & Sculpted Head Pivot
+      // Sculpted Neck & Realistic Anatomical Head (Cranium, Jawline, Nose, Ears, Hair)
       const hHead = new THREE.Group();
-      hHead.position.set(0, 0.62, 0);
+      hHead.position.set(0, 0.61, 0);
       hSpine.add(hHead);
-      addHoloPart(hHead, new THREE.CylinderGeometry(0.068, 0.082, 0.14, 12), 0, 0.05, 0);
-      addHoloPart(hHead, new THREE.SphereGeometry(0.155, 18, 16), 0, 0.22, 0.01).scale.set(0.86, 1.08, 0.96);
-      // Glowing miniature brain core visible inside the holographic head
-      const hBrainCore = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 10), holoJointMat);
-      hBrainCore.position.set(0, 0.24, 0.0);
-      hBrainCore.scale.set(0.95, 0.85, 1.08);
+      addHoloPart(hHead, new THREE.CylinderGeometry(0.056, 0.068, 0.13, 20), 0, 0.05, 0);
+      const headMesh = addHoloPart(hHead, new THREE.SphereGeometry(0.138, 32, 26), 0, 0.21, 0.01);
+      headMesh.scale.set(0.84, 1.08, 0.94);
+      // Jawline & chin taper
+      const jawMesh = addHoloPart(hHead, new THREE.SphereGeometry(0.088, 20, 16), 0, 0.135, 0.042);
+      jawMesh.scale.set(0.82, 0.78, 0.88);
+      // Nose bridge
+      addHoloPart(hHead, new THREE.ConeGeometry(0.018, 0.052, 12), 0, 0.195, 0.138, Math.PI * 0.42, 0, 0);
+      // Sculpted hair cap
+      const hairCap = addHoloPart(hHead, new THREE.SphereGeometry(0.144, 28, 20, 0, Math.PI * 2, 0, Math.PI * 0.56), 0, 0.222, 0.002, -0.18, 0, 0, realHairMat);
+      hairCap.scale.set(0.86, 1.06, 0.97);
+      const hBrainCore = new THREE.Mesh(new THREE.SphereGeometry(0.04, 10, 8), new THREE.MeshBasicMaterial({ visible: false }));
       hHead.add(hBrainCore);
 
-      // Left & Right Arms (Shoulder -> Upper Arm -> Elbow -> Forearm -> Hand)
+            // Left & Right Arms (Shoulder -> Upper Arm -> Elbow -> Forearm -> Hand)
       function buildHoloArm(side) {
         const sh = new THREE.Group();
         sh.position.set(side * 0.285, 0.52, 0);
@@ -15560,7 +15766,7 @@
       // =====================================================================
       // 4. QA-HARDENED CONTROLLER: BIDIRECTIONAL SCROLL, DE-COLLIDED PINS
       // =====================================================================
-      let lang = 'ja'; // JAPANESE DEFAULT
+      let lang = (function(){ try { const s = localStorage.getItem('heroin_digital_lang'); return (s === 'ja' || s === 'en') ? s : 'en'; } catch(_) { return 'en'; } })();
       let activePlaneIdx = 0;
       let planeElapsed = 0;
       let paceScale = 1.0;
@@ -16378,6 +16584,7 @@
       }
 
       function applyLanguageChrome() {
+        try { localStorage.setItem('heroin_digital_lang', lang); } catch (_) {}
         const cm = getClientMode();
         document.documentElement.setAttribute('data-lang', lang);
         document.documentElement.setAttribute('lang', lang);
@@ -16917,6 +17124,19 @@
           w0SdfUniforms.uTime.value += dt * _ldSpd;
           w0SdfUniforms.uMouse.value.x += (w0SdfTargetMouse.x - w0SdfUniforms.uMouse.value.x) * Math.min(1, dt * 4.5);
           w0SdfUniforms.uMouse.value.y += (w0SdfTargetMouse.y - w0SdfUniforms.uMouse.value.y) * Math.min(1, dt * 4.5);
+        }
+        if (typeof moonPivot !== 'undefined') {
+          moonPivot.rotation.y += dt * 0.24 * _ldSpd;
+        }
+        if (typeof thcKeywayActionGroup !== 'undefined') thcKeywayActionGroup.visible = false;
+        if (typeof cbdShieldActionGroup !== 'undefined') cbdShieldActionGroup.visible = false;
+        const _p1Lock = document.getElementById('plane01GateLock');
+        if (_p1Lock) {
+          const hideLock = (typeof gatePuzzleUnlocked !== 'undefined' && gatePuzzleUnlocked) || activePlaneIdx !== 0;
+          _p1Lock.classList.toggle('hidden-lock', hideLock);
+        }
+        if (activePlaneIdx === 0 && typeof gatePuzzleUnlocked !== 'undefined' && !gatePuzzleUnlocked && planeElapsed > 12.0) {
+          planeElapsed = 12.0; // Hold cleanly at the Gate threshold until visitor solves the 3-ring cipher
         }
         if (typeof lookdevDustPts !== 'undefined') {
           lookdevDustPts.rotation.y += dt * 0.022 * _ldSpd;
@@ -18529,6 +18749,82 @@
               });
             });
             window.__v28UpgradedMaterials = upgradedCount;
+
+            // V29.0 Scene-by-Scene Visual Ascension & Zero Geometric Clutter Pass
+            // Plane 01 (Gate): Remove wireframe corridor ribs & grid floor for clean executive obsidian look
+            if (typeof gateCorridor !== 'undefined') gateCorridor.visible = false;
+            if (typeof gateArchGroup !== 'undefined') {
+              gateArchGroup.children.forEach((ch, idx) => { if (idx > 0) ch.visible = false; });
+            }
+
+            // Plane 02 (Tesseract): Strip excessive wireframe/clutter layers to a clean 4D optical glass exhibit
+            if (typeof wTess !== 'undefined') {
+              wTess.traverse(obj => {
+                if (obj && obj.isLineSegments && obj.geometry && obj.geometry.attributes && obj.geometry.attributes.position) {
+                  if (obj.geometry.attributes.position.count > 160) obj.visible = false;
+                }
+              });
+            }
+
+            // Plane 03 (Cosmos): Hide geometric wireframe orbit cages & crosslinks around Earth
+            if (typeof earthSystem !== 'undefined') {
+              earthSystem.traverse(obj => {
+                if (obj && (obj.isLine || obj.isLineSegments)) obj.visible = false;
+              });
+            }
+
+            // Plane 04 (Bloodstream/Mitosis): Upgrade flat basic materials to wet-sheen organic PBR & hide scan rings
+            if (typeof w2 !== 'undefined') {
+              w2.traverse(obj => {
+                if (!obj) return;
+                if (obj.isMesh && obj.geometry && obj.geometry.type === 'RingGeometry') obj.visible = false;
+                if (obj.isMesh && obj.material && obj.material.isMeshBasicMaterial && !obj.material.wireframe) {
+                  const origCol = obj.material.color ? obj.material.color.clone() : new THREE.Color(0xb91c1c);
+                  obj.material = new THREE.MeshPhysicalMaterial({
+                    color: origCol,
+                    roughness: 0.24,
+                    metalness: 0.04,
+                    clearcoat: 0.88,
+                    clearcoatRoughness: 0.16,
+                    envMap: (typeof pmremEnvTex !== 'undefined' && pmremEnvTex) ? pmremEnvTex : null,
+                    envMapIntensity: 1.15
+                  });
+                }
+              });
+            }
+
+            // Plane 06 (Isomers): Permanently remove every extra circle, torus, or icosahedron ring
+            if (typeof thcKeywayActionGroup !== 'undefined') thcKeywayActionGroup.visible = false;
+            if (typeof cbdShieldActionGroup !== 'undefined') cbdShieldActionGroup.visible = false;
+            if (typeof w4 !== 'undefined') {
+              w4.traverse(obj => {
+                if (obj && obj.isMesh && obj.geometry) {
+                  const gt = obj.geometry.type;
+                  if (gt === 'RingGeometry' || gt === 'TorusGeometry' || gt === 'CircleGeometry' || gt === 'IcosahedronGeometry') {
+                    obj.visible = false;
+                  }
+                }
+              });
+            }
+
+            // Plane 07 (LA Highway Flythrough): Remove sci-fi grid floor & light elevator beams
+            if (typeof expFloor !== 'undefined') expFloor.visible = false;
+            if (typeof w5 !== 'undefined') {
+              w5.children.forEach(ch => {
+                if (ch && ch.isMesh && ch.geometry && ch.geometry.type === 'CylinderGeometry' && ch.material && ch.material.blending === THREE.AdditiveBlending) {
+                  ch.visible = false;
+                }
+              });
+            }
+
+            // Sync English default button UI on boot
+            const bEn = document.getElementById('gateLangEn');
+            const bJa = document.getElementById('gateLangJa');
+            if (bEn && bJa) {
+              bEn.classList.toggle('active', lang === 'en');
+              bJa.classList.toggle('active', lang === 'ja');
+            }
+            if (typeof applyLanguageChrome === 'function') applyLanguageChrome();
           } catch (e) {
             console.warn('v28 ascension pass skipped:', e);
           }
@@ -19034,7 +19330,7 @@
       // V26.0 3-Ring Sovereign Gate Unlock Puzzle (Guaranteed solvable in 3-5 clicks!)
       let gatePuzzleUnlocked = false;
       let gateRingSteps = [1, 2, 3]; // 0 = 12 o'clock aligned! Ring 1 also nudges Ring 2 by +1 for a quick fun twist.
-      const gatePuzzleBox = document.getElementById('gatePuzzleBox');
+      const gatePuzzleBox = document.getElementById('plane01GateLock');
       const gatePuzzleTitle = document.getElementById('gatePuzzleTitle');
       const gatePuzzleStatus = document.getElementById('gatePuzzleStatus');
       const gateActionSlotEl = document.getElementById('gateActionSlot');
@@ -19075,7 +19371,8 @@
           gateDialCoreEl.setAttribute('stroke', allAligned ? '#5EFCE8' : '#F8C471');
         }
         if (gatePuzzleBox) gatePuzzleBox.classList.toggle('unlocked', allAligned);
-        if (gateActionSlotEl) gateActionSlotEl.classList.toggle('gate-locked', !allAligned);
+        if (gateActionSlotEl) gateActionSlotEl.classList.remove('gate-locked');
+        if (gatePuzzleBox) gatePuzzleBox.classList.toggle('hidden-lock', allAligned || activePlaneIdx !== 0);
         if (gatePuzzleTitle) {
           gatePuzzleTitle.textContent = allAligned
             ? (isJa ? 'ゲート解除完了 // 突入可能 ✦' : 'GATE CIPHER SOLVED // READY TO ENTER ✦')
@@ -19106,7 +19403,7 @@
         renderGatePuzzle();
       }
 
-      document.querySelectorAll('#gatePuzzleBox .gate-ring-btn').forEach(btn => {
+      document.querySelectorAll('#plane01GateLock .gate-ring-btn').forEach(btn => {
         btn.addEventListener('click', () => rotateGateRing(Number(btn.getAttribute('data-ring'))));
       });
       const gateDialSvgEl = document.getElementById('gateDialSvg');
@@ -23401,6 +23698,39 @@ Seal: ${computeVouchSeal(role + '|' + name + '|' + body)}`);
     </div>
     <div class="ld-hint">KEYS: [G] PANEL · [S] 4K PNG · [R] 10s LOOP</div>
   </aside>
+
+
+  <!-- V29.0 Plane 01 Gate Cipher Lock (Unlocks Entry into Planes 02-07) -->
+  <div id="plane01GateLock" class="gate-puzzle-box" aria-live="polite">
+    <div class="gate-puzzle-head mono">
+      <span id="gatePuzzleTitle" style="color: var(--gold);">GATE CIPHER // ALIGN 3 BEACONS TO ENTER</span>
+      <span id="gatePuzzleStatus" style="color: #FB7185; font-weight: 700;">LOCKED</span>
+    </div>
+    <div class="gate-puzzle-stage">
+      <svg id="gateDialSvg" class="gate-dial-svg" viewBox="0 0 120 120" role="img" aria-label="3-Ring Gate Alignment Lock">
+        <polygon points="60,2 55,11 65,11" fill="#5EFCE8"/>
+        <line x1="60" y1="11" x2="60" y2="52" stroke="rgba(94,252,232,0.28)" stroke-width="1" stroke-dasharray="2 2"/>
+        <g id="gateDialRing0" class="gate-dial-ring">
+          <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(248,196,113,0.42)" stroke-width="6"/>
+          <circle id="gateDialNotch0" cx="60" cy="14" r="5.5" fill="#F8C471" stroke="#020617" stroke-width="1.5"/>
+        </g>
+        <g id="gateDialRing1" class="gate-dial-ring">
+          <circle cx="60" cy="60" r="32" fill="none" stroke="rgba(56,189,248,0.45)" stroke-width="6"/>
+          <circle id="gateDialNotch1" cx="60" cy="28" r="5" fill="#38BDF8" stroke="#020617" stroke-width="1.5"/>
+        </g>
+        <g id="gateDialRing2" class="gate-dial-ring">
+          <circle cx="60" cy="60" r="18" fill="none" stroke="rgba(167,139,250,0.52)" stroke-width="5.5"/>
+          <circle id="gateDialNotch2" cx="60" cy="42" r="4.5" fill="#A78BFA" stroke="#020617" stroke-width="1.5"/>
+        </g>
+        <circle id="gateDialCore" cx="60" cy="60" r="7" fill="#0F172A" stroke="#F8C471" stroke-width="1.8"/>
+      </svg>
+      <div class="gate-puzzle-btns mono">
+        <button type="button" class="gate-ring-btn" data-ring="0" id="gateRingBtn0"><span>RING I</span><span id="gateRingState0">↻ 90°</span></button>
+        <button type="button" class="gate-ring-btn" data-ring="1" id="gateRingBtn1"><span>RING II · LINK</span><span id="gateRingState1">↻ 90°</span></button>
+        <button type="button" class="gate-ring-btn" data-ring="2" id="gateRingBtn2"><span>RING III</span><span id="gateRingState2">↻ 90°</span></button>
+      </div>
+    </div>
+  </div>
 
 </body>
 </html>
