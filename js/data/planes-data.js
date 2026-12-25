@@ -40,9 +40,9 @@ export const PLANES = [
           fogDensity: 0.016,
           duration: 21500,
           ja: {
-            tag: '第01層 // AI開発工房の起点（2020年〜）',
+            tag: '第01層 // 知は力なり · 実社会のAIとソフトウェアのものづくり',
             pillar: '2020年から静かに鍛え続けた「AI鍛冶場」。門の向こうに四次元の実行空間が直結する',
-            title: '一本の刀に賭けるな。AIと人間規律で名刀を打ち続ける「鍛冶場」に賭けろ。',
+            title: '知は力なり。人の可能性を引き上げる本物の道具をつくる。',
             lead: '門が開いた先にあるのは虚無ではない。そのまま第2次元・四次元テッセラクトへと貫通する「AIソフトウェア工場」の心臓部だ。2020年から現場でじっくり鍛え上げ、複数エージェント統御、事前学習・自己反復QA、将来モデルのためのMCP人間統制までを自らの手で実装してきた母体がここにある。',
             offshoots: [
               {
@@ -66,10 +66,10 @@ export const PLANES = [
             ]
           },
           en: {
-            tag: 'PLANE 01 // THE AI SOFTWARE FACTORY THRESHOLD (SINCE 2020)',
-            pillar: 'IN PRODUCTION SINCE 2020. STEP THROUGH THE K-SHIELD STRAIGHT INTO THE 4D FORGE',
-            title: 'One forge, seven lanes. Built in-house since 2020.',
-            lead: 'Every product here came out of the same workshop: multi-agent software, 3D replay parsers, custom hardware, and a live U18 esports operation running daily since 2020.',
+            tag: 'PLANE 01 // KNOWLEDGE IS POWER · REAL-WORLD AI & SOFTWARE CRAFT',
+            pillar: 'KNOWLEDGE IS POWER · BUILDING REAL TOOLS FOR SELF-BETTERMENT & HUMANKIND',
+            title: 'Knowledge is power. We build tools that make people sharper.',
+            lead: 'Today, AI coding and verification tools help small teams catch silent bugs and build software that once required entire departments. Everything we have built since 2020 backs our mission: partnering with people who seek deeper knowledge for self-betterment and the good of humankind.',
             offshoots: [
               {
                 seed: 'PROJECT 01 // AI SOFTWARE FACTORY & CROSS-AGENT HARNESS',
@@ -100,9 +100,9 @@ export const PLANES = [
           fogDensity: 0.013,
           duration: 21500,
           ja: {
-            tag: '第02層 // 四次元テッセラクト：並列検証・3Dリプレイ解析・AIコーチ',
+            tag: '第02層 // 実社会のAI推論 · 3D解析とコーチングの進化',
             pillar: '裏返る四次元セルと分岐する子テッセラクト。壊れる未来を刈り取り、勝つ時間軸だけを現実化する',
-            title: '時間を直線で歩くのをやめろ。無数の分岐を同時に検証する四次元の部屋から手を打て。',
+            title: '次の一手を打つ前に、世界をより澄んだ目で見通す。',
             lead: '中央の超立方体が四次元回転で内側と外側を反転させ、周囲に分岐した子テッセラクト群が「失敗ルートの赤き消滅」と「検証通過ルートの黄金統合」を実演する。64MiBのFortniteバイナリを空間再構築する独自3DリプレイパーサーとAI競技コーチは、まさにこの四次元思考から生まれた。',
             offshoots: [
               {
@@ -126,9 +126,9 @@ export const PLANES = [
             ]
           },
           en: {
-            tag: 'PLANE 02 // 4D TESSERACT: PARALLEL AGENTS, 3D REPLAY PARSERS & AI COACH',
-            pillar: 'HYPER-CELLS FOLD INSIDE-OUT WHILE CHILD TESSERACTS PRUNE BROKEN FUTURES IN REAL TIME',
-            title: 'Test ten branches at once instead of betting a quarter on one guess.',
+            tag: 'PLANE 02 // REAL-WORLD AI REASONING · 3D TELEMETRY & COACHING',
+            pillar: 'AI MATERIAL DISCOVERY, GLOBAL WEATHER MODELS & REAL-TIME 3D TELEMETRY',
+            title: 'Seeing more clearly before making the next move.',
             lead: 'Our multi-agent orchestration runs competing 30/60/90-day builds in parallel, kills failing branches early, and ships the survivors. The same spatial tooling powers our 64 MiB binary Fortnite 3D replay parser and N3XUS coaching engine.',
             offshoots: [
               {
@@ -160,9 +160,9 @@ export const PLANES = [
           fogDensity: 0.008,
           duration: 22000,
           ja: {
-            tag: '第03層 // 宇宙物理ソルバーと全米規模の運用インフラ',
+            tag: '第03層 // 宇宙・地球科学のAI · 実社会のスケール運用',
             pillar: 'AIが地球軌道・太陽系共鳴・銀河暗黒物質・930億光年の膨張方程式をリアルタイム解読する',
-            title: '惑星から930億光年の宇宙網まで、極限の数式と100万人規模の現場をAIで統御する。',
+            title: '遠い宇宙を読み解き、この地球を守るための現実のAI。',
             lead: '左上のライブ数理解析HUDを見てほしい。AIが地球J2摂動軌道（秒速7.66km）、太陽系リアプノフ安定限界、天の川銀河の暗黒物質ハロー（質量比84%）、観測可能な宇宙（直径930億光年）のフリードマン方程式を順次収束させる。この計算規律と同じ骨格で、全米U18リーグ自動化と100万人超のコミュニティ基盤を動かしてきた。',
             offshoots: [
               {
@@ -186,10 +186,10 @@ export const PLANES = [
             ]
           },
           en: {
-            tag: 'PLANE 03 // AI ASTROPHYSICS SOLVERS & NATIONWIDE SCALE INFRASTRUCTURE',
-            pillar: 'LIVE AI EQUATION SOLVERS UNLOCK PLANETARY, SOLAR, GALACTIC & 93B-LIGHT-YEAR TRUTHS',
-            title: 'Math that scales from low-Earth orbit to 1,000,000+ live members.',
-            lead: 'The live solver tracks J2 orbital precession (7.66 km/s), solar stability, galactic dark matter (84%), and cosmic expansion. That same deterministic engineering runs our automated nationwide U18 league brackets, anti-smurf checks, and telemetry.',
+            tag: 'PLANE 03 // AI IN SPACE & EARTH SCIENCE · REAL-WORLD SCALE',
+            pillar: 'EXOPLANET DISCOVERY · BLACK HOLE IMAGING · SATELLITE WILDFIRE DETECTION',
+            title: 'Real AI is mapping distant worlds and protecting our own.',
+            lead: 'AI already discovers exoplanets in NASA Kepler and TESS telescope data, sharpens black hole imaging, and detects wildfires from orbit before they spread. Our own work—running remote competitions and guiding 1M+ community members—comes from that same hunger to learn and build at real scale.',
             offshoots: [
               {
                 seed: 'PROJECT 07 // AUTOMATED NATIONWIDE U18 ESPORTS LEAGUE OPS',
@@ -220,9 +220,9 @@ export const PLANES = [
           fogDensity: 0.020,
           duration: 22000,
           ja: {
-            tag: '第04層 // 細胞解析・コンピュータビジョン・人体最適化',
+            tag: '第04層 // 医療・生命科学のAI · 人の健康を支える技術',
             pillar: 'AIレーザーが分裂細胞の異常染色体を精密修復し、血流バイタルと免疫標的ロックへ連鎖する',
-            title: 'AIが細胞の異常を見抜き、精密操作で修復する。生命科学も人間の認知強化も同じ計測規律の上にある。',
+            title: '50年解けなかった医療の壁を、現実のAIが越え始めている。',
             lead: '中央の有糸分裂を見てほしい。AIコンピュータビジョンの走査リングが赤く変異した染色体部位を即座に捕捉し、2本の光ピンセット・マイクロビームが健全なエメラルド黄金へと修復してから細胞分裂を完了させる。左の血流ではHRV・酸素リカバリ波が脈打ち、右ではAI誘導免疫細胞が異常標的を無力化する。医療の進化と人間の認知増強を直結させる実演だ。',
             offshoots: [
               {
@@ -246,9 +246,9 @@ export const PLANES = [
             ]
           },
           en: {
-            tag: 'PLANE 04 // AI CELL MANIPULATION, COMPUTER VISION & HUMAN AUGMENTATION',
-            pillar: 'WATCH AI CV SCAN & OPTICAL-TWEEZER BEAMS REPAIR A MUTATED CHROMATID BEFORE CELL CLEAVAGE',
-            title: 'Real computer vision in the bloodstream and on the floor.',
+            tag: 'PLANE 04 // AI IN MEDICINE & BIOLOGY · AUGMENTING HUMAN HEALTH',
+            pillar: 'ALPHAFOLD PROTEIN FOLDING · EARLY CANCER SCREENING · NEW ANTIBIOTICS',
+            title: 'Solving fifty-year medical problems in real life.',
             lead: 'We separate raw sensor biomarkers from subjective notes at the schema level. One core codebase runs across CV pipelines, HRV recovery tracking, and precision biological imaging without bolted-on hacks.',
             offshoots: [
               {
@@ -280,9 +280,9 @@ export const PLANES = [
           fogDensity: 0.015,
           duration: 22200,
           ja: {
-            tag: '第05層 // 感情マッピング・大脳アトラス・現場メンタリング',
+            tag: '第05層 // 人のつながりと育成 · 現場メンタリングと支援技術',
             pillar: '恐怖（扁桃体・赤）→孤立痛（帯状回・紫）→渇望（線条体・金）→帰属（前頭内側・緑）→覚醒フロー（青）へと脳が色分け発火する',
-            title: '表面の殻を透かした奥にある深層ネットワーク。AIと5年超の人間育成現場がマズロー第3階層を解く。',
+            title: '技術は人を孤立させるためではなく、再びつなぐためにある。',
             lead: '外皮が透過した脳の内部で、人間の感情5段階（①脅威と恐怖＝赤の扁桃体・脳幹 → ②孤立の痛み＝紫の帯状回・島皮質・海馬 → ③好奇心と報酬駆動＝金の側坐核・線条体 → ④帰属と信頼＝緑の内側前頭前野・TPJ → ⑤極限フロー＝青の背外側前頭前野・視覚野・小脳）が刺激ごとに色分け発火しカメラが各部位を捉える。5年超の毎日運営（全米U18最後のオリジナル創設組織XPLOC）とP2P指導陣がこの神経回路を現実の成長へ繋ぐ。',
             offshoots: [
               {
@@ -306,10 +306,10 @@ export const PLANES = [
             ]
           },
           en: {
-            tag: 'PLANE 05 // 5 EMOTIONAL STAGES, COLOR-CODED BRAIN ATLAS & P2P MENTORSHIP',
-            pillar: 'COLOR-CODED NEURAL STIMULUS TOUR: FEAR (CRIMSON) -> ISOLATION (VIOLET) -> DRIVE (GOLD) -> BELONGING (EMERALD) -> FLOW (CYAN)',
-            title: 'Five years of daily coaching taught us what feeds actually break.',
-            lead: 'Since 2020, Calvin Tampubolon and Jeffrey Okabe have run XP League Orange County, producing multiple FNCS pros and PlayVS High School and Collegiate National Champions. Software handles telemetry so coaches spend their hours on the people.',
+            tag: 'PLANE 05 // AI FOR HUMAN CONNECTION · ACCESSIBILITY & MENTORSHIP',
+            pillar: 'SPEECH-RESTORING BCIS · REAL-TIME TRANSLATION · DAILY P2P MENTORSHIP',
+            title: 'Technology should bring people back together, not isolate them.',
+            lead: 'Brain-computer interfaces now restore speech to paralyzed patients, and real-time translation breaks language barriers worldwide. Five years of daily youth coaching and mentorship at XP League OC taught us that real progress always serves human connection and self-betterment.',
             offshoots: [
               {
                 seed: 'PROJECT 13 // 5+ YRS DAILY OPS & LAST ORIGINAL FOUNDING U18 ORG',
@@ -340,9 +340,9 @@ export const PLANES = [
           fogDensity: 0.016,
           duration: 22500,
           ja: {
-            tag: '第06層 // 分子構造の精密さ・セキュリティ研究・独自ハードウェア',
+            tag: '第06層 // 化学・クリーンエネルギーのAI · ハードウェアと基礎科学',
             pillar: '個別分子ショーケース（Δ9-THC → CBD → アナンダミド） → CB1受容体ロック → 次次元へ繋ぐDNA二重螺旋トランジション',
-            title: '1つひとつの分子構造が固有の使命を宿す。1結合・1ビットの精度が世界を分ける。',
+            title: '最小の仕組みを深く理解することが、より良い未来の土台になる。',
             lead: 'まず閉環アゴニスト鍵 Δ9-THC、次に同一化学式 C₂₁H₃₀O₂ で開環シールドとなる CBD、さらに脳内内因性神経脂質アナンダミド (C₂₂H₃₇NO₂) を1種類ずつ単独PBRモデルで精密に解剖。続いて7回膜貫通CB1受容体への選択的ロックと細胞内シグナル伝達を実証し、次の次元へ移る最後の瞬間のみ2nmのB-DNA二重螺旋が出現して次章へと誘う。',
             offshoots: [
               {
@@ -366,10 +366,10 @@ export const PLANES = [
             ]
           },
           en: {
-            tag: 'PLANE 06 // MOLECULAR STORYLINE IN ACTION, SECURITY RESEARCH & CUSTOM HARDWARE',
-            pillar: 'SOLO COMPOUNDS (Δ9-THC -> CBD -> ANANDAMIDE) -> CB1 GPCR ACTION -> B-DNA TRANSITION PORTAL',
-            title: 'One bond changes a molecule. One signed byte locks down hardware.',
-            lead: 'Δ9-THC and CBD share the exact formula C21H30O2; a single ring cleavage flips the effect completely. We bring that same structural discipline to signed bootloaders, custom PCBs, and multi-layer hex protocol audits.',
+            tag: 'PLANE 06 // AI IN CHEMISTRY, CLEAN ENERGY & HARDWARE FUNDAMENTALS',
+            pillar: 'FUSION PLASMA CONTROL · SOLID-STATE BATTERIES · TARGETED DRUG DESIGN',
+            title: 'Understanding the smallest building blocks to build a better world.',
+            lead: 'AI now stabilizes superheated plasma inside nuclear fusion reactors, accelerates safer battery chemistry, and helps design targeted medicines down to a single molecular bond. Our hardware, firmware, and security research is built on that same respect for fundamentals.',
             offshoots: [
               {
                 seed: 'PROJECT 16 // SECURITY TESTING RESEARCH (DEFEATED: SONY | NEXT: WINDOWS)',
@@ -400,9 +400,9 @@ export const PLANES = [
           fogDensity: 0.011,
           duration: 22500,
           ja: {
-            tag: '第07層 // 2020年からの積み上げ：B2B・B2C・非営利とパートナー実績',
+            tag: '第07層 // 世界を巡る遠隔放送と大会運営 · より良い未来への共創',
             pillar: '2020年から仕込み続け、Red Bull・Norton・RESPAWN・Npay・USA Games・COPEと実績を刻み、今コミュニティと加速する',
-            title: '2020年から静かに火を絶やさず仕込んできた。今こそ、仲間と共に本線へフル加速する時だ。',
+            title: '学び続け、人のために良いものをつくりたい仲間と共に。',
             lead: '昨日の出口を回る群衆のループを抜け、俺たちはB2B・B2C・非営利の3領域すべてで実働できる複合エンジンを築き上げた。Red Bull Gaming、Norton Gaming、RESPAWN、USA Games Orlando 2022、韓国Npay、COPEとの協業実績、100万人超のコミュニティ管理、10億クリックの到達力。基礎工事は終わった。ここから先はあなたと共に走る。',
             offshoots: [
               {
@@ -426,10 +426,10 @@ export const PLANES = [
             ]
           },
           en: {
-            tag: 'PLANE 07 // SOCAL AR DRONE TOUR · TOURNAMENT OPS · BROADCAST STUDIO & PARTNERS',
-            pillar: 'RED BULL · NORTON · RESPAWN · USA GAMES 2022 · NPAY KOREA · COPE // READY TO ACCELERATE',
-            title: 'Still building in LA and Orange County since 2020.',
-            lead: 'Over 1,000,000 community members, 1B+ clicks, retail placement for Casual Cannabis Company into Catalyst Dispensaries, XP League growth through its sale to Unleashed Brands, and BYTE expanding the full flywheel next.',
+            tag: 'PLANE 07 // AROUND THE WORLD · REMOTE BROADCAST & A SHARED FUTURE',
+            pillar: 'SOCAL · OSAKA · SICILY · SEOUL · NEW YORK · FRANCE // KNOWLEDGE FOR THE GOOD OF HUMANKIND',
+            title: 'Built for people who never stop learning—and want to build good.',
+            lead: 'From Southern California to Osaka, Sicily, Seoul, New York, and France, remote tournament administration, cloud broadcast studios, and real-world AI let small teams reach the globe. Everything we have built since 2020 is the foundation for partners who seek knowledge, growth, and a more enlightened future.',
             offshoots: [
               {
                 seed: 'PROJECT 19 // B2B, B2C (D2C) & NON-PROFIT OPERATIONAL CAPACITY',

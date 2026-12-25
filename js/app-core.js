@@ -10499,7 +10499,24 @@ export function startAppCore() {
               gateArchGroup.children.forEach(ch => { ch.visible = true; });
             }
 
-            // V30.0 Plane 02 (Tesseract): Hide all legacy geometric primitives so pure GLSL 4D glass hypercube owns the stage
+            // V41.0 Plane 03 (Cosmos): Purge ALL legacy wireframe web triangles, flat 2D cartoon spiral sprites,
+            // rigid dot-spiral arms, and floating wireframe solver rings so only photorealistic deep-space astronomy renders!
+            if (typeof webLines !== 'undefined') webLines.visible = false;
+            if (typeof galaxyPoints !== 'undefined') galaxyPoints.visible = false;
+            if (typeof galaxySolverGroup !== 'undefined') galaxySolverGroup.visible = false;
+            if (typeof distantSpiralSprites !== 'undefined') {
+              distantSpiralSprites.forEach(sp => { sp.visible = false; });
+            }
+            if (typeof w1 !== 'undefined') {
+              w1.traverse(obj => {
+                if (!obj) return;
+                if (obj.isLineSegments || (obj.isLine && obj.parent !== earthSystem)) {
+                  obj.visible = false;
+                }
+              });
+            }
+
+                        // V30.0 Plane 02 (Tesseract): Hide all legacy geometric primitives so pure GLSL 4D glass hypercube owns the stage
             if (typeof wTess !== 'undefined') {
               wTess.traverse(obj => {
                 if (!obj || obj === tessRayMesh || obj === tessCoreGroup || obj === wTess) return;
