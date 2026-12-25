@@ -398,7 +398,7 @@ export const PLANES = [
           scaleLabel: '07 · EXPRESSWAY',
           bgHex: 0x03060f,
           fogDensity: 0.011,
-          duration: 22500,
+          duration: 48000,
           ja: {
             tag: '第07層 // 世界を巡る遠隔放送と大会運営 · より良い未来への共創',
             pillar: '2020年から仕込み続け、Red Bull・Norton・RESPAWN・Npay・USA Games・COPEと実績を刻み、今コミュニティと加速する',

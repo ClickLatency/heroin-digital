@@ -10,7 +10,7 @@
   <meta name="google" content="notranslate" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https://heroin.digital data: blob:; connect-src 'self' https://cdn.jsdelivr.net https://www.gstatic.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https://heroin.digital https://cdn.jsdelivr.net https://threejs.org https://server.arcgisonline.com https://services.arcgisonline.com https://s3.amazonaws.com https://*.basemaps.cartocdn.com https://tile.googleapis.com data: blob:; connect-src 'self' https://cdn.jsdelivr.net https://threejs.org https://www.gstatic.com https://server.arcgisonline.com https://services.arcgisonline.com https://s3.amazonaws.com https://*.basemaps.cartocdn.com https://tile.googleapis.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none';" />
   <link rel="preload" as="image" href="assets/rev10-01-orbital.webp" />
   <link rel="preload" as="image" href="assets/rev10-02-fiber.webp" />
   <link rel="preload" as="image" href="assets/rev10-03-highways.webp" />
@@ -443,7 +443,7 @@
       <div class="crt-screen-cavity">
         <div class="crt-bios-header">
           <span class="crt-bios-title">MENU &gt;</span>
-          <span class="text-[10px]" style="color:#93C5FD;">[HEROIN.DIGITAL // v44.0]</span>
+          <span class="text-[10px]" style="color:#93C5FD;">[HEROIN.DIGITAL // v45.0]</span>
         </div>
         <div class="gate-card">
       <div class="gate-status-strip">
@@ -2077,49 +2077,6 @@
 
     <!-- V36.0 Embedded Plane 01 Dimensional Gate Cipher Controls (Visible ONLY on Plane 01 after CRT menu) -->
 
-  <!-- V39.0 Plane 07 SoCal AR Drone Fly-Through HUD & Live Google Maps 3D Tiles Bridge -->
-  <div id="p7CesiumLayer" class="p7-cesium-layer" aria-hidden="true"></div>
-  <div id="p7DroneHud" class="p7-drone-hud" aria-live="polite">
-    <div class="p7-hud-row">
-      <span class="p7-hud-badge mono" id="p7GpsBadge">33.6638°N 117.9047°W · COSTA MESA HQ</span>
-      <span class="p7-hud-alt mono" id="p7AltBadge">ALT 18 FT · DRAG TO LOOK 360°</span>
-    </div>
-    <div class="p7-dest-row" id="p7DestRow">
-      <button type="button" class="p7-dest-btn active mono" data-p7-dest="auto">SOARIN' TOUR</button>
-      <button type="button" class="p7-dest-btn mono" data-p7-dest="0">SOCAL</button>
-      <button type="button" class="p7-dest-btn mono" data-p7-dest="1">OSAKA</button>
-      <button type="button" class="p7-dest-btn mono" data-p7-dest="2">SICILY</button>
-      <button type="button" class="p7-dest-btn mono" data-p7-dest="3">SEOUL</button>
-      <button type="button" class="p7-dest-btn mono" data-p7-dest="4">NEW YORK</button>
-      <button type="button" class="p7-dest-btn mono" data-p7-dest="5">FRANCE</button>
-    </div>
-    <div class="p7-hud-actions">
-      <button type="button" class="p7-btn active mono" id="p7ArToggleBtn">AR LAYER: ON</button>
-      <button type="button" class="p7-btn mono" id="p7RecenterBtn">RECENTER LOOK</button>
-      <button type="button" class="p7-btn amber mono" id="p7TilesBtn">GOOGLE 3D TILES</button>
-      <a href="plane07-drone-engine.html" target="_blank" rel="noopener noreferrer" class="p7-btn mono" style="text-decoration:none;">FULL DRONE ENGINE ↗</a>
-    </div>
-  </div>
-  <div id="p7TilesBackdrop" class="about-backdrop" role="dialog" aria-modal="true" aria-label="Google Maps 3D Tiles SoCal Bridge">
-    <div class="about-modal" style="max-width:520px;">
-      <div class="flex items-center justify-between gap-3">
-        <div>
-          <div class="mono text-[10px] tracking-[0.18em]" style="color:#5EFCE8;">PLANE 07 // GOOGLE MAPS PHOTOREALISTIC 3D TILES</div>
-          <h2 class="mincho text-lg" style="color:var(--fg); margin-top:2px;">Southern California Live 3D Satellite Fly-Through</h2>
-        </div>
-        <button id="p7TilesCloseBtn" type="button" class="ex-pop-close" aria-label="Close">×</button>
-      </div>
-      <p class="text-xs leading-[1.55] mt-3" style="color:var(--muted);">
-        Plane 07 runs our built-in 1:1 SoCal AR Drone Fly-Through immediately with zero key required. To stream live Google Maps Photorealistic 3D Tiles underneath the AR HUD via lazy-loaded CesiumJS, paste your Map Tiles API key below (stays in browser memory only).
-      </p>
-      <input id="p7GoogleKeyInput" type="password" autocomplete="off" placeholder="Google Maps Photorealistic 3D Tiles API Key..." style="width:100%;margin-top:10px;padding:9px 11px;border-radius:9px;background:rgba(3,8,18,0.92);border:1px solid rgba(94,252,232,0.34);color:#edf4ff;font-size:12px;" />
-      <div class="flex flex-wrap gap-2 mt-3">
-        <button type="button" class="p7-btn active mono" id="p7StartTilesBtn">ACTIVATE GOOGLE 3D TILES</button>
-        <button type="button" class="p7-btn mono" id="p7StopTilesBtn">USE BUILT-IN SOCAL AR WORLD</button>
-      </div>
-      <div id="p7TilesStatus" class="mono text-[10px] mt-3" style="color:#93C5FD;">Status: Built-in 1:1 SoCal AR Satellite World active.</div>
-    </div>
-  </div>
 
   <div id="portalCipherDock" class="portal-cipher-dock hidden-portal-dock" aria-live="polite">
     <div class="pcd-head mono">

@@ -4875,182 +4875,238 @@ export function startAppCore() {
       });
 
       // =====================================================================
-      // V25.2 PLANE 05 ARTICULATED HOLOGRAPHIC 3D HUMAN FIGURE
-      // Demonstrates live body language & posture for each active emotion stage
-      // (01 Fear Recoil · 02 Isolation Slump · 03 Drive Reach · 04 Belonging Open · 05 Flow Mastery)
+      // V45.0 PLANE 05 GTA6-CALIBER REALISTIC FULL-BODY SKINNED PBR HUMAN SUBJECT
+      // Full-body high-res PBR human character (.glb SkinnedMesh + 65-bone skeleton + 3-point studio portrait lighting)
+      // Driven by exact Character-Space Rest-Quaternion Posture Solver across all 5 Cortex Emotion Stages!
       // =====================================================================
       const holoHumanGroup = new THREE.Group();
       holoHumanGroup.position.set(2.15, 0.92, -7.85);
       holoHumanGroup.rotation.y = -0.38;
       w3.add(holoHumanGroup);
 
-      // V29.0 Realistic Sculpted Anatomical 3D Human (Subsurface Skin PBR + Tailored Attire, Zero Wireframe)
-      const holoBodyMat = new THREE.MeshPhysicalMaterial({
-        color: 0xd9a78b,
-        emissive: 0x1a0d08,
-        emissiveIntensity: 0.14,
-        roughness: 0.44,
-        metalness: 0.02,
-        clearcoat: 0.18,
-        clearcoatRoughness: 0.48
-      });
-      const realAttireMat = new THREE.MeshPhysicalMaterial({
-        color: 0x141b29,
-        roughness: 0.58,
-        metalness: 0.12,
-        clearcoat: 0.15
-      });
-      const realHairMat = new THREE.MeshStandardMaterial({
-        color: 0x161418,
-        roughness: 0.62,
-        metalness: 0.08
-      });
-      const holoWireMat = new THREE.MeshBasicMaterial({ visible: false });
-      const holoJointMat = new THREE.MeshPhysicalMaterial({
-        color: 0xd9a78b, roughness: 0.46, metalness: 0.02
-      });
+      // Dedicated 3-Point Rockstar / Vice-City Studio Character Lighting Rig (Warm Golden Key + Cool Sky Fill + Dynamic Emotion Rim)
+      const p5CharKeyLight = new THREE.PointLight(0xffe3c8, 2.95, 9.5, 1.15);
+      p5CharKeyLight.position.set(1.35, 2.35, 1.85);
+      holoHumanGroup.add(p5CharKeyLight);
 
-      function addHoloPart(parent, geo, x, y, z, rx, ry, rz, matOverride) {
-        const m = new THREE.Mesh(geo, matOverride || holoBodyMat);
-        m.position.set(x, y, z);
-        if (rx) m.rotation.x = rx;
-        if (ry) m.rotation.y = ry;
-        if (rz) m.rotation.z = rz;
-        m.castShadow = true;
-        m.receiveShadow = true;
-        parent.add(m);
-        return m;
-      }
+      const p5CharFillLight = new THREE.PointLight(0x9dc4ff, 1.45, 8.5, 1.15);
+      p5CharFillLight.position.set(-1.35, 1.35, 1.65);
+      holoHumanGroup.add(p5CharFillLight);
 
-      // Subtle architectural floor shadow disc (no wireframe pedestal rings)
-      const holoPedestalMat = new THREE.MeshBasicMaterial({
-        color: 0x050914, transparent: true, opacity: 0.42, side: THREE.DoubleSide, depthWrite: false
+      const p5CharRimLight = new THREE.PointLight(0x38bdf8, 2.55, 8.5, 1.15);
+      p5CharRimLight.position.set(-0.85, 2.25, -1.55);
+      holoHumanGroup.add(p5CharRimLight);
+
+      // Sleek obsidian studio reflection disc + thin outer emotion telemetry halo at feet
+      const holoPedestalMat = new THREE.MeshStandardMaterial({
+        color: 0x070c18, roughness: 0.22, metalness: 0.65, transparent: true, opacity: 0.72
       });
-      const holoPedRing = new THREE.Mesh(new THREE.CircleGeometry(0.42, 48), holoPedestalMat);
+      const holoPedRing = new THREE.Mesh(new THREE.CircleGeometry(0.52, 64), holoPedestalMat);
       holoPedRing.rotation.x = -Math.PI / 2;
-      holoPedRing.position.y = -0.02;
+      holoPedRing.position.y = -0.01;
       holoHumanGroup.add(holoPedRing);
-      const holoPedInner = new THREE.Mesh(new THREE.CircleGeometry(0.18, 32), holoPedestalMat);
-      holoPedInner.visible = false;
+
+      const p5FootHaloMat = new THREE.MeshBasicMaterial({
+        color: 0x38bdf8, transparent: true, opacity: 0.78, side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending, depthWrite: false
+      });
+      const holoPedInner = new THREE.Mesh(new THREE.RingGeometry(0.51, 0.545, 64), p5FootHaloMat);
+      holoPedInner.rotation.x = -Math.PI / 2;
+      holoPedInner.position.y = -0.005;
       holoHumanGroup.add(holoPedInner);
 
-      // Pelvis / Root (Sculpted organic waist-to-hip profile)
-      const hPelvis = new THREE.Group();
-      hPelvis.position.set(0, 1.04, 0);
-      holoHumanGroup.add(hPelvis);
-      const pelvisProfile = [
-        new THREE.Vector2(0.01, -0.11),
-        new THREE.Vector2(0.145, -0.09),
-        new THREE.Vector2(0.175, 0.00),
-        new THREE.Vector2(0.155, 0.10),
-        new THREE.Vector2(0.140, 0.13)
-      ];
-      const pelvisMesh = addHoloPart(hPelvis, new THREE.LatheGeometry(pelvisProfile, 28), 0, 0, 0, 0, 0, 0, realAttireMat);
-      pelvisMesh.scale.set(1.06, 1.0, 0.72);
+      // Character wrapper & skeletal bone registry
+      const p5CharModelWrap = new THREE.Group();
+      holoHumanGroup.add(p5CharModelWrap);
+      const p5HumanRig = {
+        ready: false,
+        bones: {},
+        baseY: 0,
+        hipsRestY: 0
+      };
 
-      // Spine / Sculpted Torso Pivot (Anatomical LatheGeometry chest & shoulders)
-      const hSpine = new THREE.Group();
-      hSpine.position.set(0, 0.12, 0);
-      hPelvis.add(hSpine);
-      const torsoProfile = [
-        new THREE.Vector2(0.142, 0.00),
-        new THREE.Vector2(0.158, 0.14),
-        new THREE.Vector2(0.192, 0.30),
-        new THREE.Vector2(0.228, 0.46),
-        new THREE.Vector2(0.205, 0.54),
-        new THREE.Vector2(0.088, 0.60)
-      ];
-      const torsoMesh = addHoloPart(hSpine, new THREE.LatheGeometry(torsoProfile, 32), 0, 0, 0, 0, 0, 0, realAttireMat);
-      torsoMesh.scale.set(1.12, 1.0, 0.72);
-      const hHeartGlow = new THREE.Mesh(new THREE.SphereGeometry(0.035, 12, 10), new THREE.MeshBasicMaterial({ color: 0xf43f5e, transparent: true, opacity: 0.45 }));
-      hHeartGlow.position.set(0.03, 0.42, 0.14);
-      hSpine.add(hHeartGlow);
+      (function loadRealisticP5HumanCharacter() {
+        const loader = createDracoGltfLoader();
+        const MODEL_URLS = [
+          'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r172/examples/models/gltf/Michelle.glb',
+          'https://threejs.org/examples/models/gltf/Michelle.glb',
+          'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r172/examples/models/gltf/Soldier.glb'
+        ];
+        const tryLoad = (uIdx) => {
+          if (uIdx >= MODEL_URLS.length) return;
+          loader.load(
+            MODEL_URLS[uIdx],
+            (gltf) => {
+              const root = gltf.scene;
+              if (!root) return;
 
-      // Sculpted Neck & Realistic Anatomical Head (Cranium, Jawline, Nose, Ears, Hair)
-      const hHead = new THREE.Group();
-      hHead.position.set(0, 0.61, 0);
-      hSpine.add(hHead);
-      addHoloPart(hHead, new THREE.CylinderGeometry(0.056, 0.068, 0.13, 20), 0, 0.05, 0);
-      const headMesh = addHoloPart(hHead, new THREE.SphereGeometry(0.138, 32, 26), 0, 0.21, 0.01);
-      headMesh.scale.set(0.84, 1.08, 0.94);
-      // Jawline & chin taper
-      const jawMesh = addHoloPart(hHead, new THREE.SphereGeometry(0.088, 20, 16), 0, 0.135, 0.042);
-      jawMesh.scale.set(0.82, 0.78, 0.88);
-      // Nose bridge
-      addHoloPart(hHead, new THREE.ConeGeometry(0.018, 0.052, 12), 0, 0.195, 0.138, Math.PI * 0.42, 0, 0);
-      // Sculpted hair cap
-      const hairCap = addHoloPart(hHead, new THREE.SphereGeometry(0.144, 28, 20, 0, Math.PI * 2, 0, Math.PI * 0.56), 0, 0.222, 0.002, -0.18, 0, 0, realHairMat);
-      hairCap.scale.set(0.86, 1.06, 0.97);
-      const hBrainCore = new THREE.Mesh(new THREE.SphereGeometry(0.04, 10, 8), new THREE.MeshBasicMaterial({ visible: false }));
-      hHead.add(hBrainCore);
+              // Upgrade PBR skin/fabric/hair materials — keep 100% authentic natural human textures (never tint green!)
+              root.traverse((ch) => {
+                if (ch.isMesh) {
+                  ch.castShadow = true;
+                  ch.receiveShadow = true;
+                  ch.frustumCulled = false;
+                  const mats = Array.isArray(ch.material) ? ch.material : [ch.material];
+                  mats.forEach((m) => {
+                    if (!m) return;
+                    if (m.map) {
+                      m.map.colorSpace = THREE.SRGBColorSpace;
+                      m.map.anisotropy = 8;
+                    }
+                    if (m.color) m.color.setHex(0xffffff);
+                    if (m.emissive) m.emissive.setHex(0x050303);
+                    m.emissiveIntensity = 0.06;
+                    if (typeof m.roughness === 'number') m.roughness = THREE.MathUtils.clamp(m.roughness, 0.36, 0.78);
+                    if (typeof m.metalness === 'number') m.metalness = Math.min(m.metalness, 0.08);
+                    if (typeof pbrStudioEnv !== 'undefined' && pbrStudioEnv) {
+                      m.envMap = pbrStudioEnv;
+                      m.envMapIntensity = 0.88;
+                    }
+                    m.needsUpdate = true;
+                  });
+                }
+              });
 
-            // Left & Right Arms (Shoulder -> Upper Arm -> Elbow -> Forearm -> Hand)
-      function buildHoloArm(side) {
-        const sh = new THREE.Group();
-        sh.position.set(side * 0.285, 0.52, 0);
-        hSpine.add(sh);
-        sh.add(new THREE.Mesh(new THREE.SphereGeometry(0.062, 10, 8), holoJointMat));
-        addHoloPart(sh, new THREE.CylinderGeometry(0.058, 0.048, 0.34, 10), 0, -0.18, 0);
-        const el = new THREE.Group();
-        el.position.set(0, -0.35, 0);
-        sh.add(el);
-        el.add(new THREE.Mesh(new THREE.SphereGeometry(0.046, 10, 8), holoJointMat));
-        addHoloPart(el, new THREE.CylinderGeometry(0.046, 0.036, 0.30, 10), 0, -0.16, 0);
-        const hand = new THREE.Mesh(new THREE.SphereGeometry(0.048, 10, 8), holoJointMat);
-        hand.position.set(0, -0.33, 0.01);
-        hand.scale.set(0.75, 1.15, 0.45);
-        el.add(hand);
-        return { sh, el };
-      }
-      const hArmL = buildHoloArm(-1);
-      const hArmR = buildHoloArm(1);
+              // Temporarily zero holoHumanGroup transform so rest bind-pose measurements are in pure upright character space!
+              const savedPos = holoHumanGroup.position.clone();
+              const savedRot = holoHumanGroup.rotation.clone();
+              holoHumanGroup.position.set(0, 0, 0);
+              holoHumanGroup.rotation.set(0, 0, 0);
+              p5CharModelWrap.add(root);
+              holoHumanGroup.updateMatrixWorld(true);
 
-      // Left & Right Legs (grounded cleanly on pedestal y = 0)
-      function buildHoloLeg(side) {
-        const hip = new THREE.Group();
-        hip.position.set(side * 0.11, -0.10, 0);
-        hPelvis.add(hip);
-        addHoloPart(hip, new THREE.CylinderGeometry(0.078, 0.060, 0.46, 10), 0, -0.24, 0);
-        const knee = new THREE.Group();
-        knee.position.set(0, -0.46, 0);
-        hip.add(knee);
-        addHoloPart(knee, new THREE.CylinderGeometry(0.056, 0.042, 0.44, 10), 0, -0.23, 0);
-        const foot = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.045, 0.19), holoBodyMat);
-        foot.position.set(0, -0.46, 0.045);
-        knee.add(foot);
-        return { hip, knee };
-      }
-      const hLegL = buildHoloLeg(-1);
-      const hLegR = buildHoloLeg(1);
+              // Normalize height to 1.84u and plant soles cleanly on y = 0
+              const bbox = new THREE.Box3().setFromObject(root);
+              const size = new THREE.Vector3();
+              const center = new THREE.Vector3();
+              bbox.getSize(size);
+              bbox.getCenter(center);
+              const targetH = 1.84;
+              const s = targetH / Math.max(0.25, size.y);
+              root.scale.multiplyScalar(s);
+              holoHumanGroup.updateMatrixWorld(true);
 
-      // Target pose library for the 5 Emotional Stages
+              const bbox2 = new THREE.Box3().setFromObject(root);
+              const center2 = new THREE.Vector3();
+              bbox2.getCenter(center2);
+              root.position.x -= center2.x;
+              root.position.z -= center2.z;
+              root.position.y -= bbox2.min.y;
+              holoHumanGroup.updateMatrixWorld(true);
+
+              // Index humanoid skeleton bones (handles mixamorigHips, mixamorig:Hips, Hips, etc.)
+              const boneMap = {};
+              root.traverse((node) => {
+                if (node.isBone) {
+                  const clean = node.name.replace(/^mixamorig:?/i, '').replace(/^Character1_/i, '');
+                  boneMap[clean] = node;
+                }
+              });
+
+              // Record rest quaternions & limb rest unit vectors in upright character space
+              Object.keys(boneMap).forEach((k) => {
+                const b = boneMap[k];
+                b.userData.restLocalQuat = b.quaternion.clone();
+                b.userData.restCharQuat = b.getWorldQuaternion(new THREE.Quaternion());
+              });
+              const limbPairs = [
+                ['LeftArm', 'LeftForeArm'],
+                ['LeftForeArm', 'LeftHand'],
+                ['RightArm', 'RightForeArm'],
+                ['RightForeArm', 'RightHand'],
+                ['LeftUpLeg', 'LeftLeg'],
+                ['LeftLeg', 'LeftFoot'],
+                ['RightUpLeg', 'RightLeg'],
+                ['RightLeg', 'RightFoot']
+              ];
+              const pA = new THREE.Vector3(), pB = new THREE.Vector3();
+              limbPairs.forEach(([parentK, childK]) => {
+                const bP = boneMap[parentK], bC = boneMap[childK];
+                if (bP && bC) {
+                  bP.getWorldPosition(pA);
+                  bC.getWorldPosition(pB);
+                  const dir = pB.sub(pA);
+                  if (dir.lengthSq() > 1e-6) {
+                    bP.userData.restCharDir = dir.normalize().clone();
+                  }
+                }
+              });
+              if (boneMap.Hips) {
+                p5HumanRig.hipsRestY = boneMap.Hips.position.y;
+              }
+              p5HumanRig.bones = boneMap;
+              p5HumanRig.ready = true;
+
+              // Restore world placement
+              holoHumanGroup.position.copy(savedPos);
+              holoHumanGroup.rotation.copy(savedRot);
+              holoHumanGroup.updateMatrixWorld(true);
+            },
+            undefined,
+            () => tryLoad(uIdx + 1)
+          );
+        };
+        tryLoad(0);
+      })();
+
+      // 5 Realistic Human Body-Language & Stance Presets in Upright Character Space (+X = char left, -X = char right, +Y = up, +Z = forward)
       const HOLO_EMOTION_POSES = [
-        // 0: FEAR & THREAT VIGILANCE (recoil back, hunched shoulders, forearms raised defensively)
-        { spX: -0.18, spY: -0.06, hdX: 0.12, hdY: 0.25, shLX: -1.15, shLZ: -0.28, elLX: -1.35, shRX: -1.25, shRZ: 0.26, elRX: -1.42, hipX: 0.14, kneeX: 0.24, pelY: 0.96 },
-        // 1: ISOLATION & SOCIAL PAIN (head bowed, shoulders slumped forward, arms hugged across chest)
-        { spX: 0.28, spY: 0.0, hdX: 0.44, hdY: -0.10, shLX: -0.82, shLZ: 0.46, elLX: -1.55, shRX: -0.86, shRZ: -0.46, elRX: -1.58, hipX: 0.04, kneeX: 0.08, pelY: 1.00 },
-        // 2: CURIOSITY & DOPAMINE DRIVE (forward lean, head lifted, right arm reaching forward/up)
-        { spX: 0.16, spY: 0.10, hdX: -0.16, hdY: -0.12, shLX: -0.25, shLZ: -0.18, elLX: -0.45, shRX: -1.48, shRZ: 0.16, elRX: -0.35, hipX: -0.06, kneeX: 0.08, pelY: 1.06 },
-        // 3: BELONGING & TRUST (open relaxed shoulders, warm receptive open-palm arms)
-        { spX: -0.04, spY: 0.0, hdX: -0.08, hdY: 0.0, shLX: -0.58, shLZ: -0.58, elLX: -0.62, shRX: -0.58, shRZ: 0.58, elRX: -0.62, hipX: 0.0, kneeX: 0.02, pelY: 1.05 },
-        // 4: SOVEREIGN FLOW & MASTERY (poised upright stance, balanced calm focus hands)
-        { spX: 0.0, spY: 0.05, hdX: -0.03, hdY: -0.05, shLX: -0.95, shLZ: -0.22, elLX: -1.05, shRX: -0.95, shRZ: 0.22, elRX: -1.05, hipX: 0.0, kneeX: 0.0, pelY: 1.06 }
+        // 0: FEAR & THREAT VIGILANCE — guarded defensive stance, weight slightly back, forearms raised protectively
+        {
+          spPitch: -0.06, spYaw: -0.08, spRoll: 0.02, hdPitch: 0.06, hdYaw: 0.18, hipDrop: -0.035,
+          uL: [0.30, -0.78, 0.42], fL: [-0.14, 0.36, 0.88],
+          uR: [-0.30, -0.78, 0.42], fR: [0.14, 0.36, 0.88],
+          thL: [0.06, -0.98, 0.15], shL: [0.05, -0.98, -0.14],
+          thR: [-0.08, -0.98, 0.12], shR: [-0.06, -0.98, -0.14]
+        },
+        // 1: ISOLATION & SOCIAL PAIN — introspective bowed gaze, shoulders drawn in, arms folded across torso
+        {
+          spPitch: 0.16, spYaw: 0.02, spRoll: -0.03, hdPitch: 0.28, hdYaw: -0.08, hipDrop: -0.02,
+          uL: [0.20, -0.88, 0.34], fL: [-0.62, 0.12, 0.68],
+          uR: [-0.20, -0.88, 0.34], fR: [0.62, 0.08, 0.68],
+          thL: [0.04, -0.99, 0.05], shL: [0.04, -0.99, -0.06],
+          thR: [-0.05, -0.99, 0.04], shR: [-0.05, -0.99, -0.06]
+        },
+        // 2: CURIOSITY & DOPAMINE DRIVE — confident engaged lean, chin lifted, right hand raised in expressive point/focus
+        {
+          spPitch: 0.07, spYaw: 0.10, spRoll: 0.02, hdPitch: -0.10, hdYaw: -0.10, hipDrop: 0.0,
+          uL: [0.22, -0.96, -0.04], fL: [0.14, -0.88, 0.44],
+          uR: [-0.26, -0.62, 0.72], fR: [-0.08, 0.22, 0.96],
+          thL: [0.05, -0.99, -0.04], shL: [0.05, -0.99, -0.08],
+          thR: [-0.08, -0.98, 0.12], shR: [-0.07, -0.99, -0.05]
+        },
+        // 3: BELONGING & TRUST — natural relaxed Vice-City street contrapposto stance, open receptive arms
+        {
+          spPitch: -0.02, spYaw: -0.04, spRoll: 0.03, hdPitch: -0.04, hdYaw: 0.04, hipDrop: 0.0,
+          uL: [0.30, -0.92, 0.16], fL: [0.24, -0.76, 0.58],
+          uR: [-0.30, -0.92, 0.16], fR: [-0.24, -0.76, 0.58],
+          thL: [0.07, -0.99, 0.04], shL: [0.07, -0.99, -0.04],
+          thR: [-0.04, -0.99, 0.02], shR: [-0.04, -0.99, -0.03]
+        },
+        // 4: SOVEREIGN FLOW & MASTERY — composed grounded posture, relaxed natural arms at sides, steady gaze
+        {
+          spPitch: 0.0, spYaw: 0.05, spRoll: -0.02, hdPitch: -0.03, hdYaw: -0.04, hipDrop: 0.0,
+          uL: [0.21, -0.97, 0.03], fL: [0.12, -0.92, 0.36],
+          uR: [-0.21, -0.97, 0.03], fR: [-0.12, -0.92, 0.36],
+          thL: [0.06, -0.99, 0.03], shL: [0.06, -0.99, -0.03],
+          thR: [-0.06, -0.99, 0.03], shR: [-0.06, -0.99, -0.03]
+        }
       ];
 
-      // Subtle holographic floating emotion ring + label below figure
+      // Subtle dark-glass studio caption plate below character
       let holoHumanStageLbl = null;
       (function() {
         const cv = document.createElement('canvas');
-        cv.width = 256; cv.height = 48;
+        cv.width = 320; cv.height = 52;
         const ctx = cv.getContext('2d');
-        ctx.fillStyle = 'rgba(4,9,20,0.72)'; ctx.fillRect(4,4,248,40);
-        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.strokeRect(5,5,246,38);
-        ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 14px monospace';
+        ctx.fillStyle = 'rgba(4,9,20,0.82)'; ctx.fillRect(4, 4, 312, 44);
+        ctx.strokeStyle = 'rgba(56,189,248,0.55)'; ctx.lineWidth = 2; ctx.strokeRect(5, 5, 310, 42);
+        ctx.fillStyle = '#f1f5f9'; ctx.font = 'bold 13px "JetBrains Mono", monospace';
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText('LIVE BEHAVIORAL MODEL', 128, 24);
-        const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, opacity: 0.85, depthWrite: false }));
-        sp.position.set(0, -0.22, 0.25);
-        sp.scale.set(1.55, 0.29, 1);
+        ctx.fillText('HUMAN SUBJECT // LIVE POSTURE', 160, 26);
+        const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, opacity: 0.88, depthWrite: false }));
+        sp.position.set(0, -0.20, 0.25);
+        sp.scale.set(1.62, 0.27, 1);
         holoHumanGroup.add(sp);
         holoHumanStageLbl = sp;
       })();
@@ -6512,566 +6568,6 @@ export function startAppCore() {
       const laOcGroup = new THREE.Group();
       w5.add(laOcGroup);
 
-      // =====================================================================
-      // V39.0 PLANE 07: 1:1 SOUTHERN CALIFORNIA REVERSE GOOGLE MAPS PULL-OUT
-      // + AUGMENTED/SIMULATED REALITY (AR/SR) LAYER + 360° DRONE FREE-LOOK
-      // =====================================================================
-      const socalArLayerGroup = new THREE.Group();
-      w5.add(socalArLayerGroup);
-      let p7ArEnabled = true;
-      let p7LookYaw = 0, p7LookPitch = 0, p7TargetYaw = 0, p7TargetPitch = 0;
-      let p7Dragging = false, p7LastX = 0, p7LastY = 0;
-      let p7CesiumActive = false, p7CesiumViewer = null, p7CesiumTileset = null;
-      const p7ArPulseRings = [];
-
-      // High-Resolution 1:1 GPS-Projected SoCal Satellite Basemap (Malibu -> Santa Monica -> LAX -> DTLA -> Long Beach -> Costa Mesa/Newport -> Catalina)
-      (function buildSoCalSatelliteAndArWorld() {
-        const scCv = document.createElement('canvas');
-        scCv.width = 1024; scCv.height = 1024;
-        const scCtx = scCv.getContext('2d');
-        // Deep Pacific Ocean base
-        const ocGrad = scCtx.createLinearGradient(0, 1024, 1024, 0);
-        ocGrad.addColorStop(0, '#020b18');
-        ocGrad.addColorStop(0.55, '#041428');
-        ocGrad.addColorStop(1, '#071d36');
-        scCtx.fillStyle = ocGrad;
-        scCtx.fillRect(0, 0, 1024, 1024);
-
-        // True Southern California Coastline Polygon (NW Malibu/Santa Monica -> Palos Verdes -> Long Beach -> Huntington -> Newport -> Laguna)
-        scCtx.fillStyle = '#0d1422';
-        scCtx.beginPath();
-        scCtx.moveTo(1024, 0);
-        scCtx.lineTo(140, 0);
-        scCtx.lineTo(165, 190);  // Malibu
-        scCtx.lineTo(240, 290);  // Santa Monica Bay
-        scCtx.lineTo(275, 410);  // LAX / Dockweiler
-        scCtx.lineTo(255, 520);  // Palos Verdes Peninsula jut
-        scCtx.lineTo(355, 565);  // San Pedro / Port of Long Beach
-        scCtx.lineTo(445, 650);  // Seal Beach / Huntington Beach
-        scCtx.lineTo(545, 760);  // Costa Mesa / Newport Beach / Balboa
-        scCtx.lineTo(655, 890);  // Laguna Beach
-        scCtx.lineTo(760, 1024); // Dana Point
-        scCtx.lineTo(1024, 1024);
-        scCtx.closePath();
-        scCtx.fill();
-
-        // Catalina Island offshore in the Pacific (SW)
-        scCtx.fillStyle = '#111c2d';
-        scCtx.beginPath();
-        scCtx.ellipse(155, 735, 58, 18, 0.42, 0, Math.PI * 2);
-        scCtx.fill();
-        scCtx.strokeStyle = 'rgba(94, 252, 232, 0.35)';
-        scCtx.lineWidth = 2;
-        scCtx.stroke();
-
-        // Glowing shoreline surf contour
-        scCtx.strokeStyle = 'rgba(125, 211, 252, 0.45)';
-        scCtx.lineWidth = 3;
-        scCtx.beginPath();
-        scCtx.moveTo(140, 0);
-        scCtx.lineTo(165, 190); scCtx.lineTo(240, 290); scCtx.lineTo(275, 410);
-        scCtx.lineTo(255, 520); scCtx.lineTo(355, 565); scCtx.lineTo(445, 650);
-        scCtx.lineTo(545, 760); scCtx.lineTo(655, 890); scCtx.lineTo(760, 1024);
-        scCtx.stroke();
-
-        // Illuminated LA & OC Urban Arterial Grid (warm amber/sodium street lights)
-        scCtx.strokeStyle = 'rgba(248, 196, 113, 0.14)';
-        scCtx.lineWidth = 1;
-        for (let g = 220; g < 980; g += 18) {
-          scCtx.beginPath(); scCtx.moveTo(g, 80); scCtx.lineTo(g, 960); scCtx.stroke();
-          scCtx.beginPath(); scCtx.moveTo(220, g); scCtx.lineTo(980, g); scCtx.stroke();
-        }
-        // Dense city-light clusters (DTLA, Hollywood, Anaheim, Costa Mesa/Irvine)
-        const clusters = [
-          [430, 315, 95, 'rgba(255, 210, 130, 0.38)'], // DTLA
-          [340, 245, 70, 'rgba(255, 195, 120, 0.28)'], // Hollywood
-          [565, 585, 85, 'rgba(248, 196, 113, 0.30)'], // Anaheim
-          [580, 725, 80, 'rgba(94, 252, 232, 0.34)'],  // Costa Mesa / XP League OC HQ
-          [285, 405, 52, 'rgba(125, 211, 252, 0.32)']  // LAX
-        ];
-        clusters.forEach(([cx, cy, r, col]) => {
-          const rg = scCtx.createRadialGradient(cx, cy, 4, cx, cy, r);
-          rg.addColorStop(0, col); rg.addColorStop(1, 'rgba(0,0,0,0)');
-          scCtx.fillStyle = rg;
-          scCtx.beginPath(); scCtx.arc(cx, cy, r, 0, Math.PI * 2); scCtx.fill();
-        });
-
-        // Glowing SoCal Freeway Arteries on Satellite Map (I-5, I-405, I-10, I-110, SR-55, PCH)
-        const fwyLines = [
-          [[430, 315], [520, 460], [585, 610], [670, 780], [790, 960]], // I-5 Santa Ana Fwy
-          [[260, 200], [315, 400], [425, 560], [565, 720], [685, 825]], // I-405 San Diego Fwy
-          [[240, 295], [430, 315], [680, 315], [920, 325]],             // I-10 Santa Monica Fwy
-          [[430, 315], [390, 445], [360, 555]],                         // I-110 Harbor Fwy
-          [[555, 755], [595, 650], [645, 540]],                         // SR-55 Costa Mesa Fwy
-          [[240, 290], [355, 565], [445, 650], [545, 760], [655, 890]]  // PCH / SR-1
-        ];
-        scCtx.strokeStyle = 'rgba(94, 252, 232, 0.65)';
-        scCtx.lineWidth = 3.2;
-        fwyLines.forEach(pts => {
-          scCtx.beginPath();
-          pts.forEach(([x, y], idx) => idx === 0 ? scCtx.moveTo(x, y) : scCtx.lineTo(x, y));
-          scCtx.stroke();
-        });
-
-        const scTex = new THREE.CanvasTexture(scCv);
-        scTex.colorSpace = THREE.SRGBColorSpace;
-        const socalBasemap = new THREE.Mesh(
-          new THREE.PlaneGeometry(240, 240),
-          new THREE.MeshBasicMaterial({ map: scTex, transparent: true, opacity: 0.92 })
-        );
-        socalBasemap.rotation.x = -Math.PI / 2;
-        socalBasemap.position.set(-8, -0.28, -32);
-        laOcGroup.add(socalBasemap);
-
-        // 3D AR/SR Volumetric Freeway Veins & GPS Landmarks layered over SoCal
-        // Helper maps canvas (u,v in 0..1024) -> world (x, z)
-        const mapUV = (u, v) => [((u / 1024) - 0.5) * 240 - 8, ((v / 1024) - 0.5) * 240 - 32];
-
-        fwyLines.forEach((pts, fIdx) => {
-          const curvePts = pts.map(([u, v]) => {
-            const [wx, wz] = mapUV(u, v);
-            return new THREE.Vector3(wx, 0.35 + (fIdx % 2) * 0.12, wz);
-          });
-          const fCurve = new THREE.CatmullRomCurve3(curvePts);
-          const tube = new THREE.Mesh(
-            new THREE.TubeGeometry(fCurve, 48, 0.22, 6, false),
-            new THREE.MeshBasicMaterial({
-              color: fIdx === 0 || fIdx === 1 ? 0x5efce8 : 0xf8c471,
-              transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false
-            })
-          );
-          socalArLayerGroup.add(tube);
-        });
-
-        // Key 1:1 GPS-Positioned SoCal Landmarks + Volumetric AR Sky Pillars & Radar Rings
-        const socalLandmarks = [
-          { u: 580, v: 725, h: 14, col: 0x5efce8, kind: 'hq' },         // Costa Mesa / XP League OC / BYTE HQ
-          { u: 565, v: 585, h: 11, col: 0xf8c471, kind: 'stadium' },    // Anaheim Angel Stadium ("Big A")
-          { u: 285, v: 405, h: 10, col: 0x38bdf8, kind: 'lax' },        // LAX Theme Building & Runways
-          { u: 430, v: 315, h: 19, col: 0xf8c471, kind: 'dtla' },       // DTLA (U.S. Bank Tower + Wilshire Grand + Crypto.com)
-          { u: 240, v: 290, h: 9,  col: 0xa78bfa, kind: 'pier' },       // Santa Monica Pier
-          { u: 340, v: 235, h: 12, col: 0x5efce8, kind: 'hollywood' },  // Hollywood Sign & Griffith Observatory
-          { u: 155, v: 735, h: 8,  col: 0x38bdf8, kind: 'catalina' }    // Catalina Island
-        ];
-        socalLandmarks.forEach((lm, idx) => {
-          const [wx, wz] = mapUV(lm.u, lm.v);
-          // Volumetric AR light pillar
-          const pillar = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.16, 0.42, lm.h, 12, 1, true),
-            new THREE.MeshBasicMaterial({
-              color: lm.col, transparent: true, opacity: 0.42,
-              blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false
-            })
-          );
-          pillar.position.set(wx, lm.h * 0.5, wz);
-          socalArLayerGroup.add(pillar);
-
-          // Expanding AR telemetry ring at base
-          const ring = new THREE.Mesh(
-            new THREE.RingGeometry(1.6, 2.15, 32),
-            new THREE.MeshBasicMaterial({
-              color: lm.col, transparent: true, opacity: 0.72,
-              blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false
-            })
-          );
-          ring.rotation.x = -Math.PI / 2;
-          ring.position.set(wx, 0.55, wz);
-          ring.userData.phase = idx * 0.9;
-          socalArLayerGroup.add(ring);
-          p7ArPulseRings.push(ring);
-
-          // Recognizable 3D Landmark Silhouette at GPS position
-          if (lm.kind === 'dtla') {
-            // U.S. Bank Tower + Wilshire Grand Spire + Crypto.com Arena
-            const usb = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.4, 9.2, 8), new THREE.MeshStandardMaterial({ color: 0x1e293b, emissive: 0xf8c471, emissiveIntensity: 0.35, metalness: 0.8, roughness: 0.2 }));
-            usb.position.set(wx, 4.6, wz); laOcGroup.add(usb);
-            const wg = new THREE.Mesh(new THREE.BoxGeometry(1.5, 10.6, 1.1), new THREE.MeshStandardMaterial({ color: 0x0f172a, emissive: 0x38bdf8, emissiveIntensity: 0.45, metalness: 0.85, roughness: 0.15 }));
-            wg.position.set(wx - 2.6, 5.3, wz + 1.4); laOcGroup.add(wg);
-            const crypto = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.6, 1.8, 16), new THREE.MeshStandardMaterial({ color: 0x1e1b4b, emissive: 0xa78bfa, emissiveIntensity: 0.5 }));
-            crypto.position.set(wx - 3.4, 0.9, wz + 4.8); laOcGroup.add(crypto);
-          } else if (lm.kind === 'stadium') {
-            const bowl = new THREE.Mesh(new THREE.TorusGeometry(2.1, 0.65, 10, 24), new THREE.MeshStandardMaterial({ color: 0x334155, emissive: 0xf59e0b, emissiveIntensity: 0.5 }));
-            bowl.rotation.x = Math.PI / 2; bowl.position.set(wx, 0.8, wz); laOcGroup.add(bowl);
-          } else if (lm.kind === 'lax') {
-            const arch = new THREE.Mesh(new THREE.TorusGeometry(1.8, 0.18, 8, 24, Math.PI), new THREE.MeshStandardMaterial({ color: 0xf8fafc, emissive: 0x38bdf8, emissiveIntensity: 0.65 }));
-            arch.position.set(wx, 0.2, wz); laOcGroup.add(arch);
-          } else if (lm.kind === 'hollywood') {
-            const dome = new THREE.Mesh(new THREE.SphereGeometry(1.5, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.5), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, emissive: 0x5efce8, emissiveIntensity: 0.4 }));
-            dome.position.set(wx + 3.2, 2.2, wz - 1.5); laOcGroup.add(dome);
-          }
-        });
-
-        // Floating AR Tactical Horizon Ring above the SoCal basin
-        const arHorizonRing = new THREE.Mesh(
-          new THREE.RingGeometry(46, 46.6, 72),
-          new THREE.MeshBasicMaterial({ color: 0x5efce8, transparent: true, opacity: 0.24, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
-        );
-        arHorizonRing.rotation.x = -Math.PI / 2;
-        arHorizonRing.position.set(-4, 14.0, -24);
-        socalArLayerGroup.add(arHorizonRing);
-      })();
-
-      // =====================================================================
-      // V39.0 SOARIN' OVER THE WORLD — 6 GLOBAL AR DRONE DESTINATIONS
-      // (0: SoCal LA/OC, 1: Osaka, 2: Sicily, 3: Seoul, 4: New York, 5: France)
-      // =====================================================================
-      const P7_DESTINATIONS = [
-        { key: 'socal',    name: 'SOUTHERN CALIFORNIA · LA & OC',   lat: 33.8200, lng: -118.0800, altStart: 18,  altEnd: 88000, col: 0x5efce8, scaleTag: 'SOARIN 01/06 // SOCAL · COSTA MESA -> DTLA -> CATALINA' },
-        { key: 'osaka',    name: 'OSAKA, JAPAN · CASTLE & BAY',     lat: 34.6873, lng: 135.5262,  altStart: 42,  altEnd: 46000, col: 0xf8c471, scaleTag: 'SOARIN 02/06 // OSAKA · OSAKA CASTLE -> UMEDA SKY -> BAY' },
-        { key: 'sicily',   name: 'SICILY, ITALY · MT. ETNA & COAST',lat: 37.7510, lng: 14.9934,   altStart: 65,  altEnd: 58000, col: 0xfb7185, scaleTag: 'SOARIN 03/06 // SICILY · MT. ETNA -> TAORMINA -> IONIAN SEA' },
-        { key: 'seoul',    name: 'SEOUL, KOREA · HAN RIVER & LOTTE',lat: 37.5125, lng: 127.1025,  altStart: 50,  altEnd: 52000, col: 0x38bdf8, scaleTag: 'SOARIN 04/06 // SEOUL · LOTTE TOWER -> HAN RIVER -> NAMSAN' },
-        { key: 'newyork',  name: 'NEW YORK, USA · MANHATTAN HARBOR',lat: 40.7128, lng: -74.0060,  altStart: 45,  altEnd: 62000, col: 0xa78bfa, scaleTag: 'SOARIN 05/06 // NEW YORK · ONE WTC -> MIDTOWN -> BROOKLYN' },
-        { key: 'france',   name: 'FRANCE · PARIS SEINE & EIFFEL',   lat: 48.8584, lng: 2.2945,    altStart: 38,  altEnd: 48000, col: 0xfbbf24, scaleTag: 'SOARIN 06/06 // FRANCE · EIFFEL TOWER -> SEINE -> ÉTOILE' }
-      ];
-      let p7ManualDest = -1; // -1 = Soarin' Auto World Tour cycling across all 6 legs!
-      const p7GlobalGroups = []; // index 1..5 for Osaka, Sicily, Seoul, New York, France (index 0 = SoCal laOcGroup+socalArLayerGroup)
-
-      function makeGlobalArRing(x, y, z, col, phase) {
-        const ring = new THREE.Mesh(
-          new THREE.RingGeometry(1.8, 2.45, 32),
-          new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false })
-        );
-        ring.rotation.x = -Math.PI / 2;
-        ring.position.set(x, y, z);
-        ring.userData.phase = phase;
-        p7ArPulseRings.push(ring);
-        return ring;
-      }
-
-      function makeGlobalArPillar(x, h, z, col) {
-        const p = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.18, 0.45, h, 12, 1, true),
-          new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false })
-        );
-        p.position.set(x, h * 0.5, z);
-        return p;
-      }
-
-      function buildDestinationBasemap(drawFn) {
-        const cv = document.createElement('canvas');
-        cv.width = 1024; cv.height = 1024;
-        const ctx = cv.getContext('2d');
-        drawFn(ctx);
-        const tex = new THREE.CanvasTexture(cv);
-        tex.colorSpace = THREE.SRGBColorSpace;
-        const plane = new THREE.Mesh(
-          new THREE.PlaneGeometry(240, 240),
-          new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.94 })
-        );
-        plane.rotation.x = -Math.PI / 2;
-        plane.position.set(-8, -0.25, -32);
-        return plane;
-      }
-
-      // Build Destinations 1..5 (Osaka, Sicily, Seoul, New York, France)
-      (function buildSoarinGlobalWorlds() {
-        const arGroups = [];
-        // --- 1. OSAKA, JAPAN (Osaka Bay, Dotonbori Canal, Osaka Castle, Umeda Sky Building) ---
-        const osakaW = new THREE.Group(); osakaW.visible = false; w5.add(osakaW);
-        const osakaAr = new THREE.Group(); osakaW.add(osakaAr); arGroups.push(osakaAr);
-        osakaW.add(buildDestinationBasemap((ctx) => {
-          ctx.fillStyle = '#041224'; ctx.fillRect(0, 0, 1024, 1024); // Osaka Bay (West)
-          ctx.fillStyle = '#101624'; ctx.fillRect(280, 0, 744, 1024); // Osaka Plain
-          // Yodo River & Dotonbori Canals
-          ctx.strokeStyle = '#0a2b4a'; ctx.lineWidth = 34;
-          ctx.beginPath(); ctx.moveTo(270, 320); ctx.quadraticCurveTo(540, 290, 960, 140); ctx.stroke();
-          ctx.strokeStyle = 'rgba(248, 196, 113, 0.55)'; ctx.lineWidth = 6;
-          ctx.beginPath(); ctx.moveTo(310, 560); ctx.lineTo(740, 560); ctx.stroke(); // Dotonbori neon canal
-          // Urban grid + Hanshin Expressway loop
-          ctx.strokeStyle = 'rgba(255, 190, 110, 0.16)'; ctx.lineWidth = 1.2;
-          for (let g = 300; g < 980; g += 22) {
-            ctx.beginPath(); ctx.moveTo(g, 40); ctx.lineTo(g, 980); ctx.stroke();
-            ctx.beginPath(); ctx.moveTo(290, g); ctx.lineTo(980, g); ctx.stroke();
-          }
-          ctx.strokeStyle = 'rgba(94, 252, 232, 0.72)'; ctx.lineWidth = 3.5;
-          ctx.strokeRect(430, 370, 210, 260); // Osaka Loop Line
-        }));
-        // Osaka Castle tiered golden keep
-        const castleM = new THREE.MeshStandardMaterial({ color: 0xf8fafc, emissive: 0xf8c471, emissiveIntensity: 0.45, roughness: 0.35 });
-        const roofM = new THREE.MeshStandardMaterial({ color: 0x0f766e, emissive: 0x5efce8, emissiveIntensity: 0.35, metalness: 0.6 });
-        for (let t = 0; t < 4; t++) {
-          const w = 5.4 - t * 1.1;
-          const b = new THREE.Mesh(new THREE.BoxGeometry(w, 1.8, w), castleM);
-          b.position.set(10, 0.9 + t * 1.9, -28); osakaW.add(b);
-          const rf = new THREE.Mesh(new THREE.ConeGeometry(w * 0.85, 0.9, 4), roofM);
-          rf.rotation.y = Math.PI / 4; rf.position.set(10, 2.0 + t * 1.9, -28); osakaW.add(rf);
-        }
-        // Umeda Sky Building (Twin Towers + Floating Garden Bridge)
-        const umedaM = new THREE.MeshStandardMaterial({ color: 0x1e293b, emissive: 0x38bdf8, emissiveIntensity: 0.5, metalness: 0.85, roughness: 0.18 });
-        [-2.8, 2.8].forEach(ox => {
-          const tw = new THREE.Mesh(new THREE.BoxGeometry(2.2, 12.5, 2.2), umedaM);
-          tw.position.set(-14 + ox, 6.25, -42); osakaW.add(tw);
-        });
-        const skyBridge = new THREE.Mesh(new THREE.BoxGeometry(8.6, 1.4, 3.2), umedaM);
-        skyBridge.position.set(-14, 12.2, -42); osakaW.add(skyBridge);
-        osakaAr.add(makeGlobalArPillar(10, 18, -28, 0xf8c471), makeGlobalArRing(10, 0.5, -28, 0xf8c471, 0.2));
-        osakaAr.add(makeGlobalArPillar(-14, 20, -42, 0x5efce8), makeGlobalArRing(-14, 0.5, -42, 0x5efce8, 1.1));
-        p7GlobalGroups[1] = { root: osakaW, ar: osakaAr };
-
-        // --- 2. SICILY, ITALY (Mount Etna Caldera + Taormina Ionian Coastline) ---
-        const sicilyW = new THREE.Group(); sicilyW.visible = false; w5.add(sicilyW);
-        const sicilyAr = new THREE.Group(); sicilyW.add(sicilyAr); arGroups.push(sicilyAr);
-        sicilyW.add(buildDestinationBasemap((ctx) => {
-          const g = ctx.createLinearGradient(0, 0, 1024, 1024);
-          g.addColorStop(0, '#041a30'); g.addColorStop(1, '#082c48');
-          ctx.fillStyle = g; ctx.fillRect(0, 0, 1024, 1024); // Ionian & Tyrrhenian Sea
-          ctx.fillStyle = '#1c1816';
-          ctx.beginPath();
-          ctx.moveTo(80, 180); ctx.lineTo(740, 130); ctx.lineTo(660, 560); ctx.lineTo(540, 900); ctx.lineTo(120, 620);
-          ctx.closePath(); ctx.fill();
-          ctx.strokeStyle = 'rgba(94, 252, 232, 0.55)'; ctx.lineWidth = 3.5; ctx.stroke();
-          // Etna magma glow on map
-          const rg = ctx.createRadialGradient(480, 380, 10, 480, 380, 110);
-          rg.addColorStop(0, 'rgba(255, 90, 40, 0.72)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(480, 380, 110, 0, Math.PI * 2); ctx.fill();
-        }));
-        // Sculpted Mount Etna volcanic cone + glowing caldera ring
-        const etna = new THREE.Mesh(
-          new THREE.ConeGeometry(22, 16, 24, 1, true),
-          new THREE.MeshStandardMaterial({ color: 0x262120, roughness: 0.92, flatShading: true })
-        );
-        etna.position.set(-10, 8, -36); sicilyW.add(etna);
-        const calderaGlow = new THREE.Mesh(
-          new THREE.TorusGeometry(3.2, 0.55, 10, 28),
-          new THREE.MeshBasicMaterial({ color: 0xff5722 })
-        );
-        calderaGlow.rotation.x = Math.PI / 2; calderaGlow.position.set(-10, 15.8, -36); sicilyW.add(calderaGlow);
-        // Taormina coastal Greek theater arc
-        const taormina = new THREE.Mesh(
-          new THREE.TorusGeometry(3.6, 0.85, 8, 20, Math.PI),
-          new THREE.MeshStandardMaterial({ color: 0xd6b588, emissive: 0xf8c471, emissiveIntensity: 0.35 })
-        );
-        taormina.rotation.x = Math.PI / 2; taormina.position.set(16, 1.2, -20); sicilyW.add(taormina);
-        sicilyAr.add(makeGlobalArPillar(-10, 24, -36, 0xfb7185), makeGlobalArRing(-10, 0.6, -36, 0xfb7185, 0.4));
-        sicilyAr.add(makeGlobalArPillar(16, 14, -20, 0x5efce8), makeGlobalArRing(16, 0.6, -20, 0x5efce8, 1.3));
-        p7GlobalGroups[2] = { root: sicilyW, ar: sicilyAr };
-
-        // --- 3. SEOUL, SOUTH KOREA (Han River, Lotte World Tower, Namsan Seoul Tower) ---
-        const seoulW = new THREE.Group(); seoulW.visible = false; w5.add(seoulW);
-        const seoulAr = new THREE.Group(); seoulW.add(seoulAr); arGroups.push(seoulAr);
-        seoulW.add(buildDestinationBasemap((ctx) => {
-          ctx.fillStyle = '#0d1322'; ctx.fillRect(0, 0, 1024, 1024);
-          // Han River sweeping East-West across Seoul
-          ctx.strokeStyle = '#082542'; ctx.lineWidth = 62;
-          ctx.beginPath(); ctx.moveTo(0, 440); ctx.bezierCurveTo(320, 560, 680, 400, 1024, 520); ctx.stroke();
-          // Illuminated Han River Bridges
-          ctx.strokeStyle = 'rgba(56, 189, 248, 0.78)'; ctx.lineWidth = 4;
-          for (let bx = 180; bx <= 860; bx += 95) {
-            ctx.beginPath(); ctx.moveTo(bx, 390); ctx.lineTo(bx + 12, 570); ctx.stroke();
-          }
-          // Gangnam & Jung-gu city lights
-          ctx.strokeStyle = 'rgba(147, 197, 253, 0.16)'; ctx.lineWidth = 1.2;
-          for (let g = 80; g < 960; g += 20) {
-            ctx.beginPath(); ctx.moveTo(g, 80); ctx.lineTo(g, 940); ctx.stroke();
-            ctx.beginPath(); ctx.moveTo(80, g); ctx.lineTo(940, g); ctx.stroke();
-          }
-        }));
-        // Lotte World Tower (iconic sleek tapered 555m glass spire)
-        const lotte = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.45, 2.4, 21.0, 8),
-          new THREE.MeshStandardMaterial({ color: 0x1e293b, emissive: 0x38bdf8, emissiveIntensity: 0.55, metalness: 0.9, roughness: 0.12 })
-        );
-        lotte.position.set(16, 10.5, -26); seoulW.add(lotte);
-        // Namsan Seoul Tower on Mt. Namsan
-        const namsanHill = new THREE.Mesh(new THREE.ConeGeometry(9.5, 5.2, 12), new THREE.MeshStandardMaterial({ color: 0x172520, roughness: 0.9 }));
-        namsanHill.position.set(-12, 2.6, -42); seoulW.add(namsanHill);
-        const nTower = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.36, 9.5, 10), new THREE.MeshStandardMaterial({ color: 0xf8fafc, emissive: 0x5efce8, emissiveIntensity: 0.6 }));
-        nTower.position.set(-12, 9.5, -42); seoulW.add(nTower);
-        const nPod = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.1, 1.4, 14), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x5efce8, emissiveIntensity: 0.85 }));
-        nPod.position.set(-12, 11.8, -42); seoulW.add(nPod);
-        seoulAr.add(makeGlobalArPillar(16, 25, -26, 0x38bdf8), makeGlobalArRing(16, 0.5, -26, 0x38bdf8, 0.6));
-        seoulAr.add(makeGlobalArPillar(-12, 19, -42, 0x5efce8), makeGlobalArRing(-12, 0.5, -42, 0x5efce8, 1.5));
-        p7GlobalGroups[3] = { root: seoulW, ar: seoulAr };
-
-        // --- 4. NEW YORK, USA (Manhattan Island, One WTC, Empire State, Brooklyn Bridge) ---
-        const nyW = new THREE.Group(); nyW.visible = false; w5.add(nyW);
-        const nyAr = new THREE.Group(); nyW.add(nyAr); arGroups.push(nyAr);
-        nyW.add(buildDestinationBasemap((ctx) => {
-          ctx.fillStyle = '#041222'; ctx.fillRect(0, 0, 1024, 1024); // Hudson & East Rivers + NY Harbor
-          // Manhattan Island peninsula
-          ctx.fillStyle = '#111827';
-          ctx.beginPath();
-          ctx.moveTo(390, 0); ctx.lineTo(590, 0); ctx.lineTo(540, 740); ctx.lineTo(445, 790); ctx.lineTo(360, 680);
-          ctx.closePath(); ctx.fill();
-          // Brooklyn / Queens (East) & NJ (West)
-          ctx.fillStyle = '#0d1420'; ctx.fillRect(670, 220, 354, 804); ctx.fillRect(0, 0, 270, 1024);
-          // Midtown & FiDi glowing grid
-          ctx.strokeStyle = 'rgba(248, 196, 113, 0.25)'; ctx.lineWidth = 1.4;
-          for (let y = 60; y < 740; y += 16) { ctx.beginPath(); ctx.moveTo(380, y); ctx.lineTo(560, y); ctx.stroke(); }
-          ctx.strokeStyle = 'rgba(167, 139, 250, 0.78)'; ctx.lineWidth = 4;
-          ctx.beginPath(); ctx.moveTo(525, 680); ctx.lineTo(690, 710); ctx.stroke(); // Brooklyn Bridge
-        }));
-        // One World Trade Center + Empire State Building + Midtown Cluster
-        const nyMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, emissive: 0xa78bfa, emissiveIntensity: 0.45, metalness: 0.85, roughness: 0.16 });
-        const owtc = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.9, 18.5, 4), nyMat);
-        owtc.position.set(-10, 9.25, -12); nyW.add(owtc);
-        const owtcSpire = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.14, 5.5, 6), new THREE.MeshBasicMaterial({ color: 0x5efce8 }));
-        owtcSpire.position.set(-10, 21.0, -12); nyW.add(owtcSpire);
-        const esb = new THREE.Mesh(new THREE.BoxGeometry(2.4, 15.5, 2.4), new THREE.MeshStandardMaterial({ color: 0x334155, emissive: 0xf8c471, emissiveIntensity: 0.5 }));
-        esb.position.set(-4, 7.75, -42); nyW.add(esb);
-        const esbSpire = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.2, 4.5, 6), new THREE.MeshBasicMaterial({ color: 0xf8c471 }));
-        esbSpire.position.set(-4, 17.5, -42); nyW.add(esbSpire);
-        nyAr.add(makeGlobalArPillar(-10, 25, -12, 0x5efce8), makeGlobalArRing(-10, 0.5, -12, 0x5efce8, 0.8));
-        nyAr.add(makeGlobalArPillar(-4, 22, -42, 0xa78bfa), makeGlobalArRing(-4, 0.5, -42, 0xa78bfa, 1.7));
-        p7GlobalGroups[4] = { root: nyW, ar: nyAr };
-
-        // --- 5. FRANCE (Paris Seine, Eiffel Tower, Arc de Triomphe Étoile) ---
-        const frW = new THREE.Group(); frW.visible = false; w5.add(frW);
-        const frAr = new THREE.Group(); frW.add(frAr); arGroups.push(frAr);
-        frW.add(buildDestinationBasemap((ctx) => {
-          ctx.fillStyle = '#111522'; ctx.fillRect(0, 0, 1024, 1024);
-          // Seine River graceful curve
-          ctx.strokeStyle = '#0a2642'; ctx.lineWidth = 44;
-          ctx.beginPath(); ctx.moveTo(0, 680); ctx.bezierCurveTo(280, 420, 620, 420, 1024, 620); ctx.stroke();
-          // Place Charles de Gaulle (Étoile) 12 radiating avenues
-          ctx.strokeStyle = 'rgba(251, 191, 36, 0.42)'; ctx.lineWidth = 2.4;
-          for (let a = 0; a < 12; a++) {
-            const ang = (a / 12) * Math.PI * 2;
-            ctx.beginPath(); ctx.moveTo(390, 350); ctx.lineTo(390 + Math.cos(ang) * 260, 350 + Math.sin(ang) * 260); ctx.stroke();
-          }
-          // Glowing Périphérique ring
-          ctx.strokeStyle = 'rgba(94, 252, 232, 0.55)'; ctx.lineWidth = 3.5;
-          ctx.beginPath(); ctx.ellipse(512, 512, 360, 290, 0, 0, Math.PI * 2); ctx.stroke();
-        }));
-        // Eiffel Tower sculpted lattice spire + golden beacon
-        const eiffelMat = new THREE.MeshStandardMaterial({ color: 0xd4a373, emissive: 0xfbbf24, emissiveIntensity: 0.65, wireframe: true });
-        const eBase = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 4.4, 8.0, 4, 4, true), eiffelMat);
-        eBase.position.set(-8, 4.0, -28); frW.add(eBase);
-        const eMid = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 1.6, 7.5, 4, 4, true), eiffelMat);
-        eMid.position.set(-8, 11.75, -28); frW.add(eMid);
-        const eTop = new THREE.Mesh(new THREE.ConeGeometry(0.6, 5.5, 4), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
-        eTop.position.set(-8, 18.2, -28); frW.add(eTop);
-        // Arc de Triomphe
-        const arc = new THREE.Mesh(new THREE.BoxGeometry(3.4, 3.6, 1.8), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, emissive: 0xf8c471, emissiveIntensity: 0.35 }));
-        arc.position.set(-22, 1.8, -46); frW.add(arc);
-        frAr.add(makeGlobalArPillar(-8, 24, -28, 0xfbbf24), makeGlobalArRing(-8, 0.5, -28, 0xfbbf24, 0.3));
-        frAr.add(makeGlobalArPillar(-22, 14, -46, 0x5efce8), makeGlobalArRing(-22, 0.5, -46, 0x5efce8, 1.4));
-        p7GlobalGroups[5] = { root: frW, ar: frAr };
-
-        window.__p7GlobalArGroups = arGroups;
-      })();
-
-      // Wire 6 Soarin' World Destination Switcher Buttons
-      document.querySelectorAll('[data-p7-dest]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('[data-p7-dest]').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          const v = btn.getAttribute('data-p7-dest');
-          p7ManualDest = (v === 'auto') ? -1 : Number(v);
-        });
-      });
-
-      // Interactive 360° Free Look-Around Listeners (active on Plane 07 while the drone flies!)
-      window.addEventListener('pointerdown', (ev) => {
-        if (activePlaneIdx !== 6 || anyModalBlockingRef()) return;
-        if (ev.target && ev.target.closest && ev.target.closest('button, a, input, .hud-shell header, .hud-shell footer, .p7-drone-hud, .story-stage, .about-backdrop')) return;
-        p7Dragging = true;
-        p7LastX = ev.clientX;
-        p7LastY = ev.clientY;
-      });
-      window.addEventListener('pointermove', (ev) => {
-        if (!p7Dragging || activePlaneIdx !== 6) return;
-        const dx = ev.clientX - p7LastX;
-        const dy = ev.clientY - p7LastY;
-        p7LastX = ev.clientX; p7LastY = ev.clientY;
-        p7TargetYaw -= dx * 0.0055;
-        p7TargetPitch = THREE.MathUtils.clamp(p7TargetPitch - dy * 0.0042, -1.15, 0.95);
-      });
-      window.addEventListener('pointerup', () => { p7Dragging = false; });
-      window.addEventListener('dblclick', () => {
-        if (activePlaneIdx === 6) { p7TargetYaw = 0; p7TargetPitch = 0; }
-      });
-      window.addEventListener('keydown', (ev) => {
-        if (activePlaneIdx !== 6 || anyModalBlockingRef()) return;
-        if (ev.code === 'ArrowLeft') p7TargetYaw += 0.12;
-        if (ev.code === 'ArrowRight') p7TargetYaw -= 0.12;
-        if (ev.code === 'ArrowUp') p7TargetPitch = Math.min(0.95, p7TargetPitch + 0.09);
-        if (ev.code === 'ArrowDown') p7TargetPitch = Math.max(-1.15, p7TargetPitch - 0.09);
-      });
-      function anyModalBlockingRef() {
-        return !!(aboutOpen || briefingOpen || arenaOpen || dispatchOpen || vouchOpen || koanOpen);
-      }
-
-      // Wire Plane 07 Drone HUD & Lazy-Loaded Google Maps Photorealistic 3D Tiles (CesiumJS)
-      const p7ArToggleBtn = document.getElementById('p7ArToggleBtn');
-      const p7RecenterBtn = document.getElementById('p7RecenterBtn');
-      const p7TilesBtn = document.getElementById('p7TilesBtn');
-      const p7TilesBackdrop = document.getElementById('p7TilesBackdrop');
-      const p7TilesCloseBtn = document.getElementById('p7TilesCloseBtn');
-      const p7StartTilesBtn = document.getElementById('p7StartTilesBtn');
-      const p7StopTilesBtn = document.getElementById('p7StopTilesBtn');
-      const p7TilesStatus = document.getElementById('p7TilesStatus');
-      const p7CesiumLayer = document.getElementById('p7CesiumLayer');
-
-      if (p7ArToggleBtn) {
-        p7ArToggleBtn.addEventListener('click', () => {
-          p7ArEnabled = !p7ArEnabled;
-          socalArLayerGroup.visible = p7ArEnabled; if (window.__p7GlobalArGroups) window.__p7GlobalArGroups.forEach(g => { g.visible = p7ArEnabled; });
-          p7ArToggleBtn.textContent = p7ArEnabled ? 'AR LAYER: ON' : 'AR LAYER: OFF';
-          p7ArToggleBtn.classList.toggle('active', p7ArEnabled);
-        });
-      }
-      if (p7RecenterBtn) {
-        p7RecenterBtn.addEventListener('click', () => { p7TargetYaw = 0; p7TargetPitch = 0; });
-      }
-      if (p7TilesBtn && p7TilesBackdrop) {
-        p7TilesBtn.addEventListener('click', () => p7TilesBackdrop.classList.add('open'));
-      }
-      if (p7TilesCloseBtn && p7TilesBackdrop) {
-        p7TilesCloseBtn.addEventListener('click', () => p7TilesBackdrop.classList.remove('open'));
-        p7TilesBackdrop.addEventListener('click', e => { if (e.target === p7TilesBackdrop) p7TilesBackdrop.classList.remove('open'); });
-      }
-      if (p7StopTilesBtn) {
-        p7StopTilesBtn.addEventListener('click', () => {
-          p7CesiumActive = false;
-          if (p7CesiumLayer) p7CesiumLayer.classList.remove('active');
-          if (p7TilesStatus) p7TilesStatus.textContent = 'Status: Built-in 1:1 SoCal AR Satellite World active.';
-          if (p7TilesBackdrop) p7TilesBackdrop.classList.remove('open');
-        });
-      }
-      if (p7StartTilesBtn) {
-        p7StartTilesBtn.addEventListener('click', async () => {
-          const keyEl = document.getElementById('p7GoogleKeyInput');
-          const key = keyEl ? keyEl.value.trim() : '';
-          if (!key) {
-            if (p7TilesStatus) p7TilesStatus.textContent = 'Paste a Google Maps Photorealistic 3D Tiles API key first.';
-            return;
-          }
-          if (p7TilesStatus) p7TilesStatus.textContent = 'Lazy-loading CesiumJS & Google 3D Tiles for Southern California...';
-          try {
-            if (!window.Cesium) {
-              await new Promise((resolve, reject) => {
-                const l = document.createElement('link');
-                l.rel = 'stylesheet';
-                l.href = 'https://cdn.jsdelivr.net/npm/cesium@1.119.0/Build/Cesium/Widgets/widgets.css';
-                document.head.appendChild(l);
-                const s = document.createElement('script');
-                s.src = 'https://cdn.jsdelivr.net/npm/cesium@1.119.0/Build/Cesium/Cesium.js';
-                s.onload = resolve; s.onerror = () => reject(new Error('CesiumJS CDN load failed'));
-                document.head.appendChild(s);
-              });
-            }
-            const C = window.Cesium;
-            if (p7CesiumLayer) p7CesiumLayer.classList.add('active');
-            if (!p7CesiumViewer) {
-              p7CesiumViewer = new C.Viewer('p7CesiumLayer', {
-                globe: false, animation: false, timeline: false, geocoder: false,
-                homeButton: false, sceneModePicker: false, baseLayerPicker: false,
-                navigationHelpButton: false, fullscreenButton: false, infoBox: false
-              });
-            }
-            if (p7CesiumTileset) p7CesiumViewer.scene.primitives.remove(p7CesiumTileset);
-            p7CesiumTileset = await C.Cesium3DTileset.fromUrl(`https://tile.googleapis.com/v1/3dtiles/root.json?key=${encodeURIComponent(key)}`);
-            p7CesiumViewer.scene.primitives.add(p7CesiumTileset);
-            p7CesiumActive = true;
-            if (p7TilesStatus) p7TilesStatus.textContent = 'Live Google Maps Photorealistic 3D Tiles Active! Drag to look around 360°.';
-            if (p7TilesBackdrop) p7TilesBackdrop.classList.remove('open');
-          } catch (err) {
-            if (p7TilesStatus) p7TilesStatus.textContent = '3D Tiles load error: ' + err.message;
-          }
-        });
-      }
-
 
       // Subtle Southern California Twilight Rim Lighting (Golden Pacific Sunset + Cool Marine Layer)
       const laSunsetLight = new THREE.DirectionalLight(0xffb878, 1.35);
@@ -7823,10 +7319,6 @@ export function startAppCore() {
       }
       const _pedDummy = new THREE.Object3D();
 
-      registerPin(6, 0.8, 0.95, -10.8, '人間尺度の街路と交差点 // HUMAN STREET REALITY', '等身大の人々と車が行き交うリアルな都市基盤', 'STREET LEVEL // LIVING URBAN REALITY', 'True-scale pedestrians, lobbies & boulevard traffic');
-      registerPin(6, -3.8, 1.35, -12.0, '赤の周回渋滞 (43%習慣 / 80%非熱意)', '年49時間渋滞損失・同じ場所を回り続ける罠', 'HABIT GRIDLOCK (43% HABIT / 80% COASTING)', '49 hrs/yr congestion trap vs. sovereign routing');
-      registerPin(6, 3.6, 1.65, -9.4, '構造橋脚と90日オフランプ // 90D VIADUCT RAMP', '実需と粗利ゲートで都市広場へ接続する堅牢な高架網', 'STRUCTURAL VIADUCT & 90D OFF-RAMP', 'Engineered piers, clear exits & unit-margin discipline');
-      registerPin(6, 6.8, 5.4, -16.5, '複利の高速本線 → 摩天楼群へ', '2020年から仕込んだB2B・B2C・非営利の実働基盤を加速', 'COMPOUNDING EXPRESSWAY -> METROPOLIS', 'Compounding in production since 2020: B2B, B2C & Non-Profit scale');
 
       // =====================================================================
       // 4. QA-HARDENED CONTROLLER: BIDIRECTIONAL SCROLL, DE-COLLIDED PINS
@@ -7854,6 +7346,743 @@ export function startAppCore() {
         beam.position.set(3.2 + el * 2.1, 8.2, -13.0 - el * 2.4);
         w5.add(beam);
       }
+
+      // =====================================================================
+      // V45.0 PLANE 07: GUIDED 6-CITY 1:1 DOWNLOADED MAP-TILE + DEM 3D GRID
+      // DRONE FLYOVER ENGINE WITH MARKED-OUT FAMOUS LANDMARKS & STRUCTURES
+      // (01 SoCal LA/OC -> 02 Osaka -> 03 Sicily -> 04 Seoul -> 05 New York -> 06 France)
+      // =====================================================================
+      [w5CityHemi, w5PlazaWarmLight, w5ViaductRimLight, w5TwilightDome].forEach((keepNode) => {
+        if (keepNode) keepNode.userData.keepInGuidedTour = true;
+      });
+      w5.children.forEach((ch) => {
+        if (!ch.userData.keepInGuidedTour) ch.visible = false;
+      });
+
+      const p7GuidedWorldRoot = new THREE.Group();
+      p7GuidedWorldRoot.userData.keepInGuidedTour = true;
+      w5.add(p7GuidedWorldRoot);
+
+      // Dedicated Sun + Skylight for crisp 3D terrain relief & architectural landmarks across all 6 cities
+      const p7DroneSun = new THREE.DirectionalLight(0xfff1d6, 2.15);
+      p7DroneSun.position.set(48, 72, 36);
+      p7GuidedWorldRoot.add(p7DroneSun);
+      const p7DroneRim = new THREE.DirectionalLight(0x5efce8, 0.95);
+      p7DroneRim.position.set(-54, 38, -64);
+      p7GuidedWorldRoot.add(p7DroneRim);
+
+      // Shared Illuminated Skyscraper / Urban Block Window Facade Texture
+      const p7UrbanBlockTex = (function() {
+        const cv = document.createElement('canvas');
+        cv.width = 128; cv.height = 256;
+        const ctx = cv.getContext('2d');
+        ctx.fillStyle = '#0c1424';
+        ctx.fillRect(0, 0, 128, 256);
+        for (let y = 6; y < 250; y += 10) {
+          for (let x = 6; x < 122; x += 12) {
+            const r = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+            const frac = r - Math.floor(r);
+            if (frac > 0.34) {
+              ctx.fillStyle = frac > 0.78 ? 'rgba(94,252,232,0.85)' : 'rgba(248,196,113,0.78)';
+              ctx.fillRect(x, y, 7, 5);
+            }
+          }
+        }
+        const tex = new THREE.CanvasTexture(cv);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        return tex;
+      })();
+
+      function p7LngToTileX(lng, z) {
+        return ((lng + 180.0) / 360.0) * Math.pow(2, z);
+      }
+      function p7LatToTileY(lat, z) {
+        const rad = lat * Math.PI / 180.0;
+        return ((1.0 - Math.log(Math.tan(rad) + 1.0 / Math.cos(rad)) / Math.PI) / 2.0) * Math.pow(2, z);
+      }
+
+      function p7MakeLandmarkCalloutSprite(title, subMeta, accentCss) {
+        const cv = document.createElement('canvas');
+        cv.width = 544; cv.height = 132;
+        const ctx = cv.getContext('2d');
+        // Sleek tactical drone OSD callout card
+        ctx.fillStyle = 'rgba(4, 10, 22, 0.88)';
+        ctx.beginPath();
+        ctx.roundRect(8, 10, 528, 112, 14);
+        ctx.fill();
+        ctx.strokeStyle = accentCss || '#5EFCE8';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // Left vertical accent bar
+        ctx.fillStyle = accentCss || '#5EFCE8';
+        ctx.fillRect(22, 26, 6, 80);
+
+        // Top GPS / elevation tag
+        ctx.fillStyle = accentCss || '#5EFCE8';
+        ctx.font = '700 18px "JetBrains Mono", monospace';
+        ctx.textBaseline = 'top';
+        ctx.fillText(subMeta, 42, 26);
+
+        // Main landmark title
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = '800 25px "Space Grotesk", "Noto Sans JP", sans-serif';
+        ctx.fillText(title, 42, 56);
+
+        // Bottom corner reticle ticks
+        ctx.fillStyle = 'rgba(226, 232, 240, 0.65)';
+        ctx.font = '600 15px "JetBrains Mono", monospace';
+        ctx.fillText('1:1 GPS TILE LOCK ◈ VERIFIED STRUCTURE', 42, 92);
+
+        const tex = new THREE.CanvasTexture(cv);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        const mat = new THREE.SpriteMaterial({
+          map: tex, transparent: true, opacity: 0.96, depthTest: false, depthWrite: false
+        });
+        const sp = new THREE.Sprite(mat);
+        sp.scale.set(14.5, 3.52, 1);
+        sp.renderOrder = 32;
+        return sp;
+      }
+
+      // Build Custom Recognizable 3D Landmark Architecture by Archetype
+      function p7BuildLandmarkStructure(kind, colHex) {
+        const g = new THREE.Group();
+        const metalMat = new THREE.MeshStandardMaterial({
+          color: 0x1e293b, emissive: colHex, emissiveIntensity: 0.38, metalness: 0.85, roughness: 0.18, map: p7UrbanBlockTex
+        });
+        const goldMat = new THREE.MeshStandardMaterial({
+          color: 0xfef3c7, emissive: 0xf8c471, emissiveIntensity: 0.55, metalness: 0.65, roughness: 0.25
+        });
+        const cyanMat = new THREE.MeshBasicMaterial({ color: colHex });
+
+        if (kind === 'hq') {
+          const campus = new THREE.Mesh(new THREE.BoxGeometry(4.4, 2.4, 3.4), metalMat);
+          campus.position.y = 1.2; g.add(campus);
+          const crown = new THREE.Mesh(new THREE.TorusGeometry(2.4, 0.14, 10, 32), cyanMat);
+          crown.rotation.x = Math.PI / 2; crown.position.y = 2.65; g.add(crown);
+        } else if (kind === 'dtla' || kind === 'midtown') {
+          const mainT = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.75, 11.5, 8), metalMat);
+          mainT.position.y = 5.75; g.add(mainT);
+          const wingA = new THREE.Mesh(new THREE.BoxGeometry(2.1, 9.2, 1.6), metalMat);
+          wingA.position.set(-2.6, 4.6, 1.1); g.add(wingA);
+          const wingB = new THREE.Mesh(new THREE.BoxGeometry(1.8, 7.4, 1.8), metalMat);
+          wingB.position.set(2.4, 3.7, -1.0); g.add(wingB);
+          const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.16, 3.4, 8), cyanMat);
+          spire.position.y = 13.0; g.add(spire);
+        } else if (kind === 'stadium') {
+          const bowl = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.72, 12, 32), goldMat);
+          bowl.rotation.x = Math.PI / 2; bowl.position.y = 0.85; g.add(bowl);
+        } else if (kind === 'airport' || kind === 'harbor') {
+          const arch1 = new THREE.Mesh(new THREE.TorusGeometry(2.4, 0.16, 8, 28, Math.PI), cyanMat);
+          arch1.position.y = 0.1; g.add(arch1);
+          const arch2 = arch1.clone(); arch2.rotation.y = Math.PI / 2; g.add(arch2);
+          const ctrl = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.5, 4.6, 10), metalMat);
+          ctrl.position.set(2.4, 2.3, 0); g.add(ctrl);
+        } else if (kind === 'pier') {
+          const deck = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.35, 1.4), goldMat);
+          deck.position.y = 0.45; g.add(deck);
+          const wheel = new THREE.Mesh(new THREE.TorusGeometry(1.65, 0.12, 10, 28), cyanMat);
+          wheel.position.set(-1.4, 2.25, 0); g.add(wheel);
+        } else if (kind === 'observatory' || kind === 'palace') {
+          const base = new THREE.Mesh(new THREE.BoxGeometry(4.6, 1.5, 2.4), goldMat);
+          base.position.y = 0.75; g.add(base);
+          const dome = new THREE.Mesh(new THREE.SphereGeometry(1.35, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.5), goldMat);
+          dome.position.y = 1.5; g.add(dome);
+        } else if (kind === 'castle') {
+          const roofM = new THREE.MeshStandardMaterial({ color: 0x0f766e, emissive: 0x5efce8, emissiveIntensity: 0.35 });
+          for (let t = 0; t < 5; t++) {
+            const w = 5.0 - t * 0.85;
+            const lvl = new THREE.Mesh(new THREE.BoxGeometry(w, 1.35, w), goldMat);
+            lvl.position.y = 0.7 + t * 1.45; g.add(lvl);
+            const rf = new THREE.Mesh(new THREE.ConeGeometry(w * 0.84, 0.75, 4), roofM);
+            rf.rotation.y = Math.PI / 4; rf.position.y = 1.55 + t * 1.45; g.add(rf);
+          }
+        } else if (kind === 'umeda') {
+          [-2.0, 2.0].forEach((ox) => {
+            const tw = new THREE.Mesh(new THREE.BoxGeometry(1.8, 10.2, 1.8), metalMat);
+            tw.position.set(ox, 5.1, 0); g.add(tw);
+          });
+          const skyRing = new THREE.Mesh(new THREE.TorusGeometry(2.1, 0.42, 10, 28), cyanMat);
+          skyRing.rotation.x = Math.PI / 2; skyRing.position.y = 9.8; g.add(skyRing);
+        } else if (kind === 'volcano') {
+          const rim = new THREE.Mesh(new THREE.TorusGeometry(2.8, 0.55, 12, 32), new THREE.MeshBasicMaterial({ color: 0xff5722 }));
+          rim.rotation.x = Math.PI / 2; rim.position.y = 0.9; g.add(rim);
+          const plume = new THREE.Mesh(new THREE.ConeGeometry(2.2, 5.5, 16, 1, true), new THREE.MeshBasicMaterial({
+            color: 0xfb7185, transparent: true, opacity: 0.36, side: THREE.DoubleSide, depthWrite: false
+          }));
+          plume.position.y = 3.6; g.add(plume);
+        } else if (kind === 'theater') {
+          const th = new THREE.Mesh(new THREE.TorusGeometry(2.8, 0.75, 10, 24, Math.PI), goldMat);
+          th.rotation.x = Math.PI / 2; th.position.y = 0.8; g.add(th);
+        } else if (kind === 'supertall') {
+          const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 2.05, 15.5, 6), metalMat);
+          spire.position.y = 7.75; g.add(spire);
+          const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.16, 3.8, 6), cyanMat);
+          tip.position.y = 17.2; g.add(tip);
+        } else if (kind === 'needle') {
+          const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.42, 9.5, 12), goldMat);
+          shaft.position.y = 4.75; g.add(shaft);
+          const pod = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.15, 1.4, 18), cyanMat);
+          pod.position.y = 7.8; g.add(pod);
+          const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.12, 3.4, 8), cyanMat);
+          ant.position.y = 10.8; g.add(ant);
+        } else if (kind === 'bridge') {
+          [-2.6, 2.6].forEach((bx) => {
+            const p = new THREE.Mesh(new THREE.BoxGeometry(0.85, 4.8, 1.4), goldMat);
+            p.position.set(bx, 2.4, 0); g.add(p);
+          });
+          const span = new THREE.Mesh(new THREE.BoxGeometry(8.8, 0.32, 1.3), metalMat);
+          span.position.y = 1.6; g.add(span);
+        } else if (kind === 'statue') {
+          const ped = new THREE.Mesh(new THREE.BoxGeometry(2.1, 3.2, 2.1), goldMat);
+          ped.position.y = 1.6; g.add(ped);
+          const fig = new THREE.Mesh(new THREE.ConeGeometry(0.85, 4.2, 12), new THREE.MeshStandardMaterial({
+            color: 0x5eead4, emissive: 0x2dd4bf, emissiveIntensity: 0.45, roughness: 0.4
+          }));
+          fig.position.y = 5.3; g.add(fig);
+          const torch = new THREE.Mesh(new THREE.SphereGeometry(0.38, 12, 12), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+          torch.position.set(0.55, 7.8, 0.25); g.add(torch);
+        } else if (kind === 'eiffel') {
+          const latMat = new THREE.MeshStandardMaterial({ color: 0xd99b52, emissive: 0xfbbf24, emissiveIntensity: 0.58, wireframe: true });
+          const b1 = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 4.0, 5.8, 4, 3, true), latMat);
+          b1.position.y = 2.9; g.add(b1);
+          const b2 = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 1.5, 5.4, 4, 3, true), latMat);
+          b2.position.y = 8.5; g.add(b2);
+          const b3 = new THREE.Mesh(new THREE.ConeGeometry(0.65, 4.8, 4), goldMat);
+          b3.position.y = 13.6; g.add(b3);
+        } else if (kind === 'arch') {
+          const aL = new THREE.Mesh(new THREE.BoxGeometry(1.2, 3.8, 1.8), goldMat);
+          aL.position.set(-1.1, 1.9, 0); g.add(aL);
+          const aR = aL.clone(); aR.position.x = 1.1; g.add(aR);
+          const top = new THREE.Mesh(new THREE.BoxGeometry(3.8, 1.3, 2.0), goldMat);
+          top.position.y = 4.1; g.add(top);
+        } else if (kind === 'pyramid') {
+          const pyr = new THREE.Mesh(new THREE.ConeGeometry(2.8, 2.9, 4), new THREE.MeshPhysicalMaterial({
+            color: 0x7dd3fc, emissive: 0x38bdf8, emissiveIntensity: 0.45, transparent: true, opacity: 0.82, roughness: 0.1, metalness: 0.2
+          }));
+          pyr.rotation.y = Math.PI / 4; pyr.position.y = 1.45; g.add(pyr);
+        } else {
+          const defB = new THREE.Mesh(new THREE.BoxGeometry(2.4, 6.8, 2.4), metalMat);
+          defB.position.y = 3.4; g.add(defB);
+        }
+        return g;
+      }
+
+      // 6 Global Destinations — Exact 1:1 Web Mercator 4x4 Downloaded Map-Tile Grids + 31 Famous Landmarks
+      const P7_CITIES = [
+        {
+          id: 'socal',
+          code: '01 / 06',
+          name: 'SOUTHERN CALIFORNIA · LA & ORANGE COUNTY',
+          accentHex: 0x5efce8,
+          accentCss: '#5EFCE8',
+          centerLat: 33.88, centerLng: -118.19, zoom: 10,
+          elevScale: 0.0048,
+          urbanCorridors: [[0.58, 0.72, 0.16], [0.41, 0.47, 0.18], [0.34, 0.46, 0.14], [0.46, 0.68, 0.13]],
+          landmarks: [
+            { title: 'COSTA MESA · BYTE & XPLOC HQ', lat: 33.6638, lng: -117.9047, kind: 'hq', tag: '33.6638°N 117.9047°W · HQ ORIGIN' },
+            { title: 'ANAHEIM · ANGEL STADIUM', lat: 33.8003, lng: -117.8827, kind: 'stadium', tag: '33.8003°N 117.8827°W · OC CORRIDOR' },
+            { title: 'PORT OF LONG BEACH & HARBOR', lat: 33.7526, lng: -118.1903, kind: 'harbor', tag: '33.7526°N 118.1903°W · PACIFIC GATE' },
+            { title: 'LAX INTERNATIONAL TERMINALS', lat: 33.9416, lng: -118.4085, kind: 'airport', tag: '33.9416°N 118.4085°W · COASTAL HUB' },
+            { title: 'DOWNTOWN LA · U.S. BANK & WILSHIRE', lat: 34.0511, lng: -118.2545, kind: 'dtla', tag: '34.0511°N 118.2545°W · 1,100 FT SKYLINE' },
+            { title: 'SANTA MONICA PIER & BAY', lat: 34.0083, lng: -118.4988, kind: 'pier', tag: '34.0083°N 118.4988°W · PCH TERMINUS' },
+            { title: 'HOLLYWOOD HILLS & GRIFFITH', lat: 34.1184, lng: -118.3004, kind: 'observatory', tag: '34.1184°N 118.3004°W · MT. HOLLYWOOD' }
+          ],
+          flightOrder: [0, 1, 2, 4, 6, 5]
+        },
+        {
+          id: 'osaka',
+          code: '02 / 06',
+          name: 'OSAKA, JAPAN · BAY TO CASTLE KEEP',
+          accentHex: 0xf8c471,
+          accentCss: '#F8C471',
+          centerLat: 34.678, centerLng: 135.495, zoom: 12,
+          elevScale: 0.012,
+          urbanCorridors: [[0.49, 0.44, 0.22], [0.40, 0.38, 0.16], [0.44, 0.54, 0.18]],
+          landmarks: [
+            { title: 'OSAKA BAY & YUMESHIMA WATERFRONT', lat: 34.6525, lng: 135.4310, kind: 'harbor', tag: '34.6525°N 135.4310°E · OSAKA HARBOR' },
+            { title: 'ABENO HARUKAS · 300M TOWER', lat: 34.6461, lng: 135.5134, kind: 'supertall', tag: '34.6461°N 135.5134°E · TENNOJI SKYLINE' },
+            { title: 'DOTONBORI CANAL & NAMBA', lat: 34.6687, lng: 135.5013, kind: 'bridge', tag: '34.6687°N 135.5013°E · NEON CANAL' },
+            { title: 'OSAKA CASTLE · TENSHUKAKU KEEP', lat: 34.6873, lng: 135.5259, kind: 'castle', tag: '34.6873°N 135.5259°E · 1583 CITADEL' },
+            { title: 'UMEDA SKY BUILDING · GARDEN RING', lat: 34.7055, lng: 135.4896, kind: 'umeda', tag: '34.7055°N 135.4896°E · 173M TWIN ARCH' }
+          ],
+          flightOrder: [0, 1, 2, 3, 4]
+        },
+        {
+          id: 'sicily',
+          code: '03 / 06',
+          name: 'SICILY, ITALY · MT. ETNA TO TAORMINA',
+          accentHex: 0xfb7185,
+          accentCss: '#FB7185',
+          centerLat: 37.70, centerLng: 15.14, zoom: 11,
+          elevScale: 0.0068,
+          urbanCorridors: [[0.45, 0.84, 0.11], [0.73, 0.27, 0.09], [0.58, 0.56, 0.10]],
+          landmarks: [
+            { title: 'CATANIA IONIAN HARBOR COAST', lat: 37.5079, lng: 15.0830, kind: 'harbor', tag: '37.5079°N 15.0830°E · IONIAN SEA' },
+            { title: 'MOUNT ETNA · 3,357M SUMMIT CRATER', lat: 37.7510, lng: 14.9934, kind: 'volcano', tag: '37.7510°N 14.9934°E · ACTIVE STRATOVOLCANO' },
+            { title: 'VALLE DEL BOVE · LAVA CALDERA', lat: 37.7380, lng: 15.0480, kind: 'observatory', tag: '37.7380°N 15.0480°E · EAST AMPHITHEATER' },
+            { title: 'TEATRO ANTICO DI TAORMINA', lat: 37.8523, lng: 15.2923, kind: 'theater', tag: '37.8523°N 15.2923°E · GRECO-ROMAN CLIFF' }
+          ],
+          flightOrder: [0, 1, 2, 3]
+        },
+        {
+          id: 'seoul',
+          code: '04 / 06',
+          name: 'SEOUL, SOUTH KOREA · HAN RIVER CORRIDOR',
+          accentHex: 0x38bdf8,
+          accentCss: '#38BDF8',
+          centerLat: 37.538, centerLng: 127.035, zoom: 12,
+          elevScale: 0.014,
+          urbanCorridors: [[0.72, 0.50, 0.16], [0.52, 0.52, 0.18], [0.45, 0.30, 0.16]],
+          landmarks: [
+            { title: 'LOTTE WORLD TOWER · 555M SPIRE', lat: 37.5125, lng: 127.1025, kind: 'supertall', tag: '37.5125°N 127.1025°E · 123 FLOORS' },
+            { title: 'GANGNAM & COEX TRADE HUB', lat: 37.5116, lng: 127.0592, kind: 'midtown', tag: '37.5116°N 127.0592°E · TEHERAN-RO GRID' },
+            { title: 'BANPO BRIDGE · HAN RIVER SPAN', lat: 37.5154, lng: 126.9959, kind: 'bridge', tag: '37.5154°N 126.9959°E · HAN RIVER AXIS' },
+            { title: 'NAMSAN SEOUL TOWER · 479M PEAK', lat: 37.5512, lng: 126.9882, kind: 'needle', tag: '37.5512°N 126.9882°E · MT. NAMSAN' },
+            { title: 'GYEONGBOKGUNG ROYAL PALACE', lat: 37.5796, lng: 126.9770, kind: 'palace', tag: '37.5796°N 126.9770°E · 1395 PRECINCT' }
+          ],
+          flightOrder: [0, 1, 2, 3, 4]
+        },
+        {
+          id: 'newyork',
+          code: '05 / 06',
+          name: 'NEW YORK CITY · HARBOR TO CENTRAL PARK',
+          accentHex: 0xa78bfa,
+          accentCss: '#A78BFA',
+          centerLat: 40.732, centerLng: -73.998, zoom: 12,
+          elevScale: 0.015,
+          urbanCorridors: [[0.48, 0.49, 0.10], [0.54, 0.38, 0.11], [0.57, 0.30, 0.10], [0.57, 0.56, 0.12]],
+          landmarks: [
+            { title: 'STATUE OF LIBERTY · NY HARBOR', lat: 40.6892, lng: -74.0445, kind: 'statue', tag: '40.6892°N 74.0445°W · LIBERTY ISLAND' },
+            { title: 'ONE WORLD TRADE CENTER · 1,776 FT', lat: 40.7127, lng: -74.0134, kind: 'supertall', tag: '40.7127°N 74.0134°W · LOWER MANHATTAN' },
+            { title: 'BROOKLYN BRIDGE · EAST RIVER', lat: 40.7061, lng: -73.9969, kind: 'bridge', tag: '40.7061°N 73.9969°W · 1883 SUSPENSION' },
+            { title: 'EMPIRE STATE & MIDTOWN SKYLINE', lat: 40.7484, lng: -73.9857, kind: 'midtown', tag: '40.7484°N 73.9857°W · 1,454 FT SPIRE' },
+            { title: 'CENTRAL PARK & BILLIONAIRES ROW', lat: 40.7711, lng: -73.9742, kind: 'observatory', tag: '40.7711°N 73.9742°W · 843-ACRE GRID' }
+          ],
+          flightOrder: [0, 2, 1, 3, 4]
+        },
+        {
+          id: 'france',
+          code: '06 / 06',
+          name: 'PARIS, FRANCE · SEINE & L’ÉTOILE AXIS',
+          accentHex: 0xfbbf24,
+          accentCss: '#FBBF24',
+          centerLat: 48.861, centerLng: 2.322, zoom: 13,
+          elevScale: 0.018,
+          urbanCorridors: [[0.34, 0.50, 0.18], [0.50, 0.52, 0.20], [0.60, 0.58, 0.16]],
+          landmarks: [
+            { title: 'EIFFEL TOWER · CHAMP DE MARS', lat: 48.8584, lng: 2.2945, kind: 'eiffel', tag: '48.8584°N 2.2945°E · 330M IRON LATTICE' },
+            { title: 'ARC DE TRIOMPHE · L’ÉTOILE', lat: 48.8738, lng: 2.2950, kind: 'arch', tag: '48.8738°N 2.2950°E · 12 RADIATING AVENUES' },
+            { title: 'CHAMPS-ÉLYSÉES & CONCORDE', lat: 48.8656, lng: 2.3212, kind: 'observatory', tag: '48.8656°N 2.3212°E · AXE HISTORIQUE' },
+            { title: 'MUSÉE DU LOUVRE · GLASS PYRAMID', lat: 48.8606, lng: 2.3376, kind: 'pyramid', tag: '48.8606°N 2.3376°E · COUR NAPOLÉON' },
+            { title: 'NOTRE-DAME · ÎLE DE LA CITÉ', lat: 48.8530, lng: 2.3499, kind: 'palace', tag: '48.8530°N 2.3499°E · SEINE ISLAND' }
+          ],
+          flightOrder: [0, 1, 2, 3, 4]
+        }
+      ];
+
+      const P7_GRID_W = 168.0;
+      const P7_GRID_CZ = -28.0;
+      const P7_GRID_SEG = 120;
+      const p7CityRigs = [];
+      const p7PulseRings = [];
+
+      function buildP7City3DTileWorld(spec, cityIdx) {
+        const root = new THREE.Group();
+        root.visible = (cityIdx === 0);
+        p7GuidedWorldRoot.add(root);
+
+        const tx0 = Math.floor(p7LngToTileX(spec.centerLng, spec.zoom) - 2.0 + 0.5);
+        const ty0 = Math.floor(p7LatToTileY(spec.centerLat, spec.zoom) - 2.0 + 0.5);
+
+        const latLngToUV = (lat, lng) => ({
+          u: (p7LngToTileX(lng, spec.zoom) - tx0) / 4.0,
+          v: (p7LatToTileY(lat, spec.zoom) - ty0) / 4.0
+        });
+        const uvToWorldXZ = (u, v) => ({
+          x: (u - 0.5) * P7_GRID_W,
+          z: P7_GRID_CZ + (v - 0.5) * P7_GRID_W
+        });
+
+        // 1. Composite 1024x1024 Satellite + Street Label + 3D Tile Survey Grid CanvasTexture
+        const satCv = document.createElement('canvas');
+        satCv.width = 1024; satCv.height = 1024;
+        const satCtx = satCv.getContext('2d');
+
+        // Instant zero-latency tactical geospatial base while real satellite tiles stream in
+        const bg = satCtx.createRadialGradient(512, 512, 40, 512, 512, 680);
+        bg.addColorStop(0, '#0f1c30');
+        bg.addColorStop(1, '#040a16');
+        satCtx.fillStyle = bg;
+        satCtx.fillRect(0, 0, 1024, 1024);
+
+        const drawTacticalGridOverlay = () => {
+          satCtx.save();
+          // Fine sub-tile survey grid (32x32 cells)
+          satCtx.strokeStyle = 'rgba(94, 252, 232, 0.13)';
+          satCtx.lineWidth = 1;
+          for (let g = 0; g <= 1024; g += 32) {
+            satCtx.beginPath(); satCtx.moveTo(g, 0); satCtx.lineTo(g, 1024); satCtx.stroke();
+            satCtx.beginPath(); satCtx.moveTo(0, g); satCtx.lineTo(1024, g); satCtx.stroke();
+          }
+          // Bold 4x4 Web Mercator Map-Tile Seam Borders + Tile Coordinate Stamps
+          satCtx.strokeStyle = spec.accentCss;
+          satCtx.globalAlpha = 0.40;
+          satCtx.lineWidth = 2.0;
+          for (let k = 0; k <= 4; k++) {
+            const p = k * 256;
+            satCtx.beginPath(); satCtx.moveTo(p, 0); satCtx.lineTo(p, 1024); satCtx.stroke();
+            satCtx.beginPath(); satCtx.moveTo(0, p); satCtx.lineTo(1024, p); satCtx.stroke();
+          }
+          satCtx.globalAlpha = 0.65;
+          satCtx.fillStyle = spec.accentCss;
+          satCtx.font = '600 11px "JetBrains Mono", monospace';
+          for (let r = 0; r < 4; r++) {
+            for (let c = 0; c < 4; c++) {
+              satCtx.fillText(`TILE ${spec.zoom}/${tx0 + c}/${ty0 + r}`, c * 256 + 10, r * 256 + 18);
+            }
+          }
+          satCtx.restore();
+        };
+        drawTacticalGridOverlay();
+
+        const satTex = new THREE.CanvasTexture(satCv);
+        satTex.colorSpace = THREE.SRGBColorSpace;
+        satTex.anisotropy = 8;
+
+        // 2. Subdivided 120x120 3D Terrain Tile Grid + Conforming 3D Wireframe Grid Mesh
+        const terrainGeo = new THREE.PlaneGeometry(P7_GRID_W, P7_GRID_W, P7_GRID_SEG, P7_GRID_SEG);
+        const terrainMat = new THREE.MeshStandardMaterial({
+          map: satTex,
+          roughness: 0.72,
+          metalness: 0.14,
+          emissive: 0x0b1526,
+          emissiveMap: satTex,
+          emissiveIntensity: 0.36
+        });
+        const terrainMesh = new THREE.Mesh(terrainGeo, terrainMat);
+        terrainMesh.rotation.x = -Math.PI / 2;
+        terrainMesh.position.set(0, 0, P7_GRID_CZ);
+        root.add(terrainMesh);
+
+        // Conforming 3D wireframe tile-grid overlay hugging the real DEM mountains & valleys
+        const wireMat = new THREE.MeshBasicMaterial({
+          color: spec.accentHex, wireframe: true, transparent: true, opacity: 0.11,
+          blending: THREE.AdditiveBlending, depthWrite: false
+        });
+        const wireMesh = new THREE.Mesh(terrainGeo, wireMat);
+        wireMesh.rotation.x = -Math.PI / 2;
+        wireMesh.position.set(0, 0.08, P7_GRID_CZ);
+        root.add(wireMesh);
+
+        // Subtle reflective ocean/river water plane at sea level (y = 0.03)
+        const waterPlane = new THREE.Mesh(
+          new THREE.PlaneGeometry(P7_GRID_W, P7_GRID_W),
+          new THREE.MeshPhysicalMaterial({
+            color: 0x04162c, emissive: 0x020c1a, roughness: 0.16, metalness: 0.55,
+            transparent: true, opacity: 0.52, clearcoat: 0.9
+          })
+        );
+        waterPlane.rotation.x = -Math.PI / 2;
+        waterPlane.position.set(0, 0.03, P7_GRID_CZ);
+        root.add(waterPlane);
+
+        // Offscreen 256x256 DEM elevation buffer (4x4 tiles sampled at 64x64 each)
+        const demCv = document.createElement('canvas');
+        demCv.width = 256; demCv.height = 256;
+        const demCtx = demCv.getContext('2d', { willReadFrequently: true });
+        const elevGrid = new Float32Array((P7_GRID_SEG + 1) * (P7_GRID_SEG + 1));
+        const waterMask = new Uint8Array((P7_GRID_SEG + 1) * (P7_GRID_SEG + 1));
+        let demLoadedCount = 0;
+
+        const sampleWorldHeight = (u, v) => {
+          const cu = THREE.MathUtils.clamp(u, 0, 1) * P7_GRID_SEG;
+          const cv = THREE.MathUtils.clamp(v, 0, 1) * P7_GRID_SEG;
+          const ix = Math.min(P7_GRID_SEG, Math.round(cu));
+          const iy = Math.min(P7_GRID_SEG, Math.round(cv));
+          return elevGrid[iy * (P7_GRID_SEG + 1) + ix] || 0;
+        };
+        const isWaterAtUV = (u, v) => {
+          const ix = Math.min(P7_GRID_SEG, Math.round(THREE.MathUtils.clamp(u, 0, 1) * P7_GRID_SEG));
+          const iy = Math.min(P7_GRID_SEG, Math.round(THREE.MathUtils.clamp(v, 0, 1) * P7_GRID_SEG));
+          return waterMask[iy * (P7_GRID_SEG + 1) + ix] === 1;
+        };
+
+        // 3. Instanced 1:1 3D Urban Building Grid (~280 extruded city blocks aligned to urban corridors)
+        const BLDG_COUNT = 280;
+        const bldgGeo = new THREE.BoxGeometry(1, 1, 1);
+        bldgGeo.translate(0, 0.5, 0); // pivot at base so scaling Y extrudes straight upward!
+        const bldgMat = new THREE.MeshStandardMaterial({
+          color: 0xcbd5e1,
+          map: p7UrbanBlockTex,
+          emissive: 0x1e293b,
+          emissiveMap: p7UrbanBlockTex,
+          emissiveIntensity: 0.72,
+          roughness: 0.35,
+          metalness: 0.62
+        });
+        const bldgInst = new THREE.InstancedMesh(bldgGeo, bldgMat, BLDG_COUNT);
+        bldgInst.frustumCulled = false;
+        root.add(bldgInst);
+
+        const bldgSeeds = [];
+        for (let bi = 0; bi < BLDG_COUNT; bi++) {
+          const corr = spec.urbanCorridors[bi % spec.urbanCorridors.length];
+          // Deterministic Halton-like scatter around real urban corridors
+          const h1 = ((bi * 0.6180339887) % 1.0) - 0.5;
+          const h2 = (((bi * 0.3819660112 + 0.27) * 1.732) % 1.0) - 0.5;
+          const u = THREE.MathUtils.clamp(corr[0] + h1 * corr[2] * 2.1, 0.08, 0.92);
+          const v = THREE.MathUtils.clamp(corr[1] + h2 * corr[2] * 2.1, 0.08, 0.92);
+          const distCenter = Math.hypot(h1, h2);
+          const tallFactor = Math.max(0.25, 1.0 - distCenter * 1.35);
+          const w = 0.75 + ((bi * 17) % 9) * 0.14;
+          const d = 0.75 + ((bi * 23) % 9) * 0.14;
+          const h = (0.7 + (((bi * 31) % 19) / 19.0) * 3.8) * tallFactor;
+          bldgSeeds.push({ u, v, w, d, h });
+        }
+
+        // 4. Sculpted 3D Famous Landmarks + Beacon Leader Lines + High-DPI Floating Callout Markers
+        const landmarkRecords = [];
+        spec.landmarks.forEach((lm, lIdx) => {
+          const { u, v } = latLngToUV(lm.lat, lm.lng);
+          const { x, z } = uvToWorldXZ(u, v);
+          const holder = new THREE.Group();
+          holder.position.set(x, 0, z);
+          root.add(holder);
+
+          const struct = p7BuildLandmarkStructure(lm.kind, spec.accentHex);
+          holder.add(struct);
+
+          // Glowing vertical laser leader line from structure to floating HUD callout card
+          const beaconH = (lm.kind === 'supertall' || lm.kind === 'eiffel') ? 19.5 : (lm.kind === 'dtla' || lm.kind === 'midtown' ? 15.5 : 11.5);
+          const leaderGeo = new THREE.BufferGeometry().setFromPoints([
+            new THREE.Vector3(0, 0.5, 0),
+            new THREE.Vector3(0, beaconH, 0)
+          ]);
+          const leader = new THREE.Line(
+            leaderGeo,
+            new THREE.LineBasicMaterial({ color: spec.accentHex, transparent: true, opacity: 0.78 })
+          );
+          holder.add(leader);
+
+          // Pulsing GPS ground target reticle
+          const ring = new THREE.Mesh(
+            new THREE.RingGeometry(2.1, 2.75, 36),
+            new THREE.MeshBasicMaterial({
+              color: spec.accentHex, transparent: true, opacity: 0.78,
+              side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false
+            })
+          );
+          ring.rotation.x = -Math.PI / 2;
+          ring.position.y = 0.18;
+          ring.userData.phase = lIdx * 0.75 + cityIdx * 0.3;
+          holder.add(ring);
+          p7PulseRings.push(ring);
+
+          // Crisp Floating Landmark Callout Sprite
+          const callout = p7MakeLandmarkCalloutSprite(lm.title, lm.tag, spec.accentCss);
+          callout.position.set(0, beaconH + 2.2, 0);
+          holder.add(callout);
+
+          landmarkRecords.push({ lm, u, v, x, z, holder, callout, beaconH });
+        });
+
+        const _bDummy = new THREE.Object3D();
+        const refreshSnappedStructures = () => {
+          // Snap all 280 urban 3D blocks onto real terrain elevation & hide any block that lands on ocean/river water
+          for (let bi = 0; bi < bldgSeeds.length; bi++) {
+            const bs = bldgSeeds[bi];
+            const wy = sampleWorldHeight(bs.u, bs.v);
+            const onWater = isWaterAtUV(bs.u, bs.v);
+            const { x, z } = uvToWorldXZ(bs.u, bs.v);
+            if (onWater) {
+              _bDummy.position.set(x, -50, z);
+              _bDummy.scale.set(0.001, 0.001, 0.001);
+            } else {
+              _bDummy.position.set(x, wy, z);
+              _bDummy.scale.set(bs.w, bs.h, bs.d);
+            }
+            _bDummy.rotation.set(0, ((bi * 7) % 4) * (Math.PI / 2), 0);
+            _bDummy.updateMatrix();
+            bldgInst.setMatrixAt(bi, _bDummy.matrix);
+          }
+          bldgInst.instanceMatrix.needsUpdate = true;
+
+          // Snap famous 3D landmarks onto true ground elevation
+          landmarkRecords.forEach((rec) => {
+            rec.holder.position.y = Math.max(0.05, sampleWorldHeight(rec.u, rec.v));
+          });
+        };
+        refreshSnappedStructures();
+
+        // Recompute 3D Terrain Vertex Displacements whenever real AWS Terrarium DEM tiles arrive
+        const rebuildDemVertices = () => {
+          if (demLoadedCount === 0) return;
+          const imgData = demCtx.getImageData(0, 0, 256, 256).data;
+          const posAttr = terrainGeo.attributes.position;
+          for (let iy = 0; iy <= P7_GRID_SEG; iy++) {
+            const v = iy / P7_GRID_SEG;
+            const py = Math.min(255, Math.floor(v * 255));
+            for (let ix = 0; ix <= P7_GRID_SEG; ix++) {
+              const u = ix / P7_GRID_SEG;
+              const px = Math.min(255, Math.floor(u * 255));
+              const pOff = (py * 256 + px) * 4;
+              const a = imgData[pOff + 3];
+              const vIdx = iy * (P7_GRID_SEG + 1) + ix;
+              if (a > 10) {
+                const R = imgData[pOff], G = imgData[pOff + 1], B = imgData[pOff + 2];
+                const meters = (R * 256.0 + G + B / 256.0) - 32768.0;
+                waterMask[vIdx] = meters <= 0.8 ? 1 : 0;
+                const hWorld = Math.max(0.0, meters) * spec.elevScale;
+                elevGrid[vIdx] = hWorld;
+                posAttr.setZ(vIdx, hWorld); // +Z local rotates to +Y world!
+              }
+            }
+          }
+          posAttr.needsUpdate = true;
+          terrainGeo.computeVertexNormals();
+          refreshSnappedStructures();
+        };
+
+        // 5. Lazy-Triggered / Staggered Real Map-Tile Downloader (Satellite + Dark Street Labels + Terrarium 3D DEM)
+        let tilesStarted = false;
+        const satTilesBuffer = [];
+        const lblTilesBuffer = [];
+        const redrawCompositeMap = () => {
+          satTilesBuffer.forEach((item) => {
+            if (item && item.img) satCtx.drawImage(item.img, item.c * 256, item.r * 256, 256, 256);
+          });
+          satCtx.save();
+          satCtx.globalAlpha = 0.72;
+          lblTilesBuffer.forEach((item) => {
+            if (item && item.img) satCtx.drawImage(item.img, item.c * 256, item.r * 256, 256, 256);
+          });
+          satCtx.restore();
+          drawTacticalGridOverlay();
+          satTex.needsUpdate = true;
+        };
+
+        const startDownloadingMapTiles = () => {
+          if (tilesStarted) return;
+          tilesStarted = true;
+          for (let r = 0; r < 4; r++) {
+            for (let c = 0; c < 4; c++) {
+              const tx = tx0 + c;
+              const ty = ty0 + r;
+              // (a) Real High-Res Satellite Imagery Tile (Esri World Imagery)
+              const satImg = new Image();
+              satImg.crossOrigin = 'anonymous';
+              satImg.onload = () => {
+                satTilesBuffer.push({ r, c, img: satImg });
+                redrawCompositeMap();
+              };
+              satImg.src = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${spec.zoom}/${ty}/${tx}`;
+
+              // (b) Real Vector Road/Label Overlay Tile (Carto Dark Labels)
+              const lblImg = new Image();
+              lblImg.crossOrigin = 'anonymous';
+              lblImg.onload = () => {
+                lblTilesBuffer.push({ r, c, img: lblImg });
+                redrawCompositeMap();
+              };
+              lblImg.src = `https://a.basemaps.cartocdn.com/dark_only_labels/${spec.zoom}/${tx}/${ty}.png`;
+
+              // (c) Real Meter Elevation DEM Tile (AWS Open Data Mapzen Terrarium)
+              const demImg = new Image();
+              demImg.crossOrigin = 'anonymous';
+              demImg.onload = () => {
+                demCtx.drawImage(demImg, c * 64, r * 64, 64, 64);
+                demLoadedCount++;
+                rebuildDemVertices();
+              };
+              demImg.src = `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${spec.zoom}/${tx}/${ty}.png`;
+            }
+          }
+        };
+
+        // Pre-warm SoCal & Osaka immediately, stagger Sicily/Seoul/NY/France right behind so initial load stays buttery 60fps
+        setTimeout(startDownloadingMapTiles, 250 + cityIdx * 450);
+
+        // 6. Guided Catmull-Rom Drone Flyover Spline visiting every Famous Landmark in this City!
+        const orderedLms = spec.flightOrder.map((idx) => landmarkRecords[idx] || landmarkRecords[0]);
+        const camPts = [];
+        const lookPts = [];
+        orderedLms.forEach((rec, k) => {
+          const nextRec = orderedLms[Math.min(orderedLms.length - 1, k + 1)];
+          const prevRec = orderedLms[Math.max(0, k - 1)];
+          // Approach vector along the tour trajectory so the drone banks & glides forward smoothly
+          let dx = nextRec.x - prevRec.x;
+          let dz = nextRec.z - prevRec.z;
+          const len = Math.hypot(dx, dz) || 1.0;
+          dx /= len; dz /= len;
+          // Perpendicular lateral offset so landmarks are framed heroically in the drone lens rather than clipped through
+          const px = -dz, pz = dx;
+          const sideSign = (k % 2 === 0) ? 1 : -1;
+          const cruiseAlt = (rec.lm.kind === 'volcano') ? 16.5 : (rec.lm.kind === 'supertall' || rec.lm.kind === 'eiffel' ? 14.5 : 11.2);
+          camPts.push(new THREE.Vector3(
+            rec.x - dx * 15.5 + px * (9.5 * sideSign),
+            cruiseAlt,
+            rec.z - dz * 15.5 + pz * (9.5 * sideSign)
+          ));
+          lookPts.push(new THREE.Vector3(rec.x, 4.2, rec.z));
+        });
+        // Add final pull-up exit waypoint overlooking the city grid
+        const lastRec = orderedLms[orderedLms.length - 1];
+        camPts.push(new THREE.Vector3(lastRec.x + 8.0, 22.0, lastRec.z + 22.0));
+        lookPts.push(new THREE.Vector3(0, 2.0, P7_GRID_CZ));
+
+        const camSpline = new THREE.CatmullRomCurve3(camPts, false, 'catmullrom', 0.45);
+        const lookSpline = new THREE.CatmullRomCurve3(lookPts, false, 'catmullrom', 0.45);
+
+        p7CityRigs.push({
+          spec,
+          root,
+          camSpline,
+          lookSpline,
+          sampleWorldHeight,
+          latLngToUV,
+          uvToWorldXZ,
+          landmarkRecords,
+          startDownloadingMapTiles
+        });
+      }
+
+      P7_CITIES.forEach((spec, idx) => buildP7City3DTileWorld(spec, idx));
+
+      // Interactive 360° Free Look-Around from the Drone Gimbal (Drag or Arrow Keys, Double-Click to Recenter)
+      let p7LookYaw = 0, p7LookPitch = 0, p7TargetYaw = 0, p7TargetPitch = 0;
+      let p7Dragging = false, p7LastX = 0, p7LastY = 0;
+      window.addEventListener('pointerdown', (ev) => {
+        if (activePlaneIdx !== 6) return;
+        if (aboutOpen || briefingOpen || arenaOpen || dispatchOpen || vouchOpen || koanOpen) return;
+        if (ev.target && ev.target.closest && ev.target.closest('button, a, input, .hud-shell header, .hud-shell footer, .story-stage, .about-backdrop')) return;
+        p7Dragging = true;
+        p7LastX = ev.clientX;
+        p7LastY = ev.clientY;
+      });
+      window.addEventListener('pointermove', (ev) => {
+        if (!p7Dragging || activePlaneIdx !== 6) return;
+        const dx = ev.clientX - p7LastX;
+        const dy = ev.clientY - p7LastY;
+        p7LastX = ev.clientX; p7LastY = ev.clientY;
+        p7TargetYaw -= dx * 0.0052;
+        p7TargetPitch = THREE.MathUtils.clamp(p7TargetPitch - dy * 0.0040, -0.95, 0.85);
+      });
+      window.addEventListener('pointerup', () => { p7Dragging = false; });
+      window.addEventListener('dblclick', () => {
+        if (activePlaneIdx === 6) { p7TargetYaw = 0; p7TargetPitch = 0; }
+      });
+      window.addEventListener('keydown', (ev) => {
+        if (activePlaneIdx !== 6) return;
+        if (aboutOpen || briefingOpen || arenaOpen || dispatchOpen || vouchOpen || koanOpen) return;
+        if (ev.code === 'ArrowLeft') p7TargetYaw += 0.11;
+        else if (ev.code === 'ArrowRight') p7TargetYaw -= 0.11;
+        else if (ev.code === 'ArrowUp') p7TargetPitch = Math.min(0.85, p7TargetPitch + 0.08);
+        else if (ev.code === 'ArrowDown') p7TargetPitch = Math.max(-0.95, p7TargetPitch - 0.08);
+      });
 
       const planeRail = document.getElementById('planeRail');
       /* [EXTRACTED TO ES MODULE: const RAIL_TITLES =] */
@@ -8041,6 +8270,11 @@ export function startAppCore() {
 
       function renderHoloDock(planeIdx) {
         if (!holoDock) return;
+        if (planeIdx === 6) {
+          holoDock.style.display = 'none';
+          return;
+        }
+        holoDock.style.display = '';
         const keys = PLANE_DOCK_KEYS[planeIdx] || ['0-0'];
         if (keys.indexOf(activeDockRefKey) === -1) activeDockRefKey = keys[0];
         const item = PLANE_EXAMPLES[activeDockRefKey] || PLANE_EXAMPLES[keys[0]];
@@ -9591,38 +9825,80 @@ export function startAppCore() {
           });
           mriTetherGeo.attributes.position.needsUpdate = true;
 
-          // V25.2 Animate Articulated Holographic Human Posture & Color to match active Emotion Stage!
-          const pA = HOLO_EMOTION_POSES[emoIdx] || HOLO_EMOTION_POSES[0];
-          const pB = HOLO_EMOTION_POSES[nextEmoIdx] || pA;
-          const bL = (k) => THREE.MathUtils.lerp(pA[k], pB[k], stageBlend);
-          const breath = Math.sin(t * (emoIdx === 0 ? 5.8 : 2.1)) * (emoIdx === 0 ? 0.03 : 0.015);
-          const scanHead = (emoIdx === 0) ? Math.sin(t * 4.4) * 0.22 : (emoIdx === 1 ? Math.sin(t * 1.1) * 0.08 : 0.0);
-          const shake = (emoIdx === 0) ? Math.sin(t * 24.0) * 0.012 : 0.0;
+          // V45.0 Animate GTA6-Caliber Realistic Skinned Human Posture + Dynamic Studio Rim Light (Skin Never Tinted!)
+          holoHumanGroup.position.set(worldFocus.x + 2.35, 0.98, worldFocus.z + 0.72);
+          holoHumanGroup.lookAt(camera.position.x - 0.85, 1.45, camera.position.z);
+          holoHumanGroup.updateMatrixWorld(true);
 
-          holoBodyMat.color.setHex(curEmo.hex);
-          holoBodyMat.emissive.setHex(curEmo.hex);
-          holoWireMat.color.setHex(curEmo.hex);
-          holoPedestalMat.color.setHex(curEmo.hex);
-          holoPedRing.rotation.z = t * 0.45;
-          holoPedInner.rotation.z = -t * 0.72;
+          p5CharRimLight.color.setHex(curEmo.hex);
+          p5FootHaloMat.color.setHex(curEmo.hex);
+          holoPedInner.rotation.z = -t * 0.45;
 
-          hPelvis.position.y += ((bL('pelY') + breath) - hPelvis.position.y) * 0.1;
-          hSpine.rotation.x += ((bL('spX') + breath * 1.2) - hSpine.rotation.x) * 0.1;
-          hSpine.rotation.y += ((bL('spY') + shake) - hSpine.rotation.y) * 0.1;
-          hHead.rotation.x += (bL('hdX') - hHead.rotation.x) * 0.1;
-          hHead.rotation.y += ((bL('hdY') + scanHead) - hHead.rotation.y) * 0.12;
-          hArmL.sh.rotation.x += (bL('shLX') - hArmL.sh.rotation.x) * 0.1;
-          hArmL.sh.rotation.z += (bL('shLZ') - hArmL.sh.rotation.z) * 0.1;
-          hArmL.el.rotation.x += (bL('elLX') - hArmL.el.rotation.x) * 0.1;
-          hArmR.sh.rotation.x += (bL('shRX') - hArmR.sh.rotation.x) * 0.1;
-          hArmR.sh.rotation.z += (bL('shRZ') - hArmR.sh.rotation.z) * 0.1;
-          hArmR.el.rotation.x += (bL('elRX') - hArmR.el.rotation.x) * 0.1;
-          hLegL.hip.rotation.x += (bL('hipX') - hLegL.hip.rotation.x) * 0.1;
-          hLegL.knee.rotation.x += (bL('kneeX') - hLegL.knee.rotation.x) * 0.1;
-          hLegR.hip.rotation.x += (bL('hipX') - hLegR.hip.rotation.x) * 0.1;
-          hLegR.knee.rotation.x += (bL('kneeX') - hLegR.knee.rotation.x) * 0.1;
-          holoHumanGroup.position.set(worldFocus.x + 2.35, 1.02, worldFocus.z + 0.72);
-          holoHumanGroup.lookAt(camera.position.x - 0.9, 1.8, camera.position.z);
+          if (p5HumanRig.ready) {
+            const pA = HOLO_EMOTION_POSES[emoIdx] || HOLO_EMOTION_POSES[4];
+            const pB = HOLO_EMOTION_POSES[nextEmoIdx] || pA;
+            const bS = (k) => THREE.MathUtils.lerp(pA[k], pB[k], stageBlend);
+            const bV = (k, out) => out.set(
+              THREE.MathUtils.lerp(pA[k][0], pB[k][0], stageBlend),
+              THREE.MathUtils.lerp(pA[k][1], pB[k][1], stageBlend),
+              THREE.MathUtils.lerp(pA[k][2], pB[k][2], stageBlend)
+            ).normalize();
+
+            const breath = Math.sin(t * (emoIdx === 0 ? 4.2 : 1.85)) * (emoIdx === 0 ? 0.022 : 0.012);
+            const sway = Math.sin(t * 0.95) * 0.018;
+            const scanHead = (emoIdx === 0) ? Math.sin(t * 3.2) * 0.14 : Math.sin(t * 0.7) * 0.035;
+            const slerpAlpha = Math.min(1.0, dt * 6.5);
+
+            const qRoot = holoHumanGroup.getWorldQuaternion(new THREE.Quaternion());
+            const qParentWorld = new THREE.Quaternion();
+            const qDeltaChar = new THREE.Quaternion();
+            const qDesiredChar = new THREE.Quaternion();
+            const qTargetLocal = new THREE.Quaternion();
+            const tmpEuler = new THREE.Euler(0, 0, 0, 'YXZ');
+            const tmpVec = new THREE.Vector3();
+
+            const applyEulerCharBone = (bone, rx, ry, rz) => {
+              if (!bone || !bone.parent || !bone.userData.restCharQuat) return;
+              bone.parent.getWorldQuaternion(qParentWorld);
+              tmpEuler.set(rx, ry, rz, 'YXZ');
+              qDeltaChar.setFromEuler(tmpEuler);
+              qDesiredChar.copy(qDeltaChar).multiply(bone.userData.restCharQuat);
+              qTargetLocal.copy(qParentWorld).invert().multiply(qRoot).multiply(qDesiredChar);
+              bone.quaternion.slerp(qTargetLocal, slerpAlpha);
+              bone.updateMatrixWorld(true);
+            };
+
+            const applyDirCharBone = (bone, targetDir) => {
+              if (!bone || !bone.parent || !bone.userData.restCharQuat || !bone.userData.restCharDir) return;
+              bone.parent.getWorldQuaternion(qParentWorld);
+              qDeltaChar.setFromUnitVectors(bone.userData.restCharDir, targetDir);
+              qDesiredChar.copy(qDeltaChar).multiply(bone.userData.restCharQuat);
+              qTargetLocal.copy(qParentWorld).invert().multiply(qRoot).multiply(qDesiredChar);
+              bone.quaternion.slerp(qTargetLocal, slerpAlpha);
+              bone.updateMatrixWorld(true);
+            };
+
+            const B = p5HumanRig.bones;
+            if (B.Hips && p5HumanRig.hipsRestY) {
+              B.Hips.position.y = p5HumanRig.hipsRestY * (1.0 + bS('hipDrop') + breath * 0.35);
+              applyEulerCharBone(B.Hips, 0, sway * 0.6, sway * 0.45);
+            }
+            applyEulerCharBone(B.Spine, bS('spPitch') * 0.45 + breath * 0.35, bS('spYaw') * 0.4, bS('spRoll') * 0.5);
+            applyEulerCharBone(B.Spine1, bS('spPitch') * 0.35 + breath * 0.45, bS('spYaw') * 0.35, bS('spRoll') * 0.3);
+            applyEulerCharBone(B.Spine2, bS('spPitch') * 0.25 + breath * 0.55, bS('spYaw') * 0.25, 0);
+            applyEulerCharBone(B.Neck, bS('hdPitch') * 0.4, bS('hdYaw') * 0.4 + scanHead * 0.4, 0);
+            applyEulerCharBone(B.Head, bS('hdPitch') * 0.65, bS('hdYaw') * 0.65 + scanHead * 0.65, sway * 0.3);
+
+            applyDirCharBone(B.LeftArm, bV('uL', tmpVec));
+            applyDirCharBone(B.LeftForeArm, bV('fL', tmpVec));
+            applyDirCharBone(B.RightArm, bV('uR', tmpVec));
+            applyDirCharBone(B.RightForeArm, bV('fR', tmpVec));
+
+            applyDirCharBone(B.LeftUpLeg, bV('thL', tmpVec));
+            applyDirCharBone(B.LeftLeg, bV('shL', tmpVec));
+            applyDirCharBone(B.RightUpLeg, bV('thR', tmpVec));
+            applyDirCharBone(B.RightLeg, bV('shR', tmpVec));
+          }
 
           // Update #brainEmotionHud live stage readout & active color-coded pill
           if (typeof updateBrainEmotionHud === 'function') {
@@ -9822,239 +10098,75 @@ export function startAppCore() {
           electronCloud.position.y = Math.sin(t * 0.18) * 0.22;
 
         } else if (activePlaneIdx === 6) {
-          // V21.0 HYPER-REALISTIC PLANE 07 CINEMATIC SCALE-OF-LIFE & HOLLYWOOD DRONE CHOREOGRAPHY:
-          // Shot 1 (0.00-0.34): Intimate Street-Canyon & Sidewalk Tracking Shot (eye/low-crane 0.42u = 4.2m height)
-          //                     framing true-scale pedestrians on lit lobby sidewalks/crosswalks, full-sized boulevard cars & overhead viaduct piers!
-          // Shot 2 (0.34-0.68): Rising Banking Viaduct Drone Shot (0.48u -> 2.35u = 23.5m) gliding right alongside the 4-lane
-          //                     Elevated Expressway deck, high-visibility metallic cars, headlights/taillights & off-ramp interchange!
-          // Shot 3 (0.68-1.00): Grand Anamorphic Helicopter Metropolis Pull-Back (2.35u -> 6.85u = 68.5m) revealing the full
-          //                     interconnected night city grid, pier-supported viaduct network, crimson loop & 26 glowing skyscrapers!
-          // V39.0 REVERSE GOOGLE MAPS PULL-OUT ACROSS SOUTHERN CALIFORNIA + 360° FREE LOOK-AROUND
-          if (camera.far < 420) { camera.far = 420; camera.updateProjectionMatrix(); }
-          let camX, camY, camZ, lookX5, lookY5, lookZ5;
-          if (progress < 0.28) {
-            // Phase 1: Street & Viaduct Launch (18 ft -> 220 ft · Costa Mesa / OC Corridor)
-            const u = THREE.MathUtils.smoothstep(progress, 0.0, 0.28);
-            camX = THREE.MathUtils.lerp(-2.1, 4.2, u);
-            camY = THREE.MathUtils.lerp(0.48, 3.6, u);
-            camZ = THREE.MathUtils.lerp(-8.2, -6.4, u);
-            lookX5 = THREE.MathUtils.lerp(0.8, 4.8, u);
-            lookY5 = THREE.MathUtils.lerp(0.35, 1.4, u);
-            lookZ5 = THREE.MathUtils.lerp(-12.5, -16.5, u);
-          } else if (progress < 0.62) {
-            // Phase 2: OC -> Anaheim -> LAX -> DTLA Drone Climb (220 ft -> 14,000 ft)
-            const u = THREE.MathUtils.smoothstep(progress, 0.28, 0.62);
-            camX = THREE.MathUtils.lerp(4.2, -12.0, u);
-            camY = THREE.MathUtils.lerp(3.6, 26.0, u);
-            camZ = THREE.MathUtils.lerp(-6.4, 24.0, u);
-            lookX5 = THREE.MathUtils.lerp(4.8, -14.0, u);
-            lookY5 = THREE.MathUtils.lerp(1.4, 1.5, u);
-            lookZ5 = THREE.MathUtils.lerp(-16.5, -34.0, u);
-          } else {
-            // Phase 3: Stratospheric Reverse Google Maps Pull-Out (14,000 ft -> 88,000 ft Full SoCal Basin)
-            const u = THREE.MathUtils.smoothstep(progress, 0.62, 1.0);
-            camX = THREE.MathUtils.lerp(-12.0, -18.0, u);
-            camY = THREE.MathUtils.lerp(26.0, 92.0, u);
-            camZ = THREE.MathUtils.lerp(24.0, 62.0, u);
-            lookX5 = THREE.MathUtils.lerp(-14.0, -10.0, u);
-            lookY5 = THREE.MathUtils.lerp(1.5, 0.0, u);
-            lookZ5 = THREE.MathUtils.lerp(-34.0, -32.0, u);
-          }
-          camera.position.set(camX, camY, camZ);
-          camera.lookAt(lookX5 + curLookX * 0.85, lookY5 - 0.35 + curLookY * 0.45, lookZ5);
+          // V45.0 GUIDED 6-CITY 1:1 DOWNLOADED MAP-TILE 3D GRID DRONE FLYOVER
+          // Seamlessly flies visitors over ALL 6 global destinations (SoCal -> Osaka -> Sicily -> Seoul -> New York -> France)
+          if (camera.far < 520) { camera.far = 520; camera.updateProjectionMatrix(); }
 
-          // Apply visitor's smooth 360° Free Look-Around yaw/pitch offset on top of the flying drone!
-          p7LookYaw += (p7TargetYaw - p7LookYaw) * Math.min(1, dt * 8.5);
-          p7LookPitch += (p7TargetPitch - p7LookPitch) * Math.min(1, dt * 8.5);
-          if (Math.abs(p7LookYaw) > 0.0005 || Math.abs(p7LookPitch) > 0.0005) {
+          const totalCities = p7CityRigs.length; // 6
+          const scaledProg = THREE.MathUtils.clamp(progress, 0, 0.999999) * totalCities;
+          const cityIdx = Math.min(totalCities - 1, Math.floor(scaledProg));
+          const legT = scaledProg - cityIdx;
+          const activeRig = p7CityRigs[cityIdx] || p7CityRigs[0];
+
+          for (let ci = 0; ci < totalCities; ci++) {
+            p7CityRigs[ci].root.visible = (ci === cityIdx);
+          }
+          activeRig.startDownloadingMapTiles();
+
+          // Evaluate smooth Catmull-Rom drone flight path & look target across the active 1:1 3D tile grid
+          const smoothLeg = THREE.MathUtils.smoothstep(legT, 0.0, 1.0);
+          const camPos = activeRig.camSpline.getPointAt(smoothLeg);
+          const lookPos = activeRig.lookSpline.getPointAt(smoothLeg);
+
+          // Enforce safe ground clearance above downloaded DEM 3D terrain relief (e.g. Mt. Etna 3,357m peak!)
+          const uCam = (camPos.x / P7_GRID_W) + 0.5;
+          const vCam = ((camPos.z - P7_GRID_CZ) / P7_GRID_W) + 0.5;
+          const groundY = activeRig.sampleWorldHeight(uCam, vCam);
+          camPos.y = Math.max(camPos.y, groundY + 6.5);
+
+          // Subtle Cinema FPV drone banking into turns
+          const tanNow = activeRig.camSpline.getTangentAt(smoothLeg);
+          const tanAhead = activeRig.camSpline.getTangentAt(Math.min(1.0, smoothLeg + 0.03));
+          const turnRate = tanNow.x * tanAhead.z - tanNow.z * tanAhead.x;
+          const bankAngle = THREE.MathUtils.clamp(turnRate * 1.35, -0.14, 0.14);
+
+          camera.position.copy(camPos);
+          camera.lookAt(
+            lookPos.x + curLookX * 1.4,
+            Math.max(lookPos.y, groundY * 0.45 + 2.2) + curLookY * 0.9,
+            lookPos.z
+          );
+          camera.rotateZ(bankAngle);
+
+          // Layer smooth 360° visitor Free-Look gimbal offset on top of guided flight
+          p7LookYaw += (p7TargetYaw - p7LookYaw) * Math.min(1, dt * 8.0);
+          p7LookPitch += (p7TargetPitch - p7LookPitch) * Math.min(1, dt * 8.0);
+          if (Math.abs(p7LookYaw) > 0.0004 || Math.abs(p7LookPitch) > 0.0004) {
             camera.rotateY(p7LookYaw);
             camera.rotateX(p7LookPitch);
           }
 
-          // Animate AR pulsing telemetry rings over SoCal landmarks
-          for (let ri = 0; ri < p7ArPulseRings.length; ri++) {
-            const r = p7ArPulseRings[ri];
-            const cyc = (t * 0.55 + r.userData.phase) % 1.0;
-            r.scale.setScalar(0.8 + cyc * 2.4);
-            r.material.opacity = (1.0 - cyc) * 0.72;
+          // Animate pulsing GPS target reticles & distance-adaptive Landmark Callout billboards
+          for (let ri = 0; ri < p7PulseRings.length; ri++) {
+            const rng = p7PulseRings[ri];
+            const cyc = (t * 0.62 + rng.userData.phase) % 1.0;
+            rng.scale.setScalar(0.75 + cyc * 2.15);
+            rng.material.opacity = (1.0 - cyc) * 0.78;
           }
-
-          // V39.0 SOARIN' OVER THE WORLD — Select active global leg (0..5) from auto tour progress or manual chip
-          const activeDestIdx = p7ManualDest >= 0 ? p7ManualDest : Math.min(5, Math.floor(progress * 6));
-          const legProgress = p7ManualDest >= 0 ? progress : ((progress * 6) % 1.0);
-          const destMeta = P7_DESTINATIONS[activeDestIdx] || P7_DESTINATIONS[0];
-          // Toggle visibility cleanly between SoCal (0) and Osaka/Sicily/Seoul/New York/France (1..5)
-          const showSoCal = (activeDestIdx === 0);
-          laOcGroup.visible = showSoCal;
-          socalArLayerGroup.visible = showSoCal && p7ArEnabled;
-          for (let gi = 1; gi <= 5; gi++) {
-            if (p7GlobalGroups[gi]) {
-              p7GlobalGroups[gi].root.visible = (activeDestIdx === gi);
-              p7GlobalGroups[gi].ar.visible = (activeDestIdx === gi) && p7ArEnabled;
+          let nearestLmTitle = activeRig.spec.name;
+          let nearestDist = Infinity;
+          activeRig.landmarkRecords.forEach((rec) => {
+            const d = Math.hypot(camPos.x - rec.x, camPos.z - rec.z);
+            if (d < nearestDist) {
+              nearestDist = d;
+              nearestLmTitle = rec.lm.title;
             }
-          }
-
-          // Update live Global GPS & Altitude telemetry + sync Cesium Google 3D Tiles if active
-          const latNow = activeDestIdx === 0
-            ? THREE.MathUtils.lerp(33.6638, 34.0510, legProgress)
-            : destMeta.lat + Math.sin(legProgress * Math.PI) * 0.015;
-          const lngNow = activeDestIdx === 0
-            ? THREE.MathUtils.lerp(-117.9047, -118.2545, legProgress)
-            : destMeta.lng + Math.cos(legProgress * Math.PI) * 0.015;
-          const altFt = Math.round(THREE.MathUtils.lerp(destMeta.altStart, destMeta.altEnd, Math.pow(legProgress, 1.5)));
-          const ew = lngNow >= 0 ? 'E' : 'W';
-          const gpsEl = document.getElementById('p7GpsBadge');
-          const altEl = document.getElementById('p7AltBadge');
-          if (gpsEl) setTextIfChanged(gpsEl, `${latNow.toFixed(4)}°N ${Math.abs(lngNow).toFixed(4)}°${ew} · ${destMeta.name}`);
-          if (altEl) setTextIfChanged(altEl, `ALT ${altFt.toLocaleString()} FT · DRAG TO LOOK 360°`);
-          window.__p7ActiveScaleTag = destMeta.scaleTag;
-
-          if (p7CesiumActive && p7CesiumViewer && window.Cesium) {
-            const C = window.Cesium;
-            p7CesiumViewer.camera.setView({
-              destination: C.Cartesian3.fromDegrees(lngNow, latNow, Math.max(85, altFt * 0.3048)),
-              orientation: {
-                heading: -0.45 - p7LookYaw,
-                pitch: THREE.MathUtils.lerp(-0.22, -1.12, progress) + p7LookPitch,
-                roll: 0
-              }
-            });
-          }
-
-          // Animate all 156 grounded InstancedMesh pedestrians along sidewalks, crosswalks, plazas & enclosed skybridge
-          for (let i = 0; i < pedestrians.length; i++) {
-            const p = pedestrians[i];
-            const wk = p.path;
-            const dx = wk.x1 - wk.x0, dz = wk.z1 - wk.z0;
-            const pathLen = Math.max(0.2, Math.hypot(dx, dz));
-            p.u += (dt * p.speed * p.dir * (0.85 + Math.abs(paceScale) * 0.25)) / pathLen;
-            if (p.u > 1.0) { p.u = 1.0; p.dir = -1; }
-            else if (p.u < 0.0) { p.u = 0.0; p.dir = 1; }
-
-            // Perpendicular sidewalk lateral offset
-            const nx = -dz / pathLen, nz = dx / pathLen;
-            const px = wk.x0 + dx * p.u + nx * p.lat;
-            const pz = wk.z0 + dz * p.u + nz * p.lat;
-            const strideBob = Math.abs(Math.sin(t * 7.2 + p.phase)) * 0.008;
-            const heading = Math.atan2(dx * p.dir, dz * p.dir);
-            const hs = p.hScale;
-
-            const walkCycle = t * 7.4 + p.phase;
-            const swing = Math.sin(walkCycle) * 0.46; // realistic opposing arm/leg stride angle
-            const cosH = Math.cos(heading), sinH = Math.sin(heading);
-            // Local right-axis vector in world XZ: (cosH, -sinH)
-            const rX = cosH, rZ = -sinH;
-            // Local forward-axis vector in world XZ: (sinH, cosH)
-            const fX = sinH, fZ = cosH;
-
-            // Pelvis / Hips
-            _pedDummy.position.set(px, wk.y + 0.088 * hs + strideBob, pz);
-            _pedDummy.rotation.set(0, heading, 0);
-            _pedDummy.scale.set(hs, hs, hs);
-            _pedDummy.updateMatrix();
-            pedPelvisInst.setMatrixAt(i, _pedDummy.matrix);
-
-            // Tailored Torso / Jacket
-            _pedDummy.position.set(px, wk.y + 0.125 * hs + strideBob, pz);
-            _pedDummy.rotation.set(0.03, heading, Math.sin(walkCycle) * 0.03);
-            _pedDummy.scale.set(hs, hs, hs);
-            _pedDummy.updateMatrix();
-            pedTorsoInst.setMatrixAt(i, _pedDummy.matrix);
-
-            // Neck, Sculpted Head & Hair
-            _pedDummy.position.set(px, wk.y + 0.156 * hs + strideBob, pz);
-            _pedDummy.rotation.set(0, heading, 0);
-            _pedDummy.scale.set(hs, hs, hs);
-            _pedDummy.updateMatrix();
-            pedNeckInst.setMatrixAt(i, _pedDummy.matrix);
-
-            _pedDummy.position.set(px, wk.y + 0.170 * hs + strideBob, pz);
-            _pedDummy.rotation.set(0, heading, 0);
-            _pedDummy.scale.set(hs, hs, hs);
-            _pedDummy.updateMatrix();
-            pedHeadInst.setMatrixAt(i, _pedDummy.matrix);
-
-            _pedDummy.position.set(px - fX * 0.0015 * hs, wk.y + 0.172 * hs + strideBob, pz - fZ * 0.0015 * hs);
-            _pedDummy.rotation.set(-0.08, heading, 0);
-            _pedDummy.scale.set(hs, hs, hs);
-            _pedDummy.updateMatrix();
-            pedHairInst.setMatrixAt(i, _pedDummy.matrix);
-
-            // Left & Right Arms (swinging opposite to legs!)
-            const shOff = 0.0255 * hs;
-            _pedDummy.position.set(px - rX * shOff, wk.y + 0.146 * hs + strideBob, pz - rZ * shOff);
-            _pedDummy.rotation.order = 'YXZ';
-            _pedDummy.rotation.set(-swing * 0.85, heading, 0.06);
-            _pedDummy.scale.set(hs, hs, hs);
-            _pedDummy.updateMatrix();
-            pedArmLInst.setMatrixAt(i, _pedDummy.matrix);
-
-            _pedDummy.position.set(px + rX * shOff, wk.y + 0.146 * hs + strideBob, pz + rZ * shOff);
-            _pedDummy.rotation.set(swing * 0.85, heading, -0.06);
-            _pedDummy.scale.set(hs, hs, hs);
-            _pedDummy.updateMatrix();
-            pedArmRInst.setMatrixAt(i, _pedDummy.matrix);
-
-            // Left & Right Legs (striding forward/backward)
-            const hipOff = 0.0105 * hs;
-            _pedDummy.position.set(px - rX * hipOff, wk.y + 0.080 * hs + strideBob * 0.5, pz - rZ * hipOff);
-            _pedDummy.rotation.set(swing, heading, 0);
-            _pedDummy.scale.set(hs, hs, hs);
-            _pedDummy.updateMatrix();
-            pedLegLInst.setMatrixAt(i, _pedDummy.matrix);
-
-            _pedDummy.position.set(px + rX * hipOff, wk.y + 0.080 * hs + strideBob * 0.5, pz + rZ * hipOff);
-            _pedDummy.rotation.set(-swing, heading, 0);
-            _pedDummy.scale.set(hs, hs, hs);
-            _pedDummy.updateMatrix();
-            pedLegRInst.setMatrixAt(i, _pedDummy.matrix);
-
-            // Grounded Left & Right Shoes tracking foot stride
-            const footStrideL = Math.sin(walkCycle) * 0.028 * hs;
-            const footLiftL = Math.max(0, Math.cos(walkCycle)) * 0.008 * hs;
-            _pedDummy.position.set(px - rX * hipOff + fX * footStrideL, wk.y + 0.004 * hs + footLiftL, pz - rZ * hipOff + fZ * footStrideL);
-            _pedDummy.rotation.set(0, heading, 0);
-            _pedDummy.scale.set(hs, hs, hs);
-            _pedDummy.updateMatrix();
-            pedShoeLInst.setMatrixAt(i, _pedDummy.matrix);
-
-            const footStrideR = -footStrideL;
-            const footLiftR = Math.max(0, -Math.cos(walkCycle)) * 0.008 * hs;
-            _pedDummy.position.set(px + rX * hipOff + fX * footStrideR, wk.y + 0.004 * hs + footLiftR, pz + rZ * hipOff + fZ * footStrideR);
-            _pedDummy.rotation.set(0, heading, 0);
-            _pedDummy.scale.set(hs, hs, hs);
-            _pedDummy.updateMatrix();
-            pedShoeRInst.setMatrixAt(i, _pedDummy.matrix);
-          }
-          [pedHeadInst, pedHairInst, pedNeckInst, pedTorsoInst, pedPelvisInst, pedArmLInst, pedArmRInst, pedLegLInst, pedLegRInst, pedShoeLInst, pedShoeRInst].forEach(im => {
-            im.instanceMatrix.needsUpdate = true;
+            const s = THREE.MathUtils.clamp(d * 0.24, 9.5, 18.5);
+            rec.callout.scale.set(s, s * 0.243, 1);
           });
 
-          // Animate all 78 true-scale 3D vehicles smoothly along multi-lane viaducts, off-ramp, boulevard & loop
-          const vPos = new THREE.Vector3();
-          const vTan = new THREE.Vector3();
-          const vSide = new THREE.Vector3();
-          const vUp = new THREE.Vector3(0, 1, 0);
-          const vLook = new THREE.Vector3();
-          const spdMult = 0.8 + Math.abs(paceScale) * 0.35;
-
-          for (let i = 0; i < highwayVehicles.length; i++) {
-            const v = highwayVehicles[i];
-            if (v.reverse) {
-              v.t -= dt * v.speed * spdMult;
-              if (v.t < 0) v.t += 1;
-            } else {
-              v.t = (v.t + dt * v.speed * spdMult) % 1;
-            }
-            v.curve.getPointAt(v.t, vPos);
-            v.curve.getTangentAt(v.t, vTan).normalize();
-            vSide.crossVectors(vTan, vUp).normalize();
-            vPos.addScaledVector(vSide, v.laneOffset);
-            vPos.y += v.yOffset;
-            v.group.position.copy(vPos);
-            vLook.copy(vPos).addScaledVector(vTan, v.reverse ? -1.0 : 1.0);
-            v.group.lookAt(vLook);
-          }
+          // Clean single-line telemetry in #opticalScaleHud (zero bugging top-right menu!)
+          window.__p7ActiveScaleTag = `DRONE ${activeRig.spec.code} // ${activeRig.spec.name} ◈ ${nearestLmTitle}`;
         }
 
         // De-collided Upper-Atrium 3D Pin Projection (GPU translate3d + Soft Boundary Hysteresis = Zero Flicker)
@@ -10172,12 +10284,7 @@ export function startAppCore() {
             setTextIfChanged(scaleHud, nextScaleTxt);
           }
         }
-        const p7HudEl = document.getElementById('p7DroneHud');
-        if (p7HudEl) {
-          const showP7 = (activePlaneIdx === 6 && !isTransitioning && !gateOpen && !revealRunning);
-          p7HudEl.classList.toggle('visible', showP7);
-          if (p7CesiumLayer) p7CesiumLayer.classList.toggle('active', showP7 && p7CesiumActive);
-        }
+
         const behHud = document.getElementById('brainEmotionHud');
         if (behHud) {
           behHud.classList.toggle('visible', activePlaneIdx === 4 && !isTransitioning && !gateOpen && !revealRunning);
