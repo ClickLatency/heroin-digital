@@ -10891,11 +10891,66 @@ export function startAppCore() {
           const brNCtx = brNoiseCv.getContext('2d');
           const brImg = brNCtx.createImageData(128, 128);
           for (let i = 0; i < brImg.data.length; i += 4) {
-            const v = 110 + ((Math.sin(i * 12.9898) * 43758.5453) % 1) * 45;
-            brImg.data[i] = v; brImg.data[i + 1] = v * 0.94; brImg.data[i + 2] = v * 0.72; brImg.data[i + 3] = 28;
+            const v = 95 + (((Math.sin(i * 12.9898) * 43758.5453) % 1) + 1) * 32;
+            brImg.data[i] = v; brImg.data[i + 1] = v * 0.92; brImg.data[i + 2] = v * 0.66; brImg.data[i + 3] = 26;
           }
           brNCtx.putImageData(brImg, 0, 0);
           const brNoisePat = ctx.createPattern(brNoiseCv, 'repeat');
+
+          // Procedural Backrooms Level 0 damp chevron/arrow wallpaper pattern
+          const wpCv = document.createElement('canvas');
+          wpCv.width = 48; wpCv.height = 64;
+          const wpCtx = wpCv.getContext('2d');
+          wpCtx.fillStyle = 'rgba(0,0,0,0)';
+          wpCtx.fillRect(0, 0, 48, 64);
+          wpCtx.strokeStyle = 'rgba(54, 45, 18, 0.24)';
+          wpCtx.lineWidth = 1.6;
+          for (let y = 8; y < 64; y += 16) {
+            wpCtx.beginPath();
+            wpCtx.moveTo(6, y); wpCtx.lineTo(14, y - 6); wpCtx.lineTo(22, y);
+            wpCtx.moveTo(30, y + 6); wpCtx.lineTo(38, y); wpCtx.lineTo(46, y + 6);
+            wpCtx.stroke();
+          }
+          wpCtx.fillStyle = 'rgba(40, 34, 14, 0.16)';
+          wpCtx.fillRect(23, 0, 2, 64);
+          const brWallPat = ctx.createPattern(wpCv, 'repeat');
+
+          // Helper: 3D-perspective rectangular recessed fluorescent ceiling troffer with louvers
+          function drawCeilingTroffer(cx, cy, wTop, wBot, h, alpha, flicker) {
+            ctx.save();
+            ctx.globalAlpha = alpha * flicker;
+            // Volumetric light cone spilling down into hallway air
+            const cone = ctx.createRadialGradient(cx, cy + h * 0.6, wBot * 0.15, cx, cy + h * 4.5, wBot * 2.4);
+            cone.addColorStop(0, 'rgba(255, 252, 224, 0.62)');
+            cone.addColorStop(0.32, 'rgba(226, 206, 128, 0.24)');
+            cone.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = cone;
+            ctx.fillRect(cx - wBot * 2.6, cy - h, wBot * 5.2, h * 11);
+
+            // Recessed metallic housing trapezoid
+            ctx.beginPath();
+            ctx.moveTo(cx - wTop * 0.5, cy - h * 0.5);
+            ctx.lineTo(cx + wTop * 0.5, cy - h * 0.5);
+            ctx.lineTo(cx + wBot * 0.5, cy + h * 0.5);
+            ctx.lineTo(cx - wBot * 0.5, cy + h * 0.5);
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(255, 253, 232, 0.94)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(72, 66, 44, 0.85)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Louver crossbars inside fixture
+            ctx.strokeStyle = 'rgba(130, 122, 86, 0.42)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(cx - (wTop + wBot) * 0.24, cy);
+            ctx.lineTo(cx + (wTop + wBot) * 0.24, cy);
+            ctx.moveTo(cx, cy - h * 0.5);
+            ctx.lineTo(cx, cy + h * 0.5);
+            ctx.stroke();
+            ctx.restore();
+          }
 
           function drawBackrooms(now) {
             const gateEl = document.getElementById('arrivalGate');
@@ -10905,157 +10960,136 @@ export function startAppCore() {
               const H = Math.floor(window.innerHeight * dpr);
               if (bgCv.width !== W || bgCv.height !== H) { bgCv.width = W; bgCv.height = H; }
 
-              // Authentic 60Hz fluorescent ballast flicker + subtle breathing camera sway
               const t = now * 0.001;
-              const flicker = 0.95 + Math.sin(t * 28.0) * 0.018 + (Math.sin(t * 7.3) * Math.sin(t * 19.1) > 0.88 ? -0.09 : 0);
-              const vpX = W * 0.56 + Math.sin(t * 0.35) * W * 0.006;
-              const vpY = H * 0.44 + Math.cos(t * 0.28) * H * 0.004;
+              const flicker = 0.955 + Math.sin(t * 32.0) * 0.015 + (Math.sin(t * 6.7) * Math.sin(t * 23.3) > 0.91 ? -0.10 : 0);
+              const vpX = W * 0.62 + Math.sin(t * 0.32) * W * 0.005;
+              const vpY = H * 0.42 + Math.cos(t * 0.26) * H * 0.003;
+              const floorY = H * 0.70;
 
-              // 1. Deep atmospheric Backrooms Level 0 base volume
-              const baseG = ctx.createRadialGradient(vpX, vpY, W * 0.02, vpX, vpY, Math.max(W, H) * 0.82);
-              baseG.addColorStop(0, '#96874a');
-              baseG.addColorStop(0.28, '#6e6231');
-              baseG.addColorStop(0.62, '#3d361b');
+              // 1. Atmospheric Backrooms Level 0 base volume
+              const baseG = ctx.createRadialGradient(vpX, vpY, W * 0.02, vpX, vpY, Math.max(W, H) * 0.84);
+              baseG.addColorStop(0, '#a49552');
+              baseG.addColorStop(0.28, '#756834');
+              baseG.addColorStop(0.62, '#413a1c');
               baseG.addColorStop(1, '#121007');
               ctx.fillStyle = baseG;
               ctx.fillRect(0, 0, W, H);
 
-              // 2. Perspective acoustic ceiling plane with recessed fluorescent troffers
-              const ceilH = H * 0.30;
+              // 2. Acoustic drop-ceiling plane + perspective tile grid
               const ceilG = ctx.createLinearGradient(0, 0, 0, vpY);
-              ceilG.addColorStop(0, '#2c2817');
-              ceilG.addColorStop(0.55, '#59512d');
-              ceilG.addColorStop(1, '#7c713f');
+              ceilG.addColorStop(0, '#2a2615');
+              ceilG.addColorStop(0.55, '#5b532f');
+              ceilG.addColorStop(1, '#847843');
               ctx.fillStyle = ceilG;
-              ctx.beginPath();
-              ctx.moveTo(0, 0); ctx.lineTo(W, 0); ctx.lineTo(W, vpY); ctx.lineTo(0, vpY);
-              ctx.closePath();
-              ctx.fill();
+              ctx.fillRect(0, 0, W, vpY);
 
-              // Perspective ceiling tile grid lines
-              ctx.strokeStyle = 'rgba(28, 24, 12, 0.36)';
+              ctx.strokeStyle = 'rgba(26, 22, 10, 0.34)';
               ctx.lineWidth = Math.max(1, dpr);
-              for (let i = -6; i <= 6; i++) {
+              for (let i = -7; i <= 7; i++) {
                 ctx.beginPath();
-                ctx.moveTo(vpX + i * W * 0.22, 0);
-                ctx.lineTo(vpX + i * W * 0.025, vpY);
+                ctx.moveTo(vpX + i * W * 0.21, 0);
+                ctx.lineTo(vpX + i * W * 0.02, vpY);
                 ctx.stroke();
               }
-              for (let r = 1; r <= 7; r++) {
-                const frac = Math.pow(r / 7, 1.85);
-                const y = vpY * (1 - frac);
-                ctx.beginPath();
-                ctx.moveTo(0, y); ctx.lineTo(W, y);
-                ctx.stroke();
-              }
-
-              // Glowing recessed fluorescent ceiling light troffers + volumetric light cones
-              const troffers = [
-                { x: W * 0.22, y: H * 0.14, rx: W * 0.14, ry: H * 0.045, a: 0.72 },
-                { x: W * 0.78, y: H * 0.16, rx: W * 0.16, ry: H * 0.052, a: 0.88 },
-                { x: W * 0.64, y: H * 0.31, rx: W * 0.10, ry: H * 0.028, a: 0.68 },
-                { x: W * 0.82, y: H * 0.34, rx: W * 0.09, ry: H * 0.024, a: 0.56 }
-              ];
-              troffers.forEach(tr => {
-                ctx.save();
-                ctx.globalAlpha = tr.a * flicker;
-                // Volumetric light cone spilling down onto walls
-                const cone = ctx.createRadialGradient(tr.x, tr.y, tr.ry * 0.4, tr.x, tr.y + H * 0.18, tr.rx * 2.1);
-                cone.addColorStop(0, 'rgba(255, 252, 226, 0.85)');
-                cone.addColorStop(0.28, 'rgba(232, 214, 134, 0.32)');
-                cone.addColorStop(1, 'rgba(0, 0, 0, 0)');
-                ctx.fillStyle = cone;
-                ctx.fillRect(0, 0, W, H * 0.75);
-                // Crisp hot fluorescent diffuser bar
-                ctx.fillStyle = 'rgba(255, 254, 240, 0.92)';
-                ctx.beginPath();
-                ctx.ellipse(tr.x, tr.y, tr.rx * 0.42, tr.ry * 0.34, 0, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
-              });
-
-              // 3. Left & Right Backrooms Level 0 receding walls + open side corridor doorway
-              // Left shadow partition wall
-              const leftWallG = ctx.createLinearGradient(0, 0, W * 0.32, 0);
-              leftWallG.addColorStop(0, '#2a2410');
-              leftWallG.addColorStop(0.75, '#4c431f');
-              leftWallG.addColorStop(1, '#312b13');
-              ctx.fillStyle = leftWallG;
-              ctx.fillRect(0, ceilH * 0.55, W * 0.24, H * 0.56);
-
-              // Deep recessed corridor opening on right-midground (gives real depth!)
-              const hallG = ctx.createLinearGradient(W * 0.70, vpY, W * 0.96, vpY);
-              hallG.addColorStop(0, 'rgba(18, 15, 7, 0.82)');
-              hallG.addColorStop(0.45, 'rgba(138, 124, 62, 0.45)');
-              hallG.addColorStop(1, 'rgba(195, 178, 96, 0.65)');
-              ctx.fillStyle = hallG;
-              ctx.fillRect(W * 0.70, H * 0.22, W * 0.30, H * 0.50);
-
-              // Subtle moist wallpaper water-stain & vertical seam texture
-              ctx.save();
-              ctx.globalAlpha = 0.14;
-              for (let x = 0; x < W; x += Math.max(24, W * 0.045)) {
-                ctx.fillStyle = (Math.floor(x) % 2 === 0) ? '#1c180a' : '#b8a85e';
-                ctx.fillRect(x, H * 0.16, Math.max(2, dpr * 1.5), H * 0.54);
-              }
-              ctx.restore();
-
-              // 4. Damp office carpet perspective floor + rubber baseboard trim
-              const floorY = H * 0.69;
-              ctx.fillStyle = '#1b170c';
-              ctx.fillRect(0, floorY - 8 * dpr, W, 10 * dpr); // Dark rubber baseboard
-
-              const carpetG = ctx.createLinearGradient(0, floorY, 0, H);
-              carpetG.addColorStop(0, '#3a3219');
-              carpetG.addColorStop(0.35, '#272110');
-              carpetG.addColorStop(1, '#0e0c06');
-              ctx.fillStyle = carpetG;
-              ctx.fillRect(0, floorY, W, H - floorY);
-
-              // Carpet perspective weave lines
-              ctx.strokeStyle = 'rgba(12, 10, 5, 0.32)';
-              for (let r = 1; r <= 10; r++) {
-                const y = floorY + Math.pow(r / 10, 1.7) * (H - floorY);
+              for (let r = 1; r <= 8; r++) {
+                const y = vpY * (1 - Math.pow(r / 8, 1.9));
                 ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
               }
 
-              // Soft CRT desk/monitor contact shadow + warm amber power LED bounce on carpet
-              const deskShadow = ctx.createRadialGradient(W * 0.5, H * 0.88, W * 0.06, W * 0.5, H * 0.90, W * 0.36);
-              deskShadow.addColorStop(0, 'rgba(0, 0, 0, 0.86)');
-              deskShadow.addColorStop(0.65, 'rgba(0, 0, 0, 0.42)');
-              deskShadow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-              ctx.fillStyle = deskShadow;
+              // Real 3D-projected rectangular fluorescent ceiling troffers
+              drawCeilingTroffer(W * 0.18, H * 0.11, W * 0.22, W * 0.17, H * 0.048, 0.88, flicker);
+              drawCeilingTroffer(W * 0.82, H * 0.11, W * 0.22, W * 0.17, H * 0.048, 0.94, flicker);
+              drawCeilingTroffer(W * 0.38, H * 0.26, W * 0.12, W * 0.095, H * 0.026, 0.72, flicker);
+              drawCeilingTroffer(W * 0.78, H * 0.27, W * 0.13, W * 0.10, H * 0.028, 0.82, flicker);
+              drawCeilingTroffer(W * 0.66, H * 0.35, W * 0.075, W * 0.06, H * 0.016, 0.62, flicker);
+
+              // 3. Architectural Backrooms Level 0 walls, partition pillar & receding corridor
+              // Left foreground wall pillar
+              const lWall = ctx.createLinearGradient(0, 0, W * 0.24, 0);
+              lWall.addColorStop(0, '#2c2611');
+              lWall.addColorStop(0.82, '#574d24');
+              lWall.addColorStop(1, '#312b13');
+              ctx.fillStyle = lWall;
+              ctx.fillRect(0, H * 0.16, W * 0.23, floorY - H * 0.16);
+
+              // Right mid-distance wall & recessed corridor opening
+              const rWall = ctx.createLinearGradient(W * 0.76, 0, W, 0);
+              rWall.addColorStop(0, '#363015');
+              rWall.addColorStop(0.22, '#6f6331');
+              rWall.addColorStop(1, '#928345');
+              ctx.fillStyle = rWall;
+              ctx.fillRect(W * 0.76, H * 0.18, W * 0.24, floorY - H * 0.18);
+
+              // Overlay repeating damp chevron wallpaper pattern on walls
+              if (brWallPat) {
+                ctx.save();
+                ctx.globalAlpha = 0.65;
+                ctx.fillStyle = brWallPat;
+                ctx.fillRect(0, H * 0.16, W, floorY - H * 0.16);
+                ctx.restore();
+              }
+
+              // Damp water-stain shadow band along lower wall near baseboard
+              const dampG = ctx.createLinearGradient(0, floorY - H * 0.12, 0, floorY);
+              dampG.addColorStop(0, 'rgba(20, 17, 7, 0)');
+              dampG.addColorStop(1, 'rgba(18, 15, 6, 0.56)');
+              ctx.fillStyle = dampG;
+              ctx.fillRect(0, floorY - H * 0.12, W, H * 0.12);
+
+              // 4. Dark rubber cove baseboard + damp speckled office carpet floor
+              ctx.fillStyle = '#19150b';
+              ctx.fillRect(0, floorY - 7 * dpr, W, 9 * dpr);
+
+              const carpetG = ctx.createLinearGradient(0, floorY, 0, H);
+              carpetG.addColorStop(0, '#3e361b');
+              carpetG.addColorStop(0.35, '#272211');
+              carpetG.addColorStop(1, '#0d0b05');
+              ctx.fillStyle = carpetG;
               ctx.fillRect(0, floorY, W, H - floorY);
 
-              // Coiled dark CRT power & VGA cables in right foreground with subtle rim specular
+              // Monitor grounded ambient-occlusion shadow + warm amber LED spill on carpet
+              const aoShadow = ctx.createRadialGradient(W * 0.5, H * 0.89, W * 0.06, W * 0.5, H * 0.90, W * 0.36);
+              aoShadow.addColorStop(0, 'rgba(0, 0, 0, 0.88)');
+              aoShadow.addColorStop(0.65, 'rgba(0, 0, 0, 0.42)');
+              aoShadow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+              ctx.fillStyle = aoShadow;
+              ctx.fillRect(0, floorY, W, H - floorY);
+
+              const ledBounce = ctx.createRadialGradient(W * 0.60, H * 0.87, 2, W * 0.60, H * 0.87, W * 0.11);
+              ledBounce.addColorStop(0, 'rgba(255, 118, 36, 0.24)');
+              ledBounce.addColorStop(1, 'rgba(255, 118, 36, 0)');
+              ctx.fillStyle = ledBounce;
+              ctx.fillRect(W * 0.45, floorY, W * 0.35, H - floorY);
+
+              // Coiled dark CRT power & VGA cables in right foreground with rim highlight
               for (let c = 0; c < 6; c++) {
                 ctx.beginPath();
-                ctx.moveTo(W * 0.64, H * (0.76 + c * 0.036));
+                ctx.moveTo(W * 0.63, H * (0.76 + c * 0.036));
                 ctx.bezierCurveTo(
                   W * (0.74 + (c % 2) * 0.04), H * (0.73 + c * 0.042),
-                  W * (0.84 - (c % 3) * 0.02), H * (0.85 + c * 0.024),
-                  W * 1.02, H * (0.75 + c * 0.038)
+                  W * (0.85 - (c % 3) * 0.02), H * (0.86 + c * 0.022),
+                  W * 1.02, H * (0.76 + c * 0.036)
                 );
-                ctx.strokeStyle = 'rgba(10, 9, 7, 0.92)';
-                ctx.lineWidth = (5.5 - c * 0.35) * dpr;
+                ctx.strokeStyle = 'rgba(9, 8, 6, 0.94)';
+                ctx.lineWidth = (5.8 - c * 0.38) * dpr;
                 ctx.stroke();
-                ctx.strokeStyle = 'rgba(155, 140, 95, 0.14)';
+                ctx.strokeStyle = 'rgba(175, 160, 108, 0.16)';
                 ctx.lineWidth = 1.2 * dpr;
                 ctx.stroke();
               }
 
-              // 5. Fine photographic film grain + cinematic vignette
+              // 5. Fine 35mm photographic grain + optical lens vignette
               if (brNoisePat) {
                 ctx.save();
-                ctx.globalAlpha = 0.55;
-                ctx.translate((now * 0.17) % 128, (now * 0.11) % 128);
+                ctx.globalAlpha = 0.52;
+                ctx.translate((now * 0.15) % 128, (now * 0.10) % 128);
                 ctx.fillStyle = brNoisePat;
                 ctx.fillRect(-128, -128, W + 256, H + 256);
                 ctx.restore();
               }
               const vig = ctx.createRadialGradient(W * 0.5, H * 0.48, Math.min(W, H) * 0.28, W * 0.5, H * 0.5, Math.max(W, H) * 0.72);
               vig.addColorStop(0, 'rgba(0,0,0,0)');
-              vig.addColorStop(1, 'rgba(4, 3, 1, 0.76)');
+              vig.addColorStop(1, 'rgba(4, 3, 1, 0.78)');
               ctx.fillStyle = vig;
               ctx.fillRect(0, 0, W, H);
             }
