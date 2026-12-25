@@ -313,10 +313,10 @@ export const PLANES = [
             tag: 'PLANE 05 // AI FOR HUMAN CONNECTION · ACCESSIBILITY & MENTORSHIP',
             pillar: 'SPEECH-RESTORING BCIS · REAL-TIME TRANSLATION · DAILY P2P MENTORSHIP',
             title: 'Technology should bring people back together, not isolate them.',
-            lead: 'Brain-computer interfaces now restore speech to paralyzed patients, and real-time translation breaks language barriers worldwide. Five years of daily youth coaching and mentorship at XP League OC taught us that real progress always serves human connection and self-betterment.',
+            lead: 'Brain-computer interfaces now restore speech to paralyzed patients, and real-time translation breaks language barriers worldwide. For the last 6 years, daily youth coaching and mentorship at XP League OC taught us that real progress always serves human connection and self-betterment.',
             offshoots: [
               {
-                seed: 'PROJECT 13 // 5+ YRS DAILY OPS & LAST ORIGINAL FOUNDING U18 ORG',
+                seed: 'PROJECT 13 // 6 YRS DAILY OPS & LAST ORIGINAL FOUNDING U18 ORG',
                 product: 'In operation since 2020: Calvin Tampubolon and Jeffrey Okabe lead XP League Orange County, the longest-standing U18 National Championship-earning org, only esports org to produce multiple FNCS competitors & pros, and PlayVS Collegiate & HS Fortnite National Champions. Anchored under BYTE.',
                 gate: 'The Last Original Founding Organization in National U18 Esports | $350K+ client ops revenue',
                 snapId: 'xploc-founding-org'
@@ -330,7 +330,7 @@ export const PLANES = [
               {
                 seed: 'PROJECT 15 // SOVEREIGN COGNITIVE GRAPHS & MODEL SELF-ITERATION',
                 product: 'Transparent inner decision and emotion graphs authored and owned by the human user, paired with self-iterating agent memory so growth compounds without manipulative feeds.',
-                gate: 'Unites 5+ years of real human team-building with 26-pass agentic software architecture',
+                gate: 'Unites 6 years of real human team-building with 26-pass agentic software architecture',
                 snapId: 'mcp-regulation'
               }
             ]
@@ -483,7 +483,7 @@ export const PLANES = [
               },
               {
                 seed: '24 // 知は力なり — 共に学び、より良い未来を築くパートナーへ',
-                product: '初期$1,500創業枠（15.25%）、R1 AI基盤枠（月$250-$500）、$10エメラルド挑戦、チップ支援、$4.99市民評議会まで、志を共有する全ての人に扉を開いている。',
+                product: '初期$2,500創業枠（15.25%）、R1 AI基盤枠（月$250-$500）、$10エメラルド挑戦、チップ支援、$4.99市民評議会まで、志を共有する全ての人に扉を開いている。',
                 gate: '下の「支援・出資 / Donate | Invest」から全プロジェクト詳細と協業ロゴを確認可能',
                 snapId: 'multi-sector-b2b-b2c-np'
               }
@@ -509,7 +509,7 @@ export const PLANES = [
               },
               {
                 seed: 'PROJECT 24 // ECOSYSTEM MVP V1 → OPEN FOR ALIGNED PARTNERS & INVESTORS',
-                product: 'Every entry lane is live today: $1,500 Founding Debt-Clear (15.25%), $250-$500/mo Round 1 AI Stack, $10 Emerald Flip, Supporter Tip Jar, and $4.99 Sovereign Council.',
+                product: 'Every entry lane is live today: $2,500 Founding Debt-Clear (15.25%), $250-$500/mo Round 1 AI Stack, $10 Emerald Flip, Supporter Tip Jar, and $4.99 Sovereign Council.',
                 gate: 'Open "Donate | Invest" below to inspect all 17 project snapshots & partner credentials',
                 snapId: 'multi-sector-b2b-b2c-np'
               }
@@ -559,7 +559,7 @@ export const FOUNDING_QUOTES = [
           eye: 'MASLOW ROW THREE · 05',
           ja: 'アルゴリズムは孤独を売る。本物の居場所は、毎日現場で肩を並べる仲間としか作れない。',
           en: 'Algorithms sell isolation. Real belonging is built shoulder to shoulder, showing up every single day.',
-          tag: '2+ YEARS DAILY LIVE OPS // XP LEAGUE OC'
+          tag: '6 YEARS DAILY LIVE OPS // XP LEAGUE OC'
         },
         {
           huge: 'ONE BOND',

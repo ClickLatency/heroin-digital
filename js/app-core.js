@@ -14017,14 +14017,14 @@ export function startAppCore() {
       function updatePitchSim() {
         const rangeEl = document.getElementById('simRevRange');
         const mult = rangeEl ? parseFloat(rangeEl.value || '2') : 2;
-        const foundingCash = simFoundingOn ? 1500 : 0;
+        const foundingCash = simFoundingOn ? 2500 : 0;
         const foundingEq = simFoundingOn ? 15.0 : 0.0;
         const foundingBonusTickets = simFoundingOn ? 12 : 0;
         const stackCash3m = simStackMonthly * 3;
         const stackEq = simStackMonthly === 500 ? 5.0 : (simStackMonthly === 250 ? 2.5 : 0.0);
         const stackBonusTickets = simStackMonthly === 500 ? 15 : (simStackMonthly === 250 ? 6 : 0);
         const totalCash = foundingCash + stackCash3m;
-        // Any $1,500+ commitment also includes the +0.25% Instant Founder System Charter floor!
+        // Any $1,500-$2,500+ full-tier commitment also includes the +0.25% Instant Founder System Charter floor!
         const charterFloor = (totalCash >= 1500) ? 0.25 : 0.0;
         const totalEq = foundingEq + stackEq + charterFloor;
         const totalBonusTickets = foundingBonusTickets + stackBonusTickets;
@@ -14038,8 +14038,8 @@ export function startAppCore() {
         if (fBtn) {
           fBtn.classList.toggle('active', simFoundingOn);
           fBtn.textContent = isJa
-            ? `創業投資 ($1,500 · 15%): ${simFoundingOn ? 'ON' : 'OFF'}`
-            : `FOUNDING ($1,500 · 15%): ${simFoundingOn ? 'ON' : 'OFF'}`;
+            ? `創業投資 ($2,500 · 15%): ${simFoundingOn ? 'ON' : 'OFF'}`
+            : `FOUNDING ($2,500 · 15%): ${simFoundingOn ? 'ON' : 'OFF'}`;
         }
         [0, 250, 500].forEach(val => {
           const b = document.getElementById('simStack' + val);
@@ -14111,10 +14111,10 @@ export function startAppCore() {
 
         setTxt('pt1Tag', '創業投資家（1回限り） // FOUNDING INVESTOR', 'FOUNDING INVESTOR · ONE-TIME');
         setTxt('pt1Desc',
-          '現在の負債・クレジット残高を整理し、雑音のない健全な財務基盤へ移行するための初期$1,500。100%を財務整理へ直接充当し、私自身が私的消費に1セントも使えない形で厳格に管理します。これにより初期15%の持分を付与します。',
+          '現在の負債・クレジット残高を整理し、雑音のない健全な財務基盤へ移行するための初期$2,500。100%を財務整理へ直接充当し、私自身が私的消費に1セントも使えない形で厳格に管理します。これにより初期15%の持分を付与します。',
           '100% ring-fenced directly toward clearing current debt and credit stack so I can move forward with a clear, focused financial path. I will not be able to spend a single dime of this on discretionary expenses. Earns 15% Founding Investor ownership.'
         );
-        setTxt('pt1Foot', '100% 財務整理に限定充当 · 初期評価基準 $10K', '100% DEBT CLEAR · +12 BONUS TICKETS + LIFETIME MEMBER');
+        setTxt('pt1Foot', '100% 財務整理に限定充当 · +12枚ボーナス抽選＋永久会員', '100% DEBT CLEAR · +12 BONUS TICKETS + LIFETIME MEMBER');
 
         setTxt('pt2Tag', 'ラウンド1 · 3ヶ月コミット（AI基盤費）', 'ROUND 1 · 3-MONTH COMMITMENT');
         setTxt('pt2Desc',
@@ -14147,11 +14147,11 @@ export function startAppCore() {
           '私は1人で空論を描いているのではありません。背後にはXP League Orange Countyの現地スタッフおよびオンライン・コーチ陣という実働チームが控えています。毎週の育成指導、大会運営、選手管理、顧客対応を現場で回しており、私たちが開発するツールやプロセスを即座に実戦検証できる生きた環境がすでに存在します。',
           'I am not building in isolation. Behind me is a real team of XP League Orange County staff and coaches operating both locally on-site and online. They run structured coaching, tournament operations, player development, and live client communication every week, giving our software, processes, and databases an immediate real-world proving ground.'
         );
-        setTxt('brTeam2Tag', 'LIVE DAILY PROGRAM // 2年以上の毎日現場コミットメント', 'LIVE DAILY PROGRAM // 2+ YEARS CONTINUOUS PRESENCE');
+        setTxt('brTeam2Tag', 'LIVE DAILY PROGRAM // ここ6年間の毎日現場コミットメント', 'LIVE DAILY PROGRAM // 6 YEARS CONTINUOUS PRESENCE');
         setTxt('brTeam2Title', '毎日欠かさず現場に立ち続ける責任と継続力', 'Present, Accountable & Engaged Every Single Day');
         setTxt('brTeam2Body',
-          '私たちが動かしているのは、創業者自身が毎日現場に立ち、判断し、関わり続けることを求められるライブ運営プログラムです。この重責を2年以上にわたり安定して維持してきた実績は、現場の負荷が高まっても逃げず、スタッフと顧客のために仕組みでボトルネックを解消し続ける実行力の証明です。',
-          'This is a live, daily operational program that requires me to be present, responsive, and actively engaged every single day. Holding this role up consistently for over 2 years proves operational durability: I show up when things get heavy, deliver for staff and clients, and engineer systems that remove friction from the inside out.'
+          '私たちが動かしているのは、創業者自身が毎日現場に立ち、判断し、関わり続けることを求められるライブ運営プログラムです。この重責をここ6年間にわたり安定して維持してきた実績は、現場の負荷が高まっても逃げず、スタッフと顧客のために仕組みでボトルネックを解消し続ける実行力の証明です。',
+          'This is a live, daily operational program that requires me to be present, responsive, and actively engaged every single day. Holding this role up consistently for the last 6 years proves operational durability: I show up when things get heavy, deliver for staff and clients, and engineer systems that remove friction from the inside out.'
         );
         setTxt('brProof1', '毎日運営 (2020〜)', 'DAILY OPS (SINCE 2020)');
         setTxt('brProof2', '管理規模 / 累計到達', 'MEMBERS / CLICKS ACCRUED');
@@ -14180,7 +14180,7 @@ export function startAppCore() {
           '現地・オンラインコーチのオンボーディング手順、ブラインド検証、障害の自動テスト化、30/60/90日採算ゲートを標準化。創業者の暗黙知を、訓練された現場リーダー誰もが再現できる運用マニュアルへ変換しています。',
           'Standardized local/online coach onboarding, blind-cohort verification, incident-to-test conversion, and 30/60/90-day unit-margin gates that turn founder intuition into a repeatable operating manual any trained lead can execute.'
         );
-        setTxt('brApp3Foot', '2年以上の毎日稼働で磨き上げた実務手順', 'BATTLE-TESTED OVER 2+ YEARS OF DAILY OPERATIONS');
+        setTxt('brApp3Foot', 'ここ6年間の毎日稼働で磨き上げた実務手順', 'BATTLE-TESTED OVER THE LAST 6 YEARS OF DAILY OPERATIONS');
 
         setTxt('brApp4Tag', '04 // ナレッジベース実装', '04 // KNOWLEDGE BASES');
         setTxt('brApp4Title', '構造化プレイブックと組織記憶グラフ', 'Institutional Memory & Playbook Graphs');
@@ -14203,8 +14203,8 @@ export function startAppCore() {
         setTxt('pcTh3', '最初の検証現場', 'FIRST PROVING GROUND');
         setTxt('pcTh4', '核となる規律', 'CORE DISCIPLINE');
 
-        setTxt('pcKazzCap', '負債整理$1,500（15%）＋AI基盤月$250〜$500（2.5%〜5%）。第2ラウンドは初月比売上連動。', '$1,500 ring-fenced debt clear (15%) + $250-$500/mo AI stack (2.5%-5%). Round 2 indexed to revenue.');
-        setTxt('pcKazzGround', 'XP League OC現地・オンラインチーム、2年以上の毎日稼働、$350K+運用実績。', 'XP League OC local & online staff, 2+ yrs daily live ops, $350K+ client ops revenue.');
+        setTxt('pcKazzCap', '負債整理$2,500（15%）＋AI基盤月$250〜$500（2.5%〜5%）。第2ラウンドは初月比売上連動。', '$2,500 ring-fenced debt clear (15%) + $250-$500/mo AI stack (2.5%-5%). Round 2 indexed to revenue.');
+        setTxt('pcKazzGround', 'XP League OC現地・オンラインチーム、6年間の毎日稼働、$350K+運用実績。', 'XP League OC local & online staff, 6 yrs daily live ops, $350K+ client ops revenue.');
         setTxt('pcKazzDisc', 'まず負債をゼロ化し、毎日動く現場実務からソフト・ハード・DBを直接鍛え上げる。', 'Zero-burn debt clearance first; build software, hardware & DBs directly from live daily operations.');
 
         setTxt('pcAppleCap', 'VWバスとHP-65売却で$1,300調達（1976年）。翌年マークラ氏が$250K出資し約1/3取得。', '$1,300 from selling a VW Microbus & HP-65 calculator; then $250K from Mike Markkula (1977) for ~1/3.');
@@ -14224,13 +14224,13 @@ export function startAppCore() {
         setTxt('pp2Tag', '共通点 02 // 資料より「創る人」への信頼', 'SHARED TRAIT 02 // BUILDER OVER DECK');
         setTxt('pp2Desc', '初期AppleやFacebookの支援者は完成品を買ったのではなく、毎日現場で手を動かしやり抜く創業者の執念と実行力に投資しました。', 'Early Facebook and Apple angels did not buy a finished conglomerate; they backed an obsessed builder who shipped daily and owned the product end to end.');
         setTxt('pp3Tag', '共通点 03 // 資本と数字への誠実さ', 'SHARED TRAIT 03 // CAPITAL HONESTY');
-        setTxt('pp3Desc', 'Rampが徹底した財務規律を貫いたように、Kazzも初期$1,500を負債整理に100%限定し、第2ラウンドは売上実績に完全連動させています。', 'Like Ramp’s focus on real unit economics and honest repricing, Kazz ring-fences 100% of the $1,500 founding ask to debt clearance and ties Round 2 strictly to revenue growth.');
+        setTxt('pp3Desc', 'Rampが徹底した財務規律を貫いたように、Kazzも初期$2,500を負債整理に100%限定し、第2ラウンドは売上実績に完全連動させています。', 'Like Ramp’s focus on real unit economics and honest repricing, Kazz ring-fences 100% of the $2,500 founding ask to debt clearance and ties Round 2 strictly to revenue growth.');
 
         setTxt('dealH3mSub', '財務整理とAIスタック本格稼働', 'Debt-Free Focus & AI Stack Live');
         setTxt('dealH6mSub', '売上連動R2と有償パイロット拡張', 'Revenue-Indexed Expansion & Pilots');
         setTxt('dealH1ySub', '複数産業への本格展開準備', 'Multi-Vertical Institutional Readiness');
         setTxt('dealLanePrompt', '個別シットダウンの議題を選択 // SELECT YOUR 1-ON-1 AGENDA', 'SELECT YOUR 1-ON-1 SIT-DOWN AGENDA');
-        setTxt('brLane1', '01 · 創業投資家枠（$1,500 · 15%持分）', '01 · FOUNDING INVESTOR ($1,500 · 15%)');
+        setTxt('brLane1', '01 · 創業投資家枠（$2,500 · 15%持分）', '01 · FOUNDING INVESTOR ($2,500 · 15%)');
         setTxt('brLane2', '02 · ラウンド1 AI基盤枠（月$250-$500 · 3ヶ月）', '02 · ROUND 1 AI STACK ($250-$500/MO · 3 MO)');
         setTxt('brLane3', '03 · 現場運営＆XPLOCチーム視察', '03 · LIVE OPS & XPLOC TEAM WALKTHROUGH');
         setTxt('brLane4', '04 · ラウンド2（6ヶ月）＆個別資料開示', '04 · ROUND 2 (6 MO) & DATA ROOM');
@@ -14606,16 +14606,16 @@ export function startAppCore() {
           'Every dystopian story puts the machine in the foreground and tells human beings to get on the tracks or get out of the way. Every future worth living in puts human beings in the center and makes technology ambient, reliable, and invisible. We do not build AI harnesses, hardware telemetry, and clean databases to replace coaches, builders, or parents. We build them to strip away administrative rot and software failure so a leader can look the person across from them in the eye and give them 100% of their presence.'
         );
         setM('mf3Num', '第三条 // 現場の床から、直接あなたへ（GO DIRECT）', 'ARTICLE III // GOING DIRECT FROM THE ARENA FLOOR');
-        setM('mf3Title', '2年以上、毎日現場に立ち続けた事実だけが言葉に重みを与える。', 'Two years of showing up every single day beats any press release.');
+        setM('mf3Title', '6年間、毎日現場に立ち続けた事実だけが言葉に重みを与える。', 'Six years of showing up every single day beats any press release.');
         setM('mf3Body',
-          '巨大な既存企業は資金も人員も広報網も持っています。小さな挑戦者がそれを覆す唯一の武器は、圧倒的な熱量と現場の真実です。私はXP League Orange Countyの現地・オンラインのスタッフとコーチ陣と共に、2年以上にわたり毎日欠かさず現場に立ち、家族や若い選手たちと向き合い続けてきました。毎日の継続だけは誰にも偽装できません。私たちが作るすべての仕組みは、机上の空論ではなくこの現場の汗から生まれています。',
-          'Incumbents have bigger budgets, louder intermediaries, and polished credentials. An insurgent movement wins on intensity and proximity to truth. For over two years, alongside our local and online XP League Orange County staff and coaches, I have shown up every single day to serve real families and young competitors. You cannot fake daily presence. Every tool we are building grows out of real sweat on that floor, not a whiteboard fantasy.'
+          '巨大な既存企業は資金も人員も広報網も持っています。小さな挑戦者がそれを覆す唯一の武器は、圧倒的な熱量と現場の真実です。私はXP League Orange Countyの現地・オンラインのスタッフとコーチ陣と共に、ここ6年間毎日欠かさず現場に立ち、家族や若い選手たちと向き合い続けてきました。毎日の継続だけは誰にも偽装できません。私たちが作るすべての仕組みは、机上の空論ではなくこの現場の汗から生まれています。',
+          'Incumbents have bigger budgets, louder intermediaries, and polished credentials. An insurgent movement wins on intensity and proximity to truth. For the last 6 years, alongside our local and online XP League Orange County staff and coaches, I have shown up every single day to serve real families and young competitors. You cannot fake daily presence. Every tool we are building grows out of real sweat on that floor, not a whiteboard fantasy.'
         );
         setM('mf4Num', '第四条 // 点と点を結ぶ「一つの生涯事業」', 'ARTICLE IV // THE SPACE BETWEEN THE FACTS');
         setM('mf4Title', '創業者から、人々へ。生涯をかけて積み上げる最後の城。', 'Why this is one lifelong work, by the founder, for the people.');
         setM('mf4Body',
-          'なぜ日々の育成現場、マズロー第3階層の「居場所と結束」、決定論的AIハーネス、エッジ基板、そして領収書まで100%公開する初期$1,500の負債整理ラウンドが一つに繋がっているのか。それは、立ち位置を日替わりで変える者に「複利」は決して宿らないからです。誠実に働き、真実を語り、仲間に報いる人間がゼロから永続する機構を築けることを証明する。仲介者は使いません。私自身の言葉と責任で、直接あなたをこの旅へ招きます。',
-          'Why connect youth coaching, Maslow’s third row of human belonging, deterministic software verification, edge hardware, and a $1,500 personal-debt-clearance ask with every receipt in plain sight? Because you cannot compound something if you keep changing what you stand for. All of it is one lifelong mission: proving that sovereign, disciplined people who tell the truth and care deeply about craft can still build enduring institutions together from scratch. I am not filtering this through gatekeepers. I am coming directly to you.'
+          'なぜ日々の育成現場、マズロー第3階層の「居場所と結束」、決定論的AIハーネス、エッジ基板、そして領収書まで100%公開する初期$2,500の負債整理ラウンドが一つに繋がっているのか。それは、立ち位置を日替わりで変える者に「複利」は決して宿らないからです。誠実に働き、真実を語り、仲間に報いる人間がゼロから永続する機構を築けることを証明する。仲介者は使いません。私自身の言葉と責任で、直接あなたをこの旅へ招きます。',
+          'Why connect youth coaching, Maslow’s third row of human belonging, deterministic software verification, edge hardware, and a $2,500 personal-debt-clearance ask with every receipt in plain sight? Because you cannot compound something if you keep changing what you stand for. All of it is one lifelong mission: proving that sovereign, disciplined people who tell the truth and care deeply about craft can still build enduring institutions together from scratch. I am not filtering this through gatekeepers. I am coming directly to you.'
         );
       }
 

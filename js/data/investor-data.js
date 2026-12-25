@@ -462,16 +462,16 @@ export const DISPATCH_POSTS = [
           metaEn: 'DISPATCH 02 · HUMAN COHESION & DAILY OPS',
           metaJa: '論考 02 · マズロー第3階層と現場運営',
           date: '2026-12-24 · 5 MIN READ',
-          titleEn: 'Maslow’s Third Row: What 2+ Years of Daily Youth & Esports Operations Taught Me About Belonging',
-          titleJa: 'マズローの第3階層：2年以上の毎日現場運営が教えてくれた「居場所と結束」の作り方',
+          titleEn: 'Maslow’s Third Row: What 6 Years of Daily Youth & Esports Operations Taught Me About Belonging',
+          titleJa: 'マズローの第3階層：6年間の毎日現場運営が教えてくれた「居場所と結束」の作り方',
           paragraphsEn: [
             'According to the WHO Commission on Social Connection, 1 in 6 people worldwide now live with chronic loneliness, carrying health damage comparable to smoking 15 cigarettes a day. Modern social feeds monetize isolation by substituting passive scrolling for real shared responsibility.',
-            'For over two years, I have shown up every single day to help lead XP League Orange County alongside our local and online staff and coaches. When young players and families walk into a structured environment where coaches hold high standards, track real improvement, and stand beside them through wins and losses, isolation disappears naturally.',
+            'For the last 6 years, I have shown up every single day to help lead XP League Orange County alongside our local and online staff and coaches. When young players and families walk into a structured environment where coaches hold high standards, track real improvement, and stand beside them through wins and losses, isolation disappears naturally.',
             'Technology should never try to replace human presence. Its job is to clear away scheduling friction, surface clean performance truth, and free coaches and leaders to focus 100% on the human sitting in front of them.'
           ],
           paragraphsJa: [
             'WHOの報告によれば、世界の6人に1人が慢性的な孤独を抱えています。現代のSNSフィードは、現実の共同作業を受動的なスクロールに置き換えることで孤立を収益化してきました。',
-            '私は2年以上にわたり、XP League Orange Countyの現地・オンラインのスタッフ＆コーチ陣と共に毎日欠かさず現場に立ち続けてきました。規律ある目標、客観的な成長記録、勝敗を共にする仲間の存在が揃ったとき、孤立は自然に消えていきます。',
+            '私はここ6年間、XP League Orange Countyの現地・オンラインのスタッフ＆コーチ陣と共に毎日欠かさず現場に立ち続けてきました。規律ある目標、客観的な成長記録、勝敗を共にする仲間の存在が揃ったとき、孤立は自然に消えていきます。',
             'テクノロジーは人間の存在を代替するべきではありません。日程調整や記録の摩擦を消し去り、現場のリーダーが目の前の人間に100%向き合える余白を作ることこそが本来の役割です。'
           ],
           seedComments: [
@@ -506,11 +506,11 @@ export const DISPATCH_POSTS = [
           titleJa: 'まず足元を澄ませる：誇張されたピッチ劇よりも正直な初期資本計算が強い理由',
           paragraphsEn: [
             'Early-stage fundraising has developed a bad habit of theater: founders invent eight-figure valuations on empty decks while quietly fighting personal credit drag behind the curtain.',
-            'When you invite friends, family, and early believers into your corner, radical honesty is the only foundation that ages well. Clearing $1,500 of existing credit drag with 100% ring-fenced receipts, funding live AI compute transparently at $250-$500/month, and indexing Round 2 strictly to real Month-1 revenue growth keeps incentives aligned on day one and year five.'
+            'When you invite friends, family, and early believers into your corner, radical honesty is the only foundation that ages well. Clearing $2,500 of existing credit drag with 100% ring-fenced receipts, funding live AI compute transparently at $250-$500/month, and indexing Round 2 strictly to real Month-1 revenue growth keeps incentives aligned on day one and year five.'
           ],
           paragraphsJa: [
             '初期の資金調達には「劇場型」の悪癖があります。裏で個人の財務ノイズを抱えたまま、実体のないスライドに数十億円の評価額を並べるやり方です。',
-            '身近な支援者を招き入れるなら、徹底した透明性だけが5年後も信頼を守ります。初期$1,500を100%負債整理に限定して領収を開示し、AI計算資源を実費ベースで積み上げ、第2ラウンドを初月比の売上成長に完全連動させる。これが私たちの誠実さの形です。'
+            '身近な支援者を招き入れるなら、徹底した透明性だけが5年後も信頼を守ります。初期$2,500を100%負債整理に限定して領収を開示し、AI計算資源を実費ベースで積み上げ、第2ラウンドを初月比の売上成長に完全連動させる。これが私たちの誠実さの形です。'
           ],
           seedComments: [
             { handle: 'Alex K. · Early Supporter', crest: 'CITIZEN #007 · COHORT I', founder: false, body: 'Seeing exact dollar ring-fencing and revenue-indexed R2 math instead of buzzwords is genuinely refreshing.' }
