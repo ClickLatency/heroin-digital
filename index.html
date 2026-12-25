@@ -11996,7 +11996,7 @@
       mitosisGroup.add(centrosomePoleL); mitosisGroup.add(centrosomePoleR);
 
       const mitochondriaList = [];
-      const mitoGeo = new THREE.CapsuleGeometry ? new THREE.CapsuleGeometry(0.055, 0.12, 6, 10) : new THREE.CylinderGeometry(0.055, 0.055, 0.18, 10);
+      const mitoGeo = (typeof THREE.CapsuleGeometry === 'function') ? new THREE.CapsuleGeometry(0.055, 0.12, 6, 10) : new THREE.CylinderGeometry(0.055, 0.055, 0.18, 10);
       const mitoMat = new THREE.MeshPhysicalMaterial({ color: 0xf59e0b, emissive: 0x78350f, roughness: 0.25, clearcoat: 0.9, transparent: true, opacity: 0.88 });
       for (let m = 0; m < 14; m++) {
         const mm = new THREE.Mesh(mitoGeo, mitoMat);
@@ -12510,7 +12510,7 @@
           // Cerebellum & Brainstem
           g.fillStyle = 'rgba(148, 163, 184, 0.36)';
           g.beginPath(); g.ellipse(174, 170, 26, 20, 0.2, 0, Math.PI * 2); g.fill(); g.stroke();
-          g.beginPath(); g.roundRect(126, 148, 22, 58, 8); g.fill();
+          g.beginPath(); if (g.roundRect) g.roundRect(126, 148, 22, 58, 8); else g.rect(126, 148, 22, 58); g.fill();
         } else if (viewType === 'cor') {
           // Coronal bilateral hemisphere cross-section + ventricles + brainstem
           ['-1', '1'].forEach(s => {
@@ -12529,7 +12529,7 @@
           g.beginPath(); g.ellipse(140, 116, 8, 15, 0.25, 0, Math.PI * 2); g.fill();
           // Brainstem base
           g.fillStyle = 'rgba(148, 163, 184, 0.34)';
-          g.beginPath(); g.roundRect(116, 162, 24, 46, 9); g.fill();
+          g.beginPath(); if (g.roundRect) g.roundRect(116, 162, 24, 46, 9); else g.rect(116, 162, 24, 46); g.fill();
         } else {
           // Axial horizontal slice (left & right hemispheres + interhemispheric fissure + ventricles)
           ['-1', '1'].forEach(s => {
