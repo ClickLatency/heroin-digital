@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja" translate="no" class="notranslate">
 <head>
-  <!-- heroin.digital v27.0 // ACES Filmic Look-Dev + Procedural GLSL SDF + 30deg Isometric SVG + 4K/WebM Export -->
+  <!-- heroin.digital v28.0 // Visual Ascension Pass: PMREMGenerator Studio Env + Continuous Optical Bloom + PCFSoftShadowMap + All-Plane PBR & GLSL Shaders -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>KAZZ // 超次元統括機構 · SOVEREIGN ARCHITECTURE</title>
@@ -10699,12 +10699,78 @@
       }
       window.__lookdevMotionScale = 1.0;
       window.__lookdevRoughness = 0.36;
+      window.__lookdevBloomScale = 1.0;
+      window.__lookdevEnvIntensity = 1.25;
+
+      // V28.0 Real-Time Soft Shadows (PCFSoftShadowMap)
+      if (renderer.shadowMap) {
+        renderer.shadowMap.enabled = true;
+        if (typeof THREE.PCFSoftShadowMap !== 'undefined') {
+          renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        }
+      }
+
+      // V28.0 Global PMREMGenerator HDR Studio Softbox Environment Map
+      // Gives all 81+ metallic/clearcoat PBR assets across all 7 planes real studio specular reflections
+      let pmremEnvTex = null;
+      try {
+        if (typeof THREE.PMREMGenerator === 'function') {
+          const pmremGen = new THREE.PMREMGenerator(renderer);
+          pmremGen.compileEquirectangularShader && pmremGen.compileEquirectangularShader();
+          const envScene = new THREE.Scene();
+          envScene.background = new THREE.Color(0x040710);
+
+          // Overhead warm-gold key softbox
+          const keyPanel = new THREE.Mesh(
+            new THREE.PlaneGeometry(18, 10),
+            new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 1.95, 1.35), side: THREE.DoubleSide })
+          );
+          keyPanel.position.set(4, 10, 4);
+          keyPanel.lookAt(0, 0, 0);
+          envScene.add(keyPanel);
+
+          // Left cool-cyan rim strip
+          const cyanStrip = new THREE.Mesh(
+            new THREE.PlaneGeometry(16, 4.5),
+            new THREE.MeshBasicMaterial({ color: new THREE.Color(0.55, 2.2, 2.35), side: THREE.DoubleSide })
+          );
+          cyanStrip.position.set(-11, 3, -5);
+          cyanStrip.lookAt(0, 0, 0);
+          envScene.add(cyanStrip);
+
+          // Right amber/violet edge accent panel
+          const violetStrip = new THREE.Mesh(
+            new THREE.PlaneGeometry(14, 4.0),
+            new THREE.MeshBasicMaterial({ color: new THREE.Color(1.45, 0.85, 2.1), side: THREE.DoubleSide })
+          );
+          violetStrip.position.set(11, 2, -6);
+          violetStrip.lookAt(0, 0, 0);
+          envScene.add(violetStrip);
+
+          // Ground obsidian bounce card
+          const bounceCard = new THREE.Mesh(
+            new THREE.PlaneGeometry(24, 24),
+            new THREE.MeshBasicMaterial({ color: new THREE.Color(0.14, 0.18, 0.28), side: THREE.DoubleSide })
+          );
+          bounceCard.position.set(0, -9, 0);
+          bounceCard.rotation.x = -Math.PI / 2;
+          envScene.add(bounceCard);
+
+          const envRT = pmremGen.fromScene(envScene, 0.04);
+          pmremEnvTex = envRT.texture;
+          scene.environment = pmremEnvTex;
+          pmremGen.dispose();
+        }
+      } catch (e) {
+        console.warn('PMREM studio env fallback:', e);
+      }
 
       const uTime = { value: 0 };
 
       // V16.3 Dual-Framebuffer Cinema & TikTok PMV Velocity-Edit Post-Processing Pipeline
-      const initRtW = Math.max(1, Math.floor(window.innerWidth * 1.0));
-      const initRtH = Math.max(1, Math.floor(window.innerHeight * 1.0));
+      const _optDpr = Math.min(window.devicePixelRatio || 1, 1.45);
+      const initRtW = Math.max(1, Math.floor(window.innerWidth * _optDpr));
+      const initRtH = Math.max(1, Math.floor(window.innerHeight * _optDpr));
       const optRT = new THREE.WebGLRenderTarget(
         initRtW, initRtH,
         { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, format: THREE.RGBAFormat }
@@ -10896,22 +10962,24 @@
 
             vec2 px = 1.0 / max(uRes, vec2(1.0));
             vec3 bloomAcc = vec3(0.0);
-            float flareSpread = 1.6 + uPunch * 2.4 + uTransVel * 4.2;
-            vec2 offs[8];
-            offs[0] = vec2( 2.4,  0.0); offs[1] = vec2(-2.4,  0.0);
-            offs[2] = vec2( 6.2,  0.0); offs[3] = vec2(-6.2,  0.0);
-            offs[4] = vec2( 0.0,  2.4); offs[5] = vec2( 0.0, -2.4);
-            offs[6] = vec2( 2.8,  2.2); offs[7] = vec2(-2.8, -2.2);
-            for (int i = 0; i < 8; i++) {
+            float flareSpread = 1.45 + uPunch * 2.4 + uTransVel * 4.2;
+            vec2 offs[12];
+            offs[0]  = vec2( 2.2,  0.0); offs[1]  = vec2(-2.2,  0.0);
+            offs[2]  = vec2( 5.8,  0.0); offs[3]  = vec2(-5.8,  0.0);
+            offs[4]  = vec2( 0.0,  2.2); offs[5]  = vec2( 0.0, -2.2);
+            offs[6]  = vec2( 2.6,  2.4); offs[7]  = vec2(-2.6, -2.4);
+            offs[8]  = vec2(-2.6,  2.4); offs[9]  = vec2( 2.6, -2.4);
+            offs[10] = vec2( 9.5,  0.0); offs[11] = vec2(-9.5,  0.0);
+            for (int i = 0; i < 12; i++) {
               vec3 s = texture2D(tDiffuse, clamp(vUv + offs[i] * px * flareSpread, 0.001, 0.999)).rgb;
               float lum = dot(s, vec3(0.2126, 0.7152, 0.0722));
-              float mask = smoothstep(0.40, 0.95, lum);
-              float w = (i < 4) ? 0.18 : 0.09;
+              float mask = smoothstep(0.48, 1.02, lum);
+              float w = (i < 4) ? 0.15 : ((i < 10) ? 0.08 : 0.075);
               bloomAcc += s * mask * w;
             }
 
-            vec3 col = baseCol + bloomAcc * (uBloom + uPunch * 0.55 + uTransVel * 0.65);
-            col = acesToneMap(col * 1.08);
+            vec3 col = baseCol + bloomAcc * (uBloom + uPunch * 0.52 + uTransVel * 0.62);
+            col = acesToneMap(col * 1.05);
 
             float vig = smoothstep(1.08, 0.26, dist * (1.0 + (uVignette + uTransVel * 0.35) * 0.55));
             col *= mix(0.64, 1.0, vig);
@@ -10934,8 +11002,20 @@
       // V27.0 Calibrated Studio 3-Point Key/Fill/Rim Rig + Volumetric Dust Motes
       const hemiLight = new THREE.HemisphereLight(0x8be4f5, 0x070a14, 0.50);
       scene.add(hemiLight);
-      const keyLight = new THREE.DirectionalLight(0xffe0b2, 1.55);
+      const keyLight = new THREE.DirectionalLight(0xffe0b2, 1.58);
       keyLight.position.set(14, 18, 12);
+      keyLight.castShadow = true;
+      if (keyLight.shadow) {
+        keyLight.shadow.mapSize.width = 1024;
+        keyLight.shadow.mapSize.height = 1024;
+        keyLight.shadow.camera.near = 2;
+        keyLight.shadow.camera.far = 65;
+        keyLight.shadow.camera.left = -22;
+        keyLight.shadow.camera.right = 22;
+        keyLight.shadow.camera.top = 22;
+        keyLight.shadow.camera.bottom = -22;
+        keyLight.shadow.bias = -0.0005;
+      }
       scene.add(keyLight);
       const rimLight = new THREE.DirectionalLight(0x5efce8, 1.15);
       rimLight.position.set(-16, 11, -14);
@@ -11470,6 +11550,48 @@
       tessCoreGroup.position.set(-0.4, 2.85, -10.5);
       wTess.add(tessCoreGroup);
 
+      // V28.0 Plane 02 Procedural GLSL 4D Iridescent Hypercube Core Shader
+      const tessCorePrismMat = new THREE.ShaderMaterial({
+        uniforms: { uTime: uTime },
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        side: THREE.DoubleSide,
+        vertexShader: `
+          varying vec3 vNorm;
+          varying vec3 vView;
+          varying vec3 vPos;
+          void main() {
+            vPos = position;
+            vec4 mv = modelViewMatrix * vec4(position, 1.0);
+            vNorm = normalize(normalMatrix * normal);
+            vView = normalize(-mv.xyz);
+            gl_Position = projectionMatrix * mv;
+          }
+        `,
+        fragmentShader: `
+          precision highp float;
+          uniform float uTime;
+          varying vec3 vNorm;
+          varying vec3 vView;
+          varying vec3 vPos;
+          void main() {
+            float ndv = abs(dot(normalize(vNorm), normalize(vView)));
+            float fresnel = pow(1.0 - ndv, 2.6);
+            float wave = 0.5 + 0.5 * sin(vPos.x * 4.5 + vPos.y * 3.8 - uTime * 1.9);
+            vec3 gold = vec3(0.98, 0.76, 0.42);
+            vec3 cyan = vec3(0.35, 0.98, 0.90);
+            vec3 viol = vec3(0.66, 0.54, 0.98);
+            vec3 col = mix(cyan, gold, fresnel);
+            col = mix(col, viol, wave * 0.35);
+            float alpha = clamp(0.10 + fresnel * 0.55 + wave * 0.08, 0.0, 0.72);
+            gl_FragColor = vec4(col * (0.85 + fresnel * 0.8), alpha);
+          }
+        `
+      });
+      const tessCorePrism = new THREE.Mesh(new THREE.OctahedronGeometry(1.18, 2), tessCorePrismMat);
+      tessCoreGroup.add(tessCorePrism);
+
       // 16 4D vertices of a hypercube: (±1, ±1, ±1, ±1) and 32 edges (differing in 1 coordinate)
       const TESS_VERTS_4D = [];
       for (let i = 0; i < 16; i++) {
@@ -11830,6 +11952,45 @@
       w1.visible = false;
       scene.add(w1);
       worldGroups.push(w1);
+
+      // V28.0 Plane 03 Procedural GLSL Relativistic Accretion & Lensing Halo
+      const cosmosLensMat = new THREE.ShaderMaterial({
+        uniforms: { uTime: uTime },
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        side: THREE.DoubleSide,
+        vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          precision highp float;
+          uniform float uTime;
+          varying vec2 vUv;
+          void main() {
+            vec2 p = vUv * 2.0 - 1.0;
+            float r = length(p);
+            float ang = atan(p.y, p.x);
+            float ring = exp(-pow((r - 0.54) * 7.2, 2.0));
+            float outer = exp(-pow((r - 0.68) * 4.5, 2.0)) * 0.45;
+            float swirl = 0.55 + 0.45 * sin(ang * 5.0 - uTime * 1.4 + r * 14.0);
+            float doppler = 0.65 + 0.35 * cos(ang + 0.6);
+            vec3 hotGold = vec3(1.0, 0.80, 0.44);
+            vec3 hotCyan = vec3(0.36, 0.96, 0.94);
+            vec3 col = mix(hotCyan, hotGold, doppler) * (ring * swirl + outer);
+            float mask = (1.0 - smoothstep(0.84, 0.99, r)) * smoothstep(0.28, 0.42, r);
+            gl_FragColor = vec4(col * mask * 0.95, clamp((ring + outer) * mask * 0.68, 0.0, 0.75));
+          }
+        `
+      });
+      const cosmosLensDisc = new THREE.Mesh(new THREE.PlaneGeometry(16.5, 16.5), cosmosLensMat);
+      cosmosLensDisc.position.set(0, 1.6, -24.0);
+      cosmosLensDisc.rotation.x = -0.32;
+      w1.add(cosmosLensDisc);
 
       // 0. Multi-Spectral Deep-Space Starfield (4,600 stars with spectral O/B/A/G/K/M color temperatures)
       const sGeo = new THREE.BufferGeometry();
@@ -13674,7 +13835,7 @@
         cube.needsUpdate = true;
         return cube;
       }
-      const pbrStudioEnv = buildPbrStudioEnvCube();
+      const pbrStudioEnv = (typeof pmremEnvTex !== 'undefined' && pmremEnvTex) ? pmremEnvTex : buildPbrStudioEnvCube();
 
       function buildPbrOrganicMicroTex(contrast, ribStripes) {
         const cv = document.createElement('canvas');
@@ -14373,6 +14534,44 @@
       const w5ViaductRimLight = new THREE.PointLight(0x67e8f9, 1.15, 46);
       w5ViaductRimLight.position.set(6.5, 8.5, -16.5);
       w5.add(w5ViaductRimLight);
+
+      // V28.0 Plane 07 Procedural SoCal Twilight Atmospheric Horizon Dome (Pacific Dusk -> Amber Horizon)
+      const w5TwilightMat = new THREE.ShaderMaterial({
+        uniforms: { uTime: uTime },
+        side: THREE.BackSide,
+        depthWrite: false,
+        vertexShader: `
+          varying vec3 vWorldPos;
+          void main() {
+            vec4 wp = modelMatrix * vec4(position, 1.0);
+            vWorldPos = wp.xyz;
+            gl_Position = projectionMatrix * viewMatrix * wp;
+          }
+        `,
+        fragmentShader: `
+          precision highp float;
+          uniform float uTime;
+          varying vec3 vWorldPos;
+          void main() {
+            vec3 d = normalize(vWorldPos);
+            float h = clamp(d.y * 1.45 + 0.14, 0.0, 1.0);
+            vec3 zenith  = vec3(0.015, 0.025, 0.065);
+            vec3 midSky  = vec3(0.055, 0.085, 0.175);
+            vec3 horizon = vec3(0.32, 0.18, 0.12);
+            vec3 sunset  = vec3(0.62, 0.34, 0.16);
+            vec3 col = mix(horizon, midSky, smoothstep(0.0, 0.32, h));
+            col = mix(col, zenith, smoothstep(0.28, 0.85, h));
+            // Westward Pacific coastal twilight glow
+            float westGlow = pow(max(0.0, dot(normalize(vec2(d.x, d.z)), normalize(vec2(-0.65, -0.75)))), 4.0);
+            float horizBand = exp(-abs(h - 0.08) * 9.5);
+            col += sunset * westGlow * horizBand * 0.65;
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `
+      });
+      const w5TwilightDome = new THREE.Mesh(new THREE.SphereGeometry(118, 32, 20), w5TwilightMat);
+      w5TwilightDome.position.set(0, 6, -18);
+      w5.add(w5TwilightDome);
 
       // 1. Procedural High-Resolution PBR Skyscraper Curtain-Wall Facade Textures (Lit Interior Offices, Mullions & Spandrels)
       function buildSkyscraperFacadeTextures(seedShift, warmRatio) {
@@ -18065,12 +18264,13 @@
 
         const speedStress = Math.min(1.0, Math.max(0, (Math.abs(paceScale) - 1.0) / 2.2));
         optUniforms.uChroma.value = 0.00022 + speedStress * 0.0022;
-        optUniforms.uBloom.value = 0.36 + kickPulse * 0.06 + (activePlaneIdx === 2 ? 0.10 : 0.0);
-        optUniforms.uVignette.value = activePlaneIdx === 3 ? 0.56 : 0.32;
+        const _ldBloomK = (typeof window.__lookdevBloomScale === 'number' ? window.__lookdevBloomScale : 1.0);
+        optUniforms.uBloom.value = (0.34 + kickPulse * 0.06 + (activePlaneIdx === 2 ? 0.10 : 0.0)) * _ldBloomK;
+        optUniforms.uVignette.value = activePlaneIdx === 3 ? 0.48 : 0.24;
         optUniforms.uPunch.value = transitionPunch;
 
         try {
-          if (pmvTransActive || transitionPunch > 0.012) {
+          if (pmvTransActive || transitionPunch > 0.012 || _ldBloomK > 0.02) {
             renderer.setRenderTarget(optRT);
             renderer.render(scene, camera);
             renderer.setRenderTarget(null);
@@ -18252,6 +18452,87 @@
             console.warn('WebM record failed:', err);
           }
         }
+
+        const blmSlider = document.getElementById('ldBlmSlider');
+        const blmVal = document.getElementById('ldBlmVal');
+        const envSlider = document.getElementById('ldEnvSlider');
+        const envVal = document.getElementById('ldEnvVal');
+
+        if (blmSlider) {
+          blmSlider.addEventListener('input', () => {
+            const v = parseFloat(blmSlider.value);
+            window.__lookdevBloomScale = isNaN(v) ? 1.0 : v;
+            if (blmVal) blmVal.textContent = window.__lookdevBloomScale.toFixed(2) + 'x';
+          });
+        }
+
+        function applyEnvIntensity(val) {
+          window.__lookdevEnvIntensity = val;
+          try {
+            worldGroups.forEach(grp => {
+              if (!grp || !grp.traverse) return;
+              grp.traverse(obj => {
+                if (!obj || !obj.isMesh || !obj.material) return;
+                const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+                for (let i = 0; i < mats.length; i++) {
+                  const m = mats[i];
+                  if (m && (m.isMeshStandardMaterial || m.isMeshPhysicalMaterial)) {
+                    const baseK = (typeof m.metalness === 'number' && m.metalness > 0.35) ? 1.0 : 0.72;
+                    m.envMapIntensity = val * baseK;
+                  }
+                }
+              });
+            });
+          } catch (_) {}
+        }
+
+        if (envSlider) {
+          envSlider.addEventListener('input', () => {
+            const v = parseFloat(envSlider.value) || 1.25;
+            if (envVal) envVal.textContent = v.toFixed(2);
+            applyEnvIntensity(v);
+          });
+        }
+
+        // V28.0 Global All-Asset PBR Ascension Pass across all 7 planes
+        (function ascendAllWorldAssets() {
+          try {
+            let upgradedCount = 0;
+            worldGroups.forEach(grp => {
+              if (!grp || !grp.traverse) return;
+              grp.traverse(obj => {
+                if (!obj || !obj.isMesh || !obj.material) return;
+                const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+                let isOpaqueHero = true;
+                for (let i = 0; i < mats.length; i++) {
+                  const m = mats[i];
+                  if (!m) continue;
+                  if (m.transparent || m.opacity < 0.95) isOpaqueHero = false;
+                  if (m.isMeshStandardMaterial || m.isMeshPhysicalMaterial) {
+                    if (!m.envMap && typeof pmremEnvTex !== 'undefined' && pmremEnvTex) {
+                      m.envMap = pmremEnvTex;
+                    }
+                    const isMetal = (typeof m.metalness === 'number' && m.metalness > 0.35);
+                    m.envMapIntensity = isMetal ? 1.32 : 0.92;
+                    if (m.isMeshPhysicalMaterial && typeof m.clearcoat === 'number' && m.clearcoat < 0.2 && !m.transparent) {
+                      m.clearcoat = 0.24;
+                      m.clearcoatRoughness = 0.28;
+                    }
+                    m.needsUpdate = true;
+                    upgradedCount++;
+                  }
+                }
+                if (isOpaqueHero && !obj.isInstancedMesh) {
+                  obj.castShadow = true;
+                  obj.receiveShadow = true;
+                }
+              });
+            });
+            window.__v28UpgradedMaterials = upgradedCount;
+          } catch (e) {
+            console.warn('v28 ascension pass skipped:', e);
+          }
+        })();
 
         if (snap4kBtn) snap4kBtn.addEventListener('click', capture4kPng);
         if (recWebmBtn) recWebmBtn.addEventListener('click', record10sWebm);
@@ -23105,6 +23386,14 @@ Seal: ${computeVouchSeal(role + '|' + name + '|' + body)}`);
     <div class="ld-row">
       <div class="ld-lbl"><span>ROUGHNESS</span><span id="ldRghVal" class="ld-val">0.36</span></div>
       <input type="range" id="ldRghSlider" class="ld-slider" min="0.05" max="0.95" step="0.02" value="0.36" />
+    </div>
+    <div class="ld-row">
+      <div class="ld-lbl"><span>OPTICAL BLOOM</span><span id="ldBlmVal" class="ld-val">1.00x</span></div>
+      <input type="range" id="ldBlmSlider" class="ld-slider" min="0.00" max="2.00" step="0.05" value="1.00" />
+    </div>
+    <div class="ld-row">
+      <div class="ld-lbl"><span>PMREM REFLECT</span><span id="ldEnvVal" class="ld-val">1.25</span></div>
+      <input type="range" id="ldEnvSlider" class="ld-slider" min="0.20" max="2.40" step="0.05" value="1.25" />
     </div>
     <div class="ld-actions">
       <button type="button" id="ldSnap4kBtn" class="ld-btn" title="Save 3840x2160 PNG (Shortcut: S)">4K PNG [S]</button>
