@@ -4861,6 +4861,212 @@
       color: #A7F3D0;
     }
 
+
+    /* === v16.3 TIKTOK PMV / VELOCITY-EDIT CINEMATIC TRANSITION OVERLAYS === */
+    .pmv-scope-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: clamp(22px, 3.6vh, 36px);
+      background: #010206;
+      z-index: 9;
+      pointer-events: none;
+      transform: scaleY(0);
+      transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+    .pmv-scope-bar.top {
+      top: 0;
+      transform-origin: top center;
+      border-bottom: 1px solid rgba(248, 196, 113, 0.32);
+    }
+    .pmv-scope-bar.bot {
+      bottom: 0;
+      transform-origin: bottom center;
+      border-top: 1px solid rgba(94, 252, 232, 0.28);
+    }
+    .pmv-scope-bar.active {
+      transform: scaleY(1);
+    }
+
+    .pmv-impact-stamp {
+      position: fixed;
+      inset: 0;
+      z-index: 8;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(1.28);
+      will-change: transform, opacity;
+    }
+    .pmv-impact-stamp.fire {
+      animation: pmvStampSnap 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes pmvStampSnap {
+      0%   { opacity: 0; transform: scale(1.42) rotate(-2.5deg); filter: blur(6px); }
+      22%  { opacity: 0.92; transform: scale(0.96) rotate(0.4deg); filter: blur(0px); }
+      48%  { opacity: 0.76; transform: scale(1.02) rotate(0deg); filter: blur(0px); }
+      100% { opacity: 0; transform: scale(1.16) rotate(0deg); filter: blur(4px); }
+    }
+    .pmv-stamp-kanji {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(64px, 13vw, 148px);
+      font-weight: 700;
+      line-height: 0.92;
+      color: rgba(255, 250, 235, 0.90);
+      text-shadow:
+        -4px 0 0 rgba(0, 255, 198, 0.62),
+         4px 0 0 rgba(251, 113, 133, 0.62),
+         0 0 44px rgba(248, 196, 113, 0.52);
+      user-select: none;
+    }
+    .pmv-stamp-code {
+      margin-top: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(10px, 1.25vw, 13px);
+      font-weight: 600;
+      letter-spacing: 0.44em;
+      color: #7EFFDF;
+      padding: 3px 14px;
+      border-radius: 999px;
+      background: rgba(3, 8, 18, 0.72);
+      border: 1px solid rgba(248, 196, 113, 0.48);
+      text-transform: uppercase;
+      box-shadow: 0 0 24px rgba(0, 255, 198, 0.24);
+    }
+
+    .story-stage {
+      transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.34s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+    .story-stage.fading {
+      opacity: 0 !important;
+      transform: translate3d(0, 14px, 0) scale(0.975) !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pmv-scope-bar, .pmv-impact-stamp { display: none !important; }
+    }
+
+    /* === v16.3 PLANE 05 NEURO-EMOTIONAL STAGES & COLOR-CODED STIMULUS LEGEND HUD === */
+    .brain-emotion-hud {
+      position: fixed;
+      top: clamp(166px, 20.2vh, 212px);
+      left: clamp(138px, 10.8vw, 178px);
+      width: min(465px, calc(100vw - 490px));
+      z-index: 12;
+      pointer-events: none;
+      padding: 10px 13px;
+      border-radius: 13px;
+      background: linear-gradient(155deg, rgba(6, 11, 24, 0.86), rgba(3, 6, 15, 0.94));
+      border: 1px solid rgba(144, 224, 239, 0.32);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 0.34s ease, transform 0.34s ease, border-color 0.3s ease;
+    }
+    .brain-emotion-hud.visible {
+      opacity: 0.97;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .beh-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 7px;
+    }
+    .beh-stage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.03);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.06em;
+      color: rgba(226, 232, 240, 0.78);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .beh-stage-pill:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .beh-stage-pill.active {
+      color: #FFFFFF;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.11);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.12);
+    }
+    .beh-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+    }
+    @media (max-width: 1180px) {
+      .brain-emotion-hud {
+        left: 56px;
+        top: calc(148px + env(safe-area-inset-top, 0px));
+        width: min(410px, calc(100vw - 275px));
+      }
+    }
+    @media (max-width: 680px) {
+      .brain-emotion-hud {
+        left: 12px;
+        right: 12px;
+        width: auto;
+        top: calc(132px + env(safe-area-inset-top, 0px));
+        padding: 7px 10px;
+      }
+      .beh-desc-txt {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+    }
+
+    /* === v16.3 VOUCH = 1X FREE GUEST SPIN & POST-WIN ACCOUNT CLAIM FLOW === */
+    .vouch-spin-reward-banner {
+      margin-top: 10px;
+      margin-bottom: 10px;
+      padding: 10px 13px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(248, 196, 113, 0.10));
+      border: 1px solid rgba(52, 211, 153, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .claim-win-modal {
+      max-width: 540px !important;
+      border: 1px solid rgba(52, 211, 153, 0.72) !important;
+      box-shadow: 0 36px 110px rgba(0, 0, 0, 0.96), 0 0 54px rgba(16, 185, 129, 0.28) !important;
+    }
+    .claim-input {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(2, 6, 14, 0.75);
+      color: #F8FAFC;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .claim-input:focus {
+      border-color: #34D399;
+      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.20);
+    }
+
   </style>
 </head>
 <body>
@@ -4880,6 +5086,21 @@
     </div>
     <div id="cfEquation" class="cf-eq-line">v_orb = sqrt(G*M_E / r) * [1 + (3/4)*J2*(R_E/r)^2*(3*cos^2(i)-1)]</div>
     <div id="cfDiscovery" class="cf-fact-line">AI solver locks LEO velocity at 7.66 km/s (92.6 min orbit) and uses Earth's 21.4 km equatorial J2 bulge to precess sun-synchronous relays 0.9856 deg/day.</div>
+  </aside>
+  <aside id="brainEmotionHud" class="brain-emotion-hud" aria-live="polite">
+    <div class="flex items-center justify-between gap-2">
+      <span id="behStageEyebrow" class="mono text-[8.8px] tracking-[0.14em]" style="color: #FB7185;">EMOTION STAGE 01 / 05 // THREAT &amp; FEAR VIGILANCE</span>
+      <span id="behStimulusBadge" class="cf-status-pill" style="border-color: rgba(251,113,133,0.55); color: #FDA4AF;">STIMULUS: SURVIVAL ALARM</span>
+    </div>
+    <div id="behRegionTitle" class="mono text-[10.8px] font-semibold mt-1" style="color: #F8FAFC;">ACTIVE REGIONS: Bilateral Amygdala + Locus Coeruleus (Brainstem)</div>
+    <div id="behRegionDesc" class="beh-desc-txt text-[11px] leading-[1.45] mt-1" style="color: rgba(226,232,240,0.9);">Outer cortex dims so deep crimson limbic alarm nuclei shine: detects threat in 12ms before conscious prefrontal thought.</div>
+    <div class="beh-pills-row" id="behPillsRow" role="tablist" aria-label="Color-Coded Brain Emotion & Stimulus Stages">
+      <button type="button" class="beh-stage-pill active" data-emo-idx="0"><span class="beh-dot" style="background:#FB7185;box-shadow:0 0 6px #FB7185;"></span><span id="behPill0">01·FEAR</span></button>
+      <button type="button" class="beh-stage-pill" data-emo-idx="1"><span class="beh-dot" style="background:#C084FC;box-shadow:0 0 6px #C084FC;"></span><span id="behPill1">02·ISOLATION</span></button>
+      <button type="button" class="beh-stage-pill" data-emo-idx="2"><span class="beh-dot" style="background:#FBBF24;box-shadow:0 0 6px #FBBF24;"></span><span id="behPill2">03·DRIVE</span></button>
+      <button type="button" class="beh-stage-pill" data-emo-idx="3"><span class="beh-dot" style="background:#34D399;box-shadow:0 0 6px #34D399;"></span><span id="behPill3">04·BELONGING</span></button>
+      <button type="button" class="beh-stage-pill" data-emo-idx="4"><span class="beh-dot" style="background:#38BDF8;box-shadow:0 0 6px #38BDF8;"></span><span id="behPill4">05·FLOW</span></button>
+    </div>
   </aside>
 
   <!-- Techy Aerospace Azimuth & Coordinate Tape -->
@@ -4920,6 +5141,12 @@
   <div class="hud-reticle bl" aria-hidden="true"></div>
   <div class="hud-reticle br" aria-hidden="true"></div>
   <div id="apertureTransition" aria-hidden="true"></div>
+  <div id="pmvScopeTop" class="pmv-scope-bar top" aria-hidden="true"></div>
+  <div id="pmvScopeBot" class="pmv-scope-bar bot" aria-hidden="true"></div>
+  <div id="pmvImpactStamp" class="pmv-impact-stamp" aria-hidden="true">
+    <div id="pmvStampKanji" class="pmv-stamp-kanji">超</div>
+    <div id="pmvStampCode" class="pmv-stamp-code">02 // TESSERACT</div>
+  </div>
 
   <!-- Subtle Founding Age / PMV Quote Card -->
   <div id="pmvQuoteWrap" class="pmv-quote-wrap" aria-hidden="true">
@@ -5053,7 +5280,7 @@
           <div class="voyage-unlock-ticks" aria-hidden="true"><span class="voyage-tick" id="uTick0"></span><span class="voyage-tick" id="uTick1"></span><span class="voyage-tick" id="uTick2"></span><span class="voyage-tick" id="uTick3"></span><span class="voyage-tick" id="uTick4"></span><span class="voyage-tick" id="uTick5"></span><span class="voyage-tick" id="uTick6"></span><span class="voyage-tick" id="uTick7"></span><span class="voyage-tick" id="uTick8"></span><span class="voyage-tick" id="uTick9"></span><span class="voyage-tick" id="uTick10"></span><span class="voyage-tick" id="uTick11"></span><span class="voyage-tick" id="uTick12"></span><span class="voyage-tick" id="uTick13"></span></div>
         </div>
         <button id="arenaTriggerBtn" type="button" class="arena-btn" title="Try Free Card Flip, Check 0/9 Founder Guarantee & Beat Kazz"><span class="emerald-gem-dot" aria-hidden="true"></span><span id="arenaTriggerLbl">FLIP · 0/9 FOUNDER</span></button>
-        <button id="vouchTriggerBtn" type="button" class="vouch-btn">署名 / VOUCH ✦</button>
+        <button id="vouchTriggerBtn" type="button" class="vouch-btn" title="Leave a Signed Vouch as a guest to earn 1x Free Emerald Spin! Create an account only if you win to claim.">署名+1回SPIN / VOUCH (+1 SPIN) ✦</button>
         <button id="sourcesBtn" type="button" class="sources-btn">出典 / SOURCES</button>
         <button id="briefingBtn" type="button" class="briefing-btn">支援・出資 / Donate | Invest ↗</button>
       </div>
@@ -6012,6 +6239,20 @@
           </div>
         </div>
 
+        <!-- Guest Vouch = 1x Free Spin Reward Banner -->
+        <div class="vouch-spin-reward-banner" id="arenaVouchSpinBanner">
+          <div style="flex: 1 1 280px;">
+            <div class="mono text-[9px] tracking-[0.15em]" style="color: #6EE7B7;" id="arenaVouchSpinTag">🎁 GUEST VOUCH REWARD // 1× FREE OFFICIAL SPIN (NO ACCOUNT NEEDED TO PLAY)</div>
+            <div class="text-[11.5px] leading-[1.48] mt-0.5" style="color: #F8FAFC;" id="arenaVouchSpinCopy">
+              Leave a Signed Vouch as a guest to earn <strong>1× FREE Emerald Card Flip Spin</strong> (11.53% odds for a 1.5% company slot). Spin immediately as a guest, and <strong>if you win, you will be prompted to create a Sovereign Account to lock &amp; claim your winnings!</strong>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="mono text-[9px] px-2.5 py-1 rounded-full" style="background:rgba(0,0,0,0.45); border:1px solid rgba(248,196,113,0.4); color:#F8C471;" id="arenaAccountStatusPill">GUEST SESSION</span>
+            <button type="button" id="arenaGoVouchBtn" class="arena-btn">LEAVE VOUCH FOR 1× SPIN ✦</button>
+          </div>
+        </div>
+
         <!-- Interactive Card Table -->
         <div class="arena-table-felt">
           <div class="flex items-center justify-between flex-wrap gap-2">
@@ -6050,7 +6291,7 @@
             <div>
               <div class="mono text-[8.5px] tracking-[0.15em]" style="color: var(--muted);">LANE 01 · EXPLORER</div>
               <div class="text-[16px] font-bold mt-0.5" style="color: #F8FAFC;">$0 <span class="text-[11px] font-normal" style="color:var(--muted);">Free</span></div>
-              <div class="text-[11px] leading-[1.45] mt-1" style="color: var(--muted);">Practice Card Flips, Beat Kazz 238ms Duel, Manifesto &amp; Dispatches, Free AMOE entry.</div>
+              <div class="text-[11px] leading-[1.45] mt-1" style="color: var(--muted);">Leave a Signed Vouch for <strong>1× Free Guest Spin</strong> (create account if you win to claim!), Practice Flips, Beat Kazz 238ms Duel &amp; Free AMOE.</div>
             </div>
             <div class="mono text-[8.5px]" style="color: #34D399;">LIVE RIGHT NOW</div>
           </div>
@@ -6257,6 +6498,15 @@
         全7つの技術領域をご覧いただきありがとうございます。私（Kazz）につけるならどの称号かを選び、140文字以内で署名を刻んでください。
       </p>
 
+      <div class="vouch-spin-reward-banner" id="vouchModalRewardBox">
+        <div>
+          <div class="mono text-[9px] tracking-[0.15em]" style="color: #6EE7B7;" id="vouchRewardHdr">🎁 GUEST VOUCH BONUS // EARN 1× FREE EMERALD SPIN</div>
+          <p class="text-[11.5px] leading-[1.5] mt-0.5" style="color: #F8FAFC;" id="vouchRewardBody">
+            Leaving a Signed Vouch rewards you as a guest with <strong>1× Official Emerald Spin</strong> (11.53% shot at a 1.5% allocation slot). No signup wall upfront: take your spin right away, and <strong>if you hit a winning match, you will be prompted to create your Sovereign Account to claim your winnings!</strong>
+          </p>
+        </div>
+      </div>
+
       <div id="vouchEncoreGate" class="vouch-encore-gate hidden">
         <div class="vouch-pass-pills">
           <span id="vouchPassPill" class="vouch-pass-pill">PASS 1 / 2 COMPLETE</span>
@@ -6306,6 +6556,62 @@
       </form>
 
       <div class="vouch-wall" id="vouchWall" aria-live="polite"></div>
+    </div>
+  </div>
+
+
+  <!-- Post-Win Guest Account Creation & Prize Claim Modal (Triggered Immediately When a Guest Hits a Winning Spin!) -->
+  <div id="claimAccountBackdrop" class="about-backdrop" role="dialog" aria-modal="true" aria-labelledby="claimModalTitle">
+    <div class="about-modal claim-win-modal">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <div class="mono text-[10px] tracking-[0.2em]" style="color: #34D399;" id="claimEyebrow">WINNING SPIN VERIFIED // CREATE ACCOUNT TO CLAIM</div>
+          <h2 id="claimModalTitle" class="mincho text-xl sm:text-[23px]" style="color: #F8FAFC; margin-top: 2px;">Create Your Sovereign Account to Claim Winnings</h2>
+        </div>
+        <button id="claimCloseBtn" type="button" class="ex-pop-close" aria-label="Minimize Claim Window">×</button>
+      </div>
+
+      <div class="vouch-spin-reward-banner" style="margin-top: 10px; border-color: rgba(248, 196, 113, 0.65); background: linear-gradient(135deg, rgba(248, 196, 113, 0.16), rgba(16, 185, 129, 0.12));">
+        <div style="width: 100%;">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span class="mono text-[9.5px] font-semibold" style="color: #FDE68A;" id="claimPrizeHeadline">PRIZE UNLOCKED: 1.5% EMERALD ALLOCATION RESERVATION</span>
+            <span class="mono text-[8.5px]" style="color: #6EE7B7;" id="claimCrashSafeTag">CRASH-PROTECTED IN LOCAL VAULT ✓</span>
+          </div>
+          <div class="mono text-[9px] mt-1.5" style="color: rgba(226,232,240,0.9); word-break: break-all;" id="claimSealReadout">SHA-256 WIN SEAL: PENDING</div>
+        </div>
+      </div>
+
+      <p class="text-xs leading-[1.6]" style="color: rgba(226,232,240,0.88);" id="claimLeadCopy">
+        You hit a verified match as a guest! Create your Sovereign Account below to cryptographically bind this winning SHA-256 Audit Seal to your identity, lock your reservation in the Ticket Vault, and generate your verified claim packet for Kazz (subject to standard eligibility &amp; compliance verification in Tab 05).
+      </p>
+
+      <form id="claimAccountForm" autocomplete="off" style="margin-top: 10px;">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="claimFullName" class="vouch-label" id="claimNameLbl">FULL NAME OR LEGAL HANDLE</label>
+            <input id="claimFullName" type="text" maxlength="48" required class="claim-input" placeholder="e.g. Alex Komibuchi" />
+          </div>
+          <div>
+            <label for="claimEmail" class="vouch-label" id="claimEmailLbl">VERIFIED EMAIL (FOR CLAIM ONBOARDING)</label>
+            <input id="claimEmail" type="email" maxlength="80" required class="claim-input" placeholder="you@domain.com" />
+          </div>
+        </div>
+        <div style="margin-top: 9px;">
+          <label for="claimPassphrase" class="vouch-label" id="claimPassLbl">CREATE ACCOUNT PASSPHRASE / CLAIM PIN (SHA-256 HASHED LOCALLY)</label>
+          <input id="claimPassphrase" type="password" minlength="6" maxlength="64" required class="claim-input" placeholder="Minimum 6 characters to seal your claim key" />
+        </div>
+        <div class="deal-action-row" style="margin-top: 12px;">
+          <button type="submit" id="claimSubmitAccountBtn" class="deal-action-primary mono" style="border-color: rgba(52,211,153,0.85);">CREATE ACCOUNT &amp; CLAIM WINNINGS ✦</button>
+        </div>
+      </form>
+
+      <div id="claimSuccessActions" class="hidden" style="margin-top: 12px; padding-top: 11px; border-top: 1px solid rgba(255,255,255,0.12);">
+        <div class="mono text-[10px]" style="color: #6EE7B7; margin-bottom: 8px;" id="claimRegisteredConfirm">✓ ACCOUNT CREATED &amp; WIN CLAIM BOUND! Complete final transmission below:</div>
+        <div class="deal-action-row">
+          <button type="button" id="claimDownloadJsonBtn" class="deal-action-primary mono">1. DOWNLOAD SIGNED CLAIM JSON ↓</button>
+          <a id="claimEmailKazzLink" href="mailto:kazzfortnite@gmail.com" class="deal-action-sec mono" style="text-align:center;">2. TRANSMIT CLAIM TO KAZZ ↗</a>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -6600,10 +6906,10 @@
           fogDensity: 0.015,
           duration: 22200,
           ja: {
-            tag: 'PLANE 05 // INNER NEURAL CONNECTOME, 5+ YRS DAILY OPS & P2P MENTORSHIP',
-            pillar: 'カメラが脳へ迫るほど外皮は透け落ち、深部の神経回路と「人と人が育ち合う真実」が浮かび上がる',
+            tag: 'PLANE 05 // 5 EMOTIONAL STAGES, COLOR-CODED BRAIN ATLAS & P2P MENTORSHIP',
+            pillar: '恐怖（扁桃体・赤）→孤立痛（帯状回・紫）→渇望（線条体・金）→帰属（前頭内側・緑）→覚醒フロー（青）へと脳が色分け発火する',
             title: '表面の殻を透かした奥にある深層ネットワーク。AIと5年超の人間育成現場がマズロー第3階層を解く。',
-            lead: 'カメラが接近するにつれ、外側の皮質点群が静かに透過し、内部で発火し続ける85本の白質神経束・視床リレー核・140個のシナプス信号が主役へと躍り出る。2021年創設のTier 2組織からXP League Orange County（全米U18 eスポーツ最後のオリジナル創設組織）へ至る5年超の毎日運営とP2P指導スタッフ陣が、AIに人間の魂を宿らせる。',
+            lead: '外皮が透過した脳の内部で、人間の感情5段階（①脅威と恐怖＝赤の扁桃体・脳幹 → ②孤立の痛み＝紫の帯状回・島皮質・海馬 → ③好奇心と報酬駆動＝金の側坐核・線条体 → ④帰属と信頼＝緑の内側前頭前野・TPJ → ⑤極限フロー＝青の背外側前頭前野・視覚野・小脳）が刺激ごとに色分け発火しカメラが各部位を捉える。5年超の毎日運営（全米U18最後のオリジナル創設組織XPLOC）とP2P指導陣がこの神経回路を現実の成長へ繋ぐ。',
             offshoots: [
               {
                 seed: 'PROJECT 13 // 5+ YRS DAILY OPS & LAST FOUNDING U18 ESPORTS ORG',
@@ -6626,10 +6932,10 @@
             ]
           },
           en: {
-            tag: 'PLANE 05 // INNER NEURAL CONNECTOME, 5+ YRS DAILY OPS & P2P MENTORSHIP',
-            pillar: 'AS WE DIVE CLOSER, THE OUTER CORTEX DISSOLVES TO REVEAL THE FIRING INNER CONNECTOME',
+            tag: 'PLANE 05 // 5 EMOTIONAL STAGES, COLOR-CODED BRAIN ATLAS & P2P MENTORSHIP',
+            pillar: 'COLOR-CODED NEURAL STIMULUS TOUR: FEAR (CRIMSON) -> ISOLATION (VIOLET) -> DRIVE (GOLD) -> BELONGING (EMERALD) -> FLOW (CYAN)',
             title: 'Look past the outer shell into the living neural core. AI amplifies human mentorship; it never replaces it.',
-            lead: 'As the camera glides closer to the brain, the outer cortical shell drops to near-transparency so your eye locks straight onto the deep white-matter tracts, relay nuclei, and firing inner neural networks. That inner truth mirrors 5+ years of daily operational business: founding a Tier 2 org in 2021, leading XP League Orange County (the Last Original Founding Organization in National U18 Esports), and running a real P2P coaching staff.',
+            lead: 'Watch the translucent brain progress through all five emotional stages with color-coded anatomical precision: Crimson Fear in the deep Amygdala & Brainstem, Violet Social Pain in the Anterior Cingulate & Insula, Golden Dopamine Drive in the Nucleus Accumbens, Emerald Belonging in the vmPFC & Social TPJ, and Cyan Peak Flow uniting Prefrontal Cortex, Visual Occipital, and Cerebellum. Five-plus years of daily live ops at XP League OC and our P2P mentorship staff turn that human neuroscience into real-world growth.',
             offshoots: [
               {
                 seed: 'PROJECT 13 // 5+ YRS DAILY OPS & LAST ORIGINAL FOUNDING U18 ORG',
@@ -6661,9 +6967,9 @@
           duration: 22500,
           ja: {
             tag: 'PLANE 06 // MOLECULAR STORYLINE IN ACTION, SECURITY RESEARCH & CUSTOM HARDWARE',
-            pillar: '第1幕：結合スキャン → 第2幕：受容体ドッキングと反発 → 第3幕：細胞内シグナル発火からDNA螺旋へ',
+            pillar: '第1幕：ミクロ縮小で登るDNA二重螺旋 → 第2幕：PBR立体異性体の1結合対比 → 第3幕：受容体ロックと細胞内信号',
             title: '閉じた環は受容体の鍵を開け、開いた環は外側から調整する。1結合・1ビットの精度が世界を分ける。',
-            lead: '分子が実際に働く物語を見てほしい。まず同一化学式 C₂₁H₃₀O₂ の2分子をAIレーザーが走査する。次に閉環Δ9-THCが中央の7回膜貫通GPCRポケットへ物理的にドッキングして細胞内へ黄金のGタンパク信号カスケードを発火させる一方、開環CBDは主ポケットで弾かれて側面の別部位（アロステリック枠）へ穏やかに結合する。この1ビットの境界支配こそが、低レイヤ安全性研究と専用基板開発の核だ。',
+            lead: 'ナノスケールへ縮小し、そびえ立つB型DNA二重螺旋の主溝・副溝と塩基対を登るところから物語は始まる。螺旋の頂を抜けると細胞膜が現れ、リアルなPBR質感の C₂₁H₃₀O₂ 異性体が静かな重みで対峙する。閉環Δ9-THCは7回膜貫通GPCRポケットへ正確に収まって細胞内シグナルを発火させ、開環CBDは主ポケットをかわして側面アロステリック部位を穏やかに調整する。1結合・1ビットの境界支配が安全性研究と専用基板開発を貫く。',
             offshoots: [
               {
                 seed: 'PROJECT 16 // SECURITY TESTING RESEARCH (SONY → WINDOWS)',
@@ -6687,9 +6993,9 @@
           },
           en: {
             tag: 'PLANE 06 // MOLECULAR STORYLINE IN ACTION, SECURITY RESEARCH & CUSTOM HARDWARE',
-            pillar: 'ACT I: BOND SCAN -> ACT II: GPCR RECEPTOR LOCK VS. DEFLECTION -> ACT III: INTRACELLULAR CASCADE',
+            pillar: 'ACT I: NANOSCALE B-DNA ASCENT -> ACT II: PBR ISOMER GEOMETRY -> ACT III: GPCR LOCK & CASCADE',
             title: 'Watch identical formulas act out opposite destinies: one unlocks the receptor, one modulates the shield.',
-            lead: 'Follow the live 3-act molecular storyline: first, an AI quantum beam scans both C₂₁H₃₀O₂ isomers side by side. Second, closed-ring Δ9-THC descends into the 7-helix GPCR membrane pocket and fires a golden intracellular G-protein cascade deep into the cell, while open-ring CBD rebounds from the primary lock and docks cleanly at the side allosteric shield site. Mastering single-bond, single-bit boundaries is how we conquer low-level security research and custom hardware.',
+            lead: 'We begin shrunk to two nanometers, climbing straight up the sugar-phosphate backbone and hydrogen-bonded rungs of a towering B-DNA double helix. Cresting the strand onto the living lipid membrane, two realistic PBR C₂₁H₃₀O₂ isomers hold calm cryo-EM poise: closed-ring Δ9-THC seats deliberately into the 7-helix GPCR pocket to trigger an intracellular G-protein cascade, while open-ring CBD deflects cleanly into the side allosteric shield site. Single-bond, single-bit mastery powers our security research and custom silicon.',
             offshoots: [
               {
                 seed: 'PROJECT 16 // SECURITY TESTING RESEARCH (DEFEATED: SONY | NEXT: WINDOWS)',
@@ -7667,22 +7973,33 @@
 
       const uTime = { value: 0 };
 
-      // V12.0 Custom Cinema-Lens Optical Post-Processing RenderTarget (Zero External Dependencies)
+      // V16.3 Dual-Framebuffer Cinema & TikTok PMV Velocity-Edit Post-Processing Pipeline
+      const initRtW = Math.max(1, Math.floor(window.innerWidth * Math.min(window.devicePixelRatio || 1, 1.5)));
+      const initRtH = Math.max(1, Math.floor(window.innerHeight * Math.min(window.devicePixelRatio || 1, 1.5)));
       const optRT = new THREE.WebGLRenderTarget(
-        Math.max(1, Math.floor(window.innerWidth * Math.min(window.devicePixelRatio || 1, 1.5))),
-        Math.max(1, Math.floor(window.innerHeight * Math.min(window.devicePixelRatio || 1, 1.5))),
+        initRtW, initRtH,
+        { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, format: THREE.RGBAFormat }
+      );
+      const optPrevRT = new THREE.WebGLRenderTarget(
+        initRtW, initRtH,
         { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, format: THREE.RGBAFormat }
       );
       const optScene = new THREE.Scene();
       const optCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
       const optUniforms = {
         tDiffuse: { value: optRT.texture },
+        tPrevDiffuse: { value: optPrevRT.texture },
         uRes: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
         uTime: uTime,
         uChroma: { value: 0.00022 },
         uBloom: { value: 0.42 },
         uVignette: { value: 0.34 },
-        uPunch: { value: 0.0 }
+        uPunch: { value: 0.0 },
+        uTransActive: { value: 0.0 },
+        uTransProg: { value: 0.0 },
+        uTransVel: { value: 0.0 },
+        uTransMode: { value: 0.0 },
+        uTransDir: { value: 1.0 }
       };
       const optQuadMat = new THREE.ShaderMaterial({
         uniforms: optUniforms,
@@ -7694,12 +8011,18 @@
         `,
         fragmentShader: `
           uniform sampler2D tDiffuse;
+          uniform sampler2D tPrevDiffuse;
           uniform vec2 uRes;
           uniform float uTime;
           uniform float uChroma;
           uniform float uBloom;
           uniform float uVignette;
           uniform float uPunch;
+          uniform float uTransActive;
+          uniform float uTransProg;
+          uniform float uTransVel;
+          uniform float uTransMode;
+          uniform float uTransDir;
           varying vec2 vUv;
 
           float hash12(vec2 p) {
@@ -7713,40 +8036,156 @@
             return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
           }
 
+          // After-Effects / Alight-Motion "Motion Tile (Mirror Edges)" UV wrapper!
+          vec2 mirrorTileUv(vec2 uv) {
+            vec2 m = mod(uv, 2.0);
+            return clamp(1.0 - abs(m - 1.0), 0.001, 0.999);
+          }
+
+          mat2 rot2(float a) {
+            float c = cos(a), s = sin(a);
+            return mat2(c, -s, s, c);
+          }
+
+          vec3 sampleChromaMotion(sampler2D tex, vec2 baseUv, vec2 blurVec, float chromaAmt) {
+            vec3 acc = vec3(0.0);
+            for (int k = 0; k < 6; k++) {
+              float t = (float(k) / 5.0) - 0.5;
+              vec2 u = baseUv + blurVec * t;
+              vec2 cOff = (u - 0.5) * chromaAmt;
+              float r = texture2D(tex, mirrorTileUv(u + cOff)).r;
+              float g = texture2D(tex, mirrorTileUv(u)).g;
+              float b = texture2D(tex, mirrorTileUv(u - cOff)).b;
+              acc += vec3(r, g, b);
+            }
+            return acc / 6.0;
+          }
+
           void main() {
             vec2 centered = vUv - 0.5;
+            float aspect = uRes.x / max(uRes.y, 1.0);
+            vec2 aspectC = vec2(centered.x * aspect, centered.y);
             float dist = length(centered);
+            float radDist = length(aspectC);
 
-            // Subtle Z-punch barrel zoom + speed-coupled radial chromatic aberration
-            vec2 uv = 0.5 + centered * (1.0 - uPunch * 0.075);
-            vec2 dir = centered * (uChroma + uPunch * 0.0045) * (0.35 + dist * 1.35);
-            float r = texture2D(tDiffuse, uv + dir).r;
-            float g = texture2D(tDiffuse, uv).g;
-            float b = texture2D(tDiffuse, uv - dir).b;
-            vec3 baseCol = vec3(r, g, b);
+            vec3 baseCol;
 
-            // Soft 8-tap optical bloom + horizontal anamorphic lens halation
+            if (uTransActive > 0.5) {
+              float p = clamp(uTransProg, 0.0, 1.0);
+              float vel = clamp(uTransVel, 0.0, 1.0);
+              float dirS = uTransDir;
+
+              float waveRadius = p * 0.95;
+              float ring = exp(-pow((radDist - waveRadius) * 11.5, 2.0)) * vel * 0.055;
+              vec2 shockOff = normalize(centered + vec2(0.0001)) * ring;
+
+              vec2 uvA = vUv;
+              vec2 uvB = vUv;
+              vec2 blurVecA = centered * vel * 0.22;
+              vec2 blurVecB = centered * vel * 0.22;
+
+              if (uTransMode < 0.5) {
+                float zoomA = 1.0 / (1.0 + p * p * 2.35);
+                float zoomB = mix(2.45, 1.0, p);
+                float twist = vel * 0.14 * dirS * (0.4 + radDist);
+                uvA = 0.5 + (rot2(twist) * centered) * zoomA + shockOff;
+                uvB = 0.5 + (rot2(-twist * 0.65) * centered) * zoomB - shockOff;
+                blurVecA = centered * vel * 0.34;
+                blurVecB = centered * vel * 0.30;
+              } else if (uTransMode < 1.5) {
+                float angA = p * p * 0.78 * dirS;
+                float angB = -(1.0 - p) * (1.0 - p) * 0.78 * dirS;
+                float scA = mix(1.0, 2.35, p * p);
+                float scB = mix(0.42, 1.0, p);
+                uvA = 0.5 + (rot2(angA) * centered) * scA + shockOff;
+                uvB = 0.5 + (rot2(angB) * centered) * scB;
+                vec2 tang = vec2(-centered.y, centered.x);
+                blurVecA = (tang * 0.28 + centered * 0.16) * vel;
+                blurVecB = (tang * 0.28 - centered * 0.16) * vel;
+              } else if (uTransMode < 2.5) {
+                float barrel = 1.0 + vel * radDist * radDist * 0.85;
+                float scA = 1.0 / (1.0 + p * p * 3.4);
+                float scB = mix(2.85, 1.0, p);
+                uvA = 0.5 + centered * scA * barrel + shockOff * 1.4;
+                uvB = 0.5 + centered * scB / barrel - shockOff;
+                blurVecA = centered * vel * 0.42;
+                blurVecB = centered * vel * 0.36;
+              } else if (uTransMode < 3.5) {
+                float sliceBand = floor(vUv.y * 18.0);
+                float glitchJitter = (hash12(vec2(sliceBand, floor(uTime * 42.0))) - 0.5) * 0.085 * vel;
+                vec2 whipDir = vec2(1.28 * dirS, -0.24 * dirS);
+                uvA = vUv + whipDir * (p * p) + vec2(glitchJitter, 0.0);
+                uvB = vUv - whipDir * ((1.0 - p) * (1.0 - p)) + vec2(glitchJitter * 0.7, 0.0);
+                blurVecA = whipDir * vel * 0.26;
+                blurVecB = whipDir * vel * 0.26;
+              } else if (uTransMode < 4.5) {
+                float swirlA = p * p * 1.45 * exp(-radDist * 1.55) * dirS;
+                float swirlB = -(1.0 - p) * (1.0 - p) * 1.25 * exp(-radDist * 1.55) * dirS;
+                uvA = 0.5 + (rot2(swirlA) * centered) * (1.0 / (1.0 + p * p * 2.6)) + shockOff;
+                uvB = 0.5 + (rot2(swirlB) * centered) * mix(2.35, 1.0, p) - shockOff;
+                vec2 tang = vec2(-centered.y, centered.x);
+                blurVecA = (tang * 0.24 + centered * 0.26) * vel;
+                blurVecB = (tang * 0.24 + centered * 0.26) * vel;
+              } else if (uTransMode < 5.5) {
+                vec2 vWhip = vec2(0.0, 1.15 * dirS);
+                float zoomA = 1.0 / (1.0 + p * 2.1);
+                uvA = 0.5 + centered * zoomA + vWhip * (p * p * 0.55);
+                uvB = 0.5 + centered * mix(1.95, 1.0, p) - vWhip * ((1.0 - p) * (1.0 - p) * 0.55);
+                blurVecA = vec2(centered.x * 0.36, (centered.y + 0.35 * dirS) * 0.32) * vel;
+                blurVecB = blurVecA;
+              } else {
+                float colSlice = (mod(floor(vUv.x * 12.0), 2.0) * 2.0 - 1.0) * 0.16 * vel;
+                vec2 rWhip = vec2(-1.35 * dirS, colSlice);
+                uvA = vUv + rWhip * (p * p);
+                uvB = vUv - rWhip * ((1.0 - p) * (1.0 - p));
+                blurVecA = vec2(-0.34 * dirS, colSlice * 0.5) * vel;
+                blurVecB = blurVecA;
+              }
+
+              float dynChroma = uChroma + vel * 0.026 + uPunch * 0.005;
+              vec3 colA = sampleChromaMotion(tPrevDiffuse, uvA, blurVecA, dynChroma);
+              vec3 colB = sampleChromaMotion(tDiffuse, uvB, blurVecB, dynChroma);
+
+              float mixK = smoothstep(0.26, 0.72, p);
+              baseCol = mix(colA, colB, mixK);
+
+              float apex = exp(-pow((p - 0.48) * 7.5, 2.0)) * vel;
+              float luma = dot(baseCol, vec3(0.2126, 0.7152, 0.0722));
+              vec3 highContrast = clamp((baseCol - 0.5) * (1.0 + apex * 0.75) + 0.5, 0.0, 1.4);
+              vec3 prismTint = mix(vec3(0.98, 0.78, 0.44), vec3(0.37, 0.99, 0.90), step(0.5, vUv.x + centered.y * 0.4));
+              baseCol = mix(baseCol, highContrast, min(1.0, vel * 0.85));
+              baseCol += prismTint * apex * (0.22 + luma * 0.34);
+              baseCol += vec3(1.0, 0.97, 0.90) * pow(apex, 2.2) * 0.18;
+            } else {
+              vec2 uv = 0.5 + centered * (1.0 - uPunch * 0.085);
+              vec2 dir = centered * (uChroma + uPunch * 0.0055) * (0.35 + dist * 1.35);
+              float r = texture2D(tDiffuse, clamp(uv + dir, 0.001, 0.999)).r;
+              float g = texture2D(tDiffuse, clamp(uv, 0.001, 0.999)).g;
+              float b = texture2D(tDiffuse, clamp(uv - dir, 0.001, 0.999)).b;
+              baseCol = vec3(r, g, b);
+            }
+
             vec2 px = 1.0 / max(uRes, vec2(1.0));
             vec3 bloomAcc = vec3(0.0);
+            float flareSpread = 1.6 + uPunch * 2.4 + uTransVel * 4.2;
             vec2 offs[8];
             offs[0] = vec2( 2.4,  0.0); offs[1] = vec2(-2.4,  0.0);
-            offs[2] = vec2( 5.8,  0.0); offs[3] = vec2(-5.8,  0.0);
+            offs[2] = vec2( 6.2,  0.0); offs[3] = vec2(-6.2,  0.0);
             offs[4] = vec2( 0.0,  2.4); offs[5] = vec2( 0.0, -2.4);
             offs[6] = vec2( 2.8,  2.2); offs[7] = vec2(-2.8, -2.2);
             for (int i = 0; i < 8; i++) {
-              vec3 s = texture2D(tDiffuse, clamp(uv + offs[i] * px * (1.6 + uPunch * 2.0), 0.001, 0.999)).rgb;
+              vec3 s = texture2D(tDiffuse, clamp(vUv + offs[i] * px * flareSpread, 0.001, 0.999)).rgb;
               float lum = dot(s, vec3(0.2126, 0.7152, 0.0722));
-              float mask = smoothstep(0.42, 0.96, lum);
-              float w = (i < 4) ? 0.17 : 0.09; // stronger horizontal anamorphic flare
+              float mask = smoothstep(0.40, 0.95, lum);
+              float w = (i < 4) ? 0.18 : 0.09;
               bloomAcc += s * mask * w;
             }
 
-            vec3 col = baseCol + bloomAcc * (uBloom + uPunch * 0.55);
+            vec3 col = baseCol + bloomAcc * (uBloom + uPunch * 0.55 + uTransVel * 0.65);
             col = acesToneMap(col * 1.08);
 
-            // Subtle optical lens vignette & micro 35mm cinema grain
-            float vig = smoothstep(1.08, 0.28, dist * (1.0 + uVignette * 0.55));
-            col *= mix(0.68, 1.0, vig);
+            float vig = smoothstep(1.08, 0.26, dist * (1.0 + (uVignette + uTransVel * 0.35) * 0.55));
+            col *= mix(0.64, 1.0, vig);
             float grain = (hash12(vUv * uRes + fract(uTime * 13.7)) - 0.5) * 0.022;
             col += grain;
 
@@ -7756,6 +8195,12 @@
       });
       optScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), optQuadMat));
       let transitionPunch = 0.0;
+      let pmvTransActive = false;
+      let pmvTransElapsed = 0.0;
+      let pmvTransDuration = 0.68;
+      let pmvCamFovKick = 0.0;
+      let pmvCamRoll = 0.0;
+      let pmvCamZKick = 0.0;
       renderer.setClearColor(0x03050c, 1);
       // V5 Studio 3-Point Rim Lighting Rig for Richer Specular & Material Depth
       const hemiLight = new THREE.HemisphereLight(0x90e0ef, 0x0b0f1c, 0.65);
@@ -9164,8 +9609,15 @@
       brainAssembly.position.set(0, 2.45, -9.2);
       w3.add(brainAssembly);
 
+      // Tag every cortical point with its functional anatomical zone (0..4) for live color-coded stimulus illumination!
+      // Zone 0: Deep Temporal / Amygdala-proximal (Crimson #FB7185 - Threat/Fear)
+      // Zone 1: Cingulate / Insula / Medial Hippocampal (Violet #C084FC - Social Pain/Isolation/Memory)
+      // Zone 2: Ventral Frontal / Striatal-projection (Amber-Gold #FBBF24 - Dopamine Drive/Reward)
+      // Zone 3: vmPFC + Temporal-Parietal Junction TPJ (Emerald #34D399 - Belonging/Trust/Empathy)
+      // Zone 4: dlPFC Executive + Motor/Somatosensory + Visual Occipital (Cyan #38BDF8 - Flow/Executive Mastery)
+      const brainHemisphereRecords = [];
       function createAnatomicalHemispherePoints(sideSign) {
-        const PTS = 3600, pos = new Float32Array(PTS * 3), col = new Float32Array(PTS * 3);
+        const PTS = 3600, pos = new Float32Array(PTS * 3), col = new Float32Array(PTS * 3), zones = new Uint8Array(PTS);
         for (let i = 0; i < PTS; i++) {
           const theta = Math.random() * Math.PI * 2, phi = Math.acos(2 * Math.random() - 1);
           let x = Math.abs(Math.sin(phi) * Math.cos(theta)) * sideSign;
@@ -9178,22 +9630,28 @@
           }
           if (z > 0) x *= (1.0 - z * 0.08);
           const gyri = 0.085 * Math.sin(x * 8.5 + Math.cos(z * 6.5) * 1.8) * Math.cos(y * 8.0 + Math.sin(z * 5.5) * 1.6);
-          pos[i * 3] = x + sideSign * gyri; pos[i * 3 + 1] = y + gyri; pos[i * 3 + 2] = z + gyri;
+          const fx = x + sideSign * gyri, fy = y + gyri, fz = z + gyri;
+          pos[i * 3] = fx; pos[i * 3 + 1] = fy; pos[i * 3 + 2] = fz;
 
-          let r = 0.45, g = 0.82, b = 0.96;
-          if (z > 0.85) { r = 0.98; g = 0.70; b = 0.36; }
-          else if (z < -1.15) { r = 0.72; g = 0.56; b = 0.98; }
-          else if (y < -0.15 && Math.abs(x) > 0.75) { r = 0.32; g = 0.94; b = 0.78; }
-          col[i * 3] = r; col[i * 3 + 1] = g; col[i * 3 + 2] = b;
+          let zn = 4;
+          if (fy < -0.05 && fz > -0.35 && fz < 0.85 && Math.abs(fx) < 1.05) zn = 0; // Medial temporal / Amygdala projection
+          else if ((Math.abs(fx) < 0.58 && fy > 0.15 && fz > -0.75 && fz < 0.95) || (Math.abs(fx) > 0.85 && fy < 0.25 && Math.abs(fz) < 0.55)) zn = 1; // dACC & Anterior Insula
+          else if (fz > 0.65 && fy < 0.42 && Math.abs(fx) < 0.88) zn = 2; // Orbitofrontal / Striatal reward projection
+          else if ((fz > 1.15 && fy >= 0.05) || (fz < -0.25 && fz > -1.15 && fy > 0.05 && Math.abs(fx) > 0.92)) zn = 3; // vmPFC & Social TPJ
+          else zn = 4; // dlPFC, Sensorimotor strip & Visual Occipital
+
+          zones[i] = zn;
+          col[i * 3] = 0.25; col[i * 3 + 1] = 0.55; col[i * 3 + 2] = 0.78;
         }
         const g = new THREE.BufferGeometry();
         g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
         g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+        brainHemisphereRecords.push({ geo: g, zones, count: PTS });
         return g;
       }
 
       const brainPointMat = new THREE.PointsMaterial({
-        size: 0.052, vertexColors: true, transparent: true, opacity: 0.84, blending: THREE.AdditiveBlending, depthWrite: false
+        size: 0.054, vertexColors: true, transparent: true, opacity: 0.84, blending: THREE.AdditiveBlending, depthWrite: false
       });
       brainAssembly.add(new THREE.Points(createAnatomicalHemispherePoints(-1), brainPointMat));
       brainAssembly.add(new THREE.Points(createAnatomicalHemispherePoints(1), brainPointMat));
@@ -9388,13 +9846,299 @@
         innerHubBridgeMat
       ));
 
-      // WORLD 4: MOLECULAR ISOMERS (Δ9-THC vs CBD), SUBQUANTUM MATH & HEX-CRYPTOLOGY
+      // V16.3 Plane 05 Dedicated 3D Color-Coded Anatomical Emotion Structures (light up vividly stage-by-stage!)
+      // Stage 0: Fear/Threat -> Bilateral Amygdala + Brainstem Locus Coeruleus (Crimson #FB7185)
+      // Stage 1: Isolation/Social Pain -> dACC (Anterior Cingulate) + Anterior Insula + Hippocampus (Violet #C084FC)
+      // Stage 2: Curiosity/Reward Drive -> Nucleus Accumbens / Ventral Striatum + VTA (Amber-Gold #FBBF24)
+      // Stage 3: Belonging/Trust -> vmPFC + Social TPJ + Oxytocin Limbic Bridge (Emerald #34D399)
+      // Stage 4: Flow/Executive Mastery -> dlPFC + Sensorimotor + Occipital Visual + Cerebellum (Cyan #38BDF8)
+      const EMOTION_STAGE_SPECS = [
+        {
+          hex: 0xfb7185, rgb: [0.98, 0.36, 0.48], css: '#FB7185',
+          rotY: -0.32, focusLocal: new THREE.Vector3(0.0, -0.32, 0.20), outerAlpha: 0.10,
+          eyebrowEn: 'EMOTION STAGE 01 / 05 // FEAR & THREAT VIGILANCE',
+          eyebrowJa: '感情ステージ 01 / 05 // 脅威検知・恐怖と防衛本能',
+          stimEn: 'STIMULUS: THREAT / ALARM', stimJa: '刺激: 危険・ストレス警報',
+          regEn: 'ACTIVE: Bilateral Amygdala + Brainstem Locus Coeruleus (Crimson)',
+          regJa: '発火部位: 両側扁桃体 ＋ 脳幹・青斑核（クリムゾン赤）',
+          descEn: 'Outer cortex fades translucent to expose deep crimson Amygdala alarm nuclei firing 12ms survival signals down the autonomic brainstem.',
+          descJa: '外皮が透過し、深部で赤く脈打つ扁桃体と脳幹が露わになる。意識より速く危険を検知し自律神経を緊急覚醒させる防衛回路。',
+          nodes: [[-0.46, -0.28, 0.34, 0.24], [0.46, -0.28, 0.34, 0.24], [0.0, -1.05, -0.44, 0.22]]
+        },
+        {
+          hex: 0xc084fc, rgb: [0.76, 0.44, 0.99], css: '#C084FC',
+          rotY: 0.58, focusLocal: new THREE.Vector3(0.0, 0.28, 0.18), outerAlpha: 0.12,
+          eyebrowEn: 'EMOTION STAGE 02 / 05 // ISOLATION, GRIEF & SOCIAL PAIN',
+          eyebrowJa: '感情ステージ 02 / 05 // 孤独・喪失・社会的苦痛の記憶',
+          stimEn: 'STIMULUS: EXCLUSION / LOSS', stimJa: '刺激: 孤立・疎外・葛藤',
+          regEn: 'ACTIVE: Dorsal Anterior Cingulate (dACC) + Insula + Hippocampus (Violet)',
+          regJa: '発火部位: 前部帯状回(dACC) ＋ 島皮質 ＋ 海馬（バイオレット紫）',
+          descEn: 'Social isolation lights up the exact violet dACC and Insula pain matrix as a physical wound, encoding distress into Hippocampal memory.',
+          descJa: '孤独や疎外は物理的な怪我と同じ前部帯状回・島皮質を紫色に発火させ、海馬へ痛みの記憶を刻む。既存SNSが広告のために悪用した回路。',
+          nodes: [[0.0, 0.48, 0.36, 0.26], [-0.88, 0.04, 0.18, 0.22], [0.88, 0.04, 0.18, 0.22], [-0.44, -0.14, -0.18, 0.20], [0.44, -0.14, -0.18, 0.20]]
+        },
+        {
+          hex: 0xfbbf24, rgb: [0.99, 0.76, 0.16], css: '#FBBF24',
+          rotY: -0.68, focusLocal: new THREE.Vector3(0.0, 0.08, 0.72), outerAlpha: 0.11,
+          eyebrowEn: 'EMOTION STAGE 03 / 05 // CURIOSITY, HOPE & DOPAMINE DRIVE',
+          eyebrowJa: '感情ステージ 03 / 05 // 好奇心・希望・ドーパミン推進力',
+          stimEn: 'STIMULUS: GOAL / NOVELTY', stimJa: '刺激: 挑戦・報酬予測・発見',
+          regEn: 'ACTIVE: Nucleus Accumbens (Ventral Striatum) + VTA Pathway (Gold)',
+          regJa: '発火部位: 側坐核（腹側線条体）＋ 腹側被蓋野ドーパミン路（琥珀金）',
+          descEn: 'Meaningful challenge ignites golden dopaminergic bursts from the Ventral Striatum forward into frontal circuits, fueling relentless daily agency.',
+          descJa: '明確な目標と発見の喜びが腹側線条体（側坐核）を黄金色に点火し、前頭葉へドーパミン推進波を送って毎日の行動エネルギーを生む。',
+          nodes: [[-0.28, -0.02, 0.68, 0.24], [0.28, -0.02, 0.68, 0.24], [0.0, -0.46, -0.15, 0.21], [0.0, 0.25, 1.25, 0.22]]
+        },
+        {
+          hex: 0x34d399, rgb: [0.20, 0.90, 0.62], css: '#34D399',
+          rotY: 0.26, focusLocal: new THREE.Vector3(0.0, 0.34, 1.15), outerAlpha: 0.30,
+          eyebrowEn: 'EMOTION STAGE 04 / 05 // BELONGING, EMPATHY & TRUST (MASLOW ROW 3)',
+          eyebrowJa: '感情ステージ 04 / 05 // 帰属・共感・信頼（マズロー第3階層）',
+          stimEn: 'STIMULUS: BROTHERHOOD / P2P TRUST', stimJa: '刺激: 仲間の結束・対人信頼',
+          regEn: 'ACTIVE: Ventromedial Prefrontal (vmPFC) + Social TPJ + Limbic Calm (Emerald)',
+          regJa: '発火部位: 腹内側前頭前野(vmPFC) ＋ 側頭頭頂接合部(TPJ)（エメラルド緑）',
+          descEn: 'Real shoulder-to-shoulder mentorship lights emerald vmPFC & TPJ networks, quieting Amygdala fear through genuine human belonging.',
+          descJa: '現実に肩を並べる師弟・仲間の信頼がvmPFCとTPJをエメラルド色に共鳴させ、扁桃体の不安を鎮めてマズロー第3階層を満たす。',
+          nodes: [[-0.36, 0.24, 1.52, 0.26], [0.36, 0.24, 1.52, 0.26], [-1.08, 0.34, -0.58, 0.25], [1.08, 0.34, -0.58, 0.25]]
+        },
+        {
+          hex: 0x38bdf8, rgb: [0.24, 0.78, 0.99], css: '#38BDF8',
+          rotY: 2.35, focusLocal: new THREE.Vector3(0.0, 0.22, -0.45), outerAlpha: 0.56,
+          eyebrowEn: 'EMOTION STAGE 05 / 05 // SOVEREIGN FLOW & EXECUTIVE MASTERY',
+          eyebrowJa: '感情ステージ 05 / 05 // 主権的フロー状態・高次実行と運動統合',
+          stimEn: 'STIMULUS: HIGH-SPEED MASTERY', stimJa: '刺激: 238ms極限集中・創造的統合',
+          regEn: 'ACTIVE: dlPFC Executive + Visual Cortex + Cerebellar Loop (Sapphire-Cyan)',
+          regJa: '発火部位: 背外側前頭前野(dlPFC) ＋ 視覚野 ＋ 小脳運動ループ（サファイア青）',
+          descEn: 'Full-brain harmonic lock: executive dlPFC, occipital vision, and cerebellar timing fire in unified cyan synchrony for peak creation.',
+          descJa: '背外側前頭前野の論理判断、後頭葉の空間視覚、小脳の精密タイミングが青く一体同期し、迷いなき創造と238msの極限パフォーマンスを実現。',
+          nodes: [[-0.75, 0.82, 1.18, 0.25], [0.75, 0.82, 1.18, 0.25], [-0.58, 0.28, -1.78, 0.25], [0.58, 0.28, -1.78, 0.25], [0.0, -0.86, -1.22, 0.30]]
+        }
+      ];
+
+      const emotionAnatGroups = EMOTION_STAGE_SPECS.map((spec, sIdx) => {
+        const grp = new THREE.Group();
+        const mats = [];
+        const halos = [];
+        const flareTex = sIdx === 0 ? redFlare : (sIdx === 1 ? purpleFlare : (sIdx === 2 ? goldFlare : (sIdx === 3 ? greenFlare : iceFlare)));
+        spec.nodes.forEach(nd => {
+          const m = new THREE.MeshBasicMaterial({
+            color: spec.hex, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false
+          });
+          const mesh = new THREE.Mesh(new THREE.SphereGeometry(nd[3], 20, 16), m);
+          mesh.position.set(nd[0], nd[1], nd[2]);
+          const hSp = new THREE.Sprite(new THREE.SpriteMaterial({
+            map: flareTex, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false
+          }));
+          hSp.position.set(nd[0], nd[1], nd[2]);
+          hSp.scale.setScalar(nd[3] * 5.8);
+          grp.add(mesh);
+          grp.add(hSp);
+          mats.push(m);
+          halos.push(hSp);
+        });
+        innerBrainGroup.add(grp);
+        return { grp, mats, halos, spec };
+      });
+
+      // Interactive Click Handler on #behPillsRow so visitors can tap any Emotion/Stimulus Stage directly!
+      document.querySelectorAll('.beh-stage-pill').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const idx = Math.max(0, Math.min(4, parseInt(btn.getAttribute('data-emo-idx') || '0', 10) || 0));
+          if (activePlaneIdx === 4 && PLANES[4]) {
+            planeElapsed = ((idx + 0.12) / 5.0) * PLANES[4].duration;
+          }
+        });
+      });
+
+      // WORLD 4 (PLANE 06): PHOTOREALISTIC PBR NANOSCALE B-DNA CLIMB, CPK STEREOISOMERS & CRYO-EM GPCR DOCKING
       const w4 = new THREE.Group();
       w4.visible = false;
       scene.add(w4);
       worldGroups.push(w4);
 
-      function buildCannabinoidIsomer(isClosedRingTHC) {
+      const w4KeySpot = new THREE.PointLight(0xfff4e0, 1.55, 36);
+      w4KeySpot.position.set(5.5, 8.5, -4.0);
+      w4.add(w4KeySpot);
+      const w4CryoFill = new THREE.PointLight(0x67e8f9, 1.25, 34);
+      w4CryoFill.position.set(-6.5, 3.0, -5.5);
+      w4.add(w4CryoFill);
+
+      // Procedural 6-Face Studio Softbox HDR-Style CubeTexture (compatible with Three.js r128 through r178+)
+      function buildPbrStudioEnvCube() {
+        const faces = [
+          { top: '#1c2b3d', mid: '#0d1522', bot: '#05080f', spot: 'rgba(255, 232, 185, 0.85)', sx: 88, sy: 42 },
+          { top: '#142d38', mid: '#0a1620', bot: '#04070d', spot: 'rgba(110, 235, 255, 0.82)', sx: 40, sy: 48 },
+          { top: '#f8fafc', mid: '#64748b', bot: '#0f172a', spot: 'rgba(255, 250, 240, 0.98)', sx: 64, sy: 64 },
+          { top: '#09101d', mid: '#050912', bot: '#020408', spot: 'rgba(56, 189, 248, 0.25)',  sx: 64, sy: 64 },
+          { top: '#1e293b', mid: '#0f172a', bot: '#050811', spot: 'rgba(248, 196, 113, 0.72)', sx: 64, sy: 34 },
+          { top: '#162436', mid: '#0b1320', bot: '#04070e', spot: 'rgba(94, 252, 232, 0.55)',  sx: 64, sy: 44 }
+        ];
+        const canvases = faces.map(f => {
+          const cv = document.createElement('canvas');
+          cv.width = 128; cv.height = 128;
+          const g = cv.getContext('2d');
+          const lg = g.createLinearGradient(0, 0, 0, 128);
+          lg.addColorStop(0.0, f.top);
+          lg.addColorStop(0.52, f.mid);
+          lg.addColorStop(1.0, f.bot);
+          g.fillStyle = lg;
+          g.fillRect(0, 0, 128, 128);
+          const rg = g.createRadialGradient(f.sx, f.sy, 2, f.sx, f.sy, 54);
+          rg.addColorStop(0.0, f.spot);
+          rg.addColorStop(1.0, 'rgba(0,0,0,0)');
+          g.fillStyle = rg;
+          g.fillRect(0, 0, 128, 128);
+          return cv;
+        });
+        const cube = new THREE.CubeTexture(canvases);
+        cube.needsUpdate = true;
+        return cube;
+      }
+      const pbrStudioEnv = buildPbrStudioEnvCube();
+
+      function buildPbrOrganicMicroTex(contrast, ribStripes) {
+        const cv = document.createElement('canvas');
+        cv.width = 256; cv.height = 256;
+        const g = cv.getContext('2d');
+        g.fillStyle = '#808080';
+        g.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 1600; i++) {
+          const x = (i * 73) % 256;
+          const y = (i * 137) % 256;
+          const rad = 2 + (i % 7) * 1.8;
+          const lum = Math.round(128 + ((i % 2 === 0 ? 1 : -1) * (16 + (i % 5) * contrast)));
+          const rg = g.createRadialGradient(x, y, 0, x, y, rad);
+          rg.addColorStop(0, `rgb(${lum},${lum},${lum})`);
+          rg.addColorStop(1, 'rgba(128,128,128,0)');
+          g.fillStyle = rg;
+          g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.fill();
+        }
+        if (ribStripes) {
+          for (let y = 0; y < 256; y += 16) {
+            g.fillStyle = 'rgba(215, 215, 215, 0.20)';
+            g.fillRect(0, y, 256, 5);
+            g.fillStyle = 'rgba(45, 45, 45, 0.20)';
+            g.fillRect(0, y + 8, 256, 4);
+          }
+        }
+        const tex = new THREE.CanvasTexture(cv);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(3, 3);
+        tex.needsUpdate = true;
+        return tex;
+      }
+      const pbrAtomMicroTex = buildPbrOrganicMicroTex(11, false);
+      const pbrBackboneTex = buildPbrOrganicMicroTex(14, true);
+      pbrBackboneTex.repeat.set(2, 18);
+
+      // ACT I HERO: TOWERING, UNMISTAKABLE NANOSCALE WATSON-CRICK B-DNA DOUBLE HELIX
+      const dnaTowerGroup = new THREE.Group();
+      dnaTowerGroup.position.set(0.0, 0.0, -7.2);
+      w4.add(dnaTowerGroup);
+
+      const DNA_BP_COUNT = 44;
+      const DNA_Y_BOTTOM = -5.6;
+      const DNA_RISE_PER_BP = 0.36;
+      const DNA_HELIX_RAD = 1.62;
+      const DNA_TWIST_PER_BP = 0.58;
+      const DNA_MINOR_GROOVE_OFFSET = 2.24; // True Major vs Minor groove asymmetry!
+
+      const strandAPts = [];
+      const strandBPts = [];
+      for (let s = 0; s <= DNA_BP_COUNT * 3; s++) {
+        const bpFloat = s / 3.0;
+        const y = DNA_Y_BOTTOM + bpFloat * DNA_RISE_PER_BP;
+        const a1 = bpFloat * DNA_TWIST_PER_BP;
+        const a2 = a1 + DNA_MINOR_GROOVE_OFFSET;
+        strandAPts.push(new THREE.Vector3(Math.cos(a1) * DNA_HELIX_RAD, y, Math.sin(a1) * DNA_HELIX_RAD));
+        strandBPts.push(new THREE.Vector3(Math.cos(a2) * DNA_HELIX_RAD, y, Math.sin(a2) * DNA_HELIX_RAD));
+      }
+
+      const pbrStrandAMat = new THREE.MeshPhysicalMaterial({
+        color: 0xd99b52, emissive: 0x1c0f04, roughness: 0.26, metalness: 0.42,
+        clearcoat: 0.92, clearcoatRoughness: 0.14, bumpMap: pbrBackboneTex, bumpScale: 0.032,
+        envMap: pbrStudioEnv, envMapIntensity: 1.35
+      });
+      const pbrStrandBMat = new THREE.MeshPhysicalMaterial({
+        color: 0x7dd3fc, emissive: 0x071926, roughness: 0.24, metalness: 0.38,
+        clearcoat: 0.94, clearcoatRoughness: 0.12, bumpMap: pbrBackboneTex, bumpScale: 0.032,
+        envMap: pbrStudioEnv, envMapIntensity: 1.35
+      });
+
+      dnaTowerGroup.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(strandAPts), 180, 0.175, 14, false), pbrStrandAMat));
+      dnaTowerGroup.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(strandBPts), 180, 0.175, 14, false), pbrStrandBMat));
+
+      const phosphateMat = new THREE.MeshPhysicalMaterial({
+        color: 0xf59e0b, emissive: 0x241203, roughness: 0.20, metalness: 0.55,
+        clearcoat: 1.0, clearcoatRoughness: 0.08, bumpMap: pbrAtomMicroTex, bumpScale: 0.02,
+        envMap: pbrStudioEnv, envMapIntensity: 1.45
+      });
+      const baseAdenineMat = new THREE.MeshPhysicalMaterial({
+        color: 0x38bdf8, emissive: 0x061a2c, roughness: 0.28, metalness: 0.18,
+        clearcoat: 0.85, bumpMap: pbrAtomMicroTex, bumpScale: 0.018, envMap: pbrStudioEnv, envMapIntensity: 1.2
+      });
+      const baseThymineMat = new THREE.MeshPhysicalMaterial({
+        color: 0xfbbf24, emissive: 0x241604, roughness: 0.28, metalness: 0.18,
+        clearcoat: 0.85, bumpMap: pbrAtomMicroTex, bumpScale: 0.018, envMap: pbrStudioEnv, envMapIntensity: 1.2
+      });
+      const baseGuanineMat = new THREE.MeshPhysicalMaterial({
+        color: 0x34d399, emissive: 0x052016, roughness: 0.28, metalness: 0.18,
+        clearcoat: 0.85, bumpMap: pbrAtomMicroTex, bumpScale: 0.018, envMap: pbrStudioEnv, envMapIntensity: 1.2
+      });
+      const baseCytosineMat = new THREE.MeshPhysicalMaterial({
+        color: 0xf472b6, emissive: 0x260818, roughness: 0.28, metalness: 0.18,
+        clearcoat: 0.85, bumpMap: pbrAtomMicroTex, bumpScale: 0.018, envMap: pbrStudioEnv, envMapIntensity: 1.2
+      });
+      const hBondCollarMat = new THREE.MeshPhysicalMaterial({
+        color: 0xf8fafc, emissive: 0x334155, roughness: 0.15, metalness: 0.1,
+        transparent: true, opacity: 0.82, clearcoat: 1.0, envMap: pbrStudioEnv
+      });
+
+      const phosSphereGeo = new THREE.SphereGeometry(0.235, 18, 14);
+      const hBondGeo = new THREE.CylinderGeometry(0.055, 0.055, 0.28, 10);
+      const yUpVec = new THREE.Vector3(0, 1, 0);
+
+      for (let i = 0; i < DNA_BP_COUNT; i++) {
+        const y = DNA_Y_BOTTOM + i * DNA_RISE_PER_BP;
+        const a1 = i * DNA_TWIST_PER_BP;
+        const a2 = a1 + DNA_MINOR_GROOVE_OFFSET;
+        const pA = new THREE.Vector3(Math.cos(a1) * DNA_HELIX_RAD, y, Math.sin(a1) * DNA_HELIX_RAD);
+        const pB = new THREE.Vector3(Math.cos(a2) * DNA_HELIX_RAD, y, Math.sin(a2) * DNA_HELIX_RAD);
+
+        const phA = new THREE.Mesh(phosSphereGeo, phosphateMat); phA.position.copy(pA);
+        const phB = new THREE.Mesh(phosSphereGeo, phosphateMat); phB.position.copy(pB);
+        dnaTowerGroup.add(phA); dnaTowerGroup.add(phB);
+
+        const mid = pA.clone().add(pB).multiplyScalar(0.5);
+        const chord = pB.clone().sub(pA);
+        const totalSpan = chord.length();
+        const dirUnit = chord.clone().normalize();
+        const halfLen = Math.max(0.2, (totalSpan - 0.34) * 0.5);
+
+        const isGC = (i % 3 === 0 || i % 5 === 0);
+        const baseCylL = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, halfLen, 12), isGC ? baseGuanineMat : baseAdenineMat);
+        baseCylL.position.copy(pA).lerp(mid, 0.46);
+        baseCylL.quaternion.setFromUnitVectors(yUpVec, dirUnit);
+
+        const baseCylR = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.095, halfLen, 12), isGC ? baseCytosineMat : baseThymineMat);
+        baseCylR.position.copy(pB).lerp(mid, 0.46);
+        baseCylR.quaternion.setFromUnitVectors(yUpVec, dirUnit);
+
+        const hBond = new THREE.Mesh(hBondGeo, hBondCollarMat);
+        hBond.position.copy(mid);
+        hBond.quaternion.setFromUnitVectors(yUpVec, dirUnit);
+
+        dnaTowerGroup.add(baseCylL); dnaTowerGroup.add(baseCylR); dnaTowerGroup.add(hBond);
+      }
+
+      // ACT II & III HEROES: REALISTIC CPK PBR ISOMERS (Δ9-THC vs. CBD) + CRYO-EM GPCR & LIPID BILAYER
+      const molecularStageGroup = new THREE.Group();
+      molecularStageGroup.position.set(0, 6.4, -10.2);
+      w4.add(molecularStageGroup);
+
+      function buildRealisticPbrIsomer(isClosedRingTHC) {
         const mol = new THREE.Group();
         const atoms = [
           [-1.2, 0.7, 0], [-0.5, 1.1, 0], [0.2, 0.7, 0], [0.2, -0.1, 0], [-0.5, -0.5, 0], [-1.2, -0.1, 0],
@@ -9407,212 +10151,233 @@
           isClosedRingTHC ? [0.55, -1.1, -0.25] : [2.45, -1.35, -0.65]
         ];
         const bonds = [
-          [0,1],[1,2],[2,3],[3,4],[4,5],[5,0],
-          [2,11],[11,6],[6,7],[7,8],[8,9],[9,10],[10,11],
-          [1,12], [5,14],[14,15],[15,16],[16,17],[17,18], [7,19],[10,20]
+          [0,1,2],[1,2,1],[2,3,2],[3,4,1],[4,5,2],[5,0,1],
+          [2,11,1],[11,6,1],[6,7,2],[7,8,1],[8,9,1],[9,10,1],[10,11,1],
+          [1,12,1], [5,14,1],[14,15,1],[15,16,1],[16,17,1],[17,18,1], [7,19,1],[10,20,1]
         ];
-        if (isClosedRingTHC) bonds.push([3, 13], [13, 10], [10, 21]);
-        else bonds.push([3, 13], [20, 21]);
+        if (isClosedRingTHC) bonds.push([3, 13, 1], [13, 10, 1], [10, 21, 1]);
+        else bonds.push([3, 13, 1], [20, 21, 2]);
 
-        const bondMat = new THREE.MeshStandardMaterial({
-          color: isClosedRingTHC ? 0xf4a261 : 0x4ade80,
-          emissive: isClosedRingTHC ? 0x5c2c0c : 0x0d4a26,
-          roughness: 0.28,
-          metalness: 0.65
+        const pbrBondMat = new THREE.MeshPhysicalMaterial({
+          color: 0xcbd5e1, roughness: 0.24, metalness: 0.78,
+          clearcoat: 0.85, clearcoatRoughness: 0.15, envMap: pbrStudioEnv, envMapIntensity: 1.4
         });
-        const upAxis = new THREE.Vector3(0, 1, 0);
-        bonds.forEach(([i, j]) => {
+        const keyPyranBondMat = new THREE.MeshPhysicalMaterial({
+          color: isClosedRingTHC ? 0xf59e0b : 0x34d399,
+          emissive: isClosedRingTHC ? 0x3b1d04 : 0x062c1b,
+          roughness: 0.18, metalness: 0.55, clearcoat: 1.0, envMap: pbrStudioEnv, envMapIntensity: 1.5
+        });
+
+        bonds.forEach(([i, j, order]) => {
           const vA = new THREE.Vector3(...atoms[i]);
           const vB = new THREE.Vector3(...atoms[j]);
           const dir = new THREE.Vector3().subVectors(vB, vA);
           const len = dir.length();
-          const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, len, 10), bondMat);
-          cyl.position.copy(vA).add(vB).multiplyScalar(0.5);
-          cyl.quaternion.setFromUnitVectors(upAxis, dir.clone().normalize());
-          mol.add(cyl);
+          const unit = dir.clone().normalize();
+          const mid = vA.clone().add(vB).multiplyScalar(0.5);
+          const isKeyBond = (i === 13 || j === 13 || (i === 20 && j === 21));
+          const bMat = isKeyBond ? keyPyranBondMat : pbrBondMat;
+
+          if (order === 2) {
+            const perp = new THREE.Vector3(-unit.y, unit.x, 0.2).normalize().multiplyScalar(0.052);
+            [-1, 1].forEach(s => {
+              const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, len, 14), bMat);
+              cyl.position.copy(mid).addScaledVector(perp, s);
+              cyl.quaternion.setFromUnitVectors(yUpVec, unit);
+              mol.add(cyl);
+            });
+          } else {
+            const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.052, len, 14), bMat);
+            cyl.position.copy(mid);
+            cyl.quaternion.setFromUnitVectors(yUpVec, unit);
+            mol.add(cyl);
+          }
         });
 
-        const critFlare = new THREE.Sprite(new THREE.SpriteMaterial({
-          map: isClosedRingTHC ? redFlare : greenFlare, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false
-        }));
-        critFlare.position.set(...atoms[13]); critFlare.scale.setScalar(1.2);
-        mol.add(critFlare);
+        const pbrCarbonMat = new THREE.MeshPhysicalMaterial({
+          color: 0x334155, roughness: 0.22, metalness: 0.35, clearcoat: 0.96, clearcoatRoughness: 0.10,
+          bumpMap: pbrAtomMicroTex, bumpScale: 0.016, envMap: pbrStudioEnv, envMapIntensity: 1.55
+        });
+        const pbrOxygenMat = new THREE.MeshPhysicalMaterial({
+          color: 0xe11d48, emissive: 0x2b0510, roughness: 0.12, metalness: 0.15, clearcoat: 1.0, clearcoatRoughness: 0.06,
+          bumpMap: pbrAtomMicroTex, bumpScale: 0.012, envMap: pbrStudioEnv, envMapIntensity: 1.65
+        });
+        const pbrHydrogenMat = new THREE.MeshPhysicalMaterial({
+          color: 0xf1f5f9, roughness: 0.20, metalness: 0.08, clearcoat: 0.92, envMap: pbrStudioEnv, envMapIntensity: 1.35
+        });
+        const vdwShellMat = new THREE.MeshPhysicalMaterial({
+          color: isClosedRingTHC ? 0xfbbf24 : 0x38bdf8, roughness: 0.15, metalness: 0.05,
+          transparent: true, opacity: 0.11, clearcoat: 1.0, depthWrite: false, envMap: pbrStudioEnv, envMapIntensity: 1.1
+        });
 
-        const carbonMat = new THREE.MeshPhysicalMaterial({
-          color: 0x90e0ef, emissive: 0x102a3a, roughness: 0.18, metalness: 0.35, clearcoat: 0.9, clearcoatRoughness: 0.12
-        });
-        const oxygenMat = new THREE.MeshPhysicalMaterial({
-          color: isClosedRingTHC ? 0xfb7185 : 0x4ade80,
-          emissive: isClosedRingTHC ? 0x5c1122 : 0x0e4f28,
-          roughness: 0.14, metalness: 0.25, clearcoat: 1.0, clearcoatRoughness: 0.08
-        });
-        const cSphere = new THREE.SphereGeometry(0.13, 20, 16);
-        const oSphere = new THREE.SphereGeometry(0.19, 22, 18);
+        const cSphere = new THREE.SphereGeometry(0.195, 28, 22);
+        const oSphere = new THREE.SphereGeometry(0.245, 30, 24);
+        const hSphere = new THREE.SphereGeometry(0.125, 20, 16);
+        const vdwSphere = new THREE.SphereGeometry(0.56, 22, 18);
 
         atoms.forEach((p, idx) => {
           const isO = (idx === 12 || idx === 13);
-          const mesh = new THREE.Mesh(isO ? oSphere : cSphere, isO ? oxygenMat : carbonMat);
+          const mesh = new THREE.Mesh(isO ? oSphere : cSphere, isO ? pbrOxygenMat : pbrCarbonMat);
           mesh.position.set(...p);
           mol.add(mesh);
+
+          if (idx === 2 || idx === 8 || idx === 13) {
+            const vdw = new THREE.Mesh(vdwSphere, vdwShellMat);
+            vdw.position.set(...p);
+            mol.add(vdw);
+          }
+          if (idx === 12 || (!isClosedRingTHC && idx === 13)) {
+            const hMesh = new THREE.Mesh(hSphere, pbrHydrogenMat);
+            hMesh.position.set(p[0] + 0.24, p[1] + (idx === 12 ? 0.22 : -0.22), p[2] + 0.14);
+            mol.add(hMesh);
+          }
         });
         return mol;
       }
 
-      const thcMol = buildCannabinoidIsomer(true);
-      thcMol.position.set(-3.6, 2.75, -9.2); thcMol.scale.setScalar(0.76);
-      w4.add(thcMol);
+      const thcMol = buildRealisticPbrIsomer(true);
+      thcMol.position.set(-2.95, 1.55, 1.1);
+      thcMol.scale.setScalar(0.74);
+      molecularStageGroup.add(thcMol);
 
-      const cbdMol = buildCannabinoidIsomer(false);
-      cbdMol.position.set(4.2, 2.75, -9.2); cbdMol.scale.setScalar(0.76);
-      w4.add(cbdMol);
+      const cbdMol = buildRealisticPbrIsomer(false);
+      cbdMol.position.set(3.25, 1.55, 1.1);
+      cbdMol.scale.setScalar(0.74);
+      molecularStageGroup.add(cbdMol);
 
       const gpcrGroup = new THREE.Group();
-      gpcrGroup.position.set(0, 2.65, -10.2);
+      gpcrGroup.position.set(0, -0.15, 0.0);
+      const gpcrProteinMat = new THREE.MeshPhysicalMaterial({
+        color: 0x818cf8, emissive: 0x111336, roughness: 0.30, metalness: 0.22,
+        clearcoat: 0.88, clearcoatRoughness: 0.18, bumpMap: pbrAtomMicroTex, bumpScale: 0.028,
+        envMap: pbrStudioEnv, envMapIntensity: 1.35
+      });
+      const gpcrLoopMat = new THREE.MeshPhysicalMaterial({
+        color: 0xcbd5e1, roughness: 0.35, metalness: 0.25, clearcoat: 0.7, envMap: pbrStudioEnv
+      });
+      const helixTopPts = [];
       for (let h = 0; h < 7; h++) {
         const ang = (h / 7) * Math.PI * 2, hPts = [];
-        for (let k = 0; k <= 36; k++) {
-          const ty = (k / 36) * 2.6 - 1.3;
-          hPts.push(new THREE.Vector3(Math.cos(ang) * 0.70 + Math.cos(k * 0.75) * 0.17, ty, Math.sin(ang) * 0.70 + Math.sin(k * 0.75) * 0.17));
+        for (let k = 0; k <= 40; k++) {
+          const ty = (k / 40) * 2.5 - 1.25;
+          const rad = 0.78 + Math.sin((k / 40) * Math.PI) * 0.08;
+          hPts.push(new THREE.Vector3(
+            Math.cos(ang + k * 0.03) * rad + Math.cos(k * 0.65) * 0.14,
+            ty,
+            Math.sin(ang + k * 0.03) * rad + Math.sin(k * 0.65) * 0.14
+          ));
         }
+        helixTopPts.push(hPts[hPts.length - 1]);
         gpcrGroup.add(new THREE.Mesh(
-          new THREE.TubeGeometry(new THREE.CatmullRomCurve3(hPts), 36, 0.03, 6, false),
-          new THREE.MeshPhysicalMaterial({ color: 0xb392f0, emissive: 0x2b1752, roughness: 0.22, metalness: 0.45, clearcoat: 0.85, transparent: true, opacity: 0.78 })
+          new THREE.TubeGeometry(new THREE.CatmullRomCurve3(hPts), 44, 0.135, 12, false),
+          gpcrProteinMat
         ));
       }
-      w4.add(gpcrGroup);
+      for (let h = 0; h < 6; h++) {
+        const p1 = helixTopPts[h], p2 = helixTopPts[h + 1];
+        const arch = p1.clone().add(p2).multiplyScalar(0.5);
+        arch.y += 0.26;
+        gpcrGroup.add(new THREE.Mesh(
+          new THREE.TubeGeometry(new THREE.CatmullRomCurve3([p1, arch, p2]), 16, 0.045, 8, false),
+          gpcrLoopMat
+        ));
+      }
+      molecularStageGroup.add(gpcrGroup);
 
-      registerPin(5, -3.7, 4.2, -9.2, 'Δ9-THC (C₂₁H₃₀O₂) // 閉じたピラン環', 'CB1直接起動 → 1結合で結果が反転', 'Δ9-THC (C₂₁H₃₀O₂) // CLOSED RING', '1 bond closure flips receptor lock');
-      registerPin(5, 0.0, 4.35, -10.2, 'HEX-CRYPTOLOGY & SILICON // 暗号・基板境界', '多層16進暗号監査と専用PCBへの応用', 'HEX-CRYPTOLOGY & SILICON', 'Multi-layer protocol & firmware security');
-      registerPin(5, 3.7, 4.2, -9.2, 'CBD (C₂₁H₃₀O₂) // 開いた環構造', '同一原子数でも非酩酊の調整作用へ', 'CBD (C₂₁H₃₀O₂) // OPEN RING', 'Identical formula → non-intoxicating');
+      const lipidBilayerGroup = new THREE.Group();
+      lipidBilayerGroup.position.set(0, -0.55, 0.0);
+      const lipidHeadMat = new THREE.MeshPhysicalMaterial({
+        color: 0x38bdf8, emissive: 0x061c28, roughness: 0.24, metalness: 0.18,
+        clearcoat: 0.95, clearcoatRoughness: 0.10, bumpMap: pbrAtomMicroTex, bumpScale: 0.015,
+        envMap: pbrStudioEnv, envMapIntensity: 1.35
+      });
+      const lipidTailMat = new THREE.MeshStandardMaterial({
+        color: 0xd4a373, roughness: 0.52, metalness: 0.12, envMap: pbrStudioEnv, envMapIntensity: 0.75
+      });
+      const lipidHeadGeo = new THREE.SphereGeometry(0.165, 16, 12);
+      const lipidTailGeo = new THREE.CylinderGeometry(0.026, 0.022, 0.48, 7);
 
-      // V12.0 Plane 06 Immersion: Sub-Atomic Electron Probability Cloud & Refractive Caustic Halo
+      for (let gx = -5; gx <= 5; gx++) {
+        for (let gz = -2; gz <= 2; gz++) {
+          const lx = gx * 0.88 + (gz % 2) * 0.22;
+          const lz = gz * 0.88;
+          if (Math.hypot(lx, lz) < 1.28) continue;
+          const waveY = Math.sin(lx * 0.6 + lz * 0.5) * 0.06;
+
+          const topH = new THREE.Mesh(lipidHeadGeo, lipidHeadMat); topH.position.set(lx, 0.58 + waveY, lz);
+          const botH = new THREE.Mesh(lipidHeadGeo, lipidHeadMat); botH.position.set(lx, -0.58 + waveY, lz);
+          lipidBilayerGroup.add(topH); lipidBilayerGroup.add(botH);
+
+          [-0.055, 0.055].forEach((ox, tIdx) => {
+            const tTop = new THREE.Mesh(lipidTailGeo, lipidTailMat);
+            tTop.position.set(lx + ox, 0.28 + waveY, lz);
+            tTop.rotation.z = (tIdx === 0 ? 0.09 : -0.09);
+            const tBot = new THREE.Mesh(lipidTailGeo, lipidTailMat);
+            tBot.position.set(lx + ox, -0.28 + waveY, lz);
+            tBot.rotation.z = (tIdx === 0 ? -0.09 : 0.09);
+            lipidBilayerGroup.add(tTop); lipidBilayerGroup.add(tBot);
+          });
+        }
+      }
+      molecularStageGroup.add(lipidBilayerGroup);
+
       const eCloudGeo = new THREE.BufferGeometry();
-      const eCloudP = new Float32Array(900 * 3);
-      for (let i = 0; i < 900; i++) {
-        const r = 1.8 + Math.random() * 6.5;
-        const th = Math.random() * Math.PI * 2;
-        const ph = Math.acos(2 * Math.random() - 1);
-        eCloudP[i * 3] = r * Math.sin(ph) * Math.cos(th);
-        eCloudP[i * 3 + 1] = 2.55 + r * Math.cos(ph) * 0.55;
-        eCloudP[i * 3 + 2] = -10.4 + r * Math.sin(ph) * Math.sin(th) * 0.7;
+      const eCloudP = new Float32Array(650 * 3);
+      for (let i = 0; i < 650; i++) {
+        eCloudP[i * 3] = (Math.random() - 0.5) * 15.0;
+        eCloudP[i * 3 + 1] = -5.5 + Math.random() * 17.5;
+        eCloudP[i * 3 + 2] = -2.0 - Math.random() * 14.0;
       }
       eCloudGeo.setAttribute('position', new THREE.BufferAttribute(eCloudP, 3));
       const electronCloud = new THREE.Points(eCloudGeo, new THREE.PointsMaterial({
-        color: 0x7effdf, size: 0.065, transparent: true, opacity: 0.34, blending: THREE.AdditiveBlending, depthWrite: false
+        color: 0xbae6fd, size: 0.052, transparent: true, opacity: 0.26, blending: THREE.AdditiveBlending, depthWrite: false
       }));
       w4.add(electronCloud);
 
-      // V13.0 Plane 06 Tangible Context: Phospholipid Bilayer Cell Membrane embedding the 7-Helix GPCR Receptor
-      const lipidBilayerGroup = new THREE.Group();
-      lipidBilayerGroup.position.set(0, 1.55, -10.4);
-      const headGeo = new THREE.SphereGeometry(0.11, 10, 8);
-      const headMat = new THREE.MeshStandardMaterial({ color: 0x56cfe1, emissive: 0x0c3442, roughness: 0.3, metalness: 0.25, transparent: true, opacity: 0.78 });
-      const tailPts = [];
-      for (let gx = -5; gx <= 5; gx++) {
-        for (let gz = -2; gz <= 2; gz++) {
-          const lx = gx * 0.95, lz = gz * 0.95;
-          if (Math.hypot(lx, lz) < 1.15) continue; // opening for GPCR transmembrane receptor
-          const topH = new THREE.Mesh(headGeo, headMat);
-          topH.position.set(lx, 0.55, lz);
-          const botH = new THREE.Mesh(headGeo, headMat);
-          botH.position.set(lx, -0.55, lz);
-          lipidBilayerGroup.add(topH); lipidBilayerGroup.add(botH);
-          tailPts.push(lx - 0.04, 0.45, lz, lx - 0.04, -0.45, lz);
-          tailPts.push(lx + 0.04, 0.45, lz, lx + 0.04, -0.45, lz);
-        }
-      }
-      lipidBilayerGroup.add(new THREE.LineSegments(
-        new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(tailPts, 3)),
-        new THREE.LineBasicMaterial({ color: 0xf8c471, transparent: true, opacity: 0.24, blending: THREE.AdditiveBlending })
-      ));
-      w4.add(lipidBilayerGroup);
-
-      // V13.0 Plane 06 Movie-Like CGI DNA-Helix Unraveling Scene-Out Corridor (progress 0.72 -> 1.0)
-      const dnaExitGroup = new THREE.Group();
-      dnaExitGroup.position.set(0, 2.55, -16.5);
-      dnaExitGroup.visible = false;
-      const DNA_RUNGS = 30;
-      const dnaRungData = [];
-      const dnaStrandAMat = new THREE.MeshPhysicalMaterial({ color: 0x00ffc6, emissive: 0x064038, roughness: 0.18, metalness: 0.4, clearcoat: 0.9, transparent: true, opacity: 0.88 });
-      const dnaStrandBMat = new THREE.MeshPhysicalMaterial({ color: 0xf8c471, emissive: 0x5c3409, roughness: 0.18, metalness: 0.4, clearcoat: 0.9, transparent: true, opacity: 0.88 });
-      const dnaBaseMatA = new THREE.MeshBasicMaterial({ color: 0x90e0ef, transparent: true, opacity: 0.82 });
-      const dnaBaseMatB = new THREE.MeshBasicMaterial({ color: 0xb392f0, transparent: true, opacity: 0.82 });
-      const dnaNodeGeo = new THREE.SphereGeometry(0.14, 12, 10);
-      const dnaHalfBarGeo = new THREE.CylinderGeometry(0.036, 0.036, 1.05, 8);
-      dnaHalfBarGeo.rotateZ(Math.PI * 0.5);
-
-      for (let i = 0; i < DNA_RUNGS; i++) {
-        const zLocal = 8.0 - i * 0.78;
-        const baseAngle = i * 0.44;
-        const nodeA = new THREE.Mesh(dnaNodeGeo, dnaStrandAMat);
-        const nodeB = new THREE.Mesh(dnaNodeGeo, dnaStrandBMat);
-        const barA = new THREE.Mesh(dnaHalfBarGeo, dnaBaseMatA);
-        const barB = new THREE.Mesh(dnaHalfBarGeo, dnaBaseMatB);
-        dnaExitGroup.add(nodeA); dnaExitGroup.add(nodeB);
-        dnaExitGroup.add(barA); dnaExitGroup.add(barB);
-        dnaRungData.push({ nodeA, nodeB, barA, barB, zLocal, baseAngle, idx: i });
-      }
-      w4.add(dnaExitGroup);
-
-      // V16.0 Plane 06 Molecular Storyline Actors (Bond Scan -> Receptor Lock vs. Allosteric Deflection -> Intracellular Signal Cascade)
-      // 1) AI Quantum Bond-Angle Scanner Ring (highlights atom #13 pyran ring difference in Chapter 1)
       const isomerScanRingMat = new THREE.MeshBasicMaterial({
-        color: 0x00ffc6, transparent: true, opacity: 0.0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false
+        color: 0xf8c471, transparent: true, opacity: 0.0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false
       });
-      const isomerScanRingL = new THREE.Mesh(new THREE.RingGeometry(0.45, 0.54, 40), isomerScanRingMat);
-      const isomerScanRingR = new THREE.Mesh(new THREE.RingGeometry(0.45, 0.54, 40), isomerScanRingMat);
-      w4.add(isomerScanRingL);
-      w4.add(isomerScanRingR);
+      const isomerScanRingL = new THREE.Mesh(new THREE.RingGeometry(0.36, 0.41, 40), isomerScanRingMat);
+      const isomerScanRingR = new THREE.Mesh(new THREE.RingGeometry(0.36, 0.41, 40), isomerScanRingMat);
+      molecularStageGroup.add(isomerScanRingL);
+      molecularStageGroup.add(isomerScanRingR);
 
-      // 2) Orthosteric Primary Pocket Lock Halo (top of 7-helix GPCR where closed-ring Δ9-THC docks)
       const orthostericLockRingMat = new THREE.MeshBasicMaterial({
         color: 0xf8c471, transparent: true, opacity: 0.0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false
       });
-      const orthostericLockRing = new THREE.Mesh(new THREE.RingGeometry(0.68, 0.84, 48), orthostericLockRingMat);
+      const orthostericLockRing = new THREE.Mesh(new THREE.RingGeometry(0.66, 0.78, 48), orthostericLockRingMat);
       orthostericLockRing.rotation.x = Math.PI * 0.5;
-      orthostericLockRing.position.set(0, 0.92, 0);
+      orthostericLockRing.position.set(0, 1.15, 0);
       gpcrGroup.add(orthostericLockRing);
 
-      // 3) Side Allosteric Modulator Site Ring (outer side of GPCR where open-ring CBD binds after rebounding from primary pocket)
       const allostericPocketMat = new THREE.MeshBasicMaterial({
-        color: 0x4ade80, transparent: true, opacity: 0.0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false
+        color: 0x34d399, transparent: true, opacity: 0.0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false
       });
-      const allostericPocketRing = new THREE.Mesh(new THREE.RingGeometry(0.42, 0.52, 36), allostericPocketMat);
+      const allostericPocketRing = new THREE.Mesh(new THREE.RingGeometry(0.38, 0.46, 36), allostericPocketMat);
       allostericPocketRing.rotation.y = Math.PI * 0.38;
-      allostericPocketRing.position.set(1.05, 0.15, 0.35);
+      allostericPocketRing.position.set(1.08, 0.22, 0.32);
       gpcrGroup.add(allostericPocketRing);
 
-      // 4) Intracellular G-Protein & Second-Messenger Signal Cascade shooting below the phospholipid bilayer into the cell!
-      const CASCADE_N = 54;
+      const CASCADE_N = 42;
       const gpcrCascadeList = [];
       const gpcrCascadeGroup = new THREE.Group();
-      w4.add(gpcrCascadeGroup);
+      molecularStageGroup.add(gpcrCascadeGroup);
       for (let c = 0; c < CASCADE_N; c++) {
         const sp = new THREE.Sprite(new THREE.SpriteMaterial({
-          map: c % 3 === 0 ? greenFlare : goldFlare,
+          map: c % 3 === 0 ? iceFlare : goldFlare,
           transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false
         }));
-        sp.scale.setScalar(0.32 + (c % 3) * 0.14);
+        sp.scale.setScalar(0.28 + (c % 3) * 0.12);
         gpcrCascadeGroup.add(sp);
         gpcrCascadeList.push({
-          sprite: sp,
-          phase: c / CASCADE_N,
-          ang: (c * 2.39996),
-          spread: 0.45 + (c % 7) * 0.38,
-          speed: 0.65 + (c % 5) * 0.18
+          sprite: sp, phase: c / CASCADE_N, ang: c * 2.39996,
+          spread: 0.40 + (c % 6) * 0.32, speed: 0.42 + (c % 4) * 0.14
         });
       }
-      const cascadeWaveRings = [];
-      for (let cw = 0; cw < 3; cw++) {
-        const cMat = new THREE.MeshBasicMaterial({
-          color: cw % 2 === 0 ? 0xf8c471 : 0x00ffc6,
-          transparent: true, opacity: 0.0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false
-        });
-        const cMesh = new THREE.Mesh(new THREE.RingGeometry(0.75, 0.86, 48), cMat);
-        cMesh.rotation.x = Math.PI * 0.5;
-        gpcrCascadeGroup.add(cMesh);
-        cascadeWaveRings.push({ mesh: cMesh, mat: cMat, phase: cw / 3 });
-      }
+
+      registerPin(5, 0.0, 2.2, -7.2, 'B-DNA DOUBLE HELIX // ナノスケール螺旋登山', '主溝・副溝と塩基対をミクロ視点で上昇', 'NANOSCALE B-DNA HELIX ASCENT', 'Shrunk to 2.0 nm climbing real Watson-Crick rungs');
+      registerPin(5, -2.6, 8.2, -9.2, 'Δ9-THC vs CBD (C₂₁H₃₀O₂) // PBR立体異性体', 'ピラン環1つの開閉で受容体ロックが反転', 'PBR STEREOISOMERS (C₂₁H₃₀O₂)', 'One closed pyran ring separates key from shield');
+      registerPin(5, 0.0, 7.6, -10.2, 'CRYO-EM GPCR LOCK & SILICON // 1ビット境界', '受容体ドッキングからSony→Windows境界研究へ', 'GPCR POCKET LOCK & KERNEL BOUNDARIES', 'Single-bond & single-bit hardware/OS precision');
 
       // WORLD 5: CIVILIZATION EVOLUTION, RED LOOP TRAP vs. KAZZ EXPRESSWAY
       const w5 = new THREE.Group();
@@ -10628,8 +11393,8 @@
         const vb = document.getElementById('vouchTriggerBtn');
         if (vb) {
           vb.textContent = cm.tier === 'mobile'
-            ? (lang === 'ja' ? '署名 ✦' : 'VOUCH ✦')
-            : (lang === 'ja' ? '署名 / VOUCH ✦' : 'LEAVE VOUCH ✦');
+            ? (lang === 'ja' ? '署名+1SPIN ✦' : 'VOUCH +1 SPIN ✦')
+            : (lang === 'ja' ? '署名+1回SPIN / VOUCH (+1 SPIN) ✦' : 'LEAVE VOUCH (+1 FREE SPIN) ✦');
         }
         const mfb = document.getElementById('manifestoBtnLabel');
         if (mfb) {
@@ -10669,8 +11434,89 @@
         updatePinLanguage();
       }
 
+      function triggerPmvTransitionAudio(targetPlaneIdx) {
+        if (!audioRunning || !audioCtx || !masterGain || !padBus) return;
+        try {
+          const now = audioCtx.currentTime;
+          const eqFreqs = [8800, 11200, 12800, 3600, 7200, 9800, 14000];
+          const targetHz = eqFreqs[targetPlaneIdx] || 9500;
+
+          if (planeEQ) {
+            planeEQ.frequency.cancelScheduledValues(now);
+            planeEQ.frequency.setValueAtTime(Math.max(400, planeEQ.frequency.value), now);
+            planeEQ.frequency.exponentialRampToValueAtTime(380, now + 0.14);
+            planeEQ.frequency.exponentialRampToValueAtTime(Math.min(15500, targetHz * 1.22), now + 0.30);
+            planeEQ.frequency.setTargetAtTime(targetHz, now + 0.34, 0.25);
+          }
+
+          const nLen = Math.floor(audioCtx.sampleRate * 0.42);
+          const nBuf = audioCtx.createBuffer(1, nLen, audioCtx.sampleRate);
+          const nData = nBuf.getChannelData(0);
+          for (let i = 0; i < nLen; i++) nData[i] = (Math.random() * 2 - 1) * Math.sin((i / nLen) * Math.PI);
+          const nSrc = audioCtx.createBufferSource();
+          nSrc.buffer = nBuf;
+          const bp = audioCtx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.Q.value = 2.4;
+          bp.frequency.setValueAtTime(240, now);
+          bp.frequency.exponentialRampToValueAtTime(4600, now + 0.19);
+          bp.frequency.exponentialRampToValueAtTime(520, now + 0.40);
+          const wGain = audioCtx.createGain();
+          wGain.gain.setValueAtTime(0.0001, now);
+          wGain.gain.linearRampToValueAtTime(0.15, now + 0.18);
+          wGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.41);
+          nSrc.connect(bp); bp.connect(wGain); wGain.connect(padBus);
+          if (reverbSend) wGain.connect(reverbSend);
+          nSrc.start(now); nSrc.stop(now + 0.42);
+
+          const hitT = now + 0.17;
+          const subOsc = audioCtx.createOscillator();
+          const subGain = audioCtx.createGain();
+          subOsc.type = 'sine';
+          subOsc.frequency.setValueAtTime(118, hitT);
+          subOsc.frequency.exponentialRampToValueAtTime(36, hitT + 0.28);
+          subGain.gain.setValueAtTime(0.0001, hitT);
+          subGain.gain.linearRampToValueAtTime(0.32, hitT + 0.012);
+          subGain.gain.exponentialRampToValueAtTime(0.0001, hitT + 0.44);
+          subOsc.connect(subGain);
+          subGain.connect(drumBus || padBus);
+          subOsc.start(hitT); subOsc.stop(hitT + 0.46);
+
+          const rootHz = MODERN_CHORDS[targetPlaneIdx % MODERN_CHORDS.length].keys[2] * 2;
+          const chOsc = audioCtx.createOscillator();
+          const chGain = audioCtx.createGain();
+          chOsc.type = 'triangle';
+          chOsc.frequency.setValueAtTime(rootHz, hitT);
+          chOsc.frequency.exponentialRampToValueAtTime(rootHz * 1.5, hitT + 0.09);
+          chGain.gain.setValueAtTime(0.0001, hitT);
+          chGain.gain.linearRampToValueAtTime(0.045, hitT + 0.015);
+          chGain.gain.exponentialRampToValueAtTime(0.0001, hitT + 0.52);
+          chOsc.connect(chGain); chGain.connect(padBus);
+          if (reverbSend) chGain.connect(reverbSend);
+          chOsc.start(hitT); chOsc.stop(hitT + 0.55);
+        } catch (_) {}
+      }
+
+      function evalPmvVelocityGraph(u) {
+        const x = Math.max(0, Math.min(1, u));
+        let prog;
+        if (x < 0.5) {
+          prog = 16.0 * Math.pow(x, 5);
+        } else {
+          const k = -2.0 * x + 2.0;
+          prog = 1.0 - Math.pow(k, 5) * 0.5;
+        }
+        const vel = Math.exp(-Math.pow((x - 0.48) * 4.4, 2.0));
+        return { prog, vel };
+      }
+
       function activateWorld(newIdx, startNearEnd, instant) {
         const wrappedIdx = (newIdx + PLANES.length) % PLANES.length;
+        const prevIdx = activePlaneIdx;
+        const forwardStep = ((wrappedIdx - prevIdx + PLANES.length) % PLANES.length) <= 3 && !startNearEnd;
+        const dirSign = forwardStep ? 1.0 : -1.0;
+        const transMode = forwardStep ? (prevIdx % 7) : (wrappedIdx % 7);
+
         const switchScene = () => {
           activePlaneIdx = wrappedIdx;
           const pl = PLANES[activePlaneIdx];
@@ -10684,7 +11530,7 @@
           Array.from(planeRail.children).forEach((el, i) => el.classList.toggle('active', i === activePlaneIdx));
           const segWrap = document.getElementById('jumpSegments');
           if (segWrap) Array.from(segWrap.children).forEach((el, i) => el.classList.toggle('active', i === activePlaneIdx));
-          if (planeEQ && audioCtx) {
+          if (planeEQ && audioCtx && !pmvTransActive) {
             const eqFreqs = [8800, 11200, 12800, 3600, 7200, 9800, 14000];
             planeEQ.frequency.setTargetAtTime(eqFreqs[activePlaneIdx] || 9500, audioCtx.currentTime, 0.35);
           }
@@ -10696,8 +11542,6 @@
           planePillar.textContent = copy.pillar;
           planeTitle.textContent = copy.title;
           planeLead.textContent = copy.lead;
-        const msEl2 = document.getElementById('marketStatBadge');
-        if (msEl2 && PLANE_MARKET_STATS[activePlaneIdx]) msEl2.textContent = PLANE_MARKET_STATS[activePlaneIdx][lang];
           const msEl = document.getElementById('marketStatBadge');
           if (msEl && PLANE_MARKET_STATS[activePlaneIdx]) msEl.textContent = PLANE_MARKET_STATS[activePlaneIdx][lang];
           activeDockRefKey = (PLANE_DOCK_KEYS[activePlaneIdx] || ['0-0'])[0];
@@ -10706,29 +11550,99 @@
           updateFoundingQuote(activePlaneIdx);
         };
 
-        if (instant) { switchScene(); return; }
+        if (instant) {
+          pmvTransActive = false;
+          optUniforms.uTransActive.value = 0.0;
+          optUniforms.uTransVel.value = 0.0;
+          switchScene();
+          return;
+        }
         if (isTransitioning) return;
         hideExamplePopup(true);
-        const isSeamlessGateToTess = (activePlaneIdx === 0 && wrappedIdx === 1 && !startNearEnd);
-        isTransitioning = true;
-        triggerAnamorphicSweep();
-        if (!isSeamlessGateToTess) {
-          triggerWarpBurst();
-          transitionPunch = 0.65;
-          apertureTransition.style.opacity = '0.32';
-        } else {
-          // Seamless continuous portal fly-through from parted K-Shield straight into 4D Tesseract chamber!
-          transitionPunch = 0.16;
-          apertureTransition.style.opacity = '0.06';
+
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reducedMotion) {
+          isTransitioning = true;
+          storyStage.classList.add('fading');
+          setTimeout(() => {
+            switchScene();
+            storyStage.classList.remove('fading');
+            isTransitioning = false;
+          }, 220);
+          return;
         }
+
+        try {
+          renderer.setRenderTarget(optPrevRT);
+          renderer.render(scene, camera);
+          renderer.setRenderTarget(null);
+        } catch (_) {
+          renderer.setRenderTarget(null);
+        }
+
+        isTransitioning = true;
+        pmvTransActive = true;
+        pmvTransElapsed = 0.0;
+        pmvTransDuration = (prevIdx === 0 && wrappedIdx === 1 && !startNearEnd) ? 0.62 : 0.68;
+
+        optUniforms.uTransActive.value = 1.0;
+        optUniforms.uTransProg.value = 0.0;
+        optUniforms.uTransVel.value = 0.0;
+        optUniforms.uTransMode.value = transMode;
+        optUniforms.uTransDir.value = dirSign;
+
+        transitionPunch = 0.85;
+        pmvCamFovKick = (transMode === 2 || transMode === 4 || transMode === 0) ? 13.5 : 9.5;
+        pmvCamRoll = ((transMode === 1 || transMode === 4) ? 0.092 : 0.046) * dirSign;
+        pmvCamZKick = (transMode === 0 || transMode === 2 || transMode === 4) ? 2.1 : 1.35;
+        kickPulse = Math.max(kickPulse, 0.92);
+
+        const scopeTop = document.getElementById('pmvScopeTop');
+        const scopeBot = document.getElementById('pmvScopeBot');
+        if (scopeTop) scopeTop.classList.add('active');
+        if (scopeBot) scopeBot.classList.add('active');
+
+        const targetPl = PLANES[wrappedIdx];
+        const stampEl = document.getElementById('pmvImpactStamp');
+        const stampK = document.getElementById('pmvStampKanji');
+        const stampC = document.getElementById('pmvStampCode');
+        if (stampEl && stampK && stampC && targetPl) {
+          stampK.textContent = targetPl.kanji;
+          stampC.textContent = targetPl.scaleLabel.replace('·', '//');
+          stampEl.classList.remove('fire');
+          void stampEl.offsetWidth;
+          stampEl.classList.add('fire');
+        }
+
+        triggerAnamorphicSweep();
+        triggerPmvFlash();
+        triggerWarpBurst(transMode, dirSign);
+        triggerPmvTransitionAudio(wrappedIdx);
+
         storyStage.classList.add('fading');
+        activePlaneIdx = wrappedIdx;
+        planeElapsed = startNearEnd ? targetPl.duration * 0.88 : 0;
+        worldGroups.forEach((wg, i) => { wg.visible = (i === activePlaneIdx); });
+        renderer.setClearColor(targetPl.bgHex, 1);
+        scene.fog.color.setHex(targetPl.bgHex);
+        scene.fog.density = targetPl.fogDensity;
 
         setTimeout(() => {
           switchScene();
           storyStage.classList.remove('fading');
-          apertureTransition.style.opacity = '0';
-          setTimeout(() => { isTransitioning = false; }, 320);
-        }, 290);
+        }, 210);
+
+        setTimeout(() => {
+          if (scopeTop) scopeTop.classList.remove('active');
+          if (scopeBot) scopeBot.classList.remove('active');
+        }, 470);
+
+        setTimeout(() => {
+          pmvTransActive = false;
+          optUniforms.uTransActive.value = 0.0;
+          optUniforms.uTransVel.value = 0.0;
+          isTransitioning = false;
+        }, Math.round(pmvTransDuration * 1000));
       }
 
       function updatePaceHUD() {
@@ -10867,7 +11781,10 @@
         renderer.setSize(vw, window.innerHeight);
         if (typeof optRT !== 'undefined') {
           const optDpr = Math.min(window.devicePixelRatio || 1, devProfile === 'mobile' ? 1.15 : 1.5);
-          optRT.setSize(Math.max(1, Math.floor(vw * optDpr)), Math.max(1, Math.floor(window.innerHeight * optDpr)));
+          const rtW = Math.max(1, Math.floor(vw * optDpr));
+          const rtH = Math.max(1, Math.floor(window.innerHeight * optDpr));
+          optRT.setSize(rtW, rtH);
+          if (typeof optPrevRT !== 'undefined') optPrevRT.setSize(rtW, rtH);
           optUniforms.uRes.value.set(vw, window.innerHeight);
         }
         applyLanguageChrome();
@@ -10926,10 +11843,18 @@
           drawMiniFFT(fftData);
         }
 
-        // Subtle Cinema-Grade Camera Breath & Edge Glow (steady UI, zero strobe/jitter)
-        const targetFov = (56 + getPortraitFovOffset()) - kickPulse * 0.28;
+        const curPlForAnticip = PLANES[activePlaneIdx];
+        const rawProgAnticip = curPlForAnticip ? Math.max(0, Math.min(1, planeElapsed / curPlForAnticip.duration)) : 0;
+        const preCutCoil = (!isTransitioning && paceScale > 0.1 && rawProgAnticip > 0.93)
+          ? Math.pow((rawProgAnticip - 0.93) / 0.07, 2.0) * 4.8
+          : 0.0;
+        pmvCamFovKick *= Math.exp(-dt * 7.5);
+        pmvCamRoll *= Math.exp(-dt * 8.2);
+        pmvCamZKick *= Math.exp(-dt * 7.2);
+
+        const targetFov = (56 + getPortraitFovOffset()) - kickPulse * 0.34 + preCutCoil + pmvCamFovKick;
         if (Math.abs(camera.fov - targetFov) > 0.01) {
-          camera.fov += (targetFov - camera.fov) * 0.16;
+          camera.fov += (targetFov - camera.fov) * 0.28;
           camera.updateProjectionMatrix();
         }
         beatPulseFrame.style.opacity = String(Math.min(0.28, kickPulse * 0.20 + snarePulse * 0.06));
@@ -11401,50 +12326,99 @@
           immuneGroup.rotation.y = Math.sin(t * 0.35) * 0.24;
 
         } else if (activePlaneIdx === 4) {
-          // V16.0 PLANE 05 (CORTEX): As camera pans/dives closer to the brain, outer cortical opacity lowers
-          // dramatically (~0.84 -> ~0.07) so visual focus shifts cleanly to the deep inner neural networks & relay nuclei!
-          const diveIn = THREE.MathUtils.smoothstep(progress, 0.16, 0.62) * (1.0 - THREE.MathUtils.smoothstep(progress, 0.88, 1.0));
-          camera.position.set(Math.sin(progress * Math.PI * 1.4) * 0.95, 2.34 - diveIn * 0.16, -1.85 - diveIn * 4.35);
-          camera.lookAt(curLookX * 1.15, 2.22 + curLookY * 0.68, -9.4);
+          // V16.3 PLANE 05 (CORTEX): 5-STAGE NEURO-EMOTIONAL & COLOR-CODED BRAIN STIMULUS TOUR
+          // Stage 0 (0.00-0.20): Fear & Threat Vigilance -> Bilateral Amygdala & Brainstem (Crimson #FB7185)
+          // Stage 1 (0.20-0.40): Isolation & Social Pain -> Anterior Cingulate (dACC), Insula & Hippocampus (Violet #C084FC)
+          // Stage 2 (0.40-0.60): Curiosity & Dopamine Drive -> Nucleus Accumbens / Ventral Striatum (Gold #FBBF24)
+          // Stage 3 (0.60-0.80): Belonging & Trust (Maslow Row 3) -> vmPFC & Social TPJ (Emerald #34D399)
+          // Stage 4 (0.80-1.00): Sovereign Flow & Mastery -> dlPFC Executive, Visual Cortex & Cerebellum (Cyan #38BDF8)
+          const emoFloat = Math.max(0, Math.min(4.999, progress * 5.0));
+          const emoIdx = Math.floor(emoFloat);
+          const nextEmoIdx = Math.min(4, emoIdx + 1);
+          const stageBlend = THREE.MathUtils.smoothstep(emoFloat - emoIdx, 0.72, 1.0);
+          const curEmo = EMOTION_STAGE_SPECS[emoIdx];
+          const nxtEmo = EMOTION_STAGE_SPECS[nextEmoIdx];
 
-          // Lower outside cortex opacity smoothly as camera moves inward
-          const outerFade = THREE.MathUtils.lerp(1.0, 0.08, diveIn);
-          brainPointMat.opacity = 0.84 * outerFade;
-          corticalShellFadeU.value = THREE.MathUtils.lerp(1.0, 0.06, diveIn);
-          cerebPointMat.opacity = 0.76 * THREE.MathUtils.lerp(1.0, 0.12, diveIn);
-          outerStemMat.opacity = 0.42 * THREE.MathUtils.lerp(1.0, 0.16, diveIn);
+          // Smoothly rotate brain & lower outer cortical opacity during deep subcortical limbic stages (0..2)
+          const targetRotY = THREE.MathUtils.lerp(curEmo.rotY, nxtEmo.rotY, stageBlend);
+          brainAssembly.rotation.y += ((targetRotY + curLookX * 0.16) - brainAssembly.rotation.y) * 0.08;
+          brainAssembly.rotation.x = 0.16 + Math.sin(t * 0.45) * 0.05;
+
+          const targetOuterAlpha = THREE.MathUtils.lerp(curEmo.outerAlpha, nxtEmo.outerAlpha, stageBlend);
+          corticalShellFadeU.value += (targetOuterAlpha - corticalShellFadeU.value) * 0.10;
+          brainPointMat.opacity = 0.24 + corticalShellFadeU.value * 0.68;
+
+          // Highlight Cerebellum strongly in Stage 4 (Flow & Sensorimotor Precision), subtle baseline otherwise
+          const isFlowStage = (emoIdx === 4) ? 1.0 : (emoIdx === 3 ? stageBlend : 0.0);
+          cerebPointMat.opacity = THREE.MathUtils.lerp(0.16, 0.92, isFlowStage);
+          cerebPointMat.color.setHex(isFlowStage > 0.4 ? 0x38bdf8 : 0x475569);
+
+          // Highlight Brainstem strongly in Stage 0 (Fear/Autonomic Alarm), subtle baseline otherwise
+          const isFearStage = (emoIdx === 0) ? (1.0 - stageBlend * 0.7) : 0.0;
+          outerStemMat.opacity = THREE.MathUtils.lerp(0.14, 0.88, isFearStage);
+          outerStemMat.color.setHex(isFearStage > 0.35 ? 0xfb7185 : 0x38bdf8);
+
+          // Dynamically color-code all 7,200 cortical points based on which anatomical stimulus zone is firing!
+          const pulseWave = 0.82 + 0.18 * Math.sin(t * 5.2);
+          brainHemisphereRecords.forEach(rec => {
+            const cArr = rec.geo.attributes.color.array;
+            const zArr = rec.zones;
+            for (let i = 0; i < rec.count; i++) {
+              const zn = zArr[i];
+              const zSpec = EMOTION_STAGE_SPECS[zn];
+              let act = 0.0;
+              if (zn === emoIdx) act = (1.0 - stageBlend) * pulseWave;
+              else if (zn === nextEmoIdx) act = stageBlend * pulseWave;
+              else if (emoIdx === 4) act = 0.38; // Flow stage harmonizes the whole cortex softly
+
+              // Inactive cortical zones rest in cool dim slate-navy so the active color-coded region pops unmistakably!
+              cArr[i * 3]     = THREE.MathUtils.lerp(0.10, zSpec.rgb[0], act);
+              cArr[i * 3 + 1] = THREE.MathUtils.lerp(0.16, zSpec.rgb[1], act);
+              cArr[i * 3 + 2] = THREE.MathUtils.lerp(0.28, zSpec.rgb[2], act);
+            }
+            rec.geo.attributes.color.needsUpdate = true;
+          });
+
+          // Illuminate the 3D Anatomical Functional Nuclei & Halos for the active Emotional Stage!
+          emotionAnatGroups.forEach((eg, idx) => {
+            let w = 0.0;
+            if (idx === emoIdx) w = 1.0 - stageBlend;
+            else if (idx === nextEmoIdx) w = stageBlend;
+            const throb = 0.80 + 0.20 * Math.sin(t * 6.0 + idx);
+            eg.mats.forEach(m => { m.opacity = (0.04 + w * 0.90) * throb; });
+            eg.halos.forEach(h => {
+              h.material.opacity = w * 0.94 * throb;
+              h.scale.setScalar((0.75 + w * 0.65) * 1.35);
+            });
+          });
+
+          // Color-shift inner white-matter tracts & 140 firing synaptic packets to match the active stimulus neurotransmitter!
+          innerTractMat.color.setHex(curEmo.hex);
+          innerTractMat.opacity = 0.42 + (1.0 - corticalShellFadeU.value) * 0.42;
+          innerSynMat.color.setHex(curEmo.hex);
+          innerSynMat.opacity = 0.94;
+          innerHubBridgeMat.color.setHex(curEmo.hex);
+          innerHubBridgeMat.opacity = 0.34;
+          innerLaminarMats.forEach((m, idx) => { m.opacity = (1.0 - corticalShellFadeU.value) * (0.14 - idx * 0.03); });
+          innerNucleiList.forEach(nd => {
+            nd.mat.opacity = 0.25;
+            nd.halo.material.opacity = 0.18;
+          });
 
           maslowRings.forEach(mr => {
             const cyc = (t * 0.28 + mr.phase) % 1.0;
             mr.mesh.scale.setScalar(0.8 + cyc * 3.4);
-            mr.mesh.material.opacity = (1.0 - cyc) * 0.30 * THREE.MathUtils.lerp(1.0, 0.35, diveIn);
+            mr.mesh.material.color.setHex(curEmo.hex);
+            mr.mesh.material.opacity = (1.0 - cyc) * (emoIdx === 3 ? 0.48 : 0.16);
           });
-
-          const tourAngle = THREE.MathUtils.lerp(-0.42, Math.PI * 1.18, THREE.MathUtils.smoothstep(progress, 0.0, 1.0));
-          brainAssembly.rotation.y = tourAngle + curLookX * 0.18;
-          brainAssembly.rotation.x = 0.14 + Math.sin(progress * Math.PI * 2) * 0.07;
 
           const synBoost = 0.65 + Math.abs(paceScale) * 0.6;
           brainSynapses.forEach((s, idx) => {
             s.t = (s.t + dt * s.speed * synBoost) % 1;
             s.curve.getPointAt(s.t, s.sprite.position);
-            s.sprite.scale.setScalar(0.20 + 0.14 * Math.sin(t * 8.0 + idx));
-            s.sprite.material.opacity = THREE.MathUtils.lerp(0.92, 0.22, diveIn);
+            s.sprite.scale.setScalar(0.18 + 0.12 * Math.sin(t * 8.0 + idx));
+            s.sprite.material.opacity = 0.22 + corticalShellFadeU.value * 0.55;
           });
-
-          // Shift hero illumination onto the inner white-matter tracts, 140 firing inner synapses, & 8 deep relay nuclei!
-          const innerFocus = THREE.MathUtils.smoothstep(diveIn, 0.08, 0.78);
-          innerLaminarMats.forEach((m, idx) => { m.opacity = 0.03 + innerFocus * (0.20 - idx * 0.04); });
-          innerTractMat.opacity = 0.10 + innerFocus * 0.78;
-          innerSynMat.opacity = 0.18 + innerFocus * 0.82;
-          innerHubBridgeMat.opacity = innerFocus * 0.44;
-          innerNucleiList.forEach(nd => {
-            const pulse = 0.75 + 0.25 * Math.sin(t * 3.6 + nd.phase);
-            nd.mat.opacity = (0.12 + innerFocus * 0.86) * pulse;
-            nd.halo.material.opacity = innerFocus * 0.88 * pulse;
-            nd.mesh.scale.setScalar(0.85 + innerFocus * 0.35 * pulse);
-          });
-
           const isArr = innerSynGeo.attributes.position.array;
           const tmpV = new THREE.Vector3();
           for (let i = 0; i < innerSynData.length; i++) {
@@ -11455,143 +12429,132 @@
           }
           innerSynGeo.attributes.position.needsUpdate = true;
 
+          // Pan & focus camera smoothly onto the exact active anatomical region in world space!
           brainAssembly.updateMatrixWorld();
+          const worldFocusA = curEmo.focusLocal.clone().applyMatrix4(brainAssembly.matrixWorld);
+          const worldFocusB = nxtEmo.focusLocal.clone().applyMatrix4(brainAssembly.matrixWorld);
+          const worldFocus = worldFocusA.lerp(worldFocusB, stageBlend);
+
+          const zoomClose = (emoIdx <= 2) ? -5.15 : -3.95; // Dive closer for deep subcortical stages 1..3!
+          camera.position.x += ((worldFocus.x * 0.45) - camera.position.x) * 0.08;
+          camera.position.y += ((2.42 + (worldFocus.y - 2.45) * 0.35) - camera.position.y) * 0.08;
+          camera.position.z += (zoomClose - camera.position.z) * 0.07;
+          camera.lookAt(worldFocus.x + curLookX * 0.75, worldFocus.y + curLookY * 0.45, worldFocus.z);
+
           brainLocalPins.forEach(bp => bp.pinRef.pos.copy(bp.local).applyMatrix4(brainAssembly.matrixWorld));
 
-        } else if (activePlaneIdx === 5) {
-          // V16.0 PLANE 06 (ISOMERS): 4-Chapter Molecular Storyline in Action!
-          // Ch. 1 (0.00-0.28): Side-by-side stereoisomer laser scan contrasting closed pyran ring (Δ9-THC) vs. open hydroxyl ring (CBD)
-          // Ch. 2 (0.28-0.55): Active receptor docking: Δ9-THC descends into the 7-helix GPCR pocket & locks in;
-          //                    CBD approaches, sterically rebounds from primary lock, and binds the side allosteric shield pocket!
-          // Ch. 3 (0.55-0.78): Locked GPCR fires a golden-emerald intracellular G-protein signal cascade into the cell below the membrane!
-          // Ch. 4 (0.78-1.00): Macro synthesis -> swoop down the unzipping CGI DNA double-helix corridor into Plane 07!
-          const w4Pins = spatialPinsData.filter(p => p.planeIdx === 5);
-          const dnaOut = THREE.MathUtils.smoothstep(progress, 0.78, 1.0);
-          const fadeForDna = 1.0 - dnaOut * 0.92;
-
-          // Keep 7-Helix GPCR receptor anchored cleanly inside the phospholipid cell membrane at center stage
-          const dockingPulse = THREE.MathUtils.smoothstep(progress, 0.42, 0.56);
-          gpcrGroup.position.set(0, 2.25 - dnaOut * 2.2, -10.4);
-          gpcrGroup.scale.set(
-            (1.0 + dockingPulse * 0.12) * fadeForDna,
-            (1.0 - dockingPulse * 0.05) * fadeForDna,
-            (1.0 + dockingPulse * 0.12) * fadeForDna
-          );
-          gpcrGroup.rotation.y = t * 0.35 + dockingPulse * 0.45;
-          lipidBilayerGroup.position.set(0, 1.55 - dnaOut * 2.4, -10.4);
-          lipidBilayerGroup.rotation.y = Math.sin(t * 0.16) * 0.12;
-
-          // Chapter 1 -> 2 -> 3 Trajectory for Closed-Ring Δ9-THC (Orthosteric Agonist Key)
-          const thcDockT = THREE.MathUtils.smoothstep(progress, 0.26, 0.48);
-          const thcX = THREE.MathUtils.lerp(-3.35, 0.0, thcDockT);
-          const thcY = THREE.MathUtils.lerp(3.45, 3.08, thcDockT) + (1.0 - thcDockT) * Math.sin(t * 1.6) * 0.08 - dnaOut * 2.2;
-          const thcZ = THREE.MathUtils.lerp(-8.8, -10.4, thcDockT);
-          thcMol.position.set(thcX, thcY, thcZ);
-          thcMol.scale.setScalar(Math.max(0.05, THREE.MathUtils.lerp(0.76, 0.52, thcDockT) * fadeForDna));
-          thcMol.rotation.set(
-            THREE.MathUtils.lerp(0.25, 0.05, thcDockT),
-            THREE.MathUtils.lerp(t * 0.55, 0.22, thcDockT),
-            THREE.MathUtils.lerp(-0.15, -Math.PI * 0.18, thcDockT)
-          );
-
-          // Chapter 1 -> 2 -> 3 Trajectory for Open-Ring CBD (Approaches primary pocket -> rebounds -> binds side Allosteric Shield Pocket!)
-          let cbdX, cbdY, cbdZ;
-          if (progress < 0.28) {
-            cbdX = 3.45; cbdY = 3.45 + Math.sin(t * 1.6 + 1.2) * 0.08; cbdZ = -8.8;
-          } else if (progress < 0.43) {
-            // Approach primary orthosteric pocket to test fit
-            const u = THREE.MathUtils.smoothstep(progress, 0.28, 0.43);
-            cbdX = THREE.MathUtils.lerp(3.45, 0.95, u);
-            cbdY = THREE.MathUtils.lerp(3.45, 3.25, u);
-            cbdZ = THREE.MathUtils.lerp(-8.8, -9.9, u);
-          } else {
-            // Steric deflection from narrow primary lock -> glides cleanly into outer side allosteric modulator site!
-            const u = THREE.MathUtils.smoothstep(progress, 0.43, 0.56);
-            cbdX = THREE.MathUtils.lerp(0.95, 1.55, u) + Math.sin(u * Math.PI) * 0.55;
-            cbdY = THREE.MathUtils.lerp(3.25, 2.38, u);
-            cbdZ = THREE.MathUtils.lerp(-9.9, -10.1, u);
+          // Update #brainEmotionHud live stage readout & active color-coded pill
+          if (typeof updateBrainEmotionHud === 'function') {
+            updateBrainEmotionHud(emoIdx);
           }
-          cbdMol.position.set(cbdX, cbdY - dnaOut * 2.2, cbdZ);
-          cbdMol.scale.setScalar(Math.max(0.05, THREE.MathUtils.lerp(0.76, 0.56, THREE.MathUtils.smoothstep(progress, 0.28, 0.54)) * fadeForDna));
-          cbdMol.rotation.set(0.28 * (1 - dnaOut), t * 0.48, 0.22);
 
-          // Update Spatial Pins to track the live storyline actors cleanly
-          if (w4Pins[0]) w4Pins[0].pos.set(thcX, thcY + 1.05, thcZ);
-          if (w4Pins[1]) w4Pins[1].pos.set(0.0, 3.85, -10.4);
-          if (w4Pins[2]) w4Pins[2].pos.set(cbdX, cbdY + 1.05, cbdZ);
+        } else if (activePlaneIdx === 5) {
+          // V16.3 PLANE 06 REHAB:
+          // Act I   (0.00-0.40): Shrunk down microscopically (2.0 nm), climbing steadily UP the towering PBR B-DNA Double Helix!
+          // Act II  (0.40-0.70): Cresting the DNA crown onto the living PBR Lipid Membrane to inspect calm, weighty CPK PBR Δ9-THC & CBD isomers
+          // Act III (0.70-1.00): Deliberate, zero-spin receptor docking: Δ9-THC seats into the 7-helix GPCR pocket & fires intracellular cascade
+          //                      while CBD deflects smoothly into the outer allosteric shield site!
+          const w4Pins = spatialPinsData.filter(p => p.planeIdx === 5);
 
-          // Chapter 1 Quantum Bond-Angle Scanner Rings around atom #13 on both isomers
-          const scanVis = (1.0 - THREE.MathUtils.smoothstep(progress, 0.24, 0.32));
-          isomerScanRingMat.opacity = scanVis * (0.55 + 0.35 * Math.sin(t * 6.0));
-          isomerScanRingL.position.set(thcX + 0.42, thcY - 0.32, thcZ + 0.2);
-          isomerScanRingR.position.set(cbdX + 0.42, cbdY - 0.45, cbdZ + 0.2);
-          isomerScanRingL.rotation.z = t * 1.8;
-          isomerScanRingR.rotation.z = -t * 1.8;
+          dnaTowerGroup.rotation.y = t * 0.085;
+          const climbT = THREE.MathUtils.smoothstep(progress, 0.0, 0.42);
+          const toMembraneT = THREE.MathUtils.smoothstep(progress, 0.36, 0.56);
 
-          // Chapter 2 Pocket Lock & Side Allosteric Shield Highlights
-          orthostericLockRingMat.opacity = dockingPulse * fadeForDna * (0.68 + 0.28 * Math.sin(t * 8.0));
-          orthostericLockRing.scale.setScalar(0.92 + 0.14 * Math.sin(t * 5.0));
-          const alloLock = THREE.MathUtils.smoothstep(progress, 0.48, 0.58);
-          allostericPocketMat.opacity = alloLock * fadeForDna * 0.78;
-          allostericPocketRing.rotation.z = t * 1.6;
+          dnaTowerGroup.position.set(
+            THREE.MathUtils.lerp(0.0, -3.4, toMembraneT),
+            THREE.MathUtils.lerp(0.0, -2.6, toMembraneT),
+            THREE.MathUtils.lerp(-6.8, -11.5, toMembraneT)
+          );
 
-          // Chapter 3 Intracellular G-Protein & Neurotransmitter Signal Cascade firing below the membrane!
-          const cascadeVis = THREE.MathUtils.smoothstep(progress, 0.47, 0.56) * fadeForDna;
+          molecularStageGroup.visible = progress > 0.26;
+          molecularStageGroup.position.set(0.0, THREE.MathUtils.lerp(7.6, 5.8, toMembraneT), -10.2);
+
+          // Calm, weighty cryo-EM PBR poise (max ±4.5 deg sinusoidal breath, ZERO unbounded t*speed spin!)
+          const calmBreathA = Math.sin(t * 0.42) * 0.08;
+          const calmBreathB = Math.cos(t * 0.36) * 0.07;
+          gpcrGroup.rotation.y = Math.sin(t * 0.22) * 0.14;
+          lipidBilayerGroup.rotation.y = Math.sin(t * 0.15) * 0.05;
+
+          const dockPhase = THREE.MathUtils.smoothstep(progress, 0.66, 0.88);
+
+          const thcX = THREE.MathUtils.lerp(-2.85, 0.0, dockPhase);
+          const thcY = THREE.MathUtils.lerp(1.65, 0.86, dockPhase) + (1.0 - dockPhase) * calmBreathA * 0.4;
+          const thcZ = THREE.MathUtils.lerp(1.15, 0.0, dockPhase);
+          thcMol.position.set(thcX, thcY, thcZ);
+          thcMol.scale.setScalar(THREE.MathUtils.lerp(0.76, 0.50, dockPhase));
+          thcMol.rotation.set(
+            0.16 + calmBreathB * 0.5,
+            THREE.MathUtils.lerp(0.24, 0.08, dockPhase) + calmBreathA,
+            THREE.MathUtils.lerp(-0.10, -0.32, dockPhase)
+          );
+
+          let cbdX, cbdY, cbdZ;
+          if (progress < 0.66) {
+            cbdX = 3.05; cbdY = 1.65 + calmBreathB * 0.4; cbdZ = 1.15;
+          } else if (progress < 0.78) {
+            const u = THREE.MathUtils.smoothstep(progress, 0.66, 0.78);
+            cbdX = THREE.MathUtils.lerp(3.05, 1.05, u);
+            cbdY = THREE.MathUtils.lerp(1.65, 1.18, u);
+            cbdZ = THREE.MathUtils.lerp(1.15, 0.35, u);
+          } else {
+            const u = THREE.MathUtils.smoothstep(progress, 0.78, 0.90);
+            cbdX = THREE.MathUtils.lerp(1.05, 1.48, u);
+            cbdY = THREE.MathUtils.lerp(1.18, 0.24, u);
+            cbdZ = THREE.MathUtils.lerp(0.35, 0.32, u);
+          }
+          cbdMol.position.set(cbdX, cbdY, cbdZ);
+          cbdMol.scale.setScalar(THREE.MathUtils.lerp(0.76, 0.54, dockPhase));
+          cbdMol.rotation.set(0.18 + calmBreathA * 0.5, -0.26 + calmBreathB, 0.12);
+
+          const caliperVis = THREE.MathUtils.smoothstep(progress, 0.38, 0.46) * (1.0 - THREE.MathUtils.smoothstep(progress, 0.64, 0.70));
+          isomerScanRingMat.opacity = caliperVis * 0.62;
+          isomerScanRingL.position.set(thcX + 0.58, thcY - 0.34, thcZ + 0.18);
+          isomerScanRingR.position.set(cbdX + 0.48, cbdY - 0.52, cbdZ + 0.32);
+
+          const lockedGlow = THREE.MathUtils.smoothstep(progress, 0.80, 0.90);
+          orthostericLockRingMat.opacity = lockedGlow * 0.72;
+          allostericPocketMat.opacity = THREE.MathUtils.smoothstep(progress, 0.84, 0.93) * 0.68;
+
           gpcrCascadeList.forEach(cp => {
             const cyc = (t * cp.speed + cp.phase) % 1.0;
-            const rSpread = cyc * cp.spread * 2.2;
+            const rSpread = cyc * cp.spread * 2.0;
             cp.sprite.position.set(
-              Math.cos(cp.ang + cyc * 1.4) * rSpread,
-              1.35 - cyc * 2.65,
-              -10.4 + Math.sin(cp.ang + cyc * 1.4) * rSpread * 0.65
+              Math.cos(cp.ang + cyc * 0.8) * rSpread,
+              -0.85 - cyc * 2.4,
+              Math.sin(cp.ang + cyc * 0.8) * rSpread * 0.65
             );
-            cp.sprite.material.opacity = cascadeVis * (1.0 - cyc * 0.85) * 0.88;
-          });
-          cascadeWaveRings.forEach(cw => {
-            const cyc = (t * 0.62 + cw.phase) % 1.0;
-            cw.mesh.position.set(0, 1.32 - cyc * 2.1, -10.4);
-            cw.mesh.scale.setScalar(0.7 + cyc * 2.8);
-            cw.mat.opacity = cascadeVis * (1.0 - cyc) * 0.56;
+            cp.sprite.material.opacity = lockedGlow * (1.0 - cyc * 0.85) * 0.82;
           });
 
-          // Chapter 4 Movie-like CGI DNA-Helix Unraveling Scene-Out Transition (0.78 -> 1.0)
-          dnaExitGroup.visible = dnaOut > 0.01;
-          if (dnaExitGroup.visible) {
-            dnaRungData.forEach(r => {
-              const rungPhase = THREE.MathUtils.clamp((dnaOut * 1.65) - (r.idx / DNA_RUNGS) * 0.72, 0, 1);
-              const unzip = rungPhase * rungPhase;
-              const twist = r.baseAngle + t * 0.65 - unzip * 1.1;
-              const rad = 1.25 + unzip * 3.4;
-              const ax = Math.cos(twist) * rad, ay = Math.sin(twist) * rad;
-              const bx = -ax, by = -ay;
-              r.nodeA.position.set(ax, ay, r.zLocal);
-              r.nodeB.position.set(bx, by, r.zLocal);
-              r.barA.position.set(ax * 0.56, ay * 0.56, r.zLocal);
-              r.barA.rotation.z = twist;
-              r.barB.position.set(bx * 0.56, by * 0.56, r.zLocal);
-              r.barB.rotation.z = twist;
-            });
-          }
+          if (w4Pins[0]) w4Pins[0].pos.set(0.0, THREE.MathUtils.lerp(0.8, 3.8, climbT), -6.8);
+          if (w4Pins[1]) w4Pins[1].pos.set(-2.4, molecularStageGroup.position.y + 2.45, -9.2);
+          if (w4Pins[2]) w4Pins[2].pos.set(0.2, molecularStageGroup.position.y + 1.85, -10.2);
 
-          if (dnaOut < 0.02) {
-            // Storyline camera: wide framing in Ch.1 -> push closer to GPCR docking in Ch.2 -> dip slightly to watch intracellular cascade in Ch.3
-            const camPush = THREE.MathUtils.smoothstep(progress, 0.25, 0.55);
-            const cascadeDip = THREE.MathUtils.smoothstep(progress, 0.54, 0.74);
-            camera.position.set(
-              Math.sin(progress * Math.PI * 2) * 0.48,
-              THREE.MathUtils.lerp(2.75, 2.38, camPush) - cascadeDip * 0.42,
-              THREE.MathUtils.lerp(-1.55, -3.45, camPush)
-            );
-            camera.lookAt(
-              curLookX * 1.05,
-              THREE.MathUtils.lerp(2.85, 2.15, camPush) - cascadeDip * 0.65 + curLookY * 0.55,
-              -10.2
-            );
-          } else {
-            camera.position.set(Math.sin(dnaOut * Math.PI * 1.5) * 0.85, 2.55, THREE.MathUtils.lerp(-3.45, -22.5, dnaOut));
-            camera.lookAt(curLookX * 0.9, 2.55 + curLookY * 0.5, -34.0);
-          }
-          electronCloud.rotation.y = -t * 0.08;
+          const climbAngle = THREE.MathUtils.lerp(-0.55, 0.65, climbT);
+          const dnaCamRadius = 3.25;
+          const dnaCamX = Math.sin(climbAngle) * dnaCamRadius * 0.72;
+          const dnaCamY = THREE.MathUtils.lerp(-2.35, 4.85, climbT);
+          const dnaCamZ = -6.8 + Math.cos(climbAngle) * dnaCamRadius;
+
+          const stagePush = THREE.MathUtils.smoothstep(progress, 0.66, 0.94);
+          const stageCamX = Math.sin(t * 0.18) * 0.22;
+          const stageCamY = THREE.MathUtils.lerp(7.15, 6.35, stagePush);
+          const stageCamZ = THREE.MathUtils.lerp(-3.15, -4.35, stagePush);
+
+          camera.position.set(
+            THREE.MathUtils.lerp(dnaCamX, stageCamX, toMembraneT),
+            THREE.MathUtils.lerp(dnaCamY, stageCamY, toMembraneT),
+            THREE.MathUtils.lerp(dnaCamZ, stageCamZ, toMembraneT)
+          );
+
+          const dnaLookY = dnaCamY + 2.45;
+          const stageLookY = THREE.MathUtils.lerp(6.55, 5.45, stagePush);
+          camera.lookAt(
+            curLookX * 0.95,
+            THREE.MathUtils.lerp(dnaLookY, stageLookY, toMembraneT) + curLookY * 0.55,
+            THREE.MathUtils.lerp(-6.9, -10.2, toMembraneT)
+          );
+          electronCloud.position.y = Math.sin(t * 0.18) * 0.25;
 
         } else if (activePlaneIdx === 6) {
           // V13.0 Hollywood Drone Flyout Choreography:
@@ -11740,13 +12703,16 @@
             scaleHud.textContent = `CORTEX SHELL OPACITY: ${pctShell}% · INNER CONNECTOME FOCUS`;
           } else if (activePlaneIdx === 5) {
             scaleHud.classList.add('visible');
-            if (progress < 0.28) scaleHud.textContent = 'ACT I // C21H30O2 STEREOISOMER QUANTUM BOND SCAN';
-            else if (progress < 0.55) scaleHud.textContent = 'ACT II // GPCR ORTHOSTERIC LOCK VS. ALLOSTERIC SHIELD';
-            else if (progress < 0.78) scaleHud.textContent = 'ACT III // INTRACELLULAR G-PROTEIN SIGNAL CASCADE';
-            else scaleHud.textContent = 'ACT IV // DNA HELIX SYNTHESIS CORRIDOR';
+            if (progress < 0.40) scaleHud.textContent = 'ACT I // 2.0 nm NANOSCALE ASCENT UP B-DNA DOUBLE HELIX';
+            else if (progress < 0.68) scaleHud.textContent = 'ACT II // PBR STEREOISOMERS: C21H30O2 PYRAN BOND PRECISION';
+            else scaleHud.textContent = 'ACT III // CRYO-EM GPCR POCKET LOCK & SIGNAL CASCADE';
           } else {
             scaleHud.classList.remove('visible');
           }
+        }
+        const behHud = document.getElementById('brainEmotionHud');
+        if (behHud) {
+          behHud.classList.toggle('visible', activePlaneIdx === 4 && !isTransitioning && !gateOpen && !revealRunning);
         }
         if (cfHud) {
           const showCf = (activePlaneIdx === 2 && !isTransitioning && !gateOpen && !revealRunning);
@@ -11765,14 +12731,37 @@
           storyStage.style.transform = '';
         }
 
-        // V12.0 Decay Z-Punch-Through Transition & Drive Optical Post-Processing Uniforms
-        transitionPunch = Math.max(0, transitionPunch - dt * 2.35);
-        if (transitionPunch > 0.001) {
-          camera.position.z -= transitionPunch * 1.45;
+        transitionPunch = Math.max(0, transitionPunch - dt * 2.45);
+        if (transitionPunch > 0.001 || Math.abs(pmvCamZKick) > 0.002) {
+          camera.position.z -= (transitionPunch * 0.95 + pmvCamZKick * 0.65);
         }
+        if (Math.abs(pmvCamRoll) > 0.0004) {
+          camera.rotation.z += pmvCamRoll;
+        }
+
+        if (pmvTransActive) {
+          pmvTransElapsed += dt;
+          const rawU = Math.min(1.0, pmvTransElapsed / Math.max(0.15, pmvTransDuration));
+          const g = evalPmvVelocityGraph(rawU);
+          optUniforms.uTransActive.value = 1.0;
+          optUniforms.uTransProg.value = g.prog;
+          optUniforms.uTransVel.value = g.vel;
+          if (rawU >= 1.0) {
+            pmvTransActive = false;
+            optUniforms.uTransActive.value = 0.0;
+            optUniforms.uTransVel.value = 0.0;
+          }
+        } else {
+          const preCutVel = (!isTransitioning && paceScale > 0.1 && progress > 0.94)
+            ? ((progress - 0.94) / 0.06) * 0.24
+            : 0.0;
+          optUniforms.uTransActive.value = 0.0;
+          optUniforms.uTransVel.value = preCutVel;
+        }
+
         const speedStress = Math.min(1.0, Math.max(0, (Math.abs(paceScale) - 1.0) / 2.2));
-        optUniforms.uChroma.value = 0.00022 + speedStress * 0.0020;
-        optUniforms.uBloom.value = 0.36 + kickPulse * 0.05 + (activePlaneIdx === 2 ? 0.10 : 0.0);
+        optUniforms.uChroma.value = 0.00022 + speedStress * 0.0022;
+        optUniforms.uBloom.value = 0.36 + kickPulse * 0.06 + (activePlaneIdx === 2 ? 0.10 : 0.0);
         optUniforms.uVignette.value = activePlaneIdx === 3 ? 0.56 : 0.32;
         optUniforms.uPunch.value = transitionPunch;
 
@@ -12462,7 +13451,9 @@
       const wCtx = warpCanvas.getContext('2d');
       let warpActive = false, warpStart = 0;
 
-      function triggerWarpBurst() {
+      function triggerWarpBurst(modeIdx, dirSign) {
+        const mode = typeof modeIdx === 'number' ? modeIdx : 0;
+        const dir = typeof dirSign === 'number' ? dirSign : 1;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         warpCanvas.width = window.innerWidth * dpr;
         warpCanvas.height = window.innerHeight * dpr;
@@ -12472,7 +13463,7 @@
         warpCanvas.classList.add('active');
 
         function stepWarp(now) {
-          const p = (now - warpStart) / 560;
+          const p = (now - warpStart) / 620;
           const w = window.innerWidth, h = window.innerHeight;
           wCtx.clearRect(0, 0, w, h);
           if (p >= 1) {
@@ -12480,20 +13471,53 @@
             warpCanvas.classList.remove('active');
             return;
           }
-          const cx = w / 2, cy = h * 0.44;
-          const count = 64;
-          for (let i = 0; i < count; i++) {
-            const ang = (i / count) * Math.PI * 2 + (i % 3) * 0.08;
-            const r0 = (40 + (i * 29) % 140) * (0.6 + p * 2.2);
-            const len = (35 + (i % 5) * 28) * Math.sin(p * Math.PI);
-            wCtx.strokeStyle = i % 2 === 0
-              ? `rgba(248, 196, 113, ${(1 - p) * 0.72})`
-              : `rgba(144, 224, 239, ${(1 - p) * 0.65})`;
-            wCtx.lineWidth = 1.2;
-            wCtx.beginPath();
-            wCtx.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0 * 0.78);
-            wCtx.lineTo(cx + Math.cos(ang) * (r0 + len), cy + Math.sin(ang) * (r0 + len) * 0.78);
-            wCtx.stroke();
+          const velBell = Math.exp(-Math.pow((p - 0.42) * 4.5, 2.0));
+          const cx = w * 0.5, cy = h * 0.45;
+
+          if (mode === 3 || mode === 6) {
+            const streakN = 46;
+            const slope = mode === 3 ? -0.19 : 0.0;
+            for (let i = 0; i < streakN; i++) {
+              const y0 = ((i * 73) % 1000) / 1000 * h;
+              const span = (120 + (i % 6) * 85) * velBell;
+              const xProg = (dir > 0 ? (1.15 - p * 1.35) : (-0.15 + p * 1.35)) * w + ((i * 137) % 240 - 120);
+              wCtx.strokeStyle = i % 3 === 0
+                ? `rgba(0, 255, 198, ${(velBell * 0.78).toFixed(3)})`
+                : (i % 2 === 0
+                  ? `rgba(248, 196, 113, ${(velBell * 0.82).toFixed(3)})`
+                  : `rgba(255, 255, 255, ${(velBell * 0.65).toFixed(3)})`);
+              wCtx.lineWidth = (i % 4 === 0) ? 2.4 : 1.15;
+              wCtx.beginPath();
+              wCtx.moveTo(xProg, y0);
+              wCtx.lineTo(xProg + span * dir, y0 + span * slope * dir);
+              wCtx.stroke();
+            }
+          } else {
+            const count = 84;
+            const twist = (mode === 1 || mode === 4) ? (p * 0.55 * dir) : 0.0;
+            const maxR = Math.hypot(w, h) * 0.58;
+            for (let i = 0; i < count; i++) {
+              const ang = (i / count) * Math.PI * 2 + (i % 3) * 0.05 + twist;
+              const innerClear = maxR * (0.24 + p * 0.48);
+              const len = (55 + (i % 7) * 42) * velBell;
+              wCtx.strokeStyle = i % 3 === 0
+                ? `rgba(94, 252, 232, ${(velBell * 0.74).toFixed(3)})`
+                : (i % 2 === 0
+                  ? `rgba(248, 196, 113, ${(velBell * 0.80).toFixed(3)})`
+                  : `rgba(255, 250, 240, ${(velBell * 0.58).toFixed(3)})`);
+              wCtx.lineWidth = (i % 5 === 0) ? 2.3 : 1.1;
+              wCtx.beginPath();
+              wCtx.moveTo(cx + Math.cos(ang) * innerClear, cy + Math.sin(ang) * innerClear * 0.82);
+              wCtx.lineTo(cx + Math.cos(ang) * (innerClear + len), cy + Math.sin(ang) * (innerClear + len) * 0.82);
+              wCtx.stroke();
+            }
+            if (velBell > 0.25) {
+              wCtx.strokeStyle = `rgba(248, 196, 113, ${(velBell * 0.42).toFixed(3)})`;
+              wCtx.lineWidth = 1.6;
+              wCtx.beginPath();
+              wCtx.ellipse(cx, cy, maxR * p * 0.92, maxR * p * 0.74, 0, 0, Math.PI * 2);
+              wCtx.stroke();
+            }
           }
           requestAnimationFrame(stepWarp);
         }
@@ -13905,6 +14929,7 @@
         }
         renderFounderSystemUI();
         syncArenaUI();
+        if (typeof syncVouchSpinAndAccountBanners === 'function') syncVouchSpinAndAccountBanners();
         if (flipPhase === 'pick_suits' && card1) {
           const d1b = document.getElementById('dealCard1Btn');
           if (d1b) { d1b.disabled = true; d1b.style.opacity = '0.45'; }
@@ -14203,15 +15228,34 @@
 
           if (st) {
             if (won) {
-              st.textContent = wasVerified
-                ? `SINGLE-ROLL HIT ON ${RANK_LABELS[card1.rank]}! Copy your SHA-256 Audit Seal below + your original payment receipt and email kazzfortnite@gmail.com for offline ledger verification.`
-                : `DEMO HIT! You matched ${RANK_LABELS[card1.rank]} in Free Play. Activate a real Payment Receipt / AMOE ID in Tab 02 for an official single-roll draw.`;
+              if (wasVerified) {
+                const isGuestNow = !(typeof isSovereignAccountRegistered === 'function' && isSovereignAccountRegistered());
+                if (isGuestNow) {
+                  st.textContent = `WINNING HIT ON ${RANK_LABELS[card1.rank]}! Create your Sovereign Account in the prompt now to bind & claim your winnings!`;
+                } else {
+                  st.textContent = `VERIFIED ACCOUNT WIN ON ${RANK_LABELS[card1.rank]}! Bound to your Sovereign Account (${sovereignAccount.email}). Export your Claim JSON in Tab 04 or email kazzfortnite@gmail.com.`;
+                }
+              } else {
+                st.textContent = `DEMO HIT! Matched ${RANK_LABELS[card1.rank]} in practice mode. Leave a Signed Vouch for your 1× Real Guest Spin (if you win on your Vouch Spin, you'll be prompted to create an account to claim!).`;
+              }
             } else {
               st.textContent = wasVerified
-                ? `Verified single-roll completed on ${RANK_LABELS[card1.rank]} (no match). Ticket consumed. Hit RESET DECK to continue in Free Demo Mode.`
-                : `No full match on ${RANK_LABELS[card1.rank]} this draw. Hit RESET DECK to try again in Free Demo Mode.`;
+                ? `Verified single-roll completed on ${RANK_LABELS[card1.rank]} (no match, +1 added to your 0/9 Founder Guarantee bar). Hit RESET DECK for Free Demo Mode.`
+                : `No match on ${RANK_LABELS[card1.rank]} in practice mode. Leave a Signed Vouch to earn 1× Free Official Guest Spin, or hit RESET DECK.`;
             }
           }
+          // If a guest user hits a verified WIN (including their 1x Vouch Guest Spin!), persist win & prompt Account Creation to claim!
+          if (won && wasVerified && typeof handleVerifiedWinClaimPrompt === 'function') {
+            const latestEntry = vaultState.history[0] || {};
+            handleVerifiedWinClaimPrompt({
+              code: usedCode,
+              tier: arenaTier,
+              matchedRank: RANK_LABELS[card1.rank] + SUIT_META[card1.suit].sym,
+              seal: latestEntry.seal || 'VERIFIED_SEAL',
+              ts: latestEntry.ts || new Date().toISOString()
+            });
+          }
+          if (typeof syncVouchSpinAndAccountBanners === 'function') syncVouchSpinAndAccountBanners();
         });
       }
       if (resetFlipBtn) {
@@ -14465,7 +15509,7 @@ copyEmailBtn.addEventListener('click', () => {
         const isJa = (lang === 'ja');
         if (unlocked) {
           if (widEl) widEl.classList.add('unlocked-badge');
-          if (lblEl) lblEl.textContent = isJa ? '✦ 2周踏破 · 出資＆チケット解放済' : '✦ 2X VOYAGE VERIFIED';
+          if (lblEl) lblEl.textContent = isJa ? '✦ 署名＋1回無料SPIN解放済' : '✦ VOUCH + 1× FREE SPIN READY';
           if (cntEl) cntEl.textContent = '14 / 14';
           if (aBtn) { aBtn.classList.remove('locked-until-2x'); aBtn.removeAttribute('aria-hidden'); }
           if (bBtn) { bBtn.classList.remove('locked-until-2x'); bBtn.removeAttribute('aria-hidden'); }
@@ -14481,8 +15525,8 @@ copyEmailBtn.addEventListener('click', () => {
           const curPass = (pass1Mask === 0x7F) ? 2 : 1;
           if (lblEl) {
             lblEl.textContent = isJa
-              ? `🔒 出資・チケット解放 · ${curPass}/2周目`
-              : `🔒 UNLOCK INVEST & TICKETS · PASS ${curPass}/2`;
+              ? `🔒 署名＋1回無料SPIN · ${curPass}/2周目`
+              : `🔒 VOUCH + 1× FREE SPIN · PASS ${curPass}/2`;
           }
           if (cntEl) cntEl.textContent = String(wholeDone).padStart(2, '0') + ' / 14';
           if (aBtn) { aBtn.classList.remove('locked-until-2x'); aBtn.removeAttribute('aria-hidden'); }
@@ -15016,34 +16060,30 @@ copyEmailBtn.addEventListener('click', () => {
           updatePaceHUD();
         }
 
-        if (unlocked) {
+        if (mode !== 'pass1_complete') {
           if (vouchEncoreGate) vouchEncoreGate.classList.add('hidden');
           if (vouchForm) vouchForm.classList.remove('vouch-form-locked');
           document.getElementById('vouchEyebrow').textContent = lang === 'ja'
-            ? 'PASS 2 / 2 COMPLETED // SIGNATURE UNLOCKED'
-            : 'PASS 2 / 2 COMPLETED // SIGNATURE & VOUCH UNLOCKED';
+            ? 'GUEST VOUCH REWARD // 署名で1回無料SPIN獲得・当選時にアカウント登録'
+            : 'GUEST VOUCH REWARD // LEAVE A VOUCH FOR 1× FREE SPIN';
           document.getElementById('vouchModalTitle').textContent = lang === 'ja'
-            ? '2周目の航海を完了 · 署名付き Vouch を刻む'
-            : 'Voyage Verified · Sign & Seal Your Vouch';
+            ? 'ゲスト署名 / Vouch · 1回無料公式SPINを獲得'
+            : 'Leave a Guest Vouch · Earn 1× Free Official Spin';
           document.getElementById('vouchLead').textContent = lang === 'ja'
-            ? '全7領域を2度体験いただきありがとうございます。私（Kazz）をどんな称号で呼びますか？最も当てはまる称号を選び、140文字以内で署名を刻んでください。'
-            : 'You completed both passes of the full architecture. Pick the title you would label me with and leave your signed 140-character vouch.';
+            ? 'ゲストのまま称号を選んで140文字以内の署名を刻むと、エメラルド1回無料SPIN（勝率11.53%・1.5%枠）が即座に装填されます。事前の会員登録は不要。見事当選した場合のみ、賞品請求用のアカウント作成画面が開きます。'
+            : 'Leave a signed 140-character vouch as a guest to instantly unlock 1× Free Official Emerald Spin (11.53% odds for a 1.5% company slot). No upfront signup needed: if you win, you will be prompted to create an account to claim your winnings.';
         } else {
           if (vouchEncoreGate) vouchEncoreGate.classList.remove('hidden');
-          if (vouchForm) vouchForm.classList.add('vouch-form-locked');
-          document.getElementById('vouchEyebrow').textContent = isPass1Prompt
-            ? (lang === 'ja' ? 'PASS 1 / 2 COMPLETE // ENCORE REQUIRED' : 'PASS 1 / 2 COMPLETE // SECOND PASS UNLOCKS VOUCH')
-            : (lang === 'ja' ? 'SOVEREIGN LEDGER // 2周目完了で署名解放' : 'SOVEREIGN LEDGER // COMPLETE 2 PASSES TO SIGN');
-          document.getElementById('vouchModalTitle').textContent = isPass1Prompt
-            ? (lang === 'ja' ? 'もう一度この航海を体験して署名を解放' : 'Watch the Voyage a Second Time to Vouch')
-            : (lang === 'ja' ? '署名付き Vouch（2周目で解放）' : 'Signed Vouch (Unlocks After Pass 2)');
-          document.getElementById('vouchLead').textContent = isPass1Prompt
-            ? (lang === 'ja'
-                ? '1周目の踏破ありがとうございます。本当に記憶に残る証明だけを刻むため、署名 / Vouch は2周目の完了で解放されます。'
-                : 'First pass complete. To keep every signature intentional, leaving a Signature / Vouch unlocks once you experience the voyage a second time.')
-            : (lang === 'ja'
-                ? '現在 0 / 2 周目です。全7次元を2周体験すると、あなた自身の署名とVouchを刻めます。既存の署名は下から閲覧できます。'
-                : 'You are currently on Pass 1. Complete two full passes through all 7 planes to unlock leaving your own Signature / Vouch. Existing vouches are readable below.');
+          if (vouchForm) vouchForm.classList.remove('vouch-form-locked');
+          document.getElementById('vouchEyebrow').textContent = lang === 'ja'
+            ? 'PASS 1 COMPLETE // ENCORE SCORE LIVE + GUEST VOUCH OPEN'
+            : 'PASS 1 COMPLETE // ENCORE SCORE LIVE + GUEST VOUCH (+1 SPIN) OPEN';
+          document.getElementById('vouchModalTitle').textContent = lang === 'ja'
+            ? '1周目踏破 · 2周目アンコール楽曲解放＆署名で1回無料SPIN'
+            : 'First Pass Complete · Sign a Vouch for 1× Free Spin or Ride Pass 2';
+          document.getElementById('vouchLead').textContent = lang === 'ja'
+            ? 'オーケストラ＆テックハウスの新レイヤーが解放されました。今すぐ下でゲスト署名を残して1回無料SPIN（当選時にアカウント作成で権利請求）を獲得するか、2周目の航海を続けられます。'
+            : 'Orchestral and tech-house encore layers are now live. Leave a Guest Vouch below right now to claim your 1× Free Official Spin (create an account if you win to claim!), or ride Pass 2.';
           if (vouchPassPill) {
             vouchPassPill.textContent = lang === 'ja'
               ? `航海カウント ${voyagePasses} / 2 完了`
@@ -15079,6 +16119,7 @@ copyEmailBtn.addEventListener('click', () => {
             ? '私につける称号 // TITLE YOU’D LABEL ME'
             : 'TITLE YOU’D LABEL ME // 私につける称号';
         }
+        if (typeof syncVouchSpinAndAccountBanners === 'function') syncVouchSpinAndAccountBanners();
         renderVouchWall();
         vouchBackdrop.classList.add('open');
       }
@@ -15134,10 +16175,296 @@ copyEmailBtn.addEventListener('click', () => {
         });
       }
 
+
+      // =====================================================================
+      // V16.3 ENGINE C: PLANE 05 EMOTION STAGE HUD & GUEST VOUCH 1X SPIN + ACCOUNT CLAIM
+      // =====================================================================
+      let lastBrainEmoHudKey = '';
+      function updateBrainEmotionHud(emoIdx) {
+        const key = emoIdx + ':' + lang;
+        if (key === lastBrainEmoHudKey) return;
+        lastBrainEmoHudKey = key;
+        const isJa = (lang === 'ja');
+        const sp = EMOTION_STAGE_SPECS[emoIdx] || EMOTION_STAGE_SPECS[0];
+        const hud = document.getElementById('brainEmotionHud');
+        const eye = document.getElementById('behStageEyebrow');
+        const badge = document.getElementById('behStimulusBadge');
+        const title = document.getElementById('behRegionTitle');
+        const desc = document.getElementById('behRegionDesc');
+        if (hud) hud.style.borderColor = sp.css + '66';
+        if (eye) { eye.textContent = isJa ? sp.eyebrowJa : sp.eyebrowEn; eye.style.color = sp.css; }
+        if (badge) { badge.textContent = isJa ? sp.stimJa : sp.stimEn; badge.style.borderColor = sp.css + '88'; badge.style.color = sp.css; }
+        if (title) title.textContent = isJa ? sp.regJa : sp.regEn;
+        if (desc) desc.textContent = isJa ? sp.descJa : sp.descEn;
+
+        const pillLabelsJa = ['01·恐怖(扁桃体)', '02·孤立(帯状回)', '03·推進(線条体)', '04·帰属(vmPFC)', '05·覚醒(前頭・小脳)'];
+        const pillLabelsEn = ['01·FEAR', '02·ISOLATION', '03·DRIVE', '04·BELONGING', '05·FLOW'];
+        for (let i = 0; i < 5; i++) {
+          const pl = document.getElementById('behPill' + i);
+          if (pl) pl.textContent = isJa ? pillLabelsJa[i] : pillLabelsEn[i];
+        }
+        document.querySelectorAll('.beh-stage-pill').forEach((b, idx) => {
+          const active = idx === emoIdx;
+          b.classList.toggle('active', active);
+          b.style.borderColor = active ? EMOTION_STAGE_SPECS[idx].css : 'rgba(255,255,255,0.14)';
+        });
+      }
+
+      const VOUCH_SPIN_GRANTED_KEY = 'heroin_vouch_spin_granted_v1';
+      const SOVEREIGN_ACCOUNT_KEY = 'heroin_sovereign_account_v1';
+      const UNCLAIMED_WIN_KEY = 'heroin_unclaimed_win_v1';
+
+      function loadSovereignAccount() {
+        try {
+          const raw = localStorage.getItem(SOVEREIGN_ACCOUNT_KEY);
+          if (raw && raw.length <= 4096) {
+            const acc = JSON.parse(raw);
+            if (acc && acc.registered && acc.email) return acc;
+          }
+        } catch (_) {}
+        return { registered: false, name: '', email: '', passHash: '', accountId: '', claimedWins: [] };
+      }
+      function saveSovereignAccount(acc) {
+        try { localStorage.setItem(SOVEREIGN_ACCOUNT_KEY, JSON.stringify(acc)); } catch (_) {}
+      }
+      function loadUnclaimedWin() {
+        try {
+          const raw = localStorage.getItem(UNCLAIMED_WIN_KEY);
+          if (raw && raw.length <= 4096) return JSON.parse(raw);
+        } catch (_) {}
+        return null;
+      }
+      function saveUnclaimedWin(wObj) {
+        try {
+          if (wObj) localStorage.setItem(UNCLAIMED_WIN_KEY, JSON.stringify(wObj));
+          else localStorage.removeItem(UNCLAIMED_WIN_KEY);
+        } catch (_) {}
+      }
+      function hasUsedVouchFreeSpinGrant() {
+        try { return localStorage.getItem(VOUCH_SPIN_GRANTED_KEY) === '1'; } catch (_) { return false; }
+      }
+
+      let sovereignAccount = loadSovereignAccount();
+      let pendingUnclaimedWin = loadUnclaimedWin();
+
+      function isSovereignAccountRegistered() {
+        return Boolean(sovereignAccount && sovereignAccount.registered);
+      }
+
+      // Arm 1x Official Emerald Guest Spin upon leaving first Signed Vouch (anti-farm guarded: 1 free vouch spin per guest device)
+      function grantGuestVouchSpinOnce(vouchSeal, signerName) {
+        if (hasUsedVouchFreeSpinGrant()) return false;
+        try { localStorage.setItem(VOUCH_SPIN_GRANTED_KEY, '1'); } catch (_) {}
+        const cleanSeal = String(vouchSeal || '7A19F04C').replace(/[^A-Z0-9]/gi, '').toUpperCase().slice(0, 12);
+        const vouchTicketCode = 'VOUCH-SPIN-' + cleanSeal;
+        arenaVerifiedMode = true;
+        verifiedRollsRemaining = 1;
+        activeReceiptCode = vouchTicketCode;
+        arenaTier = 'emerald';
+        arenaTicketLabel = '1× GUEST VOUCH SPIN (' + (signerName || 'GUEST').slice(0, 14).toUpperCase() + ')';
+        savePendingRoll({ code: vouchTicketCode, tier: 'emerald', card1: null, deck: null, ts: new Date().toISOString() });
+        resetFlipGame();
+        syncVouchSpinAndAccountBanners();
+        return true;
+      }
+
+      const claimAccountBackdrop = document.getElementById('claimAccountBackdrop');
+      const claimCloseBtn = document.getElementById('claimCloseBtn');
+      const claimAccountForm = document.getElementById('claimAccountForm');
+      const claimSuccessActions = document.getElementById('claimSuccessActions');
+      const claimDownloadJsonBtn = document.getElementById('claimDownloadJsonBtn');
+      const claimEmailKazzLink = document.getElementById('claimEmailKazzLink');
+
+      function openClaimAccountModal(winPayload) {
+        if (!claimAccountBackdrop) return;
+        const w = winPayload || pendingUnclaimedWin;
+        if (!w) return;
+        const isJa = (lang === 'ja');
+        const prizeLbl = w.tier === 'platinum'
+          ? '1.5% PLATINUM TIER-2 ALLOCATION RESERVATION'
+          : (w.tier === 'invbonus' ? '1.0% INVESTOR BONUS VAULT RESERVATION' : '1.5% EMERALD ALLOCATION RESERVATION');
+        const ph = document.getElementById('claimPrizeHeadline');
+        const sr = document.getElementById('claimSealReadout');
+        const mt = document.getElementById('claimModalTitle');
+        const ld = document.getElementById('claimLeadCopy');
+        if (ph) ph.textContent = (isJa ? '当選枠: ' : 'PRIZE UNLOCKED: ') + prizeLbl + ` (MATCH ${w.matchedRank || ''})`;
+        if (sr) sr.textContent = `TICKET: ${w.code} · SHA-256 WIN SEAL: ${w.seal} · TS: ${w.ts}`;
+        if (mt) mt.textContent = isJa ? '当選おめでとうございます！権利確定用アカウントを作成' : 'You Won! Create Your Account to Claim Winnings';
+        if (ld) ld.textContent = isJa
+          ? 'ゲストSPINでの当選が検証されました！下のフォームでアカウントを作成すると、この当選SHA-256監査シールがあなたの名義に暗号バインドされ、権利請求パケットが発行されます（Tab 05規約準拠）。'
+          : 'Your winning spin is cryptographically verified! Create your Sovereign Account below to bind this SHA-256 Win Seal to your identity and claim your winnings (subject to Tab 05 compliance verification).';
+        if (claimAccountForm) claimAccountForm.classList.toggle('hidden', isSovereignAccountRegistered());
+        if (claimSuccessActions) claimSuccessActions.classList.toggle('hidden', !isSovereignAccountRegistered());
+        claimAccountBackdrop.classList.add('open');
+      }
+
+      function closeClaimAccountModal() {
+        if (claimAccountBackdrop) claimAccountBackdrop.classList.remove('open');
+      }
+      if (claimCloseBtn) claimCloseBtn.addEventListener('click', closeClaimAccountModal);
+      if (claimAccountBackdrop) claimAccountBackdrop.addEventListener('click', e => { if (e.target === claimAccountBackdrop) closeClaimAccountModal(); });
+
+      function handleVerifiedWinClaimPrompt(winObj) {
+        if (!isSovereignAccountRegistered()) {
+          pendingUnclaimedWin = winObj;
+          saveUnclaimedWin(winObj);
+          syncVouchSpinAndAccountBanners();
+          openClaimAccountModal(winObj);
+        } else {
+          sovereignAccount.claimedWins = Array.isArray(sovereignAccount.claimedWins) ? sovereignAccount.claimedWins : [];
+          sovereignAccount.claimedWins.unshift(winObj);
+          saveSovereignAccount(sovereignAccount);
+          prepareClaimExportLinks(winObj, sovereignAccount);
+          openClaimAccountModal(winObj);
+        }
+      }
+
+      function prepareClaimExportLinks(winObj, accObj) {
+        if (!winObj || !accObj) return;
+        const subj = encodeURIComponent(`WIN CLAIM [${accObj.accountId}] ${winObj.code} · SHA:${winObj.seal}`);
+        const body = encodeURIComponent(
+          `Sovereign Account ID: ${accObj.accountId}\n` +
+          `Claimant Name: ${accObj.name}\n` +
+          `Verified Email: ${accObj.email}\n` +
+          `Winning Ticket Code: ${winObj.code}\n` +
+          `Matched Card: ${winObj.matchedRank}\n` +
+          `SHA-256 Audit Seal: ${winObj.seal}\n` +
+          `Timestamp: ${winObj.ts}\n\n` +
+          `Submitting verified guest spin win & newly created Sovereign Account for compliance & allocation onboarding.`
+        );
+        if (claimEmailKazzLink) {
+          claimEmailKazzLink.href = `mailto:kazzfortnite@gmail.com?subject=${subj}&body=${body}`;
+        }
+      }
+
+      if (claimAccountForm) {
+        claimAccountForm.addEventListener('submit', async e => {
+          e.preventDefault();
+          const nameVal = (document.getElementById('claimFullName').value || '').trim().slice(0, 48);
+          const emailVal = (document.getElementById('claimEmail').value || '').trim().slice(0, 80);
+          const passVal = (document.getElementById('claimPassphrase').value || '');
+          if (!nameVal || !emailVal || passVal.length < 6) return;
+          const pHash = await computeSha256Hex('SOV_ACC_V1|' + emailVal.toLowerCase() + '|' + passVal);
+          const accId = 'SOV-' + fnv1aHex(emailVal.toLowerCase() + '|' + nameVal).slice(0, 8);
+          const winToClaim = pendingUnclaimedWin || { code: 'VERIFIED-WIN', tier: 'emerald', matchedRank: 'HIT', seal: 'SEALED', ts: new Date().toISOString() };
+          sovereignAccount = {
+            registered: true,
+            name: nameVal,
+            email: emailVal,
+            passHash: pHash.slice(0, 32),
+            accountId: accId,
+            createdAt: new Date().toISOString(),
+            claimedWins: [winToClaim]
+          };
+          saveSovereignAccount(sovereignAccount);
+          saveUnclaimedWin(null);
+          pendingUnclaimedWin = null;
+          grantMemberPass(nameVal, 'VERIFIED_WINNER_ACCOUNT');
+          prepareClaimExportLinks(winToClaim, sovereignAccount);
+          claimAccountForm.classList.add('hidden');
+          if (claimSuccessActions) claimSuccessActions.classList.remove('hidden');
+          syncVouchSpinAndAccountBanners();
+        });
+      }
+
+      if (claimDownloadJsonBtn) {
+        claimDownloadJsonBtn.addEventListener('click', () => {
+          const payload = {
+            account: {
+              accountId: sovereignAccount.accountId,
+              name: sovereignAccount.name,
+              email: sovereignAccount.email,
+              keyDigest: sovereignAccount.passHash,
+              createdAt: sovereignAccount.createdAt
+            },
+            claimedWins: sovereignAccount.claimedWins || [],
+            vaultHistory: vaultState.history || []
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `heroin-digital-win-claim-${sovereignAccount.accountId || 'guest'}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+        });
+      }
+
+      function syncVouchSpinAndAccountBanners() {
+        const isJa = (lang === 'ja');
+        const accPill = document.getElementById('arenaAccountStatusPill');
+        const spinTag = document.getElementById('arenaVouchSpinTag');
+        const spinCopy = document.getElementById('arenaVouchSpinCopy');
+        const goBtn = document.getElementById('arenaGoVouchBtn');
+
+        if (accPill) {
+          accPill.textContent = isSovereignAccountRegistered()
+            ? `${sovereignAccount.accountId} · ${sovereignAccount.name.slice(0, 14)}`
+            : (isJa ? 'ゲスト利用中（当選時に登録）' : 'GUEST SESSION (REGISTER ON WIN)');
+        }
+
+        if (pendingUnclaimedWin && !isSovereignAccountRegistered()) {
+          if (spinTag) spinTag.textContent = isJa ? '🏆 未請求の当選枠があります // アカウント作成で確定' : '🏆 UNCLAIMED WINNING SPIN // CREATE ACCOUNT TO CLAIM NOW';
+          if (spinCopy) spinCopy.textContent = isJa
+            ? `チケット ${pendingUnclaimedWin.code} で当選済みです！下のボタンからアカウントを作成し、当選シール（${pendingUnclaimedWin.seal}）を確定してください。`
+            : `Winning spin (${pendingUnclaimedWin.code}) is waiting in your crash-safe vault! Click right to create your Sovereign Account and claim your prize.`;
+          if (goBtn) {
+            goBtn.textContent = isJa ? 'アカウント作成して当選請求 ✦' : 'CREATE ACCOUNT & CLAIM WIN ✦';
+            goBtn.onclick = () => openClaimAccountModal(pendingUnclaimedWin);
+          }
+          return;
+        }
+
+        if (arenaVerifiedMode && activeReceiptCode.indexOf('VOUCH-SPIN-') === 0) {
+          if (spinTag) spinTag.textContent = isJa ? '✦ 署名特典：1回分の公式ゲストSPIN装填中！' : '✦ 1× GUEST VOUCH SPIN ARMED & READY!';
+          if (spinCopy) spinCopy.textContent = isJa
+            ? '下の「1. DEAL CARD 1」を押して勝負してください。見事マッチして当選した場合、その場でアカウント作成画面が開き当選権利を請求できます！'
+            : 'Click "1. DEAL CARD 1" below to take your official guest spin! If you hit a winning match, you will be prompted immediately to create your account and claim your winnings.';
+          if (goBtn) {
+            goBtn.textContent = isJa ? 'SPIN装填済 ♦ 下でプレイ' : '1× SPIN ARMED ♦ DEAL BELOW';
+            goBtn.onclick = () => { const d1 = document.getElementById('dealCard1Btn'); if (d1 && !d1.disabled) d1.focus(); };
+          }
+        } else if (hasUsedVouchFreeSpinGrant()) {
+          if (spinTag) spinTag.textContent = isJa ? '✓ ゲスト署名SPIN使用済 // $10チケット・チップ・無料AMOE利用可' : '✓ GUEST VOUCH SPIN COMPLETED // MORE WAYS TO PLAY';
+          if (spinCopy) spinCopy.textContent = isJa
+            ? '署名特典の1回無料SPINは完了しました（0/9 Founder保証バーに加算済）。Tab 02の$10エメラルド／チップ寄贈／無料AMOEで引き続き挑戦できます。'
+            : 'Your 1× Guest Vouch Spin has been played (+1 recorded on your 0/9 Founder Guarantee bar). Grab a $10 Emerald Ticket, Tip for Platinum, or use Free AMOE in Tab 02 anytime.';
+          if (goBtn) {
+            goBtn.textContent = isJa ? 'チケット・寄贈を見る →' : 'TICKETS & TIP JAR →';
+            goBtn.onclick = () => switchArenaTab('checkout');
+          }
+        } else {
+          if (spinTag) spinTag.textContent = isJa ? '🎁 ゲスト署名特典 // 署名を残すと「1回無料SPIN」進呈！' : '🎁 GUEST VOUCH REWARD // LEAVE A VOUCH FOR 1× FREE SPIN';
+          if (spinCopy) spinCopy.textContent = isJa
+            ? 'ゲストのまま署名（Vouch）を刻むと、エメラルド1回無料SPIN（勝率11.53%・1.5%枠）を獲得！事前の会員登録は不要で、当選した時だけアカウントを作成して権利を請求できます。'
+            : 'Leave a Signed Vouch as a guest to earn 1× FREE Official Emerald Spin (11.53% odds at a 1.5% slot). Zero upfront registration: if you win, you will be prompted to create an account to claim your winnings!';
+          if (goBtn) {
+            goBtn.textContent = isJa ? '署名して1回SPIN獲得 ✦' : 'LEAVE VOUCH FOR 1× SPIN ✦';
+            goBtn.onclick = () => { closeArena(); openVouchModal('manual'); };
+          }
+        }
+
+        // Also sync Vouch Modal reward banner language
+        const vrHdr = document.getElementById('vouchRewardHdr');
+        const vrBody = document.getElementById('vouchRewardBody');
+        if (vrHdr) {
+          vrHdr.textContent = hasUsedVouchFreeSpinGrant()
+            ? (isJa ? '✓ 署名特典の1回無料SPINは受け取り済みです' : '✓ 1× GUEST VOUCH SPIN ALREADY CLAIMED ON THIS DEVICE')
+            : (isJa ? '🎁 ゲスト署名特典 // 署名完了で「1回無料SPIN」を即時進呈！' : '🎁 GUEST VOUCH BONUS // EARN 1× FREE OFFICIAL EMERALD SPIN');
+        }
+        if (vrBody) {
+          vrBody.textContent = isJa
+            ? 'ゲストのまま署名を刻むと、エメラルド・カードフリップの公式ゲストSPINが1回付与されます（2周踏破で署名解放）。もし見事当選したら、その場でアカウント作成プロンプトが開き、あなたの当選権利（1.5%枠）を正式にロック＆請求できます。'
+            : 'Signing a Vouch (unlocked after 2 voyage passes) awards guests 1× Official Emerald Spin (11.53% odds at a 1.5% slot). Play right away as a guest: if you win, you will be prompted immediately to create an account so you can claim your winnings!';
+        }
+      }
+      syncVouchSpinAndAccountBanners();
+
       if (vouchForm) {
         vouchForm.addEventListener('submit', e => {
           e.preventDefault();
-          if (!isVoyage2xUnlocked()) { openVouchModal('manual'); return; }
           const role = vouchRoleSelect.value || 'Visionary';
           const name = vouchNameInput.value.trim().slice(0, 42);
           const body = vouchBodyInput.value.trim().slice(0, 140);
@@ -15149,12 +16476,28 @@ copyEmailBtn.addEventListener('click', () => {
           renderVouchWall();
           vouchBodyInput.value = '';
           vouchCharCount.textContent = '0 / 140';
+          const spinGranted = (typeof grantGuestVouchSpinOnce === 'function') ? grantGuestVouchSpinOnce(seal, name) : false;
           const btn = document.getElementById('vouchSubmitBtn');
-          btn.textContent = lang === 'ja' ? `署名完了 · 再起動中 ✓ ${seal}` : `SEALED · RESTARTING VOYAGE ✓ ${seal}`;
-          setTimeout(() => {
-            btn.textContent = 'SIGN & SEAL VOUCH ✦';
-            restartVoyageAndResyncAudio();
-          }, 950);
+          if (spinGranted) {
+            btn.textContent = lang === 'ja'
+              ? `署名完了 · 1回無料SPINを起動中! ♦ ${seal}`
+              : `VOUCH SEALED · LAUNCHING YOUR 1× FREE SPIN! ♦ ${seal}`;
+            setTimeout(() => {
+              btn.textContent = 'SIGN & SEAL VOUCH ✦';
+              vouchOpen = false;
+              vouchBackdrop.classList.remove('open');
+              openArena('flip');
+              showUnlockToast(lang === 'ja'
+                ? '🎁 署名特典：1回分の公式ゲストSPINが装填されました！当選時はアカウント作成画面が開き権利を確定できます。'
+                : '🎁 Vouch Reward Armed: 1× Free Guest Spin loaded! Deal Card 1 now. If you win, you will be prompted to create an account to claim.');
+            }, 850);
+          } else {
+            btn.textContent = lang === 'ja' ? `署名追加完了 ✓ ${seal}` : `VOUCH SEALED ✓ ${seal}`;
+            setTimeout(() => {
+              btn.textContent = 'SIGN & SEAL VOUCH ✦';
+              restartVoyageAndResyncAudio();
+            }, 950);
+          }
         });
       }
 
