@@ -9,7 +9,7 @@
   <meta name="google" content="notranslate" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https://heroin.digital data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js https://cdn.jsdelivr.net https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https://heroin.digital data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';" />
   <link rel="preload" as="image" href="assets/rev10-01-orbital.webp" />
   <link rel="preload" as="image" href="assets/rev10-02-fiber.webp" />
   <link rel="preload" as="image" href="assets/rev10-03-highways.webp" />
@@ -20,7 +20,24 @@
   <link rel="preload" as="image" href="assets/rev10-08-ziggurat.webp" />
   <link rel="preload" as="image" href="assets/rev10-09-settlement.webp" />
   <link rel="preload" as="image" href="assets/rev10-10-primordial.webp" />
+  <meta name="keywords" content="BYTE, BYTE Esports, BYTE Gaming, BYTE Academy, BYTE Education, N3XUS by BYTE, XP League OC, XP League Orange County, PlayVS Champions, FNCS, Kazz" />
   <link rel="canonical" href="https://heroin.digital/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "BYTE",
+    "alternateName": ["BYTE Esports", "BYTE Gaming", "BYTE Academy", "BYTE Education"],
+    "url": "https://heroin.digital/",
+    "description": "Parent umbrella brand behind XP League Orange County, N3XUS by BYTE, BYTE Competitive Circuit, BYTE Camps & Events, BYTE Certifications, and future BYTE Pro Division.",
+    "subOrganization": [
+      { "@type": "Organization", "name": "XP League Orange County" },
+      { "@type": "Organization", "name": "N3XUS by BYTE" },
+      { "@type": "Organization", "name": "BYTE Academy" },
+      { "@type": "Organization", "name": "BYTE Education" }
+    ]
+  }
+  </script>
   <link rel="alternate" type="text/html" title="Kazz Sovereign Dispatches & Forum" href="https://heroin.digital/blog/" />
   <script type="application/ld+json">
   {
@@ -79,6 +96,93 @@
   <meta name="twitter:title" content="KAZZ // 超次元統括機構 · SOVEREIGN ARCHITECTURE" />
   <meta name="twitter:description" content="1  A M   N 0 B 0 D Y .&#10;1  A M   1 N . 1 A M   0 U T .&#10;I N J E C T   W I T H   M E   I N   2 0 2 7 ." />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    (function() {
+      var w = window.innerWidth || 390;
+      var tier = w <= 680 ? 'mobile' : (w <= 1180 ? 'tablet' : 'desktop');
+      document.documentElement.setAttribute('data-device', tier);
+      if (!window.THREE) {
+        var fallbacks = [
+          'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js',
+          'https://unpkg.com/three@0.128.0/build/three.min.js'
+        ];
+        var retryKey = 'heroin_three_retry_v23';
+        var tried = 0;
+        function start2DFallback() {
+          var host = document.getElementById('planeCanvas');
+          if (!host || host.querySelector('canvas[data-fb2d]')) return;
+          var c = document.createElement('canvas');
+          c.setAttribute('data-fb2d', '1');
+          c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none;';
+          host.appendChild(c);
+          var ctx = c.getContext('2d');
+          var t = 0;
+          function resize() {
+            c.width = window.innerWidth || 390;
+            c.height = window.innerHeight || 844;
+          }
+          resize();
+          window.addEventListener('resize', resize, { passive: true });
+          (function draw() {
+            if (window.THREE) return;
+            t += 0.014;
+            var W = c.width, H = c.height;
+            ctx.fillStyle = '#030610';
+            ctx.fillRect(0, 0, W, H);
+            var cx = W * 0.5, cy = H * 0.42;
+            var g = ctx.createRadialGradient(cx, cy, 8, cx, cy, Math.max(W, H) * 0.48);
+            g.addColorStop(0, 'rgba(248,196,113,0.18)');
+            g.addColorStop(0.45, 'rgba(94,252,232,0.06)');
+            g.addColorStop(1, 'rgba(3,6,16,0)');
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, W, H);
+            ctx.save();
+            ctx.translate(cx, cy);
+            for (var i = 0; i < 3; i++) {
+              ctx.save();
+              ctx.rotate(t * (0.28 + i * 0.14) * (i % 2 === 0 ? 1 : -1));
+              var r = Math.min(W, H) * (0.13 + i * 0.055);
+              ctx.strokeStyle = i === 1 ? 'rgba(94,252,232,0.34)' : 'rgba(248,196,113,0.38)';
+              ctx.lineWidth = 1.25;
+              ctx.strokeRect(-r, -r, r * 2, r * 2);
+              ctx.restore();
+            }
+            ctx.restore();
+            for (var p = 0; p < 44; p++) {
+              var a = p * 2.39996 + t * 0.25;
+              var d = 30 + (p * 11) % Math.max(120, Math.min(W, H) * 0.46);
+              var px = cx + Math.cos(a) * d;
+              var py = cy + Math.sin(a * 0.9) * d * 0.7;
+              ctx.fillStyle = p % 3 === 0 ? 'rgba(94,252,232,0.45)' : 'rgba(248,196,113,0.38)';
+              ctx.fillRect(px, py, 2, 2);
+            }
+            requestAnimationFrame(draw);
+          })();
+        }
+        function loadNext() {
+          if (window.THREE) return;
+          if (tried >= fallbacks.length) {
+            document.addEventListener('DOMContentLoaded', start2DFallback);
+            start2DFallback();
+            return;
+          }
+          var s = document.createElement('script');
+          s.src = fallbacks[tried++];
+          s.async = true;
+          s.onload = function() {
+            if (window.THREE && !sessionStorage.getItem(retryKey)) {
+              sessionStorage.setItem(retryKey, '1');
+              location.reload();
+            }
+          };
+          s.onerror = loadNext;
+          document.head.appendChild(s);
+        }
+        document.addEventListener('DOMContentLoaded', start2DFallback);
+        loadNext();
+      }
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -6109,6 +6213,61 @@
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
     }
+    /* === V23.0 MOBILE LANDING-PAGE SAFETY & ZERO-CLIP POLISH === */
+    @media (max-width: 680px) {
+      .hud-shell > header {
+        width: 100%;
+        max-width: 100vw;
+        overflow: hidden;
+        gap: 4px !important;
+      }
+      .hud-shell > header .control-dock {
+        max-width: calc(100vw - 96px) !important;
+        overflow-x: auto !important;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        padding: 3px 6px !important;
+        gap: 4px !important;
+      }
+      .hud-shell > header .control-dock::-webkit-scrollbar { display: none; }
+      .hud-shell > header .manifesto-trigger,
+      .hud-shell > header .about-trigger,
+      .hud-shell > header .dispatch-trigger,
+      .hud-shell > header .koan-trigger-btn {
+        font-size: 8.5px !important;
+        padding: 3px 6px !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+      }
+      .hud-shell > header #brandName {
+        max-width: 44px !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+      }
+      #planeTitle {
+        font-size: clamp(16px, 4.35vw, 20px) !important;
+        line-height: 1.3 !important;
+        word-break: normal !important;
+        overflow-wrap: anywhere !important;
+        max-width: 100% !important;
+      }
+      .footer-actions {
+        width: 100% !important;
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+      }
+      .footer-actions > button {
+        min-width: 0 !important;
+        width: 100% !important;
+        font-size: 9px !important;
+        padding: 7px 6px !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        justify-content: center !important;
+      }
+    }
     #planeCounter {
       display: inline-block;
       min-width: 48px;
@@ -6828,12 +6987,53 @@
               <div class="brand-logo-name">COPE</div>
               <div class="brand-logo-sub">Parents in Esports</div>
             </div>
+            <!-- 7. BYTE (Umbrella Ecosystem - 8-bit B/8 Mark) -->
+            <div class="brand-logo-card" title="BYTE - Parent Umbrella Brand (Esports, Gaming, Academy, Education, N3XUS by BYTE)">
+              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">
+                <rect x="48" y="8" width="40" height="40" rx="6" fill="rgba(94,252,232,0.12)" stroke="#5EFCE8" stroke-width="2.2"/>
+                <rect x="57" y="14" width="18" height="6" fill="#5EFCE8"/>
+                <rect x="57" y="25" width="20" height="6" fill="#F8C471"/>
+                <rect x="57" y="36" width="18" height="6" fill="#5EFCE8"/>
+                <rect x="57" y="14" width="6" height="28" fill="#5EFCE8"/>
+                <rect x="75" y="18" width="6" height="8" fill="#F8C471"/>
+                <rect x="75" y="30" width="6" height="8" fill="#F8C471"/>
+              </svg>
+              <div class="brand-logo-name">BYTE</div>
+              <div class="brand-logo-sub">Umbrella Ecosystem</div>
+            </div>
+            <!-- 8. XP League (Sold to Unleashed Brands) -->
+            <div class="brand-logo-card" title="XP League - Franchise & Brand Evaluation Growth Strategy (Sold to Unleashed Brands)">
+              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">
+                <polygon points="68,8 88,18 82,42 68,49 54,42 48,18" fill="rgba(56,189,248,0.16)" stroke="#38BDF8" stroke-width="2.4"/>
+                <text x="68" y="33" text-anchor="middle" fill="#F8FAFC" font-family="Space Grotesk,sans-serif" font-weight="800" font-size="14">XPL</text>
+              </svg>
+              <div class="brand-logo-name">XP LEAGUE</div>
+              <div class="brand-logo-sub">Sold to Unleashed Brands</div>
+            </div>
+            <!-- 9. Casual Cannabis Company (Catalyst Dispensaries) -->
+            <div class="brand-logo-card" title="Casual Cannabis Company - Retail Placement into Catalyst Dispensaries">
+              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">
+                <circle cx="68" cy="28" r="18" fill="rgba(16,185,129,0.14)" stroke="#34D399" stroke-width="2.4"/>
+                <text x="68" y="33" text-anchor="middle" fill="#ECFDF5" font-family="Space Grotesk,sans-serif" font-weight="800" font-size="12">CCC</text>
+              </svg>
+              <div class="brand-logo-name">CASUAL CANNABIS</div>
+              <div class="brand-logo-sub">Catalyst Dispensaries</div>
+            </div>
+            <!-- 10. Weed for Warriors -->
+            <div class="brand-logo-card" title="Weed for Warriors - Special Events & Campaigns">
+              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">
+                <path d="M48 38L58 18L68 32L78 18L88 38" stroke="#F8C471" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="68" cy="14" r="3.5" fill="#34D399"/>
+              </svg>
+              <div class="brand-logo-name">WEED FOR WARRIORS</div>
+              <div class="brand-logo-sub">Events &amp; Campaigns</div>
+            </div>
           </div>
         </div>
 
         <div class="pitch-sim-box" style="margin-top: 10px; border-color: rgba(94, 252, 232, 0.34); background: rgba(0, 255, 198, 0.05); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
           <div>
-            <div class="mono text-[9px] tracking-[0.16em]" style="color: #7EFFDF;">INVESTOR TECHNICAL DUE DILIGENCE // 12 LIVE PROJECT SNAPSHOTS (2020-2026)</div>
+            <div class="mono text-[9px] tracking-[0.16em]" style="color: #7EFFDF;">INVESTOR TECHNICAL DUE DILIGENCE // 14 LIVE PROJECT SNAPSHOTS (2020-2026)</div>
             <div class="text-[12px] mt-1" style="color: #F1F5F9;">Inspect exact architecture, setup, pipelines &amp; operational processes across AI Coach, Nationwide U18 League Automation, Cockpit/SCCH, CV-to-Hardware, 3D Fortnite Replay Parser, and Platform Security Research.</div>
           </div>
           <button type="button" id="openSnapshotsFromOverview" class="spot-snap-btn" style="padding: 8px 13px; font-size: 9.5px;">INSPECT PROJECT SNAPSHOTS ↗</button>
@@ -6950,6 +7150,47 @@
               </svg>
               <div class="brand-logo-name">COPE</div>
               <div class="brand-logo-sub">Parents in Esports</div>
+            </div>
+            <!-- 7. BYTE (Umbrella Ecosystem - 8-bit B/8 Mark) -->
+            <div class="brand-logo-card" title="BYTE - Parent Umbrella Brand (Esports, Gaming, Academy, Education, N3XUS by BYTE)">
+              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">
+                <rect x="48" y="8" width="40" height="40" rx="6" fill="rgba(94,252,232,0.12)" stroke="#5EFCE8" stroke-width="2.2"/>
+                <rect x="57" y="14" width="18" height="6" fill="#5EFCE8"/>
+                <rect x="57" y="25" width="20" height="6" fill="#F8C471"/>
+                <rect x="57" y="36" width="18" height="6" fill="#5EFCE8"/>
+                <rect x="57" y="14" width="6" height="28" fill="#5EFCE8"/>
+                <rect x="75" y="18" width="6" height="8" fill="#F8C471"/>
+                <rect x="75" y="30" width="6" height="8" fill="#F8C471"/>
+              </svg>
+              <div class="brand-logo-name">BYTE</div>
+              <div class="brand-logo-sub">Umbrella Ecosystem</div>
+            </div>
+            <!-- 8. XP League (Sold to Unleashed Brands) -->
+            <div class="brand-logo-card" title="XP League - Franchise & Brand Evaluation Growth Strategy (Sold to Unleashed Brands)">
+              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">
+                <polygon points="68,8 88,18 82,42 68,49 54,42 48,18" fill="rgba(56,189,248,0.16)" stroke="#38BDF8" stroke-width="2.4"/>
+                <text x="68" y="33" text-anchor="middle" fill="#F8FAFC" font-family="Space Grotesk,sans-serif" font-weight="800" font-size="14">XPL</text>
+              </svg>
+              <div class="brand-logo-name">XP LEAGUE</div>
+              <div class="brand-logo-sub">Sold to Unleashed Brands</div>
+            </div>
+            <!-- 9. Casual Cannabis Company (Catalyst Dispensaries) -->
+            <div class="brand-logo-card" title="Casual Cannabis Company - Retail Placement into Catalyst Dispensaries">
+              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">
+                <circle cx="68" cy="28" r="18" fill="rgba(16,185,129,0.14)" stroke="#34D399" stroke-width="2.4"/>
+                <text x="68" y="33" text-anchor="middle" fill="#ECFDF5" font-family="Space Grotesk,sans-serif" font-weight="800" font-size="12">CCC</text>
+              </svg>
+              <div class="brand-logo-name">CASUAL CANNABIS</div>
+              <div class="brand-logo-sub">Catalyst Dispensaries</div>
+            </div>
+            <!-- 10. Weed for Warriors -->
+            <div class="brand-logo-card" title="Weed for Warriors - Special Events & Campaigns">
+              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">
+                <path d="M48 38L58 18L68 32L78 18L88 38" stroke="#F8C471" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="68" cy="14" r="3.5" fill="#34D399"/>
+              </svg>
+              <div class="brand-logo-name">WEED FOR WARRIORS</div>
+              <div class="brand-logo-sub">Events &amp; Campaigns</div>
             </div>
           </div>
         </div>
@@ -8180,7 +8421,7 @@
             offshoots: [
               {
                 seed: 'PROJECT 13 // 5+ YRS DAILY OPS & LAST FOUNDING U18 ESPORTS ORG',
-                product: '競技eスポーツ・タレントマネジメント（SNS＋マーケティング）・育成の毎日運営を5年以上継続。2021年Tier 2組織を創設し、現在は全米U18最後のオリジナル創設組織XPLOCを率いる。',
+                product: '2020年から毎日稼働。Calvin Tampubolon・Jeffrey Okabeが率いるXP League OCは全米最長のU18全国優勝組織であり、複数名のFNCS選手・プロを輩出。PlayVS全米大学・高校Fortnite優勝も達成。現在は親ブランドBYTEの中核アンカーとして機能。',
                 gate: '$350K+運用収益・毎日現場コミット ｜ 広告型SNSが壊したマズロー第3階層（帰属）の実働解',
                 snapId: 'xploc-founding-org'
               },
@@ -8206,7 +8447,7 @@
             offshoots: [
               {
                 seed: 'PROJECT 13 // 5+ YRS DAILY OPS & LAST ORIGINAL FOUNDING U18 ORG',
-                product: '5+ years running daily operations across Competitive Gaming, Talent Management (Social + Marketing), and Mentorship; Tier 2 Org Founder (est. 2021) now operating XP League Orange County.',
+                product: 'In operation since 2020: Calvin Tampubolon and Jeffrey Okabe lead XP League Orange County, the longest-standing U18 National Championship-earning org, only esports org to produce multiple FNCS competitors & pros, and PlayVS Collegiate & HS Fortnite National Champions. Anchored under BYTE.',
                 gate: 'The Last Original Founding Organization in National U18 Esports | $350K+ client ops revenue',
                 snapId: 'xploc-founding-org'
               },
@@ -17935,10 +18176,10 @@
           code: 'SNAP 11 // 5+ YRS OPS & XPLOC PEDIGREE',
           titleEn: '5+ Yrs Daily Operational Business & Last Original Founding National U18 Org',
           titleJa: '5年超の毎日事業運営 ＆ 全米U18 eスポーツ「最後のオリジナル創設組織」XPLOC',
-          status: 'EST. 2020 / TIER 2 ORG 2021 -> XP LEAGUE ORANGE COUNTY LIVE',
-          kpis: ['5+ YRS DAILY OPS', 'LAST FOUNDING U18 ORG', '$350K+ CLIENT OPS'],
-          aboutEn: 'While peers churned out of esports and creator management every year, Kazz has run daily operational business for 5+ years (est. 2020), founded a Tier 2 Esports Org in 2021, and now operates XP League Orange County, the Last Original Founding Organization still standing in National U18 Esports.',
-          aboutJa: '多くの組織が数年で消える中、2020年から5年以上にわたり競技・タレントマネジメント・育成の毎日運営を継続。2021年Tier 2組織創設を経て、現在も全米U18 eスポーツで唯一生き残る「最後のオリジナル創設組織」XP League Orange Countyを率いる。',
+          status: 'EST. 2020 / PLAYVS NATL CHAMPIONS · FNCS PROS · BYTE ANCHOR',
+          kpis: ['EST. 2020 · PLAYVS CHAMPS', 'MULTIPLE FNCS PROS', 'XP LEAGUE -> UNLEASHED'],
+          aboutEn: 'In operation since 2020, XP League Orange County (led by Calvin Tampubolon and Jeffrey Okabe) is the longest-standing U18 National Championship-earning organization to date and the only esports organization to produce multiple FNCS competitors and professionals. Titles include Collegiate Fortnite Champions (PlayVS National Winner) and High School Fortnite Champions (PlayVS National HS Winners). Separately, franchise and brand evaluation, growth, and strategy work for XP League contributed to its sale to Unleashed Brands.',
+          aboutJa: '2020年より継続稼働。Calvin Tampubolon・Jeffrey Okabeが率いるXP League Orange Countyは、全米最長のU18全国優勝組織であり、複数名のFNCS出場者・プロ選手を輩出した唯一のeスポーツ組織。PlayVS全米大学Fortnite優勝および全米高校Fortnite優勝を達成。またXP League本体のフランチャイズ・ブランド評価と成長戦略はUnleashed Brandsへの売却に繋がった。',
           howEn: 'Operates a hybrid local Orange County venue + online national coaching staff with standardized SOPs, parent communication SLAs, talent marketing funnels, and live weekly competition.',
           howJa: 'Orange County実拠点とオンライン指導陣のハイブリッド体制を標準SOP、保護者レポーティング、SNSタレントマーケ導線、毎週の公式戦運営で安定稼働させている。',
           setupEn: 'SETUP & DAILY FLOW: [Daily On-Site & Online Floor Leadership] -> [Structured Youth & Pro Curriculum] -> [Attribution-Separated Progress DB] -> [$350K+ Cumulative Client/Management Ops Revenue & Live Proving Ground for Every AI Tool].',
@@ -17950,14 +18191,44 @@
           code: 'SNAP 12 // 1M+ MEMBERS, 1B+ CLICKS & MULTI-SECTOR',
           titleEn: '1M+ Members Managed, 1B+ Clicks, P2P Staff & B2B/B2C/Non-Profit Pedigree',
           titleJa: '100万人管理・10億クリック・P2P指導陣・B2B/B2C/非営利＆グローバル協業実績',
-          status: 'RED BULL · NORTON · RESPAWN · USA GAMES · NPAY · COPE',
+          status: 'RED BULL · NORTON · RESPAWN · CASUAL CANNABIS · WEED FOR WARRIORS · COPE',
           kpis: ['1,000,000+ MEMBERS', '1,000,000,000+ CLICKS', 'B2B · B2C · NON-PROFIT'],
           aboutEn: 'Combines massive digital distribution (1M+ online members managed via Discord/platforms; 1 BILLION+ clicks with talent, orgs, and businesses) with high-touch P2P coaching staff and cross-sector B2B, B2C, and Non-Profit execution.',
           aboutJa: 'Discord等で100万人超を管理し累計10億クリック超を生んだ圧倒的リーチと、ビジネス・競技・ソフト工学のP2P対人指導チーム、さらにB2B・B2C・非営利を横断する事業遂行力を統合。',
-          howEn: 'Executed campaigns, events, fintech/gaming activations, and parent-youth advocacy alongside Red Bull Gaming, Norton Gaming, RESPAWN, USA Games Orlando 2022, Npay (Korea), and COPE (Coalition of Parents in Esports).',
-          howJa: 'Red Bull Gaming、Norton Gaming、RESPAWN、USA Games Orlando 2022、韓国Npay、COPE（eスポーツ保護者連合）との協業を通じ、国際決済・大型イベント・ブランド施策・非営利啓発まで実戦遂行。',
+          howEn: 'Executed campaigns, events, retail placement, fintech/gaming activations, and advocacy alongside Red Bull Gaming, Norton Gaming, RESPAWN, USA Games Orlando 2022, Npay (Korea), COPE, Casual Cannabis Company (best works to date, placed into Catalyst Dispensaries), Weed for Warriors (special events & campaigns), and XP League (brand & franchise growth sold to Unleashed Brands).',
+          howJa: 'Red Bull Gaming、Norton Gaming、RESPAWN、USA Games Orlando 2022、韓国Npay、COPE、Casual Cannabis Company（最高傑作の一つ、Catalyst Dispensaries導入支援）、Weed for Warriors（特別イベント・キャンペーン）、XP League（ブランド・FC成長戦略、Unleashed Brandsへ売却）を実戦遂行。',
           setupEn: 'SETUP & DAILY FLOW: [1B+ Click Media & Talent Funnel] -> [1M+ Member Discord/Community Governance] -> [P2P Mentorship Staff (Business / Esports / SWE)] -> [Monetized Cleanly Across B2B Contracts, B2C Tools/Hardware & Non-Profit Programs].',
           setupJa: '構成・日次フロー: [10億クリック級メディア・タレント導線] → [100万人級コミュニティ自動統治] → [ビジネス・競技・SWEのP2P指導スタッフ陣] → [B2B法人・B2C直販・非営利プログラムの3車線展開]。'
+        },
+        {
+          id: 'byte-ecosystem-flywheel',
+          cat: 'ops',
+          code: 'SNAP 13 // BYTE UMBRELLA ECOSYSTEM (8-BIT B/8 BRAND)',
+          titleEn: 'BYTE Parent Ecosystem: Beyond Franchise Bounds into a Self-Sustaining Flywheel',
+          titleJa: '親ブランド「BYTE」エコシステム: フランチャイズの枠を超える自立循環モデル',
+          status: 'BYTE ESPORTS · BYTE GAMING · BYTE ACADEMY · BYTE EDUCATION',
+          kpis: ['8-BIT B/8 BRAND', '7 CONNECTED PILLARS', 'COACH GROWTH FLYWHEEL'],
+          aboutEn: 'XP League OC remains a core operating program and revenue anchor, while BYTE serves as the parent umbrella brand designed to extend beyond XP League and Valhallan franchise limits. Its 8-bit B/8 mark nods to OG gaming roots and computing culture, unifying technology, competition, coaching, content, and education.',
+          aboutJa: 'XP League OCを中核の収益アンカーとして維持しつつ、XP LeagueやValhallanのフランチャイズ制約に縛られない親ブランドとしてBYTEを展開。8ビットのB/8ロゴはOGゲーミングとコンピュータ文化への敬意を表し、技術・競技・指導・教育を統合する。',
+          howEn: 'Connects 7 pillars under one flywheel: (1) XP League OC, (2) N3XUS by BYTE AI analytics/coaching platform, (3) 3rd-party coaching services (Metafy and other platforms), (4) BYTE Competitive Circuit (FACEIT/ESEA-style scrims, league & LAN pathway for Youth/HS/Collegiate), (5) BYTE Pro Division (later phase, modeled like Mizu Esports), (6) BYTE Camps & Events (NewEgg Gamer Zone powered by XPL/"67", FNCS bootcamp, Cooper\'s Esports Fortnite Summer Showdown / Pro Experience camps), and (7) BYTE Certifications / Education (STEM, IT security/networking, hardware).',
+          howJa: '7つの柱が連動するフライホイール構造: (1) XP League OC、(2) N3XUS by BYTE、(3) 外部コーチング（Metafy等）、(4) BYTE Competitive Circuit（Youth/HS/大学向けスクリム・リーグ・LAN導線）、(5) BYTE Pro Division（将来フェーズ）、(6) BYTE Camps & Events（NewEgg Gamer Zone、FNCSブートキャンプ、Cooper\'s Esportsサマーキャンプ等）、(7) BYTE Certifications / Education（STEM・ITセキュリティ・ネットワーク・ハードウェア認定）。',
+          setupEn: 'STRATEGIC FLYWHEEL: [More Offerings Beyond XPL Pipeline] -> [More Hours & Career Growth for Coaches/Staff] -> [Higher Talent Retention & Real Results] -> [Self-Sustaining Ecosystem Growth].',
+          setupJa: '成長ループ: [XPLパイプライン外の多彩な価値提供] → [コーチ・スタッフの稼働時間と成長機会を拡大] → [人材定着と競技実績が向上] → [自立循環型エコシステムへ加速]。'
+        },
+        {
+          id: 'n3xus-by-byte-gameplan',
+          cat: 'ai',
+          code: 'SNAP 14 // N3XUS BY BYTE · AI ESPORTS GAMEPLAN',
+          titleEn: 'N3XUS by BYTE: AI-Driven Fortnite Analytics & Coaching Platform (Strategic Overview)',
+          titleJa: 'N3XUS by BYTE: AI駆動Fortnite分析・コーチング構想（戦略概要）',
+          status: 'CODENAME: N3XUS · PROPRIETARY INTERNALS KEPT PRIVATE',
+          kpis: ['PUBLIC-SAFE OVERVIEW', 'NO FRANCHISE LOCK-IN', 'ECOSYSTEM FLY-WHEEL'],
+          aboutEn: 'N3XUS (codename of the AI platform under BYTE) is built from years inside organized esports to address gaps current platforms miss. Rather than repeating existing franchise pipelines or poorly managed league structures, it gives members, coaches, and organizations a smarter path forward. Proprietary algorithms and competitive architecture remain private.',
+          aboutJa: 'N3XUS（BYTE傘下AIプラットフォームのコードネーム）は、長年の組織eスポーツ運営経験から見えた業界の空白を埋める構想。既存のフランチャイズや管理不全なリーグ構造に依存せず、メンバー・コーチ・組織へより良い成長経路を提供する（独自アルゴリズムや競争優位の詳細は非公開）。',
+          howEn: 'Links directly into BYTE Academy, BYTE Camps & Events, 3rd-party coaching (Metafy and similar platforms), and the BYTE Competitive Circuit so coaches gain additional hours, accredited growth pathways (STEM/IT/hardware), and tools that elevate the entire ecosystem together.',
+          howJa: 'BYTE Academy、キャンプ＆イベント、外部コーチング（Metafy等）、BYTE Competitive Circuitと連携し、コーチ陣の稼働時間拡大・専門認定（STEM/IT/ハードウェア）を通じた組織全体の底上げを実現する。',
+          setupEn: 'SAFE PUBLIC POSITIONING: [Industry-Veteran Insight] -> [N3XUS by BYTE Platform Layer] -> [Independent Circuit & Accredited Coaching] -> [Self-Sustaining Ecosystem (Zero Proprietary Leaks)].',
+          setupJa: '公開範囲の原則: [現場経験に基づく課題設計] → [N3XUS by BYTE基盤] → [自立リーグ＆認定コーチ網] → [独自性を守ったまま自立循環エコシステムを拡大]。'
         }
       ];
       // Alias map so secondary plane spotlight snapIds resolve cleanly to the exact matching dossier entry
