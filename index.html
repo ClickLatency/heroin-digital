@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja" translate="no" class="notranslate">
 <head>
-  <!-- heroin.digital v32.0 // Photorealistic LA Twilight Overhaul + 3D Gate Cipher + Plane Rail Locks->Kanji + 6-Digit VIP Codes + Luxury Card Flip Vault -->
+  <!-- heroin.digital v33.0 // Backrooms 3rd->1st Person CRT Terminal + VHS Glitch Pull-In + Bulletproof 60fps 3D Gate Cipher -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>KAZZ // 超次元統括機構 · SOVEREIGN ARCHITECTURE</title>
@@ -7025,6 +7025,267 @@
       .cipher3d-stage, #gateCipher3dCanvas { width: 168px; height: 168px; }
     }
 
+
+    /* =====================================================================
+       V33.0 BACKROOMS 3RD->1ST PERSON DIVE + PROSYNC P70 CRT + VHS GLITCH
+       ===================================================================== */
+    #arrivalGate {
+      background: #141208 !important;
+      overflow: hidden !important;
+    }
+    #backroomsBgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    /* 3.8s 3rd-Person -> 1st-Person Blur + Fade + Zoom-In Landing Animation */
+    #arrivalGate.backrooms-intro #backroomsBgCanvas {
+      animation: backroomsCamDive 3.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @keyframes backroomsCamDive {
+      0%   { filter: blur(22px) brightness(0.28) sepia(0.35); transform: scale(0.76); }
+      38%  { filter: blur(9px) brightness(0.72) sepia(0.22);  transform: scale(0.92); }
+      100% { filter: blur(2.2px) brightness(0.95) sepia(0.12); transform: scale(1.04); }
+    }
+    #arrivalGate.backrooms-intro .crt-monitor-shell {
+      animation: crtZoomSitDown 3.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @keyframes crtZoomSitDown {
+      0%   { opacity: 0; filter: blur(18px); transform: perspective(1200px) translateY(34px) scale(0.54) rotateX(8deg); }
+      32%  { opacity: 0.85; filter: blur(7px); transform: perspective(1200px) translateY(14px) scale(0.80) rotateX(3deg); }
+      100% { opacity: 1; filter: blur(0px); transform: perspective(1200px) translateY(0px) scale(1.0) rotateX(0deg); }
+    }
+    #arrivalGate.crt-suck-in .crt-monitor-shell {
+      animation: crtPullIn 0.85s cubic-bezier(0.65, 0, 0.35, 1) forwards !important;
+    }
+    @keyframes crtPullIn {
+      0%   { transform: scale(1.0); filter: blur(0px) contrast(1.0); opacity: 1; }
+      45%  { transform: scale(1.38) skewX(-3deg); filter: blur(2px) contrast(1.6) hue-rotate(18deg); opacity: 0.95; }
+      100% { transform: scale(3.4); filter: blur(12px) brightness(2.0); opacity: 0; }
+    }
+
+    /* Authentic Weathered Beige ProSync P70 / Kanonic CRT Bezel */
+    .crt-monitor-shell {
+      position: relative;
+      z-index: 4;
+      width: min(560px, 94vw);
+      padding: 24px 26px 26px;
+      border-radius: 18px 18px 14px 14px;
+      background: linear-gradient(168deg, #7e7861 0%, #5c5744 26%, #454132 72%, #2e2b21 100%);
+      border: 2px solid #8d866c;
+      box-shadow:
+        0 34px 90px rgba(0, 0, 0, 0.88),
+        inset 0 2px 3px rgba(255, 248, 220, 0.24),
+        inset 0 -8px 18px rgba(0, 0, 0, 0.62);
+    }
+    .crt-bezel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding: 0 4px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: rgba(24, 22, 16, 0.72);
+      text-shadow: 0 1px 0 rgba(255, 250, 220, 0.22);
+    }
+    /* Curved Royal Cobalt-Blue Phosphor CRT Glass Screen (matching reference) */
+    .crt-screen-cavity {
+      position: relative;
+      padding: 18px 20px 16px;
+      border-radius: 14px / 18px;
+      background: radial-gradient(ellipse at 50% 42%, #0020E8 0%, #0014B2 54%, #000B6E 100%);
+      border: 4px solid #161512;
+      box-shadow:
+        inset 0 0 38px rgba(0, 0, 0, 0.78),
+        inset 0 0 14px rgba(56, 189, 248, 0.26),
+        0 0 28px rgba(0, 32, 232, 0.34);
+      overflow: hidden;
+    }
+    /* CRT Scanlines + Curved Glass Glare + Subtle VHS Flicker */
+    .crt-screen-cavity::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.22) 0px,
+          rgba(0, 0, 0, 0.22) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+      pointer-events: none;
+      z-index: 6;
+    }
+    .crt-screen-cavity::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 62% 14%, rgba(255, 255, 255, 0.14) 0%, transparent 32%),
+                  linear-gradient(125deg, rgba(255, 255, 255, 0.05) 0%, transparent 45%);
+      pointer-events: none;
+      z-index: 7;
+    }
+    .crt-bezel-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding: 0 6px;
+    }
+    .crt-brand-kanonic {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: rgba(18, 17, 13, 0.78);
+      text-shadow: 0 1px 0 rgba(255, 248, 220, 0.2);
+    }
+    .crt-hw-buttons {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .crt-hw-btn {
+      width: 24px;
+      height: 8px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #514d3d, #2d2a20);
+      border: 1px solid rgba(0, 0, 0, 0.55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    .crt-power-led {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: #FF6B2B;
+      box-shadow: 0 0 10px #FF6B2B, 0 0 4px #FFD29D;
+      animation: crtLedBlink 3.4s ease-in-out infinite;
+    }
+    @keyframes crtLedBlink {
+      0%, 92%, 100% { opacity: 1; }
+      96% { opacity: 0.45; }
+    }
+    .crt-bios-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      color: #F8FAFC;
+      text-shadow: 0 0 8px rgba(147, 197, 253, 0.65);
+    }
+    .crt-bios-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+    }
+    .crt-kbd-hint {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      color: rgba(191, 219, 254, 0.85);
+      text-align: center;
+      margin-top: 8px;
+    }
+    .crt-focus-row {
+      outline: 2px solid #5EFCE8 !important;
+      outline-offset: 3px;
+      border-radius: 10px;
+      box-shadow: 0 0 18px rgba(94, 252, 232, 0.35) !important;
+    }
+    /* Make gate-card transparent inside CRT screen cavity */
+    #arrivalGate .gate-card {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      max-width: 100% !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    #arrivalGate .gate-vol-box {
+      background: rgba(0, 8, 56, 0.52) !important;
+      border: 1px solid rgba(147, 197, 253, 0.35) !important;
+    }
+    #arrivalGate .gate-lang-btn {
+      background: rgba(0, 10, 68, 0.58) !important;
+      border: 1px solid rgba(147, 197, 253, 0.35) !important;
+      color: #E0F2FE !important;
+    }
+    #arrivalGate .gate-lang-btn.active {
+      background: rgba(255, 255, 255, 0.18) !important;
+      border-color: #FFFFFF !important;
+      color: #FFFFFF !important;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+    }
+
+    /* VHS Tape & Glitch Overlay on Reverse Civilization Countdown (#grandReveal) */
+    #grandReveal.vhs-active::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.28) 0px,
+          rgba(0, 0, 0, 0.28) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+      animation: vhsScanJitter 0.14s steps(2) infinite;
+    }
+    #grandReveal.vhs-active::after {
+      content: '';
+      position: fixed;
+      left: 0;
+      right: 0;
+      height: 16vh;
+      top: -18vh;
+      z-index: 31;
+      pointer-events: none;
+      background: linear-gradient(180deg, transparent, rgba(94, 252, 232, 0.14), rgba(255, 255, 255, 0.22), rgba(248, 113, 113, 0.14), transparent);
+      animation: vhsTrackingTear 1.85s linear infinite;
+    }
+    @keyframes vhsScanJitter {
+      0%   { transform: translateY(0px); opacity: 0.88; }
+      50%  { transform: translateY(1.5px); opacity: 1.0; }
+      100% { transform: translateY(-1px); opacity: 0.92; }
+    }
+    @keyframes vhsTrackingTear {
+      0%   { top: -18vh; }
+      100% { top: 112vh; }
+    }
+    #vhsOsdHud {
+      position: fixed;
+      top: 22px;
+      left: 26px;
+      right: 26px;
+      z-index: 35;
+      display: none;
+      justify-content: space-between;
+      align-items: flex-start;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #E2F8FF;
+      text-shadow: -2px 0 rgba(255, 40, 80, 0.8), 2px 0 rgba(40, 240, 255, 0.8), 0 0 12px rgba(255, 255, 255, 0.55);
+      pointer-events: none;
+    }
+    #grandReveal.active #vhsOsdHud { display: flex; }
+
   </style>
 </head>
 <body>
@@ -7343,9 +7604,20 @@
   </div>
 
   <!-- First-Visit Magnetic Arrival Chamber (Harmonic Soundcheck + 5s IMAX Reverse-Civilization Countdown) -->
-  <div id="arrivalGate" class="arrival-gate hidden" role="dialog" aria-modal="true" aria-label="Arrival Setup">
-    <canvas id="gateCymaticCanvas" aria-hidden="true"></canvas>
-    <div class="gate-card">
+  <div id="arrivalGate" class="arrival-gate hidden backrooms-intro" role="dialog" aria-modal="true" aria-label="Backrooms CRT Terminal Setup">
+    <canvas id="backroomsBgCanvas" aria-hidden="true"></canvas>
+    <canvas id="gateCymaticCanvas" aria-hidden="true" style="opacity:0.18; mix-blend-mode:screen;"></canvas>
+    <div class="crt-monitor-shell">
+      <div class="crt-bezel-top">
+        <span>ProSync P70</span>
+        <span>CH 03 · VHS-IN</span>
+      </div>
+      <div class="crt-screen-cavity">
+        <div class="crt-bios-header">
+          <span class="crt-bios-title">MENU &gt;</span>
+          <span class="text-[10px]" style="color:#93C5FD;">[HEROIN.DIGITAL // v33.0]</span>
+        </div>
+        <div class="gate-card">
       <div class="gate-status-strip">
         <span class="gate-status-dot" aria-hidden="true"></span>
         <span id="gateStatusText">7 WORLDS · 4× JAZZ-SYMPHONIC VOYAGES READY</span>
@@ -7423,12 +7695,24 @@
             <span id="syringePct" class="syringe-pct">100%</span>
           </div>
         </div>
+          <div class="crt-kbd-hint">MOUSE OR KEYBOARD: [↑↓] SELECT · [←→] ADJUST · [ENTER] INJECT</div>
+        </div>
+      </div>
+      <div class="crt-bezel-bottom">
+        <span class="crt-brand-kanonic">Kanonic</span>
+        <div class="crt-hw-buttons" aria-hidden="true">
+          <span class="crt-hw-btn"></span>
+          <span class="crt-hw-btn"></span>
+          <span class="crt-hw-btn"></span>
+          <span class="crt-power-led"></span>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- 5s IMAX Orchestral-Jazz Reverse Civilization Countdown Reveal -->
-  <div id="grandReveal" class="grand-reveal" aria-hidden="true">
+  <div id="grandReveal" class="grand-reveal vhs-active" aria-hidden="true">
+    <div id="vhsOsdHud"><span>PLAY ▸ // SP</span><span>TRACKING ··· PULLING INTO GATE</span></div>
     <div class="reveal-3d-stack" aria-hidden="true">
       <img class="reveal-3d-frame" id="rev3d0" src="assets/rev10-01-orbital.webp" alt="" />
       <img class="reveal-3d-frame" id="rev3d1" src="assets/rev10-02-fiber.webp" alt="" />
@@ -20182,115 +20466,153 @@
         });
       }
 
-      // V31.0 Real-Time Three.js 3D Interactive Gate Cipher Astrolabe
+      // V33.0 Bulletproof 60fps High-DPI 3D Perspective Gate Cipher Engine (Zero Extra WebGL Contexts!)
       let cipher3dAngles = [Math.PI * 0.5, Math.PI, Math.PI * 1.5];
       let cipher3dTargets = [Math.PI * 0.5, Math.PI, Math.PI * 1.5];
-      let cipher3dSolvedPulse = 0;
       (function init3dGateCipher() {
         const cv = document.getElementById('gateCipher3dCanvas');
-        if (!cv || !window.THREE) return;
-        try {
-          const cRen = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true });
-          cRen.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-          cRen.setSize(210, 210, false);
-          const cScene = new THREE.Scene();
-          const cCam = new THREE.PerspectiveCamera(38, 1, 0.1, 40);
-          cCam.position.set(0, 0.25, 6.2);
+        if (!cv) return;
+        const ctx = cv.getContext('2d');
+        if (!ctx) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const S = 210;
+        cv.width = S * dpr;
+        cv.height = S * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-          cScene.add(new THREE.HemisphereLight(0x90e0ef, 0x090d1a, 0.9));
-          const kL = new THREE.DirectionalLight(0xffe0b2, 1.9);
-          kL.position.set(4, 5, 6);
-          cScene.add(kL);
-          const rL = new THREE.DirectionalLight(0x5efce8, 1.5);
-          rL.position.set(-5, -3, 4);
-          cScene.add(rL);
+        const ringSpecs = [
+          { r: 78, w: 9.5, col: '#F8C471', hi: '#FFF2CC', dark: '#5C3A0E' },
+          { r: 54, w: 8.5, col: '#38BDF8', hi: '#E0F7FF', dark: '#0B3A54' },
+          { r: 32, w: 7.5, col: '#A78BFA', hi: '#F3E8FF', dark: '#2E1065' }
+        ];
 
-          const rig = new THREE.Group();
-          cScene.add(rig);
-
-          const ringSpecs = [
-            { r: 1.72, tube: 0.11, col: 0xf8c471, em: 0x3d2608 },
-            { r: 1.24, tube: 0.10, col: 0x38bdf8, em: 0x082c42 },
-            { r: 0.78, tube: 0.09, col: 0xa78bfa, em: 0x221048 }
-          ];
-          const cRings = [];
-          const cGems = [];
-          ringSpecs.forEach((sp, idx) => {
-            const grp = new THREE.Group();
-            const torus = new THREE.Mesh(
-              new THREE.TorusGeometry(sp.r, sp.tube, 20, 64),
-              new THREE.MeshStandardMaterial({ color: sp.col, emissive: sp.em, roughness: 0.22, metalness: 0.85 })
-            );
-            grp.add(torus);
-            // Glowing 3D beacon crystal at 12 o'clock on the ring
-            const gem = new THREE.Mesh(
-              new THREE.OctahedronGeometry(0.19, 1),
-              new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: sp.col, emissiveIntensity: 1.4, roughness: 0.1, metalness: 0.3 })
-            );
-            gem.position.set(0, sp.r, 0.14);
-            grp.add(gem);
-            rig.add(grp);
-            cRings.push(grp);
-            cGems.push(gem);
+        let hoverX = 0, hoverY = 0, curTiltX = 0.24, curTiltY = 0;
+        const stageEl = document.getElementById('cipher3dStage');
+        if (stageEl) {
+          stageEl.addEventListener('pointermove', ev => {
+            const rc = stageEl.getBoundingClientRect();
+            hoverX = ((ev.clientX - rc.left) / rc.width - 0.5) * 0.58;
+            hoverY = ((ev.clientY - rc.top) / rc.height - 0.5) * 0.58;
           });
-
-          const core = new THREE.Mesh(
-            new THREE.OctahedronGeometry(0.32, 1),
-            new THREE.MeshStandardMaterial({ color: 0x0f172a, emissive: 0xf8c471, emissiveIntensity: 0.5, roughness: 0.18, metalness: 0.9 })
-          );
-          rig.add(core);
-
-          let hoverX = 0, hoverY = 0;
-          const stageEl = document.getElementById('cipher3dStage');
-          if (stageEl) {
-            stageEl.addEventListener('pointermove', ev => {
-              const rc = stageEl.getBoundingClientRect();
-              hoverX = ((ev.clientX - rc.left) / rc.width - 0.5) * 0.65;
-              hoverY = ((ev.clientY - rc.top) / rc.height - 0.5) * 0.65;
-            });
-            stageEl.addEventListener('pointerleave', () => { hoverX = 0; hoverY = 0; });
-            stageEl.addEventListener('click', () => {
-              const nextIdx = gateRingSteps.findIndex(s => (s % 4) !== 0);
-              if (nextIdx >= 0) rotateGateRing(nextIdx);
-            });
-          }
-
-          let cLast = performance.now();
-          function tickCipher3d(now) {
-            requestAnimationFrame(tickCipher3d);
-            const lockEl = document.getElementById('plane01GateLock');
-            if (!lockEl || lockEl.classList.contains('hidden-lock')) return;
-            const dt = Math.min(0.05, (now - cLast) / 1000);
-            cLast = now;
-
-            rig.rotation.y += (hoverX + Math.sin(now * 0.0011) * 0.16 - rig.rotation.y) * Math.min(1, dt * 6);
-            rig.rotation.x += (hoverY + Math.cos(now * 0.0009) * 0.12 - rig.rotation.x) * Math.min(1, dt * 6);
-            core.rotation.y += dt * (gatePuzzleUnlocked ? 2.4 : 0.7);
-            core.rotation.x += dt * 0.5;
-            if (gatePuzzleUnlocked) {
-              cipher3dSolvedPulse = Math.min(1, cipher3dSolvedPulse + dt * 2.5);
-              core.material.emissive.setHex(0x5efce8);
-              core.material.emissiveIntensity = 1.6;
-            }
-
-            for (let i = 0; i < 3; i++) {
-              const target = -(gateRingSteps[i] % 4) * (Math.PI * 0.5);
-              cipher3dTargets[i] = target;
-              let diff = cipher3dTargets[i] - cipher3dAngles[i];
-              while (diff > Math.PI) diff -= Math.PI * 2;
-              while (diff < -Math.PI) diff += Math.PI * 2;
-              cipher3dAngles[i] += diff * Math.min(1, dt * 11);
-              cRings[i].rotation.z = cipher3dAngles[i];
-              const aligned = (gateRingSteps[i] % 4) === 0;
-              cGems[i].material.emissive.setHex(aligned ? 0x5efce8 : ringSpecs[i].col);
-              cGems[i].scale.setScalar(aligned ? 1.24 + Math.sin(now * 0.008) * 0.08 : 1.0);
-            }
-            cRen.render(cScene, cCam);
-          }
-          requestAnimationFrame(tickCipher3d);
-        } catch (err) {
-          console.warn('3D Cipher fallback:', err);
+          stageEl.addEventListener('pointerleave', () => { hoverX = 0; hoverY = 0; });
+          stageEl.addEventListener('click', () => {
+            const nextIdx = gateRingSteps.findIndex(s => (s % 4) !== 0);
+            if (nextIdx >= 0) rotateGateRing(nextIdx);
+          });
         }
+
+        function proj3d(x, y, z, rx, ry) {
+          // Rotate around Y then X
+          const cy = Math.cos(ry), sy = Math.sin(ry);
+          const x1 = x * cy + z * sy;
+          const z1 = -x * sy + z * cy;
+          const cx = Math.cos(rx), sx = Math.sin(rx);
+          const y2 = y * cx - z1 * sx;
+          const z2 = y * sx + z1 * cx;
+          const fov = 320;
+          const sc = fov / (fov + z2 + 40);
+          return { sx: S * 0.5 + x1 * sc, sy: S * 0.5 + y2 * sc, z: z2, sc };
+        }
+
+        let cLast = performance.now();
+        function tickCipher3d(now) {
+          requestAnimationFrame(tickCipher3d);
+          const lockEl = document.getElementById('plane01GateLock');
+          if (!lockEl || lockEl.classList.contains('hidden-lock')) return;
+          const dt = Math.min(0.05, (now - cLast) / 1000);
+          cLast = now;
+
+          curTiltY += (hoverX + Math.sin(now * 0.0012) * 0.18 - curTiltY) * Math.min(1, dt * 6);
+          curTiltX += (0.26 + hoverY + Math.cos(now * 0.0009) * 0.12 - curTiltX) * Math.min(1, dt * 6);
+
+          ctx.clearRect(0, 0, S, S);
+
+          // Subtle ambient radial halo behind 3D rings
+          const bgG = ctx.createRadialGradient(S * 0.5, S * 0.5, 4, S * 0.5, S * 0.5, 96);
+          bgG.addColorStop(0, gatePuzzleUnlocked ? 'rgba(94,252,232,0.34)' : 'rgba(56,189,248,0.16)');
+          bgG.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = bgG;
+          ctx.fillRect(0, 0, S, S);
+
+          // Draw each 3D beveled metallic ring with depth-aware thickness & specular highlight
+          const segs = 48;
+          for (let rIdx = 0; rIdx < 3; rIdx++) {
+            const sp = ringSpecs[rIdx];
+            const aligned = (gateRingSteps[rIdx] % 4) === 0;
+            const target = (gateRingSteps[rIdx] % 4) * (Math.PI * 0.5);
+            cipher3dTargets[rIdx] = target;
+            let diff = cipher3dTargets[rIdx] - cipher3dAngles[rIdx];
+            while (diff > Math.PI) diff -= Math.PI * 2;
+            while (diff < -Math.PI) diff += Math.PI * 2;
+            cipher3dAngles[rIdx] += diff * Math.min(1, dt * 11);
+
+            const ringTiltX = curTiltX + (rIdx - 1) * 0.06;
+            const ringTiltY = curTiltY + Math.sin(now * 0.001 + rIdx) * 0.05;
+
+            // Back rim shadow + metallic bevel ring segments
+            for (let s = 0; s < segs; s++) {
+              const a0 = (s / segs) * Math.PI * 2;
+              const a1 = ((s + 1) / segs) * Math.PI * 2;
+              const p0 = proj3d(Math.sin(a0) * sp.r, -Math.cos(a0) * sp.r, 0, ringTiltX, ringTiltY);
+              const p1 = proj3d(Math.sin(a1) * sp.r, -Math.cos(a1) * sp.r, 0, ringTiltX, ringTiltY);
+              const depthShade = Math.max(0.35, Math.min(1.0, 0.72 - p0.z * 0.004));
+              ctx.strokeStyle = aligned ? '#5EFCE8' : sp.col;
+              ctx.globalAlpha = depthShade * (aligned ? 0.95 : 0.78);
+              ctx.lineWidth = sp.w * p0.sc;
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.moveTo(p0.sx, p0.sy);
+              ctx.lineTo(p1.sx, p1.sy);
+              ctx.stroke();
+
+              // Crisp top-edge metallic specular highlight
+              ctx.strokeStyle = aligned ? '#FFFFFF' : sp.hi;
+              ctx.globalAlpha = depthShade * 0.36;
+              ctx.lineWidth = Math.max(1.2, sp.w * 0.25 * p0.sc);
+              ctx.beginPath();
+              ctx.moveTo(p0.sx, p0.sy - 1.2);
+              ctx.lineTo(p1.sx, p1.sy - 1.2);
+              ctx.stroke();
+            }
+            ctx.globalAlpha = 1;
+
+            // Glowing 3D Crystal Beacon Gem orbiting the ring (0 rad = 12 o'clock)
+            const bAng = cipher3dAngles[rIdx];
+            const bp = proj3d(Math.sin(bAng) * sp.r, -Math.cos(bAng) * sp.r, 8, ringTiltX, ringTiltY);
+            const gemR = (aligned ? 8.8 + Math.sin(now * 0.008) * 1.1 : 7.4) * bp.sc;
+            const gGlow = ctx.createRadialGradient(bp.sx, bp.sy, 1, bp.sx, bp.sy, gemR * 2.5);
+            gGlow.addColorStop(0, aligned ? 'rgba(94,252,232,0.95)' : sp.hi);
+            gGlow.addColorStop(0.45, aligned ? 'rgba(94,252,232,0.45)' : 'rgba(248,196,113,0.35)');
+            gGlow.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = gGlow;
+            ctx.beginPath();
+            ctx.arc(bp.sx, bp.sy, gemR * 2.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = aligned ? '#5EFCE8' : sp.col;
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.arc(bp.sx, bp.sy, gemR, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          }
+
+          // Central rotating 3D obsidian/gold core crystal
+          const cRad = 13 + Math.sin(now * 0.004) * 1.4;
+          const coreG = ctx.createRadialGradient(S * 0.5 - 3, S * 0.5 - 3, 2, S * 0.5, S * 0.5, cRad);
+          coreG.addColorStop(0, gatePuzzleUnlocked ? '#E0FFFA' : '#FFE4B5');
+          coreG.addColorStop(0.55, gatePuzzleUnlocked ? '#0D9488' : '#1E293B');
+          coreG.addColorStop(1, '#020617');
+          ctx.fillStyle = coreG;
+          ctx.strokeStyle = gatePuzzleUnlocked ? '#5EFCE8' : '#F8C471';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(S * 0.5, S * 0.5, cRad, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+        requestAnimationFrame(tickCipher3d);
       })();
 
       function rotateGateRing(ringIdx) {
@@ -20419,7 +20741,123 @@
         gateCymaticRaf = requestAnimationFrame(renderGateAura);
       }
 
+      // =====================================================================
+      // V33.0 BACKROOMS CORRIDOR CANVAS + CRT KEYBOARD NAV + GLITCH PULL-IN
+      // =====================================================================
+      (function initBackroomsCrtExperience() {
+        const bgCv = document.getElementById('backroomsBgCanvas');
+        if (bgCv) {
+          const ctx = bgCv.getContext('2d');
+          function drawBackrooms(now) {
+            const gateEl = document.getElementById('arrivalGate');
+            if (gateEl && !gateEl.classList.contains('hidden')) {
+              const W = bgCv.width = window.innerWidth;
+              const H = bgCv.height = window.innerHeight;
+              // Warm humming Backrooms yellow-ochre wallpaper backdrop
+              const wallG = ctx.createLinearGradient(0, 0, W, H);
+              wallG.addColorStop(0, '#3a3319');
+              wallG.addColorStop(0.45, '#594e26');
+              wallG.addColorStop(0.75, '#7a6c34');
+              wallG.addColorStop(1, '#2a2411');
+              ctx.fillStyle = wallG;
+              ctx.fillRect(0, 0, W, H);
+
+              // Perspective Backrooms hallway pillars & blurred yellow wall stripes
+              const flicker = 0.94 + Math.sin(now * 0.045) * 0.03 + (Math.sin(now * 0.21) > 0.96 ? -0.08 : 0);
+              ctx.globalAlpha = 0.22 * flicker;
+              ctx.fillStyle = '#241e0d';
+              for (let x = 0; x < W; x += 42) {
+                ctx.fillRect(x, 0, 14, H * 0.72);
+              }
+              // Overhead glowing fluorescent ceiling panels in bokeh
+              ctx.globalAlpha = 0.72 * flicker;
+              const fl1 = ctx.createRadialGradient(W * 0.78, H * 0.34, 8, W * 0.78, H * 0.34, W * 0.22);
+              fl1.addColorStop(0, 'rgba(255, 252, 224, 0.95)');
+              fl1.addColorStop(0.35, 'rgba(245, 224, 142, 0.45)');
+              fl1.addColorStop(1, 'rgba(0, 0, 0, 0)');
+              ctx.fillStyle = fl1;
+              ctx.fillRect(0, 0, W, H);
+
+              // Damp Backrooms carpet floor foreground
+              ctx.globalAlpha = 1;
+              const floorY = H * 0.68;
+              const flG = ctx.createLinearGradient(0, floorY, 0, H);
+              flG.addColorStop(0, '#302914');
+              flG.addColorStop(1, '#141108');
+              ctx.fillStyle = flG;
+              ctx.fillRect(0, floorY, W, H - floorY);
+
+              // Tangled dark CRT power cables on right foreground
+              ctx.strokeStyle = 'rgba(18, 16, 12, 0.82)';
+              ctx.lineWidth = 4;
+              for (let c = 0; c < 5; c++) {
+                ctx.beginPath();
+                ctx.moveTo(W * 0.62, H * (0.78 + c * 0.04));
+                ctx.bezierCurveTo(W * 0.76, H * (0.74 + c * 0.05), W * 0.84, H * (0.86 + c * 0.02), W, H * (0.76 + c * 0.04));
+                ctx.stroke();
+              }
+
+              // Subtle VHS horizontal noise bar across background
+              const bandY = ((now * 0.12) % (H + 80)) - 40;
+              ctx.fillStyle = 'rgba(255, 248, 210, 0.045)';
+              ctx.fillRect(0, bandY, W, 18);
+            }
+            requestAnimationFrame(drawBackrooms);
+          }
+          requestAnimationFrame(drawBackrooms);
+        }
+
+        // Keyboard Navigation on the Backrooms CRT Welcome Menu (Up/Down/Left/Right/Enter)
+        let crtFocusIdx = 2; // 0 = Language, 1 = Volume, 2 = INJECT
+        const crtRowEls = () => [
+          document.querySelector('#arrivalGate .gate-lang-row'),
+          document.querySelector('#arrivalGate .gate-vol-box'),
+          document.getElementById('gateEnterBtn')
+        ];
+        function syncCrtFocus() {
+          const rows = crtRowEls();
+          rows.forEach((el, idx) => { if (el) el.classList.toggle('crt-focus-row', idx === crtFocusIdx); });
+        }
+        window.addEventListener('keydown', e => {
+          const gateEl = document.getElementById('arrivalGate');
+          if (!gateEl || gateEl.classList.contains('hidden')) return;
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            crtFocusIdx = (crtFocusIdx + 1) % 3;
+            syncCrtFocus();
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            crtFocusIdx = (crtFocusIdx + 2) % 3;
+            syncCrtFocus();
+          } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+            if (crtFocusIdx === 0) {
+              e.preventDefault();
+              const targetBtn = document.getElementById(lang === 'en' ? 'gateLangJa' : 'gateLangEn');
+              if (targetBtn) targetBtn.click();
+            } else if (crtFocusIdx === 1) {
+              e.preventDefault();
+              const pads = Array.from(document.querySelectorAll('#gateVolPresets .gate-vol-pad'));
+              const cur = pads.findIndex(p => p.classList.contains('active'));
+              const next = Math.max(0, Math.min(pads.length - 1, (cur < 0 ? 2 : cur) + (e.key === 'ArrowRight' ? 1 : -1)));
+              if (pads[next]) pads[next].click();
+            }
+          } else if (e.key === 'Enter' || e.key === ' ') {
+            if (crtFocusIdx === 2) {
+              e.preventDefault();
+              const eb = document.getElementById('gateEnterBtn');
+              if (eb) eb.click();
+            }
+          }
+        });
+        setTimeout(syncCrtFocus, 400);
+      })();
+
       function runOneTimeGrandReveal(chosenVol) {
+        // Trigger CRT Pull-In Glitch Effect right before Reverse Countdown
+        const _ag = document.getElementById('arrivalGate');
+        if (_ag) _ag.classList.add('crt-suck-in');
+        // Always ensure visitor solves the 3D Gate Cipher on each visit
+        if (typeof resetGatePuzzle === 'function') resetGatePuzzle();
         markRevealPlayedForever();
         revealRunning = true;
         gateOpen = false;
