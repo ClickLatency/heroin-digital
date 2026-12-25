@@ -494,6 +494,7 @@
         <button type="button" class="btn-primary mono" id="compilePromptsBtn">Compile Prompts</button>
         <button type="button" class="btn-secondary mono" id="copyOmniBtn">Copy Omni</button>
         <button type="button" class="btn-secondary mono" id="copyGenieBtn">Copy Genie</button>
+        <button type="button" class="btn-secondary mono" id="exportManifestBtn">Export JSON</button>
       </div>
       <div class="telem-lbl mono">OMNI FIRST-TO-LAST-FRAME VIDEO PROMPT</div>
       <textarea class="prompt-out" id="omniPromptOut" readonly placeholder="Click Compile Prompts to generate..."></textarea>
@@ -513,11 +514,12 @@
       <input type="password" id="googleTilesKey" class="field-input mono" placeholder="Paste Google Maps Photorealistic 3D Tiles API key..." autocomplete="off" />
       <div class="section-lbl mono" style="margin-top:4px;">Preset Locations</div>
       <div class="row-btns" id="cesiumPresets">
-        <button type="button" class="chip" data-lat="33.6638" data-lng="-117.9047" data-alt="420">SoCal / Costa Mesa</button>
-        <button type="button" class="chip" data-lat="46.5775" data-lng="7.9052" data-alt="2400">Swiss Alps</button>
-        <button type="button" class="chip" data-lat="35.6295" data-lng="139.7760" data-alt="380">Tokyo Bay</button>
-        <button type="button" class="chip" data-lat="36.1069" data-lng="-112.1129" data-alt="1950">Grand Canyon</button>
-        <button type="button" class="chip" data-lat="40.6333" data-lng="14.6029" data-alt="320">Amalfi Coast</button>
+        <button type="button" class="chip active" data-lat="33.6638" data-lng="-117.9047" data-alt="420">SoCal / Costa Mesa</button>
+        <button type="button" class="chip" data-lat="34.6873" data-lng="135.5262" data-alt="380">Osaka, Japan</button>
+        <button type="button" class="chip" data-lat="37.7510" data-lng="14.9934" data-alt="2600">Sicily / Mt. Etna</button>
+        <button type="button" class="chip" data-lat="37.5125" data-lng="127.1025" data-alt="520">Seoul, Korea</button>
+        <button type="button" class="chip" data-lat="40.7128" data-lng="-74.0060" data-alt="480">New York, USA</button>
+        <button type="button" class="chip" data-lat="48.8584" data-lng="2.2945" data-alt="360">France / Paris</button>
       </div>
       <div class="coord-grid">
         <input type="number" step="0.0001" id="cesiumLat" class="field-input mono" value="33.6638" placeholder="Latitude" />
@@ -1556,18 +1558,23 @@ function syncCesiumDrone(dt) {
   });
 }
 
+// Auto-populate Google Maps 3D Tiles key if passed via local launcher (?gmaps_key=...)
+try {
+  const qp = new URLSearchParams(window.location.search);
+  const preKey = qp.get('gmaps_key');
+  if (preKey) document.getElementById('googleTilesKey').value = preKey;
+} catch (_) {}
+
 async function activateCesiumTiles() {
   const apiKey = document.getElementById('googleTilesKey').value.trim();
   const lat = parseFloat(document.getElementById('cesiumLat').value) || 33.6638;
   const lng = parseFloat(document.getElementById('cesiumLng').value) || -117.9047;
-  cesiumDrone.lat = lat; cesiumDrone.lng = lng; cesiumDrone.alt = 420;
+  cesiumDrone.lat = lat; cesiumDrone.lng = lng; cesiumDrone.alt = cesiumDrone.alt || 420;
 
-  if (!apiKey) {
-    showToast('Enter a Google Maps 3D Tiles API key first (see guide)');
-    return;
-  }
   const guide = document.getElementById('cesiumGuideBox');
-  guide.innerHTML = '<strong>Loading CesiumJS runtime...</strong> Fetching library from CDN and attaching Google Photorealistic 3D Tileset.';
+  guide.innerHTML = apiKey
+    ? '<strong>Loading CesiumJS + Google Photorealistic 3D Tiles...</strong>'
+    : '<strong>Loading Keyless 3D Satellite Earth (ArcGIS World Imagery)...</strong> Paste a Google Map Tiles API key anytime to upgrade to Photorealistic 3D Mesh Tiles.';
 
   try {
     if (!state.cesiumLoaded) {
@@ -1589,25 +1596,38 @@ async function activateCesiumTiles() {
     document.getElementById('glViewport').style.visibility = 'hidden';
 
     if (!state.cesiumViewer) {
+      const arcgisProvider = await C.ArcGisMapServerImageryProvider.fromUrl(
+        'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer'
+      );
       state.cesiumViewer = new C.Viewer('cesiumContainer', {
-        globe: false, animation: false, timeline: false, geocoder: false,
+        baseLayer: new C.ImageryLayer(arcgisProvider),
+        animation: false, timeline: false, geocoder: false,
         homeButton: false, sceneModePicker: false, baseLayerPicker: false,
         navigationHelpButton: false, fullscreenButton: false, infoBox: false
       });
     }
     if (state.cesiumTileset) {
       state.cesiumViewer.scene.primitives.remove(state.cesiumTileset);
+      state.cesiumTileset = null;
     }
-    const url = `https://tile.googleapis.com/v1/3dtiles/root.json?key=${encodeURIComponent(apiKey)}`;
-    state.cesiumTileset = await C.Cesium3DTileset.fromUrl(url, { showCreditsOnScreen: true });
-    state.cesiumViewer.scene.primitives.add(state.cesiumTileset);
+    if (apiKey) {
+      const url = `https://tile.googleapis.com/v1/3dtiles/root.json?key=${encodeURIComponent(apiKey)}`;
+      state.cesiumTileset = await C.Cesium3DTileset.fromUrl(url, { showCreditsOnScreen: true });
+      state.cesiumViewer.scene.primitives.add(state.cesiumTileset);
+      state.cesiumViewer.scene.globe.show = false;
+      guide.innerHTML = '<strong>Google Photorealistic 3D Tiles Live!</strong> Use WASD + Space/Shift + Mouse Drag to fly.';
+      document.getElementById('telemWorld').textContent = `Google 3D Tiles · ${lat.toFixed(2)}, ${lng.toFixed(2)}`;
+      showToast('Google Photorealistic 3D Tiles Live');
+    } else {
+      state.cesiumViewer.scene.globe.show = true;
+      guide.innerHTML = '<strong>Keyless 3D Satellite Earth Active!</strong> Flying real-world ArcGIS Satellite imagery with zero API key. Paste a Google Map Tiles key anytime for 3D building meshes.';
+      document.getElementById('telemWorld').textContent = `3D Satellite Globe · ${lat.toFixed(2)}, ${lng.toFixed(2)}`;
+      showToast('Keyless 3D Satellite Globe Live');
+    }
     setFlightMode('gimbal', false);
-    guide.innerHTML = '<strong>Live 3D Tileset Connected!</strong> Use WASD + Space/Shift + Mouse Drag to fly over real-world Google Maps 3D Tiles.';
-    document.getElementById('telemWorld').textContent = `Google 3D Tiles · ${lat.toFixed(2)}, ${lng.toFixed(2)}`;
-    showToast('Google Maps 3D Tiles Live');
   } catch (err) {
-    guide.innerHTML = `<strong>Tileset Load Error:</strong> ${err.message}. Verify your Google Map Tiles API key & billing quota, or switch back to Procedural 3D.`;
-    showToast('3D Tiles load failed — check API key');
+    guide.innerHTML = `<strong>3D Globe / Tiles Error:</strong> ${err.message}. Check network or API key, or switch back to Procedural 3D.`;
+    showToast('3D Globe load error');
   }
 }
 
@@ -1963,6 +1983,28 @@ document.getElementById('dlFramesBtn').addEventListener('click', () => {
 document.getElementById('compilePromptsBtn').addEventListener('click', compileNeuralPrompts);
 document.getElementById('copyOmniBtn').addEventListener('click', () => copyTextSafe(document.getElementById('omniPromptOut').value, 'Omni Video Prompt'));
 document.getElementById('copyGenieBtn').addEventListener('click', () => copyTextSafe(document.getElementById('geniePromptOut').value, 'Project Genie Prompt'));
+document.getElementById('exportManifestBtn').addEventListener('click', () => {
+  if (!document.getElementById('omniPromptOut').value) compileNeuralPrompts();
+  const payload = {
+    engine: 'heroin.digital Plane 07 Pre-Viz Studio',
+    exportedAt: new Date().toISOString(),
+    worldMode: state.worldMode,
+    biome: state.biomeLabel,
+    prompt: state.promptText,
+    seed: state.seed,
+    waypoints: state.waypoints.map(w => ({ x: +w.pos.x.toFixed(2), y: +w.pos.y.toFixed(2), z: +w.pos.z.toFixed(2), altM: +w.alt.toFixed(1) })),
+    omniVideoPrompt: document.getElementById('omniPromptOut').value,
+    projectGenieSeedPrompt: document.getElementById('geniePromptOut').value,
+    hasStartFrame: !!state.startFrameUrl,
+    hasEndFrame: !!state.endFrameUrl
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'plane07-previz-manifest.json';
+  a.click();
+  showToast('Exported plane07-previz-manifest.json');
+});
 
 // Cesium Drawer Listeners
 document.querySelectorAll('#cesiumPresets .chip').forEach(ch => ch.addEventListener('click', () => {
