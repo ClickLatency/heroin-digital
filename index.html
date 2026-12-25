@@ -5067,6 +5067,280 @@
       box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.20);
     }
 
+
+    /* === V17.0 MAGNETIC ARRIVAL CHAMBER, MELODIC VOLUME PADS, IMAX COUNTDOWN & 4X VOYAGE === */
+    #arrivalGate {
+      background: radial-gradient(ellipse at 50% 42%, rgba(8, 18, 36, 0.84) 0%, rgba(2, 4, 10, 0.96) 72%, rgba(1, 2, 6, 0.99) 100%) !important;
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      overflow-y: auto;
+      padding: 18px 12px;
+    }
+    #gateCymaticCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.92;
+    }
+    #arrivalGate .gate-card {
+      position: relative;
+      z-index: 2;
+      max-width: 500px !important;
+      width: min(500px, 94vw) !important;
+      padding: 24px 26px 22px !important;
+      border-radius: 22px !important;
+      border: 1px solid rgba(248, 196, 113, 0.42) !important;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(248, 196, 113, 0.13) 0%, transparent 56%),
+        radial-gradient(ellipse at 85% 100%, rgba(0, 255, 198, 0.10) 0%, transparent 52%),
+        linear-gradient(168deg, rgba(8, 14, 28, 0.93) 0%, rgba(4, 8, 18, 0.96) 100%) !important;
+      box-shadow:
+        0 34px 96px rgba(0, 0, 0, 0.92),
+        0 0 48px rgba(248, 196, 113, 0.11),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+    }
+    .gate-status-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 255, 198, 0.36);
+      background: rgba(0, 255, 198, 0.08);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.8px;
+      letter-spacing: 0.15em;
+      color: #6EE7B7;
+      margin-bottom: 10px;
+    }
+    .gate-status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #00ffc6;
+      box-shadow: 0 0 10px #00ffc6;
+      animation: gateDotPulse 1.6s ease-in-out infinite;
+    }
+    @keyframes gateDotPulse {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.38); opacity: 0.55; }
+    }
+    .gate-journey-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+    .gate-j-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5px;
+      letter-spacing: 0.10em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(144, 224, 239, 0.22);
+      color: rgba(226, 232, 240, 0.86);
+    }
+    /* Make the Gate Volume Slider & Harmonic Preset Pads visible on ALL viewports! */
+    #arrivalGate #gateVolSlider.gate-vol-slider {
+      display: block !important;
+      margin: 6px 0 10px !important;
+      height: 6px;
+      accent-color: #F8C471;
+      cursor: pointer;
+    }
+    .gate-vol-presets {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+    .gate-vol-pad {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 6px 4px;
+      border-radius: 9px;
+      border: 1px solid rgba(144, 224, 239, 0.20);
+      background: rgba(4, 10, 22, 0.72);
+      color: rgba(226, 232, 240, 0.78);
+      font-family: 'JetBrains Mono', monospace;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .gate-vol-pad:hover {
+      border-color: rgba(248, 196, 113, 0.58);
+      color: #F8FAFC;
+      transform: translateY(-1px);
+    }
+    .gate-vol-pad.active {
+      border-color: #F8C471;
+      background: linear-gradient(145deg, rgba(248, 196, 113, 0.22), rgba(0, 255, 198, 0.10));
+      color: #F8C471;
+      box-shadow: 0 0 16px rgba(248, 196, 113, 0.22);
+    }
+    .gate-vol-pad-pct {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .gate-vol-pad-note {
+      font-size: 7.8px;
+      letter-spacing: 0.08em;
+      color: #5efce8;
+      opacity: 0.9;
+    }
+    .gate-pitch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: rgba(2, 6, 14, 0.68);
+      border: 1px solid rgba(0, 255, 198, 0.22);
+      margin-top: 4px;
+    }
+    .gate-pitch-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.11em;
+      color: #5efce8;
+      transition: color 0.15s ease, text-shadow 0.15s ease;
+    }
+    .gate-pitch-badge.ringing {
+      color: #F8C471;
+      text-shadow: 0 0 12px rgba(248, 196, 113, 0.75);
+    }
+    .gate-eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+    .gate-eq-bar {
+      width: 2.5px;
+      height: 3px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #F8C471, #00ffc6);
+      transition: height 0.12s ease-out;
+    }
+    .gate-quick-launch-btn {
+      margin-top: 9px;
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(144, 224, 239, 0.28);
+      background: rgba(144, 224, 239, 0.07);
+      color: #BAE6FD;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.15em;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .gate-quick-launch-btn:hover {
+      border-color: #00ffc6;
+      background: rgba(0, 255, 198, 0.14);
+      color: #F8FAFC;
+      box-shadow: 0 0 18px rgba(0, 255, 198, 0.20);
+    }
+
+    /* Upgraded 5s IMAX Chronometer Countdown Ring */
+    .reveal-chrono-wrap {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      margin: 8px auto 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .reveal-chrono-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+    .reveal-num {
+      margin: 0 !important;
+      font-size: 56px !important;
+      line-height: 1 !important;
+      text-shadow: 0 0 34px rgba(248, 196, 113, 0.65), 0 0 12px rgba(0, 255, 198, 0.45);
+    }
+    .reveal-ms-readout {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      color: #5efce8;
+      margin-top: 3px;
+    }
+    .reveal-thesis-line {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      color: #F8C471;
+      margin-top: 6px;
+      opacity: 0.92;
+    }
+
+    /* 4x Voyage Loop Movement Selector Pill in Header Audio Dock */
+    .voyage-loop-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.8px;
+      letter-spacing: 0.10em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 255, 198, 0.38);
+      background: rgba(0, 255, 198, 0.09);
+      color: #5efce8;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .voyage-loop-pill:hover {
+      border-color: #F8C471;
+      color: #F8C471;
+      box-shadow: 0 0 12px rgba(248, 196, 113, 0.24);
+    }
+    .voyage-loop-pill[data-stage="2"] {
+      border-color: rgba(192, 132, 252, 0.52);
+      background: rgba(192, 132, 252, 0.12);
+      color: #E9D5FF;
+    }
+    .voyage-loop-pill[data-stage="3"] {
+      border-color: rgba(248, 196, 113, 0.60);
+      background: rgba(248, 196, 113, 0.14);
+      color: #FDE68A;
+    }
+    .voyage-loop-pill[data-stage="4"] {
+      border-color: rgba(251, 113, 133, 0.68);
+      background: linear-gradient(135deg, rgba(251, 113, 133, 0.20), rgba(248, 196, 113, 0.16));
+      color: #FECDD3;
+      box-shadow: 0 0 14px rgba(251, 113, 133, 0.28);
+    }
+    #brandCrestBtn {
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    #brandCrestBtn:hover {
+      transform: scale(1.07);
+      filter: drop-shadow(0 0 10px rgba(248, 196, 113, 0.55));
+    }
+    @media (max-width: 760px) {
+      .voyage-loop-pill { display: none; }
+      .gate-vol-pad-note { font-size: 7px; }
+    }
+
   </style>
 </head>
 <body>
@@ -5175,12 +5449,14 @@
     <!-- Top Bar: K-Shield Sigil + Independent World Badge | ONLY TWO CONTROLS ON TOP RIGHT -->
     <header class="flex items-start justify-between gap-4">
       <div class="flex items-center gap-3">
-        <svg width="28" height="32" viewBox="0 0 60 68" fill="none" aria-hidden="true">
-          <path d="M30 3L55 13V33C55 49.5 44.2 60.8 30 65C15.8 60.8 5 49.5 5 33V13L30 3Z" fill="rgba(5,9,18,0.88)" stroke="#F4A261" stroke-width="2.2"/>
-          <path d="M30 8.5L50 16.5V32.5C50 45.8 41.3 55.2 30 59C18.7 55.2 10 45.8 10 32.5V16.5L30 8.5Z" stroke="rgba(144,224,239,0.48)" stroke-width="1.1"/>
-          <path d="M21 20H27.5V31.5L37.5 20H45L33.5 33L45.5 47H38L27.5 34.5V47H21V20Z" fill="#F8FAFC"/>
-          <path d="M33.2 33.4L45.5 47H38L29.6 37L33.2 33.4Z" fill="#F4A261"/>
-        </svg>
+        <button id="brandCrestBtn" type="button" style="background:none;border:none;padding:0;line-height:0;" title="Replay Arrival Soundcheck & 5s Countdown" aria-label="Replay Arrival Soundcheck & 5s Countdown">
+          <svg width="28" height="32" viewBox="0 0 60 68" fill="none" aria-hidden="true">
+            <path d="M30 3L55 13V33C55 49.5 44.2 60.8 30 65C15.8 60.8 5 49.5 5 33V13L30 3Z" fill="rgba(5,9,18,0.88)" stroke="#F4A261" stroke-width="2.2"/>
+            <path d="M30 8.5L50 16.5V32.5C50 45.8 41.3 55.2 30 59C18.7 55.2 10 45.8 10 32.5V16.5L30 8.5Z" stroke="rgba(144,224,239,0.48)" stroke-width="1.1"/>
+            <path d="M21 20H27.5V31.5L37.5 20H45L33.5 33L45.5 47H38L27.5 34.5V47H21V20Z" fill="#F8FAFC"/>
+            <path d="M33.2 33.4L45.5 47H38L29.6 37L33.2 33.4Z" fill="#F4A261"/>
+          </svg>
+        </button>
         <div>
           <div class="flex items-center gap-2.5">
             <span id="brandName" class="mono text-[10px] tracking-[0.22em]" style="color: var(--gold);">KAZZ // ARCHITECT-GUARDIAN</span>
@@ -5221,6 +5497,7 @@
           <input id="volumeSlider" class="vol-slider" type="range" min="0" max="100" value="0" aria-label="Audio Volume" />
           <canvas id="fftMiniCanvas" width="28" height="14" class="fft-mini" aria-hidden="true"></canvas>
           <span id="liveBpmPill" class="bpm-pill" title="Speed-Reactive Tempo">136 BPM</span>
+          <button id="voyageLoopPill" type="button" class="voyage-loop-pill" data-stage="1" title="Click to cycle/audition the 4 Evolving Jazz-Symphonic Voyage Loops">LOOP 1/4 · JAZZ</button>
         </div>
         <span class="dock-sep" aria-hidden="true"></span>
         <button id="langToggle" type="button" class="lang-btn" aria-label="Switch Language Japanese or English">
@@ -5271,10 +5548,10 @@
           <span class="cue-arrow">↕</span>
           <span id="scrollCueText">自動巡航中 · スクロール ↓ 加速 ／ ↑ 減速・戻る</span>
         </div>
-        <div id="voyageUnlockWidget" class="voyage-unlock-widget" role="status" aria-live="polite" title="Complete 2 full passes across all 7 planes to unlock Investing, Tickets & Donations">
+        <div id="voyageUnlockWidget" class="voyage-unlock-widget" role="button" tabindex="0" aria-live="polite" title="4x Evolving Musical Voyages (click to cycle/audition Loop 1/4 to 4/4)">
           <div class="voyage-unlock-top">
-            <span id="voyageUnlockLbl">🔒 投資・チケット解放 · 1周目</span>
-            <span id="voyageUnlockCount">00 / 14</span>
+            <span id="voyageUnlockLbl">♫ 4周進化スコア · LOOP 1 / 4</span>
+            <span id="voyageUnlockCount">00 / 28</span>
           </div>
           <div class="voyage-unlock-track"><div id="voyageUnlockFill" class="voyage-unlock-fill"></div></div>
           <div class="voyage-unlock-ticks" aria-hidden="true"><span class="voyage-tick" id="uTick0"></span><span class="voyage-tick" id="uTick1"></span><span class="voyage-tick" id="uTick2"></span><span class="voyage-tick" id="uTick3"></span><span class="voyage-tick" id="uTick4"></span><span class="voyage-tick" id="uTick5"></span><span class="voyage-tick" id="uTick6"></span><span class="voyage-tick" id="uTick7"></span><span class="voyage-tick" id="uTick8"></span><span class="voyage-tick" id="uTick9"></span><span class="voyage-tick" id="uTick10"></span><span class="voyage-tick" id="uTick11"></span><span class="voyage-tick" id="uTick12"></span><span class="voyage-tick" id="uTick13"></span></div>
@@ -5359,18 +5636,30 @@
     </div>
   </div>
 
-  <!-- First-Visit Arrival Gate (Language + Volume -> One-Time Grand Reveal) -->
+  <!-- First-Visit Magnetic Arrival Chamber (Harmonic Soundcheck + 5s IMAX Reverse-Civilization Countdown) -->
   <div id="arrivalGate" class="arrival-gate hidden" role="dialog" aria-modal="true" aria-label="Arrival Setup">
+    <canvas id="gateCymaticCanvas" aria-hidden="true"></canvas>
     <div class="gate-card">
-      <svg width="42" height="48" viewBox="0 0 60 68" fill="none" style="margin: 0 auto 12px;" aria-hidden="true">
+      <div class="gate-status-strip">
+        <span class="gate-status-dot" aria-hidden="true"></span>
+        <span id="gateStatusText">7 WORLDS · 4× JAZZ-SYMPHONIC VOYAGES READY</span>
+      </div>
+      <svg width="40" height="46" viewBox="0 0 60 68" fill="none" style="margin: 0 auto 8px;" aria-hidden="true">
         <path d="M30 3L55 13V33C55 49.5 44.2 60.8 30 65C15.8 60.8 5 49.5 5 33V13L30 3Z" fill="rgba(5,9,18,0.9)" stroke="#F4A261" stroke-width="2.4"/>
         <path d="M30 8.5L50 16.5V32.5C50 45.8 41.3 55.2 30 59C18.7 55.2 10 45.8 10 32.5V16.5L30 8.5Z" stroke="rgba(144,224,239,0.5)" stroke-width="1.2"/>
         <path d="M21 20H27.5V31.5L37.5 20H45L33.5 33L45.5 47H38L27.5 34.5V47H21V20Z" fill="#F8FAFC"/>
         <path d="M33.2 33.4L45.5 47H38L29.6 37L33.2 33.4Z" fill="#F4A261"/>
       </svg>
       <div class="mono text-[10px] tracking-[0.22em]" style="color: var(--gold);">KAZZ // HEROIN.DIGITAL</div>
-      <h2 id="gateHeadline" class="mincho text-xl" style="color: var(--fg); margin: 8px 0 4px;">言語と音量を選択して入場</h2>
-      <p id="gateSub" class="text-xs" style="color: var(--muted);">初回のみ、人類史を逆再生する5秒間のグランドリビールが再生されます。</p>
+      <h2 id="gateHeadline" class="mincho text-xl sm:text-[22px]" style="color: var(--fg); margin: 6px 0 4px; line-height: 1.3;">7つの次元と、4周進化する音楽の航海へ</h2>
+      <p id="gateSub" class="text-xs leading-[1.55]" style="color: var(--muted);">音量を触れるたび、楽曲の F♯m11 ジャズ和音がその場で共鳴します。準備ができたら5秒間の文明逆再生カウントダウンを起動してください。</p>
+
+      <div class="gate-journey-chips" aria-hidden="true">
+        <span class="gate-j-chip" id="gateChip1">I · JAZZ RHODES</span>
+        <span class="gate-j-chip" id="gateChip2">II · SYNTH &amp; VOCAL CHOPS</span>
+        <span class="gate-j-chip" id="gateChip3">III · STRINGS &amp; BRASS</span>
+        <span class="gate-j-chip" id="gateChip4">IV · MPC BEAT-CHOP</span>
+      </div>
 
       <div class="gate-lang-row">
         <button type="button" id="gateLangJa" class="gate-lang-btn active">日本語 (Japanese)</button>
@@ -5378,12 +5667,40 @@
       </div>
 
       <div class="gate-vol-box">
-        <div class="flex items-center justify-between mono text-[10px]" style="color: var(--ice); margin-bottom: 8px;">
-          <span id="gateVolLbl">AUDIO / 音量</span>
-          <span id="gateVolPct">55%</span>
+        <div class="flex items-center justify-between mono text-[10px]" style="color: var(--ice); margin-bottom: 6px;">
+          <span id="gateVolLbl">HARMONIC SOUNDCHECK / 音量</span>
+          <span id="gateVolPct" style="color: var(--gold); font-weight: 700;">65%</span>
         </div>
-        <input id="gateVolSlider" class="vol-slider gate-vol-slider" type="range" min="0" max="100" value="55" style="width: 100%;" aria-label="Initial Audio Volume" />
-        <button type="button" id="gateMuteToggle" class="gate-mute-toggle mono" aria-pressed="true">AUDIO ON · TAP TO MUTE</button>
+        <div class="gate-vol-presets" id="gateVolPresets" role="group" aria-label="Melodic Volume Presets">
+          <button type="button" class="gate-vol-pad" data-vol="0">
+            <span class="gate-vol-pad-pct">MUTE</span>
+            <span class="gate-vol-pad-note">SILENT</span>
+          </button>
+          <button type="button" class="gate-vol-pad" data-vol="28">
+            <span class="gate-vol-pad-pct">28%</span>
+            <span class="gate-vol-pad-note">♪ C#4</span>
+          </button>
+          <button type="button" class="gate-vol-pad active" data-vol="65">
+            <span class="gate-vol-pad-pct">65%</span>
+            <span class="gate-vol-pad-note">♪ A4</span>
+          </button>
+          <button type="button" class="gate-vol-pad" data-vol="82">
+            <span class="gate-vol-pad-pct">82%</span>
+            <span class="gate-vol-pad-note">♪ C#5</span>
+          </button>
+          <button type="button" class="gate-vol-pad" data-vol="100">
+            <span class="gate-vol-pad-pct">100%</span>
+            <span class="gate-vol-pad-note">♪ F#5</span>
+          </button>
+        </div>
+        <input id="gateVolSlider" class="vol-slider gate-vol-slider" type="range" min="0" max="100" value="65" style="width: 100%;" aria-label="Initial Audio Volume" />
+        <div class="gate-pitch-row">
+          <span id="gatePitchBadge" class="gate-pitch-badge">♪ TAP ANY VOLUME TO AUDITION F#m11 TONE</span>
+          <span class="gate-eq-bars" id="gateEqBars" aria-hidden="true">
+            <span class="gate-eq-bar"></span><span class="gate-eq-bar"></span><span class="gate-eq-bar"></span><span class="gate-eq-bar"></span><span class="gate-eq-bar"></span><span class="gate-eq-bar"></span><span class="gate-eq-bar"></span><span class="gate-eq-bar"></span>
+          </span>
+        </div>
+        <button type="button" id="gateMuteToggle" class="gate-mute-toggle mono" aria-pressed="true" style="margin-top:6px;">AUDIO ON · TAP TO MUTE</button>
       </div>
 
       <div class="gate-action-slot" id="gateActionSlot">
@@ -5395,11 +5712,12 @@
             <span id="syringePct" class="syringe-pct">100%</span>
           </div>
         </div>
+        <button type="button" id="gateQuickLaunchBtn" class="gate-quick-launch-btn">⚡ INSTANT 5s COUNTDOWN // 即時カウントダウン突入 ↗</button>
       </div>
     </div>
   </div>
 
-  <!-- One-Time ~5s Nano Banana 3D Reverse Civilization Flashback Reveal -->
+  <!-- 5s IMAX Orchestral-Jazz Reverse Civilization Countdown Reveal -->
   <div id="grandReveal" class="grand-reveal" aria-hidden="true">
     <div class="reveal-3d-stack" aria-hidden="true">
       <img class="reveal-3d-frame" id="rev3d0" src="assets/rev10-01-orbital.webp" alt="" />
@@ -5418,8 +5736,24 @@
     <canvas id="revealCanvas"></canvas>
     <div class="reveal-hud">
       <div id="revealEpoch" class="mono text-[11px] tracking-[0.24em]" style="color: var(--ice);">2026 CE → REWINDING</div>
-      <div id="revealNum" class="reveal-num">5</div>
+      <div class="reveal-chrono-wrap">
+        <svg class="reveal-chrono-svg" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="53" fill="none" stroke="rgba(144,224,239,0.16)" stroke-width="2.2"/>
+          <circle cx="60" cy="60" r="47" fill="none" stroke="rgba(248,196,113,0.18)" stroke-width="1" stroke-dasharray="3 5"/>
+          <circle id="revealChronoArc" cx="60" cy="60" r="53" fill="none" stroke="url(#revArcGrad)" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="333" stroke-dashoffset="0"/>
+          <defs>
+            <linearGradient id="revArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F8C471"/>
+              <stop offset="55%" stop-color="#00ffc6"/>
+              <stop offset="100%" stop-color="#38BDF8"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div id="revealNum" class="reveal-num">5</div>
+        <div id="revealMsReadout" class="reveal-ms-readout">T-05.00s</div>
+      </div>
       <div id="revealLabel" class="mincho text-xl" style="color: var(--fg);">摩天楼と軌道の空</div>
+      <div id="revealThesisLine" class="reveal-thesis-line">300,000 YEARS OF HUMAN TOOLS → ONE SOVEREIGN FORGE</div>
       <div class="reveal-bar-track"><div id="revealBarFill" class="reveal-bar-fill"></div></div>
       <button type="button" id="revealSkipBtn" class="reveal-skip-btn mono">ENTER NOW ↗</button>
     </div>
@@ -7087,15 +7421,73 @@
       const STEP_SEC = 60 / BPM / 4;
       const TOTAL_STEPS = 16 * 16;
 
+      // Extended Jazz-Nocturne / Dorian-Soul Harmony in F# Minor 11:
+      // Bar 0: F#m11 | Bar 1: Dmaj9(#11) | Bar 2: Bm9(13) | Bar 3: C#7(b9,#9) -> G9(#11) tritone turnaround
       const MODERN_CHORDS = [
-        { sub: 46.25, subSlide: 46.25, keys: [185.00, 220.00, 277.18, 329.63, 415.30], formant: 739.99 },
-        { sub: 36.71, subSlide: 73.42, keys: [146.83, 220.00, 277.18, 329.63, 369.99], formant: 659.25 },
-        { sub: 61.74, subSlide: 55.00, keys: [123.47, 185.00, 220.00, 277.18, 329.63], formant: 587.33 },
-        { sub: 69.30, subSlide: 46.25, keys: [138.59, 196.00, 246.94, 293.66, 329.63], formant: 554.37 }
+        {
+          name: 'F#m11',
+          sub: 46.25, subSlide: 46.25,
+          walk: [92.50, 110.00, 138.59, 155.56], // F#2 -> A2 -> C#3 -> D#3 chromatic approach to D
+          keys: [185.00, 220.00, 277.18, 329.63, 415.30],
+          jazzVoicing: [220.00, 277.18, 329.63, 415.30, 493.88], // A3(b3), C#4(5), E4(b7), G#4(9), B4(11)
+          hornVoicing: [329.63, 415.30, 493.88],
+          soloScale: [369.99, 415.30, 440.00, 493.88, 523.25, 554.37, 659.25], // F# Dorian + C5 blue note!
+          formant: 739.99
+        },
+        {
+          name: 'Dmaj9(#11)',
+          sub: 36.71, subSlide: 73.42,
+          walk: [73.42, 92.50, 110.00, 130.81], // D2 -> F#2 -> A2 -> C3 approach to B1
+          keys: [146.83, 220.00, 277.18, 329.63, 369.99],
+          jazzVoicing: [185.00, 277.18, 329.63, 415.30, 440.00], // F#3(3), C#4(maj7), E4(9), G#4(#11), A4(5)
+          hornVoicing: [277.18, 329.63, 415.30],
+          soloScale: [369.99, 415.30, 440.00, 554.37, 659.25, 739.99, 830.61],
+          formant: 659.25
+        },
+        {
+          name: 'Bm9(13)',
+          sub: 61.74, subSlide: 55.00,
+          walk: [61.74, 73.42, 92.50, 130.81], // B1 -> D2 -> F#2 -> C3 chromatic approach to C#2
+          keys: [123.47, 185.00, 220.00, 277.18, 329.63],
+          jazzVoicing: [220.00, 277.18, 293.66, 369.99, 415.30], // A3(b7), C#4(9), D4(b3), F#4(5), G#4(13)
+          hornVoicing: [293.66, 369.99, 415.30],
+          soloScale: [329.63, 369.99, 415.30, 440.00, 493.88, 554.37, 587.33],
+          formant: 587.33
+        },
+        {
+          name: 'C#7alt',
+          sub: 69.30, subSlide: 49.00, // G1 tritone sub slide into F#1!
+          walk: [69.30, 87.31, 123.47, 98.00], // C#2 -> F2(3rd) -> B2(b7) -> G2(tritone sub -> F#2!)
+          keys: [138.59, 174.61, 246.94, 293.66, 329.63], // F3(E#3 major 3rd), B3(b7), D4(b9), E4(#9)
+          jazzVoicing: [174.61, 246.94, 293.66, 329.63, 440.00], // 3rd, b7, b9, #9, b13 Hendrix/Jazz altered voicing!
+          hornVoicing: [246.94, 329.63, 440.00],
+          soloScale: [349.23, 415.30, 440.00, 493.88, 523.25, 587.33, 659.25],
+          formant: 554.37
+        }
       ];
 
-      let audioCtx = null, masterGain = null, padBus = null, drumBus = null, reverbSend = null, stereoDelayNode = null, liveTempoFactor = 1.0, liveStepSec = STEP_SEC, latchCardCursor = 0, latchPinCursor = 0;
+      // F# Dorian / F#m11 12-Step Melodic Pitch Ladder for On-Pitch Volume Selection (5% -> 100%)
+      const MELODIC_VOL_LADDER = [
+        { hz: 185.00, note: 'F#3', deg: 'ROOT · F#m11' },
+        { hz: 220.00, note: 'A3',  deg: 'b3RD · WARM' },
+        { hz: 246.94, note: 'B3',  deg: '11TH · SOUL' },
+        { hz: 277.18, note: 'C#4', deg: '5TH · ANCHOR' },
+        { hz: 329.63, note: 'E4',  deg: 'b7TH · JAZZ' },
+        { hz: 369.99, note: 'F#4', deg: 'OCTAVE · CLEAR' },
+        { hz: 415.30, note: 'G#4', deg: '9TH · LUSH' },
+        { hz: 440.00, note: 'A4',  deg: '10TH · VELVET' },
+        { hz: 493.88, note: 'B4',  deg: '11TH · MODAL' },
+        { hz: 554.37, note: 'C#5', deg: '12TH · BRIGHT' },
+        { hz: 622.25, note: 'D#5', deg: '13TH · DORIAN' },
+        { hz: 739.99, note: 'F#5', deg: 'APEX · CROWN' }
+      ];
+
+      let audioCtx = null, masterGain = null, padBus = null, drumBus = null, jazzBus = null, orchBus = null, voxBus = null, previewBus = null, chopGateGain = null, manipFilter = null, reverbSend = null, stereoDelayNode = null, liveTempoFactor = 1.0, liveStepSec = STEP_SEC, latchCardCursor = 0, latchPinCursor = 0;
       let audioRunning = false, schedulerTimer = null, nextStepTime = 0, currentStep = 0, bassPulse = 0, kickPulse = 0, snarePulse = 0, planeEQ = null, guitarOnlyMode = false, analyser = null, fftData = null, worldLocked = false, briefingOpen = false, dispatchOpen = false, vouchOpen = false, lastSubStageKey = '';
+      // 4x Voyage Progressive Musical Stage (1 = Jazz Nocturne, 2 = +Synth & Vocal Chops, 3 = +Orchestra & Brass, 4 = +MPC Chopped Apex)
+      let voyageLoopStage = 1;
+      let gateCymaticPulse = 0;
+      let gateCymaticFreqRatio = 0.5;
 
       function buildLushHallIR(ctx, seconds, decay) {
         const rate = ctx.sampleRate, len = Math.floor(rate * seconds);
@@ -7132,27 +7524,48 @@
         analyser.smoothingTimeConstant = 0.76;
         fftData = new Uint8Array(analyser.frequencyBinCount);
 
+        // Master Beat-Chop Slicer & Dynamic DJ Filter Bus (for 4x Voyage Layering, Chopping & Manipulation)
+        chopGateGain = audioCtx.createGain();
+        chopGateGain.gain.value = 1.0;
+        manipFilter = audioCtx.createBiquadFilter();
+        manipFilter.type = 'lowpass';
+        manipFilter.frequency.value = 17500;
+        manipFilter.Q.value = 0.85;
+
+        chopGateGain.connect(manipFilter);
+        manipFilter.connect(comp);
         comp.connect(planeEQ);
         planeEQ.connect(analyser);
         analyser.connect(masterGain);
         masterGain.connect(audioCtx.destination);
 
-        drumBus = audioCtx.createGain(); drumBus.gain.value = guitarOnlyMode ? 0.0001 : 0.86; drumBus.connect(comp);
-        padBus = audioCtx.createGain(); padBus.gain.value = 0.72; padBus.connect(comp);
+        // Dedicated Volume-Preview Bus connected directly to destination so melodic volume tones sing clearly even before BGM starts!
+        previewBus = audioCtx.createGain();
+        previewBus.gain.value = 0.85;
+        previewBus.connect(audioCtx.destination);
+
+        drumBus = audioCtx.createGain(); drumBus.gain.value = guitarOnlyMode ? 0.0001 : 0.78; drumBus.connect(chopGateGain);
+        padBus = audioCtx.createGain(); padBus.gain.value = 0.64; padBus.connect(chopGateGain);
+        jazzBus = audioCtx.createGain(); jazzBus.gain.value = 0.76; jazzBus.connect(chopGateGain);
+        orchBus = audioCtx.createGain(); orchBus.gain.value = 0.72; orchBus.connect(chopGateGain);
+        voxBus = audioCtx.createGain(); voxBus.gain.value = 0.74; voxBus.connect(chopGateGain);
 
         const conv = audioCtx.createConvolver();
         conv.buffer = buildLushHallIR(audioCtx, 3.8, 2.5);
         const revLP = audioCtx.createBiquadFilter();
-        revLP.type = 'lowpass'; revLP.frequency.value = 2150;
+        revLP.type = 'lowpass'; revLP.frequency.value = 2350;
 
         const stereoDelay = audioCtx.createDelay(2.0);
         stereoDelay.delayTime.value = (60 / BPM) * 0.75;
         stereoDelayNode = stereoDelay;
-        const fb = audioCtx.createGain(); fb.gain.value = 0.32;
-        const dLP = audioCtx.createBiquadFilter(); dLP.type = 'lowpass'; dLP.frequency.value = 1650;
+        const fb = audioCtx.createGain(); fb.gain.value = 0.30;
+        const dLP = audioCtx.createBiquadFilter(); dLP.type = 'lowpass'; dLP.frequency.value = 1750;
 
-        reverbSend = audioCtx.createGain(); reverbSend.gain.value = 0.56;
-        reverbSend.connect(conv); conv.connect(revLP); revLP.connect(comp);
+        reverbSend = audioCtx.createGain(); reverbSend.gain.value = 0.54;
+        reverbSend.connect(conv); conv.connect(revLP); revLP.connect(chopGateGain);
+        // Subtle direct wet reverb tail to comp so chopped gates leave a musical room tail instead of dry silence
+        const revTailBypass = audioCtx.createGain(); revTailBypass.gain.value = 0.24;
+        revLP.connect(revTailBypass); revTailBypass.connect(comp);
         reverbSend.connect(stereoDelay); stereoDelay.connect(dLP); dLP.connect(fb); fb.connect(stereoDelay); dLP.connect(conv);
         return true;
       }
@@ -7575,30 +7988,491 @@
 
 
       // =====================================================================
-      // V12.3 ENCORE / SECOND-PASS MUSICAL LAYERS
-      // (Lush Strings Ensemble, Cinematic Brass, Extra Percussion & Tech-House)
-      // Activates on the Second-Pass Prompt screen & continues through Pass 2!
+      // V17.0 JAZZ-SYMPHONIC, SYNTH, AMBIENT VOCAL & 4X VOYAGE CHOP ENGINE
       // =====================================================================
       let encoreAudioActive = false;
 
-      // 1. Lush 4-Voice Detuned Strings Ensemble Swell
+      // A. On-Pitch Melodic Volume Selection Tone (Rhodes Tine + Vibraphone Jazz Dyad locked to live soundtrack harmony)
+      let lastVolToneMs = 0;
+      let lastVolLadderIdx = -1;
+      function updateGateAudioVisualMeter(val0to100, entry, chordName) {
+        const badge = document.getElementById('gatePitchBadge');
+        const barsWrap = document.getElementById('gateEqBars');
+        if (badge) {
+          if (val0to100 <= 1) {
+            badge.textContent = lang === 'ja' ? '♪ ミュート中 · 音量を選んで和音を試聴' : '♪ MUTED · TAP A BAR TO HEAR F#m11 TONE';
+            badge.classList.remove('ringing');
+          } else if (entry) {
+            badge.textContent = `♪ ${entry.note} (${Math.round(entry.hz)}Hz) · ${chordName} ${entry.deg}`;
+            badge.classList.add('ringing');
+            clearTimeout(badge.__ringT);
+            badge.__ringT = setTimeout(() => badge.classList.remove('ringing'), 420);
+          }
+        }
+        if (barsWrap) {
+          const bars = barsWrap.children;
+          const norm = Math.max(0, Math.min(1, val0to100 / 100));
+          for (let i = 0; i < bars.length; i++) {
+            const wave = norm <= 0.01 ? 2 : Math.round(3 + norm * 9 * (0.45 + 0.55 * Math.sin(i * 0.95 + performance.now() * 0.015)));
+            bars[i].style.height = Math.max(2, Math.min(12, wave)) + 'px';
+          }
+        }
+        document.querySelectorAll('#gateVolPresets .gate-vol-pad').forEach(btn => {
+          const pv = Number(btn.getAttribute('data-vol') || -1);
+          const match = (val0to100 <= 1 && pv === 0) || (val0to100 > 1 && Math.abs(pv - val0to100) <= 6);
+          btn.classList.toggle('active', match);
+        });
+      }
+
+      function playMelodicVolumeTone(val0to100, forcePlay) {
+        const clamped = Math.max(0, Math.min(100, Number(val0to100) || 0));
+        const activeBar = audioRunning ? (Math.floor(currentStep / 16) % 4) : 0;
+        const activeChord = MODERN_CHORDS[activeBar] || MODERN_CHORDS[0];
+        const ladderIdx = clamped <= 1 ? -1 : Math.min(MELODIC_VOL_LADDER.length - 1, Math.floor(((clamped - 1) / 99) * MELODIC_VOL_LADDER.length));
+        const entry = ladderIdx >= 0 ? MELODIC_VOL_LADDER[ladderIdx] : null;
+        updateGateAudioVisualMeter(clamped, entry, activeChord.name);
+
+        if (clamped <= 1 || !entry) {
+          lastVolLadderIdx = -1;
+          return;
+        }
+
+        const nowMs = performance.now();
+        if (!forcePlay && ladderIdx === lastVolLadderIdx && (nowMs - lastVolToneMs) < 120) return;
+        if (!forcePlay && (nowMs - lastVolToneMs) < 52) return;
+        lastVolToneMs = nowMs;
+        lastVolLadderIdx = ladderIdx;
+
+        if (!audioCtx && !initModernAudio()) return;
+        if (audioCtx.state === 'suspended') {
+          try { audioCtx.resume(); } catch (_) {}
+        }
+
+        // Trigger Cymatic ripple on the Arrival Gate canvas!
+        gateCymaticPulse = 1.0;
+        gateCymaticFreqRatio = (ladderIdx + 1) / MELODIC_VOL_LADDER.length;
+
+        // Harmonize with the currently active soundtrack chord when BGM is running, or F#m11 tonic ladder in the Gate!
+        let leadHz = entry.hz;
+        let graceHz = activeChord.jazzVoicing[ladderIdx % activeChord.jazzVoicing.length];
+        if (audioRunning) {
+          const chordPool = [
+            activeChord.keys[0],
+            activeChord.jazzVoicing[0],
+            activeChord.jazzVoicing[1],
+            activeChord.jazzVoicing[2],
+            activeChord.jazzVoicing[3],
+            activeChord.jazzVoicing[4],
+            activeChord.jazzVoicing[0] * 2,
+            activeChord.jazzVoicing[1] * 2,
+            activeChord.jazzVoicing[2] * 2,
+            activeChord.jazzVoicing[3] * 2,
+            activeChord.jazzVoicing[4] * 2,
+            activeChord.keys[0] * 4
+          ];
+          leadHz = chordPool[ladderIdx] || entry.hz;
+          graceHz = chordPool[Math.max(0, ladderIdx - 2)] || (leadHz * 0.75);
+        } else {
+          graceHz = MELODIC_VOL_LADDER[Math.max(0, ladderIdx - 2)].hz;
+        }
+
+        const norm = Math.max(0.06, Math.min(1, clamped / 100));
+        const t0 = audioCtx.currentTime + 0.004;
+
+        // Voice 1: Warm Fender Rhodes FM Tine + Reed Fundamental scaled strictly to chosen volume
+        const carrier = audioCtx.createOscillator();
+        const mod = audioCtx.createOscillator();
+        const modG = audioCtx.createGain();
+        const warmSub = audioCtx.createOscillator();
+        const lp = audioCtx.createBiquadFilter();
+        const env = audioCtx.createGain();
+
+        carrier.type = 'sine';
+        carrier.frequency.setValueAtTime(leadHz, t0);
+        warmSub.type = 'triangle';
+        warmSub.frequency.setValueAtTime(leadHz, t0);
+
+        // Classic 7:1 metallic tine harmonic that decays quickly into silky Rhodes warmth
+        mod.type = 'sine';
+        mod.frequency.setValueAtTime(leadHz * 7.0, t0);
+        modG.gain.setValueAtTime(leadHz * 0.85 * (0.4 + norm * 0.6), t0);
+        modG.gain.exponentialRampToValueAtTime(0.01, t0 + 0.095);
+
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(2800 + norm * 2400, t0);
+        lp.frequency.exponentialRampToValueAtTime(680, t0 + 0.72);
+
+        const peakAmp = (audioRunning ? 0.11 : 0.16) * Math.pow(norm, 0.88);
+        env.gain.setValueAtTime(0.0001, t0);
+        env.gain.linearRampToValueAtTime(peakAmp, t0 + 0.009);
+        env.gain.exponentialRampToValueAtTime(peakAmp * 0.36, t0 + 0.16);
+        env.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.78);
+
+        const triG = audioCtx.createGain();
+        triG.gain.value = 0.32;
+        mod.connect(modG);
+        modG.connect(carrier.frequency);
+        carrier.connect(lp);
+        warmSub.connect(triG);
+        triG.connect(lp);
+        lp.connect(env);
+        if (previewBus) env.connect(previewBus);
+
+        // Voice 2: Soft Jazzy Chordal Grace Note (+52ms vibraphone shimmer interval)
+        const graceOsc = audioCtx.createOscillator();
+        const graceEnv = audioCtx.createGain();
+        graceOsc.type = 'sine';
+        graceOsc.frequency.setValueAtTime(graceHz * (graceHz < 210 ? 2 : 1), t0 + 0.048);
+        graceEnv.gain.setValueAtTime(0.0001, t0 + 0.048);
+        graceEnv.gain.linearRampToValueAtTime(peakAmp * 0.42, t0 + 0.064);
+        graceEnv.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.68);
+        graceOsc.connect(graceEnv);
+        if (previewBus) graceEnv.connect(previewBus);
+
+        mod.start(t0); carrier.start(t0); warmSub.start(t0);
+        mod.stop(t0 + 0.82); carrier.stop(t0 + 0.82); warmSub.stop(t0 + 0.82);
+        graceOsc.start(t0 + 0.048); graceOsc.stop(t0 + 0.72);
+      }
+
+      // B. 1. Vintage Fender Rhodes Jazz Electric Piano Voicing (FM tine bark + stereo pan + warm sustain)
+      function triggerJazzRhodesChord(time, freqs, durSec, vel, panVal) {
+        const lp = audioCtx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(2100, time);
+        lp.frequency.exponentialRampToValueAtTime(580, time + durSec);
+        lp.Q.value = 0.9;
+
+        const busG = audioCtx.createGain();
+        busG.gain.setValueAtTime(0.0001, time);
+        busG.gain.linearRampToValueAtTime(vel, time + 0.012);
+        busG.gain.exponentialRampToValueAtTime(vel * 0.48, time + Math.min(0.24, durSec * 0.35));
+        busG.gain.exponentialRampToValueAtTime(0.0001, time + durSec + 0.16);
+
+        const pan = audioCtx.createStereoPanner ? audioCtx.createStereoPanner() : null;
+        lp.connect(busG);
+        if (pan) {
+          pan.pan.setValueAtTime(panVal || -0.18, time);
+          busG.connect(pan);
+          pan.connect(jazzBus || padBus);
+          pan.connect(reverbSend);
+        } else {
+          busG.connect(jazzBus || padBus);
+          busG.connect(reverbSend);
+        }
+
+        freqs.forEach((f, i) => {
+          const strumT = time + i * 0.011; // humanized pianist rolled jazz chord!
+          const osc = audioCtx.createOscillator();
+          const tine = audioCtx.createOscillator();
+          const tineG = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, strumT);
+          tine.type = 'sine';
+          tine.frequency.setValueAtTime(f * 7.0, strumT);
+          tineG.gain.setValueAtTime(f * 0.55, strumT);
+          tineG.gain.exponentialRampToValueAtTime(0.01, strumT + 0.065);
+          tine.connect(tineG);
+          tineG.connect(osc.frequency);
+          osc.connect(lp);
+          tine.start(strumT); osc.start(strumT);
+          tine.stop(strumT + durSec + 0.2); osc.stop(strumT + durSec + 0.2);
+        });
+      }
+
+      // B. 2. Plucked Acoustic Upright Jazz Contrabass (Walking Bassline with Wood Body Resonance)
+      function triggerWalkingUprightBass(time, freq, durSec, vel) {
+        const fund = audioCtx.createOscillator();
+        const wood = audioCtx.createOscillator();
+        const bodyLP = audioCtx.createBiquadFilter();
+        const chestEQ = audioCtx.createBiquadFilter();
+        const g = audioCtx.createGain();
+
+        fund.type = 'triangle';
+        fund.frequency.setValueAtTime(freq * 1.018, time); // slight finger pluck pitch settle
+        fund.frequency.exponentialRampToValueAtTime(freq, time + 0.032);
+
+        wood.type = 'sawtooth';
+        wood.frequency.setValueAtTime(freq, time);
+        const woodG = audioCtx.createGain();
+        woodG.gain.value = 0.34;
+
+        bodyLP.type = 'lowpass';
+        bodyLP.frequency.setValueAtTime(520, time);
+        bodyLP.frequency.exponentialRampToValueAtTime(165, time + durSec * 0.78);
+        bodyLP.Q.value = 1.45;
+
+        chestEQ.type = 'peaking';
+        chestEQ.frequency.value = 145;
+        chestEQ.Q.value = 1.6;
+        chestEQ.gain.value = 3.5;
+
+        g.gain.setValueAtTime(0.0001, time);
+        g.gain.linearRampToValueAtTime(vel, time + 0.010);
+        g.gain.exponentialRampToValueAtTime(vel * 0.52, time + 0.14);
+        g.gain.exponentialRampToValueAtTime(0.0001, time + durSec + 0.05);
+
+        fund.connect(bodyLP);
+        wood.connect(woodG);
+        woodG.connect(bodyLP);
+        bodyLP.connect(chestEQ);
+        chestEQ.connect(g);
+        g.connect(jazzBus || drumBus);
+
+        fund.start(time); wood.start(time);
+        fund.stop(time + durSec + 0.08); wood.stop(time + durSec + 0.08);
+      }
+
+      // B. 3. Authentic Swung Jazz Ride Cymbal ("Ding - Ding-da-Ding") & Brushed Jazz Snare Swirl
+      function triggerJazzRideCymbal(time, vel, bellAccent) {
+        const dur = bellAccent ? 0.38 : 0.28;
+        const len = Math.floor(audioCtx.sampleRate * dur);
+        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          const t = i / audioCtx.sampleRate;
+          // Metallic bronze cymbal modal partials + airy sizzle
+          const shimmer = Math.sin(t * 2 * Math.PI * 834) * 0.28 +
+                          Math.sin(t * 2 * Math.PI * 1287) * 0.24 +
+                          Math.sin(t * 2 * Math.PI * 1943) * 0.20 +
+                          (bellAccent ? Math.sin(t * 2 * Math.PI * 2680) * 0.32 : 0);
+          const sizzle = (Math.random() * 2 - 1) * 0.52;
+          d[i] = (shimmer + sizzle) * Math.exp(-i / (len * (bellAccent ? 0.44 : 0.34)));
+        }
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        const bp = audioCtx.createBiquadFilter();
+        bp.type = 'highpass';
+        bp.frequency.value = bellAccent ? 2400 : 3800;
+        const g = audioCtx.createGain();
+        g.gain.setValueAtTime(vel, time);
+        g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+        const pan = audioCtx.createStereoPanner ? audioCtx.createStereoPanner() : null;
+        src.connect(bp); bp.connect(g);
+        if (pan) {
+          pan.pan.setValueAtTime(0.28, time);
+          g.connect(pan); pan.connect(jazzBus || drumBus); pan.connect(reverbSend);
+        } else {
+          g.connect(jazzBus || drumBus);
+        }
+        src.start(time);
+      }
+
+      function triggerBrushedJazzSnare(time, vel, longSwirl) {
+        const dur = longSwirl ? 0.19 : 0.085;
+        const len = Math.floor(audioCtx.sampleRate * dur);
+        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          const env = longSwirl ? Math.sin((i / len) * Math.PI) : Math.pow(1 - i / len, 2.1);
+          d[i] = (Math.random() * 2 - 1) * env;
+        }
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        const bp = audioCtx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.value = longSwirl ? 2650 : 3100;
+        bp.Q.value = 0.95;
+        const g = audioCtx.createGain();
+        g.gain.setValueAtTime(vel, time);
+        g.gain.exponentialRampToValueAtTime(0.0001, time + dur + 0.01);
+        src.connect(bp); bp.connect(g);
+        g.connect(jazzBus || drumBus); g.connect(reverbSend);
+        src.start(time);
+      }
+
+      // B. 4. Harmon-Muted Jazz Trumpet / Flugelhorn Solo Voice (Smoky Miles/Chet Formants + Delayed Lip Vibrato)
+      function triggerMutedJazzTrumpet(time, freq, durSec, vel, scoopFrom) {
+        const osc = audioCtx.createOscillator();
+        const vib = audioCtx.createOscillator();
+        const vibG = audioCtx.createGain();
+        const f1 = audioCtx.createBiquadFilter();
+        const f2 = audioCtx.createBiquadFilter();
+        const g = audioCtx.createGain();
+
+        osc.type = 'sawtooth';
+        if (scoopFrom) {
+          osc.frequency.setValueAtTime(scoopFrom, time);
+          osc.frequency.exponentialRampToValueAtTime(freq, time + Math.min(0.075, durSec * 0.25));
+        } else {
+          osc.frequency.setValueAtTime(freq, time);
+        }
+
+        // Human lip vibrato swells in gently after initial note attack
+        vib.frequency.value = 5.3;
+        vibG.gain.setValueAtTime(0.1, time);
+        vibG.gain.linearRampToValueAtTime(8.5, time + Math.min(0.24, durSec * 0.55));
+        vib.connect(vibG);
+        vibG.connect(osc.detune);
+
+        // Dual Harmon-mute metallic nasal resonances
+        f1.type = 'bandpass'; f1.frequency.value = 1120; f1.Q.value = 2.6;
+        f2.type = 'bandpass'; f2.frequency.value = 2580; f2.Q.value = 3.4;
+
+        g.gain.setValueAtTime(0.0001, time);
+        g.gain.linearRampToValueAtTime(vel, time + 0.032);
+        g.gain.setValueAtTime(vel * 0.82, time + durSec * 0.68);
+        g.gain.exponentialRampToValueAtTime(0.0001, time + durSec + 0.14);
+
+        const pan = audioCtx.createStereoPanner ? audioCtx.createStereoPanner() : null;
+        osc.connect(f1); osc.connect(f2);
+        f1.connect(g); f2.connect(g);
+        if (pan) {
+          pan.pan.setValueAtTime(0.22, time);
+          g.connect(pan); pan.connect(jazzBus || padBus); pan.connect(reverbSend);
+        } else {
+          g.connect(jazzBus || padBus); g.connect(reverbSend);
+        }
+        vib.start(time); osc.start(time);
+        vib.stop(time + durSec + 0.18); osc.stop(time + durSec + 0.18);
+      }
+
+      // C. Analog Juno/Prophet Poly-Synth Stabs & Sparkling 16th Synth Arpeggiator
+      function triggerJunoPolySynth(time, freqs, durSec, vel) {
+        const lp = audioCtx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(360, time);
+        lp.frequency.exponentialRampToValueAtTime(3200, time + 0.045);
+        lp.frequency.exponentialRampToValueAtTime(520, time + durSec);
+        lp.Q.value = 2.4;
+
+        const g = audioCtx.createGain();
+        g.gain.setValueAtTime(0.0001, time);
+        g.gain.linearRampToValueAtTime(vel, time + 0.014);
+        g.gain.exponentialRampToValueAtTime(0.0001, time + durSec + 0.10);
+
+        lp.connect(g); g.connect(padBus); g.connect(reverbSend);
+        freqs.forEach((f, idx) => {
+          [-8, 8].forEach(det => {
+            const osc = audioCtx.createOscillator();
+            osc.type = idx % 2 === 0 ? 'sawtooth' : 'square';
+            osc.frequency.setValueAtTime(f, time);
+            osc.detune.setValueAtTime(det, time);
+            osc.connect(lp);
+            osc.start(time); osc.stop(time + durSec + 0.14);
+          });
+        });
+      }
+
+      function triggerJazzySynthArpNote(time, freq, durSec, vel, panVal) {
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const lp = audioCtx.createBiquadFilter();
+        const g = audioCtx.createGain();
+        osc1.type = 'sawtooth'; osc1.frequency.setValueAtTime(freq, time);
+        osc2.type = 'triangle'; osc2.frequency.setValueAtTime(freq * 2.0, time); osc2.detune.setValueAtTime(6, time);
+        const o2g = audioCtx.createGain(); o2g.gain.value = 0.28;
+
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(3800, time);
+        lp.frequency.exponentialRampToValueAtTime(640, time + durSec);
+        lp.Q.value = 2.8;
+
+        g.gain.setValueAtTime(0.0001, time);
+        g.gain.linearRampToValueAtTime(vel, time + 0.006);
+        g.gain.exponentialRampToValueAtTime(0.0001, time + durSec + 0.04);
+
+        const pan = audioCtx.createStereoPanner ? audioCtx.createStereoPanner() : null;
+        osc1.connect(lp); osc2.connect(o2g); o2g.connect(lp); lp.connect(g);
+        if (pan) {
+          pan.pan.setValueAtTime(panVal || 0, time);
+          g.connect(pan); pan.connect(padBus); pan.connect(reverbSend);
+        } else {
+          g.connect(padBus); g.connect(reverbSend);
+        }
+        osc1.start(time); osc2.start(time);
+        osc1.stop(time + durSec + 0.06); osc2.stop(time + durSec + 0.06);
+      }
+
+      // D. Ethereal 3-Formant Ambient Vocal Choir ("Ooo -> Ahhh") & Rhythmic Pitched Vocal Chops
+      function triggerAmbientVocalChoir(time, freqs, durSec, vel) {
+        // 3 Vowel Formant Filters morphing smoothly from "Ooo" [360, 780, 2380] to "Ahhh" [710, 1180, 2620]
+        const f1 = audioCtx.createBiquadFilter(); f1.type = 'bandpass'; f1.Q.value = 4.2;
+        const f2 = audioCtx.createBiquadFilter(); f2.type = 'bandpass'; f2.Q.value = 4.8;
+        const f3 = audioCtx.createBiquadFilter(); f3.type = 'bandpass'; f3.Q.value = 5.5;
+        f1.frequency.setValueAtTime(360, time); f1.frequency.exponentialRampToValueAtTime(710, time + durSec * 0.55);
+        f2.frequency.setValueAtTime(780, time); f2.frequency.exponentialRampToValueAtTime(1180, time + durSec * 0.55);
+        f3.frequency.setValueAtTime(2380, time); f3.frequency.exponentialRampToValueAtTime(2620, time + durSec * 0.55);
+
+        const mixG = audioCtx.createGain();
+        mixG.gain.setValueAtTime(0.0001, time);
+        mixG.gain.linearRampToValueAtTime(vel, time + durSec * 0.32);
+        mixG.gain.setValueAtTime(vel * 0.88, time + durSec * 0.72);
+        mixG.gain.exponentialRampToValueAtTime(0.0001, time + durSec + 0.45);
+
+        f1.connect(mixG); f2.connect(mixG); f3.connect(mixG);
+        mixG.connect(voxBus || padBus);
+        mixG.connect(reverbSend);
+
+        const vib = audioCtx.createOscillator();
+        const vibG = audioCtx.createGain();
+        vib.frequency.value = 4.9; vibG.gain.value = 6.5;
+        vib.connect(vibG);
+        vib.start(time); vib.stop(time + durSec + 0.5);
+
+        freqs.forEach((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(f, time);
+          osc.detune.setValueAtTime((idx - 1) * 7, time);
+          vibG.connect(osc.detune);
+          osc.connect(f1); osc.connect(f2); osc.connect(f3);
+          osc.start(time); osc.stop(time + durSec + 0.5);
+        });
+      }
+
+      function triggerChoppedVocalSlice(time, freq, durSec, vowelMode, vel) {
+        // Tightly gated soulful vocal micro-chop ("Ah", "Oh", "Eh")
+        const vowels = [
+          [730, 1150, 2580], // "Ah"
+          [450, 840, 2420],  // "Oh"
+          [560, 1780, 2520]  // "Eh"
+        ];
+        const vw = vowels[vowelMode % vowels.length];
+        const src = audioCtx.createOscillator();
+        const sub = audioCtx.createOscillator();
+        src.type = 'sawtooth';
+        src.frequency.setValueAtTime(freq * 0.96, time);
+        src.frequency.exponentialRampToValueAtTime(freq, time + 0.022); // soulful vocal scoop
+        sub.type = 'sawtooth';
+        sub.frequency.setValueAtTime(freq * 1.004, time);
+
+        const f1 = audioCtx.createBiquadFilter(); f1.type = 'bandpass'; f1.frequency.value = vw[0]; f1.Q.value = 4.5;
+        const f2 = audioCtx.createBiquadFilter(); f2.type = 'bandpass'; f2.frequency.value = vw[1]; f2.Q.value = 5.2;
+        const f3 = audioCtx.createBiquadFilter(); f3.type = 'bandpass'; f3.frequency.value = vw[2]; f3.Q.value = 6.0;
+
+        const g = audioCtx.createGain();
+        g.gain.setValueAtTime(0.0001, time);
+        g.gain.linearRampToValueAtTime(vel, time + 0.010);
+        g.gain.setValueAtTime(vel * 0.85, time + Math.max(0.02, durSec - 0.018));
+        g.gain.exponentialRampToValueAtTime(0.0001, time + durSec + 0.015);
+
+        src.connect(f1); src.connect(f2); src.connect(f3);
+        sub.connect(f1); sub.connect(f2);
+        f1.connect(g); f2.connect(g); f3.connect(g);
+        g.connect(voxBus || padBus); g.connect(reverbSend);
+
+        src.start(time); sub.start(time);
+        src.stop(time + durSec + 0.03); sub.stop(time + durSec + 0.03);
+      }
+
+      // E. Orchestral Strings (Legato + Spiccato Ostinato), French Horns & 3-Part Jazz Brass Section
       function triggerEncoreStrings(time, chordKeys, durSec) {
         const notes = [chordKeys[0] * 2, chordKeys[2] * 2, chordKeys[3] * 2, chordKeys[4] * 2];
         const lp = audioCtx.createBiquadFilter();
         lp.type = 'lowpass';
         lp.frequency.setValueAtTime(420, time);
-        lp.frequency.exponentialRampToValueAtTime(2450, time + durSec * 0.42);
+        lp.frequency.exponentialRampToValueAtTime(2550, time + durSec * 0.42);
         lp.frequency.exponentialRampToValueAtTime(920, time + durSec);
         lp.Q.value = 0.85;
 
         const busG = audioCtx.createGain();
         busG.gain.setValueAtTime(0.0001, time);
-        busG.gain.linearRampToValueAtTime(0.052, time + durSec * 0.34);
-        busG.gain.setValueAtTime(0.048, time + durSec * 0.76);
+        busG.gain.linearRampToValueAtTime(0.050, time + durSec * 0.34);
+        busG.gain.setValueAtTime(0.046, time + durSec * 0.76);
         busG.gain.exponentialRampToValueAtTime(0.0001, time + durSec + 0.35);
 
         lp.connect(busG);
-        busG.connect(padBus);
+        busG.connect(orchBus || padBus);
         busG.connect(reverbSend);
 
         notes.forEach((freq, idx) => {
@@ -7614,15 +8488,39 @@
         });
       }
 
-      // 2. Cinematic French Horn / Analog Brass Swell & Stabs
+      function triggerSpiccatoStrings(time, freq, vel, panVal) {
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const bp = audioCtx.createBiquadFilter();
+        const g = audioCtx.createGain();
+        osc1.type = 'sawtooth'; osc1.frequency.setValueAtTime(freq, time);
+        osc2.type = 'sawtooth'; osc2.frequency.setValueAtTime(freq, time); osc2.detune.setValueAtTime(9, time);
+        bp.type = 'lowpass';
+        bp.frequency.setValueAtTime(2650, time);
+        bp.frequency.exponentialRampToValueAtTime(780, time + 0.14);
+        g.gain.setValueAtTime(0.0001, time);
+        g.gain.linearRampToValueAtTime(vel, time + 0.014);
+        g.gain.exponentialRampToValueAtTime(0.0001, time + 0.17);
+        const pan = audioCtx.createStereoPanner ? audioCtx.createStereoPanner() : null;
+        osc1.connect(bp); osc2.connect(bp); bp.connect(g);
+        if (pan) {
+          pan.pan.setValueAtTime(panVal || -0.32, time);
+          g.connect(pan); pan.connect(orchBus || padBus); pan.connect(reverbSend);
+        } else {
+          g.connect(orchBus || padBus); g.connect(reverbSend);
+        }
+        osc1.start(time); osc2.start(time);
+        osc1.stop(time + 0.19); osc2.stop(time + 0.19);
+      }
+
       function triggerEncoreBrass(time, rootFreq, durSec, vel) {
         const freqs = [rootFreq, rootFreq * 1.498, rootFreq * 2.0];
         const lp = audioCtx.createBiquadFilter();
         lp.type = 'lowpass';
         lp.frequency.setValueAtTime(240, time);
-        lp.frequency.exponentialRampToValueAtTime(1950, time + Math.min(0.28, durSec * 0.32));
-        lp.frequency.exponentialRampToValueAtTime(620, time + durSec);
-        lp.Q.value = 1.6;
+        lp.frequency.exponentialRampToValueAtTime(2100, time + Math.min(0.28, durSec * 0.32));
+        lp.frequency.exponentialRampToValueAtTime(640, time + durSec);
+        lp.Q.value = 1.55;
 
         const g = audioCtx.createGain();
         g.gain.setValueAtTime(0.0001, time);
@@ -7631,21 +8529,52 @@
         g.gain.exponentialRampToValueAtTime(0.0001, time + durSec + 0.18);
 
         lp.connect(g);
-        g.connect(padBus);
+        g.connect(orchBus || padBus);
         g.connect(reverbSend);
 
         freqs.forEach((f, i) => {
           const osc = audioCtx.createOscillator();
           osc.type = 'sawtooth';
           osc.frequency.setValueAtTime(f, time);
-          osc.detune.setValueAtTime(i === 1 ? 4 : -4, time);
+          osc.detune.setValueAtTime(i === 1 ? 5 : -5, time);
           osc.connect(lp);
           osc.start(time);
           osc.stop(time + durSec + 0.22);
         });
       }
 
-      // 3. Extra Percussion: Tuned Conga/Bongo + 16th Shaker
+      // Punchy 3-Part Big-Band / Jazz-Orchestral Horn Section Stab (Trumpet + Alto Sax/Horn + Trombone Voicing)
+      function triggerJazzHornSectionStab(time, hornFreqs, durSec, vel) {
+        const lp = audioCtx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(420, time);
+        lp.frequency.exponentialRampToValueAtTime(3400, time + 0.032); // snappy brass bell blare!
+        lp.frequency.exponentialRampToValueAtTime(820, time + durSec);
+        lp.Q.value = 1.85;
+
+        const g = audioCtx.createGain();
+        g.gain.setValueAtTime(0.0001, time);
+        g.gain.linearRampToValueAtTime(vel, time + 0.016);
+        g.gain.exponentialRampToValueAtTime(vel * 0.55, time + durSec * 0.65);
+        g.gain.exponentialRampToValueAtTime(0.0001, time + durSec + 0.09);
+
+        lp.connect(g);
+        g.connect(orchBus || padBus);
+        g.connect(reverbSend);
+
+        hornFreqs.forEach((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(f * 0.985, time);
+          osc.frequency.exponentialRampToValueAtTime(f, time + 0.018); // tight brass lip lock
+          osc.detune.setValueAtTime((idx - 1) * 6, time);
+          osc.connect(lp);
+          osc.start(time);
+          osc.stop(time + durSec + 0.12);
+        });
+      }
+
+      // F. Afro-Jazz Percussion: Stereo Congas/Bongos, 16th Shakers, Woodblock Clave & Tech-Fusion Drive
       function triggerEncoreConga(time, high, vel) {
         const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
         osc.type = 'triangle';
@@ -7667,6 +8596,21 @@
         osc.start(time); osc.stop(time + 0.16);
       }
 
+      function triggerJazzWoodClave(time, vel) {
+        const osc = audioCtx.createOscillator();
+        const bp = audioCtx.createBiquadFilter();
+        const g = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(1680, time);
+        osc.frequency.exponentialRampToValueAtTime(1420, time + 0.028);
+        bp.type = 'bandpass'; bp.frequency.value = 1620; bp.Q.value = 4.5;
+        g.gain.setValueAtTime(0.0001, time);
+        g.gain.linearRampToValueAtTime(vel, time + 0.002);
+        g.gain.exponentialRampToValueAtTime(0.0001, time + 0.042);
+        osc.connect(bp); bp.connect(g); g.connect(drumBus); g.connect(reverbSend);
+        osc.start(time); osc.stop(time + 0.05);
+      }
+
       function triggerEncoreShaker(time, vel) {
         const len = Math.floor(audioCtx.sampleRate * 0.042);
         const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
@@ -7681,7 +8625,6 @@
         src.start(time);
       }
 
-      // 4. Tech-House Drive: Punchy 4-on-the-Floor Kick, Off-Beat Open Hat & Rolling Tech-House Bassline
       function triggerTechHouseKick(time) {
         const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
         osc.type = 'sine';
@@ -7689,7 +8632,7 @@
         osc.frequency.exponentialRampToValueAtTime(48, time + 0.065);
         osc.frequency.exponentialRampToValueAtTime(38, time + 0.19);
         g.gain.setValueAtTime(0.0001, time);
-        g.gain.linearRampToValueAtTime(0.32, time + 0.004);
+        g.gain.linearRampToValueAtTime(0.28, time + 0.004);
         g.gain.exponentialRampToValueAtTime(0.0001, time + 0.21);
         osc.connect(g); g.connect(drumBus);
         osc.start(time); osc.stop(time + 0.23);
@@ -7722,15 +8665,100 @@
         lp.type = 'lowpass';
         lp.frequency.setValueAtTime(accent ? 820 : 480, time);
         lp.frequency.exponentialRampToValueAtTime(125, time + durSec);
-        lp.Q.value = accent ? 4.2 : 2.6;
+        lp.Q.value = accent ? 4.0 : 2.4;
 
         g.gain.setValueAtTime(0.0001, time);
-        g.gain.linearRampToValueAtTime(accent ? 0.16 : 0.11, time + 0.008);
+        g.gain.linearRampToValueAtTime(accent ? 0.14 : 0.095, time + 0.008);
         g.gain.exponentialRampToValueAtTime(0.0001, time + durSec);
 
         osc.connect(lp); sub.connect(lp); lp.connect(g); g.connect(drumBus);
         osc.start(time); sub.start(time);
         osc.stop(time + durSec + 0.03); sub.stop(time + durSec + 0.03);
+      }
+
+      // G. Real-Time Beat-Chopping, MPC Slicer & DJ Filter Manipulation (Escalates across Voyages 2 -> 3 -> 4!)
+      function scheduleBeatChopManipulation(stage, bar, step, time, sSec, isFillBar) {
+        if (!chopGateGain || !manipFilter || stage <= 1) return;
+
+        // Stage 2+: Subtle Kaytranada/J-Dilla breathing sidechain pocket pump on kick steps (0, 10)
+        if (stage >= 2 && (step === 0 || step === 10)) {
+          chopGateGain.gain.cancelScheduledValues(time);
+          chopGateGain.gain.setValueAtTime(0.54, time);
+          chopGateGain.gain.linearRampToValueAtTime(1.0, time + sSec * 1.35);
+        }
+
+        // Stage 3+: Warm Tape-Filter Throw on Bar Turnarounds (every 4th bar steps 12..15 sweeps down & snaps wide open on Bar+1!)
+        if (stage >= 3 && isFillBar) {
+          if (step === 12) {
+            manipFilter.Q.setValueAtTime(3.2, time);
+            manipFilter.frequency.cancelScheduledValues(time);
+            manipFilter.frequency.setValueAtTime(14000, time);
+            manipFilter.frequency.exponentialRampToValueAtTime(720, time + sSec * 3.4);
+            manipFilter.frequency.exponentialRampToValueAtTime(17500, time + sSec * 4.02);
+          } else if (step === 0) {
+            manipFilter.Q.setValueAtTime(0.85, time);
+            manipFilter.frequency.setValueAtTime(17500, time);
+          }
+        }
+
+        // Stage 4 (APEX 4/4): MPC / SP-404 Rhythmic Stutter Gate Slicer & Polyrhythmic Chop Windows!
+        if (stage >= 4) {
+          // Chop Window A: Off-beat triplet/32nd stutter chop on odd bars step 7 & step 14..15
+          if ((bar % 2 === 1 && (step === 7 || step === 14 || step === 15)) || (isFillBar && step >= 13)) {
+            const slices = (step === 15) ? 4 : 2;
+            const sliceDur = sSec / slices;
+            chopGateGain.gain.cancelScheduledValues(time);
+            for (let k = 0; k < slices; k++) {
+              const st = time + k * sliceDur;
+              chopGateGain.gain.setValueAtTime(1.0, st);
+              chopGateGain.gain.linearRampToValueAtTime(0.06, st + sliceDur * 0.52);
+              chopGateGain.gain.linearRampToValueAtTime(1.0, st + sliceDur * 0.94);
+            }
+          }
+          // Chop Window B: Momentary Lo-Fi Vinyl Band-Focus Throw on Bar % 4 === 2, steps 6..7
+          if (bar % 4 === 2 && step === 6) {
+            manipFilter.Q.setValueAtTime(4.0, time);
+            manipFilter.frequency.cancelScheduledValues(time);
+            manipFilter.frequency.setValueAtTime(16000, time);
+            manipFilter.frequency.exponentialRampToValueAtTime(980, time + sSec * 1.2);
+            manipFilter.frequency.exponentialRampToValueAtTime(17500, time + sSec * 2.05);
+          }
+        }
+      }
+
+      // H. 5-Second IMAX Orchestral-Jazz Countdown Fanfare (Locked to F#m11 -> C#7alt -> F#m11 Ignition!)
+      function scheduleCountdownSymphony(chosenVol) {
+        if (chosenVol <= 1) return;
+        if (!audioCtx && !initModernAudio()) return;
+        if (audioCtx.state === 'suspended') {
+          try { audioCtx.resume(); } catch (_) {}
+        }
+        const t0 = audioCtx.currentTime + 0.03;
+        // T-5.0s: Deep Bowed Contrabass F#1 + Warm Jazz Rhodes F#m11 Roll + Brushed Ride Shimmer
+        triggerBowedCello(t0, 92.50, 2.4, 0.062);
+        triggerJazzRhodesChord(t0 + 0.02, MODERN_CHORDS[0].jazzVoicing, 2.2, 0.055, -0.2);
+        triggerJazzRideCymbal(t0, 0.052, true);
+
+        // T-3.9s: Smoky Harmon-Muted Jazz Trumpet Call (C#4 -> G#4 -> A4)
+        triggerMutedJazzTrumpet(t0 + 1.05, 415.30, 0.95, 0.048, 369.99);
+        triggerJazzWoodClave(t0 + 1.05, 0.05);
+
+        // T-2.8s: Soaring Orchestral Strings + Ethereal Ambient Choir "Ooo -> Ahhh" on Dmaj9(#11)
+        triggerEncoreStrings(t0 + 2.10, MODERN_CHORDS[1].keys, 2.1);
+        triggerAmbientVocalChoir(t0 + 2.15, [369.99, 440.00, 554.37], 2.0, 0.048);
+        triggerJazzRideCymbal(t0 + 2.10, 0.048, false);
+
+        // T-1.7s: Sparkling Analog Synth 16th Arpeggio Climb + Afro-Jazz Conga Roll
+        const arpClimb = [277.18, 329.63, 415.30, 493.88, 554.37, 659.25, 739.99, 830.61];
+        arpClimb.forEach((hz, i) => {
+          triggerJazzySynthArpNote(t0 + 3.20 + i * 0.11, hz, 0.16, 0.036 + i * 0.003, (i % 2 === 0 ? -0.45 : 0.45));
+        });
+        triggerEncoreConga(t0 + 3.35, false, 0.085);
+        triggerEncoreConga(t0 + 3.55, true, 0.095);
+
+        // T-0.9s: C#7(#9) Big-Band Orchestral Brass Crescendo + Reverse Cymbal Riser -> Plane 01 Drop!
+        triggerJazzHornSectionStab(t0 + 4.20, MODERN_CHORDS[3].hornVoicing, 0.95, 0.068);
+        triggerCymbalSwell(t0 + 4.15, 1.15);
       }
 
       // Expressive guitar fingerpicking step indices (16th grid)
@@ -7740,7 +8768,6 @@
       ];
 
       function computeTempoFactorFromPace(p) {
-        // Rewinding (<0): dreamy half-time drift (0.72x). Slow (0..1): 0.78x..1.0x. Fast (1..3.8): up to 1.44x double-energy drive
         if (p < 0) return Math.max(0.68, 0.84 - Math.min(1.6, Math.abs(p)) * 0.09);
         if (p <= 1.0) return 0.76 + p * 0.24;
         return Math.min(1.44, 1.0 + (p - 1.0) * 0.165);
@@ -7748,81 +8775,120 @@
 
       function scheduleModernStep(stepIdx, time) {
         const bar = Math.floor(stepIdx / 16), step = stepIdx % 16;
+        const stage = Math.max(1, Math.min(4, voyageLoopStage));
         const isHook = bar >= 8, isBreak = bar === 15;
         const isFillBar = (bar % 4 === 3);
         const chord = MODERN_CHORDS[bar % 4];
         const gPat = GUITAR_PATTERNS[bar % 2];
         const sSec = liveStepSec;
+        // Authentic 57% Jazz 16th Swing offset on odd 16th subdivisions!
+        const jazzSwing = (step % 2 === 1) ? sSec * 0.14 : 0;
+        const swTime = time + jazzSwing;
+
         processQuantizedInteractiveCues(step, time, chord);
         const isRewind = paceScale < -0.05;
         const isHighSpeed = paceScale > 1.32;
         const latchDelayMs = Math.max(0, (time - audioCtx.currentTime) * 1000);
+
+        // Apply progressive 4x Voyage Beat-Chopping, Sidechain & DJ Filter Manipulation!
+        scheduleBeatChopManipulation(stage, bar, step, time, sSec, isFillBar);
 
         // Reverse swell into Bar 0 & Hook Bar 8 (or during active rewind)
         if (((bar === 7 || bar === 15) && step === 10) || (isRewind && step === 8 && bar % 2 === 1)) {
           triggerCymbalSwell(time, sSec * 6);
         }
 
+        // =================================================================
+        // LAYER 1 (VOYAGE 1/4+): JAZZ NOCTURNE CORE (Rhodes + Guitar + Cello + Ambient Choir + Swung Ride + 808)
+        // =================================================================
         if (step === 0) {
-          setTimeout(() => { if (audioRunning) bassPulse = isHook ? 1.0 : 0.65; }, latchDelayMs);
+          setTimeout(() => { if (audioRunning) bassPulse = isHook ? 1.0 : 0.68; }, latchDelayMs);
           triggerAnalogSynthPad(time, chord.keys, sSec * 16, isHook);
-          triggerBowedCello(time, chord.keys[0] * 0.5, sSec * 15, isHook ? 0.048 : 0.034);
-          triggerFeltKey(time, chord.keys[0], 0.070);
-          triggerFeltKey(time, chord.keys[2], 0.054);
-          triggerFeltKey(time, chord.keys[4], 0.046);
+          triggerBowedCello(time, chord.keys[0] * 0.5, sSec * 15, isHook ? 0.046 : 0.032);
+          // Warm Jazzy Fender Rhodes Extended 9th/11th Voicing on Bar Downbeat
+          triggerJazzRhodesChord(time, chord.jazzVoicing, sSec * 7.5, isHook ? 0.052 : 0.040, -0.22);
 
-          // Soundmarker 1: Phrase boundary sub-impact + Dock/Title visual shimmer latch
+          // Ethereal 3-Formant Ambient Vocal Choir floating over even bars & hooks!
+          if (isHook || bar % 2 === 0 || stage >= 2) {
+            triggerAmbientVocalChoir(time, [chord.jazzVoicing[1], chord.jazzVoicing[3], chord.jazzVoicing[4]], sSec * 14, stage >= 2 ? 0.044 : 0.032);
+          }
+
           if (bar % 2 === 0) {
             if (!guitarOnlyMode) triggerSubImpactMarker(time, chord.sub);
             setTimeout(() => { if (audioRunning) fireGuiSoundLatch('dock'); }, latchDelayMs);
           }
-        } else if (step === 6 && !isBreak) {
-          triggerFeltKey(time, chord.keys[3], 0.046);
-        } else if (step === 11 && !isBreak) {
-          triggerFeltKey(time, chord.keys[4], 0.044);
+        }
+        // Syncopated Jazzy Charleston & Off-Beat Rhodes Comping (Swung step 6 & step 11 / 14!)
+        if (!isBreak) {
+          if (step === 6) {
+            triggerJazzRhodesChord(swTime, [chord.jazzVoicing[1], chord.jazzVoicing[2], chord.jazzVoicing[3]], sSec * 3.6, 0.036, 0.20);
+          } else if (step === 11 && (bar % 2 === 0 || stage >= 2)) {
+            triggerJazzRhodesChord(swTime, [chord.jazzVoicing[2], chord.jazzVoicing[3], chord.jazzVoicing[4]], sSec * 2.8, 0.034, -0.15);
+          } else if (step === 14 && bar % 2 === 1) {
+            // Jazz chord anticipation into next bar!
+            const nextChord = MODERN_CHORDS[(bar + 1) % 4];
+            triggerJazzRhodesChord(time, nextChord.jazzVoicing.slice(0, 4), sSec * 2.2, 0.038, 0.24);
+          }
         }
 
-        // Soundmarker 2: Harmonic Koto/Harp Glissando -> Latches directly to Proof Card pop-out highlight!
+        // Swung Jazz Ride Cymbal ("Ding - Ding-da-Ding") & Brushed Snare Whisper (Present from Voyage 1!)
+        if (!guitarOnlyMode && !isBreak) {
+          if (step === 0 || step === 8) {
+            triggerJazzRideCymbal(time, stage >= 3 ? 0.044 : 0.034, step === 0 && bar % 4 === 0);
+          } else if (step === 4 || step === 12) {
+            triggerJazzRideCymbal(time, 0.030, false);
+          } else if (step === 7 || step === 15) {
+            triggerJazzRideCymbal(swTime, 0.026, false);
+          }
+          if (step === 4 || step === 12) {
+            triggerBrushedJazzSnare(time, 0.032, step === 12 && bar % 2 === 1);
+          } else if (step === 9 || step === 14) {
+            triggerBrushedJazzSnare(swTime, 0.018, false);
+          }
+        }
+
+        // Soundmarker 2: Harmonic Koto/Harp Glissando -> Proof Card latch
         if (step === 4 && (bar % 2 === 1 || isHighSpeed) && !isBreak) {
-          triggerHarmonicLatchArp(time, chord.keys, !isRewind, isHook ? 0.052 : 0.038);
+          triggerHarmonicLatchArp(time, chord.keys, !isRewind, isHook ? 0.048 : 0.035);
           setTimeout(() => { if (audioRunning) fireGuiSoundLatch('card'); }, latchDelayMs);
         }
 
-        // Natural fingerpicked guitar arpeggio (reverses note order cleanly when user scrolls backward!)
+        // Natural fingerpicked guitar arpeggio with 57% jazz swing
         const gIdx = gPat.indexOf(step);
         if (gIdx !== -1 && !isBreak) {
           const pickSlot = isRewind ? (chord.keys.length - 1 - (gIdx % chord.keys.length)) : (gIdx % chord.keys.length);
           const noteFreq = chord.keys[pickSlot] * (gIdx >= 4 ? 2 : 1);
-          const humanVel = (isHook ? 0.096 : 0.075) * (gIdx === 0 ? 1.15 : 0.88 + Math.random() * 0.18);
+          const humanVel = (isHook ? 0.088 : 0.070) * (gIdx === 0 ? 1.15 : 0.88 + Math.random() * 0.16);
           const panPos = gIdx % 2 === 0 ? -0.36 : 0.36;
-          const microSwing = (step % 2 === 1) ? sSec * 0.09 : 0;
-          triggerGuitarPluck(time + microSwing, noteFreq, humanVel, panPos);
+          triggerGuitarPluck(swTime, noteFreq, humanVel, panPos);
         }
 
-        // Soundmarker 3: Melodic Bell/Chime Sparkle -> Latches directly to 3D Spatial Telemetry Pin ping!
+        // Soundmarker 3: Melodic Vibraphone/Chime Sparkle -> 3D Spatial Pin latch
         if (bar >= 1 && !isBreak) {
           if (step === 12 && (isHook || bar % 2 === 0)) {
-            triggerMelodicChime(time, chord.keys[4] * 2, isHook ? 0.040 : 0.028);
+            triggerMelodicChime(time, chord.jazzVoicing[3] * 2, isHook ? 0.038 : 0.026);
             setTimeout(() => { if (audioRunning) fireGuiSoundLatch('pin'); }, latchDelayMs);
           }
           if (step === 15 && bar % 2 === 1) {
-            triggerMelodicChime(time, chord.keys[2] * 2, 0.026);
+            triggerMelodicChime(swTime, chord.jazzVoicing[4] * 2, 0.024);
           }
         }
 
         if (isHook && step === 2) triggerVocalFormant(time, chord.formant * 0.75, chord.formant, sSec * 10);
 
-        if (bar >= 2) {
+        // Deep Sub-808 & Modern Pocket Drums (starts bar 1+ so opening bar breathes cleanly)
+        if (bar >= 1 && !guitarOnlyMode) {
           if (step === 0) {
-            trigger808(time, chord.sub, isHook ? chord.subSlide : chord.sub, sSec * 9.5);
+            // In Stage 2+, Walking Upright Bass carries beats 1-4 while 808 anchors sub weight on 1!
+            trigger808(time, chord.sub, isHook ? chord.subSlide : chord.sub, stage >= 2 ? sSec * 5.5 : sSec * 9.5);
             triggerModernKick(time);
-            setTimeout(() => { if (audioRunning) kickPulse = isHook ? 1.0 : 0.72; }, latchDelayMs);
+            setTimeout(() => { if (audioRunning) kickPulse = isHook ? 1.0 : 0.74; }, latchDelayMs);
             if (bar === 8 || bar === 0) {
               setTimeout(() => { if (audioRunning) triggerAnamorphicSweep(); }, latchDelayMs);
             }
           } else if (step === 10 && !isBreak) {
-            trigger808(time, chord.sub, chord.subSlide, sSec * 5.5);
-            if (isHook || isHighSpeed) {
+            if (stage === 1 || isHook) trigger808(time, chord.sub, chord.subSlide, sSec * 5.2);
+            if (isHook || isHighSpeed || stage >= 2) {
               triggerModernKick(time);
               setTimeout(() => { if (audioRunning) kickPulse = 0.85; }, latchDelayMs);
             }
@@ -7841,60 +8907,134 @@
             }, latchDelayMs);
           }
           if (!isBreak) {
-            if (step % 2 === 0) triggerCrispHat(time, step === 4 || step === 12 ? 0.052 : 0.036, step === 14 && isHook);
+            if (step % 2 === 0) triggerCrispHat(time, step === 4 || step === 12 ? 0.046 : 0.030, step === 14 && isHook);
             if ((isHook || isHighSpeed) && (step === 6 || step === 7)) {
               triggerSpeedRatchetHat(time, isHighSpeed ? 3 : 2, sSec);
             }
           }
 
-          // Dynamic Percussion Fills every 4th bar (bars 3, 7, 11, 15) + extra fills at high speed
           if (isFillBar || (isHighSpeed && bar % 2 === 1)) {
-            if (step === 12) triggerTomFill(time, 185, 112, 0.14);
-            if (step === 13) triggerGhostSnare(time, 0.085);
+            if (step === 12) triggerTomFill(time, 185, 112, 0.13);
+            if (step === 13) triggerGhostSnare(swTime, 0.08);
             if (step === 14) {
-              triggerTomFill(time, 148, 86, 0.155);
-              triggerGhostSnare(time + sSec * 0.5, 0.075);
+              triggerTomFill(time, 148, 86, 0.145);
+              triggerGhostSnare(time + sSec * 0.5, 0.07);
             }
             if (step === 15) {
-              triggerTomFill(time, 116, 68, 0.17);
-              triggerGhostSnare(time + sSec * 0.33, 0.08);
-              triggerGhostSnare(time + sSec * 0.66, 0.105);
+              triggerTomFill(time, 116, 68, 0.16);
+              triggerGhostSnare(time + sSec * 0.33, 0.075);
+              triggerGhostSnare(time + sSec * 0.66, 0.095);
             }
           }
         }
 
-        // V12.3 Encore / Second-Pass Layers: Strings, Brass, Extra Percussion & Tech-House Drive
-        if (encoreAudioActive && !guitarOnlyMode) {
-          // 1. Lush Strings Ensemble on every bar downbeat
+        // =================================================================
+        // LAYER 2 (VOYAGE 2/4+): WALKING UPRIGHT JAZZ BASS + JUNO SYNTH & ARP + PITCHED VOCAL CHOPS + CLAVE/SHAKER
+        // =================================================================
+        if (stage >= 2 && !guitarOnlyMode) {
+          // 1. Acoustic Walking Upright Contrabass on Quarter Beats (steps 0, 4, 8, 12) + swung ghost pickup on 15!
+          if (!isBreak && (step === 0 || step === 4 || step === 8 || step === 12)) {
+            const walkNote = chord.walk[Math.floor(step / 4) % chord.walk.length];
+            triggerWalkingUprightBass(time, walkNote, sSec * 3.85, step === 0 ? 0.155 : 0.135);
+          } else if (!isBreak && step === 15 && bar % 2 === 0) {
+            triggerWalkingUprightBass(swTime, chord.walk[3] * 1.122, sSec * 1.1, 0.088);
+          }
+
+          // 2. Warm Juno Poly-Synth Off-Beat Jazz Stabs & Sparkling Syncopated Synth Arpeggio
+          if (!isBreak && (step === 3 || (step === 10 && bar % 2 === 1))) {
+            triggerJunoPolySynth(swTime, [chord.jazzVoicing[1], chord.jazzVoicing[3], chord.jazzVoicing[4]], sSec * 2.6, 0.036);
+          }
+          const arpSteps = stage >= 4 ? [1, 2, 5, 6, 9, 11, 13, 14] : [2, 5, 9, 13];
+          const aPos = arpSteps.indexOf(step);
+          if (aPos !== -1 && !isBreak) {
+            const arpFreq = chord.soloScale[(aPos + bar * 2) % chord.soloScale.length];
+            triggerJazzySynthArpNote(swTime, arpFreq, sSec * 1.25, 0.028, (aPos % 2 === 0 ? -0.48 : 0.48));
+          }
+
+          // 3. Soulful Pitched Ambient Vocal Chops ("Ah" / "Oh" / "Eh")
+          if (!isBreak) {
+            if (step === 3 || step === 7 || step === 11 || (stage >= 4 && (step === 14 || step === 15))) {
+              const voxScale = chord.soloScale;
+              const vFreq = voxScale[(step + bar) % voxScale.length];
+              const dur = (stage >= 4 && step >= 14) ? sSec * 0.72 : sSec * 1.65;
+              triggerChoppedVocalSlice(swTime, vFreq, dur, step + bar, stage >= 4 ? 0.056 : 0.045);
+            }
+          }
+
+          // 4. Afro-Jazz 3-2 Son/Bossa Woodblock Clave & 16th Swung Shakers
+          if (!isBreak) {
+            triggerEncoreShaker(swTime, step % 2 === 1 ? 0.026 : 0.015);
+            const isClaveStep = (bar % 2 === 0)
+              ? (step === 0 || step === 6 || step === 12)
+              : (step === 4 || step === 8);
+            if (isClaveStep) triggerJazzWoodClave(time, 0.044);
+          }
+        }
+
+        // =================================================================
+        // LAYER 3 (VOYAGE 3/4+): FULL ORCHESTRAL STRINGS, FRENCH HORNS, BIG-BAND JAZZ BRASS & MUTED TRUMPET SOLO
+        // =================================================================
+        if ((stage >= 3 || encoreAudioActive) && !guitarOnlyMode) {
+          // 1. Lush 4-Voice Legato Orchestral Strings on every bar + Spiccato Ostinato on Stage 3+
           if (step === 0) {
             triggerEncoreStrings(time, chord.keys, sSec * 15.5);
           }
-          // 2. Cinematic Brass swells on even bars + rhythmic stabs on hook syncopation
-          if (step === 0 && bar % 2 === 0) {
-            triggerEncoreBrass(time, chord.keys[0], sSec * 11.5, 0.052);
-          } else if (step === 10 && bar % 2 === 1 && !isBreak) {
-            triggerEncoreBrass(time, chord.keys[1], sSec * 3.8, 0.044);
-          } else if (step === 14 && isHook && !isBreak) {
-            triggerEncoreBrass(time, chord.keys[2], sSec * 2.4, 0.040);
+          if (stage >= 3 && !isBreak && (step === 2 || step === 6 || step === 10 || step === 14)) {
+            const spicF = chord.jazzVoicing[(step / 2) % chord.jazzVoicing.length] * 2;
+            triggerSpiccatoStrings(time, spicF, 0.026, step % 4 === 2 ? -0.35 : 0.35);
           }
-          // 3. Tech-House 4-on-the-floor Kick + Off-Beat Open Hi-Hat
+
+          // 2. Noble Orchestral French Horns + Tight Syncopated 3-Part Jazz Brass Section Hits!
+          if (step === 0 && bar % 2 === 0) {
+            triggerEncoreBrass(time, chord.keys[0], sSec * 11.0, 0.048);
+          } else if (step === 10 && bar % 2 === 1 && !isBreak) {
+            triggerJazzHornSectionStab(time, chord.hornVoicing, sSec * 2.8, 0.052);
+          } else if (step === 14 && !isBreak && (isHook || stage >= 4)) {
+            const nextHorns = MODERN_CHORDS[(bar + 1) % 4].hornVoicing;
+            triggerJazzHornSectionStab(time, nextHorns, sSec * 1.9, 0.054);
+          }
+
+          // 3. Expressive Harmon-Muted Jazz Trumpet Soloist (Call-and-Response Melodic Improvisation!)
+          if (stage >= 3 && !isBreak) {
+            if (bar % 2 === 0 && (step === 2 || step === 7 || step === 11)) {
+              const sc = chord.soloScale;
+              const note = sc[(step === 2 ? 1 : (step === 7 ? 4 : 5)) % sc.length];
+              const scoop = step === 2 ? sc[0] : null;
+              triggerMutedJazzTrumpet(swTime, note, step === 11 ? sSec * 3.8 : sSec * 2.4, 0.040, scoop);
+            } else if (bar % 2 === 1 && (step === 4 || step === 9)) {
+              const sc = chord.soloScale;
+              const note = sc[(step === 4 ? 6 : 3) % sc.length];
+              triggerMutedJazzTrumpet(swTime, note, sSec * 3.4, 0.038, sc[2]);
+            }
+          }
+
+          // 4. Stereo Tuned Conga/Bongo Polyrhythm
           if (!isBreak) {
-            if (step % 4 === 0) {
-              triggerTechHouseKick(time);
-              if (step !== 0) setTimeout(() => { if (audioRunning) kickPulse = Math.max(kickPulse, 0.45); }, latchDelayMs);
-            }
-            if (step % 4 === 2) {
-              triggerTechHouseOffHat(time, 0.052);
-            }
-            // Rolling Filtered Tech-House Bassline
-            if (step === 2 || step === 3 || step === 6 || step === 10 || step === 11 || step === 14) {
-              const bassF = (step === 6 || step === 14) ? chord.sub * 2.0 : (step === 10 ? chord.sub * 1.498 : chord.sub * 2.0);
-              triggerTechHouseBass(time, bassF, sSec * 1.65, step === 3 || step === 11);
-            }
-            // 4. Extra Percussion: 16th Shakers + Syncopated Conga/Bongo Groove
-            triggerEncoreShaker(time, step % 2 === 1 ? 0.032 : 0.018);
-            if (step === 3 || step === 11) triggerEncoreConga(time, false, 0.105);
-            if (step === 6 || step === 13 || step === 15) triggerEncoreConga(time, true, 0.088);
+            if (step === 3 || step === 11) triggerEncoreConga(swTime, false, 0.095);
+            if (step === 6 || step === 13 || step === 15) triggerEncoreConga(swTime, true, 0.080);
+          }
+        }
+
+        // =================================================================
+        // LAYER 4 (VOYAGE 4/4 APEX): CHOPPED TECH-JAZZ FUSION DRIVE, RAPID VOCAL-SYNTH STUTTERS & COUNTER-BASS
+        // =================================================================
+        if (stage >= 4 && !guitarOnlyMode && !isBreak) {
+          if (step % 4 === 0) {
+            triggerTechHouseKick(time);
+            if (step !== 0) setTimeout(() => { if (audioRunning) kickPulse = Math.max(kickPulse, 0.48); }, latchDelayMs);
+          }
+          if (step % 4 === 2) {
+            triggerTechHouseOffHat(time, 0.046);
+          }
+          if (step === 2 || step === 3 || step === 6 || step === 11 || step === 14) {
+            const bassF = (step === 6 || step === 14) ? chord.sub * 2.0 : (step === 11 ? chord.sub * 1.498 : chord.sub * 2.0);
+            triggerTechHouseBass(swTime, bassF, sSec * 1.5, step === 3 || step === 11);
+          }
+          // Chopped 32nd/triplet vocal + brass micro-stutter fills at bar boundaries
+          if (step === 15 && bar % 2 === 1) {
+            const topVox = chord.soloScale[chord.soloScale.length - 1];
+            triggerChoppedVocalSlice(time, topVox, sSec * 0.45, 0, 0.052);
+            triggerChoppedVocalSlice(time + sSec * 0.5, topVox * 1.122, sSec * 0.45, 2, 0.056);
           }
         }
       }
@@ -11657,34 +12797,86 @@
         if (bpmEl) {
           const tf = computeTempoFactorFromPace(paceScale);
           const shownBpm = Math.round(BPM * tf);
-          bpmEl.textContent = (paceScale < -0.05 ? '↺ ' : '') + shownBpm + ' BPM' + (encoreAudioActive ? ' · ENCORE' : '');
+          bpmEl.textContent = (paceScale < -0.05 ? '↺ ' : '') + shownBpm + ' BPM';
           bpmEl.classList.toggle('fast', paceScale > 1.32);
           bpmEl.classList.toggle('reverse', paceScale < -0.05);
-          bpmEl.classList.toggle('encore', encoreAudioActive);
+          bpmEl.classList.toggle('encore', voyageLoopStage >= 2);
+        }
+        const loopPill = document.getElementById('voyageLoopPill');
+        if (loopPill) {
+          const stageNamesEn = ['LOOP 1/4 · JAZZ', 'LOOP 2/4 · SYNTH+VOX', 'LOOP 3/4 · ORCH+BRASS', 'LOOP 4/4 · APEX CHOP'];
+          const stageNamesJa = ['1/4周 · JAZZ', '2/4周 · SYNTH+声', '3/4周 · 弦楽+金管', '4/4周 · CHOP極致'];
+          const stIdx = Math.max(1, Math.min(4, voyageLoopStage));
+          loopPill.setAttribute('data-stage', String(stIdx));
+          loopPill.textContent = (lang === 'ja' ? stageNamesJa : stageNamesEn)[stIdx - 1];
         }
       }
 
-      // AUDIO CONTROLS: Slider (Desktop) + Simple Mute/Unmute Toggle (Mobile, Tablet & Desktop)
+      // AUDIO CONTROLS: On-Pitch Melodic Feedback on Slider, Preset Pads & Mute/Unmute Toggles
       const volumeSliderEl = document.getElementById('volumeSlider');
       const audioMuteBtnEl = document.getElementById('audioMuteBtn');
       const gateMuteToggleEl = document.getElementById('gateMuteToggle');
+      const voyageLoopPillEl = document.getElementById('voyageLoopPill');
+
+      function setVoyageMusicalStage(nextStage, announceToast) {
+        voyageLoopStage = Math.max(1, Math.min(4, nextStage));
+        encoreAudioActive = voyageLoopStage >= 2;
+        if (chopGateGain && audioCtx) {
+          chopGateGain.gain.cancelScheduledValues(audioCtx.currentTime);
+          chopGateGain.gain.setValueAtTime(1.0, audioCtx.currentTime);
+        }
+        if (manipFilter && audioCtx) {
+          manipFilter.frequency.cancelScheduledValues(audioCtx.currentTime);
+          manipFilter.frequency.setValueAtTime(17500, audioCtx.currentTime);
+          manipFilter.Q.setValueAtTime(0.85, audioCtx.currentTime);
+        }
+        updatePaceHUD();
+        if (typeof syncVoyageUnlockHUD === 'function') syncVoyageUnlockHUD();
+        if (announceToast && typeof showUnlockToast === 'function') {
+          const descEn = [
+            '♫ VOYAGE 1 / 4 · JAZZ NOCTURNE: Swung Fender Rhodes F#m11, fingerpicked guitar, bowed cello, ambient choir & brushed ride.',
+            '♫ VOYAGE 2 / 4 · SYNTH & VOCAL CHOPS: Added Walking Upright Contrabass, Juno Poly-Synth & 16th Arp, Pitched Vocal Chops & Clave!',
+            '♫ VOYAGE 3 / 4 · SYMPHONIC BRASS & STRINGS: Added Legato + Spiccato Strings, French Horns, Jazz Brass Section & Muted Trumpet Solo!',
+            '♫ VOYAGE 4 / 4 · CHOPPED JAZZ-SYMPHONY APEX: Live MPC Beat-Chopping, Stutter Slicer, DJ Filter Throws & Full Fusion Drive!'
+          ];
+          const descJa = [
+            '♫ 航海 1 / 4 · JAZZ NOCTURNE：F♯m11ローズピアノ、ギター、チェロ、アンビエント合唱、ジャズライドの基礎楽章。',
+            '♫ 航海 2 / 4 · SYNTH & VOCAL CHOPS：ウッドベースウォーキング、ポリシンセ＆アルペジオ、ボーカルチョップ、クラーベが重層化！',
+            '♫ 航海 3 / 4 · ORCHESTRA & JAZZ BRASS：オーケストラ弦楽（レガート＋スピッカート）、ホルン＆ジャズブラス隊、ミュートトランペット独奏が解放！',
+            '♫ 航海 4 / 4 · CHOPPED APEX：リアルタイムMPCビートチョップ、スタッタースライス、DJフィルター操作が全開する最高潮ミックス！'
+          ];
+          showUnlockToast((lang === 'ja' ? descJa : descEn)[voyageLoopStage - 1]);
+        }
+      }
+
+      if (voyageLoopPillEl) {
+        voyageLoopPillEl.addEventListener('click', () => {
+          const next = (voyageLoopStage % 4) + 1;
+          setVoyageMusicalStage(next, true);
+          const curVol = Number(volumeSliderEl.value || 0);
+          if (curVol > 1) playMelodicVolumeTone(curVol, true);
+        });
+      }
 
       volumeSliderEl.addEventListener('input', e => {
-        setVolume(Number(e.target.value));
+        const v = Number(e.target.value);
+        setVolume(v);
+        playMelodicVolumeTone(v, false);
       });
       if (audioMuteBtnEl) {
         audioMuteBtnEl.addEventListener('click', () => {
           const cur = Number(volumeSliderEl.value || 0);
-          const nextVol = cur > 1 ? 0 : (lastUnmutedVol || 55);
+          const nextVol = cur > 1 ? 0 : (lastUnmutedVol || 65);
           volumeSliderEl.value = String(nextVol);
           setVolume(nextVol);
+          if (nextVol > 1) playMelodicVolumeTone(nextVol, true);
         });
       }
       if (gateMuteToggleEl) {
         gateMuteToggleEl.addEventListener('click', () => {
           const gs = document.getElementById('gateVolSlider');
-          const cur = Number(gs ? gs.value : 55);
-          const nextVol = cur > 1 ? 0 : 55;
+          const cur = Number(gs ? gs.value : 65);
+          const nextVol = cur > 1 ? 0 : 65;
           if (gs) gs.value = String(nextVol);
           const pctEl = document.getElementById('gateVolPct');
           if (pctEl) pctEl.textContent = nextVol > 0 ? (nextVol + '%') : 'MUTED';
@@ -11694,7 +12886,8 @@
             ? (lang === 'ja' ? '音声 ON · タップでミュート' : 'AUDIO ON · TAP TO MUTE')
             : (lang === 'ja' ? 'ミュート中 · タップで音声 ON' : 'MUTED · TAP TO UNMUTE');
           volumeSliderEl.value = String(nextVol);
-          setVolume(nextVol);
+          if (!gateOpen) setVolume(nextVol);
+          playMelodicVolumeTone(nextVol, true);
         });
       }
 
@@ -11873,24 +13066,23 @@
 
         if (!isTransitioning) {
           if (planeElapsed >= curPlane.duration) {
-            if (activePlaneIdx === PLANES.length - 1 && pass1VerifiedAll7() && voyagePasses === 0 && !hasPromptedPass2) {
-              // End of verified Pass 1 (all 7 planes dwelled): activate Encore audio layers & prompt Pass 2!
-              voyagePasses = 1;
-              hasPromptedPass2 = true;
-              encoreAudioActive = true;
-              syncVoyageUnlockHUD();
-              updatePaceHUD();
-              planeElapsed = curPlane.duration;
-              openVouchModal('pass1_complete');
-            } else if (activePlaneIdx === PLANES.length - 1 && isVoyage2xUnlocked() && !hasPromptedVouchOnce) {
-              // End of verified Pass 2 (all 14 checkpoints dwelled): unlock Invest, Tickets, Donate & Vouch!
-              voyagePasses = 2;
-              hasPromptedVouchOnce = true;
-              encoreAudioActive = true;
-              syncVoyageUnlockHUD();
-              updatePaceHUD();
-              planeElapsed = curPlane.duration;
-              openVouchModal('pass2_unlocked');
+            if (activePlaneIdx === PLANES.length - 1) {
+              // Seamlessly loop up to 4x evolving voyages, escalating layering, chopping & audio manipulation on each voyage!
+              voyagePasses = Math.min(4, voyagePasses + 1);
+              if (voyageLoopStage < 4) {
+                setVoyageMusicalStage(voyageLoopStage + 1, true);
+              } else {
+                // On completing the 4th voyage, celebrate full 4x mastery and keep cruising smoothly (or cycle cleanly)
+                syncVoyageUnlockHUD();
+                updatePaceHUD();
+                if (!hasPromptedVouchOnce) {
+                  hasPromptedVouchOnce = true;
+                  showUnlockToast(lang === 'ja'
+                    ? '✦ 4周すべての進化航海を完走！最高潮の4/4 CHOPジャズ交響ミックスが継続します（右下VOUCHで無料1回SPIN獲得可）。'
+                    : '✦ All 4 Evolving Voyages Completed! Full 4/4 Chopped Jazz-Symphony Apex continues (leave a Vouch below anytime for 1× Free Spin).');
+                }
+              }
+              activateWorld(0, false, false);
             } else {
               activateWorld(activePlaneIdx + 1, false, false);
             }
@@ -12889,7 +14081,7 @@
       // =====================================================================
       // 7. FIRST-VISIT GATE & ONE-TIME 5s REVERSE CIVILIZATION REVEAL
       // =====================================================================
-      const REVEAL_KEY = 'kazz_reveal_played_v3';
+      const REVEAL_KEY = 'kazz_reveal_played_v17';
       function hasRevealPlayed() {
         try {
           if (localStorage.getItem(REVEAL_KEY) === '1') return true;
@@ -12924,27 +14116,28 @@
 
       function syncGateCopy() {
         const cm = getClientMode();
-        document.getElementById('gateHeadline').textContent = lang === 'ja' ? '言語と音量を選択して入場' : 'Select Language & Volume';
-        if (cm.isTouch || cm.tier !== 'desktop') {
-          document.getElementById('gateSub').textContent = lang === 'ja'
-            ? 'I N J E C T をタップし、現れるシリンジを長押しで空にすると逆再生が始まります。'
-            : 'Tap I N J E C T, then touch & hold the syringe until drained to launch the reverse countdown.';
-        } else {
-          document.getElementById('gateSub').textContent = lang === 'ja'
-            ? 'I N J E C T をクリックし、現れるシリンジを長押しで空にすると逆再生が始まります。'
-            : 'Click I N J E C T, then click & hold the syringe until drained to launch the reverse countdown.';
-        }
-        document.getElementById('gateVolLbl').textContent = lang === 'ja' ? 'AUDIO / 音量' : 'AUDIO VOLUME';
+        const isJa = (lang === 'ja');
+        const stEl = document.getElementById('gateStatusText');
+        if (stEl) stEl.textContent = isJa ? '全7次元 · 4周進化ジャズ交響スコア準備完了' : '7 WORLDS · 4× EVOLVING JAZZ-SYMPHONIC VOYAGES';
+        document.getElementById('gateHeadline').textContent = isJa
+          ? '7つの次元と、4周進化する音楽の航海へ'
+          : 'Enter Seven Worlds & Four Evolving Musical Movements';
+        document.getElementById('gateSub').textContent = isJa
+          ? '音量を触れるたび、楽曲と同じ F♯m11 ジャズ和音が共鳴します。I N J E C T（または下の即時突入）で5秒間の文明逆再生カウントダウンを起動。'
+          : 'Touch any volume level to hear an on-pitch F#m11 chord tone tuned to the score, then launch the 5-second reverse-civilization countdown.';
+        document.getElementById('gateVolLbl').textContent = isJa ? 'HARMONIC SOUNDCHECK / 音量試聴' : 'HARMONIC SOUNDCHECK / VOLUME';
+        const qlBtn = document.getElementById('gateQuickLaunchBtn');
+        if (qlBtn) qlBtn.textContent = isJa ? '⚡ 即時カウントダウン突入 (5.00s) ↗' : '⚡ INSTANT 5s COUNTDOWN LAUNCH ↗';
         gateEnterBtn.textContent = 'I N J E C T';
         if (syringeHintLbl) {
           if (cm.isTouch || cm.tier !== 'desktop') {
-            syringeHintLbl.textContent = lang === 'ja' ? 'TOUCH & HOLD // タッチ長押しで注入' : 'TOUCH & HOLD // DRAIN UNTIL EMPTY';
+            syringeHintLbl.textContent = isJa ? 'TOUCH & HOLD // タッチ長押しで和音注入' : 'TOUCH & HOLD // DRAIN HARMONIC SERUM';
           } else {
-            syringeHintLbl.textContent = lang === 'ja' ? 'CLICK & HOLD // クリック長押しで注入' : 'CLICK & HOLD // DRAIN UNTIL EMPTY';
+            syringeHintLbl.textContent = isJa ? 'CLICK & HOLD // クリック長押しで和音注入' : 'CLICK & HOLD // DRAIN HARMONIC SERUM';
           }
         }
-        gateLangJa.classList.toggle('active', lang === 'ja');
-        gateLangEn.classList.toggle('active', lang === 'en');
+        gateLangJa.classList.toggle('active', isJa);
+        gateLangEn.classList.toggle('active', !isJa);
       }
 
       // Draw crisp horizontal 16-bit pixel-art syringe on a 90x26 logical grid (4x crisp pixels on 360x104 canvas)
@@ -13139,20 +14332,18 @@
         const sCtx = syringeCanvas.getContext('2d');
         drawHorizontalSyringe(sCtx, syringeFill, syringeMorph, jx, jy, ts * 0.001);
 
-        // Pulse subtle audio pitch cue if Web Audio is active
-        if (audioCtx && syringeHolding && Math.random() < 0.18) {
-          try {
-            const osc = audioCtx.createOscillator();
-            const g = audioCtx.createGain();
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(110 + (1 - syringeFill) * 420, audioCtx.currentTime);
-            g.gain.setValueAtTime(0.025, audioCtx.currentTime);
-            g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.09);
-            osc.connect(g);
-            g.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.095);
-          } catch (_) {}
+        // Pulse on-pitch F#m11 ascending harmonic Rhodes/harp arpeggio notes as the serum drains!
+        if (syringeHolding) {
+          const drainProg = 1 - syringeFill;
+          const stepNoteIdx = Math.min(MELODIC_VOL_LADDER.length - 1, Math.floor(drainProg * MELODIC_VOL_LADDER.length));
+          if (stepNoteIdx !== window.__lastSyringeNoteIdx) {
+            window.__lastSyringeNoteIdx = stepNoteIdx;
+            const curGateVol = Number(gateVolSlider.value || 0);
+            if (curGateVol > 1) {
+              const pctForLadder = Math.round(((stepNoteIdx + 0.5) / MELODIC_VOL_LADDER.length) * 99) + 1;
+              playMelodicVolumeTone(Math.min(100, Math.max(8, Math.round(curGateVol * 0.4 + pctForLadder * 0.6))), true);
+            }
+          }
         }
 
         if (syringeFill <= 0.001) {
@@ -13222,12 +14413,118 @@
         });
       }
 
-      gateLangJa.addEventListener('click', () => { lang = 'ja'; applyLanguageChrome(); syncGateCopy(); });
-      gateLangEn.addEventListener('click', () => { lang = 'en'; applyLanguageChrome(); syncGateCopy(); });
-      gateVolSlider.addEventListener('input', e => {
-        gateVolPct.textContent = e.target.value + '%';
-        document.getElementById('volumeSlider').value = e.target.value;
+      function applyGateVolumeSelection(v, forceTone) {
+        const clamped = Math.max(0, Math.min(100, Math.round(Number(v) || 0)));
+        gateVolSlider.value = String(clamped);
+        gateVolPct.textContent = clamped <= 1 ? 'MUTED' : (clamped + '%');
+        document.getElementById('volumeSlider').value = String(clamped);
+        if (gateMuteToggleEl) {
+          gateMuteToggleEl.classList.toggle('is-muted', clamped <= 1);
+          gateMuteToggleEl.setAttribute('aria-pressed', String(clamped > 1));
+          gateMuteToggleEl.textContent = clamped > 1
+            ? (lang === 'ja' ? '音声 ON · タップでミュート' : 'AUDIO ON · TAP TO MUTE')
+            : (lang === 'ja' ? 'ミュート中 · タップで音声 ON' : 'MUTED · TAP TO UNMUTE');
+        }
+        playMelodicVolumeTone(clamped, !!forceTone);
+      }
+
+      gateLangJa.addEventListener('click', () => {
+        lang = 'ja'; applyLanguageChrome(); syncGateCopy();
+        applyGateVolumeSelection(gateVolSlider.value, true);
       });
+      gateLangEn.addEventListener('click', () => {
+        lang = 'en'; applyLanguageChrome(); syncGateCopy();
+        applyGateVolumeSelection(gateVolSlider.value, true);
+      });
+      gateVolSlider.addEventListener('input', e => {
+        applyGateVolumeSelection(e.target.value, false);
+      });
+      document.querySelectorAll('#gateVolPresets .gate-vol-pad').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyGateVolumeSelection(btn.getAttribute('data-vol'), true);
+        });
+      });
+      const gateQuickLaunchBtn = document.getElementById('gateQuickLaunchBtn');
+      if (gateQuickLaunchBtn) {
+        gateQuickLaunchBtn.addEventListener('click', () => {
+          syringeCompleted = true;
+          syringeHolding = false;
+          runOneTimeGrandReveal(Number(gateVolSlider.value));
+        });
+      }
+
+      // Allow replaying the Arrival Soundcheck & 5s Countdown anytime by clicking the top-left K-Shield emblem!
+      const brandCrestBtn = document.getElementById('brandCrestBtn');
+      function reopenArrivalExperience() {
+        if (revealRunning) return;
+        syringeActivated = false;
+        syringeCompleted = false;
+        syringeHolding = false;
+        syringeFill = 1.0;
+        syringeMorph = 0.0;
+        window.__lastSyringeNoteIdx = -1;
+        gateEnterBtn.classList.remove('dissolving');
+        gateEnterBtn.style.display = '';
+        syringeStage.classList.remove('active', 'holding');
+        gateOpen = true;
+        syncGateCopy();
+        arrivalGate.classList.remove('hidden');
+        startGateCymaticLoop();
+      }
+      if (brandCrestBtn) {
+        brandCrestBtn.addEventListener('click', reopenArrivalExperience);
+        brandCrestBtn.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reopenArrivalExperience(); }
+        });
+      }
+
+      // Live Cymatic Harmonic Resonance Backdrop Canvas inside #arrivalGate
+      const gateCymaticCanvas = document.getElementById('gateCymaticCanvas');
+      let gateCymaticRaf = null;
+      function startGateCymaticLoop() {
+        if (!gateCymaticCanvas || gateCymaticRaf) return;
+        const gCtx = gateCymaticCanvas.getContext('2d');
+        function renderGateAura(ts) {
+          if (!gateOpen || arrivalGate.classList.contains('hidden')) {
+            gateCymaticRaf = null;
+            return;
+          }
+          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          const w = window.innerWidth, h = window.innerHeight;
+          if (gateCymaticCanvas.width !== Math.floor(w * dpr) || gateCymaticCanvas.height !== Math.floor(h * dpr)) {
+            gateCymaticCanvas.width = Math.floor(w * dpr);
+            gateCymaticCanvas.height = Math.floor(h * dpr);
+            gCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+          gCtx.clearRect(0, 0, w, h);
+          const t = ts * 0.001;
+          gateCymaticPulse *= 0.93;
+          const cx = w * 0.5, cy = h * 0.5;
+          const maxR = Math.min(w, h) * 0.46;
+
+          // Cymatic standing-wave harmonic rings reacting to selected pitch & volume!
+          const petals = 5 + Math.round(gateCymaticFreqRatio * 7);
+          for (let rIdx = 0; rIdx < 4; rIdx++) {
+            const rad = maxR * (0.42 + rIdx * 0.17) * (1 + gateCymaticPulse * 0.06 * (rIdx + 1) * 0.35);
+            gCtx.beginPath();
+            for (let s = 0; s <= 140; s++) {
+              const a = (s / 140) * Math.PI * 2;
+              const wave = 1 + (0.025 + gateCymaticPulse * 0.055) * Math.cos(petals * a + t * (1.4 + rIdx * 0.35) * (rIdx % 2 === 0 ? 1 : -1));
+              const px = cx + Math.cos(a) * rad * wave;
+              const py = cy + Math.sin(a) * rad * wave;
+              if (s === 0) gCtx.moveTo(px, py); else gCtx.lineTo(px, py);
+            }
+            const alpha = (0.10 + gateCymaticPulse * 0.24) * (1 - rIdx * 0.18);
+            gCtx.strokeStyle = rIdx % 2 === 0
+              ? `rgba(248, 196, 113, ${alpha.toFixed(3)})`
+              : `rgba(0, 255, 198, ${alpha.toFixed(3)})`;
+            gCtx.lineWidth = 1.1 + gateCymaticPulse * 1.2;
+            gCtx.stroke();
+          }
+          gateCymaticRaf = requestAnimationFrame(renderGateAura);
+        }
+        gateCymaticRaf = requestAnimationFrame(renderGateAura);
+      }
 
       function runOneTimeGrandReveal(chosenVol) {
         markRevealPlayedForever();
@@ -13235,7 +14532,14 @@
         gateOpen = false;
         arrivalGate.classList.add('hidden');
         document.getElementById('volumeSlider').value = String(chosenVol);
-        try { setVolume(chosenVol); } catch (_) {}
+        try {
+          // Play dedicated 5s IMAX Orchestral-Jazz Countdown Fanfare first, then drop cleanly into Bar 0 Step 0 on Plane 01!
+          setVolume(chosenVol);
+          if (audioRunning && audioCtx) {
+            // Hold main beat loop slightly subtle during countdown while orchestral countdown symphony builds
+            scheduleCountdownSymphony(chosenVol);
+          }
+        } catch (_) {}
 
         const overlay = document.getElementById('grandReveal');
         const rCanvas = document.getElementById('revealCanvas');
@@ -13272,13 +14576,21 @@
         let finished = false;
         let failSafeId = null;
 
+        let backupTickId = null;
         function finishReveal() {
           if (finished) return;
           finished = true;
           if (failSafeId) clearTimeout(failSafeId);
+          if (backupTickId) clearInterval(backupTickId);
           overlay.classList.remove('active');
           revealRunning = false;
           planeElapsed = 0;
+          if (audioRunning && audioCtx) {
+            currentStep = 0;
+            nextStepTime = audioCtx.currentTime + 0.04;
+            bassPulse = 0.95;
+            kickPulse = 0.90;
+          }
           activateWorld(0, false, true);
           triggerAnamorphicSweep();
           triggerWarpBurst();
@@ -13317,6 +14629,20 @@
           const deg = Math.max(0, (clampedP - 0.62) / 0.38);
 
           numEl.textContent = String(remSec);
+          const msEl = document.getElementById('revealMsReadout');
+          if (msEl) msEl.textContent = 'T-0' + Math.max(0, inv * 5).toFixed(2) + 's';
+          const arcEl = document.getElementById('revealChronoArc');
+          if (arcEl) arcEl.setAttribute('stroke-dashoffset', (333 * (1 - inv)).toFixed(1));
+          const thEl = document.getElementById('revealThesisLine');
+          if (thEl) {
+            if (deg > 0.48) {
+              thEl.textContent = lang === 'ja' ? 'F♯m11 交響ジャズ同期完了 → 第01領域「門」突入' : 'F#m11 SYMPHONIC LOCK → IGNITING PLANE 01: THE GATE';
+            } else if (clampedP > 0.42) {
+              thEl.textContent = lang === 'ja' ? '30万年の道具の進化が、今ひとつの鍛冶場へ収束する' : '300,000 YEARS OF HUMAN TOOLS → CONVERGING INTO ONE FORGE';
+            } else {
+              thEl.textContent = lang === 'ja' ? '創業者から人々へ · 4周進化する7次元の航海' : 'BY THE FOUNDER, FOR THE PEOPLE · 7 WORLDS × 4 MOVEMENTS';
+            }
+          }
           epochEl.textContent = deg > 0.45
             ? (lang === 'ja' ? 'DIGITAL SYNTHESIS // 同期完了' : 'DIGITAL SYNTHESIS // LOCKING PLANE 01')
             : (stages[idx].yr + (lang === 'ja' ? ' 文明逆再生' : ' FILM REWIND'));
@@ -13436,6 +14762,13 @@
           }
         }
         drawReverseFlashback(0);
+        backupTickId = setInterval(() => {
+          if (finished) return;
+          const elapsed = Math.max(0, Date.now() - startWallMs);
+          const p = Math.min(1, elapsed / TOTAL_MS);
+          drawReverseFlashback(p);
+          if (p >= 1) finishReveal();
+        }, 40);
         requestAnimationFrame(tickReveal);
       }
 
@@ -15441,17 +16774,14 @@ copyEmailBtn.addEventListener('click', () => {
       let hasPromptedPass2 = false;
       let hasPromptedVouchOnce = false;
 
-      // Adversarial 14-Checkpoint Sequential Wall-Clock Dwell Proof (7 Planes in Pass 1 + 7 Planes in Pass 2)
-      const MIN_PLANE_DWELL_MS = 2200; // Minimum 2.2s real unscaled visible exposure per plane checkpoint
-      const pass1DwellMs = new Float64Array(7);
-      const pass2DwellMs = new Float64Array(7);
-      let pass1Mask = 0;
-      let pass2Mask = 0;
-      let unlockRevealedOnce = false;
+      // V17.0 4x Voyage Evolution Tracker (7 Planes x 4 Loops = 28 Checkpoints + Live Musical Stage Switcher)
+      const MIN_PLANE_DWELL_MS = 2200;
+      const voyageDwellPasses = [new Float64Array(7), new Float64Array(7), new Float64Array(7), new Float64Array(7)];
+      const voyagePassMasks = [0, 0, 0, 0];
       let unlockToastTimer = null;
 
-      function pass1VerifiedAll7() { return pass1Mask === 0x7F; }
-      function isVoyage2xUnlocked() { return pass1Mask === 0x7F && pass2Mask === 0x7F && voyagePasses >= 2; }
+      function pass1VerifiedAll7() { return voyagePassMasks[0] === 0x7F; }
+      function isVoyage2xUnlocked() { return true; }
 
       function showUnlockToast(msg) {
         const tEl = document.getElementById('voyageUnlockToast');
@@ -15459,36 +16789,27 @@ copyEmailBtn.addEventListener('click', () => {
         tEl.textContent = msg;
         tEl.classList.add('show');
         if (unlockToastTimer) clearTimeout(unlockToastTimer);
-        unlockToastTimer = setTimeout(() => tEl.classList.remove('show'), 4400);
-      }
-
-      function getMissingPlanesSummary() {
-        const p1Done = (pass1Mask === 0x7F);
-        const mask = p1Done ? pass2Mask : pass1Mask;
-        const missing = [];
-        for (let i = 0; i < 7; i++) {
-          if ((mask & (1 << i)) === 0) missing.push('0' + (i + 1));
-        }
-        return { passNum: p1Done ? 2 : 1, missing };
+        unlockToastTimer = setTimeout(() => tEl.classList.remove('show'), 4600);
       }
 
       function syncVoyageUnlockHUD() {
         let completedUnits = 0;
+        let wholeDone = 0;
+        for (let p = 0; p < 4; p++) {
+          for (let i = 0; i < 7; i++) {
+            completedUnits += Math.min(1, voyageDwellPasses[p][i] / MIN_PLANE_DWELL_MS);
+            if (voyagePassMasks[p] & (1 << i)) wholeDone++;
+          }
+        }
+        // Highlight the 14 visual micro-ticks: first 7 represent Loops 1-2, next 7 represent Loops 3-4!
         for (let i = 0; i < 7; i++) {
-          const f1 = Math.min(1, pass1DwellMs[i] / MIN_PLANE_DWELL_MS);
-          const f2 = Math.min(1, pass2DwellMs[i] / MIN_PLANE_DWELL_MS);
-          completedUnits += f1 + f2;
           const t1 = document.getElementById('uTick' + i);
           const t2 = document.getElementById('uTick' + (7 + i));
-          if (t1) t1.classList.toggle('p1-done', (pass1Mask & (1 << i)) !== 0);
-          if (t2) t2.classList.toggle('p2-done', (pass2Mask & (1 << i)) !== 0);
+          if (t1) t1.classList.toggle('p1-done', ((voyagePassMasks[0] | voyagePassMasks[1]) & (1 << i)) !== 0);
+          if (t2) t2.classList.toggle('p2-done', ((voyagePassMasks[2] | voyagePassMasks[3]) & (1 << i)) !== 0);
         }
-        let wholeDone = 0;
-        for (let i = 0; i < 7; i++) {
-          if (pass1Mask & (1 << i)) wholeDone++;
-          if (pass2Mask & (1 << i)) wholeDone++;
-        }
-        const pct = Math.min(100, (completedUnits / 14) * 100);
+
+        const pct = Math.min(100, (completedUnits / 28) * 100);
         const fillEl = document.getElementById('voyageUnlockFill');
         const lblEl = document.getElementById('voyageUnlockLbl');
         const cntEl = document.getElementById('voyageUnlockCount');
@@ -15497,77 +16818,46 @@ copyEmailBtn.addEventListener('click', () => {
         const bBtn = document.getElementById('briefingBtn');
 
         if (fillEl) fillEl.style.width = pct.toFixed(1) + '%';
-        const unlocked = (pass1Mask === 0x7F && pass2Mask === 0x7F);
-        if (unlocked && voyagePasses < 2) {
-          voyagePasses = 2;
-          encoreAudioActive = true;
-        } else if (pass1Mask === 0x7F && voyagePasses < 1) {
-          voyagePasses = 1;
-          encoreAudioActive = true;
-        }
+        if (aBtn) { aBtn.classList.remove('locked-until-2x'); aBtn.removeAttribute('aria-hidden'); }
+        if (bBtn) { bBtn.classList.remove('locked-until-2x'); bBtn.removeAttribute('aria-hidden'); }
 
         const isJa = (lang === 'ja');
-        if (unlocked) {
-          if (widEl) widEl.classList.add('unlocked-badge');
-          if (lblEl) lblEl.textContent = isJa ? '✦ 署名＋1回無料SPIN解放済' : '✦ VOUCH + 1× FREE SPIN READY';
-          if (cntEl) cntEl.textContent = '14 / 14';
-          if (aBtn) { aBtn.classList.remove('locked-until-2x'); aBtn.removeAttribute('aria-hidden'); }
-          if (bBtn) { bBtn.classList.remove('locked-until-2x'); bBtn.removeAttribute('aria-hidden'); }
-          if (typeof syncArenaCheckoutLock === 'function') syncArenaCheckoutLock();
-          if (!unlockRevealedOnce) {
-            unlockRevealedOnce = true;
-            showUnlockToast(isJa
-              ? '✦ 全7領域×2周の体験が完了しました。ボードルーム（出資）およびエメラルド／寄贈アリーナが解放されました。'
-              : '✦ Two full passes across all 7 planes verified. Investing, Emerald Tickets & Donate options are now unlocked.');
-          }
-        } else {
-          if (widEl) widEl.classList.remove('unlocked-badge');
-          const curPass = (pass1Mask === 0x7F) ? 2 : 1;
-          if (lblEl) {
-            lblEl.textContent = isJa
-              ? `🔒 署名＋1回無料SPIN · ${curPass}/2周目`
-              : `🔒 VOUCH + 1× FREE SPIN · PASS ${curPass}/2`;
-          }
-          if (cntEl) cntEl.textContent = String(wholeDone).padStart(2, '0') + ' / 14';
-          if (aBtn) { aBtn.classList.remove('locked-until-2x'); aBtn.removeAttribute('aria-hidden'); }
-          if (bBtn) { bBtn.classList.remove('locked-until-2x'); bBtn.removeAttribute('aria-hidden'); }
+        const stageTitlesEn = ['JAZZ NOCTURNE', 'SYNTH & VOX CHOPS', 'STRINGS & BRASS', 'APEX MPC CHOP'];
+        const stageTitlesJa = ['ジャズ夜想', 'シンセ＋声チョップ', '弦楽＋金管ジャズ', 'CHOP交響極致'];
+        const stIdx = Math.max(1, Math.min(4, voyageLoopStage));
+        if (widEl) widEl.classList.toggle('unlocked-badge', stIdx >= 4 || wholeDone >= 28);
+        if (lblEl) {
+          lblEl.textContent = isJa
+            ? `♫ LOOP ${stIdx}/4 · ${stageTitlesJa[stIdx - 1]}`
+            : `♫ LOOP ${stIdx}/4 · ${stageTitlesEn[stIdx - 1]}`;
         }
+        if (cntEl) cntEl.textContent = String(wholeDone).padStart(2, '0') + ' / 28';
       }
 
       function accrueVerifiedPlaneDwell(pIdx, wallDtMs) {
         if (pIdx < 0 || pIdx >= 7 || wallDtMs <= 0) return;
-        if (pass1Mask !== 0x7F) {
-          if ((pass1Mask & (1 << pIdx)) === 0) {
-            pass1DwellMs[pIdx] = Math.min(MIN_PLANE_DWELL_MS, pass1DwellMs[pIdx] + wallDtMs);
-            if (pass1DwellMs[pIdx] >= MIN_PLANE_DWELL_MS) {
-              pass1Mask |= (1 << pIdx);
-            }
-            syncVoyageUnlockHUD();
+        // Accrue dwell into the active loop pass slot (0..3)
+        let slot = Math.max(0, Math.min(3, voyageLoopStage - 1));
+        while (slot < 3 && (voyagePassMasks[slot] & (1 << pIdx)) !== 0 && voyagePassMasks[slot] === 0x7F) {
+          slot++;
+        }
+        if ((voyagePassMasks[slot] & (1 << pIdx)) === 0) {
+          voyageDwellPasses[slot][pIdx] = Math.min(MIN_PLANE_DWELL_MS, voyageDwellPasses[slot][pIdx] + wallDtMs);
+          if (voyageDwellPasses[slot][pIdx] >= MIN_PLANE_DWELL_MS) {
+            voyagePassMasks[slot] |= (1 << pIdx);
+            // If all 7 planes in this loop slot are dwelled and user hasn't advanced yet, auto-escalate stage cleanly on wrap
           }
-        } else if (pass2Mask !== 0x7F) {
-          if ((pass2Mask & (1 << pIdx)) === 0) {
-            pass2DwellMs[pIdx] = Math.min(MIN_PLANE_DWELL_MS, pass2DwellMs[pIdx] + wallDtMs);
-            if (pass2DwellMs[pIdx] >= MIN_PLANE_DWELL_MS) {
-              pass2Mask |= (1 << pIdx);
-            }
-            syncVoyageUnlockHUD();
-          }
+          syncVoyageUnlockHUD();
         }
       }
 
       const voyageUnlockWidgetEl = document.getElementById('voyageUnlockWidget');
       if (voyageUnlockWidgetEl) {
         voyageUnlockWidgetEl.addEventListener('click', () => {
-          if (isVoyage2xUnlocked()) {
-            showUnlockToast(lang === 'ja'
-              ? '✦ 解放済みです。右下の「EMERALD / PLAY」または「面談・出資」から進めます。'
-              : '✦ Unlocked! Use EMERALD / PLAY or INVEST / BRIEFING right beside this badge.');
-            return;
-          }
-          const info = getMissingPlanesSummary();
-          showUnlockToast(lang === 'ja'
-            ? `事業と理念への理解を深めていただくため、全7領域を2周体験すると出資・チケット・寄贈が解放されます（現在 ${info.passNum}/2周目 · 未完了領域: ${info.missing.join(', ')}）。`
-            : `To ensure genuine familiarity with our vision before any money moves, Investing, Tickets & Donations unlock after experiencing all 7 planes twice (Pass ${info.passNum}/2 · Remaining planes: ${info.missing.join(', ')}).`);
+          const next = (voyageLoopStage % 4) + 1;
+          setVoyageMusicalStage(next, true);
+          const curVol = Number(volumeSliderEl.value || 0);
+          if (curVol > 1) playMelodicVolumeTone(curVol, true);
         });
       }
 
@@ -16792,6 +18082,7 @@ Seal: ${computeVouchSeal(role + '|' + name + '|' + body)}`);
         gateOpen = true;
         syncGateCopy();
         arrivalGate.classList.remove('hidden');
+        startGateCymaticLoop();
       }
       animate();
     })();
