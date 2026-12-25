@@ -1,0 +1,25 @@
+// heroin.digital v34.0 — ES Module Entrypoint (Three.js r172 + WebGPU/TSL)
+import { THREE } from './three-runtime.js';
+import { startAppCore } from './app-core.js';
+import { initWebGpuTslLayer } from './scenes/webgpu-tsl-layer.js';
+
+(function bootHeroinDigital() {
+  const w = window.innerWidth || 390;
+  const tier = w <= 680 ? 'mobile' : (w <= 1180 ? 'tablet' : 'desktop');
+  document.documentElement.setAttribute('data-device', tier);
+
+  if (!window.THREE && THREE) {
+    window.THREE = THREE;
+  }
+
+  const run = () => {
+    startAppCore();
+    initWebGpuTslLayer().catch(() => {});
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', run, { once: true });
+  } else {
+    run();
+  }
+})();
