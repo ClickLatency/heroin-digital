@@ -7848,3 +7848,8 @@ html[data-device="mobile"] .p7-drone-hud.visible {
   box-shadow: 0 0 12px rgba(94, 252, 232, 0.7);
   transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* === V46.0 8-PLANE VERTICAL RAIL BALANCED SPACING === */
+@media (min-width: 681px) {
+  .plane-rail { gap: 8px; top: 41%; }
+}

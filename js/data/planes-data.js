@@ -26,8 +26,12 @@ export const PLANE_MARKET_STATS = [
           en: '$10.22M RECORD US BREACH COST · +$670K SHADOW-AI PENALTY (IBM 2025)'
         },
         {
-          ja: '市場規模: AI長期経済圏 年15.5〜22.9兆ドル (McKinsey) vs 非熱意損失 年10兆ドル (Gallup)',
-          en: '$15.5T-$22.9T AI FRONTIER (MCKINSEY) VS. $10T DISENGAGEMENT LOSS (GALLUP)'
+          ja: 'ロサンゼルス都市交通: 渋滞損失 年88時間 (INRIX) · 非熱意損失 年10兆ドル (Gallup)',
+          en: 'LOS ANGELES CORRIDOR: 88 HRS/YR GRIDLOCK (INRIX) VS. $10T COASTING LOSS (GALLUP)'
+        },
+        {
+          ja: '世界AI長期経済圏 年15.5〜22.9兆ドル (McKinsey) · OC・大阪・シチリア・ソウル・NY・パリを繋ぐ',
+          en: '$15.5T-$22.9T AI FRONTIER (MCKINSEY) · OC · OSAKA · SICILY · SEOUL · NYC · PARIS'
         }
       ];
 
@@ -397,56 +401,116 @@ export const PLANES = [
           kanji: '道',
           scaleLabel: '07 · EXPRESSWAY',
           bgHex: 0x03060f,
-          fogDensity: 0.011,
-          duration: 48000,
+          fogDensity: 0.012,
+          duration: 24500,
           ja: {
-            tag: '第07層 // 世界を巡る遠隔放送と大会運営 · より良い未来への共創',
-            pillar: '2020年から仕込み続け、Red Bull・Norton・RESPAWN・Npay・USA Games・COPEと実績を刻み、今コミュニティと加速する',
-            title: '学び続け、人のために良いものをつくりたい仲間と共に。',
-            lead: '昨日の出口を回る群衆のループを抜け、俺たちはB2B・B2C・非営利の3領域すべてで実働できる複合エンジンを築き上げた。Red Bull Gaming、Norton Gaming、RESPAWN、USA Games Orlando 2022、韓国Npay、COPEとの協業実績、100万人超のコミュニティ管理、10億クリックの到達力。基礎工事は終わった。ここから先はあなたと共に走る。',
+            tag: '第07層 // ロサンゼルス都心と高速高架 · 慣性ループを抜ける資本と実行規律',
+            pillar: 'FIGUEROA街路からI-110/I-10高架本線、DTLA摩天楼へ // 30・60・90日の検証オフランプ',
+            title: '昨日の出口を回る渋滞を抜け、複利で伸びる本線へ出る。',
+            lead: 'ロサンゼルスの街路を歩く人々、フィゲロア通りとウィルシャーの摩天楼、そして頭上を貫くI-110・I-10高速高架。多くの組織が惰性の周回ループで燃料を燃やす中、俺たちは30・60・90日の採算ゲートと検証基盤でB2B・B2C・非営利の3車線を同じエンジンで走らせる。',
             offshoots: [
               {
-                seed: '19 // 法人・個人・非営利を横断する実務遂行力',
-                product: '法人向けAI監査・リーグ自動化(B2B)、個人向けコーチング・診断ソフト・ハード(B2C)、青少年育成・保護者連合連携(Non-Profit)の3車線を同一基盤で自在に運用できる実行体制。',
-                gate: '単一市場の景気変動に左右されない3セクター横断キャッシュフロー＆社会的信用構造',
+                seed: '19 // 法人・個人・非営利を横断する3車線実行基盤',
+                product: '法人向けAI監査・大会自動化(B2B)、個人向けコーチング・診断ツール・ハード(B2C)、青少年育成・保護者支援(Non-Profit)を同一検証コアで運用。',
+                gate: '単一市場の波に左右されない複数セクター横断の収益と現場実績',
                 snapId: 'multi-sector-b2b-b2c-np'
               },
               {
-                seed: '20 // 大手ブランドとの協業実績と累計10億リーチ',
-                product: 'Red Bull Gaming、Norton Gaming、RESPAWN、USA Games Orlando 2022、Npay(Korea)、COPEと協業。100万人超のDiscord統治と10億回超のクリック実績が新製品の初速を保証する。',
-                gate: 'ゼロから集客に苦しむスタートアップとは一線を画す「実証済みの展開チャネルとブランド信頼」',
+                seed: '20 // Altitude Speed+ と自社AI開発工場',
+                product: '従量API課金ではなく定額サブスク枠で任意のLLM/エージェントを束ねる「Altitude Speed+」と自律検証ハーネスが、開発手戻りを最小化する。',
+                gate: '90日ごとに実需と単体採算を検証し、未達車線は即座に切り替える資本規律',
+                snapId: 'altitude-speed-plus'
+              },
+              {
+                seed: '21 // 現場の人間スケールから都市インフラ規模への接続',
+                product: '目の前の1人の生徒・1つの現場で磨いたオペレーション規律を、そのまま100万人超のコミュニティ統治と大規模トラフィック運用へ拡張する。',
+                gate: '次の第08層「SKY」でオレンジカウンティ拠点から世界6都市の立体都市へ飛翔',
+                snapId: 'million-community-billion-clicks'
+              }
+            ]
+          },
+          en: {
+            tag: 'PLANE 07 // LOS ANGELES EXPRESSWAY · STREET REALITY TO METROPOLIS SCALE',
+            pillar: 'FIGUEROA & WILSHIRE -> I-110 / I-10 VIADUCT -> 6TH ST ARCHES // 30-60-90 DAY DISCIPLINE',
+            title: 'Break out of the commuter loop and build on the mainline.',
+            lead: 'From pedestrian sidewalks along Figueroa and Wilshire up onto the I-110 and I-10 elevated freeway decks framing Downtown Los Angeles, most teams burn years circling the same congested loop. We run hard 30/60/90-day unit-margin off-ramps across B2B, D2C, and Non-Profit lanes so real work compounds.',
+            offshoots: [
+              {
+                seed: 'PROJECT 19 // B2B, D2C & NON-PROFIT MULTI-LANE EXECUTION',
+                product: 'Live operational capacity spanning B2B enterprise AI audits and league automation, D2C tools/coaching/hardware, and Non-Profit youth and parent programs.',
+                gate: 'Three durable operating lanes sharing one verification and governance stack',
+                snapId: 'multi-sector-b2b-b2c-np'
+              },
+              {
+                seed: 'PROJECT 20 // ALTITUDE SPEED+ & SUBSCRIPTION-NATIVE ORCHESTRATION',
+                product: 'Our model-agnostic take on OpenAI’s Skydive workflow—running across any LLM or agent on flat-rate subscriptions instead of metered API burn.',
+                gate: 'Hard 30/60/90-day unit-margin gates decide what scales and what gets cut',
+                snapId: 'altitude-speed-plus'
+              },
+              {
+                seed: 'PROJECT 21 // FROM STREET-LEVEL CRAFT TO METROPOLIS INFRASTRUCTURE',
+                product: 'Every system starts shoulder-to-shoulder with real people on the ground before scaling to 1,000,000+ community members and 1,000,000,000+ clicks.',
+                gate: 'Ascend into Plane 08 (SKY) to fly from our Orange County home across 6 global 3D cities',
+                snapId: 'million-community-billion-clicks'
+              }
+            ]
+          }
+        },
+        {
+          id: 'sky',
+          kanji: '空',
+          scaleLabel: '08 · SKY',
+          bgHex: 0x030816,
+          fogDensity: 0.0075,
+          duration: 66000,
+          ja: {
+            tag: '第08層 // SKY · オレンジカウンティから世界6都市を巡る立体都市と人間の営み',
+            pillar: 'ORANGE COUNTY · OSAKA · SICILY · SEOUL · NEW YORK · PARIS // 知は力なり・人類の善のために',
+            title: '街角に生きる人々の息遣いから、世界を繋ぐ空へ。',
+            lead: '本拠地オレンジカウンティ（コスタメサ・ニューポート・アーバイン）の街路を歩く人々から高度を引き上げ、大阪、シチリア、ソウル、ニューヨーク、パリへ。会場に縛られない遠隔大会運営とクラウド放送スタジオ、そして実世界で機能するAIを武器に、さらなる知と自己研鑽、人類の善を求める仲間と共に未来を築く。',
+            offshoots: [
+              {
+                seed: '22 // 国境なき遠隔大会運営統括＆クラウド放送スタジオ',
+                product: 'オレンジカウンティを起点に、物理会場ゼロで多地域ブラケット統括・遠隔ロビー進行・マルチカメラ切替・ライブHUD配信を世界規模で完結させる遠隔放送基盤。',
+                gate: 'ローカル運営の限界を超え、少人数で世界複数都市の競技興行を同時統括',
+                snapId: 'remote-tournament-broadcast-studio'
+              },
+              {
+                seed: '23 // 世界ブランドとの協業実績と累計10億クリックの到達力',
+                product: 'Red Bull Gaming、Norton Gaming、RESPAWN、USA Games Orlando 2022、韓国Npay、COPEとの実績、全米U18最古参XP League OC、100万人超のコミュニティ基盤。',
+                gate: '2020年から毎日積み上げた現場の信用と配信網が、次のグローバル展開の滑走路になる',
                 snapId: 'million-community-billion-clicks'
               },
               {
-                seed: '21 // 2020年から温めてきた基盤を、ここから一気に加速する',
-                product: '6年間の現場鍛錬と30/60/90日オフランプ規律の上に、直接出資（$1,500創業枠 / R1 AI基盤枠）、$10エメラルド挑戦、チップ支援、$4.99市民評議会まで全ての入口を開いた。',
-                gate: '下の「支援・出資 / Donate | Invest」から全12案件の設計スナップショットとパートナーロゴを確認可能',
+                seed: '24 // 知は力なり — 共に学び、より良い未来を築くパートナーへ',
+                product: '初期$1,500創業枠（15.25%）、R1 AI基盤枠（月$250-$500）、$10エメラルド挑戦、チップ支援、$4.99市民評議会まで、志を共有する全ての人に扉を開いている。',
+                gate: '下の「支援・出資 / Donate | Invest」から全プロジェクト詳細と協業ロゴを確認可能',
                 snapId: 'multi-sector-b2b-b2c-np'
               }
             ]
           },
           en: {
-            tag: 'PLANE 07 // AROUND THE WORLD · REMOTE BROADCAST & A SHARED FUTURE',
-            pillar: 'SOCAL · OSAKA · SICILY · SEOUL · NEW YORK · FRANCE // KNOWLEDGE FOR THE GOOD OF HUMANKIND',
-            title: 'Built for people who never stop learning—and want to build good.',
-            lead: 'From Southern California to Osaka, Sicily, Seoul, New York, and France, remote tournament administration, cloud broadcast studios, and real-world AI let small teams reach the globe. Everything we have built since 2020 is the foundation for partners who seek knowledge, growth, and a more enlightened future.',
+            tag: 'PLANE 08 // SKY · LIVING STREETS TO GLOBAL 3D CITIES',
+            pillar: 'ORANGE COUNTY · OSAKA · SICILY · SEOUL · NEW YORK · PARIS // KNOWLEDGE IS POWER',
+            title: 'From living streets in Orange County to a connected world.',
+            lead: 'Dive down to street level where real people walk and live—starting in our Orange County home across Costa Mesa, Newport Harbor, Huntington, Irvine, and Anaheim—then zoom skyward across Osaka, Sicily, Seoul, New York, and Paris. Knowledge is power. We want to work with those who seek more knowledge in the pursuit of self-betterment and the good of humankind.',
             offshoots: [
               {
-                seed: 'PROJECT 19 // B2B, B2C (D2C) & NON-PROFIT OPERATIONAL CAPACITY',
-                product: 'Full-spectrum operational execution spanning B2B enterprise AI audits and league automation, D2C tools/coaching/hardware, and Non-Profit youth and parent advocacy programs.',
-                gate: 'Three resilient revenue and impact engines running on one shared verification core',
-                snapId: 'multi-sector-b2b-b2c-np'
+                seed: 'PROJECT 22 // BORDERLESS REMOTE TOURNAMENT ADMIN & CLOUD BROADCAST STUDIO',
+                product: 'Multi-region bracket orchestration, cross-timezone check-ins, anti-cheat enforcement, and cloud multi-cam broadcast switching operating globally without local-venue limits.',
+                gate: 'Proven remote live-production architecture connecting players and audiences across continents',
+                snapId: 'remote-tournament-broadcast-studio'
               },
               {
-                seed: 'PROJECT 20 // WORKED-WITH BRAND PEDIGREE & 1B+ CLICK REACH',
-                product: 'Proven execution history alongside Red Bull Gaming, Norton Gaming, RESPAWN, USA Games Orlando 2022, Npay (Korea), and COPE, backed by 1M+ Discord members managed and 1B+ clicks.',
-                gate: 'Built-in distribution & partner trust that raw first-time startups cannot buy',
+                seed: 'PROJECT 23 // ORANGE COUNTY ROOTS & GLOBAL PARTNER PEDIGREE',
+                product: 'Home to XP League Orange County (longest-standing founding U18 organization) and collaborations with Red Bull Gaming, Norton Gaming, RESPAWN, USA Games 2022, Npay (Korea), and COPE.',
+                gate: '1,000,000+ community members managed and 1,000,000,000+ clicks accrued since 2020',
                 snapId: 'million-community-billion-clicks'
               },
               {
-                seed: 'PROJECT 21 // 2020-2026 FOUNDATION → GROUND-FLOOR COMMUNITY ENTRY',
-                product: 'Governed by hard 30/60/90-day off-ramps and open to every conviction level: $1,500 Founding Debt-Clear (15.25%), $250-$500/mo R1 AI Stack, $10 Emerald Flip, Tip Jar, or $4.99 Citizen Council.',
-                gate: 'Open "Donate | Invest" below for all 6 partner logos & 12 deep technical project snapshots',
+                seed: 'PROJECT 24 // ECOSYSTEM MVP V1 → OPEN FOR ALIGNED PARTNERS & INVESTORS',
+                product: 'Every entry lane is live today: $1,500 Founding Debt-Clear (15.25%), $250-$500/mo Round 1 AI Stack, $10 Emerald Flip, Supporter Tip Jar, and $4.99 Sovereign Council.',
+                gate: 'Open "Donate | Invest" below to inspect all 17 project snapshots & partner credentials',
                 snapId: 'multi-sector-b2b-b2c-np'
               }
             ]
@@ -454,7 +518,7 @@ export const PLANES = [
         }
       ];
 
-export const RAIL_TITLES = ['GATE', 'TESSERACT', 'COSMOS', 'MITOSIS', 'CORTEX', 'ISOMERS', 'EXPRESSWAY'];
+export const RAIL_TITLES = ['GATE', 'TESSERACT', 'COSMOS', 'MITOSIS', 'CORTEX', 'ISOMERS', 'EXPRESSWAY', 'SKY'];
 
 export const FOUNDING_QUOTES = [
         {
@@ -511,7 +575,15 @@ export const FOUNDING_QUOTES = [
           eye: 'OPEN EXPRESSWAY · 07',
           ja: '昨日の出口を回り続けるな。時代を超える本線を、今ここから仲間と敷け。',
           en: 'Stop circling yesterday’s exit. Build the road that outlives the cycle.',
-          tag: '5-PART ECOSYSTEM // MEDIA · COMMUNITY · COACHING · SERVICES · TOOLS'
+          tag: 'LOS ANGELES EXPRESSWAY // 30-60-90 DAY DISCIPLINE'
+        },
+        {
+          huge: 'ONE SKY',
+          sub: 'ORANGE COUNTY · OSAKA · SICILY · SEOUL · NEW YORK · PARIS',
+          eye: 'GLOBAL HORIZON · 08',
+          ja: '知は力なり。街角の一人ひとりの営みから高度を上げ、善き未来を求める仲間と世界を繋ぐ。',
+          en: 'Knowledge is power. Start where real people live, then rise to connect builders who seek the good of humankind.',
+          tag: 'FROM COSTA MESA TO THE WORLD // REMOTE BROADCAST & LIVING CITIES'
         }
       ];
 
@@ -927,5 +999,6 @@ export const PLANE_DOCK_KEYS = [
         ['3-0', '3-1'],
         ['4-1', '4-0'],
         ['5-0'],
-        ['6-0', '6-1']
+        ['6-0', '6-1'],
+        ['6-1', '6-0']
       ];
