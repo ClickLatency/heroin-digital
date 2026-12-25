@@ -5620,6 +5620,317 @@
     }
     .koan-verdict-box.hidden { display: none; }
 
+
+    /* === V18.5 SITE-WIDE VISUAL DE-COLLISION & UPPER-ATRIUM IMAX FRAMING === */
+
+    /* 1. Top Header & Language Pill Single-Line Integrity (Zero Collisions with Values Ticker) */
+    #brandSub {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: clamp(180px, 23vw, 380px);
+      display: block;
+    }
+    .lang-btn, .control-dock button, #liveScaleBadge, #planeCounter,
+    .briefing-btn, .vouch-btn, .arena-btn, .sources-btn, .scroll-cue {
+      white-space: nowrap !important;
+      flex-shrink: 0;
+    }
+    @media (max-width: 1260px) {
+      .scroll-cue { display: none !important; }
+      #brandSub { max-width: 195px; }
+    }
+
+    /* 2. Values Ticker & Founding Quote Card De-Collided from Header & Left Plane Rail */
+    @media (min-width: 681px) {
+      .values-ticker-wrap {
+        top: 56px !important;
+        left: clamp(138px, 10.8vw, 178px) !important;
+        right: 62px !important;
+        width: auto !important;
+      }
+      .pmv-quote-wrap {
+        top: 82px !important;
+        left: clamp(138px, 10.8vw, 178px) !important;
+        max-width: min(450px, 42vw) !important;
+      }
+    }
+
+    /* 3. Right-Dock #cosmosFormulaHud (Plane 03) & #brainEmotionHud (Plane 05) in Open Upper-Right Atrium
+          so they NEVER cover #planeTitle or the central 3D hero! */
+    @media (min-width: 681px) {
+      .cosmos-formula-hud,
+      .brain-emotion-hud {
+        left: auto !important;
+        right: clamp(54px, 4.2vw, 76px) !important;
+        top: clamp(92px, 11.2vh, 122px) !important;
+        width: min(372px, 31vw) !important;
+      }
+    }
+
+    /* 4. Commanding 900-Weight 2-Line Title Span & Compact Bottom Story Stage (Opens Upper 68% 3D Atrium!) */
+    html[data-lang="en"] #planeTitle {
+      font-size: clamp(21px, 2.22vw, 33px) !important;
+      line-height: 1.13 !important;
+      max-width: min(1160px, calc(100vw - 230px)) !important;
+    }
+    html:not([data-lang="en"]) #planeTitle {
+      font-size: clamp(20px, 2.05vw, 31px) !important;
+      line-height: 1.18 !important;
+      max-width: min(1140px, calc(100vw - 230px)) !important;
+    }
+    @media (min-width: 1100px) {
+      #planeLead {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        font-size: 12.8px !important;
+        line-height: 1.54 !important;
+      }
+      .spotlight-tour-wrap {
+        margin-top: 7px !important;
+      }
+      .offshoot-grid {
+        margin-top: 7px !important;
+      }
+      .offshoot-card {
+        padding: 11px 15px !important;
+      }
+    }
+
+
+    /* === V19.0 SMART AUTO-SCROLLING OVERFLOW TEXT ENGINE & PIXEL-LEVEL HUD / PLANE 06 REFINEMENTS === */
+
+    /* 1A. Vertical Teleprompter Auto-Scroll Viewport (#planeLead, .offshoot-product, #cfDiscovery, #behRegionDesc) */
+    .autoscroll-v-port {
+      position: relative;
+      display: block !important;
+      overflow: hidden !important;
+      width: 100%;
+    }
+    .autoscroll-v-port > .autoscroll-v-track {
+      display: block !important;
+      -webkit-line-clamp: unset !important;
+      line-clamp: unset !important;
+      -webkit-box-orient: unset !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
+      white-space: normal !important;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    /* Feathered top/bottom masks ONLY when overflowing so static short copy stays 100% crisp */
+    .autoscroll-v-port.is-overflowing.mask-bottom {
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 78%, rgba(0,0,0,0.08) 100%);
+      mask-image: linear-gradient(180deg, #000 0%, #000 78%, rgba(0,0,0,0.08) 100%);
+    }
+    .autoscroll-v-port.is-overflowing.mask-both {
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, #000 16%, #000 82%, rgba(0,0,0,0.08) 100%);
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, #000 16%, #000 82%, rgba(0,0,0,0.08) 100%);
+    }
+    .autoscroll-v-port.is-overflowing.mask-top {
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, #000 18%, #000 100%);
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, #000 18%, #000 100%);
+    }
+
+    /* Exact line-aligned 2-line viewport height for #planeLeadViewport across breakpoints (2 x 20px = 40px, never clips half-lines!) */
+    #planeLeadViewport {
+      max-width: 650px !important;
+      height: 40px !important;
+      max-height: 40px !important;
+      cursor: ns-resize;
+    }
+    #planeLeadViewport:not(.is-overflowing) {
+      height: auto !important;
+      max-height: 40px !important;
+      cursor: default;
+    }
+    #planeLead {
+      display: block !important;
+      -webkit-line-clamp: unset !important;
+      overflow: visible !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      font-size: 12.6px !important;
+      line-height: 20px !important;
+    }
+    @media (min-width: 1441px) {
+      #planeLeadViewport {
+        max-width: 760px !important;
+        height: 44px !important;
+        max-height: 44px !important;
+      }
+      #planeLead {
+        font-size: 13.5px !important;
+        line-height: 22px !important;
+      }
+    }
+    @media (max-width: 680px) {
+      #planeLeadViewport {
+        max-width: 100% !important;
+        height: 32px !important;
+        max-height: 32px !important;
+      }
+      #planeLead {
+        font-size: 11px !important;
+        line-height: 16px !important;
+      }
+    }
+
+    /* Compact 3-line-aligned vertical auto-scroll viewport for active Spotlight card body & HUD descriptions */
+    .offshoot-product-port {
+      max-height: 54px;
+    }
+    .offshoot-product-port > .offshoot-product {
+      line-height: 18px !important;
+      margin-bottom: 0 !important;
+    }
+    .cf-discovery-port {
+      max-height: 50px;
+      margin-top: 5px;
+    }
+    .cf-discovery-port > #cfDiscovery {
+      margin-top: 0 !important;
+    }
+    .beh-desc-port {
+      max-height: 48px;
+      margin-top: 4px;
+    }
+    .beh-desc-port > #behRegionDesc {
+      margin-top: 0 !important;
+      display: block !important;
+      -webkit-line-clamp: unset !important;
+    }
+    @media (max-width: 680px) {
+      .offshoot-product-port { max-height: 38px; }
+      .cf-discovery-port { max-height: 36px; }
+      .beh-desc-port { max-height: 34px; }
+    }
+
+    /* 1B. Horizontal Marquee Auto-Scroll Viewport (.spot-step-btn labels, #brandSub, #scrollCueText) */
+    .autoscroll-h-port {
+      position: relative;
+      display: block;
+      overflow: hidden !important;
+      width: 100%;
+      white-space: nowrap !important;
+    }
+    .autoscroll-h-port > .autoscroll-h-track {
+      display: inline-block !important;
+      white-space: nowrap !important;
+      text-overflow: clip !important;
+      overflow: visible !important;
+      max-width: none !important;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .autoscroll-h-port.is-overflowing.mask-right {
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 84%, rgba(0,0,0,0.06) 100%);
+      mask-image: linear-gradient(90deg, #000 0%, #000 84%, rgba(0,0,0,0.06) 100%);
+    }
+    .autoscroll-h-port.is-overflowing.mask-both {
+      -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.06) 0%, #000 10%, #000 88%, rgba(0,0,0,0.06) 100%);
+      mask-image: linear-gradient(90deg, rgba(0,0,0,0.06) 0%, #000 10%, #000 88%, rgba(0,0,0,0.06) 100%);
+    }
+    .autoscroll-h-port.is-overflowing.mask-left {
+      -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.06) 0%, #000 12%, #000 100%);
+      mask-image: linear-gradient(90deg, rgba(0,0,0,0.06) 0%, #000 12%, #000 100%);
+    }
+    .spot-step-btn {
+      text-overflow: clip !important;
+      padding: 6px 7px !important;
+    }
+    #brandSubViewport {
+      max-width: clamp(180px, 21vw, 340px);
+    }
+
+    /* 2. Top-Left Ticker/Quote Breathing Room & Top-Right HUD Clearance Below #opticalScaleHud */
+    @media (min-width: 681px) {
+      .values-ticker-wrap {
+        top: 66px !important;
+      }
+      .pmv-quote-wrap {
+        top: 92px !important;
+      }
+      .cosmos-formula-hud,
+      .brain-emotion-hud {
+        top: clamp(125px, 14.6vh, 154px) !important;
+        right: clamp(54px, 4.2vw, 76px) !important;
+        left: auto !important;
+        width: min(376px, 31vw) !important;
+      }
+      .cosmos-formula-hud.visible {
+        pointer-events: auto;
+      }
+    }
+
+    /* 3. Footer Right-Edge Precision Fit at 1280px-1440px (Zero Clipping on Donate | Invest ↗) */
+    @media (min-width: 681px) {
+      .hud-shell > footer {
+        padding-right: 4px;
+        gap: 8px;
+      }
+      .footer-actions {
+        gap: 6px !important;
+        flex: 0 1 auto;
+        min-width: 0;
+      }
+      .scroll-cue {
+        flex: 0 1 215px !important;
+        min-width: 90px;
+        max-width: 215px;
+        overflow: hidden;
+        margin-right: 2px !important;
+      }
+    }
+    @media (max-width: 1350px) and (min-width: 681px) {
+      .scroll-cue {
+        max-width: 145px;
+        flex-basis: 145px !important;
+      }
+    }
+
+    /* 4. Sleek Thin Obsidian-Gold Scrollbars Across All Modals (.koan-modal, .about-modal, etc.) */
+    .koan-modal, .about-modal, .arena-modal, .dealroom-modal, .dispatch-modal, .sources-popover, .claim-account-modal {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(248, 196, 113, 0.36) rgba(6, 10, 19, 0.65);
+    }
+    .koan-modal::-webkit-scrollbar,
+    .about-modal::-webkit-scrollbar,
+    .arena-modal::-webkit-scrollbar,
+    .dealroom-modal::-webkit-scrollbar,
+    .dispatch-modal::-webkit-scrollbar,
+    .sources-popover::-webkit-scrollbar,
+    .claim-account-modal::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .koan-modal::-webkit-scrollbar-track,
+    .about-modal::-webkit-scrollbar-track,
+    .arena-modal::-webkit-scrollbar-track,
+    .dealroom-modal::-webkit-scrollbar-track,
+    .dispatch-modal::-webkit-scrollbar-track,
+    .sources-popover::-webkit-scrollbar-track,
+    .claim-account-modal::-webkit-scrollbar-track {
+      background: rgba(6, 10, 19, 0.65);
+      border-radius: 999px;
+    }
+    .koan-modal::-webkit-scrollbar-thumb,
+    .about-modal::-webkit-scrollbar-thumb,
+    .arena-modal::-webkit-scrollbar-thumb,
+    .dealroom-modal::-webkit-scrollbar-thumb,
+    .dispatch-modal::-webkit-scrollbar-thumb,
+    .sources-popover::-webkit-scrollbar-thumb,
+    .claim-account-modal::-webkit-scrollbar-thumb {
+      background: rgba(248, 196, 113, 0.36);
+      border-radius: 999px;
+    }
+
   </style>
 </head>
 <body>
@@ -5638,7 +5949,7 @@
       <span id="cfIterBadge" class="cf-status-pill">CONVERGED · 10⁻¹²</span>
     </div>
     <div id="cfEquation" class="cf-eq-line">v_orb = sqrt(G*M_E / r) * [1 + (3/4)*J2*(R_E/r)^2*(3*cos^2(i)-1)]</div>
-    <div id="cfDiscovery" class="cf-fact-line">AI solver locks LEO velocity at 7.66 km/s (92.6 min orbit) and models Earth's 21.4 km oblate J2 curvature to precess sun-synchronous relays 0.9856 deg/day.</div>
+    <div id="cfDiscoveryViewport" class="autoscroll-v-port cf-discovery-port" data-autoscroll="vertical"><div id="cfDiscovery" class="autoscroll-v-track cf-fact-line">AI solver locks LEO velocity at 7.66 km/s (92.6 min orbit) and models Earth's 21.4 km oblate J2 curvature to precess sun-synchronous relays 0.9856 deg/day.</div></div>
   </aside>
   <aside id="brainEmotionHud" class="brain-emotion-hud" aria-live="polite">
     <div class="flex items-center justify-between gap-2">
@@ -5646,7 +5957,7 @@
       <span id="behStimulusBadge" class="cf-status-pill" style="border-color: rgba(251,113,133,0.55); color: #FDA4AF;">STIMULUS: SURVIVAL ALARM</span>
     </div>
     <div id="behRegionTitle" class="mono text-[10.8px] font-semibold mt-1" style="color: #F8FAFC;">ACTIVE REGIONS: Bilateral Amygdala + Locus Coeruleus (Brainstem)</div>
-    <div id="behRegionDesc" class="beh-desc-txt text-[11px] leading-[1.45] mt-1" style="color: rgba(226,232,240,0.9);">Outer cortex dims so deep crimson limbic alarm nuclei shine: detects threat in 12ms before conscious prefrontal thought.</div>
+    <div id="behDescViewport" class="autoscroll-v-port beh-desc-port" data-autoscroll="vertical"><div id="behRegionDesc" class="autoscroll-v-track beh-desc-txt text-[11px] leading-[1.45]" style="color: rgba(226,232,240,0.9);">Outer cortex dims so deep crimson limbic alarm nuclei shine: detects threat in 12ms before conscious prefrontal thought.</div></div>
     <div class="beh-pills-row" id="behPillsRow" role="tablist" aria-label="Color-Coded Brain Emotion & Stimulus Stages">
       <button type="button" class="beh-stage-pill active" data-emo-idx="0"><span class="beh-dot" style="background:#FB7185;box-shadow:0 0 6px #FB7185;"></span><span id="behPill0">01·FEAR</span></button>
       <button type="button" class="beh-stage-pill" data-emo-idx="1"><span class="beh-dot" style="background:#C084FC;box-shadow:0 0 6px #C084FC;"></span><span id="behPill1">02·ISOLATION</span></button>
@@ -5741,7 +6052,7 @@
             <span id="brandName" class="mono text-[10px] tracking-[0.22em]" style="color: var(--gold);">KAZZ // ARCHITECT-GUARDIAN</span>
             <span id="liveScaleBadge" class="mono text-[10px] px-2 py-0.5 rounded-full" style="background: rgba(244,162,97,0.13); color: var(--ice); border: 1px solid rgba(244,162,97,0.32);">01 · GATE</span>
           </div>
-          <div class="text-[11px] tracking-[0.11em] mt-0.5" style="color: var(--faint);" id="brandSub">創業者から人々へ直接届ける運動体 · 技術は黒子となり、人間が主役になる</div>
+          <div id="brandSubViewport" class="autoscroll-h-port mt-0.5" data-autoscroll="horizontal"><span class="autoscroll-h-track text-[11px] tracking-[0.11em]" style="color: var(--faint);" id="brandSub">創業者から人々へ直接届ける運動体 · 技術は黒子となり、人間が主役になる</span></div>
         </div>
       </div>
 
@@ -5804,9 +6115,11 @@
           一本の刀に賭けるな。名刀を打ち続ける「鍛冶場」そのものに賭けろ。
         </h1>
 
-        <p id="planeLead" class="text-xs sm:text-[13px] leading-[1.6] max-w-4xl" style="color: var(--muted); text-shadow: 0 2px 14px rgba(0,0,0,0.92);">
-          あなたが目にしているのは1つのアプリではない。日本の職人気質と冷徹な検証規律を核に、ソフトウェア・物理ハード・生命科学・防衛物流・暗号数理までを同一規格で突破し、巨大複合企業（モノリス）へと複利成長する創業者カズの頭脳そのものだ。
-        </p>
+        <div id="planeLeadViewport" class="autoscroll-v-port" data-autoscroll="vertical" aria-label="Auto-scrolling plane narrative">
+          <p id="planeLead" class="autoscroll-v-track text-xs sm:text-[13px] leading-[1.6]" style="color: var(--muted); text-shadow: 0 2px 14px rgba(0,0,0,0.92);">
+            あなたが目にしているのは1つのアプリではない。日本の職人気質と冷徹な検証規律を核に、ソフトウェア・物理ハード・生命科学・防衛物流・暗号数理までを同一規格で突破し、巨大複合企業（モノリス）へと複利成長する創業者カズの頭脳そのものだ。
+          </p>
+        </div>
 
         <div id="spotlightTourWrap" class="spotlight-tour-wrap">
           <div id="spotlightStepper" class="spotlight-stepper" role="tablist" aria-label="Plane Guided Focus Steps"></div>
@@ -5828,7 +6141,7 @@
       <div class="footer-actions">
         <div class="scroll-cue" style="margin-right: 6px;">
           <span class="cue-arrow">↕</span>
-          <span id="scrollCueText">自動巡航中 · スクロール ↓ 加速 ／ ↑ 減速・戻る</span>
+          <span id="scrollCueViewport" class="autoscroll-h-port" data-autoscroll="horizontal"><span id="scrollCueText" class="autoscroll-h-track">自動巡航中 · スクロール ↓ 加速 ／ ↑ 減速・戻る</span></span>
         </div>
         <div id="voyageUnlockWidget" class="voyage-unlock-widget" role="button" tabindex="0" aria-live="polite" title="4x Evolving Musical Voyages (click to cycle/audition Loop 1/4 to 4/4)">
           <div class="voyage-unlock-top">
@@ -7684,9 +7997,9 @@
           duration: 22500,
           ja: {
             tag: 'PLANE 06 // MOLECULAR STORYLINE IN ACTION, SECURITY RESEARCH & CUSTOM HARDWARE',
-            pillar: '第1幕：ミクロ縮小で登るDNA二重螺旋 → 第2幕：PBR立体異性体の1結合対比 → 第3幕：受容体ロックと細胞内信号',
+            pillar: '第1幕：PBR立体異性体の1結合対比 → 第2幕：受容体ドッキングと細胞内信号 → 最終幕：ミクロ縮小で登るDNA二重螺旋',
             title: '閉じた環は受容体の鍵を開け、開いた環は外側から調整する。1結合・1ビットの精度が世界を分ける。',
-            lead: 'ナノスケールへ縮小し、そびえ立つB型DNA二重螺旋の主溝・副溝と塩基対を登るところから物語は始まる。螺旋の頂を抜けると細胞膜が現れ、リアルなPBR質感の C₂₁H₃₀O₂ 異性体が静かな重みで対峙する。閉環Δ9-THCは7回膜貫通GPCRポケットへ正確に収まって細胞内シグナルを発火させ、開環CBDは主ポケットをかわして側面アロステリック部位を穏やかに調整する。1結合・1ビットの境界支配が安全性研究と専用基板開発を貫く。',
+            lead: 'まずリアルなPBR質感の C₂₁H₃₀O₂ 立体異性体が静かな重みで対峙し、ピラン環1つの開閉を浮かび上がらせる。続いて閉環Δ9-THCが細胞膜の7回膜貫通GPCRポケットへ正確に収まり細胞内へ黄金のシグナルを発火させる一方、開環CBDは側面アロステリック部位を穏やかに調整する。そして最終幕、シグナルを追って2nmへミクロ縮小し、そびえ立つB型DNA二重螺旋を登り切る。',
             offshoots: [
               {
                 seed: 'PROJECT 16 // SECURITY TESTING RESEARCH (SONY → WINDOWS)',
@@ -7710,9 +8023,9 @@
           },
           en: {
             tag: 'PLANE 06 // MOLECULAR STORYLINE IN ACTION, SECURITY RESEARCH & CUSTOM HARDWARE',
-            pillar: 'ACT I: NANOSCALE B-DNA ASCENT -> ACT II: PBR ISOMER GEOMETRY -> ACT III: GPCR LOCK & CASCADE',
+            pillar: 'ACT I: PBR ISOMER GEOMETRY -> ACT II: GPCR RECEPTOR LOCK & CASCADE -> FINALE: 2.0 nm B-DNA HELIX ASCENT',
             title: 'Watch identical formulas act out opposite destinies: one unlocks the receptor, one modulates the shield.',
-            lead: 'We begin shrunk to two nanometers, climbing straight up the sugar-phosphate backbone and hydrogen-bonded rungs of a towering B-DNA double helix. Cresting the strand onto the living lipid membrane, two realistic PBR C₂₁H₃₀O₂ isomers hold calm cryo-EM poise: closed-ring Δ9-THC seats deliberately into the 7-helix GPCR pocket to trigger an intracellular G-protein cascade, while open-ring CBD deflects cleanly into the side allosteric shield site. Single-bond, single-bit mastery powers our security research and custom silicon.',
+            lead: 'First, two realistic PBR C₂₁H₃₀O₂ stereoisomers face off in clean cryo-EM space, revealing the single pyran ring bond separating them. Second, closed-ring Δ9-THC seats cleanly into the 7-helix GPCR membrane pocket to fire a golden intracellular cascade while open-ring CBD docks at the outer allosteric shield site. In the grand finale, we follow that signal deep into the nucleus, shrinking to two nanometers to climb straight up a towering B-DNA double helix.',
             offshoots: [
               {
                 seed: 'PROJECT 16 // SECURITY TESTING RESEARCH (DEFEATED: SONY | NEXT: WINDOWS)',
@@ -11664,7 +11977,7 @@
 
       function buildRealisticPbrIsomer(isClosedRingTHC) {
         const mol = new THREE.Group();
-        const atoms = [
+        const rawAtoms = [
           [-1.2, 0.7, 0], [-0.5, 1.1, 0], [0.2, 0.7, 0], [0.2, -0.1, 0], [-0.5, -0.5, 0], [-1.2, -0.1, 0],
           [0.9, 1.1, 0.15], [1.6, 1.5, 0.2], [2.3, 1.1, 0.1], [2.3, 0.3, -0.1], [1.6, -0.1, -0.15], [0.9, 0.3, 0],
           [-0.5, 1.85, 0.1],
@@ -11674,6 +11987,8 @@
           isClosedRingTHC ? [1.55, -0.85, -0.35] : [1.85, -0.95, -0.45],
           isClosedRingTHC ? [0.55, -1.1, -0.25] : [2.45, -1.35, -0.65]
         ];
+        // Center every isomer around its true geometric centroid (+0.92, -0.28, 0) so rotations & docking are 100% balanced and collision-free!
+        const atoms = rawAtoms.map(p => [p[0] + 0.92, p[1] - 0.28, p[2]]);
         const bonds = [
           [0,1,2],[1,2,1],[2,3,2],[3,4,1],[4,5,2],[5,0,1],
           [2,11,1],[11,6,1],[6,7,2],[7,8,1],[8,9,1],[9,10,1],[10,11,1],
@@ -11825,7 +12140,7 @@
         for (let gz = -2; gz <= 2; gz++) {
           const lx = gx * 0.88 + (gz % 2) * 0.22;
           const lz = gz * 0.88;
-          if (Math.hypot(lx, lz) < 1.28) continue;
+          if (Math.hypot(lx, lz) < 1.72) continue;
           const waveY = Math.sin(lx * 0.6 + lz * 0.5) * 0.06;
 
           const topH = new THREE.Mesh(lipidHeadGeo, lipidHeadMat); topH.position.set(lx, 0.58 + waveY, lz);
@@ -11899,9 +12214,9 @@
         });
       }
 
-      registerPin(5, 0.0, 2.2, -7.2, 'B-DNA DOUBLE HELIX // ナノスケール螺旋登山', '主溝・副溝と塩基対をミクロ視点で上昇', 'NANOSCALE B-DNA HELIX ASCENT', 'Shrunk to 2.0 nm climbing real Watson-Crick rungs');
-      registerPin(5, -2.6, 8.2, -9.2, 'Δ9-THC vs CBD (C₂₁H₃₀O₂) // PBR立体異性体', 'ピラン環1つの開閉で受容体ロックが反転', 'PBR STEREOISOMERS (C₂₁H₃₀O₂)', 'One closed pyran ring separates key from shield');
-      registerPin(5, 0.0, 7.6, -10.2, 'CRYO-EM GPCR LOCK & SILICON // 1ビット境界', '受容体ドッキングからSony→Windows境界研究へ', 'GPCR POCKET LOCK & KERNEL BOUNDARIES', 'Single-bond & single-bit hardware/OS precision');
+      registerPin(5, -2.6, 7.8, -8.8, 'Δ9-THC vs CBD (C₂₁H₃₀O₂) // PBR立体異性体', 'ピラン環1つの開閉で受容体ロックが反転', 'PBR STEREOISOMERS (C₂₁H₃₀O₂)', 'One closed pyran ring separates key from shield');
+      registerPin(5, 0.0, 7.5, -9.6, 'CRYO-EM GPCR LOCK & SILICON // 1ビット境界', '受容体ドッキングからSony→Windows境界研究へ', 'GPCR POCKET LOCK & KERNEL BOUNDARIES', 'Single-bond & single-bit hardware/OS precision');
+      registerPin(5, 0.0, 3.2, -6.8, 'FINALE: B-DNA DOUBLE HELIX // 2.0nm螺旋上昇', '細胞内シグナルが到達した核内DNA二重螺旋を上昇', 'FINALE: 2.0 nm B-DNA HELIX ASCENT', 'Climbing Watson-Crick base-pair rungs inside the nucleus');
 
       // WORLD 5: CIVILIZATION EVOLUTION, RED LOOP TRAP vs. KAZZ EXPRESSWAY
       const w5 = new THREE.Group();
@@ -12788,9 +13103,9 @@
 
         if (stepper) {
           stepper.innerHTML = copy.offshoots.map((c, idx) => {
-            const shortSeed = (c.seed.split('//')[1] || c.seed).trim().slice(0, 24);
-            return `<button type="button" class="spot-step-btn${idx === 0 ? ' active' : ''}" data-sidx="${idx}">` +
-              `<span>0${idx + 1} · ${escapeHtmlSafe(shortSeed)}</span>` +
+            const fullSeed = (c.seed.split('//')[1] || c.seed).trim();
+            return `<button type="button" class="spot-step-btn${idx === 0 ? ' active' : ''}" data-sidx="${idx}" title="${escapeHtmlSafe('0' + (idx + 1) + ' · ' + fullSeed)}">` +
+              `<span class="autoscroll-h-port spot-step-port" data-autoscroll="horizontal"><span class="autoscroll-h-track spot-step-track">0${idx + 1} · ${escapeHtmlSafe(fullSeed)}</span></span>` +
               `<span class="spot-step-progress" id="spotStepProg${idx}"></span>` +
             `</button>`;
           }).join('');
@@ -12829,12 +13144,12 @@
           return `<div class="offshoot-card ${idx === 0 ? 'stage-focused' : 'stage-dimmed'}">` +
              `<div class="spot-card-main">` +
                `<div class="flex items-center justify-between gap-2">` +
-                 `<div class="mono offshoot-seed">${escapeHtmlSafe(c.seed)}</div>` +
+                 `<div class="autoscroll-h-port" data-autoscroll="horizontal" style="flex:1 1 auto;min-width:0;"><span class="autoscroll-h-track mono offshoot-seed">${escapeHtmlSafe(c.seed)}</span></div>` +
                  `<span class="spot-hold-pill">${holdHintLbl}</span>` +
                `</div>` +
-               `<div class="offshoot-product">${escapeHtmlSafe(c.product)}</div>` +
+               `<div class="autoscroll-v-port offshoot-product-port" data-autoscroll="vertical"><div class="autoscroll-v-track offshoot-product">${escapeHtmlSafe(c.product)}</div></div>` +
                `<div class="offshoot-footer" style="margin-top:6px;">` +
-                 `<div class="mono offshoot-gate">${escapeHtmlSafe(c.gate)}</div>` +
+                 `<div class="autoscroll-h-port" data-autoscroll="horizontal"><span class="autoscroll-h-track mono offshoot-gate">${escapeHtmlSafe(c.gate)}</span></div>` +
                `</div>` +
              `</div>` +
              actionsHtml +
@@ -12869,6 +13184,7 @@
         });
 
         lastSubStageKey = '';
+        if (typeof window.refreshAutoScrollPorts === 'function') window.refreshAutoScrollPorts(true);
       }
 
       function getClientMode() {
@@ -13293,6 +13609,14 @@
       });
 
       window.addEventListener('wheel', e => {
+        if (e.target && e.target.closest) {
+          const vPort = e.target.closest('.autoscroll-v-port.is-overflowing');
+          if (vPort && typeof window.__manualScrubAutoScroll === 'function') {
+            window.__manualScrubAutoScroll(vPort, e.deltaY);
+            return;
+          }
+        }
+        spotlightReadingHold = false;
         const delta = Math.max(-180, Math.min(180, e.deltaY));
         targetPace = Math.max(-2.2, Math.min(3.8, targetPace + delta * 0.006));
       }, { passive: true });
@@ -13321,6 +13645,7 @@
           touchStartY = null; touchStartX = null;
           return;
         }
+        spotlightReadingHold = false;
         touchStartY = curY;
         targetPace = Math.max(-2.2, Math.min(3.8, targetPace + dy * 0.014));
       }, { passive: true });
@@ -14023,7 +14348,7 @@
           camera.position.x += ((worldFocus.x * 0.45) - camera.position.x) * 0.08;
           camera.position.y += ((2.42 + (worldFocus.y - 2.45) * 0.35) - camera.position.y) * 0.08;
           camera.position.z += (zoomClose - camera.position.z) * 0.07;
-          camera.lookAt(worldFocus.x + curLookX * 0.75, worldFocus.y + curLookY * 0.45, worldFocus.z);
+          camera.lookAt(worldFocus.x + curLookX * 0.75, worldFocus.y - 0.58 + curLookY * 0.42, worldFocus.z);
 
           brainLocalPins.forEach(bp => bp.pinRef.pos.copy(bp.local).applyMatrix4(brainAssembly.matrixWorld));
 
@@ -14033,110 +14358,136 @@
           }
 
         } else if (activePlaneIdx === 5) {
-          // V16.3 PLANE 06 REHAB:
-          // Act I   (0.00-0.40): Shrunk down microscopically (2.0 nm), climbing steadily UP the towering PBR B-DNA Double Helix!
-          // Act II  (0.40-0.70): Cresting the DNA crown onto the living PBR Lipid Membrane to inspect calm, weighty CPK PBR Δ9-THC & CBD isomers
-          // Act III (0.70-1.00): Deliberate, zero-spin receptor docking: Δ9-THC seats into the 7-helix GPCR pocket & fires intracellular cascade
-          //                      while CBD deflects smoothly into the outer allosteric shield site!
+          // V18.5 PLANE 06 ZERO-OVERLAP 3-ACT ARCHITECTURE (DNA HELIX SAVED FOR GRAND FINALE!):
+          // Act I   (0.00-0.33): Pure Cryo-EM Isomer Showcase  -  Centered CPK PBR Δ9-THC (left) & CBD (right) with wide separation
+          //                      in clean studio darkfield (membrane, GPCR & DNA completely hidden -> zero clumping!).
+          // Act II  (0.33-0.66): Selective GPCR Receptor Docking  -  Phospholipid bilayer & 7-helix GPCR rise smoothly below;
+          //                      Δ9-THC seats cleanly down the central orthosteric funnel & fires golden G-protein cascades,
+          //                      while CBD rebounds smoothly to the outer right allosteric cradle (zero mesh intersection!).
+          // Act III (0.66-1.00): GRAND FINALE  -  Diving beneath the membrane along the signal cascade into the isolated nucleus,
+          //                      shrunk to 2.0 nm at the base of the towering 44-bp PBR B-DNA Double Helix & climbing upward!
           const w4Pins = spatialPinsData.filter(p => p.planeIdx === 5);
 
-          dnaTowerGroup.rotation.y = t * 0.085;
-          const climbT = THREE.MathUtils.smoothstep(progress, 0.0, 0.42);
-          const toMembraneT = THREE.MathUtils.smoothstep(progress, 0.36, 0.56);
+          const act2Reveal = THREE.MathUtils.smoothstep(progress, 0.28, 0.40);
+          const dockPhase = THREE.MathUtils.smoothstep(progress, 0.40, 0.58);
+          const toDnaFinaleT = THREE.MathUtils.smoothstep(progress, 0.64, 0.74);
+          const dnaClimbT = THREE.MathUtils.smoothstep(progress, 0.68, 1.00);
 
-          dnaTowerGroup.position.set(
-            THREE.MathUtils.lerp(0.0, -3.4, toMembraneT),
-            THREE.MathUtils.lerp(0.0, -2.6, toMembraneT),
-            THREE.MathUtils.lerp(-6.8, -11.5, toMembraneT)
-          );
+          // Strict stage visibility isolation so Act I/II molecules NEVER collide or overlap with Act III B-DNA Tower!
+          molecularStageGroup.visible = progress < 0.72;
+          gpcrGroup.visible = progress > 0.27 && progress < 0.72;
+          lipidBilayerGroup.visible = progress > 0.27 && progress < 0.72;
+          gpcrCascadeGroup.visible = progress > 0.46 && progress < 0.72;
+          dnaTowerGroup.visible = progress > 0.65;
 
-          molecularStageGroup.visible = progress > 0.26;
-          molecularStageGroup.position.set(0.0, THREE.MathUtils.lerp(7.6, 5.8, toMembraneT), -10.2);
+          // Position molecular stage high & clean in the upper IMAX atrium completely clear above #planeTitle; slide smoothly upward as camera dives to DNA in Act III
+          const stageBaseY = 6.85 + act2Reveal * 0.48 + toDnaFinaleT * 6.5;
+          molecularStageGroup.position.set(0.0, stageBaseY, -9.8);
 
-          // Calm, weighty cryo-EM PBR poise (max ±4.5 deg sinusoidal breath, ZERO unbounded t*speed spin!)
-          const calmBreathA = Math.sin(t * 0.42) * 0.08;
-          const calmBreathB = Math.cos(t * 0.36) * 0.07;
-          gpcrGroup.rotation.y = Math.sin(t * 0.22) * 0.14;
-          lipidBilayerGroup.rotation.y = Math.sin(t * 0.15) * 0.05;
+          // Smoothly bring GPCR & Lipid Bilayer up from below during Act I -> Act II transition (0.28..0.40)
+          const recSlideY = (1.0 - act2Reveal) * -2.6;
+          gpcrGroup.position.set(0.0, -0.05 + recSlideY, 0.0);
+          lipidBilayerGroup.position.set(0.0, -0.58 + recSlideY, 0.0);
 
-          const dockPhase = THREE.MathUtils.smoothstep(progress, 0.66, 0.88);
+          // Calm, weighty cryo-EM PBR poise (max ±4.5 deg sinusoidal breath, ZERO wild spinning!)
+          const calmBreathA = Math.sin(t * 0.42) * 0.075;
+          const calmBreathB = Math.cos(t * 0.36) * 0.065;
+          gpcrGroup.rotation.y = Math.sin(t * 0.22) * 0.12;
+          lipidBilayerGroup.rotation.y = Math.sin(t * 0.15) * 0.04;
 
+          // Left Isomer: Δ9-THC (Closed Pyran Ring)
+          // Act I: x = -2.85, y = +1.45 (wide apart!). Act II: arcs up & seats vertically (rotZ = -1.22, scale = 0.40) cleanly inside top GPCR funnel!
+          const thcArcLift = Math.sin(dockPhase * Math.PI) * 0.65;
           const thcX = THREE.MathUtils.lerp(-2.85, 0.0, dockPhase);
-          const thcY = THREE.MathUtils.lerp(1.65, 0.86, dockPhase) + (1.0 - dockPhase) * calmBreathA * 0.4;
-          const thcZ = THREE.MathUtils.lerp(1.15, 0.0, dockPhase);
+          const thcY = THREE.MathUtils.lerp(1.45, 1.38, dockPhase) + thcArcLift + (1.0 - dockPhase) * calmBreathA * 0.35;
+          const thcZ = THREE.MathUtils.lerp(0.55, 0.0, dockPhase);
           thcMol.position.set(thcX, thcY, thcZ);
-          thcMol.scale.setScalar(THREE.MathUtils.lerp(0.76, 0.50, dockPhase));
+          thcMol.scale.setScalar(THREE.MathUtils.lerp(0.74, 0.40, dockPhase));
           thcMol.rotation.set(
-            0.16 + calmBreathB * 0.5,
-            THREE.MathUtils.lerp(0.24, 0.08, dockPhase) + calmBreathA,
-            THREE.MathUtils.lerp(-0.10, -0.32, dockPhase)
+            0.14 + calmBreathB * 0.4,
+            THREE.MathUtils.lerp(0.22, 0.06, dockPhase) + calmBreathA,
+            THREE.MathUtils.lerp(-0.06, -1.22, dockPhase)
           );
 
-          let cbdX, cbdY, cbdZ;
-          if (progress < 0.66) {
-            cbdX = 3.05; cbdY = 1.65 + calmBreathB * 0.4; cbdZ = 1.15;
-          } else if (progress < 0.78) {
-            const u = THREE.MathUtils.smoothstep(progress, 0.66, 0.78);
-            cbdX = THREE.MathUtils.lerp(3.05, 1.05, u);
-            cbdY = THREE.MathUtils.lerp(1.65, 1.18, u);
-            cbdZ = THREE.MathUtils.lerp(1.15, 0.35, u);
+          // Right Isomer: CBD (Open Hydroxyl Ring)
+          // Act I: x = +2.85, y = +1.45 (5.70 units away from THC!). Act II: approaches (+1.65, +1.55), rebounds cleanly outside barrel to (+2.32, +0.48)!
+          let cbdX, cbdY, cbdZ, cbdRotZ;
+          if (progress < 0.40) {
+            cbdX = 2.85; cbdY = 1.45 + calmBreathB * 0.35; cbdZ = 0.55; cbdRotZ = 0.06;
+          } else if (progress < 0.50) {
+            const u = THREE.MathUtils.smoothstep(progress, 0.40, 0.50);
+            cbdX = THREE.MathUtils.lerp(2.85, 1.68, u);
+            cbdY = THREE.MathUtils.lerp(1.45, 1.58, u);
+            cbdZ = THREE.MathUtils.lerp(0.55, 0.42, u);
+            cbdRotZ = THREE.MathUtils.lerp(0.06, 0.32, u);
           } else {
-            const u = THREE.MathUtils.smoothstep(progress, 0.78, 0.90);
-            cbdX = THREE.MathUtils.lerp(1.05, 1.48, u);
-            cbdY = THREE.MathUtils.lerp(1.18, 0.24, u);
-            cbdZ = THREE.MathUtils.lerp(0.35, 0.32, u);
+            const u = THREE.MathUtils.smoothstep(progress, 0.50, 0.61);
+            cbdX = THREE.MathUtils.lerp(1.68, 2.32, u);
+            cbdY = THREE.MathUtils.lerp(1.58, 0.52, u);
+            cbdZ = THREE.MathUtils.lerp(0.42, 0.44, u);
+            cbdRotZ = THREE.MathUtils.lerp(0.32, 0.58, u);
           }
           cbdMol.position.set(cbdX, cbdY, cbdZ);
-          cbdMol.scale.setScalar(THREE.MathUtils.lerp(0.76, 0.54, dockPhase));
-          cbdMol.rotation.set(0.18 + calmBreathA * 0.5, -0.26 + calmBreathB, 0.12);
+          cbdMol.scale.setScalar(THREE.MathUtils.lerp(0.74, 0.42, dockPhase));
+          cbdMol.rotation.set(0.15 + calmBreathA * 0.4, -0.22 + calmBreathB, cbdRotZ);
 
-          const caliperVis = THREE.MathUtils.smoothstep(progress, 0.38, 0.46) * (1.0 - THREE.MathUtils.smoothstep(progress, 0.64, 0.70));
-          isomerScanRingMat.opacity = caliperVis * 0.62;
-          isomerScanRingL.position.set(thcX + 0.58, thcY - 0.34, thcZ + 0.18);
-          isomerScanRingR.position.set(cbdX + 0.48, cbdY - 0.52, cbdZ + 0.32);
+          // Act I Stereochemical Pyran Ring Callout Halos (centered on atom #13 at local [+1.75, -0.82])
+          const caliperVis = (1.0 - THREE.MathUtils.smoothstep(progress, 0.30, 0.38));
+          isomerScanRingMat.opacity = caliperVis * 0.68;
+          isomerScanRingL.position.set(thcX + 1.28, thcY - 0.56, thcZ + 0.18);
+          isomerScanRingR.position.set(cbdX + 1.18, cbdY - 0.72, cbdZ + 0.32);
 
-          const lockedGlow = THREE.MathUtils.smoothstep(progress, 0.80, 0.90);
-          orthostericLockRingMat.opacity = lockedGlow * 0.72;
-          allostericPocketMat.opacity = THREE.MathUtils.smoothstep(progress, 0.84, 0.93) * 0.68;
+          // Act II Pocket Lock Halos & Vertical Intracellular G-Protein Signal Cascade
+          const lockedGlow = THREE.MathUtils.smoothstep(progress, 0.52, 0.60) * (1.0 - toDnaFinaleT);
+          orthostericLockRingMat.opacity = lockedGlow * 0.78;
+          allostericPocketRing.position.set(1.85, 0.36, 0.38);
+          allostericPocketMat.opacity = THREE.MathUtils.smoothstep(progress, 0.56, 0.63) * (1.0 - toDnaFinaleT) * 0.74;
 
           gpcrCascadeList.forEach(cp => {
             const cyc = (t * cp.speed + cp.phase) % 1.0;
-            const rSpread = cyc * cp.spread * 2.0;
+            const rSpread = cyc * cp.spread * 1.4;
             cp.sprite.position.set(
               Math.cos(cp.ang + cyc * 0.8) * rSpread,
-              -0.85 - cyc * 2.4,
+              -0.95 - cyc * 2.8,
               Math.sin(cp.ang + cyc * 0.8) * rSpread * 0.65
             );
-            cp.sprite.material.opacity = lockedGlow * (1.0 - cyc * 0.85) * 0.82;
+            cp.sprite.material.opacity = lockedGlow * (1.0 - cyc * 0.82) * 0.85;
           });
 
-          if (w4Pins[0]) w4Pins[0].pos.set(0.0, THREE.MathUtils.lerp(0.8, 3.8, climbT), -6.8);
-          if (w4Pins[1]) w4Pins[1].pos.set(-2.4, molecularStageGroup.position.y + 2.45, -9.2);
-          if (w4Pins[2]) w4Pins[2].pos.set(0.2, molecularStageGroup.position.y + 1.85, -10.2);
+          // Act III GRAND FINALE: Towering 44-bp PBR Watson-Crick B-DNA Double Helix Ascent in Isolated Nuclear Space!
+          dnaTowerGroup.position.set(0.0, -0.8, -6.8);
+          dnaTowerGroup.rotation.y = t * 0.11 + dnaClimbT * 0.85;
 
-          const climbAngle = THREE.MathUtils.lerp(-0.55, 0.65, climbT);
-          const dnaCamRadius = 3.25;
-          const dnaCamX = Math.sin(climbAngle) * dnaCamRadius * 0.72;
-          const dnaCamY = THREE.MathUtils.lerp(-2.35, 4.85, climbT);
+          // Update 3D Telemetry Pins per Act
+          if (w4Pins[0]) w4Pins[0].pos.set(-2.4, stageBaseY + 2.55, -9.2);
+          if (w4Pins[1]) w4Pins[1].pos.set(0.0, stageBaseY + 2.35, -9.8);
+          if (w4Pins[2]) w4Pins[2].pos.set(0.0, THREE.MathUtils.lerp(-1.2, 4.6, dnaClimbT) + 1.6, -6.8);
+
+          // Camera Trajectory:
+          // Act I & II: Clean studio view framing upper atrium above #storyStage
+          const act2Push = THREE.MathUtils.smoothstep(progress, 0.33, 0.62);
+          const stageCamX = Math.sin(t * 0.16) * 0.18;
+          const stageCamY = THREE.MathUtils.lerp(7.92, 7.55, act2Push);
+          const stageCamZ = THREE.MathUtils.lerp(-2.25, -2.85, act2Push);
+          const stageLookY = THREE.MathUtils.lerp(6.95, 5.55, act2Push); // pitched smoothly so GPCR, bilayer & cascade float in open upper atrium!
+
+          // Act III Finale: Shrunk to 2.0 nm climbing smoothly up the B-DNA Double Helix!
+          const climbAngle = THREE.MathUtils.lerp(-0.62, 0.72, dnaClimbT);
+          const dnaCamRadius = 3.45;
+          const dnaCamX = Math.sin(climbAngle) * dnaCamRadius * 0.68;
+          const dnaCamY = THREE.MathUtils.lerp(-3.15, 4.55, dnaClimbT);
           const dnaCamZ = -6.8 + Math.cos(climbAngle) * dnaCamRadius;
-
-          const stagePush = THREE.MathUtils.smoothstep(progress, 0.66, 0.94);
-          const stageCamX = Math.sin(t * 0.18) * 0.22;
-          const stageCamY = THREE.MathUtils.lerp(7.15, 6.35, stagePush);
-          const stageCamZ = THREE.MathUtils.lerp(-3.15, -4.35, stagePush);
+          const dnaLookY = dnaCamY + 1.55;
 
           camera.position.set(
-            THREE.MathUtils.lerp(dnaCamX, stageCamX, toMembraneT),
-            THREE.MathUtils.lerp(dnaCamY, stageCamY, toMembraneT),
-            THREE.MathUtils.lerp(dnaCamZ, stageCamZ, toMembraneT)
+            THREE.MathUtils.lerp(stageCamX, dnaCamX, toDnaFinaleT),
+            THREE.MathUtils.lerp(stageCamY, dnaCamY, toDnaFinaleT),
+            THREE.MathUtils.lerp(stageCamZ, dnaCamZ, toDnaFinaleT)
           );
-
-          const dnaLookY = dnaCamY + 2.45;
-          const stageLookY = THREE.MathUtils.lerp(6.55, 5.45, stagePush);
           camera.lookAt(
-            curLookX * 0.95,
-            THREE.MathUtils.lerp(dnaLookY, stageLookY, toMembraneT) + curLookY * 0.55,
-            THREE.MathUtils.lerp(-6.9, -10.2, toMembraneT)
+            curLookX * 0.85,
+            THREE.MathUtils.lerp(stageLookY, dnaLookY, toDnaFinaleT) + curLookY * 0.45,
+            THREE.MathUtils.lerp(-9.8, -6.85, toDnaFinaleT)
           );
           electronCloud.position.y = Math.sin(t * 0.18) * 0.25;
 
@@ -14213,16 +14564,26 @@
             if (projVec.z <= 1.0 && projVec.z >= -1.0) {
               let sx = (projVec.x * 0.5 + 0.5) * w;
               let sy = (-projVec.y * 0.5 + 0.5) * h;
-              // Soft edge fade margins instead of hard binary cutoffs so pins never strobe on boundary pixels
-              const fadeX = Math.min(THREE.MathUtils.smoothstep(sx, 92, 132), 1.0 - THREE.MathUtils.smoothstep(sx, w - 132, w - 92));
-              const fadeY = Math.min(THREE.MathUtils.smoothstep(sy, 56, 82), 1.0 - THREE.MathUtils.smoothstep(sy, h * 0.45, h * 0.52));
+              // Dynamically clamp pin ceiling & floor strictly above #storyStage and outside right-docked HUDs!
+              const nowPinMs = performance.now();
+              if (!window.__cachedStoryTop || (nowPinMs - (window.__cachedStoryTopTs || 0)) > 400) {
+                const sRect = storyStage ? storyStage.getBoundingClientRect() : null;
+                window.__cachedStoryTop = (sRect && sRect.top > 120) ? sRect.top : (h * 0.54);
+                window.__cachedStoryTopTs = nowPinMs;
+              }
+              const maxPinY = Math.max(135, window.__cachedStoryTop - 36);
+              const rightSafeX = (activePlaneIdx === 2 || activePlaneIdx === 4) ? Math.min(w - 132, w - 455) : (w - 132);
+              // Keep 3D spatial pins strictly clear of top-left Founding Quote box (x < 610, y < 186)
+              if (sx < 610 && sy < 186) sy = 190;
+              const fadeX = Math.min(THREE.MathUtils.smoothstep(sx, 155, 195), 1.0 - THREE.MathUtils.smoothstep(sx, rightSafeX - 40, rightSafeX));
+              const fadeY = Math.min(THREE.MathUtils.smoothstep(sy, 86, 114), 1.0 - THREE.MathUtils.smoothstep(sy, maxPinY - 34, maxPinY));
               const edgeWeight = fadeX * fadeY;
               if (edgeWeight > 0.02) {
                 for (let b = 0; b < placedBoxes.length; b++) {
                   const other = placedBoxes[b];
-                  if (Math.abs(sx - other.x) < 200 && Math.abs(sy - other.y) < 42) sy = other.y - 44;
+                  if (Math.abs(sx - other.x) < 200 && Math.abs(sy - other.y) < 42) sy = other.y + 44;
                 }
-                if (sy >= 56) {
+                if (sy >= 86 && sy <= maxPinY) {
                   placedBoxes.push({ x: sx, y: sy });
                   pin.__sx = (pin.__sx === undefined) ? sx : (pin.__sx + (sx - pin.__sx) * 0.32);
                   pin.__sy = (pin.__sy === undefined) ? sy : (pin.__sy + (sy - pin.__sy) * 0.32);
@@ -14234,7 +14595,11 @@
               }
             }
           }
-          pin.__op = (pin.__op || 0) + (targetOp - (pin.__op || 0)) * 0.22;
+          if (pin.planeIdx !== activePlaneIdx || isTransitioning) {
+            pin.__op = 0;
+          } else {
+            pin.__op = (pin.__op || 0) + (targetOp - (pin.__op || 0)) * 0.28;
+          }
           if (pin.__op < 0.015) {
             if (!pin.el.classList.contains('pin-hidden')) {
               pin.el.classList.add('pin-hidden');
@@ -14285,9 +14650,9 @@
               const pctShell = Math.round(corticalShellFadeU.value * 20) * 5;
               nextScaleTxt = `CORTEX SHELL OPACITY: ${pctShell}% · INNER CONNECTOME FOCUS`;
             } else if (activePlaneIdx === 5) {
-              if (progress < 0.40) nextScaleTxt = 'ACT I // 2.0 nm NANOSCALE ASCENT UP B-DNA DOUBLE HELIX';
-              else if (progress < 0.68) nextScaleTxt = 'ACT II // PBR STEREOISOMERS: C21H30O2 PYRAN BOND PRECISION';
-              else nextScaleTxt = 'ACT III // CRYO-EM GPCR POCKET LOCK & SIGNAL CASCADE';
+              if (progress < 0.33) nextScaleTxt = 'ACT I // PBR STEREOISOMERS: C21H30O2 PYRAN BOND PRECISION';
+              else if (progress < 0.66) nextScaleTxt = 'ACT II // CRYO-EM GPCR POCKET LOCK & INTRACELLULAR CASCADE';
+              else nextScaleTxt = 'FINALE // 2.0 nm NANOSCALE ASCENT UP B-DNA DOUBLE HELIX';
             }
             setTextIfChanged(scaleHud, nextScaleTxt);
           }
@@ -17279,6 +17644,7 @@ copyEmailBtn.addEventListener('click', () => {
           c.classList.toggle('stage-focused', idx === subIdx);
           c.classList.toggle('stage-dimmed', idx !== subIdx);
         });
+        if (typeof window.refreshAutoScrollPorts === 'function') window.refreshAutoScrollPorts(false);
       }
 
       // Passive Educational AI / Agentic / LLM / Systems Lexicon + Matrix Rain & Shooting-Star Engine
@@ -18818,6 +19184,206 @@ Seal: ${computeVouchSeal(role + '|' + name + '|' + body)}`);
           koanHeaderBtn.classList.add('witnessed');
         }
       } catch (_) {}
+
+
+      // =========================================================================
+      // V19.0 SMART AUTO-SCROLLING OVERFLOW TEXT ENGINE (Vertical Teleprompter & Horizontal Marquee)
+      // - Zero layout thrashing: measures only on text mutation / resize / plane switch,
+      //   animates purely via GPU-composited translate3d() with human-paced dwell windows!
+      // =========================================================================
+      const autoScrollStates = new Map();
+      let autoScrollLastTs = performance.now();
+
+      function measureAutoScrollPort(port, resetPhase) {
+        const axis = port.getAttribute('data-autoscroll') === 'horizontal' ? 'h' : 'v';
+        const track = port.querySelector(axis === 'h' ? '.autoscroll-h-track' : '.autoscroll-v-track');
+        if (!track) return;
+
+        let st = autoScrollStates.get(port);
+        if (!st) {
+          st = {
+            port,
+            track,
+            axis,
+            overflow: 0,
+            pos: 0,
+            phase: 'START_DWELL', // START_DWELL -> GLIDE -> END_DWELL -> RETURN
+            timer: 0,
+            returnFrom: 0,
+            hovered: false,
+            manualHoldUntil: 0,
+            lastText: ''
+          };
+          port.addEventListener('pointerenter', () => { st.hovered = true; }, { passive: true });
+          port.addEventListener('pointerleave', () => {
+            st.hovered = false;
+            st.manualHoldUntil = performance.now() + 750;
+          }, { passive: true });
+          port.addEventListener('touchstart', () => { st.hovered = true; }, { passive: true });
+          port.addEventListener('touchend', () => {
+            st.hovered = false;
+            st.manualHoldUntil = performance.now() + 1100;
+          }, { passive: true });
+          autoScrollStates.set(port, st);
+        }
+
+        const curText = track.textContent || '';
+        const textChanged = curText !== st.lastText;
+        st.lastText = curText;
+
+        const portSize = axis === 'h' ? port.clientWidth : port.clientHeight;
+        const trackSize = axis === 'h' ? track.scrollWidth : track.scrollHeight;
+        // Ignore hidden containers (e.g. dimmed cards or closed HUDs) until visible
+        if (portSize <= 2) {
+          st.overflow = 0;
+          return;
+        }
+
+        const rawOverflow = Math.max(0, trackSize - portSize);
+        const minThresh = axis === 'h' ? 1.5 : 3.0;
+        st.overflow = rawOverflow > minThresh ? rawOverflow : 0;
+
+        if (resetPhase || textChanged || st.overflow === 0) {
+          st.pos = 0;
+          st.phase = 'START_DWELL';
+          st.timer = 0;
+          track.style.transform = 'translate3d(0, 0, 0)';
+        } else if (st.pos > st.overflow) {
+          st.pos = st.overflow;
+        }
+
+        if (st.overflow > 0) {
+          port.classList.add('is-overflowing');
+          updateAutoScrollMask(st);
+        } else {
+          port.classList.remove('is-overflowing', 'mask-bottom', 'mask-top', 'mask-right', 'mask-left', 'mask-both');
+        }
+      }
+
+      function updateAutoScrollMask(st) {
+        const p = st.port;
+        if (st.overflow <= 0) return;
+        const atStart = st.pos <= 1.5;
+        const atEnd = st.pos >= st.overflow - 1.5;
+        if (st.axis === 'v') {
+          p.classList.toggle('mask-bottom', atStart && !atEnd);
+          p.classList.toggle('mask-both', !atStart && !atEnd);
+          p.classList.toggle('mask-top', atEnd && !atStart);
+        } else {
+          p.classList.toggle('mask-right', atStart && !atEnd);
+          p.classList.toggle('mask-both', !atStart && !atEnd);
+          p.classList.toggle('mask-left', atEnd && !atStart);
+        }
+      }
+
+      window.__manualScrubAutoScroll = function(port, deltaY) {
+        const st = autoScrollStates.get(port);
+        if (!st || st.overflow <= 0) return;
+        st.pos = Math.max(0, Math.min(st.overflow, st.pos + deltaY * 0.45));
+        st.manualHoldUntil = performance.now() + 1800;
+        st.phase = st.pos >= st.overflow - 1 ? 'END_DWELL' : (st.pos <= 1 ? 'START_DWELL' : 'GLIDE');
+        st.timer = 0;
+        st.track.style.transform = st.axis === 'h'
+          ? `translate3d(${-st.pos.toFixed(2)}px, 0, 0)`
+          : `translate3d(0, ${-st.pos.toFixed(2)}px, 0)`;
+        updateAutoScrollMask(st);
+      };
+
+      window.refreshAutoScrollPorts = function(resetPhase) {
+        document.querySelectorAll('[data-autoscroll]').forEach(port => {
+          measureAutoScrollPort(port, !!resetPhase);
+        });
+        // Prune detached DOM nodes (e.g. after renderCards rebuilds stepper/cards)
+        for (const [port] of autoScrollStates) {
+          if (!port.isConnected) autoScrollStates.delete(port);
+        }
+      };
+
+      // Expose deterministic test fast-forward hook for headless visual verification
+      window.__stepAutoScrollEngine = function(dtSeconds) {
+        const now = performance.now();
+        for (const [, st] of autoScrollStates) {
+          if (!st.port.isConnected) continue;
+          if (st.overflow <= 0) {
+            // Lazy re-check if container just became visible (e.g. Plane 03/05 HUD)
+            if ((st.axis === 'v' ? st.port.clientHeight : st.port.clientWidth) > 2) {
+              measureAutoScrollPort(st.port, false);
+            }
+            if (st.overflow <= 0) continue;
+          }
+          if (st.hovered || now < st.manualHoldUntil) continue;
+
+          const startDwell = st.axis === 'v' ? 2.15 : 1.75;
+          const endDwell = st.axis === 'v' ? 2.35 : 1.85;
+          const speedPxPerSec = st.axis === 'v' ? 14.5 : 21.0;
+          const returnDur = 0.62;
+
+          if (st.phase === 'START_DWELL') {
+            st.timer += dtSeconds;
+            if (st.timer >= startDwell) {
+              st.phase = 'GLIDE';
+              st.timer = 0;
+            }
+          } else if (st.phase === 'GLIDE') {
+            st.pos += speedPxPerSec * dtSeconds;
+            if (st.pos >= st.overflow) {
+              st.pos = st.overflow;
+              st.phase = 'END_DWELL';
+              st.timer = 0;
+            }
+          } else if (st.phase === 'END_DWELL') {
+            st.timer += dtSeconds;
+            if (st.timer >= endDwell) {
+              st.phase = 'RETURN';
+              st.returnFrom = st.pos;
+              st.timer = 0;
+            }
+          } else if (st.phase === 'RETURN') {
+            st.timer += dtSeconds;
+            const u = Math.min(1, st.timer / returnDur);
+            const ease = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+            st.pos = st.returnFrom * (1 - ease);
+            if (u >= 1) {
+              st.pos = 0;
+              st.phase = 'START_DWELL';
+              st.timer = 0;
+            }
+          }
+
+          st.track.style.transform = st.axis === 'h'
+            ? `translate3d(${-st.pos.toFixed(2)}px, 0, 0)`
+            : `translate3d(0, ${-st.pos.toFixed(2)}px, 0)`;
+          updateAutoScrollMask(st);
+        }
+      };
+
+      const reducedMotionAutoScroll = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function tickAutoScrollLoop(now) {
+        const dt = Math.min(0.08, Math.max(0.0, (now - autoScrollLastTs) / 1000));
+        autoScrollLastTs = now;
+        if (!reducedMotionAutoScroll) {
+          window.__stepAutoScrollEngine(dt);
+        }
+        requestAnimationFrame(tickAutoScrollLoop);
+      }
+
+      // Observe persistent auto-scroll tracks (#planeLead, #cfDiscovery, #behRegionDesc, #brandSub, #scrollCueText)
+      ['planeLead', 'cfDiscovery', 'behRegionDesc', 'brandSub', 'scrollCueText'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.parentElement && el.parentElement.hasAttribute('data-autoscroll')) {
+          const obs = new MutationObserver(() => measureAutoScrollPort(el.parentElement, true));
+          obs.observe(el, { childList: true, characterData: true, subtree: true });
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        window.refreshAutoScrollPorts(false);
+      }, { passive: true });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => window.refreshAutoScrollPorts(false));
+      }
+      setTimeout(() => window.refreshAutoScrollPorts(true), 120);
+      requestAnimationFrame(tickAutoScrollLoop);
 
       applyLanguageChrome();
       syncVoyageUnlockHUD();
