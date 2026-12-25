@@ -404,7 +404,7 @@
     <!-- Unified Multi-Mode World Source Switcher -->
     <div class="glass seg-group interactive" role="tablist" aria-label="World Source">
       <button type="button" class="seg-btn active" data-world-mode="procedural" id="modeProceduralBtn">Procedural 3D</button>
-      <button type="button" class="seg-btn" data-world-mode="cesium" id="modeCesiumBtn">3D Tiles (Cesium)</button>
+      <button type="button" class="seg-btn" data-world-mode="cesium" id="modeCesiumBtn">3D City Tiles</button>
       <button type="button" class="seg-btn" data-world-mode="import" id="modeImportBtn">GLB / Splat Import</button>
     </div>
 
@@ -559,7 +559,7 @@
   <!-- DRAWER 2: CESIUMJS + GOOGLE MAPS 3D TILES -->
   <aside class="glass side-drawer interactive" id="cesiumDrawer" aria-label="CesiumJS Google Maps 3D Tiles">
     <div class="drawer-head">
-      <span class="drawer-title mono">GOOGLE MAPS 3D TILES // CESIUMJS</span>
+      <span class="drawer-title mono">REAL-WORLD 3D TILES // OSM 3D + GOOGLE TILES</span>
       <button type="button" class="close-x" data-close-drawer="cesiumDrawer">&times;</button>
     </div>
     <div class="section-box">
@@ -584,7 +584,7 @@
       </div>
     </div>
     <div class="info-note" id="cesiumGuideBox">
-      <strong>Setup Guide:</strong> Enable <em>Map Tiles API</em> in Google Cloud Console, create a browser-restricted API key, paste it above, and click <strong>Load 3D Tileset</strong>. CesiumJS lazy-loads only when activated and binds to the same WASD / FPV / Gimbal drone rig. Your key stays strictly in page memory.
+      <strong>Keyless Full-3D Digital Twin Ready:</strong> Click any preset (or enter any Lat/Lng and click <strong>Load 3D Tileset</strong>) for real 3D DEM terrain, live extruded 3D OpenStreetMap buildings, 3D landmarks, animated building interiors, walking people, driving cars, and flying 3D aircraft—zero API key needed. Paste an optional Google Map Tiles API key anytime to switch to Cesium Photorealistic 3D Mesh Tiles.
     </div>
   </aside>
 
@@ -866,7 +866,7 @@ container.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 scene.fog = new THREE.FogExp2(state.cur.fogColor, state.cur.fogDensity);
 
-const camera = new THREE.PerspectiveCamera(73.7, window.innerWidth / window.innerHeight, 0.25, 2400);
+const camera = new THREE.PerspectiveCamera(73.7, window.innerWidth / window.innerHeight, 0.25, 4200);
 // 24mm full-frame horizontal equivalent ~73.7 deg vertical/diagonal feel
 
 // Post-processing pipeline
@@ -1022,6 +1022,13 @@ scene.add(proceduralGroup);
 const importGroup = new THREE.Group();
 importGroup.visible = false;
 scene.add(importGroup);
+
+const realTile3DGroup = new THREE.Group();
+realTile3DGroup.visible = false;
+scene.add(realTile3DGroup);
+
+const liveEcosystemGroup = new THREE.Group();
+scene.add(liveEcosystemGroup);
 
 // Triplanar Slope-and-Altitude PBR Shader Material
 const terrainUniforms = {
@@ -1375,7 +1382,7 @@ const waterPlane = new THREE.Mesh(
 );
 waterPlane.rotation.x = -Math.PI / 2;
 waterPlane.position.y = 0.0;
-proceduralGroup.add(waterPlane);
+scene.add(waterPlane);
 
 /* =========================================================================
    5. 6DOF DRONE FLIGHT PHYSICS, GAMEPAD, AUTOPILOT SPLINE & CONTROLS
@@ -1396,12 +1403,16 @@ const drone = {
 
 function rebuildAutopilotCurve() {
   const pts = [];
+  const isCity3D = (state.worldMode === 'cesium' && !state.usingGoogleCesium);
+  const rx = isCity3D ? 275 : 145;
+  const rz = isCity3D ? 310 : 185;
   for (let i = 0; i < 12; i++) {
     const a = (i / 12) * Math.PI * 2;
-    const x = Math.sin(a) * 145 + Math.cos(a * 2) * 35;
-    const z = Math.cos(a) * 185;
-    const ground = state.worldMode === 'procedural' ? Math.max(0, getTerrainHeight(x, z)) : 0;
-    pts.push(new THREE.Vector3(x, ground + 26 + Math.sin(a * 3) * 14, z));
+    const x = Math.sin(a) * rx + Math.cos(a * 2) * 38;
+    const z = Math.cos(a) * rz;
+    const ground = getActiveWorldGroundHeight(x, z);
+    const waveH = isCity3D ? (42 + Math.sin(a * 2) * 28) : (26 + Math.sin(a * 3) * 14);
+    pts.push(new THREE.Vector3(x, ground + waveH, z));
   }
   drone.autoCurve = new THREE.CatmullRomCurve3(pts, true, 'catmullrom', 0.5);
 }
@@ -1432,8 +1443,9 @@ window.addEventListener('keydown', (e) => {
 });
 window.addEventListener('keyup', (e) => keys.delete(e.code));
 
-renderer.domElement.addEventListener('pointerdown', (e) => {
+window.addEventListener('pointerdown', (e) => {
   if (e.button !== 0) return;
+  if (e.target && e.target.closest && e.target.closest('.interactive, button, input, textarea, a, .side-drawer, .prompt-dock')) return;
   isDragging = true;
   lastMouseX = e.clientX; lastMouseY = e.clientY;
 });
@@ -1494,9 +1506,10 @@ function updateDronePhysics(dt, elapsed) {
     drone.autoT = (drone.autoT + dt * 0.018 * drone.speedMult) % 1.0;
     const p = drone.autoCurve.getPointAt(drone.autoT);
     const look = drone.autoCurve.getPointAt((drone.autoT + 0.025) % 1.0);
-    // Ground clearance clamp
-    const gnd = state.worldMode === 'procedural' ? Math.max(0, getTerrainHeight(p.x, p.z)) : -40;
-    p.y = Math.max(p.y, gnd + 12.0);
+    // Ground clearance clamp across both Procedural 3D & Keyless Real-World 3D City Tiles
+    const gnd = getActiveWorldGroundHeight(p.x, p.z);
+    const minAutoClear = (state.worldMode === 'cesium' && !state.usingGoogleCesium) ? 7.5 : 12.0;
+    p.y = Math.max(p.y, gnd + minAutoClear);
     drone.vel.copy(p).sub(drone.pos).divideScalar(Math.max(dt, 0.001));
     drone.pos.copy(p);
     camera.position.copy(p);
@@ -1533,11 +1546,12 @@ function updateDronePhysics(dt, elapsed) {
     drone.vel.lerp(desiredVel, Math.min(1, dt * damp));
     drone.pos.addScaledVector(drone.vel, dt);
 
-    // Hard Ground-Collision Clamping
-    if (state.worldMode === 'procedural') {
-      const groundH = Math.max(0.0, getTerrainHeight(drone.pos.x, drone.pos.z));
-      if (drone.pos.y < groundH + 4.2) {
-        drone.pos.y = groundH + 4.2;
+    // Hard Ground-Collision Clamping (allows descending right down to 2.2m human sidewalk eye-level in 3D City Tiles!)
+    if (state.worldMode === 'procedural' || (state.worldMode === 'cesium' && !state.usingGoogleCesium)) {
+      const groundH = Math.max(0.0, getActiveWorldGroundHeight(drone.pos.x, drone.pos.z));
+      const minClear = state.worldMode === 'cesium' ? 2.2 : 4.2;
+      if (drone.pos.y < groundH + minClear) {
+        drone.pos.y = groundH + minClear;
         if (drone.vel.y < 0) drone.vel.y = 0;
       }
     }
@@ -1580,27 +1594,1270 @@ function updateDronePhysics(dt, elapsed) {
   waterPlane.position.z = camera.position.z;
   sunLight.target.position.set(camera.position.x, 0, camera.position.z);
 
-  // Sync CesiumJS camera if active
-  if (state.worldMode === 'cesium' && state.cesiumViewer && window.Cesium) {
+  // Sync CesiumJS camera only when Google 3D Tiles Cesium viewer is active
+  if (state.worldMode === 'cesium' && state.usingGoogleCesium && state.cesiumViewer && window.Cesium) {
     syncCesiumDrone(dt);
   }
 }
 
 /* =========================================================================
-   6. CESIUMJS + GOOGLE MAPS PHOTOREALISTIC 3D TILES (LAZY-LOADED)
+   6. REAL-WORLD 3D DIGITAL TWIN ENGINE (2D -> FULL 3D TERRAIN, OSM 3D BUILDINGS,
+      ICONIC 3D LANDMARKS, ANIMATED BUILDING INTERIORS, WALKING PEOPLE,
+      DRIVING CARS & FLYING 3D AIRPLANES) + OPTIONAL GOOGLE 3D TILES CESIUM
    ========================================================================= */
-const cesiumDrone = { lat: 33.6638, lng: -117.9047, alt: 420 };
+state.usingGoogleCesium = false;
+const cesiumDrone = { lat: 33.6885, lng: -117.8865, alt: 140 };
+
+const REAL3D_SPAN = 2400; // 2.4 km x 2.4 km meter-scale 3D city tile
+const REAL3D_SEG  = 192;  // ~12.5m vertex resolution
+const realCityState = {
+  active: false,
+  lat: 33.6885,
+  lng: -117.8865,
+  presetId: 'oc',
+  elevGrid: new Float32Array((REAL3D_SEG + 1) * (REAL3D_SEG + 1)),
+  baseProcGrid: new Float32Array((REAL3D_SEG + 1) * (REAL3D_SEG + 1)),
+  waterMask: new Uint8Array((REAL3D_SEG + 1) * (REAL3D_SEG + 1)),
+  roadCurves: [],
+  walkPaths: [],
+  buildingHolders: [],
+  osmAbort: null
+};
+
+function getRealCityTerrainHeight(x, z) {
+  const u = THREE.MathUtils.clamp((x / REAL3D_SPAN) + 0.5, 0, 1) * REAL3D_SEG;
+  const v = THREE.MathUtils.clamp((z / REAL3D_SPAN) + 0.5, 0, 1) * REAL3D_SEG;
+  const x0 = Math.floor(u), y0 = Math.floor(v);
+  const x1 = Math.min(REAL3D_SEG, x0 + 1), y1 = Math.min(REAL3D_SEG, y0 + 1);
+  const tx = u - x0, ty = v - y0;
+  const stride = REAL3D_SEG + 1;
+  const h00 = realCityState.elevGrid[y0 * stride + x0] || 0;
+  const h10 = realCityState.elevGrid[y0 * stride + x1] || 0;
+  const h01 = realCityState.elevGrid[y1 * stride + x0] || 0;
+  const h11 = realCityState.elevGrid[y1 * stride + x1] || 0;
+  return THREE.MathUtils.lerp(
+    THREE.MathUtils.lerp(h00, h10, tx),
+    THREE.MathUtils.lerp(h01, h11, tx),
+    ty
+  );
+}
+
+function getActiveWorldGroundHeight(x, z) {
+  if (state.worldMode === 'procedural') return Math.max(0, getTerrainHeight(x, z));
+  if (state.worldMode === 'cesium' && !state.usingGoogleCesium) return Math.max(0, getRealCityTerrainHeight(x, z));
+  return 0;
+}
+
+// Fast Self-Contained BufferGeometry Merger (merges hundreds of extruded 3D OSM buildings into 1 draw call!)
+function mergeExtrudedGeometries(geos) {
+  if (!geos || !geos.length) return null;
+  let totalVerts = 0;
+  const nonIdx = geos.map(g => {
+    const ng = g.index ? g.toNonIndexed() : g;
+    totalVerts += ng.attributes.position.count;
+    return ng;
+  });
+  const posOut = new Float32Array(totalVerts * 3);
+  const normOut = new Float32Array(totalVerts * 3);
+  const uvOut = new Float32Array(totalVerts * 2);
+  let vOff = 0;
+  for (const ng of nonIdx) {
+    const p = ng.attributes.position;
+    const n = ng.attributes.normal;
+    const uv = ng.attributes.uv;
+    posOut.set(p.array, vOff * 3);
+    if (n) normOut.set(n.array, vOff * 3);
+    if (uv) uvOut.set(uv.array, vOff * 2);
+    vOff += p.count;
+    ng.dispose();
+  }
+  const merged = new THREE.BufferGeometry();
+  merged.setAttribute('position', new THREE.BufferAttribute(posOut, 3));
+  merged.setAttribute('normal', new THREE.BufferAttribute(normOut, 3));
+  merged.setAttribute('uv', new THREE.BufferAttribute(uvOut, 2));
+  return merged;
+}
+
+// Live Animated Building Interior Facade Textures (Rooms turning lights on/off + moving human silhouettes behind windows!)
+function createLiveBuildingFacade(bgHex, warmA, warmB, coolCss, rows, cols) {
+  const cv = document.createElement('canvas');
+  cv.width = 256; cv.height = 512;
+  const ctx = cv.getContext('2d');
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.anisotropy = 8;
+
+  const rooms = [];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const s = Math.sin(r * 43.7 + c * 91.3 + rows * 2.7) * 43758.5453;
+      const rnd = s - Math.floor(s);
+      rooms.push({
+        r, c,
+        lit: rnd > 0.24,
+        tone: rnd > 0.72 ? 2 : (rnd > 0.45 ? 1 : 0),
+        hasLife: rnd > 0.50,
+        phase: rnd * Math.PI * 2,
+        nextToggle: 0.5 + rnd * 4.0
+      });
+    }
+  }
+
+  const paint = (tNow) => {
+    ctx.fillStyle = bgHex;
+    ctx.fillRect(0, 0, cv.width, cv.height);
+    const cw = cv.width / cols, rh = cv.height / rows;
+    for (let r = 0; r < rows; r++) {
+      ctx.fillStyle = 'rgba(6, 10, 18, 0.78)';
+      ctx.fillRect(0, r * rh, cv.width, 3);
+    }
+    for (let i = 0; i < rooms.length; i++) {
+      const rm = rooms[i];
+      if (tNow >= rm.nextToggle) {
+        if (((i + Math.floor(tNow * 2.7)) % 8) === 0) rm.lit = !rm.lit;
+        rm.nextToggle = tNow + 1.0 + ((i * 17) % 10) * 0.35;
+      }
+      const x = rm.c * cw + 3;
+      const y = rm.r * rh + 4;
+      const w = Math.max(4, cw - 6);
+      const h = Math.max(4, rh - 7);
+      if (!rm.lit) {
+        ctx.fillStyle = 'rgba(11, 18, 31, 0.88)';
+        ctx.fillRect(x, y, w, h);
+        continue;
+      }
+      ctx.fillStyle = rm.tone === 2 ? coolCss : (rm.tone === 1 ? warmB : warmA);
+      ctx.fillRect(x, y, w, h);
+      ctx.fillStyle = 'rgba(255, 252, 240, 0.32)';
+      ctx.fillRect(x, y, w, Math.max(1.5, h * 0.2));
+      if (rm.hasLife) {
+        const px = x + w * (0.24 + 0.52 * (0.5 + 0.5 * Math.sin(tNow * 1.45 + rm.phase)));
+        ctx.fillStyle = 'rgba(12, 16, 26, 0.76)';
+        ctx.fillRect(px - 1.6, y + h * 0.36, 3.2, h * 0.64);
+        ctx.beginPath();
+        ctx.arc(px, y + h * 0.26, 1.7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    tex.needsUpdate = true;
+  };
+  paint(0);
+  return { tex, paint };
+}
+
+const liveGlassFacade = createLiveBuildingFacade(
+  '#111f36', 'rgba(255,214,140,0.94)', 'rgba(255,238,195,0.90)', 'rgba(125,211,252,0.92)', 20, 10
+);
+const liveStoneFacade = createLiveBuildingFacade(
+  '#2f2a26', 'rgba(255,204,122,0.92)', 'rgba(254,240,198,0.86)', 'rgba(186,230,253,0.80)', 12, 8
+);
+let lastFacadePaintTime = -1;
+
+const sharedGlassBldgMat = new THREE.MeshStandardMaterial({
+  color: 0xdbeafe, map: liveGlassFacade.tex,
+  emissive: 0x334b6e, emissiveMap: liveGlassFacade.tex, emissiveIntensity: 0.92,
+  roughness: 0.24, metalness: 0.76
+});
+const sharedStoneBldgMat = new THREE.MeshStandardMaterial({
+  color: 0xe7dac7, map: liveStoneFacade.tex,
+  emissive: 0x3a322c, emissiveMap: liveStoneFacade.tex, emissiveIntensity: 0.80,
+  roughness: 0.58, metalness: 0.16
+});
+
+// =========================================================================
+// LIVING ECOSYSTEM ACTORS (Meter-Scale: 1.78m Walking People, 4.6m-9m Cars/Buses, 34m Swept-Wing Passenger Airliners!)
+// =========================================================================
+const LIVE_PED_N = 260;
+const LIVE_CAR_N = 110;
+const LIVE_JET_N = 12;
+
+const pedHeadGeo  = new THREE.SphereGeometry(0.16, 10, 8);
+const pedTorsoGeo = new THREE.CylinderGeometry(0.23, 0.18, 0.68, 8);
+pedTorsoGeo.scale(1.15, 1.0, 0.68);
+const pedLimbGeo  = new THREE.CylinderGeometry(0.075, 0.06, 0.78, 6);
+pedLimbGeo.translate(0, -0.38, 0);
+const pedMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.52 });
+
+const pedHeadIM  = new THREE.InstancedMesh(pedHeadGeo, pedMat, LIVE_PED_N);
+const pedTorsoIM = new THREE.InstancedMesh(pedTorsoGeo, pedMat, LIVE_PED_N);
+const pedArmLIM  = new THREE.InstancedMesh(pedLimbGeo, pedMat, LIVE_PED_N);
+const pedArmRIM  = new THREE.InstancedMesh(pedLimbGeo, pedMat, LIVE_PED_N);
+const pedLegLIM  = new THREE.InstancedMesh(pedLimbGeo, pedMat, LIVE_PED_N);
+const pedLegRIM  = new THREE.InstancedMesh(pedLimbGeo, pedMat, LIVE_PED_N);
+[pedHeadIM, pedTorsoIM, pedArmLIM, pedArmRIM, pedLegLIM, pedLegRIM].forEach(im => {
+  im.frustumCulled = false;
+  im.castShadow = true;
+  liveEcosystemGroup.add(im);
+});
+
+const skinPalette = [0xf5d7be, 0xe5b892, 0xc9936b, 0x9d6844, 0x6b4228];
+const coatPalette = [0x38bdf8, 0xf59e0b, 0xf8fafc, 0xf43f5e, 0x10b981, 0xa78bfa, 0x334155, 0xeab308];
+const pantPalette = [0x1e293b, 0x0f172a, 0x334155, 0x44403c];
+const _tmpCol = new THREE.Color();
+const livePeds = [];
+for (let i = 0; i < LIVE_PED_N; i++) {
+  pedHeadIM.setColorAt(i, _tmpCol.setHex(skinPalette[i % skinPalette.length]));
+  const cc = _tmpCol.setHex(coatPalette[(i * 3) % coatPalette.length]);
+  pedTorsoIM.setColorAt(i, cc); pedArmLIM.setColorAt(i, cc); pedArmRIM.setColorAt(i, cc);
+  const pc = _tmpCol.setHex(pantPalette[(i * 5) % pantPalette.length]);
+  pedLegLIM.setColorAt(i, pc); pedLegRIM.setColorAt(i, pc);
+  livePeds.push({
+    pathIdx: i,
+    u: ((i * 61) % 100) / 100,
+    dir: (i % 2 === 0) ? 1 : -1,
+    latOff: (((i * 29) % 100) / 100 - 0.5) * 2.6,
+    speed: 1.25 + ((i * 17) % 8) * 0.14, // ~1.3-2.2 m/s real human walking speed!
+    phase: i * 0.83,
+    scale: 0.92 + ((i * 13) % 16) * 0.012
+  });
+}
+[pedHeadIM, pedTorsoIM, pedArmLIM, pedArmRIM, pedLegLIM, pedLegRIM].forEach(im => {
+  if (im.instanceColor) im.instanceColor.needsUpdate = true;
+});
+
+// 110 Meter-Scale 3D Cars, Taxis & City Buses
+const liveCars = [];
+(function initLiveCars() {
+  const carBodyG = new THREE.BoxGeometry(2.0, 0.88, 4.5);
+  const carCabG  = new THREE.BoxGeometry(1.74, 0.68, 2.2);
+  const busBodyG = new THREE.BoxGeometry(2.55, 2.45, 9.8);
+  const glassM   = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.14, metalness: 0.88 });
+  const headM    = new THREE.MeshBasicMaterial({ color: 0xfffbeb });
+  const tailM    = new THREE.MeshBasicMaterial({ color: 0xff2a4b });
+  const carColors = [0xfacc15, 0xf8fafc, 0x38bdf8, 0x94a3b8, 0xf43f5e, 0x10b981, 0xe2e8f0];
+
+  for (let i = 0; i < LIVE_CAR_N; i++) {
+    const isBus = (i % 11 === 0);
+    const cg = new THREE.Group();
+    const paintM = new THREE.MeshStandardMaterial({
+      color: isBus ? 0x38bdf8 : carColors[i % carColors.length],
+      metalness: 0.72, roughness: 0.24
+    });
+    if (isBus) {
+      const b = new THREE.Mesh(busBodyG, paintM);
+      b.position.y = 1.42; b.castShadow = true; cg.add(b);
+      const win = new THREE.Mesh(new THREE.BoxGeometry(2.60, 0.85, 8.6), new THREE.MeshBasicMaterial({ color: 0xffe59e }));
+      win.position.y = 1.82; cg.add(win);
+      const hl = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.28, 0.15), headM);
+      hl.position.set(0, 0.85, 4.92); cg.add(hl);
+      const tl = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.28, 0.15), tailM);
+      tl.position.set(0, 0.95, -4.92); cg.add(tl);
+    } else {
+      const b = new THREE.Mesh(carBodyG, paintM);
+      b.position.y = 0.62; b.castShadow = true; cg.add(b);
+      const c = new THREE.Mesh(carCabG, glassM);
+      c.position.set(0, 1.24, -0.2); cg.add(c);
+      const hl = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.22, 0.14), headM);
+      hl.position.set(0, 0.66, 2.26); cg.add(hl);
+      const tl = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.22, 0.14), tailM);
+      tl.position.set(0, 0.70, -2.26); cg.add(tl);
+    }
+    liveEcosystemGroup.add(cg);
+    liveCars.push({
+      grp: cg,
+      routeIdx: i,
+      dir: (i % 2 === 0) ? 1 : -1,
+      laneOff: (i % 2 === 0) ? 2.4 : -2.4,
+      u: ((i * 37) % 100) / 100,
+      speedMps: isBus ? 11.5 : (14.5 + (i % 6) * 2.4)
+    });
+  }
+})();
+
+// 12 Meter-Scale Sculpted 3D Airliners / Passenger Jets Flying Overhead (~34m Wingspan!)
+const liveAirplanes = [];
+(function initLiveSkyAirliners() {
+  const bodyM = new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.52, roughness: 0.24 });
+  const wingM = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.65, roughness: 0.28 });
+  const cabinM = new THREE.MeshBasicMaterial({ color: 0xffe8a3 });
+  const redM   = new THREE.MeshBasicMaterial({ color: 0xff2a4b });
+  const grnM   = new THREE.MeshBasicMaterial({ color: 0x22c55e });
+  const strbM  = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  const trailM = new THREE.MeshBasicMaterial({
+    color: 0xe2e8f0, transparent: true, opacity: 0.24, side: THREE.DoubleSide, depthWrite: false
+  });
+  const liveries = [0x38bdf8, 0xf59e0b, 0xf43f5e, 0x5efce8, 0xa78bfa, 0x10b981];
+
+  for (let ai = 0; ai < LIVE_JET_N; ai++) {
+    const jet = new THREE.Group();
+    const sc = 0.85 + (ai % 3) * 0.22; // ~30m-38m real commercial jet scale!
+
+    const fuse = new THREE.Mesh(new THREE.CylinderGeometry(1.95, 1.65, 31.0, 14), bodyM);
+    fuse.rotation.x = Math.PI / 2;
+    fuse.castShadow = true;
+    jet.add(fuse);
+
+    const nose = new THREE.Mesh(new THREE.ConeGeometry(1.95, 5.4, 14), bodyM);
+    nose.rotation.x = Math.PI / 2;
+    nose.position.z = 18.2;
+    jet.add(nose);
+
+    const cockpit = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.7, 1.8), new THREE.MeshBasicMaterial({ color: 0x0f172a }));
+    cockpit.position.set(0, 0.85, 16.4);
+    jet.add(cockpit);
+
+    [-1.92, 1.92].forEach(wx => {
+      const cw = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.45, 21.0), cabinM);
+      cw.position.set(wx, 0.35, 1.2);
+      jet.add(cw);
+    });
+
+    [-1, 1].forEach(side => {
+      const wing = new THREE.Mesh(new THREE.BoxGeometry(17.5, 0.38, 4.8), wingM);
+      wing.position.set(side * 9.2, -0.25, 0.8);
+      wing.rotation.y = side * -0.27;
+      wing.rotation.z = side * 0.05;
+      jet.add(wing);
+
+      const winglet = new THREE.Mesh(new THREE.BoxGeometry(0.25, 1.9, 1.5), bodyM);
+      winglet.position.set(side * 17.5, 0.65, -1.5);
+      jet.add(winglet);
+
+      const eng = new THREE.Mesh(new THREE.CylinderGeometry(0.92, 0.78, 4.8, 12), wingM);
+      eng.rotation.x = Math.PI / 2;
+      eng.position.set(side * 6.2, -1.25, 1.8);
+      jet.add(eng);
+
+      const nav = new THREE.Mesh(new THREE.SphereGeometry(0.55, 6, 6), side < 0 ? redM : grnM);
+      nav.position.set(side * 17.6, 0.25, -1.6);
+      jet.add(nav);
+
+      const contrail = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 92.0), trailM);
+      contrail.rotation.x = -Math.PI / 2;
+      contrail.position.set(side * 6.2, -1.2, -48.0);
+      jet.add(contrail);
+    });
+
+    const tailFinM = new THREE.MeshStandardMaterial({
+      color: liveries[ai % liveries.length],
+      emissive: liveries[ai % liveries.length],
+      emissiveIntensity: 0.45, roughness: 0.3
+    });
+    const vFin = new THREE.Mesh(new THREE.BoxGeometry(0.42, 6.8, 5.8), tailFinM);
+    vFin.position.set(0, 3.6, -12.8);
+    vFin.rotation.x = -0.28;
+    jet.add(vFin);
+
+    const hStab = new THREE.Mesh(new THREE.BoxGeometry(11.2, 0.32, 3.2), wingM);
+    hStab.position.set(0, 0.65, -13.5);
+    jet.add(hStab);
+
+    const strobe = new THREE.Mesh(new THREE.SphereGeometry(0.75, 6, 6), strbM);
+    strobe.position.set(0, 7.1, -14.2);
+    jet.add(strobe);
+
+    const landingLamp = new THREE.Mesh(new THREE.SphereGeometry(0.65, 6, 6), cabinM);
+    landingLamp.position.set(0, -0.5, 20.6);
+    jet.add(landingLamp);
+
+    jet.scale.setScalar(sc);
+    liveEcosystemGroup.add(jet);
+    liveAirplanes.push({
+      grp: jet,
+      strobe,
+      cx: ((ai % 3) - 1) * 240,
+      cz: ((ai % 2 === 0) ? -1 : 1) * 180,
+      rx: 380 + (ai % 4) * 155,
+      rz: 320 + ((ai * 3) % 4) * 145,
+      altBase: 145 + (ai % 5) * 48,
+      altAmp: 18 + (ai % 3) * 11,
+      ang: (ai / LIVE_JET_N) * Math.PI * 2,
+      omega: (ai % 2 === 0 ? 1 : -1) * (0.085 + (ai % 4) * 0.018),
+      phase: ai * 1.41
+    });
+  }
+})();
+
+// Identify City Archetype from GPS Coordinates (Preset Cities OR Any Custom Lat/Lng Worldwide!)
+function detectCityPresetProfile(lat, lng) {
+  if (Math.hypot(lat - 34.6873, lng - 135.5262) < 0.25) return 'osaka';
+  if (Math.hypot(lat - 33.6885, lng - (-117.8865)) < 0.35) return 'oc';
+  if (Math.hypot(lat - 37.7510, lng - 14.9934) < 0.45) return 'sicily';
+  if (Math.hypot(lat - 37.5125, lng - 127.1025) < 0.30) return 'seoul';
+  if (Math.hypot(lat - 40.7128, lng - (-74.0060)) < 0.30) return 'nyc';
+  if (Math.hypot(lat - 48.8584, lng - 2.2945) < 0.25) return 'paris';
+  return 'global';
+}
+
+// Sculpted Local 3D Terrain Topography (Moats, Bastions, Rivers, Harbors, Coastal Bluffs, Volcanic Cones & Ridges!)
+function computeLocal3DTopography(profile, x, z) {
+  const r = Math.hypot(x, z);
+  const n1 = fbm(x * 0.0018, z * 0.0018, 713, 4);
+  const n2 = ridgedMultifractal(x * 0.0024, z * 0.0024, 911, 4);
+
+  if (profile === 'osaka') {
+    // OSAKA CASTLE (34.6873, 135.5262):
+    // True 3D Inner & Outer Water Moats (y = -4.5m -> filled by 3D GLSL Fresnel Water at y=0!),
+    // Stepped 3D Megalithic Stone Citadel Plateau (+21m at center, +11m Nishinomaru Bailey),
+    // Okawa River channel on NW, and Osaka Business Park / Castle Park rolling 3D grounds!
+    const boxR = Math.max(Math.abs(x * 0.92), Math.abs(z * 0.88));
+    const causewaySouth = (Math.abs(x) < 22 && z > 70 && z < 360);
+    const causewayNorth = (Math.abs(x - 15) < 18 && z < -70 && z > -350);
+    const innerMoat = (boxR > 92 && boxR < 152) && !causewaySouth && !causewayNorth;
+    const outerMoat = (boxR > 255 && boxR < 328) && !causewaySouth;
+    const okawaRiver = (x + z * 0.55 < -470 && x + z * 0.55 > -620);
+    if (innerMoat || outerMoat || okawaRiver) return { h: -4.4, water: true };
+    if (boxR <= 92) {
+      const ramp = THREE.MathUtils.smoothstep(92 - boxR, 0, 16);
+      return { h: 4.5 + ramp * 16.5, water: false }; // +21m Honmaru Keep Citadel Mound!
+    }
+    if (boxR <= 255) {
+      const ramp = THREE.MathUtils.smoothstep(Math.min(boxR - 152, 255 - boxR), 0, 14);
+      return { h: 3.5 + ramp * 6.5 + n1 * 2.2, water: false }; // +10m Ni-no-maru / Nishinomaru Garden!
+    }
+    return { h: 3.2 + n1 * 5.5 + Math.max(0, (x - 420) * 0.035), water: false };
+  }
+
+  if (profile === 'oc') {
+    // ORANGE COUNTY (Costa Mesa HQ -> SNA -> Newport Back Bay -> Saddleback Foothills):
+    const bayDist = z - (420 + Math.sin(x * 0.004) * 85);
+    if (bayDist > 0) return { h: -4.2, water: true };
+    const bluff = THREE.MathUtils.smoothstep(-bayDist, 0, 65) * 6.5;
+    const saddleback = Math.pow(Math.max(0, (-z + x * 0.6 - 240) / 900), 1.45) * (95 + n2 * 45);
+    return { h: 2.8 + bluff + n1 * 4.5 + saddleback, water: false };
+  }
+
+  if (profile === 'sicily') {
+    // SICILY / MT. ETNA (37.7510, 14.9934): Monumental 3D Volcanic Cone + Recessed Glowing Crater + Lava Ridges!
+    if (x > 820 + Math.sin(z * 0.004) * 90) return { h: -5.0, water: true };
+    const coneDist = Math.hypot(x + 120, z + 80);
+    const cone = Math.pow(Math.max(0, 1.0 - coneDist / 1050), 1.35) * 265;
+    const crater = Math.exp(-Math.pow(coneDist / 95, 2)) * 54;
+    return { h: 8.0 + cone - crater + n2 * 26 + n1 * 12, water: false };
+  }
+
+  if (profile === 'seoul') {
+    // SEOUL (Lotte World Tower / Seokchon Lake / Han River):
+    const lake = Math.hypot((x + 170) * 0.75, (z - 150) * 1.35) < 135;
+    const hanRiver = Math.abs(z + 520 + Math.sin(x * 0.0025) * 85) < 115;
+    if (lake || hanRiver) return { h: -4.2, water: true };
+    const northPeaks = Math.pow(Math.max(0, (-z - 640) / 560), 1.4) * (88 + n2 * 36);
+    return { h: 3.4 + n1 * 4.2 + northPeaks, water: false };
+  }
+
+  if (profile === 'nyc') {
+    // NEW YORK (Lower Manhattan Peninsula surrounded by Hudson River, East River & NY Harbor!):
+    const hudson = (x < -420 + z * 0.08);
+    const eastRiv = (x > 430 - z * 0.12);
+    const harbor = (z > 540);
+    if (hudson || eastRiv || harbor) return { h: -4.5, water: true };
+    const seawall = THREE.MathUtils.smoothstep(Math.min(x + 420, 430 - x, 540 - z), 0, 32);
+    return { h: 1.8 + seawall * 3.8 + n1 * 2.5, water: false };
+  }
+
+  if (profile === 'paris') {
+    // PARIS (Eiffel Tower / Seine River S-Curve / Trocadero Hill):
+    const seineZ = -135 + Math.sin(x * 0.0028) * 115;
+    if (Math.abs(z - seineZ) < 58 && Math.abs(x) > 36) return { h: -4.0, water: true }; // Pont d'Iena bridge at x=0!
+    const trocadero = (z < seineZ - 58) ? THREE.MathUtils.smoothstep((seineZ - 58) - z, 0, 180) * 18.0 : 0;
+    return { h: 3.2 + trocadero + n1 * 3.0, water: false };
+  }
+
+  // Generic Real-World Coastal/River City Relief for any custom Lat/Lng
+  const river = Math.abs(z - (260 + Math.sin(x * 0.003) * 95)) < 54;
+  if (river) return { h: -4.0, water: true };
+  return { h: 3.5 + n1 * 12.0 + n2 * 8.0, water: false };
+}
+
+// Sculpt Iconic 3D Hero Landmarks at Meter Scale!
+function buildMeterScaleHeroLandmark(profile, groundY) {
+  const g = new THREE.Group();
+  g.position.set(0, groundY, 0);
+  const stoneM = new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.48, metalness: 0.15 });
+  const darkStoneM = new THREE.MeshStandardMaterial({ color: 0x57534e, roughness: 0.82, metalness: 0.12 });
+  const goldM = new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.55, metalness: 0.85, roughness: 0.2 });
+  const copperRoofM = new THREE.MeshStandardMaterial({ color: 0x14b8a6, emissive: 0x0d9488, emissiveIntensity: 0.30, roughness: 0.38, metalness: 0.35 });
+
+  if (profile === 'osaka') {
+    // 5-TIER 3D OSAKA CASTLE TENSHUKAKU KEEP (58m tall) + MEGALITHIC STONE BASTION + YAGURA CORNER TURRETS!
+    const bastion = new THREE.Mesh(new THREE.CylinderGeometry(36, 46, 15, 4), darkStoneM);
+    bastion.rotation.y = Math.PI / 4;
+    bastion.position.y = 6.5;
+    bastion.castShadow = true; bastion.receiveShadow = true;
+    g.add(bastion);
+
+    for (let t = 0; t < 5; t++) {
+      const w = 28 - t * 4.2;
+      const tierH = 7.2;
+      const yBase = 14.0 + t * 7.6;
+      const wallMat = (t === 4)
+        ? new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.45 })
+        : stoneM;
+      const body = new THREE.Mesh(new THREE.BoxGeometry(w, tierH, w), wallMat);
+      body.position.y = yBase + tierH * 0.5;
+      body.castShadow = true;
+      g.add(body);
+
+      // Gold trim band + curved emerald-copper shachihoko roof overhang
+      const goldBand = new THREE.Mesh(new THREE.BoxGeometry(w + 0.5, 0.75, w + 0.5), goldM);
+      goldBand.position.y = yBase + tierH * 0.72;
+      g.add(goldBand);
+
+      const roof = new THREE.Mesh(new THREE.ConeGeometry(w * 0.88, 3.8, 4), copperRoofM);
+      roof.rotation.y = Math.PI / 4;
+      roof.position.y = yBase + tierH + 1.5;
+      roof.castShadow = true;
+      g.add(roof);
+    }
+    // Golden Shachihoko Roof Finials
+    [-4.2, 4.2].forEach(gx => {
+      const fin = new THREE.Mesh(new THREE.ConeGeometry(0.9, 2.8, 6), goldM);
+      fin.position.set(gx, 54.5, 0);
+      g.add(fin);
+    });
+    // 4 Outer Corner Yagura Watchtowers on the Citadel Wall
+    [[-68, -68], [68, -68], [-68, 68], [68, 68]].forEach(([tx, tz]) => {
+      const yBase = new THREE.Mesh(new THREE.BoxGeometry(14, 9, 14), stoneM);
+      yBase.position.set(tx, 3.5, tz); yBase.castShadow = true; g.add(yBase);
+      const yRoof = new THREE.Mesh(new THREE.ConeGeometry(12, 4.5, 4), copperRoofM);
+      yRoof.rotation.y = Math.PI / 4; yRoof.position.set(tx, 10.2, tz); g.add(yRoof);
+    });
+  } else if (profile === 'oc') {
+    // COSTA MESA BYTE / XPLOC HQ TWIN GLASS TOWERS + UNITY BRIDGE + SNA RUNWAY STRIP
+    const t1 = new THREE.Mesh(new THREE.BoxGeometry(34, 88, 26), sharedGlassBldgMat);
+    t1.position.set(-26, 44, 0); t1.castShadow = true; g.add(t1);
+    const t2 = new THREE.Mesh(new THREE.BoxGeometry(30, 72, 24), sharedGlassBldgMat);
+    t2.position.set(26, 36, 0); t2.castShadow = true; g.add(t2);
+    const skyBridge = new THREE.Mesh(new THREE.BoxGeometry(38, 4.5, 8.5), goldM);
+    skyBridge.position.set(0, 32, 8); g.add(skyBridge);
+    const wheel = new THREE.Mesh(new THREE.TorusGeometry(24, 1.4, 12, 40), new THREE.MeshBasicMaterial({ color: 0x5efce8 }));
+    wheel.position.set(95, 27, -60); g.add(wheel);
+  } else if (profile === 'sicily') {
+    // MT. ETNA GLOWING MAGMA CRATER + VOLCANOLOGICAL OBSERVATORY
+    const magma = new THREE.Mesh(new THREE.CircleGeometry(38, 32), new THREE.MeshBasicMaterial({ color: 0xff5722 }));
+    magma.rotation.x = -Math.PI / 2; magma.position.set(-120, 4.0, -80); g.add(magma);
+    const obs = new THREE.Mesh(new THREE.CylinderGeometry(12, 14, 10, 16), stoneM);
+    obs.position.set(40, 5, 60); g.add(obs);
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(11, 16, 12), copperRoofM);
+    dome.position.set(40, 10, 60); g.add(dome);
+  } else if (profile === 'seoul') {
+    // 555m LOTTE WORLD TOWER TAPERED DIAGRID SUPERTALL
+    const lotte = new THREE.Mesh(new THREE.CylinderGeometry(8.5, 32, 260, 8), sharedGlassBldgMat);
+    lotte.position.y = 130; lotte.castShadow = true; g.add(lotte);
+    const crown = new THREE.Mesh(new THREE.CylinderGeometry(2.0, 8.5, 38, 8), new THREE.MeshBasicMaterial({ color: 0x7dd3fc, wireframe: true }));
+    crown.position.y = 278; g.add(crown);
+  } else if (profile === 'nyc') {
+    // ONE WORLD TRADE CENTER + SPIRE
+    const base = new THREE.Mesh(new THREE.BoxGeometry(44, 52, 44), sharedGlassBldgMat);
+    base.position.y = 26; base.castShadow = true; g.add(base);
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(22, 31, 185, 8), sharedGlassBldgMat);
+    shaft.position.y = 144; shaft.castShadow = true; g.add(shaft);
+    const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 2.2, 54, 8), goldM);
+    spire.position.y = 263; g.add(spire);
+  } else if (profile === 'paris') {
+    // 330m 3D IRON-LATTICE EIFFEL TOWER
+    const ironM = new THREE.MeshStandardMaterial({ color: 0xc88a4b, emissive: 0xb45309, emissiveIntensity: 0.35, metalness: 0.75, roughness: 0.35, wireframe: true });
+    const solidIronM = new THREE.MeshStandardMaterial({ color: 0x9a6332, metalness: 0.7, roughness: 0.4 });
+    const s1 = new THREE.Mesh(new THREE.CylinderGeometry(24, 52, 58, 4, 4, true), ironM);
+    s1.rotation.y = Math.PI / 4; s1.position.y = 29; g.add(s1);
+    const d1 = new THREE.Mesh(new THREE.BoxGeometry(38, 3.5, 38), solidIronM);
+    d1.position.y = 58; g.add(d1);
+    const s2 = new THREE.Mesh(new THREE.CylinderGeometry(12, 24, 62, 4, 4, true), ironM);
+    s2.rotation.y = Math.PI / 4; s2.position.y = 90; g.add(s2);
+    const d2 = new THREE.Mesh(new THREE.BoxGeometry(20, 3.0, 20), solidIronM);
+    d2.position.y = 121; g.add(d2);
+    const s3 = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 12, 95, 4, 6, true), ironM);
+    s3.rotation.y = Math.PI / 4; s3.position.y = 169; g.add(s3);
+    const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 2.5, 28, 8), goldM);
+    ant.position.y = 230; g.add(ant);
+  } else {
+    const tw = new THREE.Mesh(new THREE.BoxGeometry(28, 96, 28), sharedGlassBldgMat);
+    tw.position.y = 48; tw.castShadow = true; g.add(tw);
+  }
+  return g;
+}
+
+// Build Complete Real-World 3D City Tile (0ms Instant 3D Terrain + Landmarks + Trees + Streets, upgraded live by AWS Terrarium DEM & OpenStreetMap Overpass 3D Extrusions!)
+function buildKeylessRealWorld3DCity(lat, lng, cityLabel) {
+  while (realTile3DGroup.children.length) {
+    const ch = realTile3DGroup.children[0];
+    realTile3DGroup.remove(ch);
+  }
+  if (realCityState.osmAbort) {
+    try { realCityState.osmAbort.abort(); } catch (_) {}
+  }
+  const abortCtrl = new AbortController();
+  realCityState.osmAbort = abortCtrl;
+
+  const profile = detectCityPresetProfile(lat, lng);
+  realCityState.active = true;
+  realCityState.lat = lat;
+  realCityState.lng = lng;
+  realCityState.presetId = profile;
+  realCityState.roadCurves = [];
+  realCityState.walkPaths = [];
+
+  // Match atmosphere & golden/twilight sun lighting cleanly so 3D relief & lit windows pop!
+  scene.fog.density = 0.00055;
+
+  // 1. 3D SCULPTED & DEM-DISPLACED TERRAIN MESH (2,400m x 2,400m, 192x192 vertices, Per-Vertex 3D Biome Colors — ZERO Flat 2D Image!)
+  const tGeo = new THREE.PlaneGeometry(REAL3D_SPAN, REAL3D_SPAN, REAL3D_SEG, REAL3D_SEG);
+  tGeo.rotateX(-Math.PI / 2);
+  const vCount = (REAL3D_SEG + 1) * (REAL3D_SEG + 1);
+  const colArr = new Float32Array(vCount * 3);
+  tGeo.setAttribute('color', new THREE.BufferAttribute(colArr, 3));
+
+  const groundCv = document.createElement('canvas');
+  groundCv.width = 1024; groundCv.height = 1024;
+  const gCtx = groundCv.getContext('2d');
+  const paint3DGroundTexture = (satTiles) => {
+    gCtx.fillStyle = '#1b2636';
+    gCtx.fillRect(0, 0, 1024, 1024);
+    if (satTiles && satTiles.length) {
+      // Subtle 14% micro-albedo hint ONLY — never a raw flat 2D satellite photo!
+      gCtx.globalAlpha = 0.14;
+      satTiles.forEach(t => gCtx.drawImage(t.img, t.c * 256, t.r * 256, 256, 256));
+      gCtx.globalAlpha = 1.0;
+    }
+    gCtx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+    gCtx.lineWidth = 1;
+    for (let k = 0; k < 1024; k += 32) {
+      gCtx.beginPath(); gCtx.moveTo(k, 0); gCtx.lineTo(k, 1024); gCtx.stroke();
+      gCtx.beginPath(); gCtx.moveTo(0, k); gCtx.lineTo(1024, k); gCtx.stroke();
+    }
+  };
+  paint3DGroundTexture(null);
+  const groundTex = new THREE.CanvasTexture(groundCv);
+  groundTex.colorSpace = THREE.SRGBColorSpace;
+
+  const refreshTerrainGeometry = () => {
+    const pos = tGeo.attributes.position;
+    const col = tGeo.attributes.color;
+    for (let iy = 0; iy <= REAL3D_SEG; iy++) {
+      for (let ix = 0; ix <= REAL3D_SEG; ix++) {
+        const idx = iy * (REAL3D_SEG + 1) + ix;
+        const h = realCityState.elevGrid[idx];
+        const wx = pos.getX(idx), wz = pos.getZ(idx);
+        pos.setY(idx, h);
+
+        let r = 0.42, g = 0.48, b = 0.56;
+        if (realCityState.waterMask[idx] === 1 || h < 0.05) {
+          r = 0.08; g = 0.22; b = 0.36;
+        } else if (profile === 'osaka' && Math.max(Math.abs(wx * 0.92), Math.abs(wz * 0.88)) < 340) {
+          // Lush emerald castle park gardens & warm granite citadel stone!
+          const inKeep = Math.max(Math.abs(wx * 0.92), Math.abs(wz * 0.88)) < 98;
+          r = inKeep ? 0.62 : 0.26;
+          g = inKeep ? 0.58 : 0.52;
+          b = inKeep ? 0.50 : 0.30;
+        } else if (profile === 'sicily') {
+          r = h > 120 ? 0.28 : 0.46;
+          g = h > 120 ? 0.24 : 0.44;
+          b = h > 120 ? 0.24 : 0.34;
+        } else {
+          const parkN = smoothNoise(wx * 0.008, wz * 0.008, 55);
+          r = THREE.MathUtils.lerp(0.36, 0.24, parkN);
+          g = THREE.MathUtils.lerp(0.40, 0.52, parkN);
+          b = THREE.MathUtils.lerp(0.47, 0.32, parkN);
+        }
+        col.setXYZ(idx, r, g, b);
+      }
+    }
+    pos.needsUpdate = true;
+    col.needsUpdate = true;
+    tGeo.computeVertexNormals();
+  };
+
+  for (let iy = 0; iy <= REAL3D_SEG; iy++) {
+    for (let ix = 0; ix <= REAL3D_SEG; ix++) {
+      const idx = iy * (REAL3D_SEG + 1) + ix;
+      const wx = ((ix / REAL3D_SEG) - 0.5) * REAL3D_SPAN;
+      const wz = ((iy / REAL3D_SEG) - 0.5) * REAL3D_SPAN;
+      const topo = computeLocal3DTopography(profile, wx, wz);
+      realCityState.baseProcGrid[idx] = topo.h;
+      realCityState.elevGrid[idx] = topo.h;
+      realCityState.waterMask[idx] = topo.water ? 1 : 0;
+    }
+  }
+  refreshTerrainGeometry();
+
+  const tMat = new THREE.MeshStandardMaterial({
+    map: groundTex, vertexColors: true, roughness: 0.80, metalness: 0.08
+  });
+  const tMesh = new THREE.Mesh(tGeo, tMat);
+  tMesh.receiveShadow = true;
+  realTile3DGroup.add(tMesh);
+
+  // 2. HERO 3D LANDMARK COMPLEX AT ORIGIN
+  const heroGroup = new THREE.Group();
+  realTile3DGroup.add(heroGroup);
+  const rebuildHero = () => {
+    while (heroGroup.children.length) heroGroup.remove(heroGroup.children[0]);
+    heroGroup.add(buildMeterScaleHeroLandmark(profile, Math.max(0.5, getRealCityTerrainHeight(0, 0))));
+  };
+  rebuildHero();
+
+  // 3. 3D ARTERIAL BOULEVARDS, BRIDGES, SIDEWALKS & TRANSPARENT GLASS GROUND-FLOOR LOBBY PAVILIONS!
+  const infraGroup = new THREE.Group();
+  realTile3DGroup.add(infraGroup);
+  const fallbackBldgGroup = new THREE.Group();
+  realTile3DGroup.add(fallbackBldgGroup);
+  const osm3DGroup = new THREE.Group();
+  realTile3DGroup.add(osm3DGroup);
+  const treeLayerGroup = new THREE.Group();
+  realTile3DGroup.add(treeLayerGroup);
+
+  const roadMat = new THREE.MeshStandardMaterial({ color: 0x141c2b, roughness: 0.66, metalness: 0.16 });
+  const walkMat = new THREE.MeshStandardMaterial({ color: 0x2c3648, roughness: 0.78 });
+  const bridgeStoneMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.6 });
+  const lobbyGlassMat = new THREE.MeshPhysicalMaterial({
+    color: 0xdbeafe, emissive: 0xf59e0b, emissiveIntensity: 0.22,
+    transparent: true, opacity: 0.34, roughness: 0.12, metalness: 0.15, depthWrite: false
+  });
+  const lobbyCoreMat = new THREE.MeshStandardMaterial({
+    color: 0xffedd5, emissive: 0xd97706, emissiveIntensity: 0.85, roughness: 0.55
+  });
+
+  function buildRoadRibbonMesh(curve, halfW) {
+    const SEG_N = 72;
+    const verts = [], norms = [], idxArr = [];
+    for (let k = 0; k <= SEG_N; k++) {
+      const tk = k / SEG_N;
+      const pt = curve.getPointAt(tk);
+      const tg = curve.getTangentAt(tk);
+      const rx = -tg.z, rz = tg.x;
+      const rl = Math.max(0.001, Math.hypot(rx, rz));
+      const nx = (rx / rl) * halfW, nz = (rz / rl) * halfW;
+      verts.push(pt.x - nx, pt.y, pt.z - nz, pt.x + nx, pt.y, pt.z + nz);
+      norms.push(0, 1, 0, 0, 1, 0);
+      if (k < SEG_N) {
+        const a = k * 2, b = a + 1, c = a + 2, d = a + 3;
+        idxArr.push(a, c, b, b, c, d);
+      }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+    g.setAttribute('normal', new THREE.Float32BufferAttribute(norms, 3));
+    g.setIndex(idxArr);
+    return new THREE.Mesh(g, roadMat);
+  }
+
+  const populateBase3DCityAndTrees = () => {
+    while (infraGroup.children.length) infraGroup.remove(infraGroup.children[0]);
+    while (fallbackBldgGroup.children.length) fallbackBldgGroup.remove(fallbackBldgGroup.children[0]);
+    while (treeLayerGroup.children.length) treeLayerGroup.remove(treeLayerGroup.children[0]);
+    realCityState.roadCurves = [];
+    realCityState.walkPaths = [];
+
+    // Build 6 Major 3D Terrain-Following Boulevards & Moat/River Bridges
+    const routeDefs = profile === 'osaka'
+      ? [
+          [[-980, -390], [-420, -390], [0, -390], [420, -390], [980, -390]],
+          [[-980,  395], [-420,  395], [0,  395], [420,  395], [980,  395]],
+          [[-410, -980], [-410, -390], [-410, 0], [-410, 395], [-410, 980]],
+          [[ 415, -980], [ 415, -390], [ 415, 0], [ 415, 395], [ 415, 980]],
+          [[-980, -560], [-520, -540], [0, -540], [520, -520], [980, -510]]
+        ]
+      : [
+          [[-980, 140], [-420, 140], [0, 140], [420, 140], [980, 140]],
+          [[-980, -180], [-420, -180], [0, -180], [420, -180], [980, -180]],
+          [[-170, -980], [-170, -400], [-170, 0], [-170, 400], [-170, 980]],
+          [[ 185, -980], [ 185, -400], [ 185, 0], [ 185, 400], [ 185, 980]],
+          [[-860, -640], [-320, -320], [220, 220], [840, 680]]
+        ];
+
+    routeDefs.forEach( anchors => {
+      const raw = new THREE.CatmullRomCurve3(anchors.map(([ax, az]) => new THREE.Vector3(ax, 0, az)));
+      const pts = [];
+      for (let s = 0; s <= 40; s++) {
+        const p = raw.getPoint(s / 40);
+        const h = getRealCityTerrainHeight(p.x, p.z);
+        const isW = h < 0.1;
+        const y = isW ? 5.2 : (h + 0.22); // Automatic 5.2m elevated 3D bridge over water!
+        pts.push(new THREE.Vector3(p.x, y, p.z));
+        if (isW && s % 3 === 0) {
+          const pier = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.2, y + 4.5, 8), bridgeStoneMat);
+          pier.position.set(p.x, (y - 4.5) * 0.5, p.z);
+          infraGroup.add(pier);
+        }
+      }
+      const c3 = new THREE.CatmullRomCurve3(pts);
+      realCityState.roadCurves.push(c3);
+      infraGroup.add(buildRoadRibbonMesh(c3, 6.2));
+
+      // Sidewalk pedestrian walk segments along both sides of every boulevard + across bridges!
+      for (let seg = 0; seg < 8; seg++) {
+        const p0 = c3.getPointAt(seg / 8);
+        const p1 = c3.getPointAt((seg + 1) / 8);
+        const dx = p1.x - p0.x, dz = p1.z - p0.z;
+        const l = Math.max(0.1, Math.hypot(dx, dz));
+        const nx = (-dz / l) * 8.2, nz = (dx / l) * 8.2;
+        realCityState.walkPaths.push({ x0: p0.x + nx, z0: p0.z + nz, x1: p1.x + nx, z1: p1.z + nz, yOff: 0.25 });
+        realCityState.walkPaths.push({ x0: p0.x - nx, z0: p0.z - nz, x1: p1.x - nx, z1: p1.z - nz, yOff: 0.25 });
+      }
+    });
+
+    // Landmark Courtyard & Park Promenade Walkways (plus Osaka Castle South & North Bridges right up to the Keep!)
+    if (profile === 'osaka') {
+      realCityState.walkPaths.push({ x0: -4, z0: 355, x1: -4, z1: 55, yOff: 0.35 });
+      realCityState.walkPaths.push({ x0:  4, z0: 355, x1:  4, z1: 55, yOff: 0.35 });
+      realCityState.walkPaths.push({ x0: 14, z0: -345, x1: 14, z1: -62, yOff: 0.35 });
+      realCityState.walkPaths.push({ x0: -60, z0: 62, x1: 60, z1: 62, yOff: 0.35 });
+      realCityState.walkPaths.push({ x0: -180, z0: 185, x1: 180, z1: 185, yOff: 0.30 });
+    } else {
+      for (let a = 0; a < 8; a++) {
+        const ang0 = (a / 8) * Math.PI * 2;
+        const ang1 = ((a + 1) / 8) * Math.PI * 2;
+        realCityState.walkPaths.push({
+          x0: Math.cos(ang0) * 85, z0: Math.sin(ang0) * 85,
+          x1: Math.cos(ang1) * 85, z1: Math.sin(ang1) * 85, yOff: 0.28
+        });
+      }
+    }
+
+    // 16 Transparent Glass-Atrium Showcase Buildings along the Primary Promenade (so 3D people are visible INSIDE buildings!)
+    const promZ = profile === 'osaka' ? 430 : 172;
+    for (let bi = -4; bi <= 4; bi++) {
+      if (bi === 0) continue;
+      const bx = bi * 52;
+      const bz = promZ;
+      const gy = getRealCityTerrainHeight(bx, bz);
+      if (gy < 0.4) continue;
+      const bw = 32, bd = 26;
+      const bh = profile === 'paris' ? 24 : (profile === 'sicily' ? 18 : 48 + (Math.abs(bi) % 3) * 22);
+
+      const core = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.55, 5.2, bd * 0.72), lobbyCoreMat);
+      core.position.set(bx, gy + 2.6, bz + 3.0);
+      infraGroup.add(core);
+
+      const glassLobby = new THREE.Mesh(new THREE.BoxGeometry(bw, 5.6, bd), lobbyGlassMat);
+      glassLobby.position.set(bx, gy + 2.8, bz);
+      infraGroup.add(glassLobby);
+
+      const upper = new THREE.Mesh(
+        new THREE.BoxGeometry(bw * 0.94, bh, bd * 0.94),
+        (profile === 'paris' || profile === 'sicily') ? sharedStoneBldgMat : sharedGlassBldgMat
+      );
+      upper.position.set(bx, gy + 5.6 + bh * 0.5, bz);
+      upper.castShadow = true; upper.receiveShadow = true;
+      infraGroup.add(upper);
+
+      // Register indoor walkway inside this glass lobby so pedestrians visibly move & work inside!
+      realCityState.walkPaths.push({
+        x0: bx - bw * 0.36, z0: bz - bd * 0.28,
+        x1: bx + bw * 0.36, z1: bz - bd * 0.28,
+        yOff: 0.35
+      });
+    }
+
+    // 480 Instant Multi-District 3D City Buildings (shown immediately & blended cleanly around outer districts when OSM loads)
+    const BLDG_N = 480;
+    const unitBox = new THREE.BoxGeometry(1, 1, 1);
+    unitBox.translate(0, 0.5, 0);
+    const glassIM = new THREE.InstancedMesh(unitBox, sharedGlassBldgMat, 220);
+    const stoneIM = new THREE.InstancedMesh(unitBox, sharedStoneBldgMat, 260);
+    glassIM.castShadow = true; glassIM.receiveShadow = true;
+    stoneIM.castShadow = true; stoneIM.receiveShadow = true;
+    let gi = 0, si = 0;
+    for (let i = 0; i < BLDG_N + 220 && (gi < 220 || si < 260); i++) {
+      const rx = (hash2(i * 17, 31, 901) - 0.5) * 2050;
+      const rz = (hash2(43, i * 23, 907) - 0.5) * 2050;
+      // Keep hero park / castle moat zone & arterial road centerlines clear!
+      if (profile === 'osaka' && Math.max(Math.abs(rx * 0.92), Math.abs(rz * 0.88)) < 365) continue;
+      if (profile !== 'osaka' && Math.hypot(rx, rz) < 125) continue;
+      if (Math.abs(rz - promZ) < 38) continue;
+      const gy = getRealCityTerrainHeight(rx, rz);
+      if (gy < 0.6 || (profile === 'sicily' && gy > 85)) continue;
+
+      const isTower = (gi < 220) && (profile !== 'paris' && profile !== 'sicily' ? (i % 2 === 0) : (i % 6 === 0));
+      const w = isTower ? (22 + (i % 5) * 6) : (18 + (i % 6) * 5);
+      const d = isTower ? (22 + ((i * 3) % 5) * 6) : (18 + ((i * 7) % 6) * 5);
+      let h = isTower ? (42 + ((i * 29) % 14) * 11) : (14 + ((i * 13) % 7) * 4.5);
+      if (profile === 'nyc' && isTower) h *= 1.45;
+      if (profile === 'paris') h = Math.min(h, 26);
+
+      _dummy.position.set(rx, gy - 1.5, rz);
+      _dummy.rotation.set(0, ((i % 4) * Math.PI) / 2, 0);
+      _dummy.scale.set(w, h + 1.5, d);
+      _dummy.updateMatrix();
+      if (isTower && gi < 220) glassIM.setMatrixAt(gi++, _dummy.matrix);
+      else if (si < 260) stoneIM.setMatrixAt(si++, _dummy.matrix);
+    }
+    glassIM.count = gi; stoneIM.count = si;
+    glassIM.instanceMatrix.needsUpdate = true;
+    stoneIM.instanceMatrix.needsUpdate = true;
+    fallbackBldgGroup.add(glassIM, stoneIM);
+
+    // 1,350 Real 3D Park, Garden & Street Trees (Replaces flat 2D green satellite smudges with true 3D canopies & trunks!)
+    const TREE_CNT = 1350;
+    const trkG = new THREE.CylinderGeometry(0.32, 0.52, 3.6, 5);
+    trkG.translate(0, 1.8, 0);
+    const crnG = profile === 'oc'
+      ? new THREE.ConeGeometry(3.2, 5.5, 6)
+      : new THREE.DodecahedronGeometry(3.6, 1);
+    crnG.translate(0, 6.2, 0);
+    const leafHex = profile === 'osaka' ? 0x2f855a : (profile === 'sicily' ? 0x4d7c0f : 0x15803d);
+    const blossomHex = 0xf472b6;
+    const trkIM = new THREE.InstancedMesh(trkG, treeTrunkMat, TREE_CNT);
+    const crnIM = new THREE.InstancedMesh(crnG, new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8 }), TREE_CNT);
+    crnIM.castShadow = true; crnIM.receiveShadow = true;
+    let tc = 0;
+    for (let k = 0; k < TREE_CNT * 2 && tc < TREE_CNT; k++) {
+      // Cluster lush 3D trees inside Osaka Castle Park / Nishinomaru Garden & across city parks!
+      const inParkCluster = (k < 650 && profile === 'osaka');
+      const tx = inParkCluster
+        ? (hash2(k * 11, 7, 303) - 0.5) * 660
+        : (hash2(k * 19, 29, 409) - 0.5) * 2100;
+      const tz = inParkCluster
+        ? (hash2(13, k * 17, 311) - 0.5) * 660
+        : (hash2(37, k * 23, 419) - 0.5) * 2100;
+      if (Math.hypot(tx, tz) < 56) continue; // Keep Keep plinth clear
+      const gy = getRealCityTerrainHeight(tx, tz);
+      if (gy < 0.8 || gy > 115) continue;
+      const sc = 0.82 + (k % 5) * 0.22;
+      _dummy.position.set(tx, gy - 0.4, tz);
+      _dummy.rotation.set(0, k * 1.1, 0);
+      _dummy.scale.setScalar(sc);
+      _dummy.updateMatrix();
+      trkIM.setMatrixAt(tc, _dummy.matrix);
+      crnIM.setMatrixAt(tc, _dummy.matrix);
+      const isCherry = (profile === 'osaka' || profile === 'seoul') && (k % 6 === 0);
+      crnIM.setColorAt(tc, _tmpCol.setHex(isCherry ? blossomHex : leafHex));
+      tc++;
+    }
+    trkIM.count = tc; crnIM.count = tc;
+    trkIM.instanceMatrix.needsUpdate = true;
+    crnIM.instanceMatrix.needsUpdate = true;
+    if (crnIM.instanceColor) crnIM.instanceColor.needsUpdate = true;
+    treeLayerGroup.add(trkIM, crnIM);
+  };
+  populateBase3DCityAndTrees();
+
+  // 4. STREAM REAL AWS TERRARIUM 3D DEM ELEVATION TILES (Zero API Key!)
+  (function streamRealAwsDemTiles() {
+    const z = 13;
+    const n = Math.pow(2, z);
+    const cxTile = ((lng + 180) / 360) * n;
+    const latRad = lat * Math.PI / 180;
+    const cyTile = ((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2) * n;
+    const tx0 = Math.floor(cxTile) - 1;
+    const ty0 = Math.floor(cyTile) - 1;
+    const demCv = document.createElement('canvas');
+    demCv.width = 768; demCv.height = 768;
+    const dCtx = demCv.getContext('2d', { willReadFrequently: true });
+    let loaded = 0;
+
+    for (let r = 0; r < 3; r++) {
+      for (let c = 0; c < 3; c++) {
+        const im = new Image();
+        im.crossOrigin = 'anonymous';
+        im.onload = () => {
+          if (abortCtrl.signal.aborted) return;
+          dCtx.drawImage(im, c * 256, r * 256, 256, 256);
+          loaded++;
+          if (loaded === 9) {
+            const imgData = dCtx.getImageData(0, 0, 768, 768).data;
+            const cpx = Math.min(767, Math.max(0, Math.round((cxTile - tx0) * 256)));
+            const cpy = Math.min(767, Math.max(0, Math.round((cyTile - ty0) * 256)));
+            const cOff = (cpy * 768 + cpx) * 4;
+            const datumM = Math.max(0, (imgData[cOff] * 256 + imgData[cOff + 1] + imgData[cOff + 2] / 256) - 32768);
+            const mPerTile = (40075016.686 * Math.cos(latRad)) / n;
+            const pxPerMeter = 256.0 / mPerTile;
+
+            for (let iy = 0; iy <= REAL3D_SEG; iy++) {
+              for (let ix = 0; ix <= REAL3D_SEG; ix++) {
+                const idx = iy * (REAL3D_SEG + 1) + ix;
+                if (realCityState.waterMask[idx] === 1) continue;
+                const wx = ((ix / REAL3D_SEG) - 0.5) * REAL3D_SPAN;
+                const wz = ((iy / REAL3D_SEG) - 0.5) * REAL3D_SPAN;
+                const sx = Math.min(767, Math.max(0, Math.round(cpx + wx * pxPerMeter)));
+                const sy = Math.min(767, Math.max(0, Math.round(cpy + wz * pxPerMeter)));
+                const off = (sy * 768 + sx) * 4;
+                if (imgData[off + 3] > 10) {
+                  const elevM = (imgData[off] * 256 + imgData[off + 1] + imgData[off + 2] / 256) - 32768;
+                  const relM = Math.max(0, elevM - datumM * 0.85);
+                  // Combine sculpted local 3D moats/bastions with real AWS DEM mountain/hill elevation!
+                  realCityState.elevGrid[idx] = realCityState.baseProcGrid[idx] + relM * 0.55;
+                }
+              }
+            }
+            refreshTerrainGeometry();
+            rebuildHero();
+            populateBase3DCityAndTrees();
+          }
+        };
+        im.src = `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${tx0 + c}/${ty0 + r}.png`;
+      }
+    }
+  })();
+
+  // 5. STREAM LIVE OPENSTREETMAP 3D BUILDING POLYGONS & REAL 3D STREETS (Overpass API — Works Worldwide Without Any Key!)
+  (async function streamLiveOsm3DBuildingsAndRoads() {
+    const query = `[out:json][timeout:12];(way["building"](around:980,${lat.toFixed(5)},${lng.toFixed(5)});way["highway"~"^(motorway|trunk|primary|secondary|tertiary)$"](around:980,${lat.toFixed(5)},${lng.toFixed(5)}););out body geom qt 850;`;
+    const endpoints = [
+      'https://overpass-api.de/api/interpreter',
+      'https://overpass.kumi.systems/api/interpreter'
+    ];
+    let data = null;
+    for (const ep of endpoints) {
+      if (abortCtrl.signal.aborted) return;
+      try {
+        const res = await fetch(ep, {
+          method: 'POST',
+          body: 'data=' + encodeURIComponent(query),
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+          signal: abortCtrl.signal
+        });
+        if (res.ok) { data = await res.json(); break; }
+      } catch (_) {}
+    }
+    if (!data || !Array.isArray(data.elements) || abortCtrl.signal.aborted) return;
+
+    const mPerLat = 111320.0;
+    const mPerLng = 111320.0 * Math.cos(lat * Math.PI / 180.0);
+    const glassGeos = [];
+    const stoneGeos = [];
+    let osmBldgCount = 0;
+
+    for (const el of data.elements) {
+      if (!el.geometry || el.geometry.length < 3) continue;
+      const tags = el.tags || {};
+      if (tags.building) {
+        const pts2D = [];
+        let cx = 0, cz = 0;
+        for (const pt of el.geometry) {
+          const x = (pt.lon - lng) * mPerLng;
+          const z = -(pt.lat - lat) * mPerLat;
+          pts2D.push(new THREE.Vector2(x, -z));
+          cx += x; cz += z;
+        }
+        cx /= el.geometry.length;
+        cz /= el.geometry.length;
+        // Don't overwrite the sculpted 5-tier Osaka Castle Keep or Eiffel Tower right at (0,0)
+        if (Math.hypot(cx, cz) < 58) continue;
+        if (pts2D.length < 4) continue;
+
+        let hM = parseFloat(tags.height) || (parseFloat(tags['building:levels']) * 3.8) || 0;
+        if (!hM || Number.isNaN(hM)) {
+          const span = Math.hypot(pts2D[0].x - cx, (-pts2D[0].y) - cz);
+          const seed = Math.abs(Math.round(cx * 13 + cz * 7));
+          hM = span > 24 ? (28 + (seed % 9) * 8.5) : (11 + (seed % 5) * 3.8);
+          if (profile === 'paris') hM = Math.min(hM, 25);
+          if (profile === 'nyc' && span > 18) hM *= 1.65;
+        }
+        hM = THREE.MathUtils.clamp(hM, 6.5, 240);
+
+        try {
+          const shape = new THREE.Shape(pts2D);
+          const ext = new THREE.ExtrudeGeometry(shape, { depth: hM + 2.0, bevelEnabled: false });
+          ext.rotateX(-Math.PI / 2);
+          const baseY = Math.max(0.2, getRealCityTerrainHeight(cx, cz)) - 2.0;
+          ext.translate(0, baseY, 0);
+
+          // Calibrate UVs to real architectural story scale (~28m per facade tile) so animated rooms look razor-sharp!
+          const uv = ext.attributes.uv;
+          if (uv) {
+            for (let ui = 0; ui < uv.count; ui++) {
+              uv.setXY(ui, uv.getX(ui) * 0.036, uv.getY(ui) * 0.032);
+            }
+          }
+          if (hM >= 26 && profile !== 'paris' && profile !== 'sicily') glassGeos.push(ext);
+          else stoneGeos.push(ext);
+          osmBldgCount++;
+        } catch (_) {}
+      } else if (tags.highway && el.geometry.length >= 2) {
+        const rPts = el.geometry.map(pt => {
+          const x = (pt.lon - lng) * mPerLng;
+          const z = -(pt.lat - lat) * mPerLat;
+          const gy = getRealCityTerrainHeight(x, z);
+          return new THREE.Vector3(x, gy < 0.1 ? 5.2 : gy + 0.25, z);
+        });
+        if (rPts.length >= 2 && realCityState.roadCurves.length < 36) {
+          const rc = new THREE.CatmullRomCurve3(rPts);
+          if (rc.getLength() > 75) {
+            realCityState.roadCurves.push(rc);
+            osm3DGroup.add(buildRoadRibbonMesh(rc, 4.5));
+          }
+        }
+      }
+    }
+
+    if (osmBldgCount > 15 && !abortCtrl.signal.aborted) {
+      const mGlass = mergeExtrudedGeometries(glassGeos);
+      const mStone = mergeExtrudedGeometries(stoneGeos);
+      if (mGlass) {
+        const meshA = new THREE.Mesh(mGlass, sharedGlassBldgMat);
+        meshA.castShadow = true; meshA.receiveShadow = true;
+        osm3DGroup.add(meshA);
+      }
+      if (mStone) {
+        const meshB = new THREE.Mesh(mStone, sharedStoneBldgMat);
+        meshB.castShadow = true; meshB.receiveShadow = true;
+        osm3DGroup.add(meshB);
+      }
+      // If dense real OSM buildings loaded (>140), hide inner procedural filler blocks so real OSM footprints shine cleanly!
+      if (osmBldgCount > 140) fallbackBldgGroup.visible = false;
+      const guide = document.getElementById('cesiumGuideBox');
+      if (guide) {
+        guide.innerHTML = `<strong>Live 3D Digital Twin Active (${osmBldgCount} Real OSM 3D Buildings + 3D DEM Terrain)!</strong> Animated building interiors, 260 walking people, 110 driving cars, and 12 flying 3D jets active.`;
+      }
+      showToast(`Extruded ${osmBldgCount} Real 3D Buildings`);
+    }
+  })();
+
+  // Position drone at an awesome sweeping 3D overlook (68m AGL) framing the 3D landmark, streets, walking people & flying jets!
+  const startGnd = Math.max(0, getRealCityTerrainHeight(0, 210));
+  drone.pos.set(24, startGnd + 62, 215);
+  drone.vel.set(0, 0, 0);
+  drone.yaw = drone.targetYaw = 0.11;
+  drone.pitch = drone.targetPitch = -0.22;
+  drone.roll = 0;
+  rebuildAutopilotCurve();
+
+  document.getElementById('telemWorld').textContent = `3D Digital Twin · ${cityLabel || (lat.toFixed(2) + ', ' + lng.toFixed(2))}`;
+}
+
+// Tick Living 3D Ecosystem Every Frame (Animated Building Windows + 260 Walking People + 110 Driving Cars + 12 Flying 3D Airliners!)
+function updateLiving3DEcosystem(dt, elapsed) {
+  if (state.worldMode === 'import' || (state.worldMode === 'cesium' && state.usingGoogleCesium)) {
+    liveEcosystemGroup.visible = false;
+    return;
+  }
+  liveEcosystemGroup.visible = true;
+
+  // 1. Update Animated Building Interior Windows (~10 Hz)
+  if (elapsed - lastFacadePaintTime > 0.11) {
+    lastFacadePaintTime = elapsed;
+    liveGlassFacade.paint(elapsed);
+    liveStoneFacade.paint(elapsed);
+  }
+
+  const inReal3D = (state.worldMode === 'cesium' && !state.usingGoogleCesium);
+
+  // 2. Animate 12 Sculpted 3D Airliners Banking Overhead with Double-Flash Strobes & Contrails!
+  for (let ai = 0; ai < liveAirplanes.length; ai++) {
+    const ap = liveAirplanes[ai];
+    ap.ang += ap.omega * dt;
+    const baseCx = inReal3D ? 0 : camera.position.x * 0.65;
+    const baseCz = inReal3D ? 0 : camera.position.z * 0.65;
+    const px = baseCx + ap.cx + Math.cos(ap.ang) * ap.rx;
+    const pz = baseCz + ap.cz + Math.sin(ap.ang) * ap.rz;
+    const gnd = getActiveWorldGroundHeight(px, pz);
+    const py = Math.max(gnd + 75, ap.altBase + Math.sin(ap.ang * 2.0 + ap.phase) * ap.altAmp);
+    const vx = -Math.sin(ap.ang) * ap.rx * ap.omega;
+    const vz =  Math.cos(ap.ang) * ap.rz * ap.omega;
+    const vy =  Math.cos(ap.ang * 2.0 + ap.phase) * 2.0 * ap.altAmp * ap.omega;
+    ap.grp.position.set(px, py, pz);
+    ap.grp.rotation.set(0, Math.atan2(vx, vz), 0);
+    ap.grp.rotateX(-Math.atan2(vy, Math.max(0.1, Math.hypot(vx, vz))));
+    ap.grp.rotateZ(ap.omega > 0 ? -0.20 : 0.20);
+    const sc = (elapsed * 1.45 + ap.phase) % 1.0;
+    ap.strobe.visible = (sc < 0.08) || (sc > 0.16 && sc < 0.22);
+  }
+
+  // Show ground pedestrians & road traffic in 3D City Tiles mode (and hide cars underwater in fjord procedural mode)
+  const wPaths = inReal3D ? realCityState.walkPaths : [];
+  const rCurves = inReal3D ? realCityState.roadCurves : [];
+
+  for (let i = 0; i < LIVE_PED_N; i++) {
+    const p = livePeds[i];
+    if (!wPaths.length) {
+      _dummy.position.set(0, -500, 0);
+      _dummy.scale.setScalar(0.001);
+      _dummy.updateMatrix();
+      pedTorsoIM.setMatrixAt(i, _dummy.matrix);
+      pedHeadIM.setMatrixAt(i, _dummy.matrix);
+      pedArmLIM.setMatrixAt(i, _dummy.matrix);
+      pedArmRIM.setMatrixAt(i, _dummy.matrix);
+      pedLegLIM.setMatrixAt(i, _dummy.matrix);
+      pedLegRIM.setMatrixAt(i, _dummy.matrix);
+      continue;
+    }
+    const wp = wPaths[p.pathIdx % wPaths.length];
+    const dx = wp.x1 - wp.x0, dz = wp.z1 - wp.z0;
+    const segLen = Math.max(1.0, Math.hypot(dx, dz));
+    p.u += (dt * p.speed * p.dir) / segLen;
+    if (p.u > 1.0) { p.u = 1.0; p.dir = -1; }
+    else if (p.u < 0.0) { p.u = 0.0; p.dir = 1; }
+
+    const nx = -dz / segLen, nz = dx / segLen;
+    const px = wp.x0 + dx * p.u + nx * p.latOff;
+    const pz = wp.z0 + dz * p.u + nz * p.latOff;
+    const gnd = getRealCityTerrainHeight(px, pz);
+    const py = (gnd < 0.1 ? 5.2 : gnd) + (wp.yOff || 0.25);
+    const heading = Math.atan2(dx * p.dir, dz * p.dir);
+    const cyc = elapsed * 6.8 + p.phase;
+    const swing = Math.sin(cyc) * 0.46;
+    const bob = Math.abs(Math.sin(cyc)) * 0.05;
+    const hs = p.scale;
+    const cosH = Math.cos(heading), sinH = Math.sin(heading);
+
+    _dummy.position.set(px, py + 1.12 * hs + bob, pz);
+    _dummy.rotation.set(0, heading, 0);
+    _dummy.scale.set(hs, hs, hs);
+    _dummy.updateMatrix();
+    pedTorsoIM.setMatrixAt(i, _dummy.matrix);
+
+    _dummy.position.set(px, py + 1.62 * hs + bob, pz);
+    _dummy.updateMatrix();
+    pedHeadIM.setMatrixAt(i, _dummy.matrix);
+
+    const sh = 0.27 * hs;
+    _dummy.position.set(px - cosH * sh, py + 1.40 * hs + bob, pz + sinH * sh);
+    _dummy.rotation.set(-swing * 0.8, heading, 0.05);
+    _dummy.updateMatrix();
+    pedArmLIM.setMatrixAt(i, _dummy.matrix);
+
+    _dummy.position.set(px + cosH * sh, py + 1.40 * hs + bob, pz - sinH * sh);
+    _dummy.rotation.set(swing * 0.8, heading, -0.05);
+    _dummy.updateMatrix();
+    pedArmRIM.setMatrixAt(i, _dummy.matrix);
+
+    const hp = 0.12 * hs;
+    _dummy.position.set(px - cosH * hp, py + 0.80 * hs + bob * 0.5, pz + sinH * hp);
+    _dummy.rotation.set(swing, heading, 0);
+    _dummy.updateMatrix();
+    pedLegLIM.setMatrixAt(i, _dummy.matrix);
+
+    _dummy.position.set(px + cosH * hp, py + 0.80 * hs + bob * 0.5, pz - sinH * hp);
+    _dummy.rotation.set(-swing, heading, 0);
+    _dummy.updateMatrix();
+    pedLegRIM.setMatrixAt(i, _dummy.matrix);
+  }
+  [pedHeadIM, pedTorsoIM, pedArmLIM, pedArmRIM, pedLegLIM, pedLegRIM].forEach(im => {
+    im.instanceMatrix.needsUpdate = true;
+  });
+
+  // 3. Animate 110 Moving 3D Cars, Taxis & Buses Along Real 3D Terrain Roads & Bridges!
+  for (let ci = 0; ci < liveCars.length; ci++) {
+    const c = liveCars[ci];
+    if (!rCurves.length) {
+      c.grp.visible = false;
+      continue;
+    }
+    c.grp.visible = true;
+    const curve = rCurves[c.routeIdx % rCurves.length];
+    const cLen = Math.max(40, curve.getLength());
+    c.u = (c.u + (dt * c.speedMps) / cLen) % 1.0;
+    const sU = c.dir > 0 ? c.u : (1.0 - c.u);
+    const pt = curve.getPointAt(sU);
+    const tg = curve.getTangentAt(sU);
+    const dx = tg.x * c.dir, dy = tg.y * c.dir, dz = tg.z * c.dir;
+    const rx = -tg.z, rz = tg.x;
+    const rl = Math.max(0.001, Math.hypot(rx, rz));
+    c.grp.position.set(
+      pt.x + (rx / rl) * c.laneOff,
+      pt.y + 0.06,
+      pt.z + (rz / rl) * c.laneOff
+    );
+    c.grp.rotation.set(
+      -Math.asin(THREE.MathUtils.clamp(dy, -0.45, 0.45)),
+      Math.atan2(dx, dz),
+      0
+    );
+  }
+}
 
 function syncCesiumDrone(dt) {
   const C = window.Cesium;
   const v = state.cesiumViewer;
   if (!C || !v) return;
-  // Convert horizontal drone velocity to lat/lng delta
   const mPerDegLat = 111320;
   const mPerDegLng = 111320 * Math.cos(cesiumDrone.lat * Math.PI / 180);
   cesiumDrone.lat += (-drone.vel.z * dt) / mPerDegLat;
   cesiumDrone.lng += (drone.vel.x * dt) / Math.max(1000, mPerDegLng);
-  cesiumDrone.alt = Math.max(35, cesiumDrone.alt + drone.vel.y * dt * 2.0);
+  cesiumDrone.alt = Math.max(12, cesiumDrone.alt + drone.vel.y * dt * 2.0);
   v.camera.setView({
     destination: C.Cartesian3.fromDegrees(cesiumDrone.lng, cesiumDrone.lat, cesiumDrone.alt),
     orientation: {
@@ -1618,17 +2875,36 @@ try {
   if (preKey) document.getElementById('googleTilesKey').value = preKey;
 } catch (_) {}
 
-async function activateCesiumTiles() {
+async function activateCesiumTiles(cityLabelOpt) {
   const apiKey = document.getElementById('googleTilesKey').value.trim();
-  const lat = parseFloat(document.getElementById('cesiumLat').value) || 33.6638;
-  const lng = parseFloat(document.getElementById('cesiumLng').value) || -117.9047;
-  cesiumDrone.lat = lat; cesiumDrone.lng = lng; cesiumDrone.alt = cesiumDrone.alt || 420;
+  const lat = parseFloat(document.getElementById('cesiumLat').value) || 33.6885;
+  const lng = parseFloat(document.getElementById('cesiumLng').value) || -117.8865;
+  cesiumDrone.lat = lat; cesiumDrone.lng = lng;
 
   const guide = document.getElementById('cesiumGuideBox');
-  guide.innerHTML = apiKey
-    ? '<strong>Loading CesiumJS + Google Photorealistic 3D Tiles...</strong>'
-    : '<strong>Loading Keyless 3D Satellite Earth (ArcGIS World Imagery)...</strong> Paste a Google Map Tiles API key anytime to upgrade to Photorealistic 3D Mesh Tiles.';
 
+  // KEYLESS MODE (DEFAULT): Full 3D Sculpted + DEM Terrain, Live Extruded 3D OpenStreetMap Buildings,
+  // 3D Landmarks, 1,350 3D Trees, Animated Building Windows, 260 Walking People, 110 Cars & 12 Flying Airplanes!
+  if (!apiKey) {
+    state.usingGoogleCesium = false;
+    state.worldMode = 'cesium';
+    document.querySelectorAll('[data-world-mode]').forEach(b => b.classList.toggle('active', b.dataset.worldMode === 'cesium'));
+    document.getElementById('cesiumContainer').classList.remove('active');
+    document.getElementById('glViewport').style.visibility = 'visible';
+    proceduralGroup.visible = false;
+    importGroup.visible = false;
+    realTile3DGroup.visible = true;
+
+    const activeChip = document.querySelector('#cesiumPresets .chip.active');
+    const lbl = cityLabelOpt || (activeChip ? activeChip.textContent : `${lat.toFixed(3)}, ${lng.toFixed(3)}`);
+    buildKeylessRealWorld3DCity(lat, lng, lbl);
+    guide.innerHTML = `<strong>Full 3D City &amp; Terrain Active (${lbl})!</strong> Streaming real AWS 3D DEM elevation + OpenStreetMap 3D building extrusions with live room lighting, 260 walking people, 110 driving cars &amp; 12 flying 3D jets. Paste a Google Map Tiles API key anytime for Google Photorealistic 3D Mesh Tiles.`;
+    showToast(`3D Digital Twin Live · ${lbl}`);
+    return;
+  }
+
+  // OPTIONAL GOOGLE PHOTOREALISTIC 3D TILES MODE (When API Key Is Provided)
+  guide.innerHTML = '<strong>Loading CesiumJS + Google Photorealistic 3D Mesh Tiles...</strong>';
   try {
     if (!state.cesiumLoaded) {
       await new Promise((resolve, reject) => {
@@ -1645,42 +2921,45 @@ async function activateCesiumTiles() {
       state.cesiumLoaded = true;
     }
     const C = window.Cesium;
-    document.getElementById('cesiumContainer').classList.add('active');
-    document.getElementById('glViewport').style.visibility = 'hidden';
-
     if (!state.cesiumViewer) {
       const arcgisProvider = await C.ArcGisMapServerImageryProvider.fromUrl(
         'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer'
       );
       state.cesiumViewer = new C.Viewer('cesiumContainer', {
         baseLayer: new C.ImageryLayer(arcgisProvider),
+        contextOptions: { webgl: { preserveDrawingBuffer: true } },
         animation: false, timeline: false, geocoder: false,
         homeButton: false, sceneModePicker: false, baseLayerPicker: false,
         navigationHelpButton: false, fullscreenButton: false, infoBox: false
       });
+      state.cesiumViewer.scene.screenSpaceCameraController.enableInputs = false;
     }
     if (state.cesiumTileset) {
       state.cesiumViewer.scene.primitives.remove(state.cesiumTileset);
       state.cesiumTileset = null;
     }
-    if (apiKey) {
-      const url = `https://tile.googleapis.com/v1/3dtiles/root.json?key=${encodeURIComponent(apiKey)}`;
-      state.cesiumTileset = await C.Cesium3DTileset.fromUrl(url, { showCreditsOnScreen: true });
-      state.cesiumViewer.scene.primitives.add(state.cesiumTileset);
-      state.cesiumViewer.scene.globe.show = false;
-      guide.innerHTML = '<strong>Google Photorealistic 3D Tiles Live!</strong> Use WASD + Space/Shift + Mouse Drag to fly.';
-      document.getElementById('telemWorld').textContent = `Google 3D Tiles · ${lat.toFixed(2)}, ${lng.toFixed(2)}`;
-      showToast('Google Photorealistic 3D Tiles Live');
-    } else {
-      state.cesiumViewer.scene.globe.show = true;
-      guide.innerHTML = '<strong>Keyless 3D Satellite Earth Active!</strong> Flying real-world ArcGIS Satellite imagery with zero API key. Paste a Google Map Tiles key anytime for 3D building meshes.';
-      document.getElementById('telemWorld').textContent = `3D Satellite Globe · ${lat.toFixed(2)}, ${lng.toFixed(2)}`;
-      showToast('Keyless 3D Satellite Globe Live');
-    }
+    const url = `https://tile.googleapis.com/v1/3dtiles/root.json?key=${encodeURIComponent(apiKey)}`;
+    state.cesiumTileset = await C.Cesium3DTileset.fromUrl(url, { showCreditsOnScreen: true });
+    state.cesiumViewer.scene.primitives.add(state.cesiumTileset);
+    state.cesiumViewer.scene.globe.show = false;
+
+    state.usingGoogleCesium = true;
+    realTile3DGroup.visible = false;
+    document.getElementById('cesiumContainer').classList.add('active');
+    document.getElementById('glViewport').style.visibility = 'hidden';
+    guide.innerHTML = '<strong>Google Photorealistic 3D Tiles Live!</strong> Use WASD + Space/Shift + Mouse Drag to fly.';
+    document.getElementById('telemWorld').textContent = `Google 3D Tiles · ${lat.toFixed(2)}, ${lng.toFixed(2)}`;
     setFlightMode('gimbal', false);
+    showToast('Google Photorealistic 3D Tiles Live');
   } catch (err) {
-    guide.innerHTML = `<strong>3D Globe / Tiles Error:</strong> ${err.message}. Check network or API key, or switch back to Procedural 3D.`;
-    showToast('3D Globe load error');
+    // Graceful fallback to Keyless Full-3D Digital Twin if Google API key is invalid!
+    state.usingGoogleCesium = false;
+    document.getElementById('cesiumContainer').classList.remove('active');
+    document.getElementById('glViewport').style.visibility = 'visible';
+    realTile3DGroup.visible = true;
+    buildKeylessRealWorld3DCity(lat, lng);
+    guide.innerHTML = `<strong>Google API Key Rejected (${err.message}) — Switched to Keyless Full-3D Digital Twin!</strong>`;
+    showToast('Fallback -> Keyless Full-3D City Active');
   }
 }
 
@@ -1825,9 +3104,17 @@ function renderWaypointList() {
 }
 
 function captureCanvasFrame(which) {
-  composer.render();
-  const url = renderer.domElement.toDataURL('image/png');
-  const alt = Math.max(0, camera.position.y - (state.worldMode === 'procedural' ? Math.max(0, getTerrainHeight(camera.position.x, camera.position.z)) : 0));
+  let url = '';
+  if (state.worldMode === 'cesium' && state.usingGoogleCesium && state.cesiumViewer) {
+    state.cesiumViewer.render();
+    url = state.cesiumViewer.canvas.toDataURL('image/png');
+  } else {
+    composer.render();
+    url = renderer.domElement.toDataURL('image/png');
+  }
+  const alt = (state.worldMode === 'cesium' && state.usingGoogleCesium)
+    ? cesiumDrone.alt
+    : Math.max(0, camera.position.y - getActiveWorldGroundHeight(camera.position.x, camera.position.z));
   if (which === 'start') {
     state.startFrameUrl = url; state.startAlt = alt;
     document.getElementById('startFrameSlot').innerHTML = `<span class="frame-tag mono">START</span><img src="${url}" alt="Start Frame" />`;
@@ -1920,16 +3207,23 @@ function setWorldMode(mode) {
   document.querySelectorAll('[data-world-mode]').forEach(b => b.classList.toggle('active', b.dataset.worldMode === mode));
   proceduralGroup.visible = (mode === 'procedural');
   importGroup.visible = (mode === 'import');
+  waterPlane.visible = (mode !== 'import');
   if (mode !== 'cesium') {
+    state.usingGoogleCesium = false;
+    realTile3DGroup.visible = false;
     document.getElementById('cesiumContainer').classList.remove('active');
     document.getElementById('glViewport').style.visibility = 'visible';
   }
-  if (mode === 'cesium') openDrawer('cesiumDrawer');
-  else if (mode === 'import') openDrawer('importDrawer');
-  else {
+  if (mode === 'cesium') {
+    openDrawer('cesiumDrawer');
+    activateCesiumTiles();
+  } else if (mode === 'import') {
+    openDrawer('importDrawer');
+  } else {
     document.getElementById('cesiumDrawer').classList.remove('open');
     document.getElementById('importDrawer').classList.remove('open');
     document.getElementById('telemWorld').textContent = state.biomeLabel;
+    rebuildAutopilotCurve();
   }
 }
 
@@ -2059,16 +3353,29 @@ document.getElementById('exportManifestBtn').addEventListener('click', () => {
   showToast('Exported plane08-sky-drone-manifest.json');
 });
 
-// Cesium Drawer Listeners
+// Cesium / Real-World 3D City Tiles Drawer Listeners
 document.querySelectorAll('#cesiumPresets .chip').forEach(ch => ch.addEventListener('click', () => {
+  document.querySelectorAll('#cesiumPresets .chip').forEach(c => c.classList.remove('active'));
+  ch.classList.add('active');
   document.getElementById('cesiumLat').value = ch.dataset.lat;
   document.getElementById('cesiumLng').value = ch.dataset.lng;
   cesiumDrone.lat = parseFloat(ch.dataset.lat);
   cesiumDrone.lng = parseFloat(ch.dataset.lng);
-  cesiumDrone.alt = parseFloat(ch.dataset.alt) || 420;
-  showToast(`Selected ${ch.textContent}`);
+  cesiumDrone.alt = parseFloat(ch.dataset.alt) || 140;
+  activateCesiumTiles(ch.textContent);
 }));
-document.getElementById('launchCesiumBtn').addEventListener('click', activateCesiumTiles);
+document.getElementById('launchCesiumBtn').addEventListener('click', () => {
+  // Check if custom coordinates differ from active chip
+  const latV = parseFloat(document.getElementById('cesiumLat').value);
+  const lngV = parseFloat(document.getElementById('cesiumLng').value);
+  let matchedChipLbl = null;
+  document.querySelectorAll('#cesiumPresets .chip').forEach(c => {
+    const match = Math.hypot(parseFloat(c.dataset.lat) - latV, parseFloat(c.dataset.lng) - lngV) < 0.02;
+    c.classList.toggle('active', match);
+    if (match) matchedChipLbl = c.textContent;
+  });
+  activateCesiumTiles(matchedChipLbl);
+});
 document.getElementById('backToProcBtn').addEventListener('click', () => setWorldMode('procedural'));
 
 // Import Drawer Drag & Drop Listeners
@@ -2125,7 +3432,7 @@ function applyMorphStep(dt) {
   skyUniforms.uSunColor.value.copy(state.cur.sunColor);
 
   scene.fog.color.copy(state.cur.fogColor);
-  scene.fog.density = state.cur.fogDensity;
+  scene.fog.density = (state.worldMode === 'cesium' && !state.usingGoogleCesium) ? 0.00052 : state.cur.fogDensity;
 
   waterUniforms.uSunDir.value.copy(sunDir);
   waterUniforms.uSunColor.value.copy(state.cur.sunColor);
@@ -2179,8 +3486,9 @@ function animate(now) {
   applyMorphStep(dt);
   updateDronePhysics(dt, elapsed);
   if (state.worldMode === 'procedural') updateTerrainChunks(false);
+  updateLiving3DEcosystem(dt, elapsed);
 
-  if (state.worldMode !== 'cesium') {
+  if (!(state.worldMode === 'cesium' && state.usingGoogleCesium)) {
     composer.render();
   }
 
@@ -2202,9 +3510,9 @@ function animate(now) {
   hudAccum += dt;
   if (hudAccum >= 0.08) {
     hudAccum = 0;
-    const alt = state.worldMode === 'cesium'
+    const alt = (state.worldMode === 'cesium' && state.usingGoogleCesium)
       ? cesiumDrone.alt
-      : Math.max(0, camera.position.y - (state.worldMode === 'procedural' ? Math.max(0, getTerrainHeight(camera.position.x, camera.position.z)) : 0));
+      : Math.max(0, camera.position.y - getActiveWorldGroundHeight(camera.position.x, camera.position.z));
     telemAlt.textContent = `${alt.toFixed(1)} m`;
     telemSpeed.textContent = `${drone.vel.length().toFixed(1)} m/s`;
     const focalMm = Math.round(18 / Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)));
