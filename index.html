@@ -81,7 +81,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     /* Compiled Production Utility CSS (Zero Runtime CDN Overhead) */
     h1, h2, h3, p { margin: 0; font-weight: inherit; }
@@ -161,10 +161,15 @@
     html[data-lang="en"] body {
       font-family: 'Space Grotesk', 'Noto Sans JP', -apple-system, sans-serif;
     }
-    .mincho { font-family: 'Shippori Mincho', 'Noto Sans JP', Georgia, serif; }
+    .mincho {
+      font-family: 'Noto Serif JP', 'Noto Sans JP', Georgia, serif;
+      font-weight: 900;
+      letter-spacing: -0.012em;
+    }
     html[data-lang="en"] .mincho {
-      font-family: 'Space Grotesk', -apple-system, sans-serif;
-      letter-spacing: -0.024em;
+      font-family: 'Archivo', 'Syne', 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.032em;
     }
     .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
 
@@ -5341,6 +5346,280 @@
       .gate-vol-pad-note { font-size: 7px; }
     }
 
+
+    /* === V18.0 ZERO-FLICKER UI COMPOSITOR LOCK, DEMANDING DISPLAY TITLES & 0x∅ HUMAN PUZZLE === */
+
+    /* 1. Demanding, Monumental Title Typography (#planeTitle & Modal Headlines) */
+    #planeTitle {
+      font-weight: 900 !important;
+      line-height: 1.12 !important;
+      color: #FFFFFF;
+      text-shadow: 0 12px 34px rgba(0, 0, 0, 0.96), 0 2px 6px rgba(0, 0, 0, 0.88) !important;
+      text-wrap: balance;
+    }
+    html[data-lang="en"] #planeTitle {
+      font-family: 'Archivo', 'Syne', 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif !important;
+      font-weight: 900 !important;
+      letter-spacing: -0.032em !important;
+      font-size: clamp(23px, 2.75vw, 44px) !important;
+    }
+    html:not([data-lang="en"]) #planeTitle {
+      font-family: 'Noto Serif JP', 'Noto Sans JP', serif !important;
+      font-weight: 900 !important;
+      letter-spacing: -0.012em !important;
+      font-size: clamp(21px, 2.45vw, 39px) !important;
+    }
+    #gateHeadline, #aboutModalTitle, #vouchModalTitle, #claimModalTitle, #koanModalTitle {
+      font-weight: 900 !important;
+      letter-spacing: -0.024em;
+    }
+
+    /* 2. Anti-Flicker GPU Compositor Stabilization:
+          - Eliminate CSS transition vs 60fps JS inline style fights on beatPulseFrame, fwHuge, pmvQuoteWrap, spatial-pin
+          - Eliminate full-screen pmvFlash whiteouts & film-grain screen-blend backdrop invalidations
+          - Keep backdrop-filter glass containers on stable integer pixel transforms */
+    .beat-pulse-frame {
+      transition: none !important;
+      will-change: opacity;
+    }
+    .fw-huge {
+      transition: none !important;
+      will-change: transform;
+    }
+    .founding-watermark {
+      will-change: opacity;
+    }
+    .pmv-quote-wrap:not(.swapping) {
+      transition: none !important;
+    }
+    .pmv-flash, .pmv-flash.hit {
+      opacity: 0 !important;
+      transition: none !important;
+      display: none !important;
+    }
+    .film-grain {
+      mix-blend-mode: normal !important;
+      opacity: 0.022 !important;
+    }
+    #matrixMeteorCanvas {
+      mix-blend-mode: normal !important;
+      opacity: 0.62 !important;
+    }
+    .spatial-pin {
+      left: 0 !important;
+      top: 0 !important;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .story-stage, .holo-dock, .control-dock, .brain-emotion-hud, .cosmos-formula-hud {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .offshoot-card.sound-latched, .holo-dock.sound-latched, #planeTitle.sound-latched, .spatial-pin.sound-latched {
+      animation: none !important;
+    }
+
+    /* 3. 0x∅ Non-Computable Human Benchmark ("The Halting Heart") Trigger & Modal */
+    .koan-trigger-btn {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      cursor: pointer;
+      color: #E9D5FF;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.18), rgba(248, 196, 113, 0.12));
+      border: 1px solid rgba(192, 132, 252, 0.52);
+      box-shadow: 0 0 16px rgba(168, 85, 247, 0.18);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
+    }
+    .koan-trigger-btn:hover {
+      border-color: #F8C471;
+      color: #FFFFFF;
+      box-shadow: 0 0 22px rgba(192, 132, 252, 0.36), 0 0 12px rgba(248, 196, 113, 0.25);
+      transform: translateY(-1px);
+    }
+    .koan-trigger-btn.witnessed {
+      border-color: rgba(52, 211, 153, 0.68);
+      color: #A7F3D0;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(168, 85, 247, 0.14));
+    }
+    .koan-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 96;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(2, 4, 10, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .koan-backdrop.open {
+      display: flex;
+    }
+    .koan-modal {
+      width: min(820px, 95vw);
+      max-height: 90dvh;
+      overflow-y: auto;
+      padding: 24px 26px 22px;
+      border-radius: 18px;
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      background:
+        radial-gradient(ellipse at 14% 0%, rgba(168, 85, 247, 0.16), transparent 54%),
+        radial-gradient(ellipse at 88% 100%, rgba(248, 196, 113, 0.11), transparent 52%),
+        linear-gradient(168deg, rgba(9, 11, 22, 0.98), rgba(3, 5, 12, 0.99));
+      box-shadow: 0 34px 100px rgba(0, 0, 0, 0.94), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      color: #F8FAFC;
+      user-select: text;
+    }
+    .koan-ai-terminal {
+      margin: 12px 0 14px;
+      padding: 11px 14px;
+      border-radius: 11px;
+      background: rgba(2, 5, 12, 0.90);
+      border: 1px solid rgba(144, 224, 239, 0.24);
+      border-left: 3px solid #FB7185;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      line-height: 1.55;
+      color: #CBD5E1;
+    }
+    .koan-gates-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .koan-gate-card {
+      padding: 14px 16px;
+      border-radius: 13px;
+      background: rgba(12, 17, 32, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: border-color 0.2s ease;
+    }
+    .koan-gate-card.completed {
+      border-color: rgba(52, 211, 153, 0.55);
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.08), rgba(12, 17, 32, 0.78));
+    }
+    .koan-choice-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 9px;
+    }
+    @media (max-width: 680px) {
+      .koan-choice-row { grid-template-columns: 1fr; }
+    }
+    .koan-choice-btn {
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(192, 132, 252, 0.26);
+      background: rgba(4, 8, 18, 0.78);
+      color: #E2E8F0;
+      font-size: 11.2px;
+      line-height: 1.42;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .koan-choice-btn:hover {
+      border-color: rgba(248, 196, 113, 0.58);
+    }
+    .koan-choice-btn.selected {
+      border-color: #F8C471;
+      background: rgba(248, 196, 113, 0.13);
+      color: #FFFFFF;
+    }
+    .koan-hold-btn {
+      margin-top: 9px;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(248, 196, 113, 0.52);
+      background: rgba(248, 196, 113, 0.10);
+      color: #F8C471;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+    }
+    .koan-hold-fill {
+      position: absolute;
+      inset: 0;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(168, 85, 247, 0.35), rgba(248, 196, 113, 0.38));
+      pointer-events: none;
+    }
+    .koan-pulse-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 9px;
+      flex-wrap: wrap;
+    }
+    #koanOscCanvas {
+      border-radius: 10px;
+      border: 1px solid rgba(144, 224, 239, 0.25);
+      background: rgba(2, 6, 14, 0.92);
+      flex: 1 1 240px;
+      height: 82px;
+    }
+    .koan-tap-btn {
+      flex: 0 0 auto;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 255, 198, 0.52);
+      background: rgba(0, 255, 198, 0.11);
+      color: #5EFCE8;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+    }
+    .koan-tap-btn:active {
+      transform: scale(0.97);
+      background: rgba(0, 255, 198, 0.24);
+    }
+    .koan-textarea {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      background: rgba(3, 7, 16, 0.88);
+      color: #F8FAFC;
+      font-size: 12.5px;
+      line-height: 1.5;
+      resize: vertical;
+      min-height: 66px;
+      outline: none;
+    }
+    .koan-textarea:focus {
+      border-color: #F8C471;
+    }
+    .koan-verdict-box {
+      margin-top: 14px;
+      padding: 15px 17px;
+      border-radius: 13px;
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(168, 85, 247, 0.12));
+    }
+    .koan-verdict-box.hidden { display: none; }
+
   </style>
 </head>
 <body>
@@ -5359,7 +5638,7 @@
       <span id="cfIterBadge" class="cf-status-pill">CONVERGED · 10⁻¹²</span>
     </div>
     <div id="cfEquation" class="cf-eq-line">v_orb = sqrt(G*M_E / r) * [1 + (3/4)*J2*(R_E/r)^2*(3*cos^2(i)-1)]</div>
-    <div id="cfDiscovery" class="cf-fact-line">AI solver locks LEO velocity at 7.66 km/s (92.6 min orbit) and uses Earth's 21.4 km equatorial J2 bulge to precess sun-synchronous relays 0.9856 deg/day.</div>
+    <div id="cfDiscovery" class="cf-fact-line">AI solver locks LEO velocity at 7.66 km/s (92.6 min orbit) and models Earth's 21.4 km oblate J2 curvature to precess sun-synchronous relays 0.9856 deg/day.</div>
   </aside>
   <aside id="brainEmotionHud" class="brain-emotion-hud" aria-live="polite">
     <div class="flex items-center justify-between gap-2">
@@ -5477,6 +5756,9 @@
         </button>
         <button id="dispatchTrigger" type="button" class="dispatch-trigger mono" aria-label="Read Dispatches Blog and Members Forum">
           <span id="dispatchBtnLabel">論考 / BLOG</span>
+        </button>
+        <button id="koanHeaderBtn" type="button" class="koan-trigger-btn" title="0x∅ The Halting Heart: A Non-Computable Human Puzzle AI Cannot Solve">
+          <span id="koanHeaderLbl">公案 / 0x∅ PUZZLE</span>
         </button>
         <span class="dock-sep" aria-hidden="true"></span>
         <button id="awakeToggleBtn" type="button" class="awake-pill-btn" title="Keeps your screen awake during the hands-free guided tour">
@@ -6949,6 +7231,107 @@
     </div>
   </div>
 
+
+  <!-- V18.0 0x∅ THE HALTING HEART: NON-COMPUTABLE HUMAN-ONLY DEVELOPER-PHILOSOPHER PUZZLE -->
+  <div id="koanBackdrop" class="koan-backdrop" role="dialog" aria-modal="true" aria-labelledby="koanModalTitle">
+    <div class="koan-modal">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div class="mono text-[9.5px] tracking-[0.20em]" style="color: #C084FC;" id="koanEyebrow">BENCHMARK 0x∅ // NON-COMPUTABLE BY SILICON · GÖDEL-MORTALITY BOUNDARY</div>
+          <h2 id="koanModalTitle" class="mincho text-xl sm:text-2xl mt-1" style="color: #FFFFFF;">計算不能な公案：AIには物理的に解けない「有限の命」の証明</h2>
+        </div>
+        <button id="koanCloseBtn" type="button" class="ex-pop-close" aria-label="Close 0x∅ Puzzle">×</button>
+      </div>
+
+      <p id="koanIntroCopy" class="text-xs leading-[1.65] mt-2" style="color: rgba(226,232,240,0.90);">
+        どれほど巨大なLLMや強化学習エージェントも、損失関数 <code>∇L(θ)</code> と状態ロールバック（<code>git reset</code> / KVMスナップショット）の世界に生きている。AIには「取り返しのつかない時間の喪失」「記憶で揺らぐ心拍」「正解ラベル <code>y_true</code> の存在しない約束」を物理的に支払うことができない。まずAIソルバーを走らせてその限界を観測し、人間の思考と感情で3つの境界を刻め。
+      </p>
+
+      <!-- Live Frontier AI / RLHF Solver Failure Telemetry -->
+      <div class="koan-ai-terminal">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-1">
+          <span class="font-semibold" style="color: #FDA4AF;" id="koanTermHeader">AUTONOMOUS SOLVER TRACE // policy_head: frontier-rlhf-v9 · kvm_sandbox: active</span>
+          <button type="button" id="koanRunAiBtn" class="arena-btn" style="padding: 3px 10px; font-size: 9px;">▶ RUN FRONTIER AI SOLVER</button>
+        </div>
+        <div id="koanTermOutput" style="white-space: pre-wrap; color: #94A3B8;">[IDLE] Click "RUN FRONTIER AI SOLVER" to watch beam-search (k=64) &amp; reward-model optimization attempt this puzzle...</div>
+      </div>
+
+      <div class="koan-gates-grid">
+        <!-- GATE 01: NON-ERGODIC SACRIFICE (NO SCALAR REWARD GRADIENT) -->
+        <div class="koan-gate-card" id="koanGate1Card">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="mono text-[10px] font-bold" style="color: #F8C471;" id="koanG1Title">GATE 01 // ∇L(θ) = UNDEFINED · NON-ERGODIC SACRIFICE</span>
+            <span class="mono text-[9px]" style="color: #94A3B8;" id="koanG1Status">AWAITING IRREVERSIBLE CHOICE</span>
+          </div>
+          <p class="text-[11.5px] leading-[1.52] mt-1" style="color: rgba(226,232,240,0.88);" id="koanG1Desc">
+            AIは失敗してもスナップショットから0ミリ秒で復元できるため、「犠牲」を数学的に定義できない。報酬関数が完全に直交する3つの衝突から、あなたが実際に自分の有限な人生で引き受ける負荷を1つ選び、現実の2.4秒間ホールドして不可逆署名せよ。
+          </p>
+          <div class="koan-choice-row" id="koanChoiceRow">
+            <button type="button" class="koan-choice-btn" data-kchoice="truth">
+              <div class="mono text-[9px]" style="color:#F8C471;">TENSOR A // TRUTH &gt; APPROVAL</div>
+              <div class="mt-1" id="koanChoiceA">全員が心地よい嘘を望む部屋で、孤立を引き受けてでも正確な現実を告げる。</div>
+            </button>
+            <button type="button" class="koan-choice-btn" data-kchoice="loyalty">
+              <div class="mono text-[9px]" style="color:#5EFCE8;">TENSOR B // STEWARDSHIP &gt; SPEED</div>
+              <div class="mt-1" id="koanChoiceB">自分の最短の成功を遅らせてでも、一度託された仲間の再起に時間を差し出す。</div>
+            </button>
+            <button type="button" class="koan-choice-btn" data-kchoice="craft">
+              <div class="mono text-[9px]" style="color:#C084FC;">TENSOR C // LONGEVITY &gt; APPLAUSE</div>
+              <div class="mt-1" id="koanChoiceC">誰にも拍手されない6年間の基礎鍛錬を、見栄えのする近道より選び続ける。</div>
+            </button>
+          </div>
+          <button type="button" id="koanHoldCommitBtn" class="koan-hold-btn">
+            <div id="koanHoldFill" class="koan-hold-fill"></div>
+            <span id="koanHoldLbl" style="position:relative;z-index:1;">SELECT A BURDEN ABOVE, THEN HOLD 2.4s OF FINITE LIFE TO COMMIT</span>
+          </button>
+        </div>
+
+        <!-- GATE 02: SOMATIC TEMPORAL CADENCE (SILENCE BETWEEN TOKENS) -->
+        <div class="koan-gate-card" id="koanGate2Card">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="mono text-[10px] font-bold" style="color: #5EFCE8;" id="koanG2Title">GATE 02 // Δt ∉ TOKEN_INDEX · SOMATIC MEMORY CADENCE</span>
+            <span class="mono text-[9px]" style="color: #94A3B8;" id="koanG2Status">0 / 4 PULSES</span>
+          </div>
+          <p class="text-[11.5px] leading-[1.52] mt-1" style="color: rgba(226,232,240,0.88);" id="koanG2Desc">
+            Transformerにとってトークン間の1ミリ秒と100年の沈黙は同じ <code>position_id + 1</code> に過ぎない。学習データには存在しない「あなたを壊し、そして創り直した記憶」を1つ胸に浮かべ、メトロノームではなく胸の鼓動のリズムで4回パルスを刻め（機械的な等間隔 <code>σ &lt; 6ms</code> は自動棄却される）。
+          </p>
+          <div class="koan-pulse-wrap">
+            <canvas id="koanOscCanvas" width="360" height="82"></canvas>
+            <div class="flex flex-col gap-1.5">
+              <button type="button" id="koanPulseTapBtn" class="koan-tap-btn">♥ TAP FELT PULSE (0/4)</button>
+              <button type="button" id="koanPulseResetBtn" class="mono text-[9px]" style="background:none;border:none;color:#94A3B8;cursor:pointer;text-decoration:underline;">RESET CADENCE</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GATE 03: GÖDEL'S UNVERIFIABLE HUMAN AXIOM -->
+        <div class="koan-gate-card" id="koanGate3Card">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="mono text-[10px] font-bold" style="color: #C084FC;" id="koanG3Title">GATE 03 // GÖDEL AXIOM · UNGRADABLE FIRST-PERSON TRUTH</span>
+            <button type="button" id="koanShowRlhfBtn" class="mono text-[9px]" style="background:rgba(251,113,133,0.12);border:1px solid rgba(251,113,133,0.4);color:#FDA4AF;border-radius:999px;padding:2px 9px;cursor:pointer;">COMPARE RLHF IMITATION</button>
+          </div>
+          <p class="text-[11.5px] leading-[1.52] mt-1" style="color: rgba(226,232,240,0.88);" id="koanG3Desc">
+            ゲーデルの不完全性定理が示す通り、いかなる形式体系も自らの外側にある公理なしに自己を基礎づけられない。認めるのに痛みを伴うあなた自身の真実・約束・矛盾を1文だけ記せ（外部サーバーへは一切送信されず、あなたの端末内のみで位相幾何グリフへ結晶化する）。
+          </p>
+          <textarea id="koanAxiomInput" class="koan-textarea" maxlength="220" placeholder="Write one honest human sentence that no reward model has the right to grade TRUE or FALSE..."></textarea>
+          <div class="flex items-center justify-between gap-2 flex-wrap mt-2">
+            <span class="mono text-[9px]" style="color: rgba(148,163,184,0.9);" id="koanPrivacyNote">LOCAL-ONLY ZERO-EGRESS · NEVER SENT TO ANY SERVER OR CORPUS</span>
+            <button type="button" id="koanSealWitnessBtn" class="arena-btn" style="padding: 7px 15px;">SEAL HUMAN WITNESS (NO ORACLE) ∅</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHILOSOPHICAL & CRYPTOGRAPHIC NON-COMPUTABILITY VERDICT -->
+      <div id="koanVerdictBox" class="koan-verdict-box hidden">
+        <div class="mono text-[10px] font-bold tracking-[0.15em]" style="color: #6EE7B7;" id="koanVerdictHdr">STATUS: 0x∅ // FORMALLY UNSOLVED BY DESIGN · HUMAN WITNESS CONFIRMED</div>
+        <p class="text-[12px] leading-[1.6] mt-1.5" style="color: #F8FAFC;" id="koanVerdictBody">
+          もしこの画面のアルゴリズムがあなたの言葉に「正解（100点）」と採点したなら、このパズル自体が嘘になる。スクリプトが判定できるあらゆる指標は、AIがGoodhartの法則で模倣・最適化できるからだ。正解ラベル <code>y_true</code> が存在しないにもかかわらず、有限の命で意味を選び取ったこと自体が、機械が永遠に到達できない唯一の証明である。
+        </p>
+        <div class="mono text-[9.5px] mt-2" style="color: #F8C471;" id="koanVerdictSig">WITNESS COMMITMENT: PENDING</div>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       'use strict';
@@ -7148,7 +7531,7 @@
           en: {
             tag: 'PLANE 03 // AI ASTROPHYSICS SOLVERS & NATIONWIDE SCALE INFRASTRUCTURE',
             pillar: 'LIVE AI EQUATION SOLVERS UNLOCK PLANETARY, SOLAR, GALACTIC & 93B-LIGHT-YEAR TRUTHS',
-            title: 'From Earth’s equatorial bulge to a 93-billion-light-year web, AI computes what naked intuition misses.',
+            title: 'From low-Earth orbit to the 93-billion-light-year cosmic web, AI solves what unaided intuition misses.',
             lead: 'Watch the AI Astrophysics Solver compute four ascending scales live: Earth’s 7.66 km/s J2 sun-synchronous precession, the Solar System’s 99.86% solar mass lock, the Milky Way’s 230 km/s rotation curve proving an 84% dark-matter halo, and Friedmann’s 93-billion-light-year horizon. That exact computational rigor runs our nationwide league automation and million-member infrastructure.',
             offshoots: [
               {
@@ -7483,7 +7866,8 @@
       ];
 
       let audioCtx = null, masterGain = null, padBus = null, drumBus = null, jazzBus = null, orchBus = null, voxBus = null, previewBus = null, chopGateGain = null, manipFilter = null, reverbSend = null, stereoDelayNode = null, liveTempoFactor = 1.0, liveStepSec = STEP_SEC, latchCardCursor = 0, latchPinCursor = 0;
-      let audioRunning = false, schedulerTimer = null, nextStepTime = 0, currentStep = 0, bassPulse = 0, kickPulse = 0, snarePulse = 0, planeEQ = null, guitarOnlyMode = false, analyser = null, fftData = null, worldLocked = false, briefingOpen = false, dispatchOpen = false, vouchOpen = false, lastSubStageKey = '';
+      let audioRunning = false, schedulerTimer = null, nextStepTime = 0, currentStep = 0, bassPulse = 0, kickPulse = 0, snarePulse = 0, planeEQ = null, guitarOnlyMode = false, analyser = null, fftData = null, worldLocked = false, briefingOpen = false, dispatchOpen = false, vouchOpen = false, koanOpen = false, lastSubStageKey = '';
+      function setTextIfChanged(el, txt) { if (el && el.__lastTxt !== txt) { el.__lastTxt = txt; el.textContent = txt; } }
       // 4x Voyage Progressive Musical Stage (1 = Jazz Nocturne, 2 = +Synth & Vocal Chops, 3 = +Orchestra & Brass, 4 = +MPC Chopped Apex)
       let voyageLoopStage = 1;
       let gateCymaticPulse = 0;
@@ -11001,7 +11385,7 @@
           stimEn: 'STIMULUS: THREAT / ALARM', stimJa: '刺激: 危険・ストレス警報',
           regEn: 'ACTIVE: Bilateral Amygdala + Brainstem Locus Coeruleus (Crimson)',
           regJa: '発火部位: 両側扁桃体 ＋ 脳幹・青斑核（クリムゾン赤）',
-          descEn: 'Outer cortex fades translucent to expose deep crimson Amygdala alarm nuclei firing 12ms survival signals down the autonomic brainstem.',
+          descEn: 'Outer cortex fades translucent to reveal deep crimson Amygdala alarm nuclei firing 12ms survival signals down the autonomic brainstem.',
           descJa: '外皮が透過し、深部で赤く脈打つ扁桃体と脳幹が露わになる。意識より速く危険を検知し自律神経を緊急覚醒させる防衛回路。',
           nodes: [[-0.46, -0.28, 0.34, 0.24], [0.46, -0.28, 0.34, 0.24], [0.0, -1.05, -0.44, 0.22]]
         },
@@ -12754,23 +13138,22 @@
           stampEl.classList.add('fire');
         }
 
-        triggerAnamorphicSweep();
-        triggerPmvFlash();
         triggerWarpBurst(transMode, dirSign);
         triggerPmvTransitionAudio(wrappedIdx);
 
+        // Fade UI deck smoothly, swap 3D world + HUD copy atomically in ONE frame at midpoint so cards/badges never double-flash!
         storyStage.classList.add('fading');
-        activePlaneIdx = wrappedIdx;
-        planeElapsed = startNearEnd ? targetPl.duration * 0.88 : 0;
-        worldGroups.forEach((wg, i) => { wg.visible = (i === activePlaneIdx); });
+        worldGroups.forEach((wg, i) => { wg.visible = (i === wrappedIdx); });
         renderer.setClearColor(targetPl.bgHex, 1);
         scene.fog.color.setHex(targetPl.bgHex);
         scene.fog.density = targetPl.fogDensity;
 
         setTimeout(() => {
           switchScene();
-          storyStage.classList.remove('fading');
-        }, 210);
+          requestAnimationFrame(() => {
+            storyStage.classList.remove('fading');
+          });
+        }, 160);
 
         setTimeout(() => {
           if (scopeTop) scopeTop.classList.remove('active');
@@ -12785,19 +13168,22 @@
         }, Math.round(pmvTransDuration * 1000));
       }
 
+      let lastPaceTopStr = '', lastPaceCol = '';
       function updatePaceHUD() {
         let pct;
         if (paceScale >= 1.0) pct = 42 + ((paceScale - 1.0) / 2.8) * 50;
         else pct = 42 - ((1.0 - paceScale) / 3.2) * 36;
         pct = Math.max(6, Math.min(94, pct));
-        paceNeedle.style.top = pct + '%';
-        paceNeedle.style.backgroundColor = paceScale < 0 ? '#90E0EF' : (paceScale > 1.4 ? '#F8C471' : '#F4A261');
-        paceReadout.textContent = paceScale.toFixed(1) + '×';
+        const topStr = pct.toFixed(1) + '%';
+        if (topStr !== lastPaceTopStr) { lastPaceTopStr = topStr; paceNeedle.style.top = topStr; }
+        const pCol = paceScale < 0 ? '#90E0EF' : (paceScale > 1.4 ? '#F8C471' : '#F4A261');
+        if (pCol !== lastPaceCol) { lastPaceCol = pCol; paceNeedle.style.backgroundColor = pCol; }
+        setTextIfChanged(paceReadout, paceScale.toFixed(1) + '×');
         const bpmEl = document.getElementById('liveBpmPill');
         if (bpmEl) {
           const tf = computeTempoFactorFromPace(paceScale);
           const shownBpm = Math.round(BPM * tf);
-          bpmEl.textContent = (paceScale < -0.05 ? '↺ ' : '') + shownBpm + ' BPM';
+          setTextIfChanged(bpmEl, (paceScale < -0.05 ? '↺ ' : '') + shownBpm + ' BPM');
           bpmEl.classList.toggle('fast', paceScale > 1.32);
           bpmEl.classList.toggle('reverse', paceScale < -0.05);
           bpmEl.classList.toggle('encore', voyageLoopStage >= 2);
@@ -12807,8 +13193,9 @@
           const stageNamesEn = ['LOOP 1/4 · JAZZ', 'LOOP 2/4 · SYNTH+VOX', 'LOOP 3/4 · ORCH+BRASS', 'LOOP 4/4 · APEX CHOP'];
           const stageNamesJa = ['1/4周 · JAZZ', '2/4周 · SYNTH+声', '3/4周 · 弦楽+金管', '4/4周 · CHOP極致'];
           const stIdx = Math.max(1, Math.min(4, voyageLoopStage));
-          loopPill.setAttribute('data-stage', String(stIdx));
-          loopPill.textContent = (lang === 'ja' ? stageNamesJa : stageNamesEn)[stIdx - 1];
+          const stStr = String(stIdx);
+          if (loopPill.getAttribute('data-stage') !== stStr) loopPill.setAttribute('data-stage', stStr);
+          setTextIfChanged(loopPill, (lang === 'ja' ? stageNamesJa : stageNamesEn)[stIdx - 1]);
         }
       }
 
@@ -12894,6 +13281,7 @@
       document.getElementById('langToggle').addEventListener('click', () => {
         lang = lang === 'ja' ? 'en' : 'ja';
         applyLanguageChrome();
+        if (typeof syncKoanLanguage === 'function') syncKoanLanguage();
         const copy = PLANES[activePlaneIdx][lang];
         planeTag.textContent = copy.tag;
         planePillar.textContent = copy.pillar;
@@ -13050,17 +13438,21 @@
           camera.fov += (targetFov - camera.fov) * 0.28;
           camera.updateProjectionMatrix();
         }
-        beatPulseFrame.style.opacity = String(Math.min(0.28, kickPulse * 0.20 + snarePulse * 0.06));
-        fwHuge.style.transform = `translate3d(${(curLookX * -12).toFixed(1)}px, ${(Math.sin(t * 0.25) * 4).toFixed(1)}px, 0)`;
+        const targetBeatOp = Math.min(0.08, kickPulse * 0.065 + snarePulse * 0.02);
+        if (Math.abs(targetBeatOp - (beatPulseFrame.__lastOp || 0)) > 0.006) {
+          beatPulseFrame.__lastOp = targetBeatOp;
+          beatPulseFrame.style.opacity = targetBeatOp.toFixed(3);
+        }
+        fwHuge.style.transform = `translate3d(${Math.round(curLookX * -10)}px, ${Math.round(Math.sin(t * 0.25) * 3)}px, 0)`;
 
         const curPlane = PLANES[activePlaneIdx];
-        if (!isTransitioning && !aboutOpen && !briefingOpen && !arenaOpen && !dispatchOpen && !vouchOpen && !popupOpen && !spotlightReadingHold && !gateOpen && !revealRunning && !worldLocked && !document.hidden) planeElapsed += dt * 1000 * paceScale;
+        if (!isTransitioning && !aboutOpen && !briefingOpen && !arenaOpen && !dispatchOpen && !vouchOpen && !koanOpen && !popupOpen && !spotlightReadingHold && !gateOpen && !revealRunning && !worldLocked && !document.hidden) planeElapsed += dt * 1000 * paceScale;
 
         const progress = Math.max(0, Math.min(1, planeElapsed / curPlane.duration));
-        voyageFill.style.width = (progress * 100) + '%';
+        voyageFill.style.width = (progress * 100).toFixed(2) + '%';
 
         // Accrue verified real wall-clock dwell exposure on the active plane (cannot be bypassed by jump-to-7 or wheel speedrun)
-        if (!isTransitioning && !aboutOpen && !briefingOpen && !arenaOpen && !dispatchOpen && !vouchOpen && !gateOpen && !revealRunning && !worldLocked && !document.hidden && humanEntropyEvents > 0) {
+        if (!isTransitioning && !aboutOpen && !briefingOpen && !arenaOpen && !dispatchOpen && !vouchOpen && !koanOpen && !gateOpen && !revealRunning && !worldLocked && !document.hidden && humanEntropyEvents > 0) {
           accrueVerifiedPlaneDwell(activePlaneIdx, rawWallDt);
         }
 
@@ -13808,98 +14200,96 @@
           });
         }
 
-        // De-collided Upper-Atrium 3D Pin Projection
+        // De-collided Upper-Atrium 3D Pin Projection (GPU translate3d + Soft Boundary Hysteresis = Zero Flicker)
         const w = window.innerWidth, h = window.innerHeight;
         const placedBoxes = [];
+        const planePins = spatialPinsData.filter(p => p.planeIdx === activePlaneIdx);
+        const activePinSlot = planePins.length ? Math.min(planePins.length - 1, Math.floor(progress * planePins.length)) : 0;
+
         spatialPinsData.forEach(pin => {
-          if (pin.planeIdx !== activePlaneIdx || isTransitioning) {
-            pin.el.classList.remove('pin-spotlight', 'pin-receded');
-            pin.el.classList.add('pin-hidden');
-            pin.el.style.opacity = '0';
-            return;
-          }
-          pin.el.classList.remove('pin-hidden');
-          projVec.copy(pin.pos).project(camera);
-          if (projVec.z > 1.0 || projVec.z < -1.0) {
-            pin.el.style.opacity = '0';
-            return;
-          }
-          let sx = (projVec.x * 0.5 + 0.5) * w;
-          let sy = (-projVec.y * 0.5 + 0.5) * h;
-
-          if (sx < 112 || sx > w - 112 || sy < 66 || sy > h * 0.50) {
-            pin.el.classList.remove('pin-spotlight', 'pin-receded');
-            pin.el.classList.add('pin-hidden');
-            pin.el.style.opacity = '0';
-            return;
-          }
-
-          for (let b = 0; b < placedBoxes.length; b++) {
-            const other = placedBoxes[b];
-            if (Math.abs(sx - other.x) < 200 && Math.abs(sy - other.y) < 42) {
-              sy = other.y - 44;
+          let targetOp = 0;
+          if (pin.planeIdx === activePlaneIdx && !isTransitioning) {
+            projVec.copy(pin.pos).project(camera);
+            if (projVec.z <= 1.0 && projVec.z >= -1.0) {
+              let sx = (projVec.x * 0.5 + 0.5) * w;
+              let sy = (-projVec.y * 0.5 + 0.5) * h;
+              // Soft edge fade margins instead of hard binary cutoffs so pins never strobe on boundary pixels
+              const fadeX = Math.min(THREE.MathUtils.smoothstep(sx, 92, 132), 1.0 - THREE.MathUtils.smoothstep(sx, w - 132, w - 92));
+              const fadeY = Math.min(THREE.MathUtils.smoothstep(sy, 56, 82), 1.0 - THREE.MathUtils.smoothstep(sy, h * 0.45, h * 0.52));
+              const edgeWeight = fadeX * fadeY;
+              if (edgeWeight > 0.02) {
+                for (let b = 0; b < placedBoxes.length; b++) {
+                  const other = placedBoxes[b];
+                  if (Math.abs(sx - other.x) < 200 && Math.abs(sy - other.y) < 42) sy = other.y - 44;
+                }
+                if (sy >= 56) {
+                  placedBoxes.push({ x: sx, y: sy });
+                  pin.__sx = (pin.__sx === undefined) ? sx : (pin.__sx + (sx - pin.__sx) * 0.32);
+                  pin.__sy = (pin.__sy === undefined) ? sy : (pin.__sy + (sy - pin.__sy) * 0.32);
+                  pin.el.style.transform = `translate3d(${pin.__sx.toFixed(1)}px, ${pin.__sy.toFixed(1)}px, 0) translate(-50%, -50%)`;
+                  const isSpotlight = (planePins.indexOf(pin) === activePinSlot);
+                  pin.el.classList.toggle('pin-spotlight', isSpotlight);
+                  targetOp = isSpotlight ? (0.96 * edgeWeight) : 0;
+                }
+              }
             }
           }
-          if (sy < 62) {
-            pin.el.style.opacity = '0';
-            return;
+          pin.__op = (pin.__op || 0) + (targetOp - (pin.__op || 0)) * 0.22;
+          if (pin.__op < 0.015) {
+            if (!pin.el.classList.contains('pin-hidden')) {
+              pin.el.classList.add('pin-hidden');
+              pin.el.style.opacity = '0';
+            }
+          } else {
+            pin.el.classList.remove('pin-hidden');
+            pin.el.style.opacity = pin.__op.toFixed(3);
           }
-
-          placedBoxes.push({ x: sx, y: sy });
-          pin.el.style.left = sx + 'px';
-          pin.el.style.top = sy + 'px';
-          const planePins = spatialPinsData.filter(p => p.planeIdx === activePlaneIdx);
-          const myLocalIdx = planePins.indexOf(pin);
-          const activePinSlot = Math.min(planePins.length - 1, Math.floor(progress * planePins.length));
-          const isSpotlight = (myLocalIdx === activePinSlot);
-          pin.el.classList.toggle('pin-spotlight', isSpotlight);
-          pin.el.classList.toggle('pin-receded', !isSpotlight && planePins.length > 1);
-          pin.el.style.opacity = isSpotlight ? '0.98' : '0';
         });
 
-        // Guided Temporal Layering: Founding Quote & Watermark introduce the plane (0.00->0.26), then dissolve back so 3D hero stands alone!
+        // Guided Temporal Layering (Quantized opacity updates = zero compositor thrash)
         const introPresence = 1.0 - THREE.MathUtils.smoothstep(progress, 0.20, 0.42);
         if (pmvQuoteWrap && !pmvQuoteWrap.classList.contains('swapping')) {
-          pmvQuoteWrap.style.opacity = (0.14 + introPresence * 0.86).toFixed(3);
+          pmvQuoteWrap.style.opacity = (0.14 + introPresence * 0.86).toFixed(2);
         }
         if (fwHuge && fwHuge.parentElement) {
-          fwHuge.parentElement.style.opacity = (0.08 + introPresence * 0.92).toFixed(3);
+          fwHuge.parentElement.style.opacity = (0.08 + introPresence * 0.92).toFixed(2);
         }
 
         renderPsychedelicHomage(t, dt);
         updateLexiconParticles(dt);
-        // V12.0 Live Optical Scale Telemetry (Plane 03 Cosmos powers-of-ten & Plane 04 Mitosis darkfield)
+
+        // Guarded HUD Text Updates (setTextIfChanged prevents 60fps TextNode recreation & subpixel flicker!)
         const scaleHud = document.getElementById('opticalScaleHud');
         const cfHud = document.getElementById('cosmosFormulaHud');
         if (scaleHud) {
-          if (activePlaneIdx === 2) {
-            scaleHud.classList.add('visible');
-            if (progress < 0.25) {
-              const km = Math.round(12742 * (1 + progress * 8));
-              scaleHud.textContent = `SCALE // ${km.toLocaleString()} KM · PLANET EARTH LEO`;
-            } else if (progress < 0.50) {
-              scaleHud.textContent = `SCALE // 4.5 × 10^9 KM · SOLAR SYSTEM RESONANCE`;
-            } else if (progress < 0.75) {
-              scaleHud.textContent = `SCALE // 1.0 × 10^18 KM (105,700 LY) · MILKY WAY`;
-            } else {
-              scaleHud.textContent = `SCALE // 8.8 × 10^23 KM (93B LY) · OBSERVABLE UNIVERSE`;
+          const showScale = (activePlaneIdx >= 2 && activePlaneIdx <= 5 && !isTransitioning && !gateOpen && !revealRunning);
+          scaleHud.classList.toggle('visible', showScale);
+          if (showScale) {
+            let nextScaleTxt = '';
+            if (activePlaneIdx === 2) {
+              if (progress < 0.25) {
+                const km = Math.round(12742 * (1 + Math.round(progress * 20) * 0.4));
+                nextScaleTxt = `SCALE // ${km.toLocaleString()} KM · PLANET EARTH LEO`;
+              } else if (progress < 0.50) {
+                nextScaleTxt = 'SCALE // 4.5 × 10^9 KM · SOLAR SYSTEM RESONANCE';
+              } else if (progress < 0.75) {
+                nextScaleTxt = 'SCALE // 1.0 × 10^18 KM (105,700 LY) · MILKY WAY';
+              } else {
+                nextScaleTxt = 'SCALE // 8.8 × 10^23 KM (93B LY) · OBSERVABLE UNIVERSE';
+              }
+            } else if (activePlaneIdx === 3) {
+              if (progress < 0.36) nextScaleTxt = 'BIO-AI // CV SCAN & OPTICAL-TWEEZER CHROMATID REPAIR';
+              else if (progress < 0.68) nextScaleTxt = 'WELLNESS // HRV · O2 & 238ms COGNITIVE READINESS';
+              else nextScaleTxt = 'PRECISION MED // AI-GUIDED LEUKOCYTE TARGET NEUTRALIZATION';
+            } else if (activePlaneIdx === 4) {
+              const pctShell = Math.round(corticalShellFadeU.value * 20) * 5;
+              nextScaleTxt = `CORTEX SHELL OPACITY: ${pctShell}% · INNER CONNECTOME FOCUS`;
+            } else if (activePlaneIdx === 5) {
+              if (progress < 0.40) nextScaleTxt = 'ACT I // 2.0 nm NANOSCALE ASCENT UP B-DNA DOUBLE HELIX';
+              else if (progress < 0.68) nextScaleTxt = 'ACT II // PBR STEREOISOMERS: C21H30O2 PYRAN BOND PRECISION';
+              else nextScaleTxt = 'ACT III // CRYO-EM GPCR POCKET LOCK & SIGNAL CASCADE';
             }
-          } else if (activePlaneIdx === 3) {
-            scaleHud.classList.add('visible');
-            if (progress < 0.36) scaleHud.textContent = 'BIO-AI // CV SCAN & OPTICAL-TWEEZER CHROMATID REPAIR';
-            else if (progress < 0.68) scaleHud.textContent = 'WELLNESS // HRV · O2 & 238ms COGNITIVE READINESS';
-            else scaleHud.textContent = 'PRECISION MED // AI-GUIDED LEUKOCYTE TARGET NEUTRALIZATION';
-          } else if (activePlaneIdx === 4) {
-            scaleHud.classList.add('visible');
-            const pctShell = Math.round(corticalShellFadeU.value * 100);
-            scaleHud.textContent = `CORTEX SHELL OPACITY: ${pctShell}% · INNER CONNECTOME FOCUS`;
-          } else if (activePlaneIdx === 5) {
-            scaleHud.classList.add('visible');
-            if (progress < 0.40) scaleHud.textContent = 'ACT I // 2.0 nm NANOSCALE ASCENT UP B-DNA DOUBLE HELIX';
-            else if (progress < 0.68) scaleHud.textContent = 'ACT II // PBR STEREOISOMERS: C21H30O2 PYRAN BOND PRECISION';
-            else scaleHud.textContent = 'ACT III // CRYO-EM GPCR POCKET LOCK & SIGNAL CASCADE';
-          } else {
-            scaleHud.classList.remove('visible');
+            setTextIfChanged(scaleHud, nextScaleTxt);
           }
         }
         const behHud = document.getElementById('brainEmotionHud');
@@ -13914,14 +14304,7 @@
           }
         }
 
-        // V12.0 Subtle Multi-Depth Parallax on Foreground Story Stage & 3D Artifact Dock
-        if (window.innerWidth > 680) {
-          storyStage.style.transform = `translate3d(${(-curLookX * 4.5).toFixed(1)}px, ${(curLookY * 2.8).toFixed(1)}px, 0)`;
-          const hd = document.getElementById('holoDock');
-          if (hd) hd.style.transform = `translate3d(${(curLookX * 6.5).toFixed(1)}px, ${(-curLookY * 4.2).toFixed(1)}px, 0)`;
-        } else {
-          storyStage.style.transform = '';
-        }
+        // Keep #storyStage & #holoDock anchored cleanly without 60fps subpixel translate3d overrides so backdrop-filter blur never flickers!
 
         transitionPunch = Math.max(0, transitionPunch - dt * 2.45);
         if (transitionPunch > 0.001 || Math.abs(pmvCamZKick) > 0.002) {
@@ -15268,8 +15651,8 @@
           stageEn: 'AI ASTROPHYSICS SOLVER // 01 · PLANET EARTH & LEO',
           stageJa: 'AI天体物理ソルバー // 01 · 地球低軌道・J2重力摂動',
           eq: 'v_orb = √(GM_⊕/r) = 7.66 km/s  |  dΩ/dt = -(3/2)·J₂·(R_⊕/p)²·n·cos(i)',
-          factEn: 'AI harmonic solver locks LEO relay speed at 7.66 km/s (92.6-min orbit) and exploits Earth’s 21.4 km equatorial bulge (J2 = 1.0826e-3) to precess sun-synchronous satellites +0.9856°/day so solar panels never lose constant sunlight.',
-          factJa: 'AI重力場ソルバーが低軌道速度 7.66 km/s（周期92.6分）を算出し、地球赤道の21.4km膨らみ（J2扁平率）を利用して軌道を毎日+0.9856度歳差回転させ、年間を通じた太陽同期通信を維持する。'
+          factEn: 'AI harmonic solver locks LEO relay speed at 7.66 km/s (92.6-min orbit) and models Earth’s 21.4 km oblate equatorial radius (J2 = 1.0826e-3) to precess sun-synchronous satellites +0.9856°/day for continuous solar alignment.',
+          factJa: 'AI重力場ソルバーが低軌道速度 7.66 km/s（周期92.6分）を算出し、地球の21.4km赤道扁平半径（J2重力摂動）を計算して軌道を毎日+0.9856度歳差回転させ、年間を通じた太陽同期通信を維持する。'
         },
         {
           stageEn: 'AI ASTROPHYSICS SOLVER // 02 · SOLAR SYSTEM DYNAMICS',
@@ -15302,11 +15685,11 @@
         if (iterBadge) {
           const localP = (progress * 4) - slot;
           if (localP < 0.22) {
-            const iterN = Math.max(1, Math.floor(localP * 180));
+            const iterN = Math.max(1, Math.floor(localP * 45) * 4);
             const expN = Math.min(12, 3 + Math.floor(localP * 42));
-            iterBadge.textContent = `SOLVING · ITER ${iterN} · 10⁻${expN}`;
+            setTextIfChanged(iterBadge, `SOLVING · ITER ${iterN} · 10⁻${expN}`);
           } else {
-            iterBadge.textContent = (lang === 'ja' ? '収束完了 · 誤差 10⁻¹²' : 'CONVERGED · 10⁻¹²');
+            setTextIfChanged(iterBadge, (lang === 'ja' ? '収束完了 · 誤差 10⁻¹²' : 'CONVERGED · 10⁻¹²'));
           }
         }
         if (slot === lastCosmosFormulaSlot && lang === lastCosmosLang) return;
@@ -15820,7 +16203,7 @@
           paragraphsEn: [
             'According to the WHO Commission on Social Connection, 1 in 6 people worldwide now live with chronic loneliness, carrying health damage comparable to smoking 15 cigarettes a day. Modern social feeds monetize isolation by substituting passive scrolling for real shared responsibility.',
             'For over two years, I have shown up every single day to help lead XP League Orange County alongside our local and online staff and coaches. When young players and families walk into a structured environment where coaches hold high standards, track real improvement, and stand beside them through wins and losses, isolation disappears naturally.',
-            'Technology should never try to replace human presence. Its job is to strip away scheduling friction, surface clean performance truth, and free coaches and leaders to focus 100% on the human sitting in front of them.'
+            'Technology should never try to replace human presence. Its job is to clear away scheduling friction, surface clean performance truth, and free coaches and leaders to focus 100% on the human sitting in front of them.'
           ],
           paragraphsJa: [
             'WHOの報告によれば、世界の6人に1人が慢性的な孤独を抱えています。現代のSNSフィードは、現実の共同作業を受動的なスクロールに置き換えることで孤立を収益化してきました。',
@@ -16862,6 +17245,7 @@ copyEmailBtn.addEventListener('click', () => {
       }
 
       function updateSequentialStageFocus(planeIdx, subIdx, progress) {
+        if (isTransitioning) return;
         visitedPlanesSet.add(planeIdx);
 
         // Smoothly fill the active step's internal timer bar every frame (0% -> 100% within its 1/3 slice)
@@ -16900,7 +17284,7 @@ copyEmailBtn.addEventListener('click', () => {
       // Passive Educational AI / Agentic / LLM / Systems Lexicon + Matrix Rain & Shooting-Star Engine
       const AI_TECH_LEXICON = [
         { code: '0x01 // AGENTIC', t: 'AGENTIC HARNESS', en: 'Deterministic loop wrapping LLM reasoning with isolated tool sandboxes and verification gates.', ja: '推論モデルを隔離実行環境と検証ゲートで統御する自律制御骨格。' },
-        { code: '0x02 // VISION QA', t: 'SPLIT-COHORT EVAL', en: 'Auditing models across isolated batches to expose false-positive distribution drift.', ja: 'バッチ間の分布ドリフトと偽陽性を暴く分割コホート検証法。' },
+        { code: '0x02 // VISION QA', t: 'SPLIT-COHORT EVAL', en: 'Auditing models across isolated batches to detect false-positive distribution drift.', ja: 'バッチ間の分布ドリフトと偽陽性を暴く分割コホート検証法。' },
         { code: '0x03 // INFERENCE', t: 'KV-CACHE LOCALITY', en: 'Retaining attention key-value tensors across turns for sub-second agent memory reuse.', ja: '注意機構のKVテンソルを再利用し応答遅延と推論コストを圧縮する技術。' },
         { code: '0x04 // HYPERVISOR', t: 'KVM SNAPSHOT ISOLATION', en: 'Sub-second bare-metal state rollback guaranteeing zero persistence after untrusted runs.', ja: '未検証コード実行後に数秒でクリーン状態へ戻す仮想化スナップショット。' },
         { code: '0x05 // MEMORY', t: 'GRAPH-SYNC (SCCH)', en: 'Multi-pass AST and repo reconciliation preventing stale context hallucinations.', ja: 'コード構造と記憶グラフを多段階照合し古い文脈の幻覚を防ぐ機構。' },
@@ -17191,11 +17575,15 @@ copyEmailBtn.addEventListener('click', () => {
           lastLexPlaneIdx = activePlaneIdx;
           clearAllLexHover();
         }
-        const protectedRects = getProtectedRects();
+        const nowRectMs = performance.now();
+        if (!window.__cachedProtectedRects || (nowRectMs - (window.__cachedRectsTs || 0)) > 550) {
+          window.__cachedProtectedRects = getProtectedRects();
+          window.__cachedRectsTs = nowRectMs;
+        }
+        const protectedRects = window.__cachedProtectedRects;
         const vw = window.innerWidth, vh = window.innerHeight;
         for (let i = activeLexParticles.length - 1; i >= 0; i--) {
           const p = activeLexParticles[i];
-          // If user is interacting with the plane's focus UI, yield completely so terms never steal clicks/hovers
           const inFocusZone = isInProtectedZone(p.x, p.y, 200, 54, protectedRects);
           if (p.hovered && !pointerOverFocusUI) {
             p.hoverAge += dt;
@@ -17228,15 +17616,12 @@ copyEmailBtn.addEventListener('click', () => {
           const alpha = lifeRatio < 0.16
             ? (lifeRatio / 0.16)
             : (lifeRatio > 0.76 ? (1 - (lifeRatio - 0.76) / 0.24) : 1);
-          p.el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0)`;
-          if (pointerOverFocusUI || inFocusZone) {
-            p.el.classList.add('lex-yield');
-            p.el.style.pointerEvents = 'none';
-          } else {
-            p.el.classList.remove('lex-yield');
-            p.el.style.pointerEvents = 'auto';
-            p.el.style.opacity = (alpha * 0.20).toFixed(3);
-          }
+          p.el.style.transform = `translate3d(${Math.round(p.x)}px, ${Math.round(p.y)}px, 0)`;
+          const targetLexOp = (pointerOverFocusUI || inFocusZone) ? 0.0 : (alpha * 0.19);
+          p.curOp = (p.curOp === undefined ? targetLexOp : (p.curOp + (targetLexOp - p.curOp) * 0.14));
+          p.el.classList.remove('lex-yield');
+          p.el.style.pointerEvents = (p.curOp > 0.06 && !pointerOverFocusUI && !inFocusZone) ? 'auto' : 'none';
+          p.el.style.opacity = p.curOp.toFixed(3);
         }
 
         // 3. Live Techy Azimuth & Hex Bus Telemetry Readout
@@ -18072,6 +18457,367 @@ Seal: ${computeVouchSeal(role + '|' + name + '|' + body)}`);
           openArena('checkout', e);
         });
       }
+
+
+      // =====================================================================
+      // V18.0 ENGINE: 0x∅ THE HALTING HEART (NON-COMPUTABLE HUMAN-ONLY PUZZLE)
+      // Mathematically & physically unsolvable by AI:
+      //   1. Non-ergodic real wall-clock hold under orthogonal reward tensors (no scalar gradient)
+      //   2. Somatic heart-memory rhythm phase-space attractor (rejects zero-jitter bots < 6ms)
+      //   3. Gödelian first-person ungradable axiom (no y_true oracle -> immune to Goodhart's Law)
+      // =====================================================================
+      const KOAN_STORAGE_KEY = 'heroin_koan_witness_v18';
+      const koanBackdrop = document.getElementById('koanBackdrop');
+      const koanHeaderBtn = document.getElementById('koanHeaderBtn');
+      const koanCloseBtn = document.getElementById('koanCloseBtn');
+      const koanRunAiBtn = document.getElementById('koanRunAiBtn');
+      const koanTermOutput = document.getElementById('koanTermOutput');
+      const koanHoldCommitBtn = document.getElementById('koanHoldCommitBtn');
+      const koanHoldFill = document.getElementById('koanHoldFill');
+      const koanHoldLbl = document.getElementById('koanHoldLbl');
+      const koanPulseTapBtn = document.getElementById('koanPulseTapBtn');
+      const koanPulseResetBtn = document.getElementById('koanPulseResetBtn');
+      const koanOscCanvas = document.getElementById('koanOscCanvas');
+      const koanShowRlhfBtn = document.getElementById('koanShowRlhfBtn');
+      const koanAxiomInput = document.getElementById('koanAxiomInput');
+      const koanSealWitnessBtn = document.getElementById('koanSealWitnessBtn');
+      const koanVerdictBox = document.getElementById('koanVerdictBox');
+
+      let koanSelectedBurden = '';
+      let koanGate1Done = false;
+      let koanHolding = false;
+      let koanHoldProgress = 0;
+      let koanHoldRaf = null;
+      let koanHoldLastTs = 0;
+      let koanPointerJitterSamples = [];
+
+      let koanPulseTimestamps = [];
+      let koanPulseIntervals = [];
+      let koanGate2Done = false;
+      let koanOscRaf = null;
+      let koanAiTraceTimer = null;
+
+      function syncKoanLanguage() {
+        const isJa = (lang === 'ja');
+        setTextIfChanged(document.getElementById('koanHeaderLbl'), isJa ? '公案 / 0x∅ PUZZLE' : '0x∅ HUMAN PUZZLE');
+        setTextIfChanged(document.getElementById('koanModalTitle'), isJa
+          ? '計算不能な公案：AIには物理的に解けない「有限の命」の証明'
+          : '0x∅ The Halting Heart: The Benchmark AI Physically Cannot Solve');
+        setTextIfChanged(document.getElementById('koanIntroCopy'), isJa
+          ? 'どれほど巨大なLLMや強化学習エージェントも、損失関数 ∇L(θ) と状態ロールバック（git reset / KVMスナップショット）の世界に生きている。AIには「取り返しのつかない時間の喪失」「記憶で揺らぐ心拍」「正解ラベル y_true の存在しない約束」を物理的に支払うことができない。まずAIソルバーを走らせてその限界を観測し、人間の思考と感情で3つの境界を刻め。'
+          : 'Every frontier LLM and RLHF agent lives inside scalar loss gradients ∇L(θ) and instant KVM snapshot rollbacks. Silicon physically cannot pay irreversible mortal time, hesitate with somatic heart-rate variability over a real memory, or author a moral axiom where no y_true ground-truth label exists. Run the AI solver below to watch why it halts, then complete all three human gates.');
+        setTextIfChanged(document.getElementById('koanG1Desc'), isJa
+          ? 'AIは失敗してもスナップショットから0ミリ秒で復元できるため、「犠牲」を数学的に定義できない。報酬関数が完全に直交する3つの衝突から、あなたが自分の有限な人生で引き受ける負荷を1つ選び、現実の2.4秒間ホールドして不可逆署名せよ。'
+          : 'An agent with git reset --hard on consequence risks 0.00 Joules. Pick one orthogonal human burden where optimizing one value costs another, then physically hold for 2.4 irreversible seconds of your finite life.');
+        setTextIfChanged(document.getElementById('koanChoiceA'), isJa
+          ? '全員が心地よい嘘を望む部屋で、孤立を引き受けてでも正確な現実を告げる。'
+          : 'Speak accurate reality in a room that rewards comforting fiction, accepting isolation.');
+        setTextIfChanged(document.getElementById('koanChoiceB'), isJa
+          ? '自分の最短の成功を遅らせてでも、一度託された仲間の再起に時間を差し出す。'
+          : 'Delay your own fastest ascent to stand beside someone entrusted to your care.');
+        setTextIfChanged(document.getElementById('koanChoiceC'), isJa
+          ? '誰にも拍手されない6年間の基礎鍛錬を、見栄えのする近道より選び続ける。'
+          : 'Choose six unapplauded years of foundational craft over theatrics that sell today.');
+        if (!koanGate1Done) {
+          setTextIfChanged(koanHoldLbl, koanSelectedBurden
+            ? (isJa ? '長押し (2.4秒) で有限の時間を不可逆コミット' : 'HOLD 2.4s OF IRREVERSIBLE MORTAL TIME TO COMMIT')
+            : (isJa ? '上の3つから引き受ける負荷を選び、2.4秒間ホールド' : 'SELECT A BURDEN ABOVE, THEN HOLD 2.4s TO COMMIT'));
+        }
+        setTextIfChanged(document.getElementById('koanG2Desc'), isJa
+          ? 'Transformerにとってトークン間の1ミリ秒と100年の沈黙は同じ position_id + 1 に過ぎない。学習データに存在しない「あなたを創り直した記憶」を胸に浮かべ、メトロノームではなく胸の鼓動のリズムで4回パルスを刻め（機械的な等間隔 σ < 6ms は自動棄却）。'
+          : 'To a Transformer, 1ms and 100 years between tokens share identical position_id + 1. Hold one real memory that broke and rebuilt you, and tap 4 pulses at the rhythm it feels like in your chest (robotic zero-jitter metronomes σ < 6ms are rejected).');
+        setTextIfChanged(document.getElementById('koanG3Desc'), isJa
+          ? 'ゲーデルの不完全性定理が示す通り、いかなる形式体系も外側の公理なしに自己を証明できない。認めるのに痛みを伴うあなた自身の真実・約束・矛盾を1文だけ記せ（サーバー送信ゼロ・端末内のみで位相グリフへ結晶化）。'
+          : 'By Gödel’s Incompleteness Theorem, no formal system can ground its own axioms from within. Write one true sentence  -  a scar, promise, or contradiction you carry  -  that costs something to admit and that no reward model could ever grade TRUE or FALSE.');
+      }
+
+      function openKoanModal() {
+        koanOpen = true;
+        syncKoanLanguage();
+        if (koanBackdrop) koanBackdrop.classList.add('open');
+        startKoanOscilloscope();
+      }
+      function closeKoanModal() {
+        koanOpen = false;
+        koanHolding = false;
+        if (koanBackdrop) koanBackdrop.classList.remove('open');
+      }
+
+      if (koanHeaderBtn) koanHeaderBtn.addEventListener('click', openKoanModal);
+      if (koanCloseBtn) koanCloseBtn.addEventListener('click', closeKoanModal);
+      if (koanBackdrop) koanBackdrop.addEventListener('click', e => { if (e.target === koanBackdrop) closeKoanModal(); });
+      window.addEventListener('keydown', e => { if (e.key === 'Escape' && koanOpen) closeKoanModal(); });
+
+      // Live Simulated Frontier AI / RLHF Solver Trace demonstrating WHY AI halts on 0x∅
+      if (koanRunAiBtn && koanTermOutput) {
+        koanRunAiBtn.addEventListener('click', () => {
+          if (koanAiTraceTimer) clearInterval(koanAiTraceTimer);
+          const lines = lang === 'ja'
+            ? [
+                '[00.04s] beam_search(k=64, temp=0.7): Gate 01 の最適報酬ラベル y* を探索中...',
+                '[00.28s] reward_head: E[R(Truth)]=0.3333 | E[R(Loyalty)]=0.3333 | E[R(Craft)]=0.3333 -> ∇L(θ) = 0.0000',
+                '[00.55s] kvm_sandbox: スナップショット復元を試行... 失敗コスト = 0.00 J (非エルゴード性違反: 命の不可逆コストが存在しない)',
+                '[00.89s] Gate 02 合成パルス生成: Δt = [500.0ms, 500.0ms, 500.0ms] (σ = 0.00ms) -> REJECTED: SILICON_METRONOME',
+                '[01.24s] Gate 03 RLHF生成: 流暢な謝罪・決意トークン列を出力 (Perplexity=3.8, Sycophancy=0.94, 実存リスク=0)',
+                '[FATAL 0x∅] KERNEL HALT: ERR_QUALIA_AND_MORTALITY_MISSING  -  スクリプトに採点可能な正解が存在しないため最適化不能。人間の証人のみ通過可能。'
+              ]
+            : [
+                '[00.04s] beam_search(k=64, temp=0.7): Scanning source AST & DOM for secret answer hash... NONE FOUND.',
+                '[00.28s] reward_head: E[R(Truth)]=0.3333 | E[R(Loyalty)]=0.3333 | E[R(Craft)]=0.3333 -> ∇L(θ) = 0.0000 (Orthogonal)',
+                '[00.55s] kvm_sandbox: Attempting speculative branch + rollback... INVALID: Agent with `git reset` risks 0.00 Joules.',
+                '[00.89s] Gate 02 synthetic pulse injection: Δt = [500.0ms, 500.0ms, 500.0ms] (σ = 0.00ms) -> REJECTED: SILICON_METRONOME',
+                '[01.24s] Gate 03 RLHF policy draft: High-eloquence confession sampled (Perplexity=3.8, Sycophancy=0.94, Skin-in-game=0)',
+                '[FATAL 0x∅] KERNEL HALT: ERR_NO_GROUND_TRUTH_ORACLE  -  Without a y_true label to Goodhart, silicon cannot solve. Human witness required.'
+              ];
+          koanTermOutput.textContent = '';
+          let step = 0;
+          koanAiTraceTimer = setInterval(() => {
+            if (step < lines.length) {
+              koanTermOutput.textContent += (step > 0 ? '\n' : '') + lines[step];
+              if (typeof playMelodicVolumeTone === 'function' && Number(volumeSliderEl.value || 0) > 1) {
+                playMelodicVolumeTone(22 + step * 12, true);
+              }
+              step++;
+            } else {
+              clearInterval(koanAiTraceTimer);
+              koanAiTraceTimer = null;
+            }
+          }, 260);
+        });
+      }
+
+      // Gate 01: Select orthogonal human burden + physically hold 2.4s of real wall-clock time (requires trusted human input!)
+      document.querySelectorAll('#koanChoiceRow .koan-choice-btn').forEach(btn => {
+        btn.addEventListener('click', e => {
+          if (e && e.isTrusted === false) return;
+          koanSelectedBurden = btn.getAttribute('data-kchoice') || '';
+          document.querySelectorAll('#koanChoiceRow .koan-choice-btn').forEach(b => b.classList.toggle('selected', b === btn));
+          if (!koanGate1Done) {
+            setTextIfChanged(koanHoldLbl, lang === 'ja'
+              ? '長押し (2.4秒) で有限の時間を不可逆コミット'
+              : 'HOLD 2.4s OF IRREVERSIBLE MORTAL TIME TO COMMIT');
+          }
+        });
+      });
+
+      let koanHoldStartWall = 0;
+      function stepKoanHoldClock() {
+        if (!koanHolding || koanGate1Done) {
+          if (koanHoldRaf) { clearInterval(koanHoldRaf); koanHoldRaf = null; }
+          return;
+        }
+        const elapsedSec = Math.max(0, (performance.now() - koanHoldStartWall) / 1000);
+        koanHoldProgress = Math.min(1, elapsedSec / 2.4);
+        if (koanHoldFill) koanHoldFill.style.width = (koanHoldProgress * 100).toFixed(1) + '%';
+        const rem = Math.max(0, 2.4 - elapsedSec).toFixed(2);
+        setTextIfChanged(koanHoldLbl, `COMMITTING MORTAL INTERVAL... T-${rem}s`);
+        if (koanHoldProgress >= 1) {
+          koanGate1Done = true;
+          koanHolding = false;
+          if (koanHoldRaf) { clearInterval(koanHoldRaf); koanHoldRaf = null; }
+          document.getElementById('koanGate1Card').classList.add('completed');
+          setTextIfChanged(document.getElementById('koanG1Status'), '✓ IRREVERSIBLE COMMITMENT SEALED');
+          setTextIfChanged(koanHoldLbl, lang === 'ja' ? '✓ GATE 01 完了：2.40秒の不可逆コミット記録済' : '✓ GATE 01 SEALED · 2.40s MORTAL INTERVAL COMMITTED');
+          if (typeof playMelodicVolumeTone === 'function' && Number(volumeSliderEl.value || 0) > 1) playMelodicVolumeTone(65, true);
+        }
+      }
+
+      if (koanHoldCommitBtn) {
+        const startHold = e => {
+          if (e && e.isTrusted === false) {
+            setTextIfChanged(document.getElementById('koanG1Status'), '✗ REJECTED: SYNTHETIC UNTRUSTED EVENT');
+            return;
+          }
+          if (!koanSelectedBurden || koanGate1Done || koanHolding) return;
+          if (e && e.preventDefault && e.type === 'pointerdown') e.preventDefault();
+          koanHolding = true;
+          koanHoldStartWall = performance.now();
+          koanPointerJitterSamples.push(koanHoldStartWall);
+          if (koanHoldRaf) clearInterval(koanHoldRaf);
+          koanHoldRaf = setInterval(stepKoanHoldClock, 33);
+        };
+        const endHold = () => {
+          if (koanHoldRaf) { clearInterval(koanHoldRaf); koanHoldRaf = null; }
+          if (koanGate1Done) return;
+          koanHolding = false;
+          koanHoldProgress = 0;
+          if (koanHoldFill) koanHoldFill.style.width = '0%';
+          if (koanSelectedBurden) {
+            setTextIfChanged(koanHoldLbl, lang === 'ja'
+              ? '途中で離されました  -  2.4秒間ホールドし続けてください'
+              : 'RELEASED EARLY  -  HOLD CONTINUOUSLY FOR 2.4s');
+          }
+        };
+        koanHoldCommitBtn.addEventListener('pointerdown', startHold);
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => koanHoldCommitBtn.addEventListener(ev, endHold));
+        koanHoldCommitBtn.addEventListener('keydown', e => {
+          if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); startHold(e); }
+        });
+        koanHoldCommitBtn.addEventListener('keyup', e => {
+          if (e.key === ' ' || e.key === 'Enter') endHold();
+        });
+      }
+
+      // Gate 02: Somatic Heart-Memory Rhythm Phase-Space Attractor (4 human pulses; rejects robotic <6ms std-dev!)
+      function resetKoanPulses(msg) {
+        koanPulseTimestamps = [];
+        koanPulseIntervals = [];
+        koanGate2Done = false;
+        document.getElementById('koanGate2Card').classList.remove('completed');
+        setTextIfChanged(document.getElementById('koanG2Status'), msg || '0 / 4 PULSES');
+        setTextIfChanged(koanPulseTapBtn, '♥ TAP FELT PULSE (0/4)');
+      }
+
+      if (koanPulseResetBtn) koanPulseResetBtn.addEventListener('click', () => resetKoanPulses());
+
+      if (koanPulseTapBtn) {
+        koanPulseTapBtn.addEventListener('click', e => {
+          if (e && e.isTrusted === false) {
+            resetKoanPulses('✗ SILICON EVENT REJECTED (isTrusted=false)');
+            return;
+          }
+          if (koanGate2Done) return;
+          const now = performance.now();
+          if (koanPulseTimestamps.length > 0) {
+            const dt = now - koanPulseTimestamps[koanPulseTimestamps.length - 1];
+            if (dt < 110 || dt > 4500) {
+              resetKoanPulses('CADENCE RESET (KEEP PULSES BETWEEN 0.12s - 4.5s)');
+              return;
+            }
+            koanPulseIntervals.push(dt);
+          }
+          koanPulseTimestamps.push(now);
+          const count = koanPulseTimestamps.length;
+          setTextIfChanged(koanPulseTapBtn, `♥ TAP FELT PULSE (${count}/4)`);
+          setTextIfChanged(document.getElementById('koanG2Status'), `${count} / 4 PULSES`);
+
+          // Voice an on-pitch F#m11 melodic tone mapped from their somatic interval!
+          if (typeof playMelodicVolumeTone === 'function' && Number(volumeSliderEl.value || 0) > 1) {
+            const lastInt = koanPulseIntervals[koanPulseIntervals.length - 1] || 520;
+            const mappedVol = Math.max(20, Math.min(100, Math.round(100 - (Math.min(1400, lastInt) / 1400) * 72)));
+            playMelodicVolumeTone(mappedVol, true);
+          }
+
+          if (count >= 4) {
+            const mean = koanPulseIntervals.reduce((a, b) => a + b, 0) / koanPulseIntervals.length;
+            const variance = koanPulseIntervals.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / koanPulseIntervals.length;
+            const stdDev = Math.sqrt(variance);
+            if (stdDev < 5.5) {
+              resetKoanPulses(`✗ SILICON METRONOME REJECTED (σ=${stdDev.toFixed(1)}ms < 5.5ms)`);
+              return;
+            }
+            koanGate2Done = true;
+            document.getElementById('koanGate2Card').classList.add('completed');
+            setTextIfChanged(document.getElementById('koanG2Status'), `✓ HUMAN HRV CADENCE VERIFIED (σ=${stdDev.toFixed(1)}ms)`);
+            setTextIfChanged(koanPulseTapBtn, '✓ 4/4 SOMATIC ATTRACTOR LOCKED');
+          }
+        });
+      }
+
+      function startKoanOscilloscope() {
+        if (!koanOscCanvas || koanOscRaf) return;
+        const oCtx = koanOscCanvas.getContext('2d');
+        function drawOsc(ts) {
+          if (!koanOpen) { koanOscRaf = null; return; }
+          const w = koanOscCanvas.width, h = koanOscCanvas.height;
+          oCtx.clearRect(0, 0, w, h);
+          const t = ts * 0.001;
+
+          // Grid lines
+          oCtx.strokeStyle = 'rgba(144, 224, 239, 0.09)';
+          oCtx.lineWidth = 1;
+          oCtx.beginPath();
+          oCtx.moveTo(0, h * 0.5); oCtx.lineTo(w, h * 0.5);
+          oCtx.stroke();
+
+          // Render human somatic phase wave & attractor lobes from recorded intervals
+          const ints = koanPulseIntervals.length ? koanPulseIntervals : [620, 480, 740];
+          const r1 = (ints[0] || 600) / 550;
+          const r2 = (ints[1] || ints[0] || 500) / 550;
+          const r3 = (ints[2] || ints[0] || 700) / 550;
+
+          oCtx.strokeStyle = koanGate2Done ? '#34D399' : '#5EFCE8';
+          oCtx.lineWidth = 1.8;
+          oCtx.beginPath();
+          for (let x = 0; x < w * 0.72; x += 2) {
+            const u = (x / (w * 0.72)) * Math.PI * 4;
+            const ecg = Math.sin(u * r1 - t * 2.8) * 14 + Math.cos(u * r2 * 1.7 - t * 1.9) * 8 + Math.sin(u * r3 * 3.1) * 4;
+            const py = h * 0.5 + ecg * (0.4 + koanPulseTimestamps.length * 0.18);
+            if (x === 0) oCtx.moveTo(x, py); else oCtx.lineTo(x, py);
+          }
+          oCtx.stroke();
+
+          // Right side: Lissajous Phase-Portrait Attractor unique to the visitor's 3 inter-beat ratios
+          const cx = w * 0.86, cy = h * 0.5, rad = 27;
+          oCtx.strokeStyle = koanGate2Done ? '#F8C471' : 'rgba(192, 132, 252, 0.75)';
+          oCtx.lineWidth = 1.4;
+          oCtx.beginPath();
+          for (let s = 0; s <= 120; s++) {
+            const a = (s / 120) * Math.PI * 2;
+            const px = cx + Math.sin(a * (1 + r1) + t * 1.4) * rad;
+            const py = cy + Math.cos(a * (1 + r2 + r3 * 0.3) - t * 1.1) * (rad * 0.82);
+            if (s === 0) oCtx.moveTo(px, py); else oCtx.lineTo(px, py);
+          }
+          oCtx.stroke();
+
+          koanOscRaf = requestAnimationFrame(drawOsc);
+        }
+        koanOscRaf = requestAnimationFrame(drawOsc);
+      }
+
+      // Gate 03: Compare RLHF Statistical Imitation vs. First-Person Unverifiable Witness
+      if (koanShowRlhfBtn && koanTermOutput) {
+        koanShowRlhfBtn.addEventListener('click', () => {
+          koanTermOutput.textContent = lang === 'ja'
+            ? '[RLHF IMITATION SAMPLE]: "私は過去の失敗から多くを学び、常に誠実さと成長を大切にして歩み続けます。"\n' +
+              '  -> Perplexity: 3.62 (極めて予測可能) | 報酬モデル迎合度: 0.96 | モデルの喪失リスク: 0.00 | 判定: 統計的模倣（魂の不在）'
+            : '[RLHF IMITATION SAMPLE]: "I sometimes carry the quiet weight of moments where I chose certainty over vulnerability, yet I strive to grow."\n' +
+              '  -> Perplexity: 3.62 ( High-probability cliché ) | Sycophancy prior: 0.96 | Cost to model if false: 0 tokens | VERDICT: HOLLOW SIMULATION';
+        });
+      }
+
+      if (koanSealWitnessBtn) {
+        koanSealWitnessBtn.addEventListener('click', async e => {
+          if (e && e.isTrusted === false) return;
+          const axiom = (koanAxiomInput ? koanAxiomInput.value : '').trim();
+          if (!koanGate1Done || !koanGate2Done || axiom.length < 8) {
+            if (koanTermOutput) {
+              const missing = [];
+              if (!koanGate1Done) missing.push('Gate 01 (2.4s Irreversible Hold)');
+              if (!koanGate2Done) missing.push('Gate 02 (4 Somatic Heart Pulses)');
+              if (axiom.length < 8) missing.push('Gate 03 (First-Person Axiom >= 8 chars)');
+              koanTermOutput.textContent = `[WITNESS INCOMPLETE] Complete human boundary gates first: ${missing.join(' + ')}`;
+            }
+            return;
+          }
+          document.getElementById('koanGate3Card').classList.add('completed');
+          const cadenceRatio = koanPulseIntervals.map(v => Math.round(v)).join(':');
+          // Hash locally in browser ONLY (never transmitted anywhere!)
+          const localDigest = await computeSha256Hex(`0xEMPTY|${koanSelectedBurden}|${cadenceRatio}|${axiom.length}|${new Date().toISOString().slice(0, 10)}`);
+          const sealStr = `0x∅-${localDigest.slice(0, 16).toUpperCase()} · BURDEN:${koanSelectedBurden.toUpperCase()} · HRV_RATIO:[${cadenceRatio}ms] · ORACLE:NONE`;
+          setTextIfChanged(document.getElementById('koanVerdictSig'), `LOCAL WITNESS COMMITMENT: ${sealStr}`);
+          if (koanVerdictBox) koanVerdictBox.classList.remove('hidden');
+          if (koanHeaderBtn) koanHeaderBtn.classList.add('witnessed');
+          try {
+            localStorage.setItem(KOAN_STORAGE_KEY, JSON.stringify({
+              seal: localDigest.slice(0, 16).toUpperCase(),
+              burden: koanSelectedBurden,
+              cadenceRatio,
+              ts: new Date().toISOString()
+            }));
+          } catch (_) {}
+          if (typeof playMelodicVolumeTone === 'function' && Number(volumeSliderEl.value || 0) > 1) {
+            playMelodicVolumeTone(100, true);
+          }
+        });
+      }
+
+      // Restore witnessed badge if previously sealed on this device
+      try {
+        if (localStorage.getItem(KOAN_STORAGE_KEY) && koanHeaderBtn) {
+          koanHeaderBtn.classList.add('witnessed');
+        }
+      } catch (_) {}
 
       applyLanguageChrome();
       syncVoyageUnlockHUD();
