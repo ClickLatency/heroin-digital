@@ -6049,6 +6049,108 @@
       }
     }
 
+
+    /* === V21.0 ZERO-FLICKER COMPOSITOR ISOLATION & HYPER-REALISTIC PLANE 07 METROPOLIS === */
+
+    /* 1. Fix #planeTitle Flicker: remove -webkit-background-clip:text + transparent fill + filter:drop-shadow + parent 3D perspective! */
+    .story-stage {
+      perspective: none !important;
+      will-change: auto !important;
+      position: relative;
+      z-index: 22;
+      transform: translate3d(0, 0, 0);
+      isolation: isolate;
+    }
+    #planeTitle {
+      background: none !important;
+      background-image: none !important;
+      -webkit-background-clip: border-box !important;
+      background-clip: border-box !important;
+      -webkit-text-fill-color: #FAF6EE !important;
+      color: #FAF6EE !important;
+      filter: none !important;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.96), 0 1px 3px rgba(0, 0, 0, 0.92) !important;
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      contain: layout style;
+    }
+
+    /* 2. Remove CoreAnimation alpha-mask buffer reallocation (-webkit-mask-image) on auto-scroll viewports */
+    .autoscroll-v-port,
+    .autoscroll-v-port.is-overflowing,
+    .autoscroll-v-port.mask-bottom,
+    .autoscroll-v-port.mask-both,
+    .autoscroll-v-port.mask-top,
+    .autoscroll-h-port,
+    .autoscroll-h-port.is-overflowing,
+    .autoscroll-h-port.mask-right,
+    .autoscroll-h-port.mask-both,
+    .autoscroll-h-port.mask-left {
+      -webkit-mask-image: none !important;
+      mask-image: none !important;
+    }
+
+    /* 3. Promote Header & Footer (containing #planeCounter 03/07 & #briefingBtn Donate | Invest) to permanent isolated GPU layers */
+    .hud-shell > header,
+    .hud-shell > footer {
+      position: relative;
+      z-index: 24;
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      isolation: isolate;
+      contain: layout style;
+    }
+    #planeCounter,
+    #briefingBtn,
+    .footer-actions {
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    #planeCounter {
+      display: inline-block;
+      min-width: 48px;
+      font-variant-numeric: tabular-nums;
+    }
+    #briefingBtn {
+      transition: background 0.2s ease, border-color 0.2s ease !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55) !important;
+    }
+
+    /* 4. Pure GPU scaleX() on all 60fps progress bars (ZERO layout width repaints next to #planeCounter, #planeTitle, or #briefingBtn!) */
+    .voyage-fill,
+    .spot-step-progress,
+    .voyage-unlock-fill {
+      width: 100% !important;
+      transform-origin: left center !important;
+      transform: scaleX(0);
+      transition: none !important;
+      box-shadow: none !important;
+      will-change: transform;
+    }
+    .spot-step-btn.done .spot-step-progress {
+      transform: scaleX(1) !important;
+    }
+
+    /* 5. Stop idle compositing overlap layers behind footer (#pmvScopeBot, .cue-arrow, .tech-radar-widget) */
+    .pmv-scope-bar:not(.active) {
+      visibility: hidden !important;
+      will-change: auto !important;
+    }
+    .cue-arrow {
+      animation: none !important;
+    }
+    .tech-radar-widget {
+      bottom: 96px !important;
+    }
+    #voyageLoopPill, .voyage-loop-pill, #voyageUnlockWidget, .voyage-unlock-widget {
+      display: none !important;
+      pointer-events: none !important;
+      visibility: hidden !important;
+    }
+
   </style>
 </head>
 <body>
@@ -6287,7 +6389,7 @@
           <div class="voyage-unlock-ticks" aria-hidden="true"><span class="voyage-tick" id="uTick0"></span><span class="voyage-tick" id="uTick1"></span><span class="voyage-tick" id="uTick2"></span><span class="voyage-tick" id="uTick3"></span><span class="voyage-tick" id="uTick4"></span><span class="voyage-tick" id="uTick5"></span><span class="voyage-tick" id="uTick6"></span><span class="voyage-tick" id="uTick7"></span><span class="voyage-tick" id="uTick8"></span><span class="voyage-tick" id="uTick9"></span><span class="voyage-tick" id="uTick10"></span><span class="voyage-tick" id="uTick11"></span><span class="voyage-tick" id="uTick12"></span><span class="voyage-tick" id="uTick13"></span></div>
         </div>
         <button id="arenaTriggerBtn" type="button" class="arena-btn" title="Try Free Card Flip, Check 0/9 Founder Guarantee & Beat Kazz"><span class="emerald-gem-dot" aria-hidden="true"></span><span id="arenaTriggerLbl">FLIP · 0/9 FOUNDER</span></button>
-        <button id="vouchTriggerBtn" type="button" class="vouch-btn" title="Leave a Signed Vouch as a guest to earn 1x Free Emerald Spin! Create an account only if you win to claim.">署名+1回SPIN / VOUCH (+1 SPIN) ✦</button>
+        <button id="vouchTriggerBtn" type="button" class="vouch-btn" title="Leave a Signed Vouch as a guest to earn 1x Free Emerald Ticket! Create an account only if you win to claim.">署名+1枚TICKET / VOUCH (+1 TICKET) ✦</button>
         <button id="sourcesBtn" type="button" class="sources-btn">出典 / SOURCES</button>
         <button id="briefingBtn" type="button" class="briefing-btn">支援・出資 / Donate | Invest ↗</button>
       </div>
@@ -6381,7 +6483,7 @@
         <path d="M33.2 33.4L45.5 47H38L29.6 37L33.2 33.4Z" fill="#F4A261"/>
       </svg>
       <div class="mono text-[10px] tracking-[0.22em]" style="color: var(--gold);">KAZZ // HEROIN.DIGITAL</div>
-      <h2 id="gateHeadline" class="mincho text-xl sm:text-[22px]" style="color: var(--fg); margin: 6px 0 4px; line-height: 1.3;">7つの次元と、4周進化する音楽の航海へ</h2>
+      <h2 id="gateHeadline" class="mincho text-xl sm:text-[22px]" style="color: var(--fg); margin: 6px 0 4px; line-height: 1.3;">7つの次元と、進化する音楽の航海へ</h2>
       <p id="gateSub" class="text-xs leading-[1.55]" style="color: var(--muted);">音量を触れるたび、楽曲の F♯m11 ジャズ和音がその場で共鳴します。準備ができたら5秒間の文明逆再生カウントダウンを起動してください。</p>
 
       <div class="gate-journey-chips" aria-hidden="true">
@@ -7306,14 +7408,14 @@
         <!-- Guest Vouch = 1x Free Spin Reward Banner -->
         <div class="vouch-spin-reward-banner" id="arenaVouchSpinBanner">
           <div style="flex: 1 1 280px;">
-            <div class="mono text-[9px] tracking-[0.15em]" style="color: #6EE7B7;" id="arenaVouchSpinTag">🎁 GUEST VOUCH REWARD // 1× FREE OFFICIAL SPIN (NO ACCOUNT NEEDED TO PLAY)</div>
+            <div class="mono text-[9px] tracking-[0.15em]" style="color: #6EE7B7;" id="arenaVouchSpinTag">🎁 GUEST VOUCH REWARD // 1× FREE OFFICIAL TICKET (NO ACCOUNT NEEDED TO PLAY)</div>
             <div class="text-[11.5px] leading-[1.48] mt-0.5" style="color: #F8FAFC;" id="arenaVouchSpinCopy">
-              Leave a Signed Vouch as a guest to earn <strong>1× FREE Emerald Card Flip Spin</strong> (11.53% odds for a 1.5% company slot). Spin immediately as a guest, and <strong>if you win, you will be prompted to create a Sovereign Account to lock &amp; claim your winnings!</strong>
+              Leave a Signed Vouch as a guest to earn <strong>1× FREE Official Emerald Ticket</strong> (11.53% odds for a 1.5% company slot). Play immediately as a guest, and <strong>if you win, you will be prompted to create a Sovereign Account to lock &amp; claim your winnings!</strong>
             </div>
           </div>
           <div class="flex items-center gap-2">
             <span class="mono text-[9px] px-2.5 py-1 rounded-full" style="background:rgba(0,0,0,0.45); border:1px solid rgba(248,196,113,0.4); color:#F8C471;" id="arenaAccountStatusPill">GUEST SESSION</span>
-            <button type="button" id="arenaGoVouchBtn" class="arena-btn">LEAVE VOUCH FOR 1× SPIN ✦</button>
+            <button type="button" id="arenaGoVouchBtn" class="arena-btn">LEAVE VOUCH FOR 1× TICKET ✦</button>
           </div>
         </div>
 
@@ -7355,7 +7457,7 @@
             <div>
               <div class="mono text-[8.5px] tracking-[0.15em]" style="color: var(--muted);">LANE 01 · EXPLORER</div>
               <div class="text-[16px] font-bold mt-0.5" style="color: #F8FAFC;">$0 <span class="text-[11px] font-normal" style="color:var(--muted);">Free</span></div>
-              <div class="text-[11px] leading-[1.45] mt-1" style="color: var(--muted);">Leave a Signed Vouch for <strong>1× Free Guest Spin</strong> (create account if you win to claim!), Practice Flips, Beat Kazz 238ms Duel &amp; Free AMOE.</div>
+              <div class="text-[11px] leading-[1.45] mt-1" style="color: var(--muted);">Leave a Signed Vouch for <strong>1× Free Guest Ticket</strong> (create account if you win to claim!), Practice Flips, Beat Kazz 238ms Duel &amp; Free AMOE.</div>
             </div>
             <div class="mono text-[8.5px]" style="color: #34D399;">LIVE RIGHT NOW</div>
           </div>
@@ -7564,9 +7666,9 @@
 
       <div class="vouch-spin-reward-banner" id="vouchModalRewardBox">
         <div>
-          <div class="mono text-[9px] tracking-[0.15em]" style="color: #6EE7B7;" id="vouchRewardHdr">🎁 GUEST VOUCH BONUS // EARN 1× FREE EMERALD SPIN</div>
+          <div class="mono text-[9px] tracking-[0.15em]" style="color: #6EE7B7;" id="vouchRewardHdr">🎁 GUEST VOUCH BONUS // EARN 1× FREE OFFICIAL EMERALD TICKET</div>
           <p class="text-[11.5px] leading-[1.5] mt-0.5" style="color: #F8FAFC;" id="vouchRewardBody">
-            Leaving a Signed Vouch rewards you as a guest with <strong>1× Official Emerald Spin</strong> (11.53% shot at a 1.5% allocation slot). No signup wall upfront: take your spin right away, and <strong>if you hit a winning match, you will be prompted to create your Sovereign Account to claim your winnings!</strong>
+            Leaving a Signed Vouch rewards you as a guest with <strong>1× Official Emerald Ticket</strong> (11.53% shot at a 1.5% allocation slot). No signup wall upfront: play your ticket right away, and <strong>if you hit a winning match, you will be prompted to create your Sovereign Account to claim your winnings!</strong>
           </p>
         </div>
       </div>
@@ -7629,7 +7731,7 @@
     <div class="about-modal claim-win-modal">
       <div class="flex items-center justify-between gap-3">
         <div>
-          <div class="mono text-[10px] tracking-[0.2em]" style="color: #34D399;" id="claimEyebrow">WINNING SPIN VERIFIED // CREATE ACCOUNT TO CLAIM</div>
+          <div class="mono text-[10px] tracking-[0.2em]" style="color: #34D399;" id="claimEyebrow">WINNING TICKET VERIFIED // CREATE ACCOUNT TO CLAIM</div>
           <h2 id="claimModalTitle" class="mincho text-xl sm:text-[23px]" style="color: #F8FAFC; margin-top: 2px;">Create Your Sovereign Account to Claim Winnings</h2>
         </div>
         <button id="claimCloseBtn" type="button" class="ex-pop-close" aria-label="Minimize Claim Window">×</button>
@@ -10682,6 +10784,74 @@
       tessSliceGroup.add(tessSliceBorder);
       tessCoreGroup.add(tessSliceGroup);
 
+      // V22.0 FOUR-PLANE EXHIBITS & PLANE 07 RIGHT-OF-WAY POLISH
+      // A) 8 Physical Translucent Hyper-Cells unfolding into the iconic 8-Cube 3D Dali Cross Net & folding 90 deg through W into the 4D Tesseract!
+      const tessDaliNetGroup = new THREE.Group();
+      tessCoreGroup.add(tessDaliNetGroup);
+      // 8-cube 3D unfolding cross coordinates (center, +-X, +-Z, +Y, -Y, -2Y) -> fold smoothly into the 8 bounding 3-cells of the 4-cube!
+      const DALI_NET_OFFSETS = [
+        [0, 0, 0, 0x00ffc6],      // 0: Core W=-1 cell
+        [-1.32, 0, 0, 0x38bdf8],  // 1: -X cell
+        [1.32, 0, 0, 0x38bdf8],   // 2: +X cell
+        [0, 1.32, 0, 0xf8c471],   // 3: +Y cell
+        [0, -1.32, 0, 0xf8c471],  // 4: -Y cell
+        [0, 0, -1.32, 0xa78bfa],  // 5: -Z cell
+        [0, 0, 1.32, 0xa78bfa],   // 6: +Z cell
+        [0, -2.64, 0, 0xf472b6]   // 7: Outer W=+1 wrap-around cell (base of the Dali cross!)
+      ];
+      const tessNetCells = DALI_NET_OFFSETS.map(([ox, oy, oz, hex], idx) => {
+        const g = new THREE.Group();
+        const faceMat = new THREE.MeshPhysicalMaterial({
+          color: hex, emissive: hex, emissiveIntensity: 0.14, roughness: 0.12, metalness: 0.25,
+          transparent: true, opacity: 0.16, clearcoat: 1.0, side: THREE.DoubleSide, depthWrite: false
+        });
+        const wireMat = new THREE.LineBasicMaterial({
+          color: hex, transparent: true, opacity: 0.82, blending: THREE.AdditiveBlending
+        });
+        const boxGeo = new THREE.BoxGeometry(1.26, 1.26, 1.26);
+        const mesh = new THREE.Mesh(boxGeo, faceMat);
+        const edges = new THREE.LineSegments(new THREE.EdgesGeometry(boxGeo), wireMat);
+        g.add(mesh); g.add(edges);
+        g.position.set(ox, oy, oz);
+        tessDaliNetGroup.add(g);
+        return { group: g, faceMat, wireMat, ox, oy, oz, idx };
+      });
+
+      // B) 32 Traveling 4D Edge Photon Pulses racing across X, Y, Z, and W hyper-axes!
+      const tessEdgePulsePos = new Float32Array(32 * 3);
+      const tessEdgePulseCol = new Float32Array(32 * 3);
+      const tessEdgePulseGeo = new THREE.BufferGeometry();
+      tessEdgePulseGeo.setAttribute('position', new THREE.BufferAttribute(tessEdgePulsePos, 3));
+      tessEdgePulseGeo.setAttribute('color', new THREE.BufferAttribute(tessEdgePulseCol, 3));
+      const tessEdgePulses = new THREE.Points(tessEdgePulseGeo, new THREE.PointsMaterial({
+        size: 0.20, vertexColors: true, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false
+      }));
+      tessCoreGroup.add(tessEdgePulses);
+
+      // C) Dimensional Shadow-Projection Floor (casts the live 2D shadow of the 3D projection of the 4D hypercube!)
+      const tessShadowFloorY = -2.45;
+      const tessShadowGrid = new THREE.GridHelper(8.4, 14, 0x38bdf8, 0x1e293b);
+      tessShadowGrid.position.y = tessShadowFloorY;
+      tessShadowGrid.material.transparent = true;
+      tessShadowGrid.material.opacity = 0.22;
+      tessCoreGroup.add(tessShadowGrid);
+
+      const tessShadowPos = new Float32Array(TESS_EDGES.length * 2 * 3);
+      const tessShadowGeo = new THREE.BufferGeometry();
+      tessShadowGeo.setAttribute('position', new THREE.BufferAttribute(tessShadowPos, 3));
+      const tessShadowLines = new THREE.LineSegments(tessShadowGeo, new THREE.LineBasicMaterial({
+        color: 0x5efce8, transparent: true, opacity: 0.36, blending: THREE.AdditiveBlending, depthWrite: false
+      }));
+      tessCoreGroup.add(tessShadowLines);
+
+      const tessProjectionRayPos = new Float32Array(8 * 2 * 3);
+      const tessProjectionRayGeo = new THREE.BufferGeometry();
+      tessProjectionRayGeo.setAttribute('position', new THREE.BufferAttribute(tessProjectionRayPos, 3));
+      const tessProjectionRays = new THREE.LineSegments(tessProjectionRayGeo, new THREE.LineBasicMaterial({
+        color: 0xf8c471, transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false
+      }));
+      tessCoreGroup.add(tessProjectionRays);
+
       // 3) 6 Orbiting Counterfactual Child-Tesseracts (Multi-Agent Parallel Branching: 2 Verified Emerald-Gold, 4 Pruned Crimson)
       const tessChildBranches = [];
       const tessBranchTetherPos = new Float32Array(6 * 2 * 3);
@@ -11570,6 +11740,106 @@
       const immuneLockBeamMat = new THREE.LineBasicMaterial({ color: 0x00ffc6, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending });
       immuneGroup.add(new THREE.Line(immuneLockBeamGeo, immuneLockBeamMat));
 
+      // V22.0 PLANE 04 LIVING CELLULAR ACTION & PURPOSE UPGRADE:
+      // 1) Act 1 Mitotic Centrosome Poles, Equatorial Contractile Cleavage Furrow Ring, 14 Cytoplasmic Mitochondria & Laser Repair Pulses!
+      const contractileFurrowRing = new THREE.Mesh(
+        new THREE.TorusGeometry(1.22, 0.028, 12, 48),
+        new THREE.MeshBasicMaterial({ color: 0x5efce8, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending })
+      );
+      contractileFurrowRing.rotation.y = Math.PI * 0.5;
+      mitosisGroup.add(contractileFurrowRing);
+
+      const centrosomeMat = new THREE.MeshBasicMaterial({ color: 0xfff3c4 });
+      const centrosomePoleL = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 10), centrosomeMat);
+      const centrosomePoleR = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 10), centrosomeMat);
+      mitosisGroup.add(centrosomePoleL); mitosisGroup.add(centrosomePoleR);
+
+      const mitochondriaList = [];
+      const mitoGeo = new THREE.CapsuleGeometry ? new THREE.CapsuleGeometry(0.055, 0.12, 6, 10) : new THREE.CylinderGeometry(0.055, 0.055, 0.18, 10);
+      const mitoMat = new THREE.MeshPhysicalMaterial({ color: 0xf59e0b, emissive: 0x78350f, roughness: 0.25, clearcoat: 0.9, transparent: true, opacity: 0.88 });
+      for (let m = 0; m < 14; m++) {
+        const mm = new THREE.Mesh(mitoGeo, mitoMat);
+        mitosisGroup.add(mm);
+        mitochondriaList.push({
+          mesh: mm,
+          side: m % 2 === 0 ? -1 : 1,
+          ang: (m / 14) * Math.PI * 2,
+          rad: 0.52 + (m % 3) * 0.22,
+          zOff: ((m % 5) - 2) * 0.18
+        });
+      }
+
+      // Streaming CRISPR / Optical-Tweezer Repair Packets flying from probes into mutated chromatid locus!
+      const repairPackets = [];
+      for (let rp = 0; rp < 8; rp++) {
+        const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: rp % 2 === 0 ? greenFlare : iceFlare, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false
+        }));
+        sp.scale.setScalar(0.32);
+        cellManipGroup.add(sp);
+        repairPackets.push({ sprite: sp, side: rp % 2 === 0 ? -1 : 1, phase: rp / 8 });
+      }
+
+      // 2) Act 2 Erythrocyte O2 Oxygenation Delivery -> Charging 5 Recipient Tissue Cells from Fatigued Slate-Red to Vibrant Emerald-Gold!
+      const tissueRecipientCells = [];
+      const tissuePositions = [[-6.2, 3.45, -11.4], [-3.5, 3.35, -11.0], [-5.6, 0.85, -11.3], [-3.6, 0.95, -10.8], [-4.8, 2.35, -12.4]];
+      tissuePositions.forEach(([tx, ty, tz], idx) => {
+        const tMat = new THREE.MeshPhysicalMaterial({
+          color: 0x64748b, emissive: 0x1e293b, roughness: 0.28, metalness: 0.15, clearcoat: 0.85, transparent: true, opacity: 0.78
+        });
+        const tCell = new THREE.Mesh(new THREE.SphereGeometry(0.46, 22, 18), tMat);
+        tCell.position.set(tx, ty, tz);
+        const nuc = new THREE.Mesh(new THREE.SphereGeometry(0.16, 14, 12), new THREE.MeshBasicMaterial({ color: 0xfde68a }));
+        tCell.add(nuc);
+        w2.add(tCell);
+        tissueRecipientCells.push({ mesh: tCell, mat: tMat, pos: new THREE.Vector3(tx, ty, tz), idx });
+      });
+
+      const o2StreamParticles = [];
+      for (let ox = 0; ox < 24; ox++) {
+        const oSp = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: ox % 3 === 0 ? goldFlare : iceFlare, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false
+        }));
+        oSp.scale.setScalar(0.26);
+        w2.add(oSp);
+        o2StreamParticles.push({ sprite: oSp, srcIdx: ox % 3, dstIdx: ox % tissueRecipientCells.length, phase: (ox / 24) });
+      }
+
+      // 3) Act 3 Rogue Pathogen Antigen Spikes + 2 Wingman Cytotoxic T-Cells + Streaming Golden Perforin/Granzyme Lytic Vesicles!
+      const pathogenSpikes = [];
+      const spikeGeo = new THREE.ConeGeometry(0.055, 0.26, 7);
+      for (let sk = 0; sk < 14; sk++) {
+        const phi = Math.acos(1 - 2 * (sk + 0.5) / 14);
+        const theta = Math.PI * (1 + Math.sqrt(5)) * sk;
+        const dir = new THREE.Vector3(Math.sin(phi) * Math.cos(theta), Math.cos(phi), Math.sin(phi) * Math.sin(theta)).normalize();
+        const spk = new THREE.Mesh(spikeGeo, rogueCoreMat);
+        spk.position.copy(dir).multiplyScalar(0.48);
+        spk.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+        rogueCoreMesh.add(spk);
+        pathogenSpikes.push(spk);
+      }
+
+      const effectorTCells = [];
+      const tCellMat = new THREE.MeshPhysicalMaterial({
+        color: 0x38bdf8, emissive: 0x0c4a6e, roughness: 0.22, metalness: 0.2, clearcoat: 1.0, transparent: true, opacity: 0.84
+      });
+      [[1.35, 0.95, 0.35], [1.45, -1.35, 0.30]].forEach(([ex, ey, ez], idx) => {
+        const tc = new THREE.Mesh(new THREE.SphereGeometry(0.42, 22, 18), tCellMat);
+        tc.position.set(ex, ey, ez);
+        immuneGroup.add(tc);
+        effectorTCells.push({ mesh: tc, home: new THREE.Vector3(ex, ey, ez), idx });
+      });
+
+      const lyticGranules = [];
+      for (let lg = 0; lg < 18; lg++) {
+        const gSp = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: lg % 2 === 0 ? goldFlare : greenFlare, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false
+        }));
+        gSp.scale.setScalar(0.28);
+        immuneGroup.add(gSp);
+        lyticGranules.push({ sprite: gSp, killerIdx: lg % 3, phase: lg / 18 });
+      }
+
       // WORLD 3: ANATOMICAL 3D HUMAN BRAIN ATLAS, EMOTION MAPPING & SELF-ITERATING AI
       const w3 = new THREE.Group();
       w3.visible = false;
@@ -11910,6 +12180,210 @@
         innerBrainGroup.add(grp);
         return { grp, mats, halos, spec };
       });
+
+      // V22.0 PLANE 05 SEMI-OPAQUE 3D fMRI DIAGNOSTIC SLICE PLATES OFF TO THE LEFT SIDE (Sagittal, Coronal & Axial Views!)
+      // Provides live orthogonal MRI anatomical cross-sections showing the exact active subcortical & cortical hotspots for each emotion stage!
+      const mriSideGalleryGroup = new THREE.Group();
+      mriSideGalleryGroup.position.set(-3.35, 2.68, -8.85);
+      mriSideGalleryGroup.rotation.y = 0.28; // angled cleanly toward viewer in open left atrium!
+      w3.add(mriSideGalleryGroup);
+
+      // Hotspot coordinates [cx, cy, radius] in 256x256 texture space for (Sagittal, Coronal, Axial) across the 5 Emotion Stages
+      const MRI_HOTSPOT_MAP = [
+        // Stage 0: Fear/Alarm -> Bilateral Amygdala & Brainstem (Crimson #FB7185)
+        {
+          hex: '#FB7185', label: 'fMRI // AMYGDALA + BRAINSTEM',
+          sag: [[134, 152, 26], [138, 196, 22]],
+          cor: [[98, 152, 23], [158, 152, 23], [128, 198, 20]],
+          axi: [[104, 134, 24], [152, 134, 24]]
+        },
+        // Stage 1: Isolation/Social Pain -> dACC (Anterior Cingulate) + Insula + Hippocampus (Violet #C084FC)
+        {
+          hex: '#C084FC', label: 'fMRI // dACC + INSULA + HIPPOCAMPUS',
+          sag: [[112, 96, 30], [138, 146, 22]],
+          cor: [[128, 96, 25], [76, 132, 22], [180, 132, 22]],
+          axi: [[128, 94, 26], [78, 128, 22], [178, 128, 22]]
+        },
+        // Stage 2: Curiosity/Dopamine Drive -> Ventral Striatum / Nucleus Accumbens + VTA (Gold #FBBF24)
+        {
+          hex: '#FBBF24', label: 'fMRI // VENTRAL STRIATUM + VTA',
+          sag: [[102, 132, 27], [132, 166, 20]],
+          cor: [[112, 136, 24], [144, 136, 24]],
+          axi: [[112, 108, 25], [144, 108, 25]]
+        },
+        // Stage 3: Belonging/Trust (Maslow Row 3) -> vmPFC + Social TPJ (Emerald #34D399)
+        {
+          hex: '#34D399', label: 'fMRI // vmPFC + SOCIAL TPJ',
+          sag: [[74, 124, 32], [172, 106, 26]],
+          cor: [[116, 122, 26], [140, 122, 26], [72, 110, 24], [184, 110, 24]],
+          axi: [[128, 66, 30], [72, 156, 25], [184, 156, 25]]
+        },
+        // Stage 4: Sovereign Flow -> dlPFC Executive + Occipital Visual + Cerebellum (Sapphire-Cyan #38BDF8)
+        {
+          hex: '#38BDF8', label: 'fMRI // dlPFC + VISUAL + CEREBELLUM',
+          sag: [[82, 86, 30], [194, 122, 28], [178, 174, 28]],
+          cor: [[86, 86, 26], [170, 86, 26], [102, 184, 24], [154, 184, 24]],
+          axi: [[92, 74, 26], [164, 74, 26], [128, 192, 32]]
+        }
+      ];
+
+      function drawMriSliceCanvas(cv, viewType, stageIdx) {
+        const g = cv.getContext('2d');
+        g.clearRect(0, 0, 256, 256);
+
+        // Translucent radiological dark-glass plate backing
+        g.fillStyle = 'rgba(5, 11, 22, 0.72)';
+        g.fillRect(4, 4, 248, 248);
+
+        const sp = MRI_HOTSPOT_MAP[stageIdx] || MRI_HOTSPOT_MAP[0];
+        g.strokeStyle = 'rgba(148, 163, 184, 0.36)';
+        g.lineWidth = 1.5;
+        g.strokeRect(6, 6, 244, 244);
+
+        // Radiological calibration ticks around frame
+        g.fillStyle = 'rgba(148, 163, 184, 0.48)';
+        for (let tk = 24; tk <= 232; tk += 26) {
+          g.fillRect(tk, 6, 1, 5); g.fillRect(tk, 245, 1, 5);
+          g.fillRect(6, tk, 5, 1); g.fillRect(245, tk, 5, 1);
+        }
+
+        // Draw realistic T1/T2 anatomical greyscale brain cross-section silhouette & cortical sulci folds!
+        g.save();
+        if (viewType === 'sag') {
+          // Sagittal midline brain profile (frontal left, occipital right, cerebellum & brainstem bottom-right)
+          const bg = g.createRadialGradient(126, 114, 12, 128, 118, 88);
+          bg.addColorStop(0.0, 'rgba(203, 213, 225, 0.46)');
+          bg.addColorStop(0.65, 'rgba(148, 163, 184, 0.34)');
+          bg.addColorStop(1.0, 'rgba(71, 85, 105, 0.14)');
+          g.fillStyle = bg;
+          g.beginPath();
+          g.ellipse(128, 110, 78, 56, -0.06, 0, Math.PI * 2);
+          g.fill();
+          g.strokeStyle = 'rgba(226, 232, 240, 0.55)';
+          g.lineWidth = 2.0;
+          g.stroke();
+          // Corpus callosum arch & lateral ventricle
+          g.strokeStyle = 'rgba(241, 245, 249, 0.62)';
+          g.lineWidth = 4.0;
+          g.beginPath(); g.arc(124, 122, 34, Math.PI * 1.08, Math.PI * 1.92); g.stroke();
+          // Cerebellum & Brainstem
+          g.fillStyle = 'rgba(148, 163, 184, 0.36)';
+          g.beginPath(); g.ellipse(174, 170, 26, 20, 0.2, 0, Math.PI * 2); g.fill(); g.stroke();
+          g.beginPath(); g.roundRect(126, 148, 22, 58, 8); g.fill();
+        } else if (viewType === 'cor') {
+          // Coronal bilateral hemisphere cross-section + ventricles + brainstem
+          ['-1', '1'].forEach(s => {
+            const sgn = Number(s);
+            const cx = 128 + sgn * 36;
+            const bg = g.createRadialGradient(cx, 116, 8, cx, 118, 54);
+            bg.addColorStop(0, 'rgba(203, 213, 225, 0.44)');
+            bg.addColorStop(1, 'rgba(100, 116, 139, 0.20)');
+            g.fillStyle = bg;
+            g.beginPath(); g.ellipse(cx, 116, 38, 54, sgn * 0.12, 0, Math.PI * 2); g.fill();
+            g.strokeStyle = 'rgba(226, 232, 240, 0.52)'; g.lineWidth = 1.8; g.stroke();
+          });
+          // Dark butterfly lateral ventricles
+          g.fillStyle = 'rgba(8, 15, 28, 0.72)';
+          g.beginPath(); g.ellipse(116, 116, 8, 15, -0.25, 0, Math.PI * 2); g.fill();
+          g.beginPath(); g.ellipse(140, 116, 8, 15, 0.25, 0, Math.PI * 2); g.fill();
+          // Brainstem base
+          g.fillStyle = 'rgba(148, 163, 184, 0.34)';
+          g.beginPath(); g.roundRect(116, 162, 24, 46, 9); g.fill();
+        } else {
+          // Axial horizontal slice (left & right hemispheres + interhemispheric fissure + ventricles)
+          ['-1', '1'].forEach(s => {
+            const sgn = Number(s);
+            const cx = 128 + sgn * 34;
+            const bg = g.createRadialGradient(cx, 128, 10, cx, 128, 66);
+            bg.addColorStop(0, 'rgba(203, 213, 225, 0.45)');
+            bg.addColorStop(1, 'rgba(100, 116, 139, 0.20)');
+            g.fillStyle = bg;
+            g.beginPath(); g.ellipse(cx, 128, 36, 72, 0, 0, Math.PI * 2); g.fill();
+            g.strokeStyle = 'rgba(226, 232, 240, 0.52)'; g.lineWidth = 1.8; g.stroke();
+          });
+          g.fillStyle = 'rgba(8, 15, 28, 0.75)';
+          g.beginPath(); g.ellipse(116, 124, 7, 22, -0.15, 0, Math.PI * 2); g.fill();
+          g.beginPath(); g.ellipse(140, 124, 7, 22, 0.15, 0, Math.PI * 2); g.fill();
+        }
+
+        // Subtle cortical gyri fold lines
+        g.strokeStyle = 'rgba(226, 232, 240, 0.22)';
+        g.lineWidth = 1.1;
+        for (let f = 0; f < 9; f++) {
+          const ang = (f / 9) * Math.PI * 2;
+          g.beginPath();
+          g.arc(128 + Math.cos(ang) * 32, 122 + Math.sin(ang) * 26, 14, ang, ang + 2.1);
+          g.stroke();
+        }
+        g.restore();
+
+        // Overlay Stage-Active Color-Coded fMRI BOLD Activation Hotspots + Radiological Crosshairs!
+        const spots = sp[viewType] || [];
+        spots.forEach(([hx, hy, hr], idx) => {
+          const rg = g.createRadialGradient(hx, hy, 1, hx, hy, hr * 1.35);
+          rg.addColorStop(0.0, '#FFFFFF');
+          rg.addColorStop(0.28, sp.hex);
+          rg.addColorStop(0.70, sp.hex + '66');
+          rg.addColorStop(1.0, 'rgba(0,0,0,0)');
+          g.fillStyle = rg;
+          g.beginPath(); g.arc(hx, hy, hr * 1.35, 0, Math.PI * 2); g.fill();
+
+          if (idx === 0) {
+            g.strokeStyle = sp.hex + '88';
+            g.lineWidth = 1.0;
+            g.setLineDash([4, 4]);
+            g.beginPath(); g.moveTo(hx, 14); g.lineTo(hx, 242); g.moveTo(14, hy); g.lineTo(242, hy); g.stroke();
+            g.setLineDash([]);
+          }
+        });
+
+        // Crisp MRI Plane Header Tag
+        const viewTitle = viewType === 'sag' ? 'SAGITTAL T2·fMRI' : (viewType === 'cor' ? 'CORONAL T2·fMRI' : 'AXIAL T2·fMRI');
+        g.font = 'bold 11px monospace';
+        g.fillStyle = sp.hex;
+        g.fillText(viewTitle, 14, 23);
+        g.font = '9.5px monospace';
+        g.fillStyle = 'rgba(226, 232, 240, 0.78)';
+        g.fillText('3.0T BOLD // STAGE 0' + (stageIdx + 1), 14, 241);
+      }
+
+      const mriSliceSpecs = [
+        { view: 'sag', y: 1.05,  z: 0.12, rotX: 0.04,  rotY: 0.10 },
+        { view: 'cor', y: -0.18, z: 0.0,  rotX: 0.0,   rotY: 0.05 },
+        { view: 'axi', y: -1.40, z: 0.12, rotX: -0.06, rotY: 0.10 }
+      ];
+      const mriPlates = mriSliceSpecs.map(ms => {
+        const cv = document.createElement('canvas');
+        cv.width = 256; cv.height = 256;
+        drawMriSliceCanvas(cv, ms.view, 0);
+        const tex = new THREE.CanvasTexture(cv);
+        const mat = new THREE.MeshBasicMaterial({
+          map: tex, transparent: true, opacity: 0.84, side: THREE.DoubleSide, depthWrite: false
+        });
+        const plate = new THREE.Mesh(new THREE.PlaneGeometry(1.18, 1.18), mat);
+        plate.position.set(0, ms.y, ms.z);
+        plate.rotation.set(ms.rotX, ms.rotY, 0);
+        const rimMat = new THREE.LineBasicMaterial({ color: 0xfb7185, transparent: true, opacity: 0.62 });
+        const rim = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(1.20, 1.20)), rimMat);
+        plate.add(rim);
+        mriSideGalleryGroup.add(plate);
+        return { cv, tex, mat, plate, rimMat, view: ms.view };
+      });
+
+      // Translucent Tomographic Laser Scan Slice Plane sweeping gently across the main 3D Brain + Tether Rays to Side MRI Plates!
+      const brainMriSweepPlaneMat = new THREE.MeshBasicMaterial({
+        color: 0xfb7185, transparent: true, opacity: 0.09, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false
+      });
+      const brainMriSweepPlane = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 3.2), brainMriSweepPlaneMat);
+      brainAssembly.add(brainMriSweepPlane);
+
+      const mriTetherGeo = new THREE.BufferGeometry();
+      mriTetherGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(3 * 2 * 3), 3));
+      const mriTetherMat = new THREE.LineBasicMaterial({
+        color: 0xfb7185, transparent: true, opacity: 0.34, blending: THREE.AdditiveBlending, depthWrite: false
+      });
+      w3.add(new THREE.LineSegments(mriTetherGeo, mriTetherMat));
+      let lastMriRenderedStage = -1;
 
       // Interactive Click Handler on #behPillsRow so visitors can tap any Emotion/Stimulus Stage directly!
       document.querySelectorAll('.beh-stage-pill').forEach(btn => {
@@ -12324,6 +12798,105 @@
       anandamideMol.visible = false;
       molecularStageGroup.add(anandamideMol);
 
+      // V22.0 PLANE 06 MULTI-ISOMER BACKGROUND GALLERY & PER-ISOMER ACTION EXHIBITS:
+      // 1) Curated Deep-Field Background Stereoisomer Gallery (8 distinct companion isomers floating in wide depth-of-field gallery space!)
+      const bgIsomerGalleryGroup = new THREE.Group();
+      w4.add(bgIsomerGalleryGroup);
+      const bgGallerySpecs = [
+        [-7.2, 8.9, -15.8, 0.36, true,  0.4,  0.2],  // Upper-left Δ8-THC variant
+        [-5.6, 5.4, -14.6, 0.32, false, -0.3, 0.5],  // Mid-left CBG open-chain variant
+        [-8.4, 6.8, -17.4, 0.30, true,  0.8, -0.3],  // Deep-left CBN oxidized tricyclic
+        [5.8,  9.1, -15.6, 0.35, false, -0.5, -0.2], // Upper-right CBDV homolog
+        [7.6,  6.2, -16.4, 0.33, true,  0.3,  0.6],  // Mid-right THCV propyl variant
+        [-2.8, 9.6, -17.8, 0.28, false, 0.6,  0.1],  // High-center CBC chromene isomer
+        [2.9,  9.5, -17.6, 0.29, true, -0.7,  0.3],  // High-right exo-THC isomer
+        [0.0,  4.8, -16.8, 0.30, false, 0.2, -0.4]   // Deep-center 2-AG companion lipid
+      ];
+      const bgGalleryMols = bgGallerySpecs.map(([bx, by, bz, bSc, isClosed, rx, ry], idx) => {
+        const bm = (idx === 7) ? buildAnandamidePbrCompound() : buildRealisticPbrIsomer(isClosed);
+        bm.position.set(bx, by, bz);
+        bm.scale.setScalar(bSc);
+        bm.rotation.set(rx, ry, idx * 0.4);
+        bgIsomerGalleryGroup.add(bm);
+        return { mol: bm, baseY: by, rx, ry, phase: idx * 0.85 };
+      });
+
+      // 2A) Δ9-THC Action Exhibit: Precision Golden Receptor Keyway Gate + Radiant Ignition Rings!
+      const thcKeywayActionGroup = new THREE.Group();
+      molecularStageGroup.add(thcKeywayActionGroup);
+      const keywayOuterRing = new THREE.Mesh(
+        new THREE.TorusGeometry(1.72, 0.032, 12, 64),
+        new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending })
+      );
+      const keywayInnerLock = new THREE.Mesh(
+        new THREE.TorusGeometry(1.18, 0.025, 10, 6), // hexagonal stereospecific lock gate!
+        new THREE.MeshBasicMaterial({ color: 0xfde68a, transparent: true, opacity: 0.82, blending: THREE.AdditiveBlending })
+      );
+      thcKeywayActionGroup.add(keywayOuterRing);
+      thcKeywayActionGroup.add(keywayInnerLock);
+      const thcIgnitionWaves = [];
+      for (let w = 0; w < 3; w++) {
+        const wr = new THREE.Mesh(
+          new THREE.RingGeometry(1.25, 1.32, 48),
+          new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
+        );
+        thcKeywayActionGroup.add(wr);
+        thcIgnitionWaves.push({ mesh: wr, phase: w / 3 });
+      }
+
+      // 2B) CBD Action Exhibit: Translucent Emerald Geodesic Allosteric Shield Dome Deflecting Incoming Crimson Stress Spikes!
+      const cbdShieldActionGroup = new THREE.Group();
+      cbdShieldActionGroup.visible = false;
+      molecularStageGroup.add(cbdShieldActionGroup);
+      const cbdShieldDomeMat = new THREE.MeshPhysicalMaterial({
+        color: 0x34d399, emissive: 0x065f46, roughness: 0.15, metalness: 0.1,
+        transparent: true, opacity: 0.15, clearcoat: 1.0, wireframe: false, side: THREE.DoubleSide, depthWrite: false
+      });
+      const cbdShieldWireMat = new THREE.MeshBasicMaterial({
+        color: 0x6ee7b7, wireframe: true, transparent: true, opacity: 0.34, blending: THREE.AdditiveBlending, depthWrite: false
+      });
+      const cbdDomeGeo = new THREE.IcosahedronGeometry(2.05, 1);
+      cbdShieldActionGroup.add(new THREE.Mesh(cbdDomeGeo, cbdShieldDomeMat));
+      const cbdShieldWire = new THREE.Mesh(cbdDomeGeo, cbdShieldWireMat);
+      cbdShieldActionGroup.add(cbdShieldWire);
+
+      const cbdDeflectParticles = [];
+      for (let dp = 0; dp < 14; dp++) {
+        const ang = (dp / 14) * Math.PI * 2;
+        const sp = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: redFlare, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false
+        }));
+        sp.scale.setScalar(0.36);
+        cbdShieldActionGroup.add(sp);
+        cbdDeflectParticles.push({ sprite: sp, ang, yOff: ((dp % 5) - 2) * 0.42, phase: dp / 14 });
+      }
+
+      // 2C) Anandamide Action Exhibit: Post-Synaptic -> Pre-Synaptic Retrograde Homeostasis Cleft Bridge!
+      const aeaSynapseActionGroup = new THREE.Group();
+      aeaSynapseActionGroup.visible = false;
+      molecularStageGroup.add(aeaSynapseActionGroup);
+      const synTerminalMat = new THREE.MeshPhysicalMaterial({
+        color: 0x38bdf8, emissive: 0x0c4a6e, roughness: 0.22, metalness: 0.25, transparent: true, opacity: 0.42, clearcoat: 1.0, depthWrite: false
+      });
+      const preSynBulb = new THREE.Mesh(new THREE.SphereGeometry(0.95, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.62), synTerminalMat);
+      preSynBulb.position.set(-2.95, 0.55, 0.45);
+      preSynBulb.rotation.z = -Math.PI * 0.5;
+      const postSynBulb = new THREE.Mesh(new THREE.SphereGeometry(0.95, 24, 18, 0, Math.PI * 2, 0, Math.PI * 0.62), synTerminalMat);
+      postSynBulb.position.set(2.95, 0.55, 0.45);
+      postSynBulb.rotation.z = Math.PI * 0.5;
+      aeaSynapseActionGroup.add(preSynBulb);
+      aeaSynapseActionGroup.add(postSynBulb);
+
+      const retrogradeMessengers = [];
+      for (let rm = 0; rm < 14; rm++) {
+        const mSp = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: rm % 2 === 0 ? iceFlare : greenFlare, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false
+        }));
+        mSp.scale.setScalar(0.30);
+        aeaSynapseActionGroup.add(mSp);
+        retrogradeMessengers.push({ sprite: mSp, phase: rm / 14, arcY: ((rm % 5) - 2) * 0.32 });
+      }
+
       const ISOMER_COMPOUND_SPECS = [
         {
           css: '#FBBF24',
@@ -12549,166 +13122,694 @@
       registerPin(5, 0.0, 7.5, -9.6, 'CRYO-EM GPCR LOCK & SILICON // 1ビット境界', '受容体ドッキングからSony→Windows境界研究へ', 'GPCR POCKET LOCK & KERNEL BOUNDARIES', 'Single-bond & single-bit hardware/OS precision');
       registerPin(5, 0.0, 3.2, -6.8, 'FINALE: B-DNA DOUBLE HELIX // 2.0nm螺旋上昇', '細胞内シグナルが到達した核内DNA二重螺旋を上昇', 'FINALE: 2.0 nm B-DNA HELIX ASCENT', 'Climbing Watson-Crick base-pair rungs inside the nucleus');
 
-      // WORLD 5: CIVILIZATION EVOLUTION, RED LOOP TRAP vs. KAZZ EXPRESSWAY
+      // WORLD 5 (PLANE 07): HYPER-REALISTIC PBR METROPOLIS, STRUCTURAL VIADUCT, TRUE-SCALE TRAFFIC & PEDESTRIAN LIFE
+      // Architectural Metric Scale: 1.0 unit = 10.0 meters (0.10 unit = 1.0 meter)
+      //   Human = 0.175u (1.75m) | Car = 0.46u x 0.20u x 0.15u (4.6m) | Bus = 1.08u (10.8m) | Story = 0.38u (3.8m)
       const w5 = new THREE.Group();
       w5.visible = false;
       scene.add(w5);
       worldGroups.push(w5);
 
-      const terrainPts = [];
-      for (let g = -24; g <= 24; g += 1.6) {
-        terrainPts.push(g, 0.1, 2, g, 0.1, -34);
-        terrainPts.push(-24, 0.1, -g * 0.65 - 15, 24, 0.1, -g * 0.65 - 15);
+      // Dedicated Warm Urban Night & Moonlight Sky Lighting Rig for Plane 07
+      const w5CityHemi = new THREE.HemisphereLight(0x93c5fd, 0x1e1b18, 0.85);
+      w5.add(w5CityHemi);
+      const w5PlazaWarmLight = new THREE.PointLight(0xffcf87, 1.45, 38);
+      w5PlazaWarmLight.position.set(1.5, 4.5, -10.5);
+      w5.add(w5PlazaWarmLight);
+      const w5ViaductRimLight = new THREE.PointLight(0x67e8f9, 1.15, 46);
+      w5ViaductRimLight.position.set(6.5, 8.5, -16.5);
+      w5.add(w5ViaductRimLight);
+
+      // 1. Procedural High-Resolution PBR Skyscraper Curtain-Wall Facade Textures (Lit Interior Offices, Mullions & Spandrels)
+      function buildSkyscraperFacadeTextures(seedShift, warmRatio) {
+        const colCv = document.createElement('canvas');
+        colCv.width = 256; colCv.height = 512;
+        const cg = colCv.getContext('2d');
+
+        const emCv = document.createElement('canvas');
+        emCv.width = 256; emCv.height = 512;
+        const eg = emCv.getContext('2d');
+
+        cg.fillStyle = '#09111e';
+        cg.fillRect(0, 0, 256, 512);
+        eg.fillStyle = '#000000';
+        eg.fillRect(0, 0, 256, 512);
+
+        const cols = 16, rows = 32;
+        const cw = 256 / cols, rh = 512 / rows;
+        for (let r = 0; r < rows; r++) {
+          // Horizontal dark steel spandrel slab between stories
+          cg.fillStyle = '#0d1726';
+          cg.fillRect(0, r * rh, 256, 3.2);
+          const floorActive = ((r * 37 + seedShift * 13) % 10) < 8;
+          for (let c = 0; c < cols; c++) {
+            const h = ((r * 73 + c * 151 + seedShift * 43) % 100) / 100;
+            const wx = c * cw + 1.8, wy = r * rh + 3.4, ww = cw - 3.2, wh = rh - 4.4;
+            if (floorActive && h < 0.56) {
+              const isWarm = ((r + c * 3 + seedShift) % 10) / 10 < warmRatio;
+              const bright = 0.55 + (h / 0.56) * 0.45;
+              if (isWarm) {
+                const rr = Math.round(255 * bright), gg = Math.round(214 * bright), bb = Math.round(145 * bright);
+                cg.fillStyle = `rgb(${rr},${gg},${bb})`;
+                eg.fillStyle = `rgb(${rr},${gg},${bb})`;
+              } else {
+                const rr = Math.round(175 * bright), gg = Math.round(224 * bright), bb = Math.round(255 * bright);
+                cg.fillStyle = `rgb(${rr},${gg},${bb})`;
+                eg.fillStyle = `rgb(${rr},${gg},${bb})`;
+              }
+              cg.fillRect(wx, wy, ww, wh);
+              eg.fillRect(wx, wy, ww, wh);
+              // Subtle interior desk/ceiling partition line for hyper-realistic depth!
+              eg.fillStyle = 'rgba(10, 16, 28, 0.34)';
+              eg.fillRect(wx, wy + wh * 0.62, ww, 1.3);
+            } else {
+              // Dark reflective night glass pane
+              cg.fillStyle = (h < 0.78) ? '#102036' : '#0b1626';
+              cg.fillRect(wx, wy, ww, wh);
+            }
+          }
+        }
+        const colTex = new THREE.CanvasTexture(colCv);
+        colTex.wrapS = THREE.RepeatWrapping; colTex.wrapT = THREE.RepeatWrapping;
+        const emTex = new THREE.CanvasTexture(emCv);
+        emTex.wrapS = THREE.RepeatWrapping; emTex.wrapT = THREE.RepeatWrapping;
+        return { colTex, emTex };
       }
-      const terrGeo = new THREE.BufferGeometry();
-      terrGeo.setAttribute('position', new THREE.Float32BufferAttribute(terrainPts, 3));
-      w5.add(new THREE.LineSegments(terrGeo, new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.08 })));
 
-      const fireFlare = new THREE.Sprite(new THREE.SpriteMaterial({ map: goldFlare, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false }));
-      fireFlare.position.set(-8.2, 0.45, -10.5); fireFlare.scale.setScalar(1.25);
-      w5.add(fireFlare);
+      const facadeStyles = [
+        buildSkyscraperFacadeTextures(1, 0.68),
+        buildSkyscraperFacadeTextures(7, 0.42),
+        buildSkyscraperFacadeTextures(19, 0.80)
+      ];
 
-      const hutLineMat = new THREE.LineBasicMaterial({ color: 0xf4a261, transparent: true, opacity: 0.46 });
-      [[-9.0, -11.2], [-7.5, -11.6], [-8.4, -9.8]].forEach(([hx, hz]) => {
-        const m = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.ConeGeometry(0.45, 0.75, 6)), hutLineMat);
-        m.position.set(hx, 0.48, hz); w5.add(m);
+      // 2. Procedural Asphalt Roadbed Texture (4 Lanes, Crisp Dashed Lane Dividers & Golden/White Edge Lines)
+      function buildRoadwayDeckTexture(lanes, edgeHex) {
+        const cv = document.createElement('canvas');
+        cv.width = 256; cv.height = 512;
+        const g = cv.getContext('2d');
+        g.fillStyle = '#151b26';
+        g.fillRect(0, 0, 256, 512);
+        // Subtle asphalt aggregate micro-grain
+        for (let i = 0; i < 900; i++) {
+          const x = (i * 67) % 256, y = (i * 139) % 512;
+          g.fillStyle = (i % 2 === 0) ? 'rgba(255,255,255,0.035)' : 'rgba(0,0,0,0.09)';
+          g.fillRect(x, y, 2, 3);
+        }
+        // Outer shoulder solid lines
+        g.fillStyle = edgeHex || '#f8c471';
+        g.fillRect(10, 0, 5, 512);
+        g.fillRect(241, 0, 5, 512);
+        // Center median double line
+        g.fillStyle = '#f59e0b';
+        g.fillRect(123, 0, 3, 512);
+        g.fillRect(130, 0, 3, 512);
+        // Dashed white lane dividers
+        g.fillStyle = 'rgba(241, 245, 249, 0.82)';
+        for (let ln = 1; ln < lanes; ln++) {
+          if (ln === lanes / 2) continue;
+          const lx = Math.round((ln / lanes) * 230) + 12;
+          for (let y = 12; y < 512; y += 48) {
+            g.fillRect(lx, y, 3, 24);
+          }
+        }
+        const tex = new THREE.CanvasTexture(cv);
+        tex.wrapS = THREE.ClampToEdgeWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(1, 22);
+        return tex;
+      }
+      const expressRoadTex = buildRoadwayDeckTexture(4, '#f8c471');
+      const blvdRoadTex = buildRoadwayDeckTexture(4, '#94a3b8');
+
+      // 3. Ground Metropolis Base, Wet-Reflection Boulevards, Raised Stone Sidewalks & Zebra Crosswalks (y = 0)
+      const groundBasaltMat = new THREE.MeshPhysicalMaterial({
+        color: 0x0b101b, roughness: 0.30, metalness: 0.32, clearcoat: 0.55, clearcoatRoughness: 0.24,
+        envMap: pbrStudioEnv, envMapIntensity: 0.75
+      });
+      const cityGround = new THREE.Mesh(new THREE.PlaneGeometry(76, 76), groundBasaltMat);
+      cityGround.rotation.x = -Math.PI / 2;
+      cityGround.position.set(2, 0.0, -18);
+      w5.add(cityGround);
+
+      // Primary East-West Ground Grand Boulevard (z = -11.4, width = 1.65u = 16.5m) & North-South Cross Avenues (x = -2.2, x = 4.6)
+      const blvdMat = new THREE.MeshPhysicalMaterial({
+        map: blvdRoadTex, roughness: 0.34, metalness: 0.22, clearcoat: 0.45, envMap: pbrStudioEnv, envMapIntensity: 0.65
+      });
+      const ewBlvd = new THREE.Mesh(new THREE.PlaneGeometry(46, 1.68), blvdMat);
+      ewBlvd.rotation.x = -Math.PI / 2;
+      ewBlvd.rotation.z = 0;
+      ewBlvd.material.map.clone();
+      const ewBlvdTex = buildRoadwayDeckTexture(4, '#cbd5e1');
+      ewBlvdTex.rotation = Math.PI / 2;
+      ewBlvdTex.center.set(0.5, 0.5);
+      ewBlvdTex.repeat.set(1, 26);
+      ewBlvd.material = new THREE.MeshPhysicalMaterial({
+        map: ewBlvdTex, roughness: 0.32, metalness: 0.24, clearcoat: 0.48, envMap: pbrStudioEnv, envMapIntensity: 0.7
+      });
+      ewBlvd.position.set(2.0, 0.012, -11.4);
+      w5.add(ewBlvd);
+
+      [-2.2, 4.6, 10.8].forEach(ax => {
+        const nsAve = new THREE.Mesh(new THREE.PlaneGeometry(1.52, 38), blvdMat);
+        nsAve.rotation.x = -Math.PI / 2;
+        nsAve.position.set(ax, 0.011, -17.5);
+        w5.add(nsAve);
       });
 
-      const castleGroup = new THREE.Group();
-      castleGroup.position.set(-4.6, 0.1, -12.2);
-      const castleMat = new THREE.LineBasicMaterial({ color: 0xf8c471, transparent: true, opacity: 0.52 });
-      const keep = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.3, 1.85, 1.3)), castleMat);
-      keep.position.y = 0.92; castleGroup.add(keep);
-      [[-1.1, -1.1], [1.1, -1.1], [-1.1, 1.1], [1.1, 1.1]].forEach(([tx, tz]) => {
-        const tur = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.CylinderGeometry(0.32, 0.36, 1.45, 8)), castleMat);
-        tur.position.set(tx, 0.72, tz); castleGroup.add(tur);
-        const spire = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.ConeGeometry(0.38, 0.55, 8)), castleMat);
-        spire.position.set(tx, 1.72, tz); castleGroup.add(spire);
+      // Raised Architectural Granite Sidewalks & Pedestrian Plazas (y = 0.03u = 0.30m curb height!)
+      const sidewalkMat = new THREE.MeshStandardMaterial({
+        color: 0x1e2636, roughness: 0.58, metalness: 0.16, envMap: pbrStudioEnv, envMapIntensity: 0.5
       });
-      const wall = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(2.2, 0.85, 2.2)), castleMat);
-      wall.position.y = 0.42; castleGroup.add(wall);
-      const castleSolidMat = new THREE.MeshStandardMaterial({ color: 0x2b2318, emissive: 0x171108, roughness: 0.62, metalness: 0.32, transparent: true, opacity: 0.72 });
-      const keepSolid = new THREE.Mesh(new THREE.BoxGeometry(1.26, 1.82, 1.26), castleSolidMat);
-      keepSolid.position.y = 0.92; castleGroup.add(keepSolid);
-      w5.add(castleGroup);
+      const sidewalkBlocks = [
+        // [cx, cz, widthX, depthZ]
+        [-5.8, -9.8, 5.4, 1.4],   [1.2, -9.8, 5.1, 1.4],   [7.7, -9.8, 4.5, 1.4],
+        [-5.8, -13.1, 5.4, 1.6],  [1.2, -13.1, 5.1, 1.6],  [7.7, -13.1, 4.5, 1.6],
+        [-5.8, -16.8, 5.4, 4.8],  [1.2, -16.8, 5.1, 4.8],  [7.7, -16.8, 4.5, 4.8],
+        [13.6, -16.5, 3.8, 8.4],  [-10.8, -13.5, 3.4, 6.2]
+      ];
+      sidewalkBlocks.forEach(([sx, sz, sw, sd]) => {
+        const slab = new THREE.Mesh(new THREE.BoxGeometry(sw, 0.032, sd), sidewalkMat);
+        slab.position.set(sx, 0.016, sz);
+        w5.add(slab);
+      });
 
+      // Crisp White Zebra Crosswalk Stripes at Boulevard Intersections (so pedestrians cross at real marked crosswalks!)
+      const zebraMat = new THREE.MeshBasicMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.82 });
+      const zebraGeo = new THREE.PlaneGeometry(0.36, 0.09);
+      [[-2.2, -11.4], [4.6, -11.4], [1.2, -11.4]].forEach(([zx, zz]) => {
+        for (let s = -6; s <= 6; s++) {
+          const stripe = new THREE.Mesh(zebraGeo, zebraMat);
+          stripe.rotation.x = -Math.PI / 2;
+          stripe.position.set(zx + (zx === 1.2 ? 0 : 0.98), 0.016, zz + s * 0.125);
+          w5.add(stripe);
+        }
+      });
+
+      // 4. 26 Hyper-Realistic PBR Skyscrapers with Warm Double-Height Ground-Floor Glass Lobbies, Setbacks & Rooftop Beacons
+      const lobbyGlassMat = new THREE.MeshPhysicalMaterial({
+        color: 0xffdfa8, emissive: 0xd99b43, emissiveIntensity: 0.85, roughness: 0.15, metalness: 0.1, clearcoat: 1.0
+      });
+      const podiumStoneMat = new THREE.MeshStandardMaterial({
+        color: 0x1a2232, roughness: 0.45, metalness: 0.35, envMap: pbrStudioEnv, envMapIntensity: 0.8
+      });
+      const mullionEdgeMat = new THREE.LineBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.22 });
+      const beaconMat = new THREE.MeshBasicMaterial({ color: 0xfb7185 });
+
+      // Carefully sited inside sidewalk blocks so ZERO buildings ever block roadways or viaduct curves!
+      const metroTowers = [
+        // Front Plaza Row (z ~ -13.6 to -14.8, directly behind the main pedestrian boulevard!)
+        [-6.8, -14.2, 1.55, 1.35, 3.8, 0], [-4.5, -14.1, 1.45, 1.25, 4.9, 1],
+        [-0.3, -14.1, 1.50, 1.30, 5.6, 2], [2.4,  -14.1, 1.55, 1.35, 6.4, 0],
+        [6.3,  -14.2, 1.45, 1.30, 7.2, 1], [8.8,  -14.3, 1.55, 1.35, 8.1, 2],
+        // Mid-Block High-Rise Core (z ~ -16.8 to -18.8)
+        [-7.4, -17.2, 1.75, 1.65, 5.4, 2], [-4.6, -17.4, 1.65, 1.55, 6.8, 0],
+        [-0.4, -17.2, 1.80, 1.65, 8.4, 1], [2.5,  -17.4, 1.85, 1.70, 9.6, 2],
+        [6.4,  -17.2, 1.90, 1.75, 10.8, 0],[9.1,  -17.5, 1.95, 1.80, 12.2, 1],
+        [12.8, -15.6, 1.75, 1.60, 8.8, 2], [13.8, -18.4, 1.95, 1.80, 11.4, 0],
+        // Deep Skyline Horizon Backdrop (z ~ -21.0 to -26.5)
+        [-9.5, -20.8, 2.1, 1.9, 6.2, 1],   [-5.8, -21.5, 2.0, 1.9, 8.9, 2],
+        [-1.8, -21.8, 2.2, 2.0, 11.2, 0],  [1.8,  -22.2, 2.3, 2.1, 13.4, 1],
+        [5.6,  -22.5, 2.4, 2.2, 14.8, 2],  [9.6,  -23.0, 2.5, 2.2, 15.8, 0],
+        [13.4, -22.8, 2.2, 2.0, 12.6, 1],  [-11.4,-15.2, 1.6, 1.5, 4.4, 0],
+        // Foreground Low-Rise Podium Framing Left & Right Street Canyon (z ~ -9.3, kept short so upper view stays wide open!)
+        [-6.2, -9.3,  1.6, 0.85, 1.35, 2], [7.8,  -9.3,  1.7, 0.85, 1.45, 0]
+      ];
+
+      const towerMaterials = facadeStyles.map(fs => new THREE.MeshPhysicalMaterial({
+        map: fs.colTex, emissive: 0xffffff, emissiveMap: fs.emTex, emissiveIntensity: 0.92,
+        roughness: 0.18, metalness: 0.65, clearcoat: 0.92, clearcoatRoughness: 0.12,
+        envMap: pbrStudioEnv, envMapIntensity: 1.25
+      }));
+
+      // Civil-Engineering Corridor Right-of-Way Guard: ensure every tower clears the S-curve expressway viaduct & off-ramp!
+      const _corridorAnchors = [
+        [-12.5, -9.2], [-9.4, -9.65], [-6.2, -10.1], [-3.3, -10.7], [-0.4, -11.3],
+        [2.2, -12.1], [4.8, -13.1], [7.1, -14.6], [9.4, -16.4], [11.9, -19.1], [14.5, -22.0],
+        [1.5, -10.6], [3.5, -9.1], [5.8, -8.25] // off-ramp corridor
+      ];
+      metroTowers.forEach((rawSpec, idx) => {
+        let [tx, tz, wx, wz, h, styleIdx] = rawSpec;
+        const clearR = Math.hypot(wx, wz) * 0.5 + 1.05;
+        for (let c = 0; c < _corridorAnchors.length; c++) {
+          const [cx, cz] = _corridorAnchors[c];
+          const dist = Math.hypot(tx - cx, tz - cz);
+          if (dist < clearR) {
+            // Shift tower cleanly northward (-z) out of the viaduct right-of-way!
+            tz -= (clearR - dist + 1.35);
+          }
+        }
+        const bGrp = new THREE.Group();
+        bGrp.position.set(tx, 0, tz);
+
+        // Ground-floor warm illuminated lobby (height = 0.44u = 4.4 meters) + architectural stone colonnade frame
+        const lobbyH = Math.min(0.44, h * 0.35);
+        const lobbyGlass = new THREE.Mesh(new THREE.BoxGeometry(wx * 0.90, lobbyH, wz * 0.90), lobbyGlassMat);
+        lobbyGlass.position.y = 0.03 + lobbyH * 0.5;
+        bGrp.add(lobbyGlass);
+
+        // Corner structural stone piers around the lobby
+        [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([px, pz]) => {
+          const pier = new THREE.Mesh(new THREE.BoxGeometry(wx * 0.11, lobbyH + 0.06, wz * 0.11), podiumStoneMat);
+          pier.position.set(px * (wx * 0.45), 0.03 + (lobbyH + 0.06) * 0.5, pz * (wz * 0.45));
+          bGrp.add(pier);
+        });
+
+        // Main curtain-wall tower shaft above lobby
+        const shaftH = Math.max(0.4, h - lobbyH);
+        const tMat = towerMaterials[styleIdx % towerMaterials.length];
+        const shaft = new THREE.Mesh(new THREE.BoxGeometry(wx, shaftH, wz), tMat);
+        shaft.position.y = 0.03 + lobbyH + shaftH * 0.5;
+        bGrp.add(shaft);
+
+        // Architectural upper crown setback + illuminated mechanical penthouse + red aviation warning beacon on tall towers
+        if (h > 4.5) {
+          const crownH = Math.min(1.35, h * 0.14);
+          const crown = new THREE.Mesh(new THREE.BoxGeometry(wx * 0.74, crownH, wz * 0.74), tMat);
+          crown.position.y = 0.03 + h + crownH * 0.5;
+          bGrp.add(crown);
+          const crownRim = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(wx * 0.75, crownH, wz * 0.75)), mullionEdgeMat);
+          crownRim.position.copy(crown.position);
+          bGrp.add(crownRim);
+
+          if (h > 7.5) {
+            const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.035, 0.85, 8), podiumStoneMat);
+            spire.position.y = 0.03 + h + crownH + 0.42;
+            bGrp.add(spire);
+            const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.045, 8, 8), beaconMat);
+            beacon.position.y = 0.03 + h + crownH + 0.86;
+            bGrp.add(beacon);
+          }
+        }
+        w5.add(bGrp);
+      });
+
+      // Real Structural Enclosed Glass-and-Steel Skybridge connecting Tower (-0.3, -14.1) & Tower (2.4, -14.1) at y = 1.38 (4th floor!)
+      const skyBridgeGrp = new THREE.Group();
+      skyBridgeGrp.position.set(1.05, 1.38, -14.1);
+      const sbDeck = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.07, 0.44), podiumStoneMat);
+      const sbGlass = new THREE.Mesh(
+        new THREE.BoxGeometry(2.06, 0.26, 0.38),
+        new THREE.MeshPhysicalMaterial({ color: 0xbae6fd, emissive: 0x38bdf8, emissiveIntensity: 0.24, transparent: true, opacity: 0.38, roughness: 0.1, clearcoat: 1.0 })
+      );
+      sbGlass.position.y = 0.16;
+      const sbTruss = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(2.08, 0.28, 0.42)), new THREE.LineBasicMaterial({ color: 0xf8c471, transparent: true, opacity: 0.55 }));
+      sbTruss.position.y = 0.16;
+      skyBridgeGrp.add(sbDeck); skyBridgeGrp.add(sbGlass); skyBridgeGrp.add(sbTruss);
+      w5.add(skyBridgeGrp);
+
+      // 5. STRUCTURALLY ENGINEERED ELEVATED EXPRESSWAY VIADUCT, HAMMERHEAD CONCRETE PIERS, BARRIERS & OFF-RAMP
+      function buildRibbonViaduct(curve, segs, roadWidth, deckMat, barrierHex, pierStep) {
+        const grp = new THREE.Group();
+        const pts = curve.getSpacedPoints(segs);
+        const pos = [], uvs = [], indices = [];
+        const girderPos = [], girderIndices = [];
+        const barLPos = [], barRPos = [], barIndices = [];
+        const up = new THREE.Vector3(0, 1, 0);
+        const halfW = roadWidth * 0.5;
+        const deckThick = 0.15;
+        const barH = 0.09, barW = 0.045;
+
+        for (let i = 0; i <= segs; i++) {
+          const p = pts[i];
+          const tan = curve.getTangent(i / segs).normalize();
+          const side = new THREE.Vector3().crossVectors(tan, up).normalize();
+
+          const pL = p.clone().addScaledVector(side, -halfW);
+          const pR = p.clone().addScaledVector(side, halfW);
+          pos.push(pL.x, pL.y, pL.z, pR.x, pR.y, pR.z);
+          uvs.push(0, (i / segs), 1, (i / segs));
+
+          // Concrete box-girder underside (tapered structural soffit)
+          const gL = p.clone().addScaledVector(side, -halfW * 0.78); gL.y -= deckThick;
+          const gR = p.clone().addScaledVector(side, halfW * 0.78);  gR.y -= deckThick;
+          girderPos.push(pL.x, pL.y - 0.005, pL.z, pR.x, pR.y - 0.005, pR.z, gL.x, gL.y, gL.z, gR.x, gR.y, gR.z);
+
+          // Left & Right raised concrete Jersey guardrails
+          const bLo = pL.clone(); const bLi = pL.clone().addScaledVector(side, barW);
+          barLPos.push(bLo.x, bLo.y, bLo.z, bLi.x, bLi.y, bLi.z, bLo.x, bLo.y + barH, bLo.z, bLi.x, bLi.y + barH, bLi.z);
+          const bRi = pR.clone().addScaledVector(side, -barW); const bRo = pR.clone();
+          barRPos.push(bRi.x, bRi.y, bRi.z, bRo.x, bRo.y, bRo.z, bRi.x, bRi.y + barH, bRi.z, bRo.x, bRo.y + barH, bRo.z);
+
+          if (i < segs) {
+            const a = i * 2, b = a + 1, c = a + 2, d = a + 3;
+            indices.push(a, c, b, b, c, d);
+
+            const ga = i * 4, gb = ga + 1, gc = ga + 2, gd = ga + 3;
+            const na = ga + 4, nb = ga + 5, nc = ga + 6, nd = ga + 7;
+            // Left web, bottom soffit, right web
+            girderIndices.push(ga, gc, na, na, gc, nc, gc, gd, nc, nc, gd, nd, gb, nb, gd, gd, nb, nd);
+
+            // Barrier top & inner faces
+            barIndices.push(ga + 2, na + 2, ga + 3, ga + 3, na + 2, na + 3, ga + 1, ga + 3, na + 1, na + 1, ga + 3, na + 3, ga, na, ga + 2, ga + 2, na, na + 2);
+          }
+        }
+
+        const roadGeo = new THREE.BufferGeometry();
+        roadGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+        roadGeo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+        roadGeo.setIndex(indices);
+        roadGeo.computeVertexNormals();
+        grp.add(new THREE.Mesh(roadGeo, deckMat));
+
+        const concreteMat = new THREE.MeshStandardMaterial({
+          color: 0x283244, roughness: 0.68, metalness: 0.18, side: THREE.DoubleSide, envMap: pbrStudioEnv, envMapIntensity: 0.55
+        });
+        const girGeo = new THREE.BufferGeometry();
+        girGeo.setAttribute('position', new THREE.Float32BufferAttribute(girderPos, 3));
+        girGeo.setIndex(girderIndices);
+        girGeo.computeVertexNormals();
+        grp.add(new THREE.Mesh(girGeo, concreteMat));
+
+        const barrierMat = new THREE.MeshStandardMaterial({
+          color: 0x3b475e, emissive: barrierHex, emissiveIntensity: 0.22, roughness: 0.45, metalness: 0.28, side: THREE.DoubleSide
+        });
+        [barLPos, barRPos].forEach(bArr => {
+          const bGeo = new THREE.BufferGeometry();
+          bGeo.setAttribute('position', new THREE.Float32BufferAttribute(bArr, 3));
+          bGeo.setIndex(barIndices);
+          bGeo.computeVertexNormals();
+          grp.add(new THREE.Mesh(bGeo, barrierMat));
+        });
+
+        // Reinforced Concrete Hammerhead T-Piers + Footings anchored all the way down to ground (y = 0) + Highway Light Poles!
+        const lampHeadMat = new THREE.MeshBasicMaterial({ color: 0xffe4b5 });
+        const poleSteelMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.35, metalness: 0.75 });
+        for (let i = pierStep; i < segs; i += pierStep) {
+          const p = pts[i];
+          const tan = curve.getTangent(i / segs).normalize();
+          const side = new THREE.Vector3().crossVectors(tan, up).normalize();
+          const yaw = Math.atan2(side.z, side.x);
+          const colH = p.y - deckThick;
+          if (colH > 0.14) {
+            // T-head crossbeam cap under box girder
+            const cap = new THREE.Mesh(new THREE.BoxGeometry(roadWidth * 0.86, 0.11, 0.24), concreteMat);
+            cap.position.set(p.x, p.y - deckThick - 0.05, p.z);
+            cap.rotation.y = -yaw;
+            grp.add(cap);
+            // Tapered octagonal concrete column shaft down to y = 0
+            const col = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.145, colH, 10), concreteMat);
+            col.position.set(p.x, colH * 0.5, p.z);
+            grp.add(col);
+            // Concrete foundation plinth at ground level
+            const foot = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.07, 0.42), concreteMat);
+            foot.position.set(p.x, 0.035, p.z);
+            grp.add(foot);
+          }
+          // Paired cantilevered highway streetlights along viaduct guardrails
+          [-1, 1].forEach(sSign => {
+            const baseP = p.clone().addScaledVector(side, sSign * (halfW - 0.02));
+            const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.018, 0.58, 6), poleSteelMat);
+            pole.position.set(baseP.x, baseP.y + 0.29, baseP.z);
+            grp.add(pole);
+            const arm = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.016, 0.016), poleSteelMat);
+            arm.position.set(baseP.x - side.x * sSign * 0.08, baseP.y + 0.58, baseP.z - side.z * sSign * 0.08);
+            arm.rotation.y = -yaw;
+            grp.add(arm);
+            const bulb = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.02, 0.03), lampHeadMat);
+            bulb.position.set(baseP.x - side.x * sSign * 0.15, baseP.y + 0.57, baseP.z - side.z * sSign * 0.15);
+            bulb.rotation.y = -yaw;
+            grp.add(bulb);
+          });
+        }
+        return grp;
+      }
+
+      // Main 4-Lane Sovereign Elevated Expressway curving gracefully above the boulevard & threading the skyline!
+      const mainlineCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-12.5, 0.62, -9.2),
+        new THREE.Vector3(-6.2,  0.88, -10.1),
+        new THREE.Vector3(-0.4,  1.22, -11.3),
+        new THREE.Vector3(4.8,   1.85, -13.1),
+        new THREE.Vector3(9.4,   2.85, -16.4),
+        new THREE.Vector3(14.5,  4.15, -22.0)
+      ]);
+      const expressDeckMat = new THREE.MeshPhysicalMaterial({
+        map: expressRoadTex, roughness: 0.34, metalness: 0.22, clearcoat: 0.45, envMap: pbrStudioEnv, envMapIntensity: 0.8
+      });
+      w5.add(buildRibbonViaduct(mainlineCurve, 96, 1.24, expressDeckMat, 0xf59e0b, 12));
+
+      // Sovereign 90-Day Off-Ramp Viaduct branching cleanly to the foreground plaza & transit hub!
+      const offRamp1 = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0.4, 1.26, -11.45),
+        new THREE.Vector3(2.4, 1.05, -9.85),
+        new THREE.Vector3(4.6, 0.68, -8.45),
+        new THREE.Vector3(7.2, 0.04, -8.10)
+      ]);
+      const rampTex = buildRoadwayDeckTexture(2, '#34d399');
+      rampTex.repeat.set(1, 10);
+      const rampDeckMat = new THREE.MeshPhysicalMaterial({
+        map: rampTex, roughness: 0.36, metalness: 0.20, clearcoat: 0.42, envMap: pbrStudioEnv, envMapIntensity: 0.75
+      });
+      w5.add(buildRibbonViaduct(offRamp1, 44, 0.64, rampDeckMat, 0x10b981, 11));
+
+      // Congested Crimson Commuter Loop Viaduct on left midground (contrasting habitual gridlock vs. compounding expressway!)
       const loopPts = [];
       for (let k = 0; k <= 64; k++) {
         const a = (k / 64) * Math.PI * 2;
-        loopPts.push(new THREE.Vector3(-0.6 + Math.cos(a) * 1.85, 0.32 + Math.sin(a * 2) * 0.16, -10.2 + Math.sin(a) * 1.35));
+        loopPts.push(new THREE.Vector3(-4.2 + Math.cos(a) * 1.95, 0.48 + Math.sin(a * 2) * 0.06, -12.2 + Math.sin(a) * 1.15));
       }
       const trapLoopCurve = new THREE.CatmullRomCurve3(loopPts, true);
-      w5.add(new THREE.Mesh(
-        new THREE.TubeGeometry(trapLoopCurve, 80, 0.045, 6, true),
-        new THREE.MeshBasicMaterial({ color: 0xfb7185, transparent: true, opacity: 0.58, blending: THREE.AdditiveBlending })
-      ));
+      const loopTex = buildRoadwayDeckTexture(2, '#fb7185');
+      loopTex.repeat.set(1, 14);
+      w5.add(buildRibbonViaduct(trapLoopCurve, 64, 0.56, new THREE.MeshStandardMaterial({ map: loopTex, roughness: 0.45 }), 0xe11d48, 16));
 
-      const trappedCars = [];
-      for (let c = 0; c < 28; c++) {
-        const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: redFlare, transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending, depthWrite: false }));
-        sp.scale.setScalar(0.28); w5.add(sp);
-        trappedCars.push({ sprite: sp, t: c / 28, speed: 0.13 });
+      // Ground Streetlamps & Illuminated Boulevard Trees along the sidewalks (true 4.5m lamp height = 0.45u!)
+      const streetPoleMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.4, metalness: 0.7 });
+      const streetBulbMat = new THREE.MeshBasicMaterial({ color: 0xffdfa0 });
+      const treeTrunkMat = new THREE.MeshStandardMaterial({ color: 0x3e2c20, roughness: 0.85 });
+      const treeCanopyMat = new THREE.MeshStandardMaterial({ color: 0x16382b, roughness: 0.72, envMap: pbrStudioEnv, envMapIntensity: 0.4 });
+      for (let sx = -8.5; sx <= 10.5; sx += 1.65) {
+        if (Math.abs(sx - (-2.2)) < 0.9 || Math.abs(sx - 4.6) < 0.9) continue;
+        [-10.42, -12.38].forEach((sz, sideIdx) => {
+          const lp = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.016, 0.44, 6), streetPoleMat);
+          lp.position.set(sx, 0.25, sz);
+          w5.add(lp);
+          const gl = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 8), streetBulbMat);
+          gl.position.set(sx, 0.48, sz);
+          w5.add(gl);
+          const halo = new THREE.Sprite(new THREE.SpriteMaterial({
+            map: goldFlare, transparent: true, opacity: 0.34, blending: THREE.AdditiveBlending, depthWrite: false
+          }));
+          halo.position.set(sx, 0.48, sz);
+          halo.scale.setScalar(0.55);
+          w5.add(halo);
+
+          // Urban boulevard tree between streetlamps
+          const tx = sx + 0.82;
+          if (Math.abs(tx - (-2.2)) > 0.85 && Math.abs(tx - 4.6) > 0.85) {
+            const trk = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.022, 0.22, 6), treeTrunkMat);
+            trk.position.set(tx, 0.14, sz + (sideIdx === 0 ? 0.14 : -0.14));
+            w5.add(trk);
+            const cnp = new THREE.Mesh(new THREE.DodecahedronGeometry(0.145, 1), treeCanopyMat);
+            cnp.position.set(tx, 0.32, sz + (sideIdx === 0 ? 0.14 : -0.14));
+            cnp.scale.set(1.0, 1.22, 1.0);
+            w5.add(cnp);
+          }
+        });
       }
 
-      const mainlineCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(-9.5, 0.25, -8.5),
-        new THREE.Vector3(-4.0, 0.42, -9.2),
-        new THREE.Vector3(1.2,  0.75, -10.5),
-        new THREE.Vector3(5.2,  1.65, -13.5),
-        new THREE.Vector3(9.5,  4.35, -19.5)
-      ]);
-      w5.add(new THREE.Mesh(new THREE.TubeGeometry(mainlineCurve, 90, 0.065, 8, false), new THREE.MeshBasicMaterial({ color: 0xf8c471, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending })));
-      const expressCurve2 = new THREE.CatmullRomCurve3(mainlineCurve.getPoints(20).map(p => p.clone().add(new THREE.Vector3(0, 0.06, 0.16))));
-      w5.add(new THREE.Mesh(new THREE.TubeGeometry(expressCurve2, 90, 0.04, 6, false), new THREE.MeshBasicMaterial({ color: 0x90e0ef, transparent: true, opacity: 0.68, blending: THREE.AdditiveBlending })));
-
-      const offRamp1 = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(1.6, 0.78, -10.7),
-        new THREE.Vector3(2.9, 0.88, -8.8),
-        new THREE.Vector3(4.5, 0.98, -7.6)
-      ]);
-      w5.add(new THREE.Mesh(new THREE.TubeGeometry(offRamp1, 32, 0.04, 6, false), new THREE.MeshBasicMaterial({ color: 0x4ade80, transparent: true, opacity: 0.76, blending: THREE.AdditiveBlending })));
-
-      const expressCars = [];
-      for (let e = 0; e < 34; e++) {
-        const onExit = e % 6 === 0;
-        const sp = new THREE.Sprite(new THREE.SpriteMaterial({
-          map: onExit ? greenFlare : (e % 2 === 0 ? goldFlare : iceFlare),
-          transparent: true, opacity: 0.96, blending: THREE.AdditiveBlending, depthWrite: false
-        }));
-        sp.scale.setScalar(0.34); w5.add(sp);
-        expressCars.push({ sprite: sp, curve: onExit ? offRamp1 : mainlineCurve, t: Math.random(), speed: onExit ? 0.38 : (0.32 + Math.random() * 0.22) });
-      }
-
-      const skyMat = new THREE.LineBasicMaterial({ color: 0x90e0ef, transparent: true, opacity: 0.44, blending: THREE.AdditiveBlending });
-      const skyGlassMat = new THREE.MeshPhysicalMaterial({
-        color: 0x0c233c, emissive: 0x04101f, roughness: 0.12, metalness: 0.82, clearcoat: 1.0, transparent: true, opacity: 0.64
-      });
-      // V13.0 Plane 07 Hollywood Drone Skyline: 16 Semi-Transparent Architectural Towers + Window Grids
-      const cityTowers = [
-        [3.8, -13.5, 0.9, 3.6], [5.1, -14.2, 1.0, 5.4], [6.4, -15.0, 1.15, 7.2], [4.6, -16.2, 0.85, 4.8], [7.7, -16.8, 1.2, 8.8],
-        [-2.8, -14.8, 0.95, 3.2], [-1.2, -15.6, 1.1, 4.4], [0.8, -14.4, 0.9, 3.8], [2.2, -16.0, 1.05, 5.1],
-        [9.2, -18.2, 1.3, 9.4], [10.6, -20.0, 1.4, 10.6], [6.0, -19.2, 1.1, 6.4], [2.4, -12.6, 0.75, 2.6],
-        [-6.2, -14.5, 0.9, 2.8], [8.8, -14.2, 0.95, 4.9], [11.5, -16.5, 1.1, 7.6]
-      ];
-      cityTowers.forEach(([tx, tz, w, h], idx) => {
-        const glassTower = new THREE.Mesh(new THREE.BoxGeometry(w * 0.97, h * 0.99, w * 0.97), skyGlassMat);
-        glassTower.position.set(tx, 0.1 + h / 2, tz); w5.add(glassTower);
-        const box = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w, h, w)), skyMat);
-        box.position.set(tx, 0.1 + h / 2, tz); w5.add(box);
-        const flPts = [];
-        for (let fy = 0.25; fy < h; fy += 0.42) {
-          flPts.push(tx - w * 0.48, 0.1 + fy, tz + w * 0.5, tx + w * 0.48, 0.1 + fy, tz + w * 0.5);
-          flPts.push(tx + w * 0.5, 0.1 + fy, tz - w * 0.48, tx + w * 0.5, 0.1 + fy, tz + w * 0.48);
-        }
-        const flGeo = new THREE.BufferGeometry(); flGeo.setAttribute('position', new THREE.Float32BufferAttribute(flPts, 3));
-        w5.add(new THREE.LineSegments(flGeo, new THREE.LineBasicMaterial({ color: idx % 3 === 0 ? 0x90e0ef : 0xf8c471, transparent: true, opacity: 0.28 })));
-      });
-
-      // V13.0 Human Pedestrians Walking Along Illuminated Plazas & Skywalks (For Grounded Scale)
-      const pedestrians = [];
-      const pedBodyGeo = new THREE.CylinderGeometry(0.032, 0.04, 0.18, 6);
-      const pedHeadGeo = new THREE.SphereGeometry(0.032, 8, 6);
-      const pedMat = new THREE.MeshBasicMaterial({ color: 0xe2f1ff, transparent: true, opacity: 0.88 });
-      const pedWalkways = [
-        { x0: -3.2, x1: 4.4, z: -11.6, y: 0.20 },
-        { x0: 1.5, x1: 7.2, z: -12.8, y: 0.20 },
-        { x0: -6.8, x1: -1.8, z: -10.8, y: 0.20 },
-        { x0: 2.2, x1: 6.2, z: -14.0, y: 1.45 } // elevated skybridge walkway
-      ];
-      for (let p = 0; p < 32; p++) {
-        const wk = pedWalkways[p % pedWalkways.length];
-        const pg = new THREE.Group();
-        const b = new THREE.Mesh(pedBodyGeo, pedMat); b.position.y = 0.09;
-        const hd = new THREE.Mesh(pedHeadGeo, pedMat); hd.position.y = 0.21;
-        pg.add(b); pg.add(hd);
-        const dir = p % 2 === 0 ? 1 : -1;
-        pg.position.set(wk.x0 + Math.random() * (wk.x1 - wk.x0), wk.y, wk.z + (Math.random() - 0.5) * 0.45);
-        w5.add(pg);
-        pedestrians.push({ group: pg, wk, dir, speed: 0.22 + Math.random() * 0.24, phase: p * 0.8 });
-      }
-
-      // V13.0 3D Vehicles with Headlights & Taillights Gliding Along Highway Lanes
+      // 6. HIGH-VISIBILITY, TRUE-SCALE 3D VEHICLES (Cars 0.46u = 4.6m, SUVs, Transit Buses 1.05u = 10.5m)
+      //    With Metallic Clearcoat Chassis, Glass Cabin, Bright Twin Xenon Headlights, Forward Asphalt Beam Cones & Ruby LED Taillights!
       const highwayVehicles = [];
-      const carBodyGeo = new THREE.BoxGeometry(0.18, 0.08, 0.34);
-      const carBodyMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, emissive: 0x0b1628, roughness: 0.25, metalness: 0.8 });
-      const hlGeo = new THREE.SphereGeometry(0.03, 6, 6);
-      const hlMat = new THREE.MeshBasicMaterial({ color: 0xfff3d6 });
-      const tlMat = new THREE.MeshBasicMaterial({ color: 0xfb7185 });
-      for (let v = 0; v < 26; v++) {
-        const cg = new THREE.Group();
-        cg.add(new THREE.Mesh(carBodyGeo, carBodyMat));
-        const hl = new THREE.Mesh(hlGeo, hlMat); hl.position.set(0, 0.01, 0.18);
-        const tl = new THREE.Mesh(hlGeo, tlMat); tl.position.set(0, 0.01, -0.18);
-        cg.add(hl); cg.add(tl);
-        w5.add(cg);
-        const crv = v % 5 === 0 ? offRamp1 : (v % 2 === 0 ? mainlineCurve : expressCurve2);
-        highwayVehicles.push({ group: cg, curve: crv, t: (v / 26) % 1, speed: 0.14 + (v % 4) * 0.045 });
+      const trappedCars = []; // preserved array ref
+      const expressCars = []; // preserved array ref
+
+      const carChassisGeo = new THREE.BoxGeometry(0.20, 0.078, 0.46);
+      const carCabinGeo = new THREE.BoxGeometry(0.168, 0.066, 0.23);
+      const busBodyGeo = new THREE.BoxGeometry(0.255, 0.24, 1.06);
+      const carGlassMat = new THREE.MeshPhysicalMaterial({ color: 0x091322, roughness: 0.08, metalness: 0.9, clearcoat: 1.0 });
+      const busWindowMat = new THREE.MeshBasicMaterial({ color: 0xffe4a3 });
+      const headlightMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+      const taillightMat = new THREE.MeshBasicMaterial({ color: 0xff1e42 });
+      const headBeamGeo = new THREE.ConeGeometry(0.19, 0.78, 12, 1, true);
+      headBeamGeo.rotateX(Math.PI / 2);
+      const headBeamMat = new THREE.MeshBasicMaterial({
+        color: 0xfff3c4, transparent: true, opacity: 0.17, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
+      });
+
+      const vehiclePaintColors = [0xe2e8f0, 0xf8fafc, 0x94a3b8, 0x38bdf8, 0xfbbf24, 0xf43f5e, 0xcbd5e1, 0x475569];
+      const vehiclePaintMats = vehiclePaintColors.map(hex => new THREE.MeshPhysicalMaterial({
+        color: hex, roughness: 0.18, metalness: 0.72, clearcoat: 1.0, clearcoatRoughness: 0.08, envMap: pbrStudioEnv, envMapIntensity: 1.45
+      }));
+
+      function createRealisticVehicle(paintIdx, isBus) {
+        const vg = new THREE.Group();
+        const pMat = vehiclePaintMats[paintIdx % vehiclePaintMats.length];
+        if (isBus) {
+          const bMesh = new THREE.Mesh(busBodyGeo, pMat);
+          bMesh.position.y = 0.14;
+          vg.add(bMesh);
+          const wStrip = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.085, 0.88), busWindowMat);
+          wStrip.position.y = 0.17;
+          vg.add(wStrip);
+        } else {
+          const ch = new THREE.Mesh(carChassisGeo, pMat);
+          ch.position.y = 0.052;
+          vg.add(ch);
+          const cb = new THREE.Mesh(carCabinGeo, carGlassMat);
+          cb.position.set(0, 0.112, -0.02);
+          vg.add(cb);
+          const roof = new THREE.Mesh(new THREE.BoxGeometry(0.158, 0.012, 0.19), pMat);
+          roof.position.set(0, 0.146, -0.02);
+          vg.add(roof);
+        }
+        const zFront = isBus ? 0.535 : 0.232;
+        const zBack = isBus ? -0.535 : -0.232;
+        const xSpread = isBus ? 0.088 : 0.068;
+
+        // Twin bright headlights + glowing flare + forward road light-cone!
+        [-1, 1].forEach(s => {
+          const hl = new THREE.Mesh(new THREE.BoxGeometry(0.042, 0.024, 0.016), headlightMat);
+          hl.position.set(s * xSpread, 0.058, zFront);
+          vg.add(hl);
+        });
+        const hlGlow = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: iceFlare, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending, depthWrite: false
+        }));
+        hlGlow.position.set(0, 0.062, zFront + 0.03);
+        hlGlow.scale.set(0.38, 0.22, 1);
+        vg.add(hlGlow);
+        const beam = new THREE.Mesh(headBeamGeo, headBeamMat);
+        beam.position.set(0, 0.032, zFront + 0.38);
+        vg.add(beam);
+
+        // Full-width modern ruby LED taillight bar + twin brake lamps!
+        const tlBar = new THREE.Mesh(new THREE.BoxGeometry(xSpread * 2.35, 0.024, 0.018), taillightMat);
+        tlBar.position.set(0, 0.064, zBack);
+        vg.add(tlBar);
+        const tlGlow = new THREE.Sprite(new THREE.SpriteMaterial({
+          map: redFlare, transparent: true, opacity: 0.52, blending: THREE.AdditiveBlending, depthWrite: false
+        }));
+        tlGlow.position.set(0, 0.064, zBack - 0.03);
+        tlGlow.scale.set(0.32, 0.18, 1);
+        vg.add(tlGlow);
+        return vg;
       }
 
-      registerPin(6, -7.8, 2.2, -10.8, 'SAPIENS → CASTLES', '焚き火・集落から城塞都市へ', 'SAPIENS → CASTLES', 'Campfires to fortified towns');
-      registerPin(6, -0.6, 2.15, -10.2, '赤の周回罠 (43%習慣 / 80%非熱意)', '年49時間渋滞損失・降りてすぐ戻るループ', 'THE LOOP TRAP (43% HABIT / 80% COASTING)', '49 hrs/yr lost · exiting just to re-enter');
-      registerPin(6, 3.9, 1.95, -8.0, '主権あるオフランプ (90日ゲート)', '任意の地点で出口・ピボットを選択可能', 'SOVEREIGN OFF-RAMP (90D GATE)', 'Exit or pivot cleanly whenever we choose');
-      registerPin(6, 6.5, 6.2, -15.0, '複利の高速本線 → 摩天楼と空へ', '検証基盤を使い回し加速度的に事業拡張', 'COMPOUNDING EXPRESSWAY → SKIES', 'Reusable harnesses accelerating every venture');
+      // Boulevard Eastbound & Westbound Curves (ground level y = 0.015)
+      const blvdEastCurve = new THREE.LineCurve3(new THREE.Vector3(-14.0, 0.015, -11.02), new THREE.Vector3(16.0, 0.015, -11.02));
+      const blvdWestCurve = new THREE.LineCurve3(new THREE.Vector3(16.0, 0.015, -11.78), new THREE.Vector3(-14.0, 0.015, -11.78));
+
+      // Populate 40 Expressway & Off-Ramp Vehicles (4 distinct lane offsets across the 1.24u wide viaduct deck!)
+      const laneOffsets = [-0.42, -0.15, 0.15, 0.42];
+      for (let v = 0; v < 40; v++) {
+        const onRamp = (v % 7 === 0);
+        const laneIdx = v % 4;
+        const reverseDir = (!onRamp && laneIdx < 2); // 2 outbound fast lanes + 2 inbound lanes!
+        const isBus = (!onRamp && v % 11 === 0);
+        const vg = createRealisticVehicle(v, isBus);
+        w5.add(vg);
+        highwayVehicles.push({
+          group: vg,
+          curve: onRamp ? offRamp1 : mainlineCurve,
+          laneOffset: onRamp ? ((v % 2 === 0) ? -0.14 : 0.14) : laneOffsets[laneIdx],
+          yOffset: 0.008,
+          reverse: reverseDir,
+          t: (v / 40 + (laneIdx * 0.17)) % 1,
+          speed: onRamp ? 0.085 : (isBus ? 0.095 : (0.125 + (v % 4) * 0.024))
+        });
+      }
+
+      // Populate 22 Ground Boulevard Cars & City Buses!
+      for (let b = 0; b < 22; b++) {
+        const east = (b % 2 === 0);
+        const isBus = (b % 7 === 0);
+        const vg = createRealisticVehicle(b + 3, isBus);
+        w5.add(vg);
+        highwayVehicles.push({
+          group: vg,
+          curve: east ? blvdEastCurve : blvdWestCurve,
+          laneOffset: (b % 4 < 2) ? -0.16 : 0.16,
+          yOffset: 0.0,
+          reverse: false,
+          t: (b / 22) % 1,
+          speed: isBus ? 0.055 : (0.072 + (b % 3) * 0.016)
+        });
+      }
+
+      // Populate 16 Slow bumper-to-bumper Vehicles on the Crimson Habit Loop Viaduct!
+      for (let c = 0; c < 16; c++) {
+        const vg = createRealisticVehicle(5, false); // crimson/slate commuter cars
+        w5.add(vg);
+        highwayVehicles.push({
+          group: vg,
+          curve: trapLoopCurve,
+          laneOffset: (c % 2 === 0) ? -0.12 : 0.12,
+          yOffset: 0.008,
+          reverse: false,
+          t: c / 16,
+          speed: 0.042
+        });
+      }
+
+      // 7. 156 TRUE-TO-SCALE HUMAN PEDESTRIANS (0.175u = 1.75m tall - ~1/3 car length, chest-height next to cars!)
+      //    Rendered via High-Speed GPU InstancedMesh (Torso/Coat + Head + Walking Legs) strictly on Sidewalks, Crosswalks, Plazas & Enclosed Skybridge!
+      const PED_COUNT = 156;
+      const pedTorsoGeo = new THREE.CylinderGeometry(0.018, 0.022, 0.082, 7);
+      const pedLegsGeo = new THREE.CylinderGeometry(0.015, 0.012, 0.068, 6);
+      const pedHeadSphereGeo = new THREE.SphereGeometry(0.016, 8, 6);
+
+      const pedCoatMat = new THREE.MeshStandardMaterial({ roughness: 0.55, metalness: 0.1 });
+      const pedPantsMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 });
+      const pedSkinMat = new THREE.MeshStandardMaterial({ color: 0xf1d3b3, roughness: 0.5 });
+
+      const pedTorsoInst = new THREE.InstancedMesh(pedTorsoGeo, pedCoatMat, PED_COUNT);
+      const pedLegsInst = new THREE.InstancedMesh(pedLegsGeo, pedPantsMat, PED_COUNT);
+      const pedHeadInst = new THREE.InstancedMesh(pedHeadSphereGeo, pedSkinMat, PED_COUNT);
+      w5.add(pedTorsoInst); w5.add(pedLegsInst); w5.add(pedHeadInst);
+
+      const coatPalette = [
+        new THREE.Color(0xe2e8f0), new THREE.Color(0xd4a373), new THREE.Color(0x38bdf8),
+        new THREE.Color(0x94a3b8), new THREE.Color(0xfbbf24), new THREE.Color(0x64748b),
+        new THREE.Color(0xf8fafc), new THREE.Color(0xfb7185)
+      ];
+      for (let i = 0; i < PED_COUNT; i++) {
+        pedTorsoInst.setColorAt(i, coatPalette[i % coatPalette.length]);
+      }
+      if (pedTorsoInst.instanceColor) pedTorsoInst.instanceColor.needsUpdate = true;
+
+      // Grounded, structurally verified walkways (every single coordinate lies on a physical sidewalk slab, zebra crosswalk, or the y=1.42 enclosed skybridge!)
+      const groundedWalkPaths = [
+        // South Boulevard Sidewalk (in front of ground-floor lobbies, z = -12.55, y = 0.032)
+        { x0: -8.3, z0: -12.55, x1: -3.2, z1: -12.55, y: 0.032, spread: 0.24 },
+        { x0: -1.3, z0: -12.55, x1: 3.7,  z1: -12.55, y: 0.032, spread: 0.26 },
+        { x0: 5.5,  z0: -12.55, x1: 9.8,  z1: -12.55, y: 0.032, spread: 0.24 },
+        // North Foreground Boulevard Sidewalk (z = -10.22, y = 0.032 - right in the opening cinema camera shot!)
+        { x0: -8.2, z0: -10.22, x1: -3.2, z1: -10.22, y: 0.032, spread: 0.24 },
+        { x0: -1.3, z0: -10.22, x1: 3.7,  z1: -10.22, y: 0.032, spread: 0.26 },
+        { x0: 5.5,  z0: -10.22, x1: 9.8,  z1: -10.22, y: 0.032, spread: 0.24 },
+        // Marked Zebra Crosswalks across the Grand Boulevard (y = 0.016)
+        { x0: -1.22, z0: -10.35, x1: -1.22, z1: -12.45, y: 0.016, spread: 0.14 },
+        { x0: 1.20,  z0: -10.35, x1: 1.20,  z1: -12.45, y: 0.016, spread: 0.16 },
+        { x0: 5.58,  z0: -10.35, x1: 5.58,  z1: -12.45, y: 0.016, spread: 0.14 },
+        // Deep Plaza Promenades between Central High-Rises (y = 0.032)
+        { x0: -1.2, z0: -15.4, x1: 3.6,  z1: -15.4, y: 0.032, spread: 0.35 },
+        { x0: 5.6,  z0: -15.5, x1: 9.8,  z1: -15.5, y: 0.032, spread: 0.35 },
+        // Real Enclosed Glass Skybridge Deck at y = 1.42 connecting (-0.05, -14.1) <-> (2.15, -14.1)!
+        { x0: 0.05, z0: -14.10, x1: 2.05, z1: -14.10, y: 1.42, spread: 0.08 }
+      ];
+
+      const pedestrians = [];
+      for (let i = 0; i < PED_COUNT; i++) {
+        const path = groundedWalkPaths[i % groundedWalkPaths.length];
+        const lat = (((i * 37) % 100) / 100 - 0.5) * 2.0 * path.spread;
+        const heightScale = 0.92 + ((i * 19) % 17) * 0.01; // natural human height variation (1.61m - 1.88m)
+        pedestrians.push({
+          path,
+          u: ((i * 61) % 100) / 100,
+          dir: (i % 2 === 0) ? 1 : -1,
+          lat,
+          speed: 0.075 + ((i * 29) % 10) * 0.008, // realistic 1.3 m/s human walking speed!
+          phase: i * 0.73,
+          hScale: heightScale
+        });
+      }
+      const _pedDummy = new THREE.Object3D();
+
+      registerPin(6, 0.8, 0.95, -10.8, '人間尺度の街路と交差点 // HUMAN STREET REALITY', '等身大の人々と車が行き交うリアルな都市基盤', 'STREET LEVEL // LIVING URBAN REALITY', 'True-scale pedestrians, lobbies & boulevard traffic');
+      registerPin(6, -3.8, 1.35, -12.0, '赤の周回渋滞 (43%習慣 / 80%非熱意)', '年49時間渋滞損失・同じ場所を回り続ける罠', 'HABIT GRIDLOCK (43% HABIT / 80% COASTING)', '49 hrs/yr congestion trap vs. sovereign routing');
+      registerPin(6, 3.6, 1.65, -9.4, '構造橋脚と90日オフランプ // 90D VIADUCT RAMP', '実需と粗利ゲートで都市広場へ接続する堅牢な高架網', 'STRUCTURAL VIADUCT & 90D OFF-RAMP', 'Engineered piers, clear exits & unit-margin discipline');
+      registerPin(6, 6.8, 5.4, -16.5, '複利の高速本線 → 摩天楼群へ', '2020年から仕込んだB2B・B2C・非営利の実働基盤を加速', 'COMPOUNDING EXPRESSWAY -> METROPOLIS', 'Slow-cooked since 2020: B2B, B2C & Non-Profit scale');
 
       // =====================================================================
       // 4. QA-HARDENED CONTROLLER: BIDIRECTIONAL SCROLL, DE-COLLIDED PINS
@@ -13564,8 +14665,8 @@
         const vb = document.getElementById('vouchTriggerBtn');
         if (vb) {
           vb.textContent = cm.tier === 'mobile'
-            ? (lang === 'ja' ? '署名+1SPIN ✦' : 'VOUCH +1 SPIN ✦')
-            : (lang === 'ja' ? '署名+1回SPIN / VOUCH (+1 SPIN) ✦' : 'LEAVE VOUCH (+1 FREE SPIN) ✦');
+            ? (lang === 'ja' ? '署名+1TICKET ✦' : 'VOUCH +1 TICKET ✦')
+            : (lang === 'ja' ? '署名+1枚TICKET / VOUCH (+1 TICKET) ✦' : 'LEAVE VOUCH (+1 FREE TICKET) ✦');
         }
         const mfb = document.getElementById('manifestoBtnLabel');
         if (mfb) {
@@ -13705,8 +14806,8 @@
             const eqFreqs = [8800, 11200, 12800, 3600, 7200, 9800, 14000];
             planeEQ.frequency.setTargetAtTime(eqFreqs[activePlaneIdx] || 9500, audioCtx.currentTime, 0.35);
           }
-          liveScaleBadge.textContent = pl.scaleLabel;
-          planeCounter.textContent = String(activePlaneIdx + 1).padStart(2, '0') + ' / ' + String(PLANES.length).padStart(2, '0');
+          setTextIfChanged(liveScaleBadge, pl.scaleLabel);
+          setTextIfChanged(planeCounter, String(activePlaneIdx + 1).padStart(2, '0') + ' / ' + String(PLANES.length).padStart(2, '0'));
 
           const copy = pl[lang];
           planeTag.textContent = copy.tag;
@@ -13883,14 +14984,7 @@
         }
       }
 
-      if (voyageLoopPillEl) {
-        voyageLoopPillEl.addEventListener('click', () => {
-          const next = (voyageLoopStage % 4) + 1;
-          setVoyageMusicalStage(next, true);
-          const curVol = Number(volumeSliderEl.value || 0);
-          if (curVol > 1) playMelodicVolumeTone(curVol, true);
-        });
-      }
+      // Loop cycle evolves organically behind the scenes (never manually clickable or visible)
 
       volumeSliderEl.addEventListener('input', e => {
         const v = Number(e.target.value);
@@ -14109,7 +15203,11 @@
         if (!isTransitioning && !aboutOpen && !briefingOpen && !arenaOpen && !dispatchOpen && !vouchOpen && !koanOpen && !popupOpen && !spotlightReadingHold && !gateOpen && !revealRunning && !worldLocked && !document.hidden) planeElapsed += dt * 1000 * paceScale;
 
         const progress = Math.max(0, Math.min(1, planeElapsed / curPlane.duration));
-        voyageFill.style.width = (progress * 100).toFixed(2) + '%';
+        const _vfScale = Math.max(0, Math.min(1, progress)).toFixed(4);
+        if (voyageFill.__lastSc !== _vfScale) {
+          voyageFill.__lastSc = _vfScale;
+          voyageFill.style.transform = `scaleX(${_vfScale})`;
+        }
 
         // Accrue verified real wall-clock dwell exposure on the active plane (cannot be bypassed by jump-to-7 or wheel speedrun)
         if (!isTransitioning && !aboutOpen && !briefingOpen && !arenaOpen && !dispatchOpen && !vouchOpen && !koanOpen && !gateOpen && !revealRunning && !worldLocked && !document.hidden && humanEntropyEvents > 0) {
@@ -14122,17 +15220,12 @@
               // Seamlessly loop up to 4x evolving voyages, escalating layering, chopping & audio manipulation on each voyage!
               voyagePasses = Math.min(4, voyagePasses + 1);
               if (voyageLoopStage < 4) {
-                setVoyageMusicalStage(voyageLoopStage + 1, true);
+                setVoyageMusicalStage(voyageLoopStage + 1, false);
               } else {
                 // On completing the 4th voyage, celebrate full 4x mastery and keep cruising smoothly (or cycle cleanly)
                 syncVoyageUnlockHUD();
                 updatePaceHUD();
-                if (!hasPromptedVouchOnce) {
-                  hasPromptedVouchOnce = true;
-                  showUnlockToast(lang === 'ja'
-                    ? '✦ 4周すべての進化航海を完走！最高潮の4/4 CHOPジャズ交響ミックスが継続します（右下VOUCHで無料1回SPIN獲得可）。'
-                    : '✦ All 4 Evolving Voyages Completed! Full 4/4 Chopped Jazz-Symphony Apex continues (leave a Vouch below anytime for 1× Free Spin).');
-                }
+                hasPromptedVouchOnce = true;
               }
               activateWorld(0, false, false);
             } else {
@@ -14356,7 +15449,58 @@
             2.75 + Math.sin(progress * Math.PI * 2) * 0.38,
             -10.5 + Math.cos(cAngle) * cDist
           );
-          camera.lookAt(-0.4 + curLookX * 1.15, 2.75 + curLookY * 0.65, -10.5);
+          // V22.0 Animate 8-Cube Dali 3D Net Unfolding -> 4D Hyperspace Folding Cycle + 32-Edge Photon Pulses + Live Dimensional Shadow!
+          // Cycles smoothly: Unfolded 8-Cube Dali Cross (progress 0.00-0.24) -> Folds 90 deg through W into 4D Hypercube (0.24-0.44) -> Breathing 4D Eversion!
+          const foldCycle = progress < 0.44
+            ? THREE.MathUtils.smoothstep(progress, 0.10, 0.38)
+            : (1.0 - 0.32 * Math.pow(Math.max(0, Math.sin((progress - 0.44) * Math.PI * 1.8)), 2));
+          const netVis = 1.0 - foldCycle * 0.78;
+          tessNetCells.forEach((cell, idx) => {
+            const u = 1.0 - foldCycle; // 1 = unfolded Dali 3D Cross, 0 = folded into concentric 4D hyper-cells!
+            const targetScale = idx === 0 ? THREE.MathUtils.lerp(0.92, 1.0, u) : (idx === 7 ? THREE.MathUtils.lerp(1.88, 1.0, u) : THREE.MathUtils.lerp(1.36, 1.0, u));
+            cell.group.position.set(cell.ox * u * 1.12, cell.oy * u * 1.12, cell.oz * u * 1.12);
+            const hingeAng = (1.0 - u) * (Math.PI * 0.5);
+            if (idx === 1) cell.group.rotation.set(0, 0, -hingeAng * 0.35);
+            else if (idx === 2) cell.group.rotation.set(0, 0, hingeAng * 0.35);
+            else if (idx === 3 || idx === 4 || idx === 7) cell.group.rotation.set(hingeAng * 0.35, t * 0.18 * (1 - u), 0);
+            else if (idx === 5 || idx === 6) cell.group.rotation.set(0, hingeAng * 0.35, 0);
+            cell.group.scale.setScalar(targetScale);
+            cell.faceMat.opacity = 0.05 + u * 0.17;
+            cell.wireMat.opacity = 0.18 + u * 0.72;
+          });
+
+          // Update 32 4D Edge Photon Pulses & Live 2D Floor Shadow Projection of the 4D Hypercube!
+          const epArr = tessEdgePulseGeo.attributes.position.array;
+          const ecArr = tessEdgePulseGeo.attributes.color.array;
+          const shArr = tessShadowGeo.attributes.position.array;
+          for (let e = 0; e < TESS_EDGES.length; e++) {
+            const [ia, ib, dimBit] = TESS_EDGES[e];
+            const va = projected3D[ia], vb = projected3D[ib];
+            const uPulse = (t * (0.65 + (e % 5) * 0.12) + e * 0.13) % 1.0;
+            epArr[e * 3]     = va[0] + (vb[0] - va[0]) * uPulse;
+            epArr[e * 3 + 1] = va[1] + (vb[1] - va[1]) * uPulse;
+            epArr[e * 3 + 2] = va[2] + (vb[2] - va[2]) * uPulse;
+            if (dimBit === 3) { ecArr[e * 3] = 0.86; ecArr[e * 3 + 1] = 0.58; ecArr[e * 3 + 2] = 1.0; }
+            else if (dimBit === 0) { ecArr[e * 3] = 0.35; ecArr[e * 3 + 1] = 0.98; ecArr[e * 3 + 2] = 0.92; }
+            else { ecArr[e * 3] = 0.98; ecArr[e * 3 + 1] = 0.80; ecArr[e * 3 + 2] = 0.44; }
+
+            // Cast perspective shadow onto tessShadowFloorY
+            shArr[e * 6]     = va[0] * 1.08; shArr[e * 6 + 1] = tessShadowFloorY + 0.01; shArr[e * 6 + 2] = va[2] * 1.08;
+            shArr[e * 6 + 3] = vb[0] * 1.08; shArr[e * 6 + 4] = tessShadowFloorY + 0.01; shArr[e * 6 + 5] = vb[2] * 1.08;
+          }
+          tessEdgePulseGeo.attributes.position.needsUpdate = true;
+          tessEdgePulseGeo.attributes.color.needsUpdate = true;
+          tessShadowGeo.attributes.position.needsUpdate = true;
+
+          const prArr = tessProjectionRayGeo.attributes.position.array;
+          for (let r = 0; r < 8; r++) {
+            const vr = projected3D[r * 2];
+            prArr[r * 6]     = vr[0];        prArr[r * 6 + 1] = vr[1];            prArr[r * 6 + 2] = vr[2];
+            prArr[r * 6 + 3] = vr[0] * 1.08; prArr[r * 6 + 4] = tessShadowFloorY; prArr[r * 6 + 5] = vr[2] * 1.08;
+          }
+          tessProjectionRayGeo.attributes.position.needsUpdate = true;
+
+          camera.lookAt(-0.4 + curLookX * 1.15, 2.55 + curLookY * 0.65, -10.5);
 
         } else if (activePlaneIdx === 2) {
           // V16.0 PLANE 03 (COSMOS): Powers-of-Ten Odyssey + AI Astrophysics Complex Formula Solvers
@@ -14566,6 +15710,74 @@
             pl.mesh.position.y = pl.baseY + Math.cos(t * 1.6 + pl.phase) * 0.16;
             pl.mesh.rotation.y += dt * 1.2;
           });
+          // V22.0 Animate Act 1 Contractile Ring, Centrosomes, Mitochondria & Streaming Laser Repair Packets!
+          const pinchRadius = Math.max(0.22, 1.18 - Math.sin(div * Math.PI * 0.85) * 0.72);
+          contractileFurrowRing.scale.setScalar(pinchRadius);
+          contractileFurrowRing.material.opacity = (1.0 - div * 0.65) * 0.76;
+          centrosomePoleL.position.set(-sep * 1.22, 0, 0.15);
+          centrosomePoleR.position.set(sep * 1.22, 0, 0.15);
+          mitochondriaList.forEach((mt, idx) => {
+            const orbitA = mt.ang + t * 0.65 * mt.side;
+            mt.mesh.position.set(
+              mt.side * sep + Math.cos(orbitA) * mt.rad * 0.82,
+              Math.sin(orbitA) * mt.rad * 0.68,
+              mt.zOff
+            );
+            mt.mesh.rotation.set(orbitA, t * 0.8, 0.4);
+          });
+          repairPackets.forEach(rp => {
+            const uP = (t * 1.65 + rp.phase) % 1.0;
+            const sx = rp.side * 1.55, sy = 1.65, sz = 0.52;
+            rp.sprite.position.set(
+              THREE.MathUtils.lerp(sx, locusX, uP),
+              THREE.MathUtils.lerp(sy, locusY, uP),
+              THREE.MathUtils.lerp(sz, locusZ, uP)
+            );
+            rp.sprite.material.opacity = beamActive * Math.sin(uP * Math.PI) * 0.95;
+          });
+
+          // V22.0 Animate Act 2 Active Erythrocyte O2 Streaming & Tissue Cell Oxygenation Charge!
+          const oxyCharge = THREE.MathUtils.smoothstep(progress, 0.34, 0.62);
+          tissueRecipientCells.forEach((tc, idx) => {
+            const pulse = 1.0 + Math.sin(t * 3.2 + idx) * 0.05 * oxyCharge;
+            tc.mesh.scale.setScalar(pulse);
+            tc.mat.color.setRGB(
+              THREE.MathUtils.lerp(0.45, 0.16, oxyCharge),
+              THREE.MathUtils.lerp(0.26, 0.92, oxyCharge),
+              THREE.MathUtils.lerp(0.32, 0.68, oxyCharge)
+            );
+            tc.mat.emissive.setRGB(
+              THREE.MathUtils.lerp(0.12, 0.06, oxyCharge),
+              THREE.MathUtils.lerp(0.05, 0.36, oxyCharge),
+              THREE.MathUtils.lerp(0.08, 0.24, oxyCharge)
+            );
+          });
+          o2StreamParticles.forEach(op => {
+            const uO = (t * 0.88 + op.phase) % 1.0;
+            const srcPos = rbcList[op.srcIdx].position;
+            const dstPos = tissueRecipientCells[op.dstIdx].pos;
+            op.sprite.position.lerpVectors(srcPos, dstPos, uO);
+            op.sprite.position.y += Math.sin(uO * Math.PI) * 0.28;
+            op.sprite.material.opacity = wellVis * Math.sin(uO * Math.PI) * 0.92;
+          });
+
+          // V22.0 Animate Act 3 Coordinated T-Cell Convergence & Cytotoxic Perforin/Granzyme Lysis Cascade!
+          const tConverge = THREE.MathUtils.smoothstep(progress, 0.64, 0.80);
+          const targetLocal = rogueTargetGroup.position;
+          effectorTCells.forEach(tc => {
+            const dockPos = targetLocal.clone().lerp(tc.home, 1.0 - tConverge * 0.46);
+            tc.mesh.position.copy(dockPos);
+            tc.mesh.scale.setScalar(0.95 + Math.sin(t * 4.2 + tc.idx) * 0.07);
+          });
+          const lyticVis = THREE.MathUtils.smoothstep(progress, 0.66, 0.74);
+          lyticGranules.forEach(lg => {
+            const uL = (t * 1.55 + lg.phase) % 1.0;
+            const origin = lg.killerIdx === 0 ? new THREE.Vector3(0, 0, 0) : effectorTCells[lg.killerIdx - 1].mesh.position;
+            lg.sprite.position.lerpVectors(origin, targetLocal, uL);
+            lg.sprite.position.y += Math.sin(uL * Math.PI) * 0.16;
+            lg.sprite.material.opacity = lyticVis * Math.sin(uL * Math.PI) * 0.95;
+          });
+
           plasmaMatter.rotation.y = t * 0.015;
           immuneGroup.rotation.y = Math.sin(t * 0.35) * 0.24;
 
@@ -14691,6 +15903,32 @@
 
           brainLocalPins.forEach(bp => bp.pinRef.pos.copy(bp.local).applyMatrix4(brainAssembly.matrixWorld));
 
+          // V22.0 Sync Left-Side Semi-Opaque 3D fMRI Slice Plates & Tomographic Laser Sweep With Active Emotion Stage!
+          if (lastMriRenderedStage !== emoIdx) {
+            lastMriRenderedStage = emoIdx;
+            mriPlates.forEach(mp => {
+              drawMriSliceCanvas(mp.cv, mp.view, emoIdx);
+              mp.tex.needsUpdate = true;
+              mp.rimMat.color.setHex(curEmo.hex);
+            });
+            brainMriSweepPlaneMat.color.setHex(curEmo.hex);
+            mriTetherMat.color.setHex(curEmo.hex);
+          }
+          // Anchor side MRI triad cleanly inside the open left atrium (clear of #planeRail on left & #storyStage below!)
+          mriSideGalleryGroup.scale.setScalar(0.76);
+          mriSideGalleryGroup.position.set(worldFocus.x - 1.98, 2.92 + Math.sin(t * 0.7) * 0.04, worldFocus.z + 0.55);
+          mriSideGalleryGroup.lookAt(camera.position.x + 0.85, camera.position.y, camera.position.z);
+
+          brainMriSweepPlane.position.set(0, 0, Math.sin(t * 0.95) * 1.45);
+          const mtArr = mriTetherGeo.attributes.position.array;
+          mriPlates.forEach((mp, idx) => {
+            const wp = new THREE.Vector3();
+            mp.plate.getWorldPosition(wp);
+            mtArr[idx * 6]     = wp.x + 0.58; mtArr[idx * 6 + 1] = wp.y; mtArr[idx * 6 + 2] = wp.z;
+            mtArr[idx * 6 + 3] = worldFocus.x; mtArr[idx * 6 + 4] = worldFocus.y; mtArr[idx * 6 + 5] = worldFocus.z;
+          });
+          mriTetherGeo.attributes.position.needsUpdate = true;
+
           // Update #brainEmotionHud live stage readout & active color-coded pill
           if (typeof updateBrainEmotionHud === 'function') {
             updateBrainEmotionHud(emoIdx);
@@ -14726,6 +15964,58 @@
           lipidBilayerGroup.visible = (progress >= 0.64 && progress < 0.855);
           gpcrCascadeGroup.visible = (progress >= 0.71 && progress < 0.855);
           dnaTowerGroup.visible = (progress >= 0.835);
+          bgIsomerGalleryGroup.visible = (progress < 0.845);
+          thcKeywayActionGroup.visible = (compStageIdx === 0);
+          cbdShieldActionGroup.visible = (compStageIdx === 1);
+          aeaSynapseActionGroup.visible = (compStageIdx === 2);
+
+          // Gently float the 8 deep-field background gallery isomers so the room feels like a living molecular exhibition!
+          if (bgIsomerGalleryGroup.visible) {
+            bgGalleryMols.forEach(bg => {
+              bg.mol.position.y = bg.baseY + Math.sin(t * 0.45 + bg.phase) * 0.24;
+              bg.mol.rotation.y = bg.ry + Math.sin(t * 0.28 + bg.phase) * 0.32;
+              bg.mol.rotation.x = bg.rx + Math.cos(t * 0.22 + bg.phase) * 0.14;
+            });
+          }
+          if (thcKeywayActionGroup.visible) {
+            thcKeywayActionGroup.position.set(thcMol.position.x, 0.52, 0.65);
+            keywayOuterRing.rotation.z = t * 0.35;
+            keywayInnerLock.rotation.z = -t * 0.48;
+            thcIgnitionWaves.forEach(w => {
+              const cyc = (t * 0.55 + w.phase) % 1.0;
+              w.mesh.scale.setScalar(0.9 + cyc * 1.65);
+              w.mesh.material.opacity = (1.0 - cyc) * 0.52;
+            });
+          }
+          if (cbdShieldActionGroup.visible) {
+            cbdShieldActionGroup.position.set(cbdMol.position.x, 0.52, 0.82);
+            cbdShieldWire.rotation.y = t * 0.22;
+            cbdShieldWire.rotation.x = Math.sin(t * 0.3) * 0.15;
+            cbdDeflectParticles.forEach(dp => {
+              const cyc = (t * 0.72 + dp.phase) % 1.0;
+              // Incoming crimson stress approaches radius 3.6 -> 2.1, then rebounds outward 2.1 -> 3.3 calmed as emerald!
+              const hit = cyc > 0.52;
+              const r = hit
+                ? THREE.MathUtils.lerp(2.08, 3.25, (cyc - 0.52) / 0.48)
+                : THREE.MathUtils.lerp(3.65, 2.08, cyc / 0.52);
+              dp.sprite.material.map = hit ? greenFlare : redFlare;
+              dp.sprite.position.set(Math.cos(dp.ang + cyc * 0.4) * r, dp.yOff + (hit ? (cyc - 0.52) * 0.6 : 0), Math.sin(dp.ang) * 0.45);
+              dp.sprite.material.opacity = Math.sin(cyc * Math.PI) * 0.90;
+            });
+          }
+          if (aeaSynapseActionGroup.visible) {
+            aeaSynapseActionGroup.position.set(anandamideMol.position.x, 0.0, 0.4);
+            retrogradeMessengers.forEach(rm => {
+              const cyc = (t * 0.65 + rm.phase) % 1.0;
+              // Retrograde flow: Post-synaptic (+2.5) -> across cleft through Anandamide -> Pre-synaptic (-2.5)
+              rm.sprite.position.set(
+                THREE.MathUtils.lerp(2.45, -2.45, cyc),
+                0.55 + Math.sin(cyc * Math.PI) * rm.arcY * 1.4,
+                0.45 + Math.cos(cyc * Math.PI) * 0.22
+              );
+              rm.sprite.material.opacity = Math.sin(cyc * Math.PI) * 0.92;
+            });
+          }
 
           const stageBaseY = 7.05 + toDnaExitT * 6.5;
           molecularStageGroup.position.set(0.0, stageBaseY, -9.4);
@@ -14837,63 +16127,111 @@
           electronCloud.position.y = Math.sin(t * 0.18) * 0.22;
 
         } else if (activePlaneIdx === 6) {
-          // V13.0 Hollywood Drone Flyout Choreography:
-          // Act 1 (0.00-0.32): Intimate street/pedestrian-scale sweep past citadel, glass towers & walking crowds
-          // Act 2 (0.32-0.64): Smooth banking drone orbit around the glowing skyline, traffic streams & off-ramp
-          // Act 3 (0.64-1.00): Dramatic Hollywood drone pull-up & wide outward flyout down the golden expressway
-          const narrowLift = window.innerWidth < 860 ? -1.25 : -0.20;
+          // V21.0 HYPER-REALISTIC PLANE 07 CINEMATIC SCALE-OF-LIFE & HOLLYWOOD DRONE CHOREOGRAPHY:
+          // Shot 1 (0.00-0.34): Intimate Street-Canyon & Sidewalk Tracking Shot (eye/low-crane 0.42u = 4.2m height)
+          //                     framing true-scale pedestrians on lit lobby sidewalks/crosswalks, full-sized boulevard cars & overhead viaduct piers!
+          // Shot 2 (0.34-0.68): Rising Banking Viaduct Drone Shot (0.48u -> 2.35u = 23.5m) gliding right alongside the 4-lane
+          //                     Elevated Expressway deck, high-visibility metallic cars, headlights/taillights & off-ramp interchange!
+          // Shot 3 (0.68-1.00): Grand Anamorphic Helicopter Metropolis Pull-Back (2.35u -> 6.85u = 68.5m) revealing the full
+          //                     interconnected night city grid, pier-supported viaduct network, crimson loop & 26 glowing skyscrapers!
           let camX, camY, camZ, lookX5, lookY5, lookZ5;
-          if (progress < 0.32) {
-            const u = THREE.MathUtils.smoothstep(progress, 0.0, 0.32);
-            camX = THREE.MathUtils.lerp(-4.8, 0.6, u);
-            camY = THREE.MathUtils.lerp(1.15, 1.75, u);
-            camZ = THREE.MathUtils.lerp(-7.2, -6.2, u);
-            lookX5 = THREE.MathUtils.lerp(-1.2, 3.2, u);
-            lookY5 = THREE.MathUtils.lerp(0.85, 1.55, u);
-            lookZ5 = THREE.MathUtils.lerp(-12.2, -13.6, u);
-          } else if (progress < 0.64) {
-            const u = THREE.MathUtils.smoothstep(progress, 0.32, 0.64);
-            camX = THREE.MathUtils.lerp(0.6, 5.4, u);
-            camY = THREE.MathUtils.lerp(1.75, 3.4, u);
-            camZ = THREE.MathUtils.lerp(-6.2, -6.8, u);
-            lookX5 = THREE.MathUtils.lerp(3.2, 5.8, u);
-            lookY5 = THREE.MathUtils.lerp(1.55, 2.4, u);
-            lookZ5 = THREE.MathUtils.lerp(-13.6, -15.2, u);
+          if (progress < 0.34) {
+            const u = THREE.MathUtils.smoothstep(progress, 0.0, 0.34);
+            camX = THREE.MathUtils.lerp(-2.15, 1.55, u);
+            camY = THREE.MathUtils.lerp(0.44, 1.15, u);
+            camZ = THREE.MathUtils.lerp(-8.25, -8.35, u);
+            lookX5 = THREE.MathUtils.lerp(0.75, 3.25, u);
+            lookY5 = THREE.MathUtils.lerp(0.34, 0.88, u);
+            lookZ5 = THREE.MathUtils.lerp(-12.2, -13.4, u);
+          } else if (progress < 0.68) {
+            const u = THREE.MathUtils.smoothstep(progress, 0.34, 0.68);
+            camX = THREE.MathUtils.lerp(1.55, 5.85, u);
+            camY = THREE.MathUtils.lerp(1.15, 3.45, u);
+            camZ = THREE.MathUtils.lerp(-8.35, -8.10, u);
+            lookX5 = THREE.MathUtils.lerp(3.25, 4.85, u);
+            lookY5 = THREE.MathUtils.lerp(0.88, 1.75, u);
+            lookZ5 = THREE.MathUtils.lerp(-13.4, -15.8, u);
           } else {
-            // Sweeping aerial Hollywood drone flyout pulling back & upward down the length of the expressway
-            const u = THREE.MathUtils.smoothstep(progress, 0.64, 1.0);
-            camX = THREE.MathUtils.lerp(5.4, -2.6, u);
-            camY = THREE.MathUtils.lerp(3.4, 8.8, u);
-            camZ = THREE.MathUtils.lerp(-6.8, 3.8, u);
-            lookX5 = THREE.MathUtils.lerp(5.8, 3.8, u);
-            lookY5 = THREE.MathUtils.lerp(2.4, 2.2, u);
-            lookZ5 = THREE.MathUtils.lerp(-15.2, -16.8, u);
+            const u = THREE.MathUtils.smoothstep(progress, 0.68, 1.0);
+            camX = THREE.MathUtils.lerp(5.85, -1.85, u);
+            camY = THREE.MathUtils.lerp(3.45, 8.65, u);
+            camZ = THREE.MathUtils.lerp(-8.10, -0.65, u);
+            lookX5 = THREE.MathUtils.lerp(4.85, 2.85, u);
+            lookY5 = THREE.MathUtils.lerp(1.75, 2.45, u);
+            lookZ5 = THREE.MathUtils.lerp(-15.8, -18.2, u);
           }
+          // Pitch look target slightly down so the glowing metropolis & traffic streams fill the open upper 66% IMAX atrium above #storyStage!
           camera.position.set(camX, camY, camZ);
-          camera.lookAt(lookX5 + curLookX * 1.3, lookY5 + narrowLift * 0.45 + curLookY * 0.75, lookZ5);
+          camera.lookAt(lookX5 + curLookX * 0.85, lookY5 - 0.38 + curLookY * 0.45, lookZ5);
 
-          pedestrians.forEach(p => {
-            p.group.position.x += dt * p.speed * p.dir;
-            if (p.group.position.x > p.wk.x1) p.dir = -1;
-            if (p.group.position.x < p.wk.x0) p.dir = 1;
-            p.group.position.y = p.wk.y + Math.abs(Math.sin(t * 6.5 + p.phase)) * 0.025;
-          });
-          const vehAhead = new THREE.Vector3();
-          highwayVehicles.forEach(v => {
-            v.t = (v.t + dt * v.speed * (0.75 + Math.abs(paceScale) * 0.45)) % 1;
-            v.curve.getPointAt(v.t, v.group.position);
-            v.curve.getPointAt((v.t + 0.015) % 1, vehAhead);
-            v.group.lookAt(vehAhead);
-          });
+          // Animate all 156 grounded InstancedMesh pedestrians along sidewalks, crosswalks, plazas & enclosed skybridge
+          for (let i = 0; i < pedestrians.length; i++) {
+            const p = pedestrians[i];
+            const wk = p.path;
+            const dx = wk.x1 - wk.x0, dz = wk.z1 - wk.z0;
+            const pathLen = Math.max(0.2, Math.hypot(dx, dz));
+            p.u += (dt * p.speed * p.dir * (0.85 + Math.abs(paceScale) * 0.25)) / pathLen;
+            if (p.u > 1.0) { p.u = 1.0; p.dir = -1; }
+            else if (p.u < 0.0) { p.u = 0.0; p.dir = 1; }
 
-          trappedCars.forEach(car => {
-            car.t = (car.t + dt * car.speed * (0.7 + Math.abs(paceScale) * 0.4)) % 1;
-            trapLoopCurve.getPointAt(car.t, car.sprite.position);
-          });
-          expressCars.forEach(ec => {
-            ec.t = (ec.t + dt * ec.speed * (0.75 + Math.abs(paceScale) * 0.55)) % 1;
-            ec.curve.getPointAt(ec.t, ec.sprite.position);
-          });
+            // Perpendicular sidewalk lateral offset
+            const nx = -dz / pathLen, nz = dx / pathLen;
+            const px = wk.x0 + dx * p.u + nx * p.lat;
+            const pz = wk.z0 + dz * p.u + nz * p.lat;
+            const strideBob = Math.abs(Math.sin(t * 7.2 + p.phase)) * 0.008;
+            const heading = Math.atan2(dx * p.dir, dz * p.dir);
+            const hs = p.hScale;
+
+            // Legs instance
+            _pedDummy.position.set(px, wk.y + 0.034 * hs + strideBob * 0.4, pz);
+            _pedDummy.rotation.set(Math.sin(t * 7.2 + p.phase) * 0.14, heading, 0);
+            _pedDummy.scale.set(hs, hs, hs);
+            _pedDummy.updateMatrix();
+            pedLegsInst.setMatrixAt(i, _pedDummy.matrix);
+
+            // Torso / Coat instance
+            _pedDummy.position.set(px, wk.y + 0.106 * hs + strideBob, pz);
+            _pedDummy.rotation.set(0, heading, 0);
+            _pedDummy.scale.set(hs, hs, hs);
+            _pedDummy.updateMatrix();
+            pedTorsoInst.setMatrixAt(i, _pedDummy.matrix);
+
+            // Head instance
+            _pedDummy.position.set(px, wk.y + 0.160 * hs + strideBob, pz);
+            _pedDummy.rotation.set(0, heading, 0);
+            _pedDummy.scale.set(hs, hs, hs);
+            _pedDummy.updateMatrix();
+            pedHeadInst.setMatrixAt(i, _pedDummy.matrix);
+          }
+          pedLegsInst.instanceMatrix.needsUpdate = true;
+          pedTorsoInst.instanceMatrix.needsUpdate = true;
+          pedHeadInst.instanceMatrix.needsUpdate = true;
+
+          // Animate all 78 true-scale 3D vehicles smoothly along multi-lane viaducts, off-ramp, boulevard & loop
+          const vPos = new THREE.Vector3();
+          const vTan = new THREE.Vector3();
+          const vSide = new THREE.Vector3();
+          const vUp = new THREE.Vector3(0, 1, 0);
+          const vLook = new THREE.Vector3();
+          const spdMult = 0.8 + Math.abs(paceScale) * 0.35;
+
+          for (let i = 0; i < highwayVehicles.length; i++) {
+            const v = highwayVehicles[i];
+            if (v.reverse) {
+              v.t -= dt * v.speed * spdMult;
+              if (v.t < 0) v.t += 1;
+            } else {
+              v.t = (v.t + dt * v.speed * spdMult) % 1;
+            }
+            v.curve.getPointAt(v.t, vPos);
+            v.curve.getTangentAt(v.t, vTan).normalize();
+            vSide.crossVectors(vTan, vUp).normalize();
+            vPos.addScaledVector(vSide, v.laneOffset);
+            vPos.y += v.yOffset;
+            v.group.position.copy(vPos);
+            vLook.copy(vPos).addScaledVector(vTan, v.reverse ? -1.0 : 1.0);
+            v.group.lookAt(vLook);
+          }
         }
 
         // De-collided Upper-Atrium 3D Pin Projection (GPU translate3d + Soft Boundary Hysteresis = Zero Flicker)
@@ -14977,7 +16315,7 @@
         const scaleHud = document.getElementById('opticalScaleHud');
         const cfHud = document.getElementById('cosmosFormulaHud');
         if (scaleHud) {
-          const showScale = (activePlaneIdx >= 2 && activePlaneIdx <= 5 && !isTransitioning && !gateOpen && !revealRunning);
+          const showScale = (activePlaneIdx >= 2 && activePlaneIdx <= 6 && !isTransitioning && !gateOpen && !revealRunning);
           scaleHud.classList.toggle('visible', showScale);
           if (showScale) {
             let nextScaleTxt = '';
@@ -15005,6 +16343,10 @@
               else if (progress < 0.65) nextScaleTxt = 'SOLO 03 // ANANDAMIDE · AEA (C22H37NO2 · NATIVE NEURO-LIPID)';
               else if (progress < 0.84) nextScaleTxt = 'ACTION // CB1 7-HELIX GPCR SELECTIVE LOCK & CASCADE';
               else nextScaleTxt = 'EXIT PORTAL // 2.0 nm B-DNA DOUBLE HELIX TRANSITION';
+            } else if (activePlaneIdx === 6) {
+              if (progress < 0.34) nextScaleTxt = 'SHOT 01 // STREET CANYON · 1:1 HUMAN & BOULEVARD SCALE';
+              else if (progress < 0.68) nextScaleTxt = 'SHOT 02 // VIADUCT DRONE · 4-LANE EXPRESSWAY & 90D OFF-RAMP';
+              else nextScaleTxt = 'SHOT 03 // AERIAL METROPOLIS · B2B · B2C · NON-PROFIT ENGINE';
             }
             setTextIfChanged(scaleHud, nextScaleTxt);
           }
@@ -15227,9 +16569,9 @@
         const cm = getClientMode();
         const isJa = (lang === 'ja');
         const stEl = document.getElementById('gateStatusText');
-        if (stEl) stEl.textContent = isJa ? '全7次元 · 4周進化ジャズ交響スコア準備完了' : '7 WORLDS · 4× EVOLVING JAZZ-SYMPHONIC VOYAGES';
+        if (stEl) stEl.textContent = isJa ? '全7次元 · 進化するジャズ交響スコア準備完了' : '7 WORLDS · EVOLVING JAZZ-SYMPHONIC SCORE';
         document.getElementById('gateHeadline').textContent = isJa
-          ? '7つの次元と、4周進化する音楽の航海へ'
+          ? '7つの次元と、進化する音楽の航海へ'
           : 'Enter Seven Worlds & Four Evolving Musical Movements';
         document.getElementById('gateSub').textContent = isJa
           ? '音量を触れるたび、楽曲と同じ F♯m11 ジャズ和音が共鳴します。I N J E C T（または下の即時突入）で5秒間の文明逆再生カウントダウンを起動。'
@@ -15749,7 +17091,7 @@
             } else if (clampedP > 0.42) {
               thEl.textContent = lang === 'ja' ? '30万年の道具の進化が、今ひとつの鍛冶場へ収束する' : '300,000 YEARS OF HUMAN TOOLS → CONVERGING INTO ONE FORGE';
             } else {
-              thEl.textContent = lang === 'ja' ? '創業者から人々へ · 4周進化する7次元の航海' : 'BY THE FOUNDER, FOR THE PEOPLE · 7 WORLDS × 4 MOVEMENTS';
+              thEl.textContent = lang === 'ja' ? '創業者から人々へ · 進化する7次元の航海' : 'BY THE FOUNDER, FOR THE PEOPLE · 7 SOVEREIGN WORLDS';
             }
           }
           epochEl.textContent = deg > 0.45
@@ -17681,12 +19023,12 @@
                   st.textContent = `VERIFIED ACCOUNT WIN ON ${RANK_LABELS[card1.rank]}! Bound to your Sovereign Account (${sovereignAccount.email}). Export your Claim JSON in Tab 04 or email kazzfortnite@gmail.com.`;
                 }
               } else {
-                st.textContent = `DEMO HIT! Matched ${RANK_LABELS[card1.rank]} in practice mode. Leave a Signed Vouch for your 1× Real Guest Spin (if you win on your Vouch Spin, you'll be prompted to create an account to claim!).`;
+                st.textContent = `DEMO HIT! Matched ${RANK_LABELS[card1.rank]} in practice mode. Leave a Signed Vouch for your 1× Real Guest Ticket (if you win on your Vouch Ticket, you'll be prompted to create an account to claim!).`;
               }
             } else {
               st.textContent = wasVerified
                 ? `Verified single-roll completed on ${RANK_LABELS[card1.rank]} (no match, +1 added to your 0/9 Founder Guarantee bar). Hit RESET DECK for Free Demo Mode.`
-                : `No match on ${RANK_LABELS[card1.rank]} in practice mode. Leave a Signed Vouch to earn 1× Free Official Guest Spin, or hit RESET DECK.`;
+                : `No match on ${RANK_LABELS[card1.rank]} in practice mode. Leave a Signed Vouch to earn 1× Free Official Guest Ticket, or hit RESET DECK.`;
             }
           }
           // If a guest user hits a verified WIN (including their 1x Vouch Guest Spin!), persist win & prompt Account Creation to claim!
@@ -17926,24 +19268,27 @@ copyEmailBtn.addEventListener('click', () => {
         const lblEl = document.getElementById('voyageUnlockLbl');
         const cntEl = document.getElementById('voyageUnlockCount');
         const widEl = document.getElementById('voyageUnlockWidget');
-        const aBtn = document.getElementById('arenaTriggerBtn');
-        const bBtn = document.getElementById('briefingBtn');
-
-        if (fillEl) fillEl.style.width = pct.toFixed(1) + '%';
-        if (aBtn) { aBtn.classList.remove('locked-until-2x'); aBtn.removeAttribute('aria-hidden'); }
-        if (bBtn) { bBtn.classList.remove('locked-until-2x'); bBtn.removeAttribute('aria-hidden'); }
-
+        if (fillEl) {
+          const _ufSc = Math.max(0, Math.min(1, pct / 100)).toFixed(3);
+          if (fillEl.__lastSc !== _ufSc) {
+            fillEl.__lastSc = _ufSc;
+            fillEl.style.transform = `scaleX(${_ufSc})`;
+          }
+        }
         const isJa = (lang === 'ja');
         const stageTitlesEn = ['JAZZ NOCTURNE', 'SYNTH & VOX CHOPS', 'STRINGS & BRASS', 'APEX MPC CHOP'];
         const stageTitlesJa = ['ジャズ夜想', 'シンセ＋声チョップ', '弦楽＋金管ジャズ', 'CHOP交響極致'];
         const stIdx = Math.max(1, Math.min(4, voyageLoopStage));
-        if (widEl) widEl.classList.toggle('unlocked-badge', stIdx >= 4 || wholeDone >= 28);
-        if (lblEl) {
-          lblEl.textContent = isJa
-            ? `♫ LOOP ${stIdx}/4 · ${stageTitlesJa[stIdx - 1]}`
-            : `♫ LOOP ${stIdx}/4 · ${stageTitlesEn[stIdx - 1]}`;
+        const wantUnlocked = (stIdx >= 4 || wholeDone >= 28);
+        if (widEl && widEl.classList.contains('unlocked-badge') !== wantUnlocked) {
+          widEl.classList.toggle('unlocked-badge', wantUnlocked);
         }
-        if (cntEl) cntEl.textContent = String(wholeDone).padStart(2, '0') + ' / 28';
+        if (lblEl) {
+          setTextIfChanged(lblEl, isJa
+            ? `♫ LOOP ${stIdx}/4 · ${stageTitlesJa[stIdx - 1]}`
+            : `♫ LOOP ${stIdx}/4 · ${stageTitlesEn[stIdx - 1]}`);
+        }
+        if (cntEl) setTextIfChanged(cntEl, String(wholeDone).padStart(2, '0') + ' / 28');
       }
 
       function accrueVerifiedPlaneDwell(pIdx, wallDtMs) {
@@ -17955,23 +19300,20 @@ copyEmailBtn.addEventListener('click', () => {
         }
         if ((voyagePassMasks[slot] & (1 << pIdx)) === 0) {
           voyageDwellPasses[slot][pIdx] = Math.min(MIN_PLANE_DWELL_MS, voyageDwellPasses[slot][pIdx] + wallDtMs);
+          let justCompleted = false;
           if (voyageDwellPasses[slot][pIdx] >= MIN_PLANE_DWELL_MS) {
             voyagePassMasks[slot] |= (1 << pIdx);
-            // If all 7 planes in this loop slot are dwelled and user hasn't advanced yet, auto-escalate stage cleanly on wrap
+            justCompleted = true;
           }
-          syncVoyageUnlockHUD();
+          const nowHudMs = performance.now();
+          if (justCompleted || !window.__lastUnlockHudSyncMs || (nowHudMs - window.__lastUnlockHudSyncMs) >= 350) {
+            window.__lastUnlockHudSyncMs = nowHudMs;
+            syncVoyageUnlockHUD();
+          }
         }
       }
 
-      const voyageUnlockWidgetEl = document.getElementById('voyageUnlockWidget');
-      if (voyageUnlockWidgetEl) {
-        voyageUnlockWidgetEl.addEventListener('click', () => {
-          const next = (voyageLoopStage % 4) + 1;
-          setVoyageMusicalStage(next, true);
-          const curVol = Number(volumeSliderEl.value || 0);
-          if (curVol > 1) playMelodicVolumeTone(curVol, true);
-        });
-      }
+      // Bottom loop cycle widget hidden & non-interactive so loop # stays invisible
 
       function updateSequentialStageFocus(planeIdx, subIdx, progress) {
         if (isTransitioning) return;
@@ -17982,7 +19324,11 @@ copyEmailBtn.addEventListener('click', () => {
         for (let s = 0; s < 3; s++) {
           const bar = document.getElementById('spotStepProg' + s);
           if (bar) {
-            bar.style.width = (s < subIdx ? 100 : (s === subIdx ? localSlicePct : 0)).toFixed(1) + '%';
+            const _spSc = (s < subIdx ? 1 : (s === subIdx ? (localSlicePct / 100) : 0)).toFixed(3);
+            if (bar.__lastSc !== _spSc) {
+              bar.__lastSc = _spSc;
+              bar.style.transform = `scaleX(${_spSc})`;
+            }
           }
         }
 
@@ -18139,6 +19485,8 @@ copyEmailBtn.addEventListener('click', () => {
         // Pure O(1) mathematical sanctuary zones (ZERO getBoundingClientRect synchronous layout reflows!)
         const w = window.innerWidth, h = window.innerHeight;
         return [
+          { left: 0, right: w, top: h - 105, bottom: h },             // Entire bottom footer sanctuary
+          { left: 0, right: w, top: 0, bottom: 72 },                  // Entire top header sanctuary
           { left: 0, right: 165, top: 0, bottom: h },                 // Left plane rail
           { left: 135, right: w * 0.72, top: h * 0.48, bottom: h },   // Bottom #storyStage deck
           { left: 135, right: 610, top: 55, bottom: 185 },            // Top-left Founding Quote & ticker
@@ -18468,26 +19816,26 @@ copyEmailBtn.addEventListener('click', () => {
           if (vouchEncoreGate) vouchEncoreGate.classList.add('hidden');
           if (vouchForm) vouchForm.classList.remove('vouch-form-locked');
           document.getElementById('vouchEyebrow').textContent = lang === 'ja'
-            ? 'GUEST VOUCH REWARD // 署名で1回無料SPIN獲得・当選時にアカウント登録'
-            : 'GUEST VOUCH REWARD // LEAVE A VOUCH FOR 1× FREE SPIN';
+            ? 'GUEST VOUCH REWARD // 署名で無料公式チケット1枚獲得・当選時にアカウント登録'
+            : 'GUEST VOUCH REWARD // LEAVE A VOUCH FOR 1× FREE TICKET';
           document.getElementById('vouchModalTitle').textContent = lang === 'ja'
-            ? 'ゲスト署名 / Vouch · 1回無料公式SPINを獲得'
-            : 'Leave a Guest Vouch · Earn 1× Free Official Spin';
+            ? 'ゲスト署名 / Vouch · 無料公式チケット1枚を獲得'
+            : 'Leave a Guest Vouch · Earn 1× Free Official Ticket';
           document.getElementById('vouchLead').textContent = lang === 'ja'
-            ? 'ゲストのまま称号を選んで140文字以内の署名を刻むと、エメラルド1回無料SPIN（勝率11.53%・1.5%枠）が即座に装填されます。事前の会員登録は不要。見事当選した場合のみ、賞品請求用のアカウント作成画面が開きます。'
-            : 'Leave a signed 140-character vouch as a guest to instantly unlock 1× Free Official Emerald Spin (11.53% odds for a 1.5% company slot). No upfront signup needed: if you win, you will be prompted to create an account to claim your winnings.';
+            ? 'ゲストのまま称号を選んで140文字以内の署名を刻むと、公式エメラルド無料チケット1枚（勝率11.53%・1.5%枠）が即座に装填されます。事前の会員登録は不要。見事当選した場合のみ、賞品請求用のアカウント作成画面が開きます。'
+            : 'Leave a signed 140-character vouch as a guest to instantly unlock 1× Free Official Emerald Ticket (11.53% odds for a 1.5% company slot). No upfront signup needed: if you win, you will be prompted to create an account to claim your winnings.';
         } else {
           if (vouchEncoreGate) vouchEncoreGate.classList.remove('hidden');
           if (vouchForm) vouchForm.classList.remove('vouch-form-locked');
           document.getElementById('vouchEyebrow').textContent = lang === 'ja'
             ? 'PASS 1 COMPLETE // ENCORE SCORE LIVE + GUEST VOUCH OPEN'
-            : 'PASS 1 COMPLETE // ENCORE SCORE LIVE + GUEST VOUCH (+1 SPIN) OPEN';
+            : 'PASS 1 COMPLETE // ENCORE SCORE LIVE + GUEST VOUCH (+1 TICKET) OPEN';
           document.getElementById('vouchModalTitle').textContent = lang === 'ja'
-            ? '1周目踏破 · 2周目アンコール楽曲解放＆署名で1回無料SPIN'
-            : 'First Pass Complete · Sign a Vouch for 1× Free Spin or Ride Pass 2';
+            ? '1周目踏破 · 2周目アンコール楽曲解放＆署名で無料公式チケット1枚'
+            : 'First Pass Complete · Sign a Vouch for 1× Free Ticket or Ride Pass 2';
           document.getElementById('vouchLead').textContent = lang === 'ja'
-            ? 'オーケストラ＆テックハウスの新レイヤーが解放されました。今すぐ下でゲスト署名を残して1回無料SPIN（当選時にアカウント作成で権利請求）を獲得するか、2周目の航海を続けられます。'
-            : 'Orchestral and tech-house encore layers are now live. Leave a Guest Vouch below right now to claim your 1× Free Official Spin (create an account if you win to claim!), or ride Pass 2.';
+            ? 'オーケストラ＆テックハウスの新レイヤーが解放されました。今すぐ下でゲスト署名を残して無料公式チケット1枚（当選時にアカウント作成で権利請求）を獲得するか、2周目の航海を続けられます。'
+            : 'Orchestral and tech-house encore layers are now live. Leave a Guest Vouch below right now to claim your 1× Free Official Ticket (create an account if you win to claim!), or ride Pass 2.';
           if (vouchPassPill) {
             vouchPassPill.textContent = lang === 'ja'
               ? `航海カウント ${voyagePasses} / 2 完了`
@@ -18660,12 +20008,12 @@ copyEmailBtn.addEventListener('click', () => {
         if (hasUsedVouchFreeSpinGrant()) return false;
         try { localStorage.setItem(VOUCH_SPIN_GRANTED_KEY, '1'); } catch (_) {}
         const cleanSeal = String(vouchSeal || '7A19F04C').replace(/[^A-Z0-9]/gi, '').toUpperCase().slice(0, 12);
-        const vouchTicketCode = 'VOUCH-SPIN-' + cleanSeal;
+        const vouchTicketCode = 'VOUCH-TICKET-' + cleanSeal;
         arenaVerifiedMode = true;
         verifiedRollsRemaining = 1;
         activeReceiptCode = vouchTicketCode;
         arenaTier = 'emerald';
-        arenaTicketLabel = '1× GUEST VOUCH SPIN (' + (signerName || 'GUEST').slice(0, 14).toUpperCase() + ')';
+        arenaTicketLabel = '1× GUEST VOUCH TICKET (' + (signerName || 'GUEST').slice(0, 14).toUpperCase() + ')';
         savePendingRoll({ code: vouchTicketCode, tier: 'emerald', card1: null, deck: null, ts: new Date().toISOString() });
         resetFlipGame();
         syncVouchSpinAndAccountBanners();
@@ -18695,8 +20043,8 @@ copyEmailBtn.addEventListener('click', () => {
         if (sr) sr.textContent = `TICKET: ${w.code} · SHA-256 WIN SEAL: ${w.seal} · TS: ${w.ts}`;
         if (mt) mt.textContent = isJa ? '当選おめでとうございます！権利確定用アカウントを作成' : 'You Won! Create Your Account to Claim Winnings';
         if (ld) ld.textContent = isJa
-          ? 'ゲストSPINでの当選が検証されました！下のフォームでアカウントを作成すると、この当選SHA-256監査シールがあなたの名義に暗号バインドされ、権利請求パケットが発行されます（Tab 05規約準拠）。'
-          : 'Your winning spin is cryptographically verified! Create your Sovereign Account below to bind this SHA-256 Win Seal to your identity and claim your winnings (subject to Tab 05 compliance verification).';
+          ? 'ゲストチケットでの当選が検証されました！下のフォームでアカウントを作成すると、この当選SHA-256監査シールがあなたの名義に暗号バインドされ、権利請求パケットが発行されます（Tab 05規約準拠）。'
+          : 'Your winning ticket is cryptographically verified! Create your Sovereign Account below to bind this SHA-256 Win Seal to your identity and claim your winnings (subject to Tab 05 compliance verification).';
         if (claimAccountForm) claimAccountForm.classList.toggle('hidden', isSovereignAccountRegistered());
         if (claimSuccessActions) claimSuccessActions.classList.toggle('hidden', !isSovereignAccountRegistered());
         claimAccountBackdrop.classList.add('open');
@@ -18734,7 +20082,7 @@ copyEmailBtn.addEventListener('click', () => {
           `Matched Card: ${winObj.matchedRank}\n` +
           `SHA-256 Audit Seal: ${winObj.seal}\n` +
           `Timestamp: ${winObj.ts}\n\n` +
-          `Submitting verified guest spin win & newly created Sovereign Account for compliance & allocation onboarding.`
+          `Submitting verified guest ticket win & newly created Sovereign Account for compliance & allocation onboarding.`
         );
         if (claimEmailKazzLink) {
           claimEmailKazzLink.href = `mailto:kazzfortnite@gmail.com?subject=${subj}&body=${body}`;
@@ -18810,10 +20158,10 @@ copyEmailBtn.addEventListener('click', () => {
         }
 
         if (pendingUnclaimedWin && !isSovereignAccountRegistered()) {
-          if (spinTag) spinTag.textContent = isJa ? '🏆 未請求の当選枠があります // アカウント作成で確定' : '🏆 UNCLAIMED WINNING SPIN // CREATE ACCOUNT TO CLAIM NOW';
+          if (spinTag) spinTag.textContent = isJa ? '🏆 未請求の当選チケットがあります // アカウント作成で確定' : '🏆 UNCLAIMED WINNING TICKET // CREATE ACCOUNT TO CLAIM NOW';
           if (spinCopy) spinCopy.textContent = isJa
             ? `チケット ${pendingUnclaimedWin.code} で当選済みです！下のボタンからアカウントを作成し、当選シール（${pendingUnclaimedWin.seal}）を確定してください。`
-            : `Winning spin (${pendingUnclaimedWin.code}) is waiting in your crash-safe vault! Click right to create your Sovereign Account and claim your prize.`;
+            : `Winning ticket (${pendingUnclaimedWin.code}) is waiting in your crash-safe vault! Click right to create your Sovereign Account and claim your prize.`;
           if (goBtn) {
             goBtn.textContent = isJa ? 'アカウント作成して当選請求 ✦' : 'CREATE ACCOUNT & CLAIM WIN ✦';
             goBtn.onclick = () => openClaimAccountModal(pendingUnclaimedWin);
@@ -18821,31 +20169,31 @@ copyEmailBtn.addEventListener('click', () => {
           return;
         }
 
-        if (arenaVerifiedMode && activeReceiptCode.indexOf('VOUCH-SPIN-') === 0) {
-          if (spinTag) spinTag.textContent = isJa ? '✦ 署名特典：1回分の公式ゲストSPIN装填中！' : '✦ 1× GUEST VOUCH SPIN ARMED & READY!';
+        if (arenaVerifiedMode && (activeReceiptCode.indexOf('VOUCH-TICKET-') === 0 || activeReceiptCode.indexOf('VOUCH-SPIN-') === 0)) {
+          if (spinTag) spinTag.textContent = isJa ? '✦ 署名特典：公式ゲストチケット1枚装填中！' : '✦ 1× GUEST VOUCH TICKET ARMED & READY!';
           if (spinCopy) spinCopy.textContent = isJa
             ? '下の「1. DEAL CARD 1」を押して勝負してください。見事マッチして当選した場合、その場でアカウント作成画面が開き当選権利を請求できます！'
-            : 'Click "1. DEAL CARD 1" below to take your official guest spin! If you hit a winning match, you will be prompted immediately to create your account and claim your winnings.';
+            : 'Click "1. DEAL CARD 1" below to play your official guest ticket! If you hit a winning match, you will be prompted immediately to create your account and claim your winnings.';
           if (goBtn) {
-            goBtn.textContent = isJa ? 'SPIN装填済 ♦ 下でプレイ' : '1× SPIN ARMED ♦ DEAL BELOW';
+            goBtn.textContent = isJa ? 'チケット装填済 ♦ 下でプレイ' : '1× TICKET ARMED ♦ DEAL BELOW';
             goBtn.onclick = () => { const d1 = document.getElementById('dealCard1Btn'); if (d1 && !d1.disabled) d1.focus(); };
           }
         } else if (hasUsedVouchFreeSpinGrant()) {
-          if (spinTag) spinTag.textContent = isJa ? '✓ ゲスト署名SPIN使用済 // $10チケット・チップ・無料AMOE利用可' : '✓ GUEST VOUCH SPIN COMPLETED // MORE WAYS TO PLAY';
+          if (spinTag) spinTag.textContent = isJa ? '✓ ゲスト署名チケット使用済 // $10チケット・チップ・無料AMOE利用可' : '✓ GUEST VOUCH TICKET COMPLETED // MORE WAYS TO PLAY';
           if (spinCopy) spinCopy.textContent = isJa
-            ? '署名特典の1回無料SPINは完了しました（0/9 Founder保証バーに加算済）。Tab 02の$10エメラルド／チップ寄贈／無料AMOEで引き続き挑戦できます。'
-            : 'Your 1× Guest Vouch Spin has been played (+1 recorded on your 0/9 Founder Guarantee bar). Grab a $10 Emerald Ticket, Tip for Platinum, or use Free AMOE in Tab 02 anytime.';
+            ? '署名特典の無料公式チケット1枚はプレイ完了しました（0/9 Founder保証バーに加算済）。Tab 02の$10エメラルド／チップ寄贈／無料AMOEで引き続き挑戦できます。'
+            : 'Your 1× Guest Vouch Ticket has been played (+1 recorded on your 0/9 Founder Guarantee bar). Grab a $10 Emerald Ticket, Tip for Platinum, or use Free AMOE in Tab 02 anytime.';
           if (goBtn) {
             goBtn.textContent = isJa ? 'チケット・寄贈を見る →' : 'TICKETS & TIP JAR →';
             goBtn.onclick = () => switchArenaTab('checkout');
           }
         } else {
-          if (spinTag) spinTag.textContent = isJa ? '🎁 ゲスト署名特典 // 署名を残すと「1回無料SPIN」進呈！' : '🎁 GUEST VOUCH REWARD // LEAVE A VOUCH FOR 1× FREE SPIN';
+          if (spinTag) spinTag.textContent = isJa ? '🎁 ゲスト署名特典 // 署名を残すと「無料公式チケット1枚」進呈！' : '🎁 GUEST VOUCH REWARD // LEAVE A VOUCH FOR 1× FREE TICKET';
           if (spinCopy) spinCopy.textContent = isJa
-            ? 'ゲストのまま署名（Vouch）を刻むと、エメラルド1回無料SPIN（勝率11.53%・1.5%枠）を獲得！事前の会員登録は不要で、当選した時だけアカウントを作成して権利を請求できます。'
-            : 'Leave a Signed Vouch as a guest to earn 1× FREE Official Emerald Spin (11.53% odds at a 1.5% slot). Zero upfront registration: if you win, you will be prompted to create an account to claim your winnings!';
+            ? 'ゲストのまま署名（Vouch）を刻むと、公式エメラルド無料チケット1枚（勝率11.53%・1.5%枠）を獲得！事前の会員登録は不要で、当選した時だけアカウントを作成して権利を請求できます。'
+            : 'Leave a Signed Vouch as a guest to earn 1× FREE Official Emerald Ticket (11.53% odds at a 1.5% slot). Zero upfront registration: if you win, you will be prompted to create an account to claim your winnings!';
           if (goBtn) {
-            goBtn.textContent = isJa ? '署名して1回SPIN獲得 ✦' : 'LEAVE VOUCH FOR 1× SPIN ✦';
+            goBtn.textContent = isJa ? '署名して無料チケット獲得 ✦' : 'LEAVE VOUCH FOR 1× TICKET ✦';
             goBtn.onclick = () => { closeArena(); openVouchModal('manual'); };
           }
         }
@@ -18855,13 +20203,13 @@ copyEmailBtn.addEventListener('click', () => {
         const vrBody = document.getElementById('vouchRewardBody');
         if (vrHdr) {
           vrHdr.textContent = hasUsedVouchFreeSpinGrant()
-            ? (isJa ? '✓ 署名特典の1回無料SPINは受け取り済みです' : '✓ 1× GUEST VOUCH SPIN ALREADY CLAIMED ON THIS DEVICE')
-            : (isJa ? '🎁 ゲスト署名特典 // 署名完了で「1回無料SPIN」を即時進呈！' : '🎁 GUEST VOUCH BONUS // EARN 1× FREE OFFICIAL EMERALD SPIN');
+            ? (isJa ? '✓ 署名特典の無料公式チケット1枚は受け取り済みです' : '✓ 1× GUEST VOUCH TICKET ALREADY CLAIMED ON THIS DEVICE')
+            : (isJa ? '🎁 ゲスト署名特典 // 署名完了で「無料公式チケット1枚」を即時進呈！' : '🎁 GUEST VOUCH BONUS // EARN 1× FREE OFFICIAL EMERALD TICKET');
         }
         if (vrBody) {
           vrBody.textContent = isJa
-            ? 'ゲストのまま署名を刻むと、エメラルド・カードフリップの公式ゲストSPINが1回付与されます（2周踏破で署名解放）。もし見事当選したら、その場でアカウント作成プロンプトが開き、あなたの当選権利（1.5%枠）を正式にロック＆請求できます。'
-            : 'Signing a Vouch (unlocked after 2 voyage passes) awards guests 1× Official Emerald Spin (11.53% odds at a 1.5% slot). Play right away as a guest: if you win, you will be prompted immediately to create an account so you can claim your winnings!';
+            ? 'ゲストのまま署名を刻むと、エメラルド・カードフリップの公式ゲストチケットが1枚即時付与されます。もし見事当選したら、その場でアカウント作成プロンプトが開き、あなたの当選権利（1.5%枠）を正式にロック＆請求できます。'
+            : 'Signing a Vouch awards guests 1× Official Emerald Ticket (11.53% odds at a 1.5% slot). Play right away as a guest: if you win, you will be prompted immediately to create an account so you can claim your winnings!';
         }
       }
       syncVouchSpinAndAccountBanners();
@@ -18884,16 +20232,16 @@ copyEmailBtn.addEventListener('click', () => {
           const btn = document.getElementById('vouchSubmitBtn');
           if (spinGranted) {
             btn.textContent = lang === 'ja'
-              ? `署名完了 · 1回無料SPINを起動中! ♦ ${seal}`
-              : `VOUCH SEALED · LAUNCHING YOUR 1× FREE SPIN! ♦ ${seal}`;
+              ? `署名完了 · 無料公式チケット1枚を起動中! ♦ ${seal}`
+              : `VOUCH SEALED · LAUNCHING YOUR 1× FREE TICKET! ♦ ${seal}`;
             setTimeout(() => {
               btn.textContent = 'SIGN & SEAL VOUCH ✦';
               vouchOpen = false;
               vouchBackdrop.classList.remove('open');
               openArena('flip');
               showUnlockToast(lang === 'ja'
-                ? '🎁 署名特典：1回分の公式ゲストSPINが装填されました！当選時はアカウント作成画面が開き権利を確定できます。'
-                : '🎁 Vouch Reward Armed: 1× Free Guest Spin loaded! Deal Card 1 now. If you win, you will be prompted to create an account to claim.');
+                ? '🎁 署名特典：公式ゲストチケット1枚が装填されました！当選時はアカウント作成画面が開き権利を確定できます。'
+                : '🎁 Vouch Reward Armed: 1× Free Guest Ticket loaded! Deal Card 1 now. If you win, you will be prompted to create an account to claim.');
             }, 850);
           } else {
             btn.textContent = lang === 'ja' ? `署名追加完了 ✓ ${seal}` : `VOUCH SEALED ✓ ${seal}`;
