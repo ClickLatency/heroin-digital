@@ -8595,47 +8595,47 @@
       const STEP_SEC = 60 / BPM / 4;
       const TOTAL_STEPS = 16 * 16;
 
-      // Extended Jazz-Nocturne / Dorian-Soul Harmony in F# Minor 11:
-      // Bar 0: F#m11 | Bar 1: Dmaj9(#11) | Bar 2: Bm9(13) | Bar 3: C#7(b9,#9) -> G9(#11) tritone turnaround
+      // Clean, zero-dissonance F# Natural Minor harmony (no tritones, b9, #9, or semitone clusters):
+      // Bar 0: F#m9 | Bar 1: Dmaj9 | Bar 2: Bm9 | Bar 3: C#m7 -> warm resolution back to F#m9
       const MODERN_CHORDS = [
         {
-          name: 'F#m11',
+          name: 'F#m9',
           sub: 46.25, subSlide: 46.25,
-          walk: [92.50, 110.00, 138.59, 155.56], // F#2 -> A2 -> C#3 -> D#3 chromatic approach to D
-          keys: [185.00, 220.00, 277.18, 329.63, 415.30],
-          jazzVoicing: [220.00, 277.18, 329.63, 415.30, 493.88], // A3(b3), C#4(5), E4(b7), G#4(9), B4(11)
-          hornVoicing: [329.63, 415.30, 493.88],
-          soloScale: [369.99, 415.30, 440.00, 493.88, 523.25, 554.37, 659.25], // F# Dorian + C5 blue note!
+          walk: [92.50, 110.00, 138.59, 110.00], // F#2 -> A2 -> C#3 -> A2 (pure F#m triad)
+          keys: [185.00, 220.00, 277.18, 329.63, 415.30], // F#3 A3 C#4 E4 G#4
+          jazzVoicing: [220.00, 277.18, 329.63, 415.30, 554.37], // A3 C#4 E4 G#4 C#5
+          hornVoicing: [277.18, 329.63, 415.30], // C#4 E4 G#4
+          soloScale: [369.99, 440.00, 493.88, 554.37, 659.25, 739.99], // F# minor pentatonic + 6th-free smooth tones
           formant: 739.99
         },
         {
-          name: 'Dmaj9(#11)',
+          name: 'Dmaj9',
           sub: 36.71, subSlide: 73.42,
-          walk: [73.42, 92.50, 110.00, 130.81], // D2 -> F#2 -> A2 -> C3 approach to B1
-          keys: [146.83, 220.00, 277.18, 329.63, 369.99],
-          jazzVoicing: [185.00, 277.18, 329.63, 415.30, 440.00], // F#3(3), C#4(maj7), E4(9), G#4(#11), A4(5)
-          hornVoicing: [277.18, 329.63, 415.30],
-          soloScale: [369.99, 415.30, 440.00, 554.37, 659.25, 739.99, 830.61],
+          walk: [73.42, 92.50, 110.00, 92.50], // D2 -> F#2 -> A2 -> F#2
+          keys: [146.83, 220.00, 277.18, 329.63, 369.99], // D3 A3 C#4 E4 F#4
+          jazzVoicing: [185.00, 220.00, 277.18, 329.63, 440.00], // F#3 A3 C#4 E4 A4
+          hornVoicing: [277.18, 329.63, 440.00], // C#4 E4 A4
+          soloScale: [369.99, 440.00, 493.88, 554.37, 659.25, 739.99],
           formant: 659.25
         },
         {
-          name: 'Bm9(13)',
-          sub: 61.74, subSlide: 55.00,
-          walk: [61.74, 73.42, 92.50, 130.81], // B1 -> D2 -> F#2 -> C3 chromatic approach to C#2
-          keys: [123.47, 185.00, 220.00, 277.18, 329.63],
-          jazzVoicing: [220.00, 277.18, 293.66, 369.99, 415.30], // A3(b7), C#4(9), D4(b3), F#4(5), G#4(13)
-          hornVoicing: [293.66, 369.99, 415.30],
-          soloScale: [329.63, 369.99, 415.30, 440.00, 493.88, 554.37, 587.33],
+          name: 'Bm9',
+          sub: 61.74, subSlide: 61.74,
+          walk: [61.74, 73.42, 92.50, 73.42], // B1 -> D2 -> F#2 -> D2
+          keys: [123.47, 185.00, 220.00, 293.66, 329.63], // B2 F#3 A3 D4 E4 (no C#4/D4 clash)
+          jazzVoicing: [185.00, 220.00, 293.66, 369.99, 493.88], // F#3 A3 D4 F#4 B4
+          hornVoicing: [293.66, 369.99, 440.00], // D4 F#4 A4
+          soloScale: [369.99, 440.00, 493.88, 554.37, 659.25, 739.99],
           formant: 587.33
         },
         {
-          name: 'C#7alt',
-          sub: 69.30, subSlide: 49.00, // G1 tritone sub slide into F#1!
-          walk: [69.30, 87.31, 123.47, 98.00], // C#2 -> F2(3rd) -> B2(b7) -> G2(tritone sub -> F#2!)
-          keys: [138.59, 174.61, 246.94, 293.66, 329.63], // F3(E#3 major 3rd), B3(b7), D4(b9), E4(#9)
-          jazzVoicing: [174.61, 246.94, 293.66, 329.63, 440.00], // 3rd, b7, b9, #9, b13 Hendrix/Jazz altered voicing!
-          hornVoicing: [246.94, 329.63, 440.00],
-          soloScale: [349.23, 415.30, 440.00, 493.88, 523.25, 587.33, 659.25],
+          name: 'C#m7',
+          sub: 69.30, subSlide: 69.30,
+          walk: [69.30, 82.41, 103.83, 82.41], // C#2 -> E2 -> G#2 -> E2 (pure C#m)
+          keys: [138.59, 164.81, 207.65, 246.94, 329.63], // C#3 E3 G#3 B3 E4
+          jazzVoicing: [207.65, 246.94, 329.63, 415.30, 493.88], // G#3 B3 E4 G#4 B4
+          hornVoicing: [246.94, 329.63, 415.30], // B3 E4 G#4
+          soloScale: [369.99, 415.30, 493.88, 554.37, 659.25, 739.99],
           formant: 554.37
         }
       ];
@@ -12026,7 +12026,7 @@
       const tissuePositions = [[-6.2, 3.45, -11.4], [-3.5, 3.35, -11.0], [-5.6, 0.85, -11.3], [-3.6, 0.95, -10.8], [-4.8, 2.35, -12.4]];
       tissuePositions.forEach(([tx, ty, tz], idx) => {
         const tMat = new THREE.MeshPhysicalMaterial({
-          color: 0x64748b, emissive: 0x1e293b, roughness: 0.28, metalness: 0.15, clearcoat: 0.85, transparent: true, opacity: 0.78
+          color: 0x64748b, emissive: 0x1e293b, roughness: 0.26, metalness: 0.12, clearcoat: 0.9, transparent: false, opacity: 1.0, depthWrite: true
         });
         const tCell = new THREE.Mesh(new THREE.SphereGeometry(0.46, 22, 18), tMat);
         tCell.position.set(tx, ty, tz);
@@ -12062,7 +12062,7 @@
 
       const effectorTCells = [];
       const tCellMat = new THREE.MeshPhysicalMaterial({
-        color: 0x38bdf8, emissive: 0x0c4a6e, roughness: 0.22, metalness: 0.2, clearcoat: 1.0, transparent: true, opacity: 0.84
+        color: 0x38bdf8, emissive: 0x0c4a6e, roughness: 0.20, metalness: 0.18, clearcoat: 1.0, transparent: false, opacity: 1.0, depthWrite: true
       });
       [[1.35, 0.95, 0.35], [1.45, -1.35, 0.30]].forEach(([ex, ey, ez], idx) => {
         const tc = new THREE.Mesh(new THREE.SphereGeometry(0.42, 22, 18), tCellMat);
@@ -12468,124 +12468,280 @@
         }
       ];
 
+      function drawCorticalFoldPath(g, cx, cy, rx, ry, seed, freq1, amp1, freq2, amp2, steps) {
+        g.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const a = (i / steps) * Math.PI * 2;
+          const fold = 1.0 + Math.sin(a * freq1 + seed) * amp1 + Math.cos(a * freq2 - seed * 1.7) * amp2 + Math.sin(a * 17 + seed * 0.6) * (amp2 * 0.42);
+          const x = cx + Math.cos(a) * rx * fold;
+          const y = cy + Math.sin(a) * ry * fold;
+          if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+        }
+        g.closePath();
+      }
+
       function drawMriSliceCanvas(cv, viewType, stageIdx) {
         const g = cv.getContext('2d');
-        g.clearRect(0, 0, 256, 256);
+        const S = cv.width || 256;
+        g.save();
+        g.setTransform(1, 0, 0, 1, 0, 0);
+        g.clearRect(0, 0, S, S);
+        g.scale(S / 256, S / 256);
 
-        // Translucent radiological dark-glass plate backing
-        g.fillStyle = 'rgba(5, 11, 22, 0.72)';
-        g.fillRect(4, 4, 248, 248);
+        // Dark radiological glass background
+        g.fillStyle = 'rgba(3, 7, 14, 0.90)';
+        g.fillRect(0, 0, 256, 256);
 
         const sp = MRI_HOTSPOT_MAP[stageIdx] || MRI_HOTSPOT_MAP[0];
-        g.strokeStyle = 'rgba(148, 163, 184, 0.36)';
-        g.lineWidth = 1.5;
-        g.strokeRect(6, 6, 244, 244);
+        g.strokeStyle = 'rgba(148, 163, 184, 0.34)';
+        g.lineWidth = 1.2;
+        g.strokeRect(5, 5, 246, 246);
 
-        // Radiological calibration ticks around frame
-        g.fillStyle = 'rgba(148, 163, 184, 0.48)';
-        for (let tk = 24; tk <= 232; tk += 26) {
-          g.fillRect(tk, 6, 1, 5); g.fillRect(tk, 245, 1, 5);
-          g.fillRect(6, tk, 5, 1); g.fillRect(245, tk, 5, 1);
+        // Calibration ruler ticks
+        g.fillStyle = 'rgba(148, 163, 184, 0.45)';
+        for (let tk = 24; tk <= 232; tk += 20) {
+          g.fillRect(tk, 5, 0.8, 4); g.fillRect(tk, 247, 0.8, 4);
+          g.fillRect(5, tk, 4, 0.8); g.fillRect(247, tk, 4, 0.8);
         }
 
-        // Draw realistic T1/T2 anatomical greyscale brain cross-section silhouette & cortical sulci folds!
+        // Helper for anatomical T2/FLAIR gray-white matter contrast
         g.save();
         if (viewType === 'sag') {
-          // Sagittal midline brain profile (frontal left, occipital right, cerebellum & brainstem bottom-right)
-          const bg = g.createRadialGradient(126, 114, 12, 128, 118, 88);
-          bg.addColorStop(0.0, 'rgba(203, 213, 225, 0.46)');
-          bg.addColorStop(0.65, 'rgba(148, 163, 184, 0.34)');
-          bg.addColorStop(1.0, 'rgba(71, 85, 105, 0.14)');
-          g.fillStyle = bg;
-          g.beginPath();
-          g.ellipse(128, 110, 78, 56, -0.06, 0, Math.PI * 2);
-          g.fill();
-          g.strokeStyle = 'rgba(226, 232, 240, 0.55)';
+          // Outer dark skull vault & scalp rim
+          g.strokeStyle = 'rgba(148, 163, 184, 0.28)';
+          g.lineWidth = 3.2;
+          g.beginPath(); g.ellipse(126, 114, 91, 70, -0.08, Math.PI * 0.82, Math.PI * 2.15); g.stroke();
+          g.strokeStyle = 'rgba(15, 23, 42, 0.95)';
           g.lineWidth = 2.0;
-          g.stroke();
-          // Corpus callosum arch & lateral ventricle
-          g.strokeStyle = 'rgba(241, 245, 249, 0.62)';
-          g.lineWidth = 4.0;
-          g.beginPath(); g.arc(124, 122, 34, Math.PI * 1.08, Math.PI * 1.92); g.stroke();
-          // Cerebellum & Brainstem
-          g.fillStyle = 'rgba(148, 163, 184, 0.36)';
-          g.beginPath(); g.ellipse(174, 170, 26, 20, 0.2, 0, Math.PI * 2); g.fill(); g.stroke();
-          g.beginPath(); if (g.roundRect) g.roundRect(126, 148, 22, 58, 8); else g.rect(126, 148, 22, 58); g.fill();
-        } else if (viewType === 'cor') {
-          // Coronal bilateral hemisphere cross-section + ventricles + brainstem
-          ['-1', '1'].forEach(s => {
-            const sgn = Number(s);
-            const cx = 128 + sgn * 36;
-            const bg = g.createRadialGradient(cx, 116, 8, cx, 118, 54);
-            bg.addColorStop(0, 'rgba(203, 213, 225, 0.44)');
-            bg.addColorStop(1, 'rgba(100, 116, 139, 0.20)');
-            g.fillStyle = bg;
-            g.beginPath(); g.ellipse(cx, 116, 38, 54, sgn * 0.12, 0, Math.PI * 2); g.fill();
-            g.strokeStyle = 'rgba(226, 232, 240, 0.52)'; g.lineWidth = 1.8; g.stroke();
-          });
-          // Dark butterfly lateral ventricles
-          g.fillStyle = 'rgba(8, 15, 28, 0.72)';
-          g.beginPath(); g.ellipse(116, 116, 8, 15, -0.25, 0, Math.PI * 2); g.fill();
-          g.beginPath(); g.ellipse(140, 116, 8, 15, 0.25, 0, Math.PI * 2); g.fill();
-          // Brainstem base
-          g.fillStyle = 'rgba(148, 163, 184, 0.34)';
-          g.beginPath(); if (g.roundRect) g.roundRect(116, 162, 24, 46, 9); else g.rect(116, 162, 24, 46); g.fill();
-        } else {
-          // Axial horizontal slice (left & right hemispheres + interhemispheric fissure + ventricles)
-          ['-1', '1'].forEach(s => {
-            const sgn = Number(s);
-            const cx = 128 + sgn * 34;
-            const bg = g.createRadialGradient(cx, 128, 10, cx, 128, 66);
-            bg.addColorStop(0, 'rgba(203, 213, 225, 0.45)');
-            bg.addColorStop(1, 'rgba(100, 116, 139, 0.20)');
-            g.fillStyle = bg;
-            g.beginPath(); g.ellipse(cx, 128, 36, 72, 0, 0, Math.PI * 2); g.fill();
-            g.strokeStyle = 'rgba(226, 232, 240, 0.52)'; g.lineWidth = 1.8; g.stroke();
-          });
-          g.fillStyle = 'rgba(8, 15, 28, 0.75)';
-          g.beginPath(); g.ellipse(116, 124, 7, 22, -0.15, 0, Math.PI * 2); g.fill();
-          g.beginPath(); g.ellipse(140, 124, 7, 22, 0.15, 0, Math.PI * 2); g.fill();
-        }
+          g.beginPath(); g.ellipse(126, 114, 88, 67, -0.08, Math.PI * 0.82, Math.PI * 2.15); g.stroke();
 
-        // Subtle cortical gyri fold lines
-        g.strokeStyle = 'rgba(226, 232, 240, 0.22)';
-        g.lineWidth = 1.1;
-        for (let f = 0; f < 9; f++) {
-          const ang = (f / 9) * Math.PI * 2;
-          g.beginPath();
-          g.arc(128 + Math.cos(ang) * 32, 122 + Math.sin(ang) * 26, 14, ang, ang + 2.1);
+          // Bright CSF subarachnoid halo around cerebrum
+          g.fillStyle = 'rgba(203, 213, 225, 0.22)';
+          drawCorticalFoldPath(g, 126, 108, 82, 59, 0.4, 9, 0.045, 13, 0.028, 96);
+          g.fill();
+
+          // Cerebral cortex gray-matter ribbon with realistic gyri/sulci folding
+          const gmGrad = g.createRadialGradient(120, 104, 18, 126, 108, 82);
+          gmGrad.addColorStop(0.0, 'rgba(110, 122, 138, 0.96)');
+          gmGrad.addColorStop(0.72, 'rgba(162, 174, 190, 0.92)');
+          gmGrad.addColorStop(1.0, 'rgba(220, 228, 238, 0.86)');
+          g.fillStyle = gmGrad;
+          drawCorticalFoldPath(g, 126, 108, 79, 56, 0.4, 9, 0.046, 14, 0.030, 108);
+          g.fill();
+          g.strokeStyle = 'rgba(15, 23, 42, 0.82)';
+          g.lineWidth = 1.6;
           g.stroke();
+
+          // Inner dark white-matter centrum / corona radiata branching
+          g.fillStyle = 'rgba(54, 64, 80, 0.92)';
+          drawCorticalFoldPath(g, 125, 109, 64, 42, 1.1, 7, 0.065, 12, 0.042, 84);
+          g.fill();
+
+          // Deep cortical sulci shadow lines (Sylvian, central, parieto-occipital)
+          g.strokeStyle = 'rgba(10, 16, 28, 0.72)';
+          g.lineWidth = 1.7;
+          [
+            [[66, 118], [94, 110], [122, 98], [148, 88]],
+            [[104, 58], [116, 78], [126, 100]],
+            [[154, 68], [164, 92], [176, 114]],
+            [[78, 80], [100, 88], [116, 94]],
+            [[142, 112], [168, 122], [188, 130]]
+          ].forEach(pts => {
+            g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+            for (let k = 1; k < pts.length; k++) g.lineTo(pts[k][0], pts[k][1]);
+            g.stroke();
+          });
+
+          // Corpus callosum (genu -> body -> splenium arch)
+          g.strokeStyle = 'rgba(218, 226, 236, 0.88)';
+          g.lineWidth = 6.5;
+          g.lineCap = 'round';
+          g.beginPath();
+          g.moveTo(92, 114);
+          g.bezierCurveTo(96, 92, 146, 92, 158, 114);
+          g.stroke();
+          g.strokeStyle = 'rgba(12, 18, 30, 0.82)';
+          g.lineWidth = 3.8;
+          g.beginPath();
+          g.moveTo(98, 118);
+          g.bezierCurveTo(106, 101, 142, 101, 150, 118);
+          g.stroke();
+
+          // Thalamus oval + midbrain / pons / medulla brainstem contour
+          g.fillStyle = 'rgba(148, 160, 176, 0.85)';
+          g.beginPath(); g.ellipse(126, 126, 17, 11, -0.1, 0, Math.PI * 2); g.fill();
+          g.fillStyle = 'rgba(122, 136, 154, 0.88)';
+          g.beginPath();
+          g.moveTo(120, 134);
+          g.bezierCurveTo(116, 148, 114, 160, 122, 172); // Pons belly
+          g.lineTo(126, 206); g.lineTo(138, 206); g.lineTo(140, 166);
+          g.bezierCurveTo(144, 154, 140, 142, 134, 132);
+          g.closePath(); g.fill();
+
+          // Cerebellum with authentic arbor vitae branching folia!
+          g.fillStyle = 'rgba(116, 128, 146, 0.88)';
+          g.beginPath(); g.ellipse(171, 164, 28, 22, 0.24, 0, Math.PI * 2); g.fill();
+          g.strokeStyle = 'rgba(16, 24, 40, 0.72)';
+          g.lineWidth = 1.25;
+          for (let f = -3; f <= 3; f++) {
+            g.beginPath();
+            g.moveTo(154, 162);
+            g.quadraticCurveTo(170, 162 + f * 5.2, 194, 164 + f * 4.4);
+            g.stroke();
+          }
+          g.strokeStyle = 'rgba(226, 232, 240, 0.72)';
+          g.lineWidth = 1.4;
+          g.beginPath(); g.moveTo(150, 162); g.lineTo(172, 156); g.moveTo(158, 160); g.lineTo(178, 172); g.stroke();
+        } else if (viewType === 'cor') {
+          // Outer skull vault & bilateral hemispheres with interhemispheric & Sylvian fissures
+          g.strokeStyle = 'rgba(148, 163, 184, 0.28)';
+          g.lineWidth = 3.0;
+          g.beginPath(); g.ellipse(128, 118, 92, 82, 0, 0, Math.PI * 2); g.stroke();
+
+          [-1, 1].forEach(sgn => {
+            const cx = 128 + sgn * 36;
+            const gmGrad = g.createRadialGradient(cx, 112, 10, cx, 118, 56);
+            gmGrad.addColorStop(0.0, 'rgba(66, 78, 96, 0.96)');
+            gmGrad.addColorStop(0.68, 'rgba(156, 168, 186, 0.92)');
+            gmGrad.addColorStop(1.0, 'rgba(220, 228, 238, 0.85)');
+            g.fillStyle = gmGrad;
+            drawCorticalFoldPath(g, cx, 114, 39, 58, sgn * 0.9, 8, 0.055, 13, 0.036, 92);
+            g.fill();
+            g.strokeStyle = 'rgba(12, 18, 30, 0.84)';
+            g.lineWidth = 1.6;
+            g.stroke();
+
+            // White matter corona radiata core
+            g.fillStyle = 'rgba(54, 66, 84, 0.90)';
+            drawCorticalFoldPath(g, cx - sgn * 2, 112, 26, 40, sgn * 1.4, 6, 0.075, 11, 0.048, 64);
+            g.fill();
+
+            // Deep Sylvian fissure notch
+            g.strokeStyle = 'rgba(8, 14, 24, 0.86)';
+            g.lineWidth = 2.4;
+            g.beginPath();
+            g.moveTo(cx + sgn * 38, 116);
+            g.quadraticCurveTo(cx + sgn * 20, 122, cx + sgn * 16, 130);
+            g.stroke();
+
+            // Basal ganglia (putamen/thalamus)
+            g.fillStyle = 'rgba(148, 160, 176, 0.72)';
+            g.beginPath(); g.ellipse(128 + sgn * 18, 124, 9, 13, -sgn * 0.22, 0, Math.PI * 2); g.fill();
+          });
+
+          // Interhemispheric dark fissure + corpus callosum bridge
+          g.fillStyle = 'rgba(4, 8, 16, 0.92)';
+          g.fillRect(126, 52, 4, 48);
+          g.fillStyle = 'rgba(220, 228, 238, 0.86)';
+          g.beginPath(); g.ellipse(128, 100, 22, 5.5, 0, 0, Math.PI * 2); g.fill();
+
+          // Butterfly lateral ventricles + third ventricle (dark CSF)
+          g.fillStyle = 'rgba(4, 9, 18, 0.95)';
+          g.beginPath(); g.ellipse(115, 112, 9, 16, -0.35, 0, Math.PI * 2); g.fill();
+          g.beginPath(); g.ellipse(141, 112, 9, 16, 0.35, 0, Math.PI * 2); g.fill();
+          g.fillRect(126.5, 124, 3, 18);
+
+          // Brainstem/pons + cerebellar hemispheres
+          g.fillStyle = 'rgba(116, 128, 146, 0.86)';
+          g.beginPath(); g.ellipse(104, 178, 22, 16, -0.15, 0, Math.PI * 2); g.fill();
+          g.beginPath(); g.ellipse(152, 178, 22, 16, 0.15, 0, Math.PI * 2); g.fill();
+          g.fillStyle = 'rgba(136, 148, 166, 0.88)';
+          g.beginPath(); if (g.roundRect) g.roundRect(117, 152, 22, 54, 8); else g.rect(117, 152, 22, 54); g.fill();
+        } else {
+          // Axial horizontal T2 slice: skull vault, orbits hint, bilateral folded hemispheres, ventricles, internal capsule
+          g.strokeStyle = 'rgba(148, 163, 184, 0.28)';
+          g.lineWidth = 3.2;
+          g.beginPath(); g.ellipse(128, 128, 86, 98, 0, 0, Math.PI * 2); g.stroke();
+
+          // Bilateral folded hemispheres
+          [-1, 1].forEach(sgn => {
+            const cx = 128 + sgn * 33;
+            const gmGrad = g.createRadialGradient(cx, 128, 12, cx, 128, 70);
+            gmGrad.addColorStop(0.0, 'rgba(64, 76, 94, 0.96)');
+            gmGrad.addColorStop(0.70, 'rgba(156, 168, 186, 0.92)');
+            gmGrad.addColorStop(1.0, 'rgba(220, 228, 238, 0.86)');
+            g.fillStyle = gmGrad;
+            drawCorticalFoldPath(g, cx, 128, 37, 74, sgn * 0.7, 10, 0.052, 15, 0.032, 104);
+            g.fill();
+            g.strokeStyle = 'rgba(10, 16, 28, 0.84)';
+            g.lineWidth = 1.6;
+            g.stroke();
+
+            // Inner white matter oval
+            g.fillStyle = 'rgba(54, 66, 84, 0.92)';
+            drawCorticalFoldPath(g, cx - sgn * 2, 128, 24, 54, sgn * 1.6, 8, 0.070, 12, 0.044, 72);
+            g.fill();
+
+            // Basal ganglia + thalamus + internal capsule V-band
+            g.fillStyle = 'rgba(148, 162, 180, 0.78)';
+            g.beginPath(); g.ellipse(128 + sgn * 16, 134, 8, 14, -sgn * 0.12, 0, Math.PI * 2); g.fill();
+            g.strokeStyle = 'rgba(220, 228, 238, 0.45)';
+            g.lineWidth = 2.0;
+            g.beginPath();
+            g.moveTo(128 + sgn * 10, 112);
+            g.lineTo(128 + sgn * 21, 128);
+            g.lineTo(128 + sgn * 12, 144);
+            g.stroke();
+          });
+
+          // Interhemispheric fissure & septum pellucidum
+          g.fillStyle = 'rgba(4, 8, 16, 0.94)';
+          g.fillRect(126.5, 50, 3, 154);
+
+          // Anterior & posterior horns of lateral ventricles (authentic butterfly shape)
+          g.fillStyle = 'rgba(5, 10, 20, 0.96)';
+          [-1, 1].forEach(sgn => {
+            g.beginPath(); g.ellipse(128 + sgn * 12, 102, 6, 17, sgn * 0.34, 0, Math.PI * 2); g.fill();
+            g.beginPath(); g.ellipse(128 + sgn * 15, 154, 7, 19, -sgn * 0.28, 0, Math.PI * 2); g.fill();
+          });
+          // Faint corpus callosum genu & splenium bridges
+          g.strokeStyle = 'rgba(218, 226, 236, 0.72)';
+          g.lineWidth = 4.0;
+          g.beginPath(); g.moveTo(114, 92); g.quadraticCurveTo(128, 86, 142, 92); g.stroke();
+          g.beginPath(); g.moveTo(112, 160); g.quadraticCurveTo(128, 168, 144, 160); g.stroke();
         }
         g.restore();
 
-        // Overlay Stage-Active Color-Coded fMRI BOLD Activation Hotspots + Radiological Crosshairs!
+        // Subtle radiological Rician speckle noise for authentic 3.0T MRI texture
+        g.fillStyle = 'rgba(226, 232, 240, 0.045)';
+        for (let n = 0; n < 240; n++) {
+          const nx = ((n * 73 + stageIdx * 31) % 210) + 23;
+          const ny = ((n * 41 + stageIdx * 17) % 190) + 33;
+          g.fillRect(nx, ny, 1.2, 1.2);
+        }
+
+        // Overlay Stage-Active fMRI BOLD Activation Hotspots + Radiological Crosshairs
         const spots = sp[viewType] || [];
         spots.forEach(([hx, hy, hr], idx) => {
-          const rg = g.createRadialGradient(hx, hy, 1, hx, hy, hr * 1.35);
-          rg.addColorStop(0.0, '#FFFFFF');
-          rg.addColorStop(0.28, sp.hex);
-          rg.addColorStop(0.70, sp.hex + '66');
+          const rg = g.createRadialGradient(hx, hy, 1, hx, hy, hr * 1.15);
+          rg.addColorStop(0.0, 'rgba(255,255,255,0.92)');
+          rg.addColorStop(0.32, sp.hex + 'CC');
+          rg.addColorStop(0.75, sp.hex + '44');
           rg.addColorStop(1.0, 'rgba(0,0,0,0)');
           g.fillStyle = rg;
-          g.beginPath(); g.arc(hx, hy, hr * 1.35, 0, Math.PI * 2); g.fill();
-
+          g.beginPath(); g.arc(hx, hy, hr * 1.15, 0, Math.PI * 2); g.fill();
           if (idx === 0) {
-            g.strokeStyle = sp.hex + '88';
-            g.lineWidth = 1.0;
-            g.setLineDash([4, 4]);
-            g.beginPath(); g.moveTo(hx, 14); g.lineTo(hx, 242); g.moveTo(14, hy); g.lineTo(242, hy); g.stroke();
+            g.strokeStyle = sp.hex + '77';
+            g.lineWidth = 0.85;
+            g.setLineDash([3, 3]);
+            g.beginPath(); g.moveTo(hx, 16); g.lineTo(hx, 240); g.moveTo(16, hy); g.lineTo(240, hy); g.stroke();
             g.setLineDash([]);
           }
         });
 
-        // Crisp MRI Plane Header Tag
-        const viewTitle = viewType === 'sag' ? 'SAGITTAL T2·fMRI' : (viewType === 'cor' ? 'CORONAL T2·fMRI' : 'AXIAL T2·fMRI');
-        g.font = 'bold 11px monospace';
+        // Orientation markers (A/P/R/L/S/I) + DICOM header
+        const viewTitle = viewType === 'sag' ? 'SAGITTAL T1/T2·fMRI' : (viewType === 'cor' ? 'CORONAL T1/T2·fMRI' : 'AXIAL T1/T2·fMRI');
+        g.font = 'bold 9.5px monospace';
         g.fillStyle = sp.hex;
-        g.fillText(viewTitle, 14, 23);
-        g.font = '9.5px monospace';
-        g.fillStyle = 'rgba(226, 232, 240, 0.78)';
-        g.fillText('3.0T BOLD // STAGE 0' + (stageIdx + 1), 14, 241);
+        g.fillText(viewTitle, 11, 20);
+        g.font = '8px monospace';
+        g.fillStyle = 'rgba(226, 232, 240, 0.72)';
+        g.fillText('3.0T BOLD · STAGE 0' + (stageIdx + 1), 11, 242);
+        g.fillStyle = 'rgba(148, 163, 184, 0.75)';
+        if (viewType === 'sag') { g.fillText('S', 124, 34); g.fillText('A', 12, 130); g.fillText('P', 238, 130); }
+        else if (viewType === 'cor') { g.fillText('S', 124, 34); g.fillText('R', 12, 130); g.fillText('L', 238, 130); }
+        else { g.fillText('A', 124, 34); g.fillText('R', 12, 130); g.fillText('L', 238, 130); g.fillText('P', 124, 232); }
+        g.restore();
       }
 
       const mriSliceSpecs = [
@@ -12595,7 +12751,7 @@
       ];
       const mriPlates = mriSliceSpecs.map(ms => {
         const cv = document.createElement('canvas');
-        cv.width = 256; cv.height = 256;
+        cv.width = 512; cv.height = 512;
         drawMriSliceCanvas(cv, ms.view, 0);
         const tex = new THREE.CanvasTexture(cv);
         const mat = new THREE.MeshBasicMaterial({
@@ -13097,8 +13253,11 @@
         color: 0x6ee7b7, wireframe: true, transparent: true, opacity: 0.34, blending: THREE.AdditiveBlending, depthWrite: false
       });
       const cbdDomeGeo = new THREE.IcosahedronGeometry(2.05, 1);
-      cbdShieldActionGroup.add(new THREE.Mesh(cbdDomeGeo, cbdShieldDomeMat));
+      const cbdShieldDomeMesh = new THREE.Mesh(cbdDomeGeo, cbdShieldDomeMat);
+      cbdShieldDomeMesh.visible = false;
+      cbdShieldActionGroup.add(cbdShieldDomeMesh);
       const cbdShieldWire = new THREE.Mesh(cbdDomeGeo, cbdShieldWireMat);
+      cbdShieldWire.visible = false;
       cbdShieldActionGroup.add(cbdShieldWire);
 
       const cbdDeflectParticles = [];
@@ -13582,23 +13741,41 @@
         envMap: pbrStudioEnv, envMapIntensity: 1.25
       }));
 
-      // Civil-Engineering Corridor Right-of-Way Guard: ensure every tower clears the S-curve expressway viaduct & off-ramp!
+      // Strict Civil-Engineering Right-of-Way Clearance: sample full viaduct + extended exit + off-ramp
+      // and NEVER allow any building to sit in front of or intersect the elevated expressway!
       const _corridorAnchors = [
-        [-12.5, -9.2], [-9.4, -9.65], [-6.2, -10.1], [-3.3, -10.7], [-0.4, -11.3],
-        [2.2, -12.1], [4.8, -13.1], [7.1, -14.6], [9.4, -16.4], [11.9, -19.1], [14.5, -22.0],
-        [1.5, -10.6], [3.5, -9.1], [5.8, -8.25] // off-ramp corridor
+        [-15.0, -8.8], [-12.5, -9.2], [-10.9, -9.4], [-9.4, -9.65], [-7.8, -9.85], [-6.2, -10.1],
+        [-4.7, -10.4], [-3.3, -10.7], [-1.8, -11.0], [-0.4, -11.3], [0.9, -11.7], [2.2, -12.1],
+        [3.5, -12.6], [4.8, -13.1], [6.0, -13.8], [7.1, -14.6], [8.3, -15.5], [9.4, -16.4],
+        [10.7, -17.8], [11.9, -19.1], [13.2, -20.6], [14.5, -22.0], [16.2, -23.9], [18.0, -25.8],
+        [20.0, -27.8], [1.5, -10.6], [2.5, -9.85], [3.5, -9.1], [4.6, -8.65], [5.8, -8.25], [7.5, -7.8]
       ];
       metroTowers.forEach((rawSpec, idx) => {
         let [tx, tz, wx, wz, h, styleIdx] = rawSpec;
-        const clearR = Math.hypot(wx, wz) * 0.5 + 1.05;
-        for (let c = 0; c < _corridorAnchors.length; c++) {
-          const [cx, cz] = _corridorAnchors[c];
-          const dist = Math.hypot(tx - cx, tz - cz);
-          if (dist < clearR) {
-            // Shift tower cleanly northward (-z) out of the viaduct right-of-way!
-            tz -= (clearR - dist + 1.35);
+        const clearR = Math.hypot(wx, wz) * 0.5 + 1.65;
+        let blocked = false;
+        for (let pass = 0; pass < 2; pass++) {
+          let minD = 999, nearCx = 0, nearCz = 0;
+          for (let c = 0; c < _corridorAnchors.length; c++) {
+            const [cx, cz] = _corridorAnchors[c];
+            const dist = Math.hypot(tx - cx, tz - cz);
+            if (dist < minD) { minD = dist; nearCx = cx; nearCz = cz; }
+          }
+          if (minD < clearR) {
+            // Push perpendicularly outward away from the highway centerline
+            const dx = tx - nearCx, dz = tz - nearCz;
+            const len = Math.max(0.001, Math.hypot(dx, dz));
+            const push = (clearR - minD) + 1.1;
+            tx += (dx / len) * push;
+            tz += (dz / len) * push;
           }
         }
+        // Final strict cull: if still inside ANY roadway clearance envelope, skip tower completely!
+        for (let c = 0; c < _corridorAnchors.length; c++) {
+          const [cx, cz] = _corridorAnchors[c];
+          if (Math.hypot(tx - cx, tz - cz) < clearR - 0.15) { blocked = true; break; }
+        }
+        if (blocked) return;
         const bGrp = new THREE.Group();
         bGrp.position.set(tx, 0, tz);
 
@@ -15837,11 +16014,21 @@
           // Act 1 (0.00-0.36): CV Scan & Dual Optical-Tweezer Micro-Beams repair crimson mutated chromatid -> healthy emerald-gold!
           // Act 2 (0.36-0.68): Biometric O2 / HRV Cognitive & Physical Wellness Readiness across Erythrocyte bloodstream
           // Act 3 (0.68-1.00): AI-Augmented Precision Immunotherapy locking & neutralizing rogue pathogen cell
-          let targetX = 0, targetZ = -9.5, camX = 0, camZ = -1.6;
-          if (progress < 0.36) {
-            const u = THREE.MathUtils.smoothstep(progress, 0.0, 0.36);
+          let targetX = 0, targetZ = -9.5, camX = 0, camZ = -1.6, camYOff = 0;
+          if (progress < 0.16) {
+            // Dramatic zoom-in dive straight into the human bloodstream from the previous plane!
+            const zIn = THREE.MathUtils.smoothstep(progress, 0.0, 0.16);
+            const diveEase = 1.0 - Math.pow(1.0 - zIn, 3.0);
+            camX = THREE.MathUtils.lerp(1.4, 0.0, diveEase);
+            camYOff = THREE.MathUtils.lerp(1.55, 0.0, diveEase);
+            camZ = THREE.MathUtils.lerp(5.8, -1.6, diveEase);
+            targetX = 0.0; targetZ = -9.5;
+            camera.fov = THREE.MathUtils.lerp(74, 56 + getPortraitFovOffset(), diveEase);
+            camera.updateProjectionMatrix();
+          } else if (progress < 0.36) {
+            const u = THREE.MathUtils.smoothstep(progress, 0.16, 0.36);
             camX = THREE.MathUtils.lerp(0.0, -0.7, u);
-            camZ = THREE.MathUtils.lerp(-1.3, -3.1, u);
+            camZ = THREE.MathUtils.lerp(-1.6, -3.1, u);
             targetX = 0.0; targetZ = -9.5;
           } else if (progress < 0.68) {
             const u = THREE.MathUtils.smoothstep(progress, 0.36, 0.68);
@@ -15856,7 +16043,7 @@
             targetX = THREE.MathUtils.lerp(-4.8, 4.8, u);
             targetZ = -10.5;
           }
-          camera.position.set(camX, 2.35 + Math.sin(t * 0.6) * 0.08, camZ);
+          camera.position.set(camX, 2.35 + camYOff + Math.sin(t * 0.6) * 0.08, camZ);
           camera.lookAt(targetX + curLookX * 1.1, 2.35 + curLookY * 0.65, targetZ);
 
           const sMit = progress < 0.38 ? 1.14 : 0.78;
@@ -15954,7 +16141,7 @@
           // V22.0 Animate Act 1 Contractile Ring, Centrosomes, Mitochondria & Streaming Laser Repair Packets!
           const pinchRadius = Math.max(0.22, 1.18 - Math.sin(div * Math.PI * 0.85) * 0.72);
           contractileFurrowRing.scale.setScalar(pinchRadius);
-          contractileFurrowRing.material.opacity = (1.0 - div * 0.65) * 0.76;
+          contractileFurrowRing.material.opacity = (1.0 - div * 0.72) * 0.44;
           centrosomePoleL.position.set(-sep * 1.22, 0, 0.15);
           centrosomePoleR.position.set(sep * 1.22, 0, 0.15);
           mitochondriaList.forEach((mt, idx) => {
