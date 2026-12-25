@@ -46,10 +46,10 @@ export const ABOUT_DOSSIER = {
           ]
         },
         pedigree: {
-          leadJa: '2020年から火を絶やさず積み上げた5年超の毎日事業運営、100万人超のコミュニティ統治、10億クリック超の実績、そしてグローバル協業ブランド。',
-          leadEn: 'Slow cooking since 2020: 5+ years of daily operational business, 1M+ online members managed, 1 BILLION+ clicks accrued, and proven partner execution.',
-          calloutJa: '2020年からじっくり仕込み続け、今も最前線に立っている。ここからはコミュニティと初期パートナーと共に一気に前へ加速する。',
-          calloutEn: 'Slow cooking since 2020, and still here, ready to accelerate forward alongside the community.',
+          leadJa: '2020年から毎日稼働する垂直統合事業、大会運営・クラウド遠隔放送スタジオ、100万人超のコミュニティ統治、10億クリック超の実績と協業ブランド群。',
+          leadEn: 'In production since 2020: 5+ years of vertically integrated daily operations, live tournament administration, remote broadcast studio engineering, 1M+ members managed, and 1B+ clicks generated.',
+          calloutJa: '2020年から実働基盤・放送スタジオ・自社開発を貫き続けている。ここからは志を共にするパートナー・投資家と共にスケールさせる。',
+          calloutEn: 'Operating continuously since 2020 with real distribution, live broadcast infrastructure, and in-house engineering—ready to scale with aligned partners and investors.',
           showLogos: true,
           items: [
             { num: 'SINCE 2020', enT: '5+ YEARS DAILY OPERATIONAL BUSINESS', jaT: '5年超の毎日事業運営 (2020-2026)', enD: 'Continuous daily execution across Competitive Gaming (Esports), Professional Talent Management (Social Media + Marketing), and Content/Pro Mentorship.', jaD: '競技eスポーツ・プロタレントマネジメント（SNS＋マーケ）・育成指導の毎日運営を5年以上継続。' },
@@ -57,7 +57,8 @@ export const ABOUT_DOSSIER = {
             { num: '1M+ / 1B+', enT: '1M+ MEMBERS & 1 BILLION+ CLICKS', jaT: '100万人超管理 & 10億クリック達成', enD: 'Managed over 1,000,000 online members via Discord/platforms and worked with talent, orgs, and businesses accruing over 1,000,000,000 clicks.', jaD: 'Discord等で100万人超を統治し、タレント・企業・組織協業で累計10億回以上のクリックを創出。' },
             { num: '3 SECTORS', enT: 'B2B, B2C & NON-PROFIT CAPACITY', jaT: 'B2B・B2C・非営利の3領域実行力', enD: 'Full operational capacity across enterprise B2B automation/audits, direct-to-consumer (B2C) tools/hardware, and Non-Profit youth/parent initiatives.', jaD: '法人B2B・消費者直販B2C・非営利(青少年/保護者支援)の全3セクターで実働実績を持つ稀有な母体。' },
             { num: 'P2P TEAM', enT: 'P2P COACHING & MENTORSHIP STAFF', jaT: 'P2P専門コーチング＆メンター陣', enD: 'Live person-to-person coaching staff spanning Business, Competitive Gaming, and Software Engineering, augmented by custom AI harnesses.', jaD: 'ビジネス・競技ゲーミング・ソフトウェア工学を担う対人密着スタッフ陣とAI基盤の融合。' },
-            { num: 'FULL-STACK', enT: 'AI AGENTS, CV, 3D PARSERS & SECURITY', jaT: 'AI工場・CV・3D解析・低レイヤ研究', enD: 'Built AI gaming coach, nationwide U18 league automation, Cockpit/SCCH factory, CV-to-hardware endpoints, 3D Fortnite replay parsers, and kernel security research.', jaD: 'AIコーチ、全米リーグ自動化、AI開発工場、CVハード端末、3Dリプレイ解析、境界セキュリティ研究を自力実装。' }
+            { num: 'REMOTE OPS', enT: 'REMOTE TOURNAMENT ADMIN & CLOUD BROADCAST STUDIO', jaT: '遠隔大会運営統括＆クラウド放送スタジオ', enD: 'Specialty in borderless, remote-first tournament administration—orchestrating distributed multi-region brackets, cross-timezone check-ins, remote lobby/server dispatch, and anti-cheat enforcement—paired with a cloud-native remote broadcast studio (multi-cam observer switching, live telemetry HUD overlays, and global multi-platform stream production with zero physical venue footprint).', jaD: '地域や会場に縛られない完全遠隔型の大会運営統括（多地域ブラケット管理・時差対応チェックイン・遠隔ロビー進行・不正検証）を専門とし、低遅延クラウド放送スタジオ（遠隔マルチカメラ切替・ライブHUD・グローバル同時配信）を自社一貫運用。' },
+            { num: 'FULL-STACK', enT: 'VERTICAL AI, 3D TELEMETRY & INFRASTRUCTURE', jaT: '垂直統合AI・3D解析・低レイヤ実装', enD: 'Vertically integrated engineering across multi-agent software factories (Cockpit/SCCH), nationwide U18 league automation, frame-accurate 3D replay parsers, CV-to-hardware endpoints, and kernel security research—shipping production systems without third-party agency drag.', jaD: 'マルチエージェント開発工場(Cockpit/SCCH)、全米リーグ自動化、3Dリプレイ解析、CVハード端末、境界セキュリティ研究まで外部依存なく一貫実装。' }
           ]
         }
       };
@@ -348,6 +349,21 @@ export const INVESTOR_PROJECT_SNAPSHOTS = [
           howJa: 'BYTE Academy、キャンプ＆イベント、外部コーチング（Metafy等）、BYTE Competitive Circuitと連携し、コーチ陣の稼働時間拡大・専門認定（STEM/IT/ハードウェア）を通じた組織全体の底上げを実現する。',
           setupEn: 'SAFE PUBLIC POSITIONING: [Industry-Veteran Insight] -> [N3XUS by BYTE Platform Layer] -> [Independent Circuit & Accredited Coaching] -> [Self-Sustaining Ecosystem (Zero Proprietary Leaks)].',
           setupJa: '公開範囲の原則: [現場経験に基づく課題設計] → [N3XUS by BYTE基盤] → [自立リーグ＆認定コーチ網] → [独自性を守ったまま自立循環エコシステムを拡大]。'
+        },
+        {
+          id: 'tournament-broadcast-studio',
+          cat: 'esports',
+          code: 'SNAP 15 // REMOTE TOURNAMENT ADMIN & CLOUD BROADCAST STUDIO',
+          titleEn: 'Borderless Remote Tournament Administration & Cloud Broadcast Studio',
+          titleJa: '完全遠隔・多地域大会運営 ＆ クラウド放送スタジオ',
+          status: 'SPECIALTY: REMOTE-FIRST GLOBAL OPS · ZERO VENUE OVERHEAD · SPONSOR-READY',
+          kpis: ['MULTI-REGION REMOTE OPS', 'CLOUD MULTI-CAM SWITCHING', 'SOFTWARE-MARGIN PRODUCTION'],
+          aboutEn: 'Remote tournament administration is our core operational specialty—built from the ground up to run distributed, cross-region competitive circuits without physical venue bottlenecks. Automated seeding, cross-timezone check-ins, remote server/lobby dispatch, and dispute/anti-cheat governance run directly alongside our cloud-native remote broadcast studio.',
+          aboutJa: '物理会場に依存しない「完全遠隔型の大会運営統括」が当社の専門領域です。多地域・時差対応のブラケット管理、自動チェックイン、遠隔サーバー/ロビー進行、不正・裁定ガバナンスをクラウド放送スタジオと直結させ、国境を越えた競技サーキットをソフトウェア水準の利益率で運用します。',
+          howEn: 'Fully distributed cloud pipeline: remote tournament admins and automated bots coordinate players and observers across regions, feeding low-latency observer streams and real-time match telemetry into remote cloud switchers, custom WebGL/HTML HUD graphics, and simultaneous global broadcasts (Twitch, YouTube, TikTok) with integrated sponsor inventory.',
+          howJa: '完全分散クラウド構成により、遠隔運営チームと自動化ボットが多地域の選手・オブザーバーを統括。低遅延の試合映像とリアルタイム統計をクラウドスイッチャーとWebGL HUDへ直結し、スポンサー枠を組み込んだグローバル同時配信を一貫実行します。',
+          setupEn: 'REMOTE SCALE ARCHITECTURE: [Global / Multi-Region Players & Observers] -> [Remote Tournament Admin & Anti-Cheat Core] -> [Cloud Remote Broadcast Studio + Live Telemetry HUD] -> [Multi-Platform Global Distribution & Recurring Rights]',
+          setupJa: '遠隔スケール構造: [多地域プレイヤー＆遠隔オブザーバー] → [遠隔大会運営＆不正対策コア] → [クラウド遠隔放送スタジオ＆ライブHUD] → [グローバル同時配信＆継続スポンサー収益]'
         }
       ];
 

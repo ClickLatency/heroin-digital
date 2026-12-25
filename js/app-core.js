@@ -2203,15 +2203,25 @@ export function startAppCore() {
       const portalLaserMat = new THREE.MeshBasicMaterial({
         color: 0x5efce8, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false
       });
-      const portalLaserSeam = new THREE.Mesh(new THREE.PlaneGeometry(0.055, 1.95), portalLaserMat);
-      portalLaserSeam.position.set(0, 2.55, 0.18);
+      const portalLaserSeam = new THREE.Mesh(new THREE.PlaneGeometry(0.085, 2.35), portalLaserMat);
+      portalLaserSeam.position.set(0, 2.55, 0.78);
+      portalLaserSeam.renderOrder = 26;
       gateArchGroup.add(portalLaserSeam);
 
-      // 4) 3 Physically Embedded Concentric 3D Cipher Rings INSIDE the Gate Portal (V38.0 High-Visibility + Wide Hit Zones)
+      // 12-o'clock Alignment Target Socket Crown (tells user immediately where all 3 beacons snap)
+      const portalTargetSocket = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.24, 0),
+        new THREE.MeshBasicMaterial({ color: 0x5efce8, transparent: true, opacity: 0.95, depthTest: false })
+      );
+      portalTargetSocket.position.set(0, 3.56, 0.80);
+      portalTargetSocket.renderOrder = 27;
+      gateArchGroup.add(portalTargetSocket);
+
+      // 4) 3 Physically Embedded Concentric 3D Cipher Rings IN FRONT of the Gate Portal (V39.0 Crystal-Clear Interactive)
       const portalCipherSpec = [
-        { rad: 3.02, tube: 0.088, col: 0xf8c471, em: 0xd97706 }, // Outer Gold
-        { rad: 2.44, tube: 0.082, col: 0x38bdf8, em: 0x0284c7 }, // Middle Cyan
-        { rad: 1.88, tube: 0.076, col: 0xa78bfa, em: 0x7c3aed }  // Inner Violet
+        { rad: 3.04, tube: 0.092, col: 0xf8c471, em: 0xf59e0b }, // Outer Gold
+        { rad: 2.44, tube: 0.086, col: 0x38bdf8, em: 0x0ea5e9 }, // Middle Cyan
+        { rad: 1.86, tube: 0.080, col: 0xa78bfa, em: 0x8b5cf6 }  // Inner Violet
       ];
       const portalCipherRingGroups = [];
       const portalCipherHitMeshes = [];
@@ -2219,36 +2229,51 @@ export function startAppCore() {
 
       portalCipherSpec.forEach((sp, rIdx) => {
         const rg = new THREE.Group();
-        rg.position.z = 0.16 + rIdx * 0.04;
+        rg.position.z = 0.56 + rIdx * 0.06;
+        rg.renderOrder = 24 + rIdx;
         const rMat = new THREE.MeshPhysicalMaterial({
           color: sp.col,
           emissive: sp.em,
-          emissiveIntensity: 1.65,
-          metalness: 0.72,
-          roughness: 0.18,
-          clearcoat: 1.0
+          emissiveIntensity: 1.95,
+          metalness: 0.55,
+          roughness: 0.16,
+          clearcoat: 1.0,
+          transparent: true,
+          opacity: 0.96
         });
-        const rTorus = new THREE.Mesh(new THREE.TorusGeometry(sp.rad, sp.tube, 22, 80), rMat);
+        const rTorus = new THREE.Mesh(new THREE.TorusGeometry(sp.rad, sp.tube, 22, 84), rMat);
         rTorus.userData.cipherRingIdx = rIdx;
+        rTorus.renderOrder = 24 + rIdx;
         rg.add(rTorus);
         portalCipherHitMeshes.push(rTorus);
 
+        // Luminous 70-degree Energy Arc pointing toward this ring's active crystal beacon
+        const arcMesh = new THREE.Mesh(
+          new THREE.TorusGeometry(sp.rad, sp.tube * 1.45, 16, 36, Math.PI * 0.38),
+          new THREE.MeshBasicMaterial({ color: sp.col, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending, depthWrite: false })
+        );
+        arcMesh.rotation.z = Math.PI * 0.5 - Math.PI * 0.19;
+        arcMesh.userData.cipherRingIdx = rIdx;
+        arcMesh.renderOrder = 25 + rIdx;
+        rg.add(arcMesh);
+
         // Wide invisible raycast hit annulus so clicking anywhere along the ring rotates it effortlessly
         const hitBand = new THREE.Mesh(
-          new THREE.RingGeometry(sp.rad - 0.27, sp.rad + 0.27, 48),
+          new THREE.RingGeometry(sp.rad - 0.28, sp.rad + 0.28, 48),
           new THREE.MeshBasicMaterial({ color: sp.col, transparent: true, opacity: 0.001, side: THREE.DoubleSide, depthWrite: false })
         );
         hitBand.userData.cipherRingIdx = rIdx;
         rg.add(hitBand);
         portalCipherHitMeshes.push(hitBand);
 
-        // Glowing 3D Crystal Alignment Beacon mounted at 12 o'clock (y = +rad)
+        // Glowing 3D Crystal Alignment Beacon mounted at 12 o'clock (y = +rad) — always visible above membrane
         const beaconMat = new THREE.MeshStandardMaterial({
-          color: 0xffffff, emissive: sp.col, emissiveIntensity: 2.8, metalness: 0.1, roughness: 0.1
+          color: 0xffffff, emissive: sp.col, emissiveIntensity: 3.4, metalness: 0.08, roughness: 0.08, depthTest: false
         });
-        const beacon = new THREE.Mesh(new THREE.OctahedronGeometry(0.25, 0), beaconMat);
-        beacon.position.set(0, sp.rad, 0.12);
+        const beacon = new THREE.Mesh(new THREE.OctahedronGeometry(0.28, 0), beaconMat);
+        beacon.position.set(0, sp.rad, 0.16);
         beacon.userData.cipherRingIdx = rIdx;
+        beacon.renderOrder = 28;
         rg.add(beacon);
         portalCipherHitMeshes.push(beacon);
 
@@ -6387,6 +6412,567 @@ export function startAppCore() {
       const laOcGroup = new THREE.Group();
       w5.add(laOcGroup);
 
+      // =====================================================================
+      // V39.0 PLANE 07: 1:1 SOUTHERN CALIFORNIA REVERSE GOOGLE MAPS PULL-OUT
+      // + AUGMENTED/SIMULATED REALITY (AR/SR) LAYER + 360° DRONE FREE-LOOK
+      // =====================================================================
+      const socalArLayerGroup = new THREE.Group();
+      w5.add(socalArLayerGroup);
+      let p7ArEnabled = true;
+      let p7LookYaw = 0, p7LookPitch = 0, p7TargetYaw = 0, p7TargetPitch = 0;
+      let p7Dragging = false, p7LastX = 0, p7LastY = 0;
+      let p7CesiumActive = false, p7CesiumViewer = null, p7CesiumTileset = null;
+      const p7ArPulseRings = [];
+
+      // High-Resolution 1:1 GPS-Projected SoCal Satellite Basemap (Malibu -> Santa Monica -> LAX -> DTLA -> Long Beach -> Costa Mesa/Newport -> Catalina)
+      (function buildSoCalSatelliteAndArWorld() {
+        const scCv = document.createElement('canvas');
+        scCv.width = 1024; scCv.height = 1024;
+        const scCtx = scCv.getContext('2d');
+        // Deep Pacific Ocean base
+        const ocGrad = scCtx.createLinearGradient(0, 1024, 1024, 0);
+        ocGrad.addColorStop(0, '#020b18');
+        ocGrad.addColorStop(0.55, '#041428');
+        ocGrad.addColorStop(1, '#071d36');
+        scCtx.fillStyle = ocGrad;
+        scCtx.fillRect(0, 0, 1024, 1024);
+
+        // True Southern California Coastline Polygon (NW Malibu/Santa Monica -> Palos Verdes -> Long Beach -> Huntington -> Newport -> Laguna)
+        scCtx.fillStyle = '#0d1422';
+        scCtx.beginPath();
+        scCtx.moveTo(1024, 0);
+        scCtx.lineTo(140, 0);
+        scCtx.lineTo(165, 190);  // Malibu
+        scCtx.lineTo(240, 290);  // Santa Monica Bay
+        scCtx.lineTo(275, 410);  // LAX / Dockweiler
+        scCtx.lineTo(255, 520);  // Palos Verdes Peninsula jut
+        scCtx.lineTo(355, 565);  // San Pedro / Port of Long Beach
+        scCtx.lineTo(445, 650);  // Seal Beach / Huntington Beach
+        scCtx.lineTo(545, 760);  // Costa Mesa / Newport Beach / Balboa
+        scCtx.lineTo(655, 890);  // Laguna Beach
+        scCtx.lineTo(760, 1024); // Dana Point
+        scCtx.lineTo(1024, 1024);
+        scCtx.closePath();
+        scCtx.fill();
+
+        // Catalina Island offshore in the Pacific (SW)
+        scCtx.fillStyle = '#111c2d';
+        scCtx.beginPath();
+        scCtx.ellipse(155, 735, 58, 18, 0.42, 0, Math.PI * 2);
+        scCtx.fill();
+        scCtx.strokeStyle = 'rgba(94, 252, 232, 0.35)';
+        scCtx.lineWidth = 2;
+        scCtx.stroke();
+
+        // Glowing shoreline surf contour
+        scCtx.strokeStyle = 'rgba(125, 211, 252, 0.45)';
+        scCtx.lineWidth = 3;
+        scCtx.beginPath();
+        scCtx.moveTo(140, 0);
+        scCtx.lineTo(165, 190); scCtx.lineTo(240, 290); scCtx.lineTo(275, 410);
+        scCtx.lineTo(255, 520); scCtx.lineTo(355, 565); scCtx.lineTo(445, 650);
+        scCtx.lineTo(545, 760); scCtx.lineTo(655, 890); scCtx.lineTo(760, 1024);
+        scCtx.stroke();
+
+        // Illuminated LA & OC Urban Arterial Grid (warm amber/sodium street lights)
+        scCtx.strokeStyle = 'rgba(248, 196, 113, 0.14)';
+        scCtx.lineWidth = 1;
+        for (let g = 220; g < 980; g += 18) {
+          scCtx.beginPath(); scCtx.moveTo(g, 80); scCtx.lineTo(g, 960); scCtx.stroke();
+          scCtx.beginPath(); scCtx.moveTo(220, g); scCtx.lineTo(980, g); scCtx.stroke();
+        }
+        // Dense city-light clusters (DTLA, Hollywood, Anaheim, Costa Mesa/Irvine)
+        const clusters = [
+          [430, 315, 95, 'rgba(255, 210, 130, 0.38)'], // DTLA
+          [340, 245, 70, 'rgba(255, 195, 120, 0.28)'], // Hollywood
+          [565, 585, 85, 'rgba(248, 196, 113, 0.30)'], // Anaheim
+          [580, 725, 80, 'rgba(94, 252, 232, 0.34)'],  // Costa Mesa / XP League OC HQ
+          [285, 405, 52, 'rgba(125, 211, 252, 0.32)']  // LAX
+        ];
+        clusters.forEach(([cx, cy, r, col]) => {
+          const rg = scCtx.createRadialGradient(cx, cy, 4, cx, cy, r);
+          rg.addColorStop(0, col); rg.addColorStop(1, 'rgba(0,0,0,0)');
+          scCtx.fillStyle = rg;
+          scCtx.beginPath(); scCtx.arc(cx, cy, r, 0, Math.PI * 2); scCtx.fill();
+        });
+
+        // Glowing SoCal Freeway Arteries on Satellite Map (I-5, I-405, I-10, I-110, SR-55, PCH)
+        const fwyLines = [
+          [[430, 315], [520, 460], [585, 610], [670, 780], [790, 960]], // I-5 Santa Ana Fwy
+          [[260, 200], [315, 400], [425, 560], [565, 720], [685, 825]], // I-405 San Diego Fwy
+          [[240, 295], [430, 315], [680, 315], [920, 325]],             // I-10 Santa Monica Fwy
+          [[430, 315], [390, 445], [360, 555]],                         // I-110 Harbor Fwy
+          [[555, 755], [595, 650], [645, 540]],                         // SR-55 Costa Mesa Fwy
+          [[240, 290], [355, 565], [445, 650], [545, 760], [655, 890]]  // PCH / SR-1
+        ];
+        scCtx.strokeStyle = 'rgba(94, 252, 232, 0.65)';
+        scCtx.lineWidth = 3.2;
+        fwyLines.forEach(pts => {
+          scCtx.beginPath();
+          pts.forEach(([x, y], idx) => idx === 0 ? scCtx.moveTo(x, y) : scCtx.lineTo(x, y));
+          scCtx.stroke();
+        });
+
+        const scTex = new THREE.CanvasTexture(scCv);
+        scTex.colorSpace = THREE.SRGBColorSpace;
+        const socalBasemap = new THREE.Mesh(
+          new THREE.PlaneGeometry(240, 240),
+          new THREE.MeshBasicMaterial({ map: scTex, transparent: true, opacity: 0.92 })
+        );
+        socalBasemap.rotation.x = -Math.PI / 2;
+        socalBasemap.position.set(-8, -0.28, -32);
+        laOcGroup.add(socalBasemap);
+
+        // 3D AR/SR Volumetric Freeway Veins & GPS Landmarks layered over SoCal
+        // Helper maps canvas (u,v in 0..1024) -> world (x, z)
+        const mapUV = (u, v) => [((u / 1024) - 0.5) * 240 - 8, ((v / 1024) - 0.5) * 240 - 32];
+
+        fwyLines.forEach((pts, fIdx) => {
+          const curvePts = pts.map(([u, v]) => {
+            const [wx, wz] = mapUV(u, v);
+            return new THREE.Vector3(wx, 0.35 + (fIdx % 2) * 0.12, wz);
+          });
+          const fCurve = new THREE.CatmullRomCurve3(curvePts);
+          const tube = new THREE.Mesh(
+            new THREE.TubeGeometry(fCurve, 48, 0.22, 6, false),
+            new THREE.MeshBasicMaterial({
+              color: fIdx === 0 || fIdx === 1 ? 0x5efce8 : 0xf8c471,
+              transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false
+            })
+          );
+          socalArLayerGroup.add(tube);
+        });
+
+        // Key 1:1 GPS-Positioned SoCal Landmarks + Volumetric AR Sky Pillars & Radar Rings
+        const socalLandmarks = [
+          { u: 580, v: 725, h: 14, col: 0x5efce8, kind: 'hq' },         // Costa Mesa / XP League OC / BYTE HQ
+          { u: 565, v: 585, h: 11, col: 0xf8c471, kind: 'stadium' },    // Anaheim Angel Stadium ("Big A")
+          { u: 285, v: 405, h: 10, col: 0x38bdf8, kind: 'lax' },        // LAX Theme Building & Runways
+          { u: 430, v: 315, h: 19, col: 0xf8c471, kind: 'dtla' },       // DTLA (U.S. Bank Tower + Wilshire Grand + Crypto.com)
+          { u: 240, v: 290, h: 9,  col: 0xa78bfa, kind: 'pier' },       // Santa Monica Pier
+          { u: 340, v: 235, h: 12, col: 0x5efce8, kind: 'hollywood' },  // Hollywood Sign & Griffith Observatory
+          { u: 155, v: 735, h: 8,  col: 0x38bdf8, kind: 'catalina' }    // Catalina Island
+        ];
+        socalLandmarks.forEach((lm, idx) => {
+          const [wx, wz] = mapUV(lm.u, lm.v);
+          // Volumetric AR light pillar
+          const pillar = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.16, 0.42, lm.h, 12, 1, true),
+            new THREE.MeshBasicMaterial({
+              color: lm.col, transparent: true, opacity: 0.42,
+              blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false
+            })
+          );
+          pillar.position.set(wx, lm.h * 0.5, wz);
+          socalArLayerGroup.add(pillar);
+
+          // Expanding AR telemetry ring at base
+          const ring = new THREE.Mesh(
+            new THREE.RingGeometry(1.6, 2.15, 32),
+            new THREE.MeshBasicMaterial({
+              color: lm.col, transparent: true, opacity: 0.72,
+              blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false
+            })
+          );
+          ring.rotation.x = -Math.PI / 2;
+          ring.position.set(wx, 0.55, wz);
+          ring.userData.phase = idx * 0.9;
+          socalArLayerGroup.add(ring);
+          p7ArPulseRings.push(ring);
+
+          // Recognizable 3D Landmark Silhouette at GPS position
+          if (lm.kind === 'dtla') {
+            // U.S. Bank Tower + Wilshire Grand Spire + Crypto.com Arena
+            const usb = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.4, 9.2, 8), new THREE.MeshStandardMaterial({ color: 0x1e293b, emissive: 0xf8c471, emissiveIntensity: 0.35, metalness: 0.8, roughness: 0.2 }));
+            usb.position.set(wx, 4.6, wz); laOcGroup.add(usb);
+            const wg = new THREE.Mesh(new THREE.BoxGeometry(1.5, 10.6, 1.1), new THREE.MeshStandardMaterial({ color: 0x0f172a, emissive: 0x38bdf8, emissiveIntensity: 0.45, metalness: 0.85, roughness: 0.15 }));
+            wg.position.set(wx - 2.6, 5.3, wz + 1.4); laOcGroup.add(wg);
+            const crypto = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.6, 1.8, 16), new THREE.MeshStandardMaterial({ color: 0x1e1b4b, emissive: 0xa78bfa, emissiveIntensity: 0.5 }));
+            crypto.position.set(wx - 3.4, 0.9, wz + 4.8); laOcGroup.add(crypto);
+          } else if (lm.kind === 'stadium') {
+            const bowl = new THREE.Mesh(new THREE.TorusGeometry(2.1, 0.65, 10, 24), new THREE.MeshStandardMaterial({ color: 0x334155, emissive: 0xf59e0b, emissiveIntensity: 0.5 }));
+            bowl.rotation.x = Math.PI / 2; bowl.position.set(wx, 0.8, wz); laOcGroup.add(bowl);
+          } else if (lm.kind === 'lax') {
+            const arch = new THREE.Mesh(new THREE.TorusGeometry(1.8, 0.18, 8, 24, Math.PI), new THREE.MeshStandardMaterial({ color: 0xf8fafc, emissive: 0x38bdf8, emissiveIntensity: 0.65 }));
+            arch.position.set(wx, 0.2, wz); laOcGroup.add(arch);
+          } else if (lm.kind === 'hollywood') {
+            const dome = new THREE.Mesh(new THREE.SphereGeometry(1.5, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.5), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, emissive: 0x5efce8, emissiveIntensity: 0.4 }));
+            dome.position.set(wx + 3.2, 2.2, wz - 1.5); laOcGroup.add(dome);
+          }
+        });
+
+        // Floating AR Tactical Horizon Ring above the SoCal basin
+        const arHorizonRing = new THREE.Mesh(
+          new THREE.RingGeometry(46, 46.6, 72),
+          new THREE.MeshBasicMaterial({ color: 0x5efce8, transparent: true, opacity: 0.24, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
+        );
+        arHorizonRing.rotation.x = -Math.PI / 2;
+        arHorizonRing.position.set(-4, 14.0, -24);
+        socalArLayerGroup.add(arHorizonRing);
+      })();
+
+      // =====================================================================
+      // V39.0 SOARIN' OVER THE WORLD — 6 GLOBAL AR DRONE DESTINATIONS
+      // (0: SoCal LA/OC, 1: Osaka, 2: Sicily, 3: Seoul, 4: New York, 5: France)
+      // =====================================================================
+      const P7_DESTINATIONS = [
+        { key: 'socal',    name: 'SOUTHERN CALIFORNIA · LA & OC',   lat: 33.8200, lng: -118.0800, altStart: 18,  altEnd: 88000, col: 0x5efce8, scaleTag: 'SOARIN 01/06 // SOCAL · COSTA MESA -> DTLA -> CATALINA' },
+        { key: 'osaka',    name: 'OSAKA, JAPAN · CASTLE & BAY',     lat: 34.6873, lng: 135.5262,  altStart: 42,  altEnd: 46000, col: 0xf8c471, scaleTag: 'SOARIN 02/06 // OSAKA · OSAKA CASTLE -> UMEDA SKY -> BAY' },
+        { key: 'sicily',   name: 'SICILY, ITALY · MT. ETNA & COAST',lat: 37.7510, lng: 14.9934,   altStart: 65,  altEnd: 58000, col: 0xfb7185, scaleTag: 'SOARIN 03/06 // SICILY · MT. ETNA -> TAORMINA -> IONIAN SEA' },
+        { key: 'seoul',    name: 'SEOUL, KOREA · HAN RIVER & LOTTE',lat: 37.5125, lng: 127.1025,  altStart: 50,  altEnd: 52000, col: 0x38bdf8, scaleTag: 'SOARIN 04/06 // SEOUL · LOTTE TOWER -> HAN RIVER -> NAMSAN' },
+        { key: 'newyork',  name: 'NEW YORK, USA · MANHATTAN HARBOR',lat: 40.7128, lng: -74.0060,  altStart: 45,  altEnd: 62000, col: 0xa78bfa, scaleTag: 'SOARIN 05/06 // NEW YORK · ONE WTC -> MIDTOWN -> BROOKLYN' },
+        { key: 'france',   name: 'FRANCE · PARIS SEINE & EIFFEL',   lat: 48.8584, lng: 2.2945,    altStart: 38,  altEnd: 48000, col: 0xfbbf24, scaleTag: 'SOARIN 06/06 // FRANCE · EIFFEL TOWER -> SEINE -> ÉTOILE' }
+      ];
+      let p7ManualDest = -1; // -1 = Soarin' Auto World Tour cycling across all 6 legs!
+      const p7GlobalGroups = []; // index 1..5 for Osaka, Sicily, Seoul, New York, France (index 0 = SoCal laOcGroup+socalArLayerGroup)
+
+      function makeGlobalArRing(x, y, z, col, phase) {
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(1.8, 2.45, 32),
+          new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false })
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.set(x, y, z);
+        ring.userData.phase = phase;
+        p7ArPulseRings.push(ring);
+        return ring;
+      }
+
+      function makeGlobalArPillar(x, h, z, col) {
+        const p = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.18, 0.45, h, 12, 1, true),
+          new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false })
+        );
+        p.position.set(x, h * 0.5, z);
+        return p;
+      }
+
+      function buildDestinationBasemap(drawFn) {
+        const cv = document.createElement('canvas');
+        cv.width = 1024; cv.height = 1024;
+        const ctx = cv.getContext('2d');
+        drawFn(ctx);
+        const tex = new THREE.CanvasTexture(cv);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        const plane = new THREE.Mesh(
+          new THREE.PlaneGeometry(240, 240),
+          new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.94 })
+        );
+        plane.rotation.x = -Math.PI / 2;
+        plane.position.set(-8, -0.25, -32);
+        return plane;
+      }
+
+      // Build Destinations 1..5 (Osaka, Sicily, Seoul, New York, France)
+      (function buildSoarinGlobalWorlds() {
+        const arGroups = [];
+        // --- 1. OSAKA, JAPAN (Osaka Bay, Dotonbori Canal, Osaka Castle, Umeda Sky Building) ---
+        const osakaW = new THREE.Group(); osakaW.visible = false; w5.add(osakaW);
+        const osakaAr = new THREE.Group(); osakaW.add(osakaAr); arGroups.push(osakaAr);
+        osakaW.add(buildDestinationBasemap((ctx) => {
+          ctx.fillStyle = '#041224'; ctx.fillRect(0, 0, 1024, 1024); // Osaka Bay (West)
+          ctx.fillStyle = '#101624'; ctx.fillRect(280, 0, 744, 1024); // Osaka Plain
+          // Yodo River & Dotonbori Canals
+          ctx.strokeStyle = '#0a2b4a'; ctx.lineWidth = 34;
+          ctx.beginPath(); ctx.moveTo(270, 320); ctx.quadraticCurveTo(540, 290, 960, 140); ctx.stroke();
+          ctx.strokeStyle = 'rgba(248, 196, 113, 0.55)'; ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.moveTo(310, 560); ctx.lineTo(740, 560); ctx.stroke(); // Dotonbori neon canal
+          // Urban grid + Hanshin Expressway loop
+          ctx.strokeStyle = 'rgba(255, 190, 110, 0.16)'; ctx.lineWidth = 1.2;
+          for (let g = 300; g < 980; g += 22) {
+            ctx.beginPath(); ctx.moveTo(g, 40); ctx.lineTo(g, 980); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(290, g); ctx.lineTo(980, g); ctx.stroke();
+          }
+          ctx.strokeStyle = 'rgba(94, 252, 232, 0.72)'; ctx.lineWidth = 3.5;
+          ctx.strokeRect(430, 370, 210, 260); // Osaka Loop Line
+        }));
+        // Osaka Castle tiered golden keep
+        const castleM = new THREE.MeshStandardMaterial({ color: 0xf8fafc, emissive: 0xf8c471, emissiveIntensity: 0.45, roughness: 0.35 });
+        const roofM = new THREE.MeshStandardMaterial({ color: 0x0f766e, emissive: 0x5efce8, emissiveIntensity: 0.35, metalness: 0.6 });
+        for (let t = 0; t < 4; t++) {
+          const w = 5.4 - t * 1.1;
+          const b = new THREE.Mesh(new THREE.BoxGeometry(w, 1.8, w), castleM);
+          b.position.set(10, 0.9 + t * 1.9, -28); osakaW.add(b);
+          const rf = new THREE.Mesh(new THREE.ConeGeometry(w * 0.85, 0.9, 4), roofM);
+          rf.rotation.y = Math.PI / 4; rf.position.set(10, 2.0 + t * 1.9, -28); osakaW.add(rf);
+        }
+        // Umeda Sky Building (Twin Towers + Floating Garden Bridge)
+        const umedaM = new THREE.MeshStandardMaterial({ color: 0x1e293b, emissive: 0x38bdf8, emissiveIntensity: 0.5, metalness: 0.85, roughness: 0.18 });
+        [-2.8, 2.8].forEach(ox => {
+          const tw = new THREE.Mesh(new THREE.BoxGeometry(2.2, 12.5, 2.2), umedaM);
+          tw.position.set(-14 + ox, 6.25, -42); osakaW.add(tw);
+        });
+        const skyBridge = new THREE.Mesh(new THREE.BoxGeometry(8.6, 1.4, 3.2), umedaM);
+        skyBridge.position.set(-14, 12.2, -42); osakaW.add(skyBridge);
+        osakaAr.add(makeGlobalArPillar(10, 18, -28, 0xf8c471), makeGlobalArRing(10, 0.5, -28, 0xf8c471, 0.2));
+        osakaAr.add(makeGlobalArPillar(-14, 20, -42, 0x5efce8), makeGlobalArRing(-14, 0.5, -42, 0x5efce8, 1.1));
+        p7GlobalGroups[1] = { root: osakaW, ar: osakaAr };
+
+        // --- 2. SICILY, ITALY (Mount Etna Caldera + Taormina Ionian Coastline) ---
+        const sicilyW = new THREE.Group(); sicilyW.visible = false; w5.add(sicilyW);
+        const sicilyAr = new THREE.Group(); sicilyW.add(sicilyAr); arGroups.push(sicilyAr);
+        sicilyW.add(buildDestinationBasemap((ctx) => {
+          const g = ctx.createLinearGradient(0, 0, 1024, 1024);
+          g.addColorStop(0, '#041a30'); g.addColorStop(1, '#082c48');
+          ctx.fillStyle = g; ctx.fillRect(0, 0, 1024, 1024); // Ionian & Tyrrhenian Sea
+          ctx.fillStyle = '#1c1816';
+          ctx.beginPath();
+          ctx.moveTo(80, 180); ctx.lineTo(740, 130); ctx.lineTo(660, 560); ctx.lineTo(540, 900); ctx.lineTo(120, 620);
+          ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = 'rgba(94, 252, 232, 0.55)'; ctx.lineWidth = 3.5; ctx.stroke();
+          // Etna magma glow on map
+          const rg = ctx.createRadialGradient(480, 380, 10, 480, 380, 110);
+          rg.addColorStop(0, 'rgba(255, 90, 40, 0.72)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(480, 380, 110, 0, Math.PI * 2); ctx.fill();
+        }));
+        // Sculpted Mount Etna volcanic cone + glowing caldera ring
+        const etna = new THREE.Mesh(
+          new THREE.ConeGeometry(22, 16, 24, 1, true),
+          new THREE.MeshStandardMaterial({ color: 0x262120, roughness: 0.92, flatShading: true })
+        );
+        etna.position.set(-10, 8, -36); sicilyW.add(etna);
+        const calderaGlow = new THREE.Mesh(
+          new THREE.TorusGeometry(3.2, 0.55, 10, 28),
+          new THREE.MeshBasicMaterial({ color: 0xff5722 })
+        );
+        calderaGlow.rotation.x = Math.PI / 2; calderaGlow.position.set(-10, 15.8, -36); sicilyW.add(calderaGlow);
+        // Taormina coastal Greek theater arc
+        const taormina = new THREE.Mesh(
+          new THREE.TorusGeometry(3.6, 0.85, 8, 20, Math.PI),
+          new THREE.MeshStandardMaterial({ color: 0xd6b588, emissive: 0xf8c471, emissiveIntensity: 0.35 })
+        );
+        taormina.rotation.x = Math.PI / 2; taormina.position.set(16, 1.2, -20); sicilyW.add(taormina);
+        sicilyAr.add(makeGlobalArPillar(-10, 24, -36, 0xfb7185), makeGlobalArRing(-10, 0.6, -36, 0xfb7185, 0.4));
+        sicilyAr.add(makeGlobalArPillar(16, 14, -20, 0x5efce8), makeGlobalArRing(16, 0.6, -20, 0x5efce8, 1.3));
+        p7GlobalGroups[2] = { root: sicilyW, ar: sicilyAr };
+
+        // --- 3. SEOUL, SOUTH KOREA (Han River, Lotte World Tower, Namsan Seoul Tower) ---
+        const seoulW = new THREE.Group(); seoulW.visible = false; w5.add(seoulW);
+        const seoulAr = new THREE.Group(); seoulW.add(seoulAr); arGroups.push(seoulAr);
+        seoulW.add(buildDestinationBasemap((ctx) => {
+          ctx.fillStyle = '#0d1322'; ctx.fillRect(0, 0, 1024, 1024);
+          // Han River sweeping East-West across Seoul
+          ctx.strokeStyle = '#082542'; ctx.lineWidth = 62;
+          ctx.beginPath(); ctx.moveTo(0, 440); ctx.bezierCurveTo(320, 560, 680, 400, 1024, 520); ctx.stroke();
+          // Illuminated Han River Bridges
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.78)'; ctx.lineWidth = 4;
+          for (let bx = 180; bx <= 860; bx += 95) {
+            ctx.beginPath(); ctx.moveTo(bx, 390); ctx.lineTo(bx + 12, 570); ctx.stroke();
+          }
+          // Gangnam & Jung-gu city lights
+          ctx.strokeStyle = 'rgba(147, 197, 253, 0.16)'; ctx.lineWidth = 1.2;
+          for (let g = 80; g < 960; g += 20) {
+            ctx.beginPath(); ctx.moveTo(g, 80); ctx.lineTo(g, 940); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(80, g); ctx.lineTo(940, g); ctx.stroke();
+          }
+        }));
+        // Lotte World Tower (iconic sleek tapered 555m glass spire)
+        const lotte = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.45, 2.4, 21.0, 8),
+          new THREE.MeshStandardMaterial({ color: 0x1e293b, emissive: 0x38bdf8, emissiveIntensity: 0.55, metalness: 0.9, roughness: 0.12 })
+        );
+        lotte.position.set(16, 10.5, -26); seoulW.add(lotte);
+        // Namsan Seoul Tower on Mt. Namsan
+        const namsanHill = new THREE.Mesh(new THREE.ConeGeometry(9.5, 5.2, 12), new THREE.MeshStandardMaterial({ color: 0x172520, roughness: 0.9 }));
+        namsanHill.position.set(-12, 2.6, -42); seoulW.add(namsanHill);
+        const nTower = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.36, 9.5, 10), new THREE.MeshStandardMaterial({ color: 0xf8fafc, emissive: 0x5efce8, emissiveIntensity: 0.6 }));
+        nTower.position.set(-12, 9.5, -42); seoulW.add(nTower);
+        const nPod = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.1, 1.4, 14), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x5efce8, emissiveIntensity: 0.85 }));
+        nPod.position.set(-12, 11.8, -42); seoulW.add(nPod);
+        seoulAr.add(makeGlobalArPillar(16, 25, -26, 0x38bdf8), makeGlobalArRing(16, 0.5, -26, 0x38bdf8, 0.6));
+        seoulAr.add(makeGlobalArPillar(-12, 19, -42, 0x5efce8), makeGlobalArRing(-12, 0.5, -42, 0x5efce8, 1.5));
+        p7GlobalGroups[3] = { root: seoulW, ar: seoulAr };
+
+        // --- 4. NEW YORK, USA (Manhattan Island, One WTC, Empire State, Brooklyn Bridge) ---
+        const nyW = new THREE.Group(); nyW.visible = false; w5.add(nyW);
+        const nyAr = new THREE.Group(); nyW.add(nyAr); arGroups.push(nyAr);
+        nyW.add(buildDestinationBasemap((ctx) => {
+          ctx.fillStyle = '#041222'; ctx.fillRect(0, 0, 1024, 1024); // Hudson & East Rivers + NY Harbor
+          // Manhattan Island peninsula
+          ctx.fillStyle = '#111827';
+          ctx.beginPath();
+          ctx.moveTo(390, 0); ctx.lineTo(590, 0); ctx.lineTo(540, 740); ctx.lineTo(445, 790); ctx.lineTo(360, 680);
+          ctx.closePath(); ctx.fill();
+          // Brooklyn / Queens (East) & NJ (West)
+          ctx.fillStyle = '#0d1420'; ctx.fillRect(670, 220, 354, 804); ctx.fillRect(0, 0, 270, 1024);
+          // Midtown & FiDi glowing grid
+          ctx.strokeStyle = 'rgba(248, 196, 113, 0.25)'; ctx.lineWidth = 1.4;
+          for (let y = 60; y < 740; y += 16) { ctx.beginPath(); ctx.moveTo(380, y); ctx.lineTo(560, y); ctx.stroke(); }
+          ctx.strokeStyle = 'rgba(167, 139, 250, 0.78)'; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.moveTo(525, 680); ctx.lineTo(690, 710); ctx.stroke(); // Brooklyn Bridge
+        }));
+        // One World Trade Center + Empire State Building + Midtown Cluster
+        const nyMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, emissive: 0xa78bfa, emissiveIntensity: 0.45, metalness: 0.85, roughness: 0.16 });
+        const owtc = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.9, 18.5, 4), nyMat);
+        owtc.position.set(-10, 9.25, -12); nyW.add(owtc);
+        const owtcSpire = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.14, 5.5, 6), new THREE.MeshBasicMaterial({ color: 0x5efce8 }));
+        owtcSpire.position.set(-10, 21.0, -12); nyW.add(owtcSpire);
+        const esb = new THREE.Mesh(new THREE.BoxGeometry(2.4, 15.5, 2.4), new THREE.MeshStandardMaterial({ color: 0x334155, emissive: 0xf8c471, emissiveIntensity: 0.5 }));
+        esb.position.set(-4, 7.75, -42); nyW.add(esb);
+        const esbSpire = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.2, 4.5, 6), new THREE.MeshBasicMaterial({ color: 0xf8c471 }));
+        esbSpire.position.set(-4, 17.5, -42); nyW.add(esbSpire);
+        nyAr.add(makeGlobalArPillar(-10, 25, -12, 0x5efce8), makeGlobalArRing(-10, 0.5, -12, 0x5efce8, 0.8));
+        nyAr.add(makeGlobalArPillar(-4, 22, -42, 0xa78bfa), makeGlobalArRing(-4, 0.5, -42, 0xa78bfa, 1.7));
+        p7GlobalGroups[4] = { root: nyW, ar: nyAr };
+
+        // --- 5. FRANCE (Paris Seine, Eiffel Tower, Arc de Triomphe Étoile) ---
+        const frW = new THREE.Group(); frW.visible = false; w5.add(frW);
+        const frAr = new THREE.Group(); frW.add(frAr); arGroups.push(frAr);
+        frW.add(buildDestinationBasemap((ctx) => {
+          ctx.fillStyle = '#111522'; ctx.fillRect(0, 0, 1024, 1024);
+          // Seine River graceful curve
+          ctx.strokeStyle = '#0a2642'; ctx.lineWidth = 44;
+          ctx.beginPath(); ctx.moveTo(0, 680); ctx.bezierCurveTo(280, 420, 620, 420, 1024, 620); ctx.stroke();
+          // Place Charles de Gaulle (Étoile) 12 radiating avenues
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.42)'; ctx.lineWidth = 2.4;
+          for (let a = 0; a < 12; a++) {
+            const ang = (a / 12) * Math.PI * 2;
+            ctx.beginPath(); ctx.moveTo(390, 350); ctx.lineTo(390 + Math.cos(ang) * 260, 350 + Math.sin(ang) * 260); ctx.stroke();
+          }
+          // Glowing Périphérique ring
+          ctx.strokeStyle = 'rgba(94, 252, 232, 0.55)'; ctx.lineWidth = 3.5;
+          ctx.beginPath(); ctx.ellipse(512, 512, 360, 290, 0, 0, Math.PI * 2); ctx.stroke();
+        }));
+        // Eiffel Tower sculpted lattice spire + golden beacon
+        const eiffelMat = new THREE.MeshStandardMaterial({ color: 0xd4a373, emissive: 0xfbbf24, emissiveIntensity: 0.65, wireframe: true });
+        const eBase = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 4.4, 8.0, 4, 4, true), eiffelMat);
+        eBase.position.set(-8, 4.0, -28); frW.add(eBase);
+        const eMid = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 1.6, 7.5, 4, 4, true), eiffelMat);
+        eMid.position.set(-8, 11.75, -28); frW.add(eMid);
+        const eTop = new THREE.Mesh(new THREE.ConeGeometry(0.6, 5.5, 4), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+        eTop.position.set(-8, 18.2, -28); frW.add(eTop);
+        // Arc de Triomphe
+        const arc = new THREE.Mesh(new THREE.BoxGeometry(3.4, 3.6, 1.8), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, emissive: 0xf8c471, emissiveIntensity: 0.35 }));
+        arc.position.set(-22, 1.8, -46); frW.add(arc);
+        frAr.add(makeGlobalArPillar(-8, 24, -28, 0xfbbf24), makeGlobalArRing(-8, 0.5, -28, 0xfbbf24, 0.3));
+        frAr.add(makeGlobalArPillar(-22, 14, -46, 0x5efce8), makeGlobalArRing(-22, 0.5, -46, 0x5efce8, 1.4));
+        p7GlobalGroups[5] = { root: frW, ar: frAr };
+
+        window.__p7GlobalArGroups = arGroups;
+      })();
+
+      // Wire 6 Soarin' World Destination Switcher Buttons
+      document.querySelectorAll('[data-p7-dest]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-p7-dest]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const v = btn.getAttribute('data-p7-dest');
+          p7ManualDest = (v === 'auto') ? -1 : Number(v);
+        });
+      });
+
+      // Interactive 360° Free Look-Around Listeners (active on Plane 07 while the drone flies!)
+      window.addEventListener('pointerdown', (ev) => {
+        if (activePlaneIdx !== 6 || anyModalBlockingRef()) return;
+        if (ev.target && ev.target.closest && ev.target.closest('button, a, input, .hud-shell header, .hud-shell footer, .p7-drone-hud, .story-stage, .about-backdrop')) return;
+        p7Dragging = true;
+        p7LastX = ev.clientX;
+        p7LastY = ev.clientY;
+      });
+      window.addEventListener('pointermove', (ev) => {
+        if (!p7Dragging || activePlaneIdx !== 6) return;
+        const dx = ev.clientX - p7LastX;
+        const dy = ev.clientY - p7LastY;
+        p7LastX = ev.clientX; p7LastY = ev.clientY;
+        p7TargetYaw -= dx * 0.0055;
+        p7TargetPitch = THREE.MathUtils.clamp(p7TargetPitch - dy * 0.0042, -1.15, 0.95);
+      });
+      window.addEventListener('pointerup', () => { p7Dragging = false; });
+      window.addEventListener('dblclick', () => {
+        if (activePlaneIdx === 6) { p7TargetYaw = 0; p7TargetPitch = 0; }
+      });
+      window.addEventListener('keydown', (ev) => {
+        if (activePlaneIdx !== 6 || anyModalBlockingRef()) return;
+        if (ev.code === 'ArrowLeft') p7TargetYaw += 0.12;
+        if (ev.code === 'ArrowRight') p7TargetYaw -= 0.12;
+        if (ev.code === 'ArrowUp') p7TargetPitch = Math.min(0.95, p7TargetPitch + 0.09);
+        if (ev.code === 'ArrowDown') p7TargetPitch = Math.max(-1.15, p7TargetPitch - 0.09);
+      });
+      function anyModalBlockingRef() {
+        return !!(aboutOpen || briefingOpen || arenaOpen || dispatchOpen || vouchOpen || koanOpen);
+      }
+
+      // Wire Plane 07 Drone HUD & Lazy-Loaded Google Maps Photorealistic 3D Tiles (CesiumJS)
+      const p7ArToggleBtn = document.getElementById('p7ArToggleBtn');
+      const p7RecenterBtn = document.getElementById('p7RecenterBtn');
+      const p7TilesBtn = document.getElementById('p7TilesBtn');
+      const p7TilesBackdrop = document.getElementById('p7TilesBackdrop');
+      const p7TilesCloseBtn = document.getElementById('p7TilesCloseBtn');
+      const p7StartTilesBtn = document.getElementById('p7StartTilesBtn');
+      const p7StopTilesBtn = document.getElementById('p7StopTilesBtn');
+      const p7TilesStatus = document.getElementById('p7TilesStatus');
+      const p7CesiumLayer = document.getElementById('p7CesiumLayer');
+
+      if (p7ArToggleBtn) {
+        p7ArToggleBtn.addEventListener('click', () => {
+          p7ArEnabled = !p7ArEnabled;
+          socalArLayerGroup.visible = p7ArEnabled; if (window.__p7GlobalArGroups) window.__p7GlobalArGroups.forEach(g => { g.visible = p7ArEnabled; });
+          p7ArToggleBtn.textContent = p7ArEnabled ? 'AR LAYER: ON' : 'AR LAYER: OFF';
+          p7ArToggleBtn.classList.toggle('active', p7ArEnabled);
+        });
+      }
+      if (p7RecenterBtn) {
+        p7RecenterBtn.addEventListener('click', () => { p7TargetYaw = 0; p7TargetPitch = 0; });
+      }
+      if (p7TilesBtn && p7TilesBackdrop) {
+        p7TilesBtn.addEventListener('click', () => p7TilesBackdrop.classList.add('open'));
+      }
+      if (p7TilesCloseBtn && p7TilesBackdrop) {
+        p7TilesCloseBtn.addEventListener('click', () => p7TilesBackdrop.classList.remove('open'));
+        p7TilesBackdrop.addEventListener('click', e => { if (e.target === p7TilesBackdrop) p7TilesBackdrop.classList.remove('open'); });
+      }
+      if (p7StopTilesBtn) {
+        p7StopTilesBtn.addEventListener('click', () => {
+          p7CesiumActive = false;
+          if (p7CesiumLayer) p7CesiumLayer.classList.remove('active');
+          if (p7TilesStatus) p7TilesStatus.textContent = 'Status: Built-in 1:1 SoCal AR Satellite World active.';
+          if (p7TilesBackdrop) p7TilesBackdrop.classList.remove('open');
+        });
+      }
+      if (p7StartTilesBtn) {
+        p7StartTilesBtn.addEventListener('click', async () => {
+          const keyEl = document.getElementById('p7GoogleKeyInput');
+          const key = keyEl ? keyEl.value.trim() : '';
+          if (!key) {
+            if (p7TilesStatus) p7TilesStatus.textContent = 'Paste a Google Maps Photorealistic 3D Tiles API key first.';
+            return;
+          }
+          if (p7TilesStatus) p7TilesStatus.textContent = 'Lazy-loading CesiumJS & Google 3D Tiles for Southern California...';
+          try {
+            if (!window.Cesium) {
+              await new Promise((resolve, reject) => {
+                const l = document.createElement('link');
+                l.rel = 'stylesheet';
+                l.href = 'https://cdn.jsdelivr.net/npm/cesium@1.119.0/Build/Cesium/Widgets/widgets.css';
+                document.head.appendChild(l);
+                const s = document.createElement('script');
+                s.src = 'https://cdn.jsdelivr.net/npm/cesium@1.119.0/Build/Cesium/Cesium.js';
+                s.onload = resolve; s.onerror = () => reject(new Error('CesiumJS CDN load failed'));
+                document.head.appendChild(s);
+              });
+            }
+            const C = window.Cesium;
+            if (p7CesiumLayer) p7CesiumLayer.classList.add('active');
+            if (!p7CesiumViewer) {
+              p7CesiumViewer = new C.Viewer('p7CesiumLayer', {
+                globe: false, animation: false, timeline: false, geocoder: false,
+                homeButton: false, sceneModePicker: false, baseLayerPicker: false,
+                navigationHelpButton: false, fullscreenButton: false, infoBox: false
+              });
+            }
+            if (p7CesiumTileset) p7CesiumViewer.scene.primitives.remove(p7CesiumTileset);
+            p7CesiumTileset = await C.Cesium3DTileset.fromUrl(`https://tile.googleapis.com/v1/3dtiles/root.json?key=${encodeURIComponent(key)}`);
+            p7CesiumViewer.scene.primitives.add(p7CesiumTileset);
+            p7CesiumActive = true;
+            if (p7TilesStatus) p7TilesStatus.textContent = 'Live Google Maps Photorealistic 3D Tiles Active! Drag to look around 360°.';
+            if (p7TilesBackdrop) p7TilesBackdrop.classList.remove('open');
+          } catch (err) {
+            if (p7TilesStatus) p7TilesStatus.textContent = '3D Tiles load error: ' + err.message;
+          }
+        });
+      }
+
+
       // Subtle Southern California Twilight Rim Lighting (Golden Pacific Sunset + Cool Marine Layer)
       const laSunsetLight = new THREE.DirectionalLight(0xffb878, 1.35);
       laSunsetLight.position.set(-28, 14, -10);
@@ -7140,7 +7726,7 @@ export function startAppCore() {
       registerPin(6, 0.8, 0.95, -10.8, '人間尺度の街路と交差点 // HUMAN STREET REALITY', '等身大の人々と車が行き交うリアルな都市基盤', 'STREET LEVEL // LIVING URBAN REALITY', 'True-scale pedestrians, lobbies & boulevard traffic');
       registerPin(6, -3.8, 1.35, -12.0, '赤の周回渋滞 (43%習慣 / 80%非熱意)', '年49時間渋滞損失・同じ場所を回り続ける罠', 'HABIT GRIDLOCK (43% HABIT / 80% COASTING)', '49 hrs/yr congestion trap vs. sovereign routing');
       registerPin(6, 3.6, 1.65, -9.4, '構造橋脚と90日オフランプ // 90D VIADUCT RAMP', '実需と粗利ゲートで都市広場へ接続する堅牢な高架網', 'STRUCTURAL VIADUCT & 90D OFF-RAMP', 'Engineered piers, clear exits & unit-margin discipline');
-      registerPin(6, 6.8, 5.4, -16.5, '複利の高速本線 → 摩天楼群へ', '2020年から仕込んだB2B・B2C・非営利の実働基盤を加速', 'COMPOUNDING EXPRESSWAY -> METROPOLIS', 'Slow-cooked since 2020: B2B, B2C & Non-Profit scale');
+      registerPin(6, 6.8, 5.4, -16.5, '複利の高速本線 → 摩天楼群へ', '2020年から仕込んだB2B・B2C・非営利の実働基盤を加速', 'COMPOUNDING EXPRESSWAY -> METROPOLIS', 'Compounding in production since 2020: B2B, B2C & Non-Profit scale');
 
       // =====================================================================
       // 4. QA-HARDENED CONTROLLER: BIDIRECTIONAL SCROLL, DE-COLLIDED PINS
@@ -8206,7 +8792,7 @@ export function startAppCore() {
           gateLightShaft.material.opacity = 0.04 + seamTension * 0.05 + openT * 0.11;
           w0LeftWing.position.x = -openT * 6.4;  w0LeftWing.rotation.y = openT * 0.76;
           w0RightWing.position.x = openT * 6.4;  w0RightWing.rotation.y = -openT * 0.76;
-          gateArchGroup.rotation.z = t * (0.14 + openT * 0.28);
+          gateArchGroup.rotation.z = 0; // V39.0: Keep 12-o'clock alignment laser & cipher rings upright
           gateArchGroup.scale.setScalar(1.0 + seamTension * 0.06 + openT * 0.28);
           w0Flare.material.opacity = (0.42 + seamTension * 0.50) * (1.0 - openT * 0.78);
 
@@ -9119,35 +9705,97 @@ export function startAppCore() {
           //                     Elevated Expressway deck, high-visibility metallic cars, headlights/taillights & off-ramp interchange!
           // Shot 3 (0.68-1.00): Grand Anamorphic Helicopter Metropolis Pull-Back (2.35u -> 6.85u = 68.5m) revealing the full
           //                     interconnected night city grid, pier-supported viaduct network, crimson loop & 26 glowing skyscrapers!
+          // V39.0 REVERSE GOOGLE MAPS PULL-OUT ACROSS SOUTHERN CALIFORNIA + 360° FREE LOOK-AROUND
+          if (camera.far < 420) { camera.far = 420; camera.updateProjectionMatrix(); }
           let camX, camY, camZ, lookX5, lookY5, lookZ5;
-          if (progress < 0.34) {
-            const u = THREE.MathUtils.smoothstep(progress, 0.0, 0.34);
-            camX = THREE.MathUtils.lerp(-2.15, 1.55, u);
-            camY = THREE.MathUtils.lerp(0.44, 1.15, u);
-            camZ = THREE.MathUtils.lerp(-8.25, -8.35, u);
-            lookX5 = THREE.MathUtils.lerp(0.75, 3.25, u);
-            lookY5 = THREE.MathUtils.lerp(0.34, 0.88, u);
-            lookZ5 = THREE.MathUtils.lerp(-12.2, -13.4, u);
-          } else if (progress < 0.68) {
-            const u = THREE.MathUtils.smoothstep(progress, 0.34, 0.68);
-            camX = THREE.MathUtils.lerp(1.55, 5.85, u);
-            camY = THREE.MathUtils.lerp(1.15, 3.45, u);
-            camZ = THREE.MathUtils.lerp(-8.35, -8.10, u);
-            lookX5 = THREE.MathUtils.lerp(3.25, 4.85, u);
-            lookY5 = THREE.MathUtils.lerp(0.88, 1.75, u);
-            lookZ5 = THREE.MathUtils.lerp(-13.4, -15.8, u);
+          if (progress < 0.28) {
+            // Phase 1: Street & Viaduct Launch (18 ft -> 220 ft · Costa Mesa / OC Corridor)
+            const u = THREE.MathUtils.smoothstep(progress, 0.0, 0.28);
+            camX = THREE.MathUtils.lerp(-2.1, 4.2, u);
+            camY = THREE.MathUtils.lerp(0.48, 3.6, u);
+            camZ = THREE.MathUtils.lerp(-8.2, -6.4, u);
+            lookX5 = THREE.MathUtils.lerp(0.8, 4.8, u);
+            lookY5 = THREE.MathUtils.lerp(0.35, 1.4, u);
+            lookZ5 = THREE.MathUtils.lerp(-12.5, -16.5, u);
+          } else if (progress < 0.62) {
+            // Phase 2: OC -> Anaheim -> LAX -> DTLA Drone Climb (220 ft -> 14,000 ft)
+            const u = THREE.MathUtils.smoothstep(progress, 0.28, 0.62);
+            camX = THREE.MathUtils.lerp(4.2, -12.0, u);
+            camY = THREE.MathUtils.lerp(3.6, 26.0, u);
+            camZ = THREE.MathUtils.lerp(-6.4, 24.0, u);
+            lookX5 = THREE.MathUtils.lerp(4.8, -14.0, u);
+            lookY5 = THREE.MathUtils.lerp(1.4, 1.5, u);
+            lookZ5 = THREE.MathUtils.lerp(-16.5, -34.0, u);
           } else {
-            const u = THREE.MathUtils.smoothstep(progress, 0.68, 1.0);
-            camX = THREE.MathUtils.lerp(5.85, -1.85, u);
-            camY = THREE.MathUtils.lerp(3.45, 8.65, u);
-            camZ = THREE.MathUtils.lerp(-8.10, -0.65, u);
-            lookX5 = THREE.MathUtils.lerp(4.85, 2.85, u);
-            lookY5 = THREE.MathUtils.lerp(1.75, 2.45, u);
-            lookZ5 = THREE.MathUtils.lerp(-15.8, -18.2, u);
+            // Phase 3: Stratospheric Reverse Google Maps Pull-Out (14,000 ft -> 88,000 ft Full SoCal Basin)
+            const u = THREE.MathUtils.smoothstep(progress, 0.62, 1.0);
+            camX = THREE.MathUtils.lerp(-12.0, -18.0, u);
+            camY = THREE.MathUtils.lerp(26.0, 92.0, u);
+            camZ = THREE.MathUtils.lerp(24.0, 62.0, u);
+            lookX5 = THREE.MathUtils.lerp(-14.0, -10.0, u);
+            lookY5 = THREE.MathUtils.lerp(1.5, 0.0, u);
+            lookZ5 = THREE.MathUtils.lerp(-34.0, -32.0, u);
           }
-          // Pitch look target slightly down so the glowing metropolis & traffic streams fill the open upper 66% IMAX atrium above #storyStage!
           camera.position.set(camX, camY, camZ);
-          camera.lookAt(lookX5 + curLookX * 0.85, lookY5 - 0.38 + curLookY * 0.45, lookZ5);
+          camera.lookAt(lookX5 + curLookX * 0.85, lookY5 - 0.35 + curLookY * 0.45, lookZ5);
+
+          // Apply visitor's smooth 360° Free Look-Around yaw/pitch offset on top of the flying drone!
+          p7LookYaw += (p7TargetYaw - p7LookYaw) * Math.min(1, dt * 8.5);
+          p7LookPitch += (p7TargetPitch - p7LookPitch) * Math.min(1, dt * 8.5);
+          if (Math.abs(p7LookYaw) > 0.0005 || Math.abs(p7LookPitch) > 0.0005) {
+            camera.rotateY(p7LookYaw);
+            camera.rotateX(p7LookPitch);
+          }
+
+          // Animate AR pulsing telemetry rings over SoCal landmarks
+          for (let ri = 0; ri < p7ArPulseRings.length; ri++) {
+            const r = p7ArPulseRings[ri];
+            const cyc = (t * 0.55 + r.userData.phase) % 1.0;
+            r.scale.setScalar(0.8 + cyc * 2.4);
+            r.material.opacity = (1.0 - cyc) * 0.72;
+          }
+
+          // V39.0 SOARIN' OVER THE WORLD — Select active global leg (0..5) from auto tour progress or manual chip
+          const activeDestIdx = p7ManualDest >= 0 ? p7ManualDest : Math.min(5, Math.floor(progress * 6));
+          const legProgress = p7ManualDest >= 0 ? progress : ((progress * 6) % 1.0);
+          const destMeta = P7_DESTINATIONS[activeDestIdx] || P7_DESTINATIONS[0];
+          // Toggle visibility cleanly between SoCal (0) and Osaka/Sicily/Seoul/New York/France (1..5)
+          const showSoCal = (activeDestIdx === 0);
+          laOcGroup.visible = showSoCal;
+          socalArLayerGroup.visible = showSoCal && p7ArEnabled;
+          for (let gi = 1; gi <= 5; gi++) {
+            if (p7GlobalGroups[gi]) {
+              p7GlobalGroups[gi].root.visible = (activeDestIdx === gi);
+              p7GlobalGroups[gi].ar.visible = (activeDestIdx === gi) && p7ArEnabled;
+            }
+          }
+
+          // Update live Global GPS & Altitude telemetry + sync Cesium Google 3D Tiles if active
+          const latNow = activeDestIdx === 0
+            ? THREE.MathUtils.lerp(33.6638, 34.0510, legProgress)
+            : destMeta.lat + Math.sin(legProgress * Math.PI) * 0.015;
+          const lngNow = activeDestIdx === 0
+            ? THREE.MathUtils.lerp(-117.9047, -118.2545, legProgress)
+            : destMeta.lng + Math.cos(legProgress * Math.PI) * 0.015;
+          const altFt = Math.round(THREE.MathUtils.lerp(destMeta.altStart, destMeta.altEnd, Math.pow(legProgress, 1.5)));
+          const ew = lngNow >= 0 ? 'E' : 'W';
+          const gpsEl = document.getElementById('p7GpsBadge');
+          const altEl = document.getElementById('p7AltBadge');
+          if (gpsEl) setTextIfChanged(gpsEl, `${latNow.toFixed(4)}°N ${Math.abs(lngNow).toFixed(4)}°${ew} · ${destMeta.name}`);
+          if (altEl) setTextIfChanged(altEl, `ALT ${altFt.toLocaleString()} FT · DRAG TO LOOK 360°`);
+          window.__p7ActiveScaleTag = destMeta.scaleTag;
+
+          if (p7CesiumActive && p7CesiumViewer && window.Cesium) {
+            const C = window.Cesium;
+            p7CesiumViewer.camera.setView({
+              destination: C.Cartesian3.fromDegrees(lngNow, latNow, Math.max(85, altFt * 0.3048)),
+              orientation: {
+                heading: -0.45 - p7LookYaw,
+                pitch: THREE.MathUtils.lerp(-0.22, -1.12, progress) + p7LookPitch,
+                roll: 0
+              }
+            });
+          }
 
           // Animate all 156 grounded InstancedMesh pedestrians along sidewalks, crosswalks, plazas & enclosed skybridge
           for (let i = 0; i < pedestrians.length; i++) {
@@ -9395,12 +10043,16 @@ export function startAppCore() {
               else if (progress < 0.84) nextScaleTxt = 'ACTION // CB1 7-HELIX GPCR SELECTIVE LOCK & CASCADE';
               else nextScaleTxt = 'EXIT PORTAL // 2.0 nm B-DNA DOUBLE HELIX TRANSITION';
             } else if (activePlaneIdx === 6) {
-              if (progress < 0.34) nextScaleTxt = 'SHOT 01 // STREET CANYON · 1:1 HUMAN & BOULEVARD SCALE';
-              else if (progress < 0.68) nextScaleTxt = 'SHOT 02 // VIADUCT DRONE · 4-LANE EXPRESSWAY & 90D OFF-RAMP';
-              else nextScaleTxt = 'SHOT 03 // LA -> ORANGE COUNTY CORRIDOR · I-5 / I-405 / PCH';
+              nextScaleTxt = window.__p7ActiveScaleTag || 'SOARIN 01/06 // SOCAL · COSTA MESA -> DTLA -> CATALINA';
             }
             setTextIfChanged(scaleHud, nextScaleTxt);
           }
+        }
+        const p7HudEl = document.getElementById('p7DroneHud');
+        if (p7HudEl) {
+          const showP7 = (activePlaneIdx === 6 && !isTransitioning && !gateOpen && !revealRunning);
+          p7HudEl.classList.toggle('visible', showP7);
+          if (p7CesiumLayer) p7CesiumLayer.classList.toggle('active', showP7 && p7CesiumActive);
         }
         const behHud = document.getElementById('brainEmotionHud');
         if (behHud) {
@@ -9720,7 +10372,8 @@ export function startAppCore() {
             // Plane 01 (Gate): Remove wireframe corridor ribs & grid floor for clean executive obsidian look
             if (typeof gateCorridor !== 'undefined') gateCorridor.visible = false;
             if (typeof gateArchGroup !== 'undefined') {
-              gateArchGroup.children.forEach((ch, idx) => { if (idx > 0) ch.visible = false; });
+              // V39.0: Preserve all embedded 3D Gate Cipher rings, beacons, and 12-o'clock laser alignment seam
+              gateArchGroup.children.forEach(ch => { ch.visible = true; });
             }
 
             // V30.0 Plane 02 (Tesseract): Hide all legacy geometric primitives so pure GLSL 4D glass hypercube owns the stage
@@ -10105,8 +10758,8 @@ export function startAppCore() {
       }
       function openAbout() {
         aboutOpen = true;
-        setAboutShot(currentAboutShot);
-        aboutBackdrop.classList.add('open');
+        try { setAboutShot(currentAboutShot); } catch (err) { console.warn('setAboutShot error:', err); }
+        if (aboutBackdrop) aboutBackdrop.classList.add('open');
       }
       function closeAbout() {
         aboutOpen = false;
@@ -11852,7 +12505,7 @@ export function startAppCore() {
       // =====================================================================
       // V16.0 ENGINE A: LIVE 4-SCALE AI ASTROPHYSICS FORMULA & DISCOVERY HUD
       // =====================================================================
-      window.PARTNER_LOGOS_TEMPLATE_HTML = '\n        <div class="worked-with-box">\n          <div class="flex items-center justify-between flex-wrap gap-2">\n            <span class="mono text-[9px] tracking-[0.16em]" style="color: #F8C471;">PREVIOUSLY WORKED WITH // BRAND, LEAGUE &amp; PLATFORM PEDIGREE (SLOW COOKING SINCE 2020)</span>\n            <span class="mono text-[8.5px]" style="color: #7EFFDF;">1,000,000+ DISCORD MEMBERS · 1,000,000,000+ CLICKS · B2B / B2C / NON-PROFIT</span>\n          </div>\n          <div class="worked-logos-grid">\n            <!-- 1. Red Bull Gaming -->\n            <div class="brand-logo-card" title="Red Bull Gaming">\n              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">\n                <circle cx="68" cy="28" r="14" fill="#FACC15" fill-opacity="0.92"/>\n                <path d="M20 35C28 24 41 21 56 26L63 29L53 34C41 34 29 37 20 35Z" fill="#EF4444"/>\n                <path d="M55 24L64 19L60 27Z" fill="#FCA5A5"/>\n                <path d="M116 35C108 24 95 21 80 26L73 29L83 34C95 34 107 37 116 35Z" fill="#EF4444"/>\n                <path d="M81 24L72 19L76 27Z" fill="#FCA5A5"/>\n              </svg>\n              <div class="brand-logo-name">RED BULL GAMING</div>\n              <div class="brand-logo-sub">Esports &amp; Events</div>\n            </div>\n            <!-- 2. Norton Gaming -->\n            <div class="brand-logo-card" title="Norton Gaming">\n              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">\n                <circle cx="68" cy="28" r="17" stroke="#FBBF24" stroke-width="4.2" fill="rgba(251,191,36,0.10)"/>\n                <path d="M58 28.5L65.5 36L81 19.5" stroke="#FDE047" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>\n              </svg>\n              <div class="brand-logo-name">NORTON GAMING</div>\n              <div class="brand-logo-sub">Cyber &amp; Gaming</div>\n            </div>\n            <!-- 3. RESPAWN -->\n            <div class="brand-logo-card" title="RESPAWN">\n              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">\n                <polygon points="68,7 92,20 84,47 52,47 44,20" fill="rgba(239,68,68,0.15)" stroke="#F87171" stroke-width="2.6"/>\n                <path d="M57 39V17H72C77 17 80 20 80 24.5C80 28.5 77 31 72.5 31.5L81 39H73.5L66 32H63V39H57Z" fill="#F8FAFC"/>\n              </svg>\n              <div class="brand-logo-name">RESPAWN</div>\n              <div class="brand-logo-sub">Performance Gear</div>\n            </div>\n            <!-- 4. USA Games Orlando 2022 -->\n            <div class="brand-logo-card" title="2022 Special Olympics USA Games Orlando">\n              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">\n                <path d="M46 39C54 25 65 18 90 15" stroke="#38BDF8" stroke-width="3.6" stroke-linecap="round"/>\n                <path d="M50 44C61 32 73 27 94 25" stroke="#F43F5E" stroke-width="3.6" stroke-linecap="round"/>\n                <polygon points="68,9 71,17 80,17 73,22 75.5,30 68,25 60.5,30 63,22 56,17 65,17" fill="#F8C471"/>\n              </svg>\n              <div class="brand-logo-name">USA GAMES 2022</div>\n              <div class="brand-logo-sub">Orlando National Stage</div>\n            </div>\n            <!-- 5. Npay (Korea) -->\n            <div class="brand-logo-card" title="Npay (Naver Pay Korea)">\n              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">\n                <rect x="34" y="10" width="68" height="36" rx="9" fill="rgba(3,199,90,0.18)" stroke="#03C75A" stroke-width="2.6"/>\n                <path d="M47 37V19H53.5L62.5 30.5V19H68.5V37H62L53 25.5V37H47Z" fill="#03C75A"/>\n                <text x="74" y="33" fill="#E2E8F0" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="13">pay</text>\n              </svg>\n              <div class="brand-logo-name">NPAY (KOREA)</div>\n              <div class="brand-logo-sub">Cross-Border Fintech</div>\n            </div>\n            <!-- 6. COPE (Coalition of Parents in Esports) -->\n            <div class="brand-logo-card" title="COPE - Coalition of Parents in Esports">\n              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">\n                <path d="M68 9L88 17V29C88 40 79.5 47.5 68 51C56.5 47.5 48 40 48 29V17L68 9Z" fill="rgba(167,139,250,0.16)" stroke="#C4B5FD" stroke-width="2.6"/>\n                <path d="M68 38C68 38 57 31.5 57 24.5C57 21.2 59.6 19 62.6 19C65 19 66.9 20.4 68 22.2C69.1 20.4 71 19 73.4 19C76.4 19 79 21.2 79 24.5C79 31.5 68 38 68 38Z" fill="#5EFCE8"/>\n              </svg>\n              <div class="brand-logo-name">COPE</div>\n              <div class="brand-logo-sub">Parents in Esports</div>\n            </div>\n          </div>\n        </div>\n';
+      window.PARTNER_LOGOS_TEMPLATE_HTML = '\n        <div class="worked-with-box">\n          <div class="flex items-center justify-between flex-wrap gap-2">\n            <span class="mono text-[9px] tracking-[0.16em]" style="color: #F8C471;">PREVIOUSLY WORKED WITH // BRAND, LEAGUE &amp; PLATFORM PEDIGREE (IN PRODUCTION SINCE 2020)</span>\n            <span class="mono text-[8.5px]" style="color: #7EFFDF;">1,000,000+ DISCORD MEMBERS · 1,000,000,000+ CLICKS · B2B / B2C / NON-PROFIT</span>\n          </div>\n          <div class="worked-logos-grid">\n            <!-- 1. Red Bull Gaming -->\n            <div class="brand-logo-card" title="Red Bull Gaming">\n              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">\n                <circle cx="68" cy="28" r="14" fill="#FACC15" fill-opacity="0.92"/>\n                <path d="M20 35C28 24 41 21 56 26L63 29L53 34C41 34 29 37 20 35Z" fill="#EF4444"/>\n                <path d="M55 24L64 19L60 27Z" fill="#FCA5A5"/>\n                <path d="M116 35C108 24 95 21 80 26L73 29L83 34C95 34 107 37 116 35Z" fill="#EF4444"/>\n                <path d="M81 24L72 19L76 27Z" fill="#FCA5A5"/>\n              </svg>\n              <div class="brand-logo-name">RED BULL GAMING</div>\n              <div class="brand-logo-sub">Esports &amp; Events</div>\n            </div>\n            <!-- 2. Norton Gaming -->\n            <div class="brand-logo-card" title="Norton Gaming">\n              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">\n                <circle cx="68" cy="28" r="17" stroke="#FBBF24" stroke-width="4.2" fill="rgba(251,191,36,0.10)"/>\n                <path d="M58 28.5L65.5 36L81 19.5" stroke="#FDE047" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>\n              </svg>\n              <div class="brand-logo-name">NORTON GAMING</div>\n              <div class="brand-logo-sub">Cyber &amp; Gaming</div>\n            </div>\n            <!-- 3. RESPAWN -->\n            <div class="brand-logo-card" title="RESPAWN">\n              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">\n                <polygon points="68,7 92,20 84,47 52,47 44,20" fill="rgba(239,68,68,0.15)" stroke="#F87171" stroke-width="2.6"/>\n                <path d="M57 39V17H72C77 17 80 20 80 24.5C80 28.5 77 31 72.5 31.5L81 39H73.5L66 32H63V39H57Z" fill="#F8FAFC"/>\n              </svg>\n              <div class="brand-logo-name">RESPAWN</div>\n              <div class="brand-logo-sub">Performance Gear</div>\n            </div>\n            <!-- 4. USA Games Orlando 2022 -->\n            <div class="brand-logo-card" title="2022 Special Olympics USA Games Orlando">\n              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">\n                <path d="M46 39C54 25 65 18 90 15" stroke="#38BDF8" stroke-width="3.6" stroke-linecap="round"/>\n                <path d="M50 44C61 32 73 27 94 25" stroke="#F43F5E" stroke-width="3.6" stroke-linecap="round"/>\n                <polygon points="68,9 71,17 80,17 73,22 75.5,30 68,25 60.5,30 63,22 56,17 65,17" fill="#F8C471"/>\n              </svg>\n              <div class="brand-logo-name">USA GAMES 2022</div>\n              <div class="brand-logo-sub">Orlando National Stage</div>\n            </div>\n            <!-- 5. Npay (Korea) -->\n            <div class="brand-logo-card" title="Npay (Naver Pay Korea)">\n              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">\n                <rect x="34" y="10" width="68" height="36" rx="9" fill="rgba(3,199,90,0.18)" stroke="#03C75A" stroke-width="2.6"/>\n                <path d="M47 37V19H53.5L62.5 30.5V19H68.5V37H62L53 25.5V37H47Z" fill="#03C75A"/>\n                <text x="74" y="33" fill="#E2E8F0" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="13">pay</text>\n              </svg>\n              <div class="brand-logo-name">NPAY (KOREA)</div>\n              <div class="brand-logo-sub">Cross-Border Fintech</div>\n            </div>\n            <!-- 6. COPE (Coalition of Parents in Esports) -->\n            <div class="brand-logo-card" title="COPE - Coalition of Parents in Esports">\n              <svg width="68" height="28" viewBox="0 0 136 56" fill="none" aria-hidden="true">\n                <path d="M68 9L88 17V29C88 40 79.5 47.5 68 51C56.5 47.5 48 40 48 29V17L68 9Z" fill="rgba(167,139,250,0.16)" stroke="#C4B5FD" stroke-width="2.6"/>\n                <path d="M68 38C68 38 57 31.5 57 24.5C57 21.2 59.6 19 62.6 19C65 19 66.9 20.4 68 22.2C69.1 20.4 71 19 73.4 19C76.4 19 79 21.2 79 24.5C79 31.5 68 38 68 38Z" fill="#5EFCE8"/>\n              </svg>\n              <div class="brand-logo-name">COPE</div>\n              <div class="brand-logo-sub">Parents in Esports</div>\n            </div>\n          </div>\n        </div>\n';
 
       /* [EXTRACTED TO ES MODULE: const COSMOS_AI_FORMULAS =] */
 
@@ -11975,11 +12628,11 @@ export function startAppCore() {
           return;
         }
         briefingOpen = true;
-        syncBoardroomCopy();
-        renderDealHorizon(activeDealHorizon);
-        renderInvestorSnapshots();
-        syncDealMailLinks();
-        briefingBackdrop.classList.add('open');
+        try { syncBoardroomCopy(); } catch (err) { console.warn('syncBoardroomCopy:', err); }
+        try { renderDealHorizon(activeDealHorizon); } catch (err) { console.warn('renderDealHorizon:', err); }
+        try { renderInvestorSnapshots(); } catch (err) { console.warn('renderInvestorSnapshots:', err); }
+        try { syncDealMailLinks(); } catch (err) { console.warn('syncDealMailLinks:', err); }
+        if (briefingBackdrop) briefingBackdrop.classList.add('open');
       }
       function closeBriefing() {
         briefingOpen = false;
@@ -12286,8 +12939,8 @@ export function startAppCore() {
 
       function openDispatch(tabId) {
         dispatchOpen = true;
-        if (tabId) switchDispatchTab(tabId);
-        renderDispatchView();
+        try { if (tabId) switchDispatchTab(tabId); } catch (err) { console.warn('switchDispatchTab:', err); }
+        try { renderDispatchView(); } catch (err) { console.warn('renderDispatchView:', err); }
         if (dispatchBackdrop) dispatchBackdrop.classList.add('open');
       }
       function closeDispatch() {

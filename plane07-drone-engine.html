@@ -1,0 +1,2122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Plane 07 // 3D Drone Fly-Through World Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #050811;
+    --panel: rgba(8, 13, 24, 0.72);
+    --panel-strong: rgba(8, 13, 24, 0.88);
+    --border: rgba(148, 210, 255, 0.22);
+    --border-strong: rgba(94, 252, 232, 0.48);
+    --fg: #edf4ff;
+    --muted: #8fa6c2;
+    --cyan: #5efce8;
+    --amber: #f8c471;
+    --rose: #fb7185;
+    --violet: #a78bfa;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--fg);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    user-select: none; -webkit-user-select: none;
+  }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+  /* Fullscreen Viewports */
+  #glViewport, #cesiumContainer {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+  }
+  #glViewport canvas { display: block; width: 100%; height: 100%; outline: none; }
+  #cesiumContainer { display: none; z-index: 2; background: #04070f; }
+  #cesiumContainer.active { display: block; }
+
+  /* HUD Master Layer */
+  #hudLayer {
+    position: fixed; inset: 0; z-index: 20;
+    pointer-events: none;
+    transition: opacity 0.24s ease;
+  }
+  #hudLayer.hud-hidden { opacity: 0; pointer-events: none; }
+  #hudLayer.hud-hidden * { pointer-events: none !important; }
+
+  .glass {
+    background: var(--panel);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42);
+  }
+  .interactive { pointer-events: auto; }
+
+  /* Top Bar: Mode Switcher + Flight Modes + Quality + Actions */
+  .top-bar {
+    position: fixed; top: 12px; left: 12px; right: 12px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 6px; flex-wrap: wrap; z-index: 30;
+  }
+  .brand-pill {
+    display: flex; align-items: center; gap: 7px;
+    padding: 6px 10px; font-size: 10.5px; letter-spacing: 0.1em;
+    font-weight: 600; color: var(--fg);
+  }
+  .brand-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--cyan); box-shadow: 0 0 12px var(--cyan);
+  }
+  .seg-group {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px; border-radius: 999px;
+  }
+  .seg-btn {
+    border: 1px solid transparent; background: transparent;
+    color: var(--muted); font-size: 10.5px; font-weight: 600;
+    padding: 5px 9px; border-radius: 999px; cursor: pointer;
+    transition: all 0.16s ease; white-space: nowrap;
+  }
+  .seg-btn:hover { color: var(--fg); background: rgba(255,255,255,0.06); }
+  .seg-btn.active {
+    color: #031018; background: var(--cyan);
+    box-shadow: 0 0 16px rgba(94, 252, 232, 0.35);
+  }
+  .seg-btn.amber.active {
+    color: #160e03; background: var(--amber);
+    box-shadow: 0 0 16px rgba(248, 196, 113, 0.35);
+  }
+  .top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .icon-btn {
+    padding: 6px 9px; border-radius: 9px; cursor: pointer;
+    font-size: 10.5px; font-weight: 600; color: var(--fg);
+    background: var(--panel); border: 1px solid var(--border);
+    transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .icon-btn:hover { border-color: var(--border-strong); color: var(--cyan); }
+  .icon-btn.active { border-color: var(--cyan); background: rgba(94,252,232,0.14); color: var(--cyan); }
+
+  /* Compass Tape (Top Center below bar) */
+  .compass-wrap {
+    position: fixed; top: 56px; left: 50%; transform: translateX(-50%);
+    width: min(360px, 72vw); height: 34px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 999px; padding: 0 12px;
+  }
+  .compass-ticks {
+    position: relative; width: 100%; height: 100%;
+    overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  }
+  .compass-strip {
+    position: absolute; top: 0; left: 50%; height: 100%;
+    display: flex; align-items: center; will-change: transform;
+  }
+  .compass-mark {
+    position: absolute; top: 50%; transform: translate(-50%, -50%);
+    font-size: 10px; color: var(--muted); white-space: nowrap;
+  }
+  .compass-mark.cardinal { color: var(--cyan); font-weight: 700; font-size: 11px; }
+  .compass-caret {
+    position: absolute; top: 2px; left: 50%; transform: translateX(-50%);
+    width: 0; height: 0;
+    border-left: 5px solid transparent; border-right: 5px solid transparent;
+    border-top: 6px solid var(--amber);
+  }
+  .heading-readout {
+    position: absolute; bottom: 1px; left: 50%; transform: translateX(-50%);
+    font-size: 9px; color: var(--amber); font-weight: 700;
+    background: rgba(5, 8, 17, 0.85); padding: 0 5px; border-radius: 4px;
+  }
+
+  /* Artificial Horizon Reticle */
+  .horizon-svg {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 240px; height: 160px; opacity: 0.72; pointer-events: none;
+  }
+
+  /* Left Telemetry Stack */
+  .telemetry-stack {
+    position: fixed; left: 14px; top: 112px;
+    display: flex; flex-direction: column; gap: 8px; width: 204px;
+  }
+  .telem-card { padding: 10px 12px; }
+  .telem-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px;
+  }
+  .telem-item { display: flex; flex-direction: column; gap: 2px; }
+  .telem-lbl { font-size: 9px; letter-spacing: 0.14em; color: var(--muted); text-transform: uppercase; }
+  .telem-val { font-size: 14px; font-weight: 700; color: var(--fg); }
+  .telem-val.cyan { color: var(--cyan); }
+  .telem-val.amber { color: var(--amber); }
+
+  .quality-row {
+    margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex; flex-direction: column; gap: 5px;
+  }
+  .quality-head { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); }
+  input[type="range"] {
+    width: 100%; accent-color: var(--cyan); cursor: pointer; height: 4px;
+  }
+
+  /* Collapsible Natural-Language World Prompt Director */
+  .prompt-dock {
+    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+    width: min(740px, calc(100vw - 28px)); z-index: 32;
+    padding: 10px 12px; transition: transform 0.22s ease;
+  }
+  .prompt-dock.collapsed .prompt-body { display: none; }
+  .prompt-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .prompt-title {
+    font-size: 10px; letter-spacing: 0.14em; font-weight: 700;
+    color: var(--cyan); display: flex; align-items: center; gap: 8px;
+  }
+  .morph-badge {
+    font-size: 9px; padding: 2px 7px; border-radius: 999px;
+    background: rgba(94, 252, 232, 0.14); border: 1px solid rgba(94,252,232,0.34);
+    color: var(--cyan);
+  }
+  .prompt-row {
+    display: flex; gap: 8px; margin-top: 8px;
+  }
+  .prompt-input {
+    flex: 1; background: rgba(3, 7, 15, 0.85);
+    border: 1px solid var(--border); border-radius: 9px;
+    padding: 9px 12px; color: var(--fg); font-size: 12px;
+    outline: none; transition: border-color 0.16s;
+  }
+  .prompt-input:focus { border-color: var(--cyan); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--cyan), #38bdf8);
+    color: #031018; border: none; border-radius: 9px;
+    padding: 8px 14px; font-size: 11px; font-weight: 700;
+    cursor: pointer; white-space: nowrap; transition: transform 0.12s, filter 0.15s;
+  }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-primary:active { transform: scale(0.97); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.06); color: var(--fg);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 10px; font-size: 11px; font-weight: 600; cursor: pointer;
+  }
+  .btn-secondary:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  .preset-chips {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px;
+  }
+  .chip {
+    font-size: 10px; padding: 4px 9px; border-radius: 999px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(148,210,255,0.2);
+    color: #cfe3f8; cursor: pointer; transition: all 0.15s;
+  }
+  .chip:hover, .chip.active {
+    background: rgba(94,252,232,0.16); border-color: var(--cyan); color: var(--cyan);
+  }
+
+  /* Compact Controls Legend (Bottom Left) */
+  .controls-legend {
+    position: fixed; left: 14px; bottom: 14px; padding: 8px 11px;
+    font-size: 10px; color: var(--muted); line-height: 1.55; max-width: 240px;
+  }
+  .kbd {
+    display: inline-block; padding: 1px 5px; border-radius: 4px;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+    color: var(--fg); font-family: 'JetBrains Mono', monospace; font-size: 9px;
+  }
+
+  /* Right Side Drawers: Export Bridge / Cesium 3D Tiles / GLB-Splat Drop-In */
+  .side-drawer {
+    position: fixed; top: 68px; right: 14px; width: min(360px, calc(100vw - 28px));
+    max-height: calc(100vh - 180px); overflow-y: auto;
+    padding: 14px; z-index: 35; display: none;
+    flex-direction: column; gap: 10px;
+  }
+  .side-drawer.open { display: flex; }
+  .drawer-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .drawer-title { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: var(--cyan); }
+  .close-x {
+    background: transparent; border: 1px solid var(--border); color: var(--muted);
+    width: 24px; height: 24px; border-radius: 7px; cursor: pointer; font-size: 14px;
+    line-height: 1; display: grid; place-items: center;
+  }
+  .close-x:hover { color: var(--fg); border-color: var(--cyan); }
+
+  .section-box {
+    background: rgba(3, 7, 16, 0.65); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .section-lbl { font-size: 10px; letter-spacing: 0.12em; color: var(--amber); font-weight: 700; text-transform: uppercase; }
+  .row-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+  .frame-previews { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .frame-slot {
+    border: 1px dashed rgba(148,210,255,0.28); border-radius: 8px;
+    aspect-ratio: 16 / 9; overflow: hidden; position: relative;
+    background: rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center;
+    font-size: 10px; color: var(--muted);
+  }
+  .frame-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .frame-tag {
+    position: absolute; top: 4px; left: 4px; font-size: 8px; font-weight: 700;
+    background: rgba(0,0,0,0.75); color: var(--cyan); padding: 2px 5px; border-radius: 4px;
+  }
+  textarea.prompt-out {
+    width: 100%; min-height: 84px; resize: vertical;
+    background: rgba(2, 5, 12, 0.9); color: #dbeafe;
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px; font-size: 11px; line-height: 1.45;
+    font-family: 'JetBrains Mono', monospace; user-select: text;
+  }
+  .waypoint-list {
+    max-height: 110px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px;
+    font-size: 10px; color: var(--muted);
+  }
+  .wp-item {
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(255,255,255,0.04); padding: 4px 7px; border-radius: 6px;
+  }
+  .drop-zone {
+    border: 1.5px dashed rgba(94, 252, 232, 0.45); border-radius: 10px;
+    padding: 20px 12px; text-align: center; cursor: pointer;
+    background: rgba(94, 252, 232, 0.04); transition: all 0.16s;
+  }
+  .drop-zone.dragover {
+    background: rgba(94, 252, 232, 0.16); border-color: var(--cyan);
+  }
+  .field-input {
+    width: 100%; background: rgba(3, 7, 15, 0.9); color: var(--fg);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 10px; font-size: 11px; outline: none;
+  }
+  .field-input:focus { border-color: var(--cyan); }
+  .coord-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .info-note {
+    font-size: 11px; line-height: 1.5; color: #b8cde3;
+    background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: 8px; padding: 8px 10px;
+  }
+
+  /* Toast */
+  #toast {
+    position: fixed; top: 112px; left: 50%; transform: translateX(-50%) translateY(-10px);
+    z-index: 60; padding: 8px 14px; border-radius: 999px;
+    background: rgba(6, 14, 26, 0.92); border: 1px solid var(--cyan);
+    color: var(--cyan); font-size: 11px; font-weight: 600;
+    opacity: 0; pointer-events: none; transition: all 0.22s ease;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .controls-legend { display: none; }
+    .telemetry-stack { width: 168px; top: 108px; }
+  }
+  @media (max-width: 640px) {
+    .telemetry-stack { top: auto; bottom: 165px; left: 10px; width: 154px; }
+    .compass-wrap { top: 106px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="glViewport"></div>
+<div id="cesiumContainer"></div>
+
+<div id="hudLayer">
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="glass brand-pill interactive">
+      <span class="brand-dot"></span>
+      <span class="mono">PLANE 07 // DRONE WORLD ENGINE</span>
+    </div>
+
+    <!-- Unified Multi-Mode World Source Switcher -->
+    <div class="glass seg-group interactive" role="tablist" aria-label="World Source">
+      <button type="button" class="seg-btn active" data-world-mode="procedural" id="modeProceduralBtn">Procedural 3D</button>
+      <button type="button" class="seg-btn" data-world-mode="cesium" id="modeCesiumBtn">3D Tiles (Cesium)</button>
+      <button type="button" class="seg-btn" data-world-mode="import" id="modeImportBtn">GLB / Splat Import</button>
+    </div>
+
+    <!-- Flight Modes (1, 2, 3) -->
+    <div class="glass seg-group interactive" role="tablist" aria-label="Flight Mode">
+      <button type="button" class="seg-btn amber" data-flight-mode="gimbal" id="fmGimbalBtn">[1] Gimbal</button>
+      <button type="button" class="seg-btn amber" data-flight-mode="fpv" id="fmFpvBtn">[2] FPV Acro</button>
+      <button type="button" class="seg-btn amber active" data-flight-mode="autopilot" id="fmAutoBtn">[3] Autopilot</button>
+    </div>
+
+    <!-- Action Drawers -->
+    <div class="top-actions interactive">
+      <button type="button" class="icon-btn" id="toggleExportBtn">AI Export Bridge</button>
+      <button type="button" class="icon-btn" id="pointerLockBtn">Lock Mouse</button>
+      <button type="button" class="icon-btn" id="resetDroneBtn">Reset [R]</button>
+      <button type="button" class="icon-btn" id="toggleHudBtn">HUD [H]</button>
+    </div>
+  </div>
+
+  <!-- HEADING COMPASS TAPE -->
+  <div class="glass compass-wrap">
+    <div class="compass-ticks"><div class="compass-strip mono" id="compassStrip"></div></div>
+    <div class="compass-caret"></div>
+    <div class="heading-readout mono" id="headingVal">000°</div>
+  </div>
+
+  <!-- ARTIFICIAL HORIZON RETICLE -->
+  <svg class="horizon-svg" viewBox="0 0 240 160" aria-hidden="true">
+    <g id="horizonPitchRoll" transform="translate(120,80)">
+      <line x1="-78" y1="0" x2="-24" y2="0" stroke="#5efce8" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="24" y1="0" x2="78" y2="0" stroke="#5efce8" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="-42" y1="-22" x2="-18" y2="-22" stroke="#5efce8" stroke-width="1" stroke-opacity="0.55" />
+      <line x1="18" y1="-22" x2="42" y2="-22" stroke="#5efce8" stroke-width="1" stroke-opacity="0.55" />
+      <line x1="-42" y1="22" x2="-18" y2="22" stroke="#f8c471" stroke-width="1" stroke-opacity="0.55" stroke-dasharray="4 3" />
+      <line x1="18" y1="22" x2="42" y2="22" stroke="#f8c471" stroke-width="1" stroke-opacity="0.55" stroke-dasharray="4 3" />
+    </g>
+    <circle cx="120" cy="80" r="3" fill="none" stroke="#f8c471" stroke-width="1.5" />
+    <path d="M108 80 L114 80 M126 80 L132 80 M120 71 L120 75" stroke="#f8c471" stroke-width="1.3" />
+  </svg>
+
+  <!-- LEFT TELEMETRY OSD -->
+  <div class="telemetry-stack">
+    <div class="glass telem-card interactive">
+      <div class="telem-grid mono">
+        <div class="telem-item">
+          <span class="telem-lbl">ALT AGL</span>
+          <span class="telem-val cyan" id="telemAlt">64.0 m</span>
+        </div>
+        <div class="telem-item">
+          <span class="telem-lbl">AIRSPEED</span>
+          <span class="telem-val amber" id="telemSpeed">18.4 m/s</span>
+        </div>
+        <div class="telem-item">
+          <span class="telem-lbl">LENS</span>
+          <span class="telem-val" id="telemLens">24 mm</span>
+        </div>
+        <div class="telem-item">
+          <span class="telem-lbl">FPS</span>
+          <span class="telem-val" id="telemFps">60</span>
+        </div>
+        <div class="telem-item" style="grid-column: span 2;">
+          <span class="telem-lbl">ACTIVE WORLD</span>
+          <span class="telem-val" style="font-size:11px; color:#c8e3ff;" id="telemWorld">Norwegian Fjord · Golden Hour</span>
+        </div>
+      </div>
+      <div class="quality-row">
+        <div class="quality-head mono">
+          <span>QUALITY</span>
+          <span id="qualityLbl" style="color:var(--cyan);">BALANCED</span>
+        </div>
+        <input type="range" id="qualitySlider" min="0" max="2" step="1" value="1" aria-label="Render Quality" />
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPACT CONTROLS LEGEND -->
+  <div class="glass controls-legend mono">
+    <div><span class="kbd">WASD</span> Thrust · <span class="kbd">Space</span>/<span class="kbd">Shift</span> Alt</div>
+    <div><span class="kbd">Drag</span> or <span class="kbd">Lock</span> Look · <span class="kbd">Q</span>/<span class="kbd">E</span> Roll</div>
+    <div><span class="kbd">Scroll</span> Speed · <span class="kbd">1</span>/<span class="kbd">2</span>/<span class="kbd">3</span> Mode · <span class="kbd">H</span> HUD</div>
+  </div>
+
+  <!-- LIVE NATURAL-LANGUAGE WORLD PROMPT DIRECTOR -->
+  <div class="glass prompt-dock interactive" id="promptDock">
+    <div class="prompt-head">
+      <div class="prompt-title mono">
+        <span>WORLD PROMPT DIRECTOR</span>
+        <span class="morph-badge" id="morphStatus">LIVE · 1.5s INTERP</span>
+      </div>
+      <button type="button" class="btn-secondary mono" id="collapsePromptBtn" style="padding:3px 8px; font-size:10px;">Collapse</button>
+    </div>
+    <div class="prompt-body">
+      <div class="prompt-row">
+        <input type="text" id="worldPromptInput" class="prompt-input" value="Misty Norwegian coastal fjords, sunlit alpine cliffs, glass basalt coastal outpost at golden hour" placeholder="Describe biome, time of day, weather, architecture..." />
+        <button type="button" class="btn-primary mono" id="applyPromptBtn">Morph World</button>
+      </div>
+      <div class="preset-chips" id="presetChips">
+        <button type="button" class="chip active" data-preset="Misty Norwegian coastal fjords, sunlit alpine cliffs, glass basalt coastal outpost at golden hour">Norwegian Fjord Outpost</button>
+        <button type="button" class="chip" data-preset="SoCal coastal cliffs and cyberpunk megacity skyline at blue hour with clear ocean horizon">SoCal Twilight Coast</button>
+        <button type="button" class="chip" data-preset="Volcanic caldera with jagged obsidian ridges, glowing lava mist and heavy storm at midnight">Volcanic Caldera Storm</button>
+        <button type="button" class="chip" data-preset="Red rock desert canyon spires with warm dust haze and monolith towers at dawn">Desert Canyon Dawn</button>
+        <button type="button" class="chip" data-preset="Alien bioluminescent tropical archipelago with crystal towers and heavy mist at blue hour">Alien Bioluminescent</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWER 1: NEURAL VIDEO & WORLD-MODEL EXPORT BRIDGE -->
+  <aside class="glass side-drawer interactive" id="exportDrawer" aria-label="Cinematic Capture and AI Export">
+    <div class="drawer-head">
+      <span class="drawer-title mono">NEURAL EXPORT BRIDGE // OMNI &amp; GENIE</span>
+      <button type="button" class="close-x" data-close-drawer="exportDrawer">&times;</button>
+    </div>
+
+    <div class="section-box">
+      <div class="section-lbl mono">1. Keyframe Spline Recorder</div>
+      <div class="row-btns">
+        <button type="button" class="btn-primary mono" id="addWaypointBtn">+ Drop Waypoint</button>
+        <button type="button" class="btn-secondary mono" id="previewSplineBtn">Preview Path</button>
+        <button type="button" class="btn-secondary mono" id="clearWaypointsBtn">Clear</button>
+      </div>
+      <div class="waypoint-list mono" id="waypointList">No waypoints recorded yet.</div>
+    </div>
+
+    <div class="section-box">
+      <div class="section-lbl mono">2. High-Res Frame Capture (PNG)</div>
+      <div class="row-btns">
+        <button type="button" class="btn-secondary mono" id="capStartBtn">Capture Start</button>
+        <button type="button" class="btn-secondary mono" id="capEndBtn">Capture End</button>
+        <button type="button" class="btn-secondary mono" id="dlFramesBtn">Download PNGs</button>
+      </div>
+      <div class="frame-previews">
+        <div class="frame-slot" id="startFrameSlot"><span class="frame-tag mono">START</span><span>Empty</span></div>
+        <div class="frame-slot" id="endFrameSlot"><span class="frame-tag mono">END</span><span>Empty</span></div>
+      </div>
+    </div>
+
+    <div class="section-box">
+      <div class="section-lbl mono">3. Prompt Compiler</div>
+      <div class="row-btns">
+        <button type="button" class="btn-primary mono" id="compilePromptsBtn">Compile Prompts</button>
+        <button type="button" class="btn-secondary mono" id="copyOmniBtn">Copy Omni</button>
+        <button type="button" class="btn-secondary mono" id="copyGenieBtn">Copy Genie</button>
+      </div>
+      <div class="telem-lbl mono">OMNI FIRST-TO-LAST-FRAME VIDEO PROMPT</div>
+      <textarea class="prompt-out" id="omniPromptOut" readonly placeholder="Click Compile Prompts to generate..."></textarea>
+      <div class="telem-lbl mono">PROJECT GENIE / WORLD-MODEL SEED PROMPT</div>
+      <textarea class="prompt-out" id="geniePromptOut" readonly placeholder="Click Compile Prompts to generate..."></textarea>
+    </div>
+  </aside>
+
+  <!-- DRAWER 2: CESIUMJS + GOOGLE MAPS 3D TILES -->
+  <aside class="glass side-drawer interactive" id="cesiumDrawer" aria-label="CesiumJS Google Maps 3D Tiles">
+    <div class="drawer-head">
+      <span class="drawer-title mono">GOOGLE MAPS 3D TILES // CESIUMJS</span>
+      <button type="button" class="close-x" data-close-drawer="cesiumDrawer">&times;</button>
+    </div>
+    <div class="section-box">
+      <div class="section-lbl mono">Session API Key (Memory Only)</div>
+      <input type="password" id="googleTilesKey" class="field-input mono" placeholder="Paste Google Maps Photorealistic 3D Tiles API key..." autocomplete="off" />
+      <div class="section-lbl mono" style="margin-top:4px;">Preset Locations</div>
+      <div class="row-btns" id="cesiumPresets">
+        <button type="button" class="chip" data-lat="33.6638" data-lng="-117.9047" data-alt="420">SoCal / Costa Mesa</button>
+        <button type="button" class="chip" data-lat="46.5775" data-lng="7.9052" data-alt="2400">Swiss Alps</button>
+        <button type="button" class="chip" data-lat="35.6295" data-lng="139.7760" data-alt="380">Tokyo Bay</button>
+        <button type="button" class="chip" data-lat="36.1069" data-lng="-112.1129" data-alt="1950">Grand Canyon</button>
+        <button type="button" class="chip" data-lat="40.6333" data-lng="14.6029" data-alt="320">Amalfi Coast</button>
+      </div>
+      <div class="coord-grid">
+        <input type="number" step="0.0001" id="cesiumLat" class="field-input mono" value="33.6638" placeholder="Latitude" />
+        <input type="number" step="0.0001" id="cesiumLng" class="field-input mono" value="-117.9047" placeholder="Longitude" />
+      </div>
+      <div class="row-btns">
+        <button type="button" class="btn-primary mono" id="launchCesiumBtn">Load 3D Tileset</button>
+        <button type="button" class="btn-secondary mono" id="backToProcBtn">Return to Procedural</button>
+      </div>
+    </div>
+    <div class="info-note" id="cesiumGuideBox">
+      <strong>Setup Guide:</strong> Enable <em>Map Tiles API</em> in Google Cloud Console, create a browser-restricted API key, paste it above, and click <strong>Load 3D Tileset</strong>. CesiumJS lazy-loads only when activated and binds to the same WASD / FPV / Gimbal drone rig. Your key stays strictly in page memory.
+    </div>
+  </aside>
+
+  <!-- DRAWER 3: 3D SCAN / NEURAL WORLD IMPORT (.GLB / .GLTF / .SPLAT / .PLY) -->
+  <aside class="glass side-drawer interactive" id="importDrawer" aria-label="3D Scan and GLB Import">
+    <div class="drawer-head">
+      <span class="drawer-title mono">3D SCAN / NEURAL WORLD DROP-IN</span>
+      <button type="button" class="close-x" data-close-drawer="importDrawer">&times;</button>
+    </div>
+    <div class="section-box">
+      <div class="drop-zone" id="fileDropZone">
+        <div class="mono" style="font-size:12px; color:var(--cyan); font-weight:700;">DROP .GLB / .GLTF / .SPLAT / .PLY</div>
+        <div style="font-size:11px; color:var(--muted); margin-top:6px;">or click to browse local 3D scan or neural mesh</div>
+        <input type="file" id="scanFileInput" accept=".glb,.gltf,.splat,.ply" style="display:none;" />
+      </div>
+      <div class="info-note mono" id="importStatusNote">Ready. Dropped models auto-normalize to a 160m navigable world radius and attach to the live drone rig.</div>
+      <div class="row-btns">
+        <button type="button" class="btn-secondary mono" id="loadSampleScanBtn">Load Demo Basalt Citadel</button>
+        <button type="button" class="btn-secondary mono" id="clearImportBtn">Clear Import</button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div id="toast" class="mono"></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+/* =========================================================================
+   1. DETERMINISTIC NOISE & EROSION TERRAIN MATH (MULTI-OCTAVE RIDGED + FBM)
+   ========================================================================= */
+function hash2(x, z, seed) {
+  let n = Math.imul(x, 374761393) + Math.imul(z, 668265263) + Math.imul(seed, 1442695041);
+  n = (n ^ (n >>> 13)) >>> 0;
+  n = Math.imul(n, 1274126177) >>> 0;
+  return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
+}
+function smoothNoise(x, z, seed) {
+  const ix = Math.floor(x), iz = Math.floor(z);
+  const fx = x - ix, fz = z - iz;
+  const ux = fx * fx * (3 - 2 * fx);
+  const uz = fz * fz * (3 - 2 * fz);
+  const a = hash2(ix, iz, seed);
+  const b = hash2(ix + 1, iz, seed);
+  const c = hash2(ix, iz + 1, seed);
+  const d = hash2(ix + 1, iz + 1, seed);
+  return a + (b - a) * ux + (c - a) * uz + (a - b - c + d) * ux * uz;
+}
+function fbm(x, z, seed, octaves = 5) {
+  let v = 0, amp = 0.5, freq = 1.0, norm = 0;
+  for (let i = 0; i < octaves; i++) {
+    v += smoothNoise(x * freq, z * freq, seed + i * 31) * amp;
+    norm += amp;
+    amp *= 0.5;
+    freq *= 2.04;
+  }
+  return v / norm;
+}
+function ridgedMultifractal(x, z, seed, octaves = 5) {
+  let sum = 0, amp = 0.55, freq = 1.0, weight = 1.0, norm = 0;
+  for (let i = 0; i < octaves; i++) {
+    let n = smoothNoise(x * freq, z * freq, seed + i * 73);
+    n = 1.0 - Math.abs(n * 2.0 - 1.0);
+    n = n * n * weight;
+    weight = Math.max(0.15, Math.min(1.0, n * 1.8));
+    sum += n * amp;
+    norm += amp;
+    amp *= 0.5;
+    freq *= 2.12;
+  }
+  return sum / norm;
+}
+
+/* =========================================================================
+   2. WORLD BIOME & MORPH ENGINE STATE
+   ========================================================================= */
+const state = {
+  worldMode: 'procedural', // 'procedural' | 'cesium' | 'import'
+  flightMode: 'autopilot', // 'gimbal' | 'fpv' | 'autopilot'
+  quality: 1,              // 0 Performance, 1 Balanced, 2 Ultra
+  hudVisible: true,
+  promptText: 'Misty Norwegian coastal fjords, sunlit alpine cliffs, glass basalt coastal outpost at golden hour',
+  biomeLabel: 'Norwegian Fjord · Golden Hour',
+  seed: 4217,
+  morphT: 1.0,
+  morphDuration: 1.5,
+  // Interpolated world parameters
+  cur: {
+    sunElev: 11.5, sunAzim: 218,
+    skyTop: new THREE.Color('#0c1e38'),
+    skyHorizon: new THREE.Color('#f4a261'),
+    sunColor: new THREE.Color('#ffd39b'),
+    fogColor: new THREE.Color('#273b52'),
+    fogDensity: 0.0022,
+    waterDeep: new THREE.Color('#061b2e'),
+    waterShallow: new THREE.Color('#134e5e'),
+    waterRough: 0.14,
+    terrainAmp: 74,
+    ridgeMix: 0.72,
+    fjordCarve: 0.78,
+    snowLine: 44,
+    rockTint: new THREE.Color('#3c434d'),
+    mossTint: new THREE.Color('#2f4c39'),
+    snowTint: new THREE.Color('#e8f1fa'),
+    bloomStrength: 0.34,
+    exposure: 1.08,
+    archDensity: 1.0,
+    emissiveAccent: new THREE.Color('#5efce8')
+  },
+  from: null,
+  target: null,
+  // Waypoints & captures
+  waypoints: [],
+  previewingSpline: false,
+  previewT: 0,
+  startFrameUrl: null,
+  endFrameUrl: null,
+  startAlt: null,
+  endAlt: null,
+  // Cesium state
+  cesiumLoaded: false,
+  cesiumViewer: null,
+  cesiumTileset: null
+};
+function cloneParams(p) {
+  const out = {};
+  for (const k in p) out[k] = p[k] instanceof THREE.Color ? p[k].clone() : p[k];
+  return out;
+}
+state.from = cloneParams(state.cur);
+state.target = cloneParams(state.cur);
+
+function parseWorldPrompt(text) {
+  const s = (text || '').toLowerCase();
+  const next = cloneParams(state.target);
+  let biomeName = 'Norwegian Fjord';
+  let timeName = 'Golden Hour';
+
+  // Biome detection
+  if (s.includes('volcan') || s.includes('caldera') || s.includes('lava')) {
+    biomeName = 'Volcanic Caldera';
+    next.terrainAmp = 92; next.ridgeMix = 0.88; next.fjordCarve = 0.45; next.snowLine = 120;
+    next.rockTint.set('#1f1c20'); next.mossTint.set('#3d251e'); next.snowTint.set('#ff6b35');
+    next.waterDeep.set('#2c0703'); next.waterShallow.set('#d9480f'); next.emissiveAccent.set('#ff5722');
+  } else if (s.includes('desert') || s.includes('canyon') || s.includes('dune')) {
+    biomeName = 'Desert Canyon';
+    next.terrainAmp = 68; next.ridgeMix = 0.82; next.fjordCarve = 0.65; next.snowLine = 140;
+    next.rockTint.set('#8c4a2e'); next.mossTint.set('#a86b3e'); next.snowTint.set('#e5b27c');
+    next.waterDeep.set('#1c3c47'); next.waterShallow.set('#3a6d75'); next.emissiveAccent.set('#fbbf24');
+  } else if (s.includes('cyberpunk') || s.includes('megacity') || s.includes('socal')) {
+    biomeName = s.includes('socal') ? 'SoCal Coastal Metro' : 'Cyberpunk Megacity';
+    next.terrainAmp = 48; next.ridgeMix = 0.52; next.fjordCarve = 0.58; next.snowLine = 110;
+    next.rockTint.set('#2b3445'); next.mossTint.set('#33473c'); next.snowTint.set('#cbd5e1');
+    next.waterDeep.set('#051428'); next.waterShallow.set('#0e3c5c'); next.emissiveAccent.set('#38bdf8');
+    next.archDensity = 1.6;
+  } else if (s.includes('alien') || s.includes('biolum') || s.includes('tropical') || s.includes('archipelago')) {
+    biomeName = s.includes('alien') ? 'Bioluminescent Alien' : 'Tropical Archipelago';
+    next.terrainAmp = 54; next.ridgeMix = 0.64; next.fjordCarve = 0.92; next.snowLine = 110;
+    next.rockTint.set('#242038'); next.mossTint.set('#16695f'); next.snowTint.set('#7bf1a8');
+    next.waterDeep.set('#041c2c'); next.waterShallow.set('#00b4d8'); next.emissiveAccent.set('#5efce8');
+  } else if (s.includes('tundra') || s.includes('snow') || s.includes('glacier') || s.includes('arctic')) {
+    biomeName = 'Snowy Tundra';
+    next.terrainAmp = 76; next.ridgeMix = 0.78; next.fjordCarve = 0.62; next.snowLine = 12;
+    next.rockTint.set('#475569'); next.mossTint.set('#64748b'); next.snowTint.set('#f1f5f9');
+    next.waterDeep.set('#071d33'); next.waterShallow.set('#22577a'); next.emissiveAccent.set('#7dd3fc');
+  } else {
+    biomeName = 'Norwegian Fjord';
+    next.terrainAmp = 74; next.ridgeMix = 0.72; next.fjordCarve = 0.78; next.snowLine = 44;
+    next.rockTint.set('#3c434d'); next.mossTint.set('#2f4c39'); next.snowTint.set('#e8f1fa');
+    next.waterDeep.set('#061b2e'); next.waterShallow.set('#134e5e'); next.emissiveAccent.set('#5efce8');
+    next.archDensity = 1.0;
+  }
+
+  // Time of day
+  if (s.includes('midnight') || s.includes('night')) {
+    timeName = 'Midnight';
+    next.sunElev = 2.0; next.sunAzim = 245;
+    next.skyTop.set('#020612'); next.skyHorizon.set('#0f1e3a'); next.sunColor.set('#7dd3fc');
+    next.fogColor.set('#081020'); next.exposure = 0.92; next.bloomStrength = 0.52;
+  } else if (s.includes('blue hour') || s.includes('twilight') || s.includes('dusk')) {
+    timeName = 'Blue Hour';
+    next.sunElev = 5.5; next.sunAzim = 230;
+    next.skyTop.set('#07142b'); next.skyHorizon.set('#3b5998'); next.sunColor.set('#f9a8d4');
+    next.fogColor.set('#162442'); next.exposure = 1.02; next.bloomStrength = 0.44;
+  } else if (s.includes('dawn') || s.includes('sunrise')) {
+    timeName = 'Dawn';
+    next.sunElev = 9.0; next.sunAzim = 115;
+    next.skyTop.set('#15223d'); next.skyHorizon.set('#f69378'); next.sunColor.set('#ffcaa3');
+    next.fogColor.set('#3a2e3d'); next.exposure = 1.06; next.bloomStrength = 0.36;
+  } else if (s.includes('noon') || s.includes('midday') || s.includes('daylight')) {
+    timeName = 'High Noon';
+    next.sunElev = 56.0; next.sunAzim = 175;
+    next.skyTop.set('#1e5fa8'); next.skyHorizon.set('#a8d8f0'); next.sunColor.set('#fff9eb');
+    next.fogColor.set('#8db9d4'); next.exposure = 1.12; next.bloomStrength = 0.22;
+  } else {
+    timeName = 'Golden Hour';
+    next.sunElev = 11.5; next.sunAzim = 218;
+    next.skyTop.set('#0c1e38'); next.skyHorizon.set('#f4a261'); next.sunColor.set('#ffd39b');
+    next.fogColor.set('#273b52'); next.exposure = 1.08; next.bloomStrength = 0.34;
+  }
+
+  // Weather
+  if (s.includes('storm') || s.includes('heavy mist')) {
+    next.fogDensity = 0.0038; next.waterRough = 0.32;
+  } else if (s.includes('dust') || s.includes('overcast')) {
+    next.fogDensity = 0.0029; next.waterRough = 0.22;
+  } else if (s.includes('clear')) {
+    next.fogDensity = 0.0012; next.waterRough = 0.09;
+  } else {
+    next.fogDensity = 0.0022; next.waterRough = 0.14;
+  }
+
+  // Architecture density
+  if (s.includes('outpost') || s.includes('tower') || s.includes('city') || s.includes('monolith')) {
+    next.archDensity = Math.max(next.archDensity, 1.15);
+  } else if (s.includes('wild') || s.includes('untouched')) {
+    next.archDensity = 0.25;
+  }
+
+  // Deterministic seed hash from prompt
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  state.seed = (h >>> 0) % 90000 + 1000;
+  state.promptText = text;
+  state.biomeLabel = `${biomeName} · ${timeName}`;
+  state.from = cloneParams(state.cur);
+  state.target = next;
+  state.morphT = 0.0;
+  document.getElementById('telemWorld').textContent = state.biomeLabel;
+  document.getElementById('morphStatus').textContent = 'MORPHING 1.5s...';
+}
+
+function getTerrainHeight(x, z) {
+  const s = state.seed;
+  const p = state.cur;
+  // Winding fjord / canyon water channel running roughly along Z
+  const channelCenter = Math.sin(z * 0.0052 + s * 0.01) * 85 + Math.cos(z * 0.0021) * 48;
+  const distFromChannel = Math.abs(x - channelCenter);
+  const channelMask = THREE.MathUtils.smoothstep(distFromChannel, 24, 118);
+
+  const baseFbm = fbm(x * 0.0042, z * 0.0042, s, 4);
+  const ridges = ridgedMultifractal(x * 0.0058, z * 0.0058, s + 99, 5);
+  const detail = fbm(x * 0.024, z * 0.024, s + 311, 3) * 0.14;
+
+  let h = (baseFbm * (1.0 - p.ridgeMix) + ridges * p.ridgeMix + detail) * p.terrainAmp;
+  // Carve dramatic fjord cliffs & coastal basin
+  const carved = THREE.MathUtils.lerp(h, h * channelMask - (1.0 - channelMask) * 14.0, p.fjordCarve);
+  return carved;
+}
+
+/* =========================================================================
+   3. THREE.JS RENDERER, POST-PROCESSING & RAYLEIGH/MIE SKY DOME
+   ========================================================================= */
+const container = document.getElementById('glViewport');
+const renderer = new THREE.WebGLRenderer({
+  antialias: true,
+  powerPreference: 'high-performance',
+  preserveDrawingBuffer: true
+});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = state.cur.exposure;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+container.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(state.cur.fogColor, state.cur.fogDensity);
+
+const camera = new THREE.PerspectiveCamera(73.7, window.innerWidth / window.innerHeight, 0.25, 2400);
+// 24mm full-frame horizontal equivalent ~73.7 deg vertical/diagonal feel
+
+// Post-processing pipeline
+const composer = new EffectComposer(renderer);
+const renderPass = new RenderPass(scene, camera);
+composer.addPass(renderPass);
+const bloomPass = new UnrealBloomPass(
+  new THREE.Vector2(window.innerWidth, window.innerHeight),
+  state.cur.bloomStrength, 0.55, 0.78
+);
+composer.addPass(bloomPass);
+
+const VignetteGradeShader = {
+  uniforms: {
+    tDiffuse: { value: null },
+    uVignette: { value: 0.34 },
+    uSpeedWarp: { value: 0.0 }
+  },
+  vertexShader: `
+    varying vec2 vUv;
+    void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
+  `,
+  fragmentShader: `
+    uniform sampler2D tDiffuse;
+    uniform float uVignette;
+    uniform float uSpeedWarp;
+    varying vec2 vUv;
+    void main() {
+      vec2 d = vUv - 0.5;
+      float r2 = dot(d, d);
+      // Subtle velocity-coupled edge chromatic micro-shift
+      vec2 ca = d * uSpeedWarp * 0.0045;
+      float r = texture2D(tDiffuse, vUv + ca).r;
+      float g = texture2D(tDiffuse, vUv).g;
+      float b = texture2D(tDiffuse, vUv - ca).b;
+      vec3 col = vec3(r, g, b);
+      float vig = smoothstep(0.95, 0.22, r2 * (1.0 + uVignette));
+      col *= mix(1.0 - uVignette, 1.0, vig);
+      gl_FragColor = vec4(col, 1.0);
+    }
+  `
+};
+const vignettePass = new ShaderPass(VignetteGradeShader);
+composer.addPass(vignettePass);
+const outputPass = new OutputPass();
+composer.addPass(outputPass);
+
+// Lighting
+const sunLight = new THREE.DirectionalLight(state.cur.sunColor, 2.8);
+sunLight.castShadow = true;
+sunLight.shadow.mapSize.set(1024, 1024);
+sunLight.shadow.camera.near = 10;
+sunLight.shadow.camera.far = 520;
+sunLight.shadow.camera.left = -180;
+sunLight.shadow.camera.right = 180;
+sunLight.shadow.camera.top = 180;
+sunLight.shadow.camera.bottom = -180;
+sunLight.shadow.bias = -0.0005;
+scene.add(sunLight);
+scene.add(sunLight.target);
+
+const hemiLight = new THREE.HemisphereLight('#8ecae6', '#1e293b', 0.85);
+scene.add(hemiLight);
+
+// Rayleigh/Mie Sky Dome + Drifting Procedural Clouds
+const skyUniforms = {
+  uTime: { value: 0 },
+  uSunDir: { value: new THREE.Vector3(0.4, 0.2, -0.8).normalize() },
+  uTopColor: { value: state.cur.skyTop.clone() },
+  uHorizonColor: { value: state.cur.skyHorizon.clone() },
+  uSunColor: { value: state.cur.sunColor.clone() },
+  uCloudDensity: { value: 0.45 }
+};
+const skyDome = new THREE.Mesh(
+  new THREE.SphereGeometry(1500, 40, 24),
+  new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    depthWrite: false,
+    uniforms: skyUniforms,
+    vertexShader: `
+      varying vec3 vWorldDir;
+      void main() {
+        vec4 wp = modelMatrix * vec4(position, 1.0);
+        vWorldDir = normalize(position);
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform vec3 uSunDir;
+      uniform vec3 uTopColor;
+      uniform vec3 uHorizonColor;
+      uniform vec3 uSunColor;
+      uniform float uCloudDensity;
+      varying vec3 vWorldDir;
+
+      float h21(vec2 p) {
+        p = fract(p * vec2(123.34, 456.21));
+        p += dot(p, p + 45.32);
+        return fract(p.x * p.y);
+      }
+      float vnoise(vec2 p) {
+        vec2 i = floor(p), f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(h21(i), h21(i + vec2(1,0)), f.x),
+                   mix(h21(i + vec2(0,1)), h21(i + vec2(1,1)), f.x), f.y);
+      }
+      float fbmCloud(vec2 p) {
+        float v = 0.0, a = 0.5;
+        for (int i = 0; i < 4; i++) {
+          v += vnoise(p) * a;
+          p = p * 2.07 + vec2(13.1, 7.7);
+          a *= 0.5;
+        }
+        return v;
+      }
+
+      void main() {
+        vec3 dir = normalize(vWorldDir);
+        float elev = clamp(dir.y, -0.15, 1.0);
+        // Rayleigh vertical gradient
+        float hMix = pow(1.0 - max(elev, 0.0), 3.2);
+        vec3 col = mix(uTopColor, uHorizonColor, hMix);
+
+        // Mie forward scattering solar glow + solar disc
+        float sunCos = max(dot(dir, normalize(uSunDir)), 0.0);
+        float mie = pow(sunCos, 9.0) * 0.55 + pow(sunCos, 72.0) * 0.85;
+        float disc = smoothstep(0.9988, 0.9997, sunCos);
+        col += uSunColor * (mie + disc * 3.2);
+
+        // Layered drifting cloud plane projected onto upper sky hemisphere
+        if (dir.y > 0.025) {
+          vec2 cUv = dir.xz / (dir.y + 0.14) * 1.15 + vec2(uTime * 0.012, uTime * 0.005);
+          float c = fbmCloud(cUv);
+          float cloudMask = smoothstep(0.46, 0.80, c) * smoothstep(0.025, 0.24, dir.y) * uCloudDensity;
+          vec3 cloudCol = mix(uHorizonColor * 0.85, uSunColor * 1.18, pow(sunCos, 3.0) * 0.7 + 0.25);
+          col = mix(col, cloudCol, cloudMask);
+        }
+
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `
+  })
+);
+scene.add(skyDome);
+
+/* =========================================================================
+   4. PROCEDURAL WORLD GROUP: STREAMING CHUNKS + TRIPLANAR GLSL + WATER + INSTANCES
+   ========================================================================= */
+const proceduralGroup = new THREE.Group();
+scene.add(proceduralGroup);
+
+const importGroup = new THREE.Group();
+importGroup.visible = false;
+scene.add(importGroup);
+
+// Triplanar Slope-and-Altitude PBR Shader Material
+const terrainUniforms = {
+  uRockTint: { value: state.cur.rockTint.clone() },
+  uMossTint: { value: state.cur.mossTint.clone() },
+  uSnowTint: { value: state.cur.snowTint.clone() },
+  uSnowLine: { value: state.cur.snowLine },
+  uWaterLevel: { value: 0.0 }
+};
+
+const terrainMat = new THREE.MeshStandardMaterial({
+  color: '#ffffff',
+  roughness: 0.86,
+  metalness: 0.06
+});
+terrainMat.onBeforeCompile = (shader) => {
+  Object.assign(shader.uniforms, terrainUniforms);
+  shader.vertexShader = shader.vertexShader
+    .replace('#include <common>', `#include <common>\nvarying vec3 vWorldPos;\nvarying vec3 vWorldNorm;`)
+    .replace('#include <worldpos_vertex>', `
+      #include <worldpos_vertex>
+      vWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
+      vWorldNorm = normalize(mat3(modelMatrix) * objectNormal);
+    `);
+  shader.fragmentShader = shader.fragmentShader
+    .replace('#include <common>', `
+      #include <common>
+      uniform vec3 uRockTint;
+      uniform vec3 uMossTint;
+      uniform vec3 uSnowTint;
+      uniform float uSnowLine;
+      uniform float uWaterLevel;
+      varying vec3 vWorldPos;
+      varying vec3 vWorldNorm;
+
+      float triHash(vec2 p) {
+        p = fract(p * vec2(234.34, 435.345));
+        p += dot(p, p + 34.23);
+        return fract(p.x * p.y);
+      }
+      float triNoise(vec2 p) {
+        vec2 i = floor(p), f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(triHash(i), triHash(i + vec2(1,0)), f.x),
+                   mix(triHash(i + vec2(0,1)), triHash(i + vec2(1,1)), f.x), f.y);
+      }
+      float triplanarPattern(vec3 p, vec3 n, float scale) {
+        vec3 w = abs(n);
+        w = pow(w, vec3(4.0));
+        w /= max(w.x + w.y + w.z, 0.001);
+        float xy = triNoise(p.xy * scale);
+        float yz = triNoise(p.yz * scale);
+        float xz = triNoise(p.xz * scale);
+        return xy * w.z + yz * w.x + xz * w.y;
+      }
+    `)
+    .replace('#include <color_fragment>', `
+      #include <color_fragment>
+      vec3 wn = normalize(vWorldNorm);
+      float slope = 1.0 - clamp(wn.y, 0.0, 1.0);
+      float alt = vWorldPos.y;
+
+      // Triplanar rock strata + micro grain
+      float strata = sin(alt * 0.55 + triplanarPattern(vWorldPos, wn, 0.08) * 3.5) * 0.5 + 0.5;
+      float grain = triplanarPattern(vWorldPos, wn, 0.28);
+      vec3 rockCol = uRockTint * (0.68 + strata * 0.36 + grain * 0.22);
+
+      // Wet coastal dark basalt band near water level
+      float wetBand = 1.0 - smoothstep(uWaterLevel - 1.0, uWaterLevel + 4.8, alt);
+      rockCol = mix(rockCol, rockCol * 0.42, wetBand);
+
+      // Moss / alpine foliage on flatter mid-altitudes
+      float mossMask = smoothstep(uWaterLevel + 2.5, uWaterLevel + 12.0, alt)
+                     * (1.0 - smoothstep(uSnowLine - 10.0, uSnowLine + 4.0, alt))
+                     * (1.0 - smoothstep(0.24, 0.48, slope));
+      vec3 mossCol = uMossTint * (0.78 + grain * 0.44);
+
+      // Alpine scree & snow caps on high elevations / moderate slopes
+      float snowMask = smoothstep(uSnowLine - 6.0, uSnowLine + 10.0, alt + grain * 6.0)
+                     * (1.0 - smoothstep(0.42, 0.68, slope));
+
+      vec3 surfaceCol = mix(rockCol, mossCol, mossMask);
+      surfaceCol = mix(surfaceCol, uSnowTint, snowMask);
+      diffuseColor.rgb = surfaceCol;
+    `)
+    .replace('#include <roughnessmap_fragment>', `
+      #include <roughnessmap_fragment>
+      float wetR = 1.0 - smoothstep(uWaterLevel - 1.0, uWaterLevel + 4.2, vWorldPos.y);
+      roughnessFactor = mix(roughnessFactor, 0.22, wetR);
+    `);
+};
+
+// Streaming Chunked Terrain Manager (5x5 chunks)
+const CHUNK_SIZE = 150;
+const GRID_RADIUS = 2; // 5x5 = 25 chunks
+const chunks = new Map();
+let lastChunkCX = null, lastChunkCZ = null;
+
+// Instanced Trees, Boulders & Futuristic Glass-Basalt Outpost Landmarks
+const MAX_TREES = 1800;
+const MAX_BOULDERS = 900;
+const treeTrunkMat = new THREE.MeshStandardMaterial({ color: '#3b2b22', roughness: 0.92 });
+const treeFoliageMat = new THREE.MeshStandardMaterial({ color: '#1f3b2e', roughness: 0.82 });
+const boulderMat = new THREE.MeshStandardMaterial({ color: '#3a424d', roughness: 0.88, flatShading: true });
+
+const treeCones = new THREE.InstancedMesh(new THREE.ConeGeometry(1.75, 7.6, 6), treeFoliageMat, MAX_TREES);
+const treeTrunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.26, 0.42, 2.6, 5), treeTrunkMat, MAX_TREES);
+const boulders = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1.6, 0), boulderMat, MAX_BOULDERS);
+treeCones.castShadow = true; treeCones.receiveShadow = true;
+boulders.castShadow = true; boulders.receiveShadow = true;
+proceduralGroup.add(treeCones, treeTrunks, boulders);
+
+// Futuristic Glass-and-Basalt Coastal Outpost Landmarks
+const outpostGroup = new THREE.Group();
+proceduralGroup.add(outpostGroup);
+const outpostGlassMat = new THREE.MeshPhysicalMaterial({
+  color: '#7dd3fc', emissive: '#0e3a52', emissiveIntensity: 0.6,
+  roughness: 0.12, metalness: 0.3, clearcoat: 1.0, transparent: true, opacity: 0.84
+});
+const outpostBasaltMat = new THREE.MeshStandardMaterial({ color: '#181e28', roughness: 0.55, metalness: 0.45 });
+const outpostBeaconMat = new THREE.MeshBasicMaterial({ color: state.cur.emissiveAccent });
+
+function buildOutpost(x, y, z, scale = 1.0) {
+  const g = new THREE.Group();
+  g.position.set(x, y, z);
+  g.scale.setScalar(scale);
+  // Basalt plinth
+  const plinth = new THREE.Mesh(new THREE.CylinderGeometry(7.5, 9.8, 5.2, 6), outpostBasaltMat);
+  plinth.position.y = 1.4;
+  plinth.castShadow = true; plinth.receiveShadow = true;
+  g.add(plinth);
+  // Cantilevered glass observation deck
+  const deck = new THREE.Mesh(new THREE.BoxGeometry(11.5, 3.2, 6.8), outpostGlassMat);
+  deck.position.set(2.2, 5.4, 0);
+  deck.castShadow = true;
+  g.add(deck);
+  // Vertical basalt fin + glowing spire
+  const fin = new THREE.Mesh(new THREE.BoxGeometry(1.6, 13.5, 4.2), outpostBasaltMat);
+  fin.position.set(-2.8, 7.6, 0);
+  fin.castShadow = true;
+  g.add(fin);
+  const beacon = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 6.2, 8), outpostBeaconMat);
+  beacon.position.set(-2.8, 16.5, 0);
+  g.add(beacon);
+  // Helipad halo ring
+  const halo = new THREE.Mesh(new THREE.TorusGeometry(4.4, 0.14, 8, 32), outpostBeaconMat);
+  halo.rotation.x = Math.PI / 2;
+  halo.position.set(2.2, 7.15, 0);
+  g.add(halo);
+  return g;
+}
+
+function getSegmentsForQuality() {
+  return state.quality === 0 ? 28 : (state.quality === 1 ? 44 : 64);
+}
+
+function buildChunkMesh(cx, cz) {
+  const segs = getSegmentsForQuality();
+  const geo = new THREE.PlaneGeometry(CHUNK_SIZE, CHUNK_SIZE, segs, segs);
+  geo.rotateX(-Math.PI / 2);
+  const pos = geo.attributes.position;
+  const wx0 = cx * CHUNK_SIZE;
+  const wz0 = cz * CHUNK_SIZE;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i) + wx0;
+    const z = pos.getZ(i) + wz0;
+    pos.setY(i, getTerrainHeight(x, z));
+  }
+  geo.computeVertexNormals();
+  const mesh = new THREE.Mesh(geo, terrainMat);
+  mesh.position.set(wx0, 0, wz0);
+  mesh.receiveShadow = true;
+  mesh.castShadow = state.quality >= 1;
+  return mesh;
+}
+
+const _dummy = new THREE.Object3D();
+function populatePropsAround(centerCX, centerCZ) {
+  let ti = 0, bi = 0;
+  const maxT = state.quality === 0 ? 520 : (state.quality === 1 ? 1150 : MAX_TREES);
+  const maxB = state.quality === 0 ? 280 : (state.quality === 1 ? 580 : MAX_BOULDERS);
+
+  // Clear old outposts & place 4 dramatic coastal cliff outposts around active region
+  while (outpostGroup.children.length) outpostGroup.remove(outpostGroup.children[0]);
+  let outpostsPlaced = 0;
+  const targetOutposts = Math.max(1, Math.round(3 * state.cur.archDensity));
+
+  for (let dz = -GRID_RADIUS; dz <= GRID_RADIUS; dz++) {
+    for (let dx = -GRID_RADIUS; dx <= GRID_RADIUS; dx++) {
+      const cx = centerCX + dx, cz = centerCZ + dz;
+      const wx0 = cx * CHUNK_SIZE, wz0 = cz * CHUNK_SIZE;
+      const samples = state.quality === 0 ? 34 : 68;
+      for (let k = 0; k < samples; k++) {
+        const rx = (hash2(cx * 31 + k, cz * 17, state.seed + 5) - 0.5) * CHUNK_SIZE;
+        const rz = (hash2(cx * 19, cz * 43 + k, state.seed + 11) - 0.5) * CHUNK_SIZE;
+        const wx = wx0 + rx, wz = wz0 + rz;
+        const h = getTerrainHeight(wx, wz);
+        if (h < 3.2) continue;
+        // Approximate slope
+        const hx = getTerrainHeight(wx + 2.5, wz);
+        const hz = getTerrainHeight(wx, wz + 2.5);
+        const slope = Math.hypot(hx - h, hz - h) / 2.5;
+
+        if (h > 4.5 && h < state.cur.snowLine - 4 && slope < 0.62 && ti < maxT) {
+          const sc = 0.68 + hash2(k, cx + cz, state.seed + 23) * 0.95;
+          _dummy.position.set(wx, h + 3.8 * sc, wz);
+          _dummy.rotation.set(0, hash2(k, cx, 7) * Math.PI * 2, 0);
+          _dummy.scale.set(sc, sc * 1.15, sc);
+          _dummy.updateMatrix();
+          treeCones.setMatrixAt(ti, _dummy.matrix);
+          _dummy.position.set(wx, h + 1.0 * sc, wz);
+          _dummy.scale.set(sc, sc, sc);
+          _dummy.updateMatrix();
+          treeTrunks.setMatrixAt(ti, _dummy.matrix);
+          ti++;
+        } else if (slope < 1.15 && bi < maxB) {
+          const sc = 0.55 + hash2(k, cz, state.seed + 41) * 1.6;
+          _dummy.position.set(wx, h + 0.35 * sc, wz);
+          _dummy.rotation.set(k * 0.7, k * 1.3, k * 0.4);
+          _dummy.scale.set(sc * 1.2, sc * 0.75, sc);
+          _dummy.updateMatrix();
+          boulders.setMatrixAt(bi, _dummy.matrix);
+          bi++;
+        } else if (outpostsPlaced < targetOutposts && h > 10 && h < 42 && slope < 0.45 && Math.abs(dx) <= 1 && Math.abs(dz) <= 1) {
+          outpostGroup.add(buildOutpost(wx, h - 0.8, wz, 0.95 + (outpostsPlaced % 2) * 0.25));
+          outpostsPlaced++;
+        }
+      }
+    }
+  }
+  treeCones.count = ti; treeTrunks.count = ti; boulders.count = bi;
+  treeCones.instanceMatrix.needsUpdate = true;
+  treeTrunks.instanceMatrix.needsUpdate = true;
+  boulders.instanceMatrix.needsUpdate = true;
+}
+
+function updateTerrainChunks(forceRebuild = false) {
+  const cx = Math.round(camera.position.x / CHUNK_SIZE);
+  const cz = Math.round(camera.position.z / CHUNK_SIZE);
+  if (!forceRebuild && cx === lastChunkCX && cz === lastChunkCZ) return;
+  lastChunkCX = cx; lastChunkCZ = cz;
+
+  if (forceRebuild) {
+    for (const mesh of chunks.values()) {
+      proceduralGroup.remove(mesh);
+      mesh.geometry.dispose();
+    }
+    chunks.clear();
+  }
+
+  const needed = new Set();
+  for (let dz = -GRID_RADIUS; dz <= GRID_RADIUS; dz++) {
+    for (let dx = -GRID_RADIUS; dx <= GRID_RADIUS; dx++) {
+      const kx = cx + dx, kz = cz + dz;
+      const key = `${kx},${kz}`;
+      needed.add(key);
+      if (!chunks.has(key)) {
+        const m = buildChunkMesh(kx, kz);
+        chunks.set(key, m);
+        proceduralGroup.add(m);
+      }
+    }
+  }
+  for (const [key, mesh] of chunks.entries()) {
+    if (!needed.has(key)) {
+      proceduralGroup.remove(mesh);
+      mesh.geometry.dispose();
+      chunks.delete(key);
+    }
+  }
+  populatePropsAround(cx, cz);
+}
+
+// Physically-Inspired GLSL Water Plane (Fresnel, Dual Wave Normals, Shoreline Foam, Sun Glints)
+const waterUniforms = {
+  uTime: { value: 0 },
+  uSunDir: { value: skyUniforms.uSunDir.value.clone() },
+  uSunColor: { value: state.cur.sunColor.clone() },
+  uDeepColor: { value: state.cur.waterDeep.clone() },
+  uShallowColor: { value: state.cur.waterShallow.clone() },
+  uSkyColor: { value: state.cur.skyHorizon.clone() },
+  uRoughness: { value: state.cur.waterRough },
+  uFogColor: { value: state.cur.fogColor.clone() },
+  uFogDensity: { value: state.cur.fogDensity }
+};
+const waterPlane = new THREE.Mesh(
+  new THREE.PlaneGeometry(1800, 1800, 1, 1),
+  new THREE.ShaderMaterial({
+    transparent: true,
+    uniforms: waterUniforms,
+    vertexShader: `
+      varying vec3 vWPos;
+      void main() {
+        vec4 wp = modelMatrix * vec4(position, 1.0);
+        vWPos = wp.xyz;
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }
+    `,
+    fragmentShader: `
+      uniform float uTime;
+      uniform vec3 uSunDir;
+      uniform vec3 uSunColor;
+      uniform vec3 uDeepColor;
+      uniform vec3 uShallowColor;
+      uniform vec3 uSkyColor;
+      uniform float uRoughness;
+      uniform vec3 uFogColor;
+      uniform float uFogDensity;
+      varying vec3 vWPos;
+
+      float wave(vec2 p, float t) {
+        return sin(p.x * 0.24 + t * 1.4) * cos(p.y * 0.21 - t * 1.1) * 0.5
+             + sin(p.x * 0.62 - p.y * 0.48 + t * 2.1) * 0.28
+             + cos(p.x * 1.35 + p.y * 1.15 - t * 2.9) * 0.12;
+      }
+
+      void main() {
+        vec2 p = vWPos.xz;
+        float e = 0.45;
+        float w0 = wave(p, uTime);
+        float wx = wave(p + vec2(e, 0.0), uTime);
+        float wz = wave(p + vec2(0.0, e), uTime);
+        vec3 n = normalize(vec3((w0 - wx) * (0.28 + uRoughness), 1.0, (w0 - wz) * (0.28 + uRoughness)));
+
+        vec3 viewDir = normalize(cameraPosition - vWPos);
+        float fresnel = pow(1.0 - max(dot(viewDir, n), 0.0), 4.0);
+        fresnel = clamp(0.06 + fresnel * 0.88, 0.0, 1.0);
+
+        vec3 baseWater = mix(uDeepColor, uShallowColor, 0.35 + w0 * 0.16);
+        vec3 refl = mix(baseWater, uSkyColor * 0.92, fresnel);
+
+        // Specular sun glints
+        vec3 halfVec = normalize(normalize(uSunDir) + viewDir);
+        float specPow = mix(220.0, 42.0, clamp(uRoughness * 2.2, 0.0, 1.0));
+        float spec = pow(max(dot(n, halfVec), 0.0), specPow);
+        vec3 col = refl + uSunColor * spec * 1.85;
+
+        // Subtle animated foam crests
+        float foam = smoothstep(0.62, 0.88, w0 + 0.35);
+        col = mix(col, vec3(0.86, 0.94, 0.98), foam * 0.14);
+
+        // Exponential distance fog matching Three.js FogExp2
+        float dist = length(cameraPosition - vWPos);
+        float fogFactor = 1.0 - exp(-pow(dist * uFogDensity, 2.0));
+        col = mix(col, uFogColor, clamp(fogFactor, 0.0, 1.0));
+
+        gl_FragColor = vec4(col, 0.94);
+      }
+    `
+  })
+);
+waterPlane.rotation.x = -Math.PI / 2;
+waterPlane.position.y = 0.0;
+proceduralGroup.add(waterPlane);
+
+/* =========================================================================
+   5. 6DOF DRONE FLIGHT PHYSICS, GAMEPAD, AUTOPILOT SPLINE & CONTROLS
+   ========================================================================= */
+const drone = {
+  pos: new THREE.Vector3(0, 46, 120),
+  vel: new THREE.Vector3(),
+  yaw: 0,
+  pitch: -0.14,
+  roll: 0,
+  targetYaw: 0,
+  targetPitch: -0.14,
+  speedMult: 1.0,
+  baseFov: 73.7, // 24mm wide angle
+  autoT: 0,
+  autoCurve: null
+};
+
+function rebuildAutopilotCurve() {
+  const pts = [];
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2;
+    const x = Math.sin(a) * 145 + Math.cos(a * 2) * 35;
+    const z = Math.cos(a) * 185;
+    const ground = state.worldMode === 'procedural' ? Math.max(0, getTerrainHeight(x, z)) : 0;
+    pts.push(new THREE.Vector3(x, ground + 26 + Math.sin(a * 3) * 14, z));
+  }
+  drone.autoCurve = new THREE.CatmullRomCurve3(pts, true, 'catmullrom', 0.5);
+}
+
+const keys = new Set();
+let isDragging = false;
+let lastMouseX = 0, lastMouseY = 0;
+
+function takeManualControl() {
+  if (state.flightMode === 'autopilot') {
+    setFlightMode('fpv', false);
+    showToast('Manual override -> FPV Acro Mode');
+  }
+}
+
+window.addEventListener('keydown', (e) => {
+  if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) return;
+  const k = e.code;
+  if (['KeyW','KeyA','KeyS','KeyD','Space','ShiftLeft','ShiftRight','KeyQ','KeyE'].includes(k)) {
+    keys.add(k);
+    takeManualControl();
+  }
+  if (k === 'Digit1') setFlightMode('gimbal');
+  if (k === 'Digit2') setFlightMode('fpv');
+  if (k === 'Digit3') setFlightMode('autopilot');
+  if (k === 'KeyR') resetDrone();
+  if (k === 'KeyH') toggleHud();
+});
+window.addEventListener('keyup', (e) => keys.delete(e.code));
+
+renderer.domElement.addEventListener('pointerdown', (e) => {
+  if (e.button !== 0) return;
+  isDragging = true;
+  lastMouseX = e.clientX; lastMouseY = e.clientY;
+});
+window.addEventListener('pointerup', () => { isDragging = false; });
+window.addEventListener('pointermove', (e) => {
+  const locked = document.pointerLockElement === renderer.domElement;
+  if (!locked && !isDragging) return;
+  const dx = locked ? e.movementX : (e.clientX - lastMouseX);
+  const dy = locked ? e.movementY : (e.clientY - lastMouseY);
+  lastMouseX = e.clientX; lastMouseY = e.clientY;
+  takeManualControl();
+  drone.targetYaw -= dx * 0.0028;
+  drone.targetPitch = THREE.MathUtils.clamp(drone.targetPitch - dy * 0.0024, -1.35, 1.35);
+});
+
+window.addEventListener('wheel', (e) => {
+  if (e.target.closest('.side-drawer')) return;
+  drone.speedMult = THREE.MathUtils.clamp(drone.speedMult * (e.deltaY < 0 ? 1.12 : 0.89), 0.25, 4.5);
+  showToast(`Speed Multiplier: ${drone.speedMult.toFixed(2)}×`);
+}, { passive: true });
+
+function pollGamepad(dt) {
+  const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+  const gp = pads && pads[0];
+  if (!gp) return { fwd: 0, strafe: 0, vert: 0, rollIn: 0 };
+  const dz = (v) => (Math.abs(v) < 0.12 ? 0 : v);
+  const strafe = dz(gp.axes[0] || 0);
+  const fwd = -dz(gp.axes[1] || 0);
+  const yawAxis = dz(gp.axes[2] || 0);
+  const pitchAxis = dz(gp.axes[3] || 0);
+  if (Math.abs(strafe) + Math.abs(fwd) + Math.abs(yawAxis) + Math.abs(pitchAxis) > 0.05) takeManualControl();
+  drone.targetYaw -= yawAxis * 1.9 * dt;
+  drone.targetPitch = THREE.MathUtils.clamp(drone.targetPitch - pitchAxis * 1.4 * dt, -1.3, 1.3);
+  const vert = (gp.buttons[7]?.value || 0) - (gp.buttons[6]?.value || 0);
+  return { fwd, strafe, vert, rollIn: 0 };
+}
+
+function updateDronePhysics(dt, elapsed) {
+  // Spline Preview Mode from Keyframe Recorder
+  if (state.previewingSpline && state.waypoints.length >= 2) {
+    state.previewT += dt * 0.16;
+    if (state.previewT >= 1.0) {
+      state.previewingSpline = false;
+      state.previewT = 0;
+      showToast('Spline Preview Complete');
+    } else {
+      const curve = new THREE.CatmullRomCurve3(state.waypoints.map(w => w.pos));
+      const p = curve.getPointAt(state.previewT);
+      const look = curve.getPointAt(Math.min(1, state.previewT + 0.03));
+      drone.pos.copy(p);
+      camera.position.copy(p);
+      camera.lookAt(look);
+      return;
+    }
+  }
+
+  if (state.flightMode === 'autopilot' && drone.autoCurve) {
+    drone.autoT = (drone.autoT + dt * 0.018 * drone.speedMult) % 1.0;
+    const p = drone.autoCurve.getPointAt(drone.autoT);
+    const look = drone.autoCurve.getPointAt((drone.autoT + 0.025) % 1.0);
+    // Ground clearance clamp
+    const gnd = state.worldMode === 'procedural' ? Math.max(0, getTerrainHeight(p.x, p.z)) : -40;
+    p.y = Math.max(p.y, gnd + 12.0);
+    drone.vel.copy(p).sub(drone.pos).divideScalar(Math.max(dt, 0.001));
+    drone.pos.copy(p);
+    camera.position.copy(p);
+    camera.lookAt(look.x, Math.max(look.y, gnd + 6.0), look.z);
+    const eul = new THREE.Euler().setFromQuaternion(camera.quaternion, 'YXZ');
+    drone.yaw = drone.targetYaw = eul.y;
+    drone.pitch = drone.targetPitch = eul.x;
+    // Gentle cinematic bank
+    const bank = Math.sin(elapsed * 0.35) * 0.055;
+    drone.roll = THREE.MathUtils.lerp(drone.roll, bank, dt * 3.0);
+    camera.rotation.z = drone.roll;
+  } else {
+    const gp = pollGamepad(dt);
+    const isFpv = state.flightMode === 'fpv';
+    const fwd = (keys.has('KeyW') ? 1 : 0) - (keys.has('KeyS') ? 1 : 0) + gp.fwd;
+    const strafe = (keys.has('KeyD') ? 1 : 0) - (keys.has('KeyA') ? 1 : 0) + gp.strafe;
+    const vert = (keys.has('Space') ? 1 : 0) - (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 1 : 0) + gp.vert;
+    const rollKey = (keys.has('KeyE') ? 1 : 0) - (keys.has('KeyQ') ? 1 : 0);
+
+    const smooth = isFpv ? 11.0 : 5.2;
+    drone.yaw = THREE.MathUtils.lerp(drone.yaw, drone.targetYaw, Math.min(1, dt * smooth));
+    drone.pitch = THREE.MathUtils.lerp(drone.pitch, drone.targetPitch, Math.min(1, dt * smooth));
+
+    const forwardVec = new THREE.Vector3(-Math.sin(drone.yaw), 0, -Math.cos(drone.yaw));
+    const rightVec = new THREE.Vector3(Math.cos(drone.yaw), 0, -Math.sin(drone.yaw));
+
+    const accel = (isFpv ? 68 : 42) * drone.speedMult;
+    const desiredVel = new THREE.Vector3()
+      .addScaledVector(forwardVec, fwd * accel)
+      .addScaledVector(rightVec, strafe * accel * 0.85);
+    desiredVel.y = vert * accel * 0.65;
+
+    const damp = isFpv ? 3.2 : 5.8;
+    drone.vel.lerp(desiredVel, Math.min(1, dt * damp));
+    drone.pos.addScaledVector(drone.vel, dt);
+
+    // Hard Ground-Collision Clamping
+    if (state.worldMode === 'procedural') {
+      const groundH = Math.max(0.0, getTerrainHeight(drone.pos.x, drone.pos.z));
+      if (drone.pos.y < groundH + 4.2) {
+        drone.pos.y = groundH + 4.2;
+        if (drone.vel.y < 0) drone.vel.y = 0;
+      }
+    }
+
+    // Banking into turns in FPV vs auto-level in Cinema Gimbal
+    const targetRoll = isFpv
+      ? THREE.MathUtils.clamp(-strafe * 0.24 - rollKey * 0.42 + (drone.targetYaw - drone.yaw) * 0.85, -0.55, 0.55)
+      : (-rollKey * 0.16);
+    drone.roll = THREE.MathUtils.lerp(drone.roll, targetRoll, Math.min(1, dt * 6.5));
+
+    camera.position.copy(drone.pos);
+    // Subtle rotor-wash micro-vibration in FPV
+    if (isFpv) {
+      const spd = drone.vel.length();
+      const vib = 0.0014 * Math.min(1.5, 0.3 + spd * 0.02);
+      camera.rotation.set(
+        drone.pitch + Math.sin(elapsed * 37.0) * vib,
+        drone.yaw + Math.cos(elapsed * 43.0) * vib,
+        drone.roll,
+        'YXZ'
+      );
+    } else {
+      camera.rotation.set(drone.pitch, drone.yaw, drone.roll, 'YXZ');
+    }
+  }
+
+  // Velocity-coupled dynamic FOV
+  const speed = drone.vel.length();
+  const fovStretch = state.flightMode === 'fpv' ? Math.min(14, speed * 0.22) : Math.min(5, speed * 0.08);
+  const targetFov = drone.baseFov + fovStretch;
+  if (Math.abs(camera.fov - targetFov) > 0.05) {
+    camera.fov = THREE.MathUtils.lerp(camera.fov, targetFov, Math.min(1, dt * 5));
+    camera.updateProjectionMatrix();
+  }
+  vignettePass.uniforms.uSpeedWarp.value = THREE.MathUtils.clamp(speed / 55, 0, 1);
+
+  // Keep sky dome & water plane centered on drone
+  skyDome.position.copy(camera.position);
+  waterPlane.position.x = camera.position.x;
+  waterPlane.position.z = camera.position.z;
+  sunLight.target.position.set(camera.position.x, 0, camera.position.z);
+
+  // Sync CesiumJS camera if active
+  if (state.worldMode === 'cesium' && state.cesiumViewer && window.Cesium) {
+    syncCesiumDrone(dt);
+  }
+}
+
+/* =========================================================================
+   6. CESIUMJS + GOOGLE MAPS PHOTOREALISTIC 3D TILES (LAZY-LOADED)
+   ========================================================================= */
+const cesiumDrone = { lat: 33.6638, lng: -117.9047, alt: 420 };
+
+function syncCesiumDrone(dt) {
+  const C = window.Cesium;
+  const v = state.cesiumViewer;
+  if (!C || !v) return;
+  // Convert horizontal drone velocity to lat/lng delta
+  const mPerDegLat = 111320;
+  const mPerDegLng = 111320 * Math.cos(cesiumDrone.lat * Math.PI / 180);
+  cesiumDrone.lat += (-drone.vel.z * dt) / mPerDegLat;
+  cesiumDrone.lng += (drone.vel.x * dt) / Math.max(1000, mPerDegLng);
+  cesiumDrone.alt = Math.max(35, cesiumDrone.alt + drone.vel.y * dt * 2.0);
+  v.camera.setView({
+    destination: C.Cartesian3.fromDegrees(cesiumDrone.lng, cesiumDrone.lat, cesiumDrone.alt),
+    orientation: {
+      heading: -drone.yaw,
+      pitch: drone.pitch - 0.15,
+      roll: drone.roll
+    }
+  });
+}
+
+async function activateCesiumTiles() {
+  const apiKey = document.getElementById('googleTilesKey').value.trim();
+  const lat = parseFloat(document.getElementById('cesiumLat').value) || 33.6638;
+  const lng = parseFloat(document.getElementById('cesiumLng').value) || -117.9047;
+  cesiumDrone.lat = lat; cesiumDrone.lng = lng; cesiumDrone.alt = 420;
+
+  if (!apiKey) {
+    showToast('Enter a Google Maps 3D Tiles API key first (see guide)');
+    return;
+  }
+  const guide = document.getElementById('cesiumGuideBox');
+  guide.innerHTML = '<strong>Loading CesiumJS runtime...</strong> Fetching library from CDN and attaching Google Photorealistic 3D Tileset.';
+
+  try {
+    if (!state.cesiumLoaded) {
+      await new Promise((resolve, reject) => {
+        const css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = 'https://cdn.jsdelivr.net/npm/cesium@1.119.0/Build/Cesium/Widgets/widgets.css';
+        document.head.appendChild(css);
+        const s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/cesium@1.119.0/Build/Cesium/Cesium.js';
+        s.onload = resolve;
+        s.onerror = () => reject(new Error('Failed to load CesiumJS from CDN'));
+        document.head.appendChild(s);
+      });
+      state.cesiumLoaded = true;
+    }
+    const C = window.Cesium;
+    document.getElementById('cesiumContainer').classList.add('active');
+    document.getElementById('glViewport').style.visibility = 'hidden';
+
+    if (!state.cesiumViewer) {
+      state.cesiumViewer = new C.Viewer('cesiumContainer', {
+        globe: false, animation: false, timeline: false, geocoder: false,
+        homeButton: false, sceneModePicker: false, baseLayerPicker: false,
+        navigationHelpButton: false, fullscreenButton: false, infoBox: false
+      });
+    }
+    if (state.cesiumTileset) {
+      state.cesiumViewer.scene.primitives.remove(state.cesiumTileset);
+    }
+    const url = `https://tile.googleapis.com/v1/3dtiles/root.json?key=${encodeURIComponent(apiKey)}`;
+    state.cesiumTileset = await C.Cesium3DTileset.fromUrl(url, { showCreditsOnScreen: true });
+    state.cesiumViewer.scene.primitives.add(state.cesiumTileset);
+    setFlightMode('gimbal', false);
+    guide.innerHTML = '<strong>Live 3D Tileset Connected!</strong> Use WASD + Space/Shift + Mouse Drag to fly over real-world Google Maps 3D Tiles.';
+    document.getElementById('telemWorld').textContent = `Google 3D Tiles · ${lat.toFixed(2)}, ${lng.toFixed(2)}`;
+    showToast('Google Maps 3D Tiles Live');
+  } catch (err) {
+    guide.innerHTML = `<strong>Tileset Load Error:</strong> ${err.message}. Verify your Google Map Tiles API key & billing quota, or switch back to Procedural 3D.`;
+    showToast('3D Tiles load failed — check API key');
+  }
+}
+
+/* =========================================================================
+   7. 3D SCAN / NEURAL WORLD IMPORT (.GLB / .GLTF / .SPLAT / .PLY)
+   ========================================================================= */
+const gltfLoader = new GLTFLoader();
+
+function normalizeAndMountImport(obj, label) {
+  while (importGroup.children.length) importGroup.remove(importGroup.children[0]);
+  const box = new THREE.Box3().setFromObject(obj);
+  const size = new THREE.Vector3();
+  const center = new THREE.Vector3();
+  box.getSize(size); box.getCenter(center);
+  const maxDim = Math.max(size.x, size.y, size.z, 0.001);
+  const scale = 160 / maxDim;
+  obj.scale.multiplyScalar(scale);
+  obj.position.sub(center.multiplyScalar(scale));
+  importGroup.add(obj);
+
+  // Subtle dark studio ground grid beneath scan
+  const grid = new THREE.GridHelper(240, 32, 0x5efce8, 0x1e293b);
+  grid.position.y = -size.y * scale * 0.52;
+  importGroup.add(grid);
+
+  setWorldMode('import');
+  drone.pos.set(0, 35, 115);
+  drone.vel.set(0, 0, 0);
+  drone.targetYaw = 0; drone.targetPitch = -0.22;
+  document.getElementById('importStatusNote').textContent = `Loaded "${label}" · Auto-calibrated to 160m world scale.`;
+  document.getElementById('telemWorld').textContent = `Scan Import · ${label.slice(0, 22)}`;
+  showToast(`Mounted ${label}`);
+}
+
+function parseSplatBuffer(buffer) {
+  // Standard Antimatter15 .splat format: 32 bytes per splat (3x float32 pos, 3x float32 scale, 4x uint8 rgba, 4x uint8 rot)
+  const stride = 32;
+  const count = Math.min(Math.floor(buffer.byteLength / stride), 180000);
+  const dv = new DataView(buffer);
+  const positions = new Float32Array(count * 3);
+  const colors = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    const off = i * stride;
+    positions[i * 3] = dv.getFloat32(off, true);
+    positions[i * 3 + 1] = -dv.getFloat32(off + 4, true);
+    positions[i * 3 + 2] = -dv.getFloat32(off + 8, true);
+    colors[i * 3] = dv.getUint8(off + 24) / 255;
+    colors[i * 3 + 1] = dv.getUint8(off + 25) / 255;
+    colors[i * 3 + 2] = dv.getUint8(off + 26) / 255;
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  return new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.45, vertexColors: true, sizeAttenuation: true }));
+}
+
+function parseAsciiPly(text) {
+  const lines = text.split(/\r?\n/);
+  let inHeader = true;
+  const pos = [], col = [];
+  for (const line of lines) {
+    if (inHeader) { if (line.trim() === 'end_header') inHeader = false; continue; }
+    const parts = line.trim().split(/\s+/);
+    if (parts.length < 3) continue;
+    const x = parseFloat(parts[0]), y = parseFloat(parts[1]), z = parseFloat(parts[2]);
+    if (Number.isNaN(x)) continue;
+    pos.push(x, y, z);
+    if (parts.length >= 6) {
+      const r = parseFloat(parts[3]), g = parseFloat(parts[4]), b = parseFloat(parts[5]);
+      col.push(r > 1 ? r / 255 : r, g > 1 ? g / 255 : g, b > 1 ? b / 255 : b);
+    } else {
+      col.push(0.37, 0.98, 0.91);
+    }
+    if (pos.length >= 450000) break;
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  return new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.5, vertexColors: true }));
+}
+
+async function handleScanFile(file) {
+  if (!file) return;
+  const name = file.name;
+  const ext = name.split('.').pop().toLowerCase();
+  const note = document.getElementById('importStatusNote');
+  note.textContent = `Parsing ${name}...`;
+  try {
+    if (ext === 'glb' || ext === 'gltf') {
+      const buf = await file.arrayBuffer();
+      gltfLoader.parse(buf, '', (gltf) => normalizeAndMountImport(gltf.scene, name), (err) => {
+        note.textContent = `GLB parse error: ${err.message || err}`;
+      });
+    } else if (ext === 'splat') {
+      const buf = await file.arrayBuffer();
+      normalizeAndMountImport(parseSplatBuffer(buf), name);
+    } else if (ext === 'ply') {
+      const txt = await file.text();
+      normalizeAndMountImport(parseAsciiPly(txt), name);
+    } else {
+      note.textContent = 'Unsupported format. Drop .glb, .gltf, .splat, or ASCII .ply.';
+    }
+  } catch (err) {
+    note.textContent = `Import error: ${err.message}`;
+  }
+}
+
+function loadDemoCitadelScan() {
+  const g = new THREE.Group();
+  const base = buildOutpost(0, 0, 0, 3.2);
+  g.add(base);
+  // Surrounding procedural point-cloud aura simulating a Gaussian Splat scan
+  const n = 12000;
+  const pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
+  const c1 = new THREE.Color('#5efce8'), c2 = new THREE.Color('#f8c471');
+  for (let i = 0; i < n; i++) {
+    const r = 18 + Math.random() * 58;
+    const a = Math.random() * Math.PI * 2;
+    const y = (Math.random() - 0.35) * 42;
+    pos[i * 3] = Math.cos(a) * r;
+    pos[i * 3 + 1] = y;
+    pos[i * 3 + 2] = Math.sin(a) * r;
+    const c = c1.clone().lerp(c2, Math.random());
+    col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+  }
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  pGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  g.add(new THREE.Points(pGeo, new THREE.PointsMaterial({ size: 0.42, vertexColors: true })));
+  normalizeAndMountImport(g, 'Demo Basalt Citadel Scan');
+}
+
+/* =========================================================================
+   8. NEURAL EXPORT BRIDGE (WAYPOINTS, PNG CAPTURE, OMNI & GENIE COMPILER)
+   ========================================================================= */
+function renderWaypointList() {
+  const el = document.getElementById('waypointList');
+  if (!state.waypoints.length) { el.textContent = 'No waypoints recorded yet.'; return; }
+  el.innerHTML = state.waypoints.map((w, i) =>
+    `<div class="wp-item"><span>WP #${i + 1} · ALT ${w.alt.toFixed(0)}m</span><span>${w.pos.x.toFixed(0)}, ${w.pos.z.toFixed(0)}</span></div>`
+  ).join('');
+}
+
+function captureCanvasFrame(which) {
+  composer.render();
+  const url = renderer.domElement.toDataURL('image/png');
+  const alt = Math.max(0, camera.position.y - (state.worldMode === 'procedural' ? Math.max(0, getTerrainHeight(camera.position.x, camera.position.z)) : 0));
+  if (which === 'start') {
+    state.startFrameUrl = url; state.startAlt = alt;
+    document.getElementById('startFrameSlot').innerHTML = `<span class="frame-tag mono">START</span><img src="${url}" alt="Start Frame" />`;
+  } else {
+    state.endFrameUrl = url; state.endAlt = alt;
+    document.getElementById('endFrameSlot').innerHTML = `<span class="frame-tag mono">END</span><img src="${url}" alt="End Frame" />`;
+  }
+  showToast(`Captured ${which.toUpperCase()} frame PNG`);
+}
+
+function compileNeuralPrompts() {
+  const focal = Math.round(18 / Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)));
+  const altNow = Math.max(0, camera.position.y - (state.worldMode === 'procedural' ? Math.max(0, getTerrainHeight(camera.position.x, camera.position.z)) : 0));
+  const altDelta = (state.startAlt !== null && state.endAlt !== null)
+    ? `${(state.endAlt - state.startAlt) >= 0 ? '+' : ''}${(state.endAlt - state.startAlt).toFixed(1)}m altitude shift`
+    : `cruising at ${altNow.toFixed(0)}m AGL`;
+  const motionDesc = state.waypoints.length >= 2
+    ? `continuous ${state.waypoints.length}-keyframe Catmull-Rom drone spline (${state.flightMode.toUpperCase()} dynamics), ${altDelta}`
+    : `${state.flightMode.toUpperCase()} sweeping aerial drone glide, ${altDelta}`;
+
+  const omni = [
+    `[OMNI FIRST-TO-LAST-FRAME CINEMA SHOT]`,
+    `Scene: ${state.promptText} (${state.biomeLabel}, seed #${state.seed}).`,
+    `Camera: ${focal}mm full-frame anamorphic cinema drone lens, ${motionDesc}, subtle aerodynamic inertia, zero teleport cuts.`,
+    `Lighting & Atmosphere: Sun elevation ${state.cur.sunElev.toFixed(1)}°, Rayleigh-Mie horizon scattering, exponential valley mist (density ${state.cur.fogDensity.toFixed(4)}), crisp Fresnel water glints, ACES Filmic grading.`,
+    `Audio Ambience: Distant coastal wind shear, low-frequency water swell, subtle atmospheric air-frame rush.`
+  ].join('\n');
+
+  const genie = [
+    `[PROJECT GENIE / INTERACTIVE WORLD-MODEL SEED]`,
+    `World Archetype: ${state.biomeLabel} | Prompt: "${state.promptText}".`,
+    `Spatial Layout: Continuous streaming ridged-multifractal cliffs (amp ${state.cur.terrainAmp.toFixed(0)}m), carved coastal water basin at y=0m, triplanar basalt/moss/snow strata, and navigable glass-and-basalt architectural outposts.`,
+    `Physics & Agent Rules: 6DOF free-flight drone kinematics with ground-clearance collision (>4m AGL), momentum banking, dynamic velocity-coupled FOV (${focal}mm base), and persistent lighting continuity across 360° navigation.`
+  ].join('\n');
+
+  document.getElementById('omniPromptOut').value = omni;
+  document.getElementById('geniePromptOut').value = genie;
+  showToast('Compiled Omni & Project Genie Prompts');
+}
+
+function copyTextSafe(text, label) {
+  if (!text) { showToast('Compile prompts first'); return; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(`Copied ${label}`)).catch(() => fallbackCopy(text, label));
+  } else {
+    fallbackCopy(text, label);
+  }
+}
+function fallbackCopy(text, label) {
+  const ta = document.createElement('textarea');
+  ta.value = text; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); showToast(`Copied ${label}`); } catch (_) {}
+  document.body.removeChild(ta);
+}
+
+/* =========================================================================
+   9. UI WIRING, COMPASS TAPE, QUALITY SLIDER & TOAST
+   ========================================================================= */
+const toastEl = document.getElementById('toast');
+let toastTimer = null;
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+}
+
+// Build Compass Tape Strip (-360..+720 deg)
+const compassStrip = document.getElementById('compassStrip');
+const cardinals = { 0: 'N', 45: 'NE', 90: 'E', 135: 'SE', 180: 'S', 225: 'SW', 270: 'W', 315: 'NW' };
+for (let deg = -180; deg <= 540; deg += 15) {
+  const norm = ((deg % 360) + 360) % 360;
+  const el = document.createElement('span');
+  el.className = 'compass-mark' + (cardinals[norm] ? ' cardinal' : '');
+  el.textContent = cardinals[norm] || String(norm).padStart(3, '0');
+  el.style.left = `${deg * 2.4}px`;
+  compassStrip.appendChild(el);
+}
+
+function openDrawer(id) {
+  ['exportDrawer', 'cesiumDrawer', 'importDrawer'].forEach(d => {
+    const el = document.getElementById(d);
+    if (d === id) el.classList.toggle('open');
+    else el.classList.remove('open');
+  });
+}
+
+function setWorldMode(mode) {
+  state.worldMode = mode;
+  document.querySelectorAll('[data-world-mode]').forEach(b => b.classList.toggle('active', b.dataset.worldMode === mode));
+  proceduralGroup.visible = (mode === 'procedural');
+  importGroup.visible = (mode === 'import');
+  if (mode !== 'cesium') {
+    document.getElementById('cesiumContainer').classList.remove('active');
+    document.getElementById('glViewport').style.visibility = 'visible';
+  }
+  if (mode === 'cesium') openDrawer('cesiumDrawer');
+  else if (mode === 'import') openDrawer('importDrawer');
+  else {
+    document.getElementById('cesiumDrawer').classList.remove('open');
+    document.getElementById('importDrawer').classList.remove('open');
+    document.getElementById('telemWorld').textContent = state.biomeLabel;
+  }
+}
+
+function setFlightMode(mode, notify = true) {
+  state.flightMode = mode;
+  document.querySelectorAll('[data-flight-mode]').forEach(b => b.classList.toggle('active', b.dataset.flightMode === mode));
+  if (mode === 'autopilot') rebuildAutopilotCurve();
+  if (notify) showToast(`Flight Mode: ${mode.toUpperCase()}`);
+}
+
+function resetDrone() {
+  drone.pos.set(0, Math.max(46, getTerrainHeight(0, 120) + 28), 120);
+  drone.vel.set(0, 0, 0);
+  drone.yaw = drone.targetYaw = 0;
+  drone.pitch = drone.targetPitch = -0.14;
+  drone.roll = 0;
+  drone.speedMult = 1.0;
+  showToast('Drone Position Reset');
+}
+
+function toggleHud() {
+  state.hudVisible = !state.hudVisible;
+  document.getElementById('hudLayer').classList.toggle('hud-hidden', !state.hudVisible);
+}
+
+// Button Listeners
+document.querySelectorAll('[data-world-mode]').forEach(b => b.addEventListener('click', () => setWorldMode(b.dataset.worldMode)));
+document.querySelectorAll('[data-flight-mode]').forEach(b => b.addEventListener('click', () => setFlightMode(b.dataset.flightMode)));
+document.getElementById('toggleExportBtn').addEventListener('click', () => openDrawer('exportDrawer'));
+document.getElementById('resetDroneBtn').addEventListener('click', resetDrone);
+document.getElementById('toggleHudBtn').addEventListener('click', toggleHud);
+document.getElementById('pointerLockBtn').addEventListener('click', () => {
+  if (document.pointerLockElement === renderer.domElement) document.exitPointerLock();
+  else if (renderer.domElement.requestPointerLock) renderer.domElement.requestPointerLock();
+});
+document.querySelectorAll('[data-close-drawer]').forEach(b => b.addEventListener('click', () => {
+  document.getElementById(b.dataset.closeDrawer).classList.remove('open');
+}));
+
+// Prompt Director
+document.getElementById('collapsePromptBtn').addEventListener('click', (e) => {
+  const dock = document.getElementById('promptDock');
+  const col = dock.classList.toggle('collapsed');
+  e.target.textContent = col ? 'Expand' : 'Collapse';
+});
+document.getElementById('applyPromptBtn').addEventListener('click', () => {
+  const txt = document.getElementById('worldPromptInput').value.trim();
+  if (!txt) return;
+  parseWorldPrompt(txt);
+  updateTerrainChunks(true);
+  rebuildAutopilotCurve();
+});
+document.getElementById('worldPromptInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') document.getElementById('applyPromptBtn').click();
+});
+document.querySelectorAll('#presetChips .chip').forEach(ch => ch.addEventListener('click', () => {
+  document.querySelectorAll('#presetChips .chip').forEach(c => c.classList.remove('active'));
+  ch.classList.add('active');
+  document.getElementById('worldPromptInput').value = ch.dataset.preset;
+  setWorldMode('procedural');
+  parseWorldPrompt(ch.dataset.preset);
+  updateTerrainChunks(true);
+  rebuildAutopilotCurve();
+}));
+
+// Quality Slider
+const qualityNames = ['PERFORMANCE', 'BALANCED', 'ULTRA'];
+document.getElementById('qualitySlider').addEventListener('input', (e) => {
+  state.quality = Number(e.target.value);
+  document.getElementById('qualityLbl').textContent = qualityNames[state.quality];
+  const dprCap = state.quality === 0 ? 1.0 : (state.quality === 1 ? 1.5 : 2.0);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
+  sunLight.castShadow = state.quality >= 1;
+  bloomPass.enabled = state.quality >= 1;
+  updateTerrainChunks(true);
+  showToast(`Quality: ${qualityNames[state.quality]}`);
+});
+
+// Export Bridge Listeners
+document.getElementById('addWaypointBtn').addEventListener('click', () => {
+  const alt = Math.max(0, camera.position.y - (state.worldMode === 'procedural' ? Math.max(0, getTerrainHeight(camera.position.x, camera.position.z)) : 0));
+  state.waypoints.push({ pos: camera.position.clone(), alt });
+  renderWaypointList();
+  showToast(`Waypoint #${state.waypoints.length} recorded`);
+});
+document.getElementById('previewSplineBtn').addEventListener('click', () => {
+  if (state.waypoints.length < 2) { showToast('Drop at least 2 waypoints first'); return; }
+  state.previewingSpline = true; state.previewT = 0;
+  showToast('Playing Keyframe Spline Preview');
+});
+document.getElementById('clearWaypointsBtn').addEventListener('click', () => {
+  state.waypoints = []; state.previewingSpline = false; renderWaypointList();
+});
+document.getElementById('capStartBtn').addEventListener('click', () => captureCanvasFrame('start'));
+document.getElementById('capEndBtn').addEventListener('click', () => captureCanvasFrame('end'));
+document.getElementById('dlFramesBtn').addEventListener('click', () => {
+  if (!state.startFrameUrl && !state.endFrameUrl) { showToast('Capture Start or End frame first'); return; }
+  [['start', state.startFrameUrl], ['end', state.endFrameUrl]].forEach(([tag, url]) => {
+    if (!url) return;
+    const a = document.createElement('a');
+    a.href = url; a.download = `plane07-${tag}-frame.png`; a.click();
+  });
+});
+document.getElementById('compilePromptsBtn').addEventListener('click', compileNeuralPrompts);
+document.getElementById('copyOmniBtn').addEventListener('click', () => copyTextSafe(document.getElementById('omniPromptOut').value, 'Omni Video Prompt'));
+document.getElementById('copyGenieBtn').addEventListener('click', () => copyTextSafe(document.getElementById('geniePromptOut').value, 'Project Genie Prompt'));
+
+// Cesium Drawer Listeners
+document.querySelectorAll('#cesiumPresets .chip').forEach(ch => ch.addEventListener('click', () => {
+  document.getElementById('cesiumLat').value = ch.dataset.lat;
+  document.getElementById('cesiumLng').value = ch.dataset.lng;
+  cesiumDrone.lat = parseFloat(ch.dataset.lat);
+  cesiumDrone.lng = parseFloat(ch.dataset.lng);
+  cesiumDrone.alt = parseFloat(ch.dataset.alt) || 420;
+  showToast(`Selected ${ch.textContent}`);
+}));
+document.getElementById('launchCesiumBtn').addEventListener('click', activateCesiumTiles);
+document.getElementById('backToProcBtn').addEventListener('click', () => setWorldMode('procedural'));
+
+// Import Drawer Drag & Drop Listeners
+const dropZone = document.getElementById('fileDropZone');
+const fileInput = document.getElementById('scanFileInput');
+dropZone.addEventListener('click', () => fileInput.click());
+fileInput.addEventListener('change', (e) => handleScanFile(e.target.files[0]));
+dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('dragover'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+dropZone.addEventListener('drop', (e) => {
+  e.preventDefault(); dropZone.classList.remove('dragover');
+  if (e.dataTransfer.files && e.dataTransfer.files[0]) handleScanFile(e.dataTransfer.files[0]);
+});
+document.getElementById('loadSampleScanBtn').addEventListener('click', loadDemoCitadelScan);
+document.getElementById('clearImportBtn').addEventListener('click', () => {
+  while (importGroup.children.length) importGroup.remove(importGroup.children[0]);
+  document.getElementById('importStatusNote').textContent = 'Cleared imported scan.';
+  setWorldMode('procedural');
+});
+
+/* =========================================================================
+   10. WORLD MORPH INTERPOLATION & MAIN ANIMATION LOOP
+   ========================================================================= */
+function applyMorphStep(dt) {
+  if (state.morphT < 1.0) {
+    state.morphT = Math.min(1.0, state.morphT + dt / state.morphDuration);
+    const k = state.morphT * state.morphT * (3 - 2 * state.morphT);
+    for (const key in state.cur) {
+      if (state.cur[key] instanceof THREE.Color) {
+        state.cur[key].copy(state.from[key]).lerp(state.target[key], k);
+      } else {
+        state.cur[key] = THREE.MathUtils.lerp(state.from[key], state.target[key], k);
+      }
+    }
+    if (state.morphT >= 1.0) {
+      document.getElementById('morphStatus').textContent = 'LIVE · 1.5s INTERP';
+    }
+  }
+
+  // Push parameters to sky, sun, fog, terrain & water shaders
+  const elevRad = THREE.MathUtils.degToRad(state.cur.sunElev);
+  const azimRad = THREE.MathUtils.degToRad(state.cur.sunAzim);
+  const sunDir = new THREE.Vector3(
+    Math.cos(elevRad) * Math.sin(azimRad),
+    Math.sin(elevRad),
+    Math.cos(elevRad) * Math.cos(azimRad)
+  ).normalize();
+
+  sunLight.position.copy(camera.position).addScaledVector(sunDir, 260);
+  sunLight.color.copy(state.cur.sunColor);
+  skyUniforms.uSunDir.value.copy(sunDir);
+  skyUniforms.uTopColor.value.copy(state.cur.skyTop);
+  skyUniforms.uHorizonColor.value.copy(state.cur.skyHorizon);
+  skyUniforms.uSunColor.value.copy(state.cur.sunColor);
+
+  scene.fog.color.copy(state.cur.fogColor);
+  scene.fog.density = state.cur.fogDensity;
+
+  waterUniforms.uSunDir.value.copy(sunDir);
+  waterUniforms.uSunColor.value.copy(state.cur.sunColor);
+  waterUniforms.uDeepColor.value.copy(state.cur.waterDeep);
+  waterUniforms.uShallowColor.value.copy(state.cur.waterShallow);
+  waterUniforms.uSkyColor.value.copy(state.cur.skyHorizon);
+  waterUniforms.uRoughness.value = state.cur.waterRough;
+  waterUniforms.uFogColor.value.copy(state.cur.fogColor);
+  waterUniforms.uFogDensity.value = state.cur.fogDensity;
+
+  terrainUniforms.uRockTint.value.copy(state.cur.rockTint);
+  terrainUniforms.uMossTint.value.copy(state.cur.mossTint);
+  terrainUniforms.uSnowTint.value.copy(state.cur.snowTint);
+  terrainUniforms.uSnowLine.value = state.cur.snowLine;
+  outpostBeaconMat.color.copy(state.cur.emissiveAccent);
+
+  bloomPass.strength = state.cur.bloomStrength;
+  renderer.toneMappingExposure = state.cur.exposure;
+}
+
+// Resize handler
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  composer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// Initialize World Immediately on Load
+updateTerrainChunks(true);
+rebuildAutopilotCurve();
+
+let prevTime = performance.now();
+let fpsFrames = 0, fpsLast = performance.now(), hudAccum = 0;
+const horizonGroup = document.getElementById('horizonPitchRoll');
+const telemAlt = document.getElementById('telemAlt');
+const telemSpeed = document.getElementById('telemSpeed');
+const telemLens = document.getElementById('telemLens');
+const telemFps = document.getElementById('telemFps');
+const headingVal = document.getElementById('headingVal');
+
+function animate(now) {
+  requestAnimationFrame(animate);
+  const dt = Math.min(0.05, (now - prevTime) * 0.001);
+  prevTime = now;
+  const elapsed = now * 0.001;
+
+  skyUniforms.uTime.value = elapsed;
+  waterUniforms.uTime.value = elapsed;
+
+  applyMorphStep(dt);
+  updateDronePhysics(dt, elapsed);
+  if (state.worldMode === 'procedural') updateTerrainChunks(false);
+
+  if (state.worldMode !== 'cesium') {
+    composer.render();
+  }
+
+  // Telemetry & Artificial Horizon Update
+  fpsFrames++;
+  if (now - fpsLast >= 450) {
+    telemFps.textContent = String(Math.round(fpsFrames * 1000 / (now - fpsLast)));
+    fpsFrames = 0; fpsLast = now;
+  }
+
+  const degYaw = (((-THREE.MathUtils.radToDeg(drone.yaw)) % 360) + 360) % 360;
+  compassStrip.style.transform = `translateX(${-degYaw * 2.4}px)`;
+  headingVal.textContent = `${String(Math.round(degYaw)).padStart(3, '0')}°`;
+
+  const pitchPx = THREE.MathUtils.clamp(THREE.MathUtils.radToDeg(drone.pitch) * 1.4, -44, 44);
+  const rollDeg = THREE.MathUtils.radToDeg(drone.roll);
+  horizonGroup.setAttribute('transform', `translate(120, ${80 + pitchPx}) rotate(${-rollDeg})`);
+
+  hudAccum += dt;
+  if (hudAccum >= 0.08) {
+    hudAccum = 0;
+    const alt = state.worldMode === 'cesium'
+      ? cesiumDrone.alt
+      : Math.max(0, camera.position.y - (state.worldMode === 'procedural' ? Math.max(0, getTerrainHeight(camera.position.x, camera.position.z)) : 0));
+    telemAlt.textContent = `${alt.toFixed(1)} m`;
+    telemSpeed.textContent = `${drone.vel.length().toFixed(1)} m/s`;
+    const focalMm = Math.round(18 / Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)));
+    telemLens.textContent = `${focalMm} mm`;
+  }
+}
+requestAnimationFrame(animate);
+</script>
+</body>
+</html>

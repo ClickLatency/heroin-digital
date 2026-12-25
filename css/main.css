@@ -7688,3 +7688,132 @@ html[data-device="mobile"] #portalCipherDock .pcd-btns {
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
 }
+
+/* === V39.0 PLANE 07 SOCAL AR DRONE FLY-THROUGH HUD & GOOGLE 3D TILES BRIDGE === */
+.p7-cesium-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: none;
+  pointer-events: none;
+}
+.p7-cesium-layer.active {
+  display: block;
+}
+.p7-drone-hud {
+  position: fixed;
+  top: 102px;
+  right: 22px;
+  z-index: 44;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(5, 11, 22, 0.80);
+  border: 1px solid rgba(94, 252, 232, 0.36);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), 0 0 24px rgba(94, 252, 232, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-8px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  max-width: min(92vw, 440px);
+}
+.p7-drone-hud.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.p7-hud-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.p7-hud-badge {
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  color: #5EFCE8;
+  font-weight: 700;
+}
+.p7-hud-alt {
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  color: #F8C471;
+  font-weight: 600;
+}
+.p7-hud-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.p7-btn {
+  padding: 5px 9px;
+  border-radius: 8px;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: #DCEAF8;
+  background: rgba(14, 24, 42, 0.85);
+  border: 1px solid rgba(148, 210, 255, 0.28);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.p7-btn:hover {
+  border-color: #5EFCE8;
+  color: #5EFCE8;
+}
+.p7-btn.active {
+  background: rgba(94, 252, 232, 0.18);
+  border-color: #5EFCE8;
+  color: #5EFCE8;
+}
+.p7-btn.amber {
+  border-color: rgba(248, 196, 113, 0.45);
+  color: #F8C471;
+}
+.p7-btn.amber:hover {
+  background: rgba(248, 196, 113, 0.18);
+}
+html[data-device="mobile"] .p7-drone-hud {
+  top: 78px;
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+}
+html[data-device="mobile"] .p7-drone-hud.visible {
+  transform: translateX(-50%);
+}
+
+.p7-dest-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.p7-dest-btn {
+  padding: 4px 7px;
+  border-radius: 999px;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: #a9c5df;
+  background: rgba(12, 20, 36, 0.82);
+  border: 1px solid rgba(148, 210, 255, 0.22);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.p7-dest-btn:hover {
+  border-color: #5EFCE8;
+  color: #5EFCE8;
+}
+.p7-dest-btn.active {
+  background: rgba(94, 252, 232, 0.20);
+  border-color: #5EFCE8;
+  color: #5EFCE8;
+  box-shadow: 0 0 12px rgba(94, 252, 232, 0.25);
+}

@@ -67,7 +67,7 @@ export const PLANES = [
           },
           en: {
             tag: 'PLANE 01 // THE AI SOFTWARE FACTORY THRESHOLD (SINCE 2020)',
-            pillar: 'SLOW COOKING SINCE 2020. STEP THROUGH THE K-SHIELD STRAIGHT INTO THE 4D FORGE',
+            pillar: 'IN PRODUCTION SINCE 2020. STEP THROUGH THE K-SHIELD STRAIGHT INTO THE 4D FORGE',
             title: 'One forge, seven lanes. Built in-house since 2020.',
             lead: 'Every product here came out of the same workshop: multi-agent software, 3D replay parsers, custom hardware, and a live U18 esports operation running daily since 2020.',
             offshoots: [
@@ -426,7 +426,7 @@ export const PLANES = [
             ]
           },
           en: {
-            tag: 'PLANE 07 // SLOW COOKING SINCE 2020: B2B · B2C · NON-PROFIT & GLOBAL PARTNERS',
+            tag: 'PLANE 07 // SOCAL AR DRONE TOUR · TOURNAMENT OPS · BROADCAST STUDIO & PARTNERS',
             pillar: 'RED BULL · NORTON · RESPAWN · USA GAMES 2022 · NPAY KOREA · COPE // READY TO ACCELERATE',
             title: 'Still building in LA and Orange County since 2020.',
             lead: 'Over 1,000,000 community members, 1B+ clicks, retail placement for Casual Cannabis Company into Catalyst Dispensaries, XP League growth through its sale to Unleashed Brands, and BYTE expanding the full flywheel next.',
@@ -902,7 +902,7 @@ export const EXTRA_PLANE_EXAMPLES = {
         '6-2': {
           tag: 'PLANE 07 // B2B · B2C · NON-PROFIT & PARTNER ECOSYSTEM',
           titleJa: '2020年からの蓄積：3セクター運用力とグローバル協業実績',
-          titleEn: 'Slow Cooking Since 2020: B2B/B2C/Non-Profit & Partner Pedigree',
+          titleEn: 'In Production Since 2020: B2B/B2C/Non-Profit, Broadcast Studio & Partner Pedigree',
           img: 'assets/showcase-tactical-3d.webp',
           kpis: ['RED BULL · NORTON', 'RESPAWN · NPAY', 'USA GAMES · COPE'],
           bulletsJa: [
