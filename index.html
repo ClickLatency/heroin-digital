@@ -13065,11 +13065,7 @@
           mesh.position.set(...p);
           mol.add(mesh);
 
-          if (idx === 2 || idx === 8 || idx === 13) {
-            const vdw = new THREE.Mesh(vdwSphere, vdwShellMat);
-            vdw.position.set(...p);
-            mol.add(vdw);
-          }
+          // Removed extra translucent circle/sphere halos around isomer atoms for crisp scientific clarity.
           if (idx === 12 || (!isClosedRingTHC && idx === 13)) {
             const hMesh = new THREE.Mesh(hSphere, pbrHydrogenMat);
             hMesh.position.set(p[0] + 0.24, p[1] + (idx === 12 ? 0.22 : -0.22), p[2] + 0.14);
@@ -13220,6 +13216,7 @@
 
       // 2A) Δ9-THC Action Exhibit: Precision Golden Receptor Keyway Gate + Radiant Ignition Rings!
       const thcKeywayActionGroup = new THREE.Group();
+      thcKeywayActionGroup.visible = false;
       molecularStageGroup.add(thcKeywayActionGroup);
       const keywayOuterRing = new THREE.Mesh(
         new THREE.TorusGeometry(1.72, 0.032, 12, 64),
@@ -16477,7 +16474,7 @@
 
           const targetOuterAlpha = THREE.MathUtils.lerp(curEmo.outerAlpha, nxtEmo.outerAlpha, stageBlend);
           corticalShellFadeU.value += (targetOuterAlpha - corticalShellFadeU.value) * 0.10;
-          brainPointMat.opacity = 0.24 + corticalShellFadeU.value * 0.68;
+          brainPointMat.opacity = 0.44 + corticalShellFadeU.value * 0.50;
 
           // Highlight Cerebellum strongly in Stage 4 (Flow & Sensorimotor Precision), subtle baseline otherwise
           const isFlowStage = (emoIdx === 4) ? 1.0 : (emoIdx === 3 ? stageBlend : 0.0);
@@ -16570,9 +16567,9 @@
           const worldFocusB = nxtEmo.focusLocal.clone().applyMatrix4(brainAssembly.matrixWorld);
           const worldFocus = worldFocusA.lerp(worldFocusB, stageBlend);
 
-          const zoomClose = (emoIdx <= 2) ? -5.15 : -3.95; // Dive closer for deep subcortical stages 1..3!
-          camera.position.x += ((worldFocus.x * 0.45) - camera.position.x) * 0.08;
-          camera.position.y += ((2.42 + (worldFocus.y - 2.45) * 0.35) - camera.position.y) * 0.08;
+          const zoomClose = (emoIdx <= 2) ? -2.15 : -2.65; // Frame the entire brain unmistakably on all emotion stages!
+          camera.position.x += ((worldFocus.x * 0.25) - camera.position.x) * 0.08;
+          camera.position.y += ((2.48 + (worldFocus.y - 2.45) * 0.22) - camera.position.y) * 0.08;
           camera.position.z += (zoomClose - camera.position.z) * 0.07;
           camera.lookAt(worldFocus.x + curLookX * 0.75, worldFocus.y - 0.58 + curLookY * 0.42, worldFocus.z);
 
@@ -16640,8 +16637,8 @@
           gpcrCascadeGroup.visible = (progress >= 0.71 && progress < 0.855);
           dnaTowerGroup.visible = (progress >= 0.835);
           bgIsomerGalleryGroup.visible = (progress < 0.845);
-          thcKeywayActionGroup.visible = (compStageIdx === 0);
-          cbdShieldActionGroup.visible = (compStageIdx === 1);
+          thcKeywayActionGroup.visible = false;
+          cbdShieldActionGroup.visible = false;
           aeaSynapseActionGroup.visible = (compStageIdx === 2);
 
           // Gently float the 8 deep-field background gallery isomers so the room feels like a living molecular exhibition!
