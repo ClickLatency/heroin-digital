@@ -2207,11 +2207,11 @@ export function startAppCore() {
       portalLaserSeam.position.set(0, 2.55, 0.18);
       gateArchGroup.add(portalLaserSeam);
 
-      // 4) 3 Physically Embedded Concentric 3D Cipher Rings INSIDE the Gate Portal
+      // 4) 3 Physically Embedded Concentric 3D Cipher Rings INSIDE the Gate Portal (V38.0 High-Visibility + Wide Hit Zones)
       const portalCipherSpec = [
-        { rad: 2.98, tube: 0.065, col: 0xf8c471, em: 0x5c3409 }, // Outer Gold
-        { rad: 2.42, tube: 0.060, col: 0x38bdf8, em: 0x0b3a55 }, // Middle Cyan
-        { rad: 1.88, tube: 0.055, col: 0xa78bfa, em: 0x2e1065 }  // Inner Violet
+        { rad: 3.02, tube: 0.088, col: 0xf8c471, em: 0xd97706 }, // Outer Gold
+        { rad: 2.44, tube: 0.082, col: 0x38bdf8, em: 0x0284c7 }, // Middle Cyan
+        { rad: 1.88, tube: 0.076, col: 0xa78bfa, em: 0x7c3aed }  // Inner Violet
       ];
       const portalCipherRingGroups = [];
       const portalCipherHitMeshes = [];
@@ -2219,26 +2219,35 @@ export function startAppCore() {
 
       portalCipherSpec.forEach((sp, rIdx) => {
         const rg = new THREE.Group();
-        rg.position.z = 0.08 + rIdx * 0.03;
+        rg.position.z = 0.16 + rIdx * 0.04;
         const rMat = new THREE.MeshPhysicalMaterial({
           color: sp.col,
           emissive: sp.em,
-          emissiveIntensity: 0.85,
-          metalness: 0.88,
-          roughness: 0.22,
+          emissiveIntensity: 1.65,
+          metalness: 0.72,
+          roughness: 0.18,
           clearcoat: 1.0
         });
-        const rTorus = new THREE.Mesh(new THREE.TorusGeometry(sp.rad, sp.tube, 20, 72), rMat);
+        const rTorus = new THREE.Mesh(new THREE.TorusGeometry(sp.rad, sp.tube, 22, 80), rMat);
         rTorus.userData.cipherRingIdx = rIdx;
         rg.add(rTorus);
         portalCipherHitMeshes.push(rTorus);
 
+        // Wide invisible raycast hit annulus so clicking anywhere along the ring rotates it effortlessly
+        const hitBand = new THREE.Mesh(
+          new THREE.RingGeometry(sp.rad - 0.27, sp.rad + 0.27, 48),
+          new THREE.MeshBasicMaterial({ color: sp.col, transparent: true, opacity: 0.001, side: THREE.DoubleSide, depthWrite: false })
+        );
+        hitBand.userData.cipherRingIdx = rIdx;
+        rg.add(hitBand);
+        portalCipherHitMeshes.push(hitBand);
+
         // Glowing 3D Crystal Alignment Beacon mounted at 12 o'clock (y = +rad)
         const beaconMat = new THREE.MeshStandardMaterial({
-          color: sp.col, emissive: sp.col, emissiveIntensity: 1.8, metalness: 0.2, roughness: 0.1
+          color: 0xffffff, emissive: sp.col, emissiveIntensity: 2.8, metalness: 0.1, roughness: 0.1
         });
-        const beacon = new THREE.Mesh(new THREE.OctahedronGeometry(0.16, 0), beaconMat);
-        beacon.position.set(0, sp.rad, 0.08);
+        const beacon = new THREE.Mesh(new THREE.OctahedronGeometry(0.25, 0), beaconMat);
+        beacon.position.set(0, sp.rad, 0.12);
         beacon.userData.cipherRingIdx = rIdx;
         rg.add(beacon);
         portalCipherHitMeshes.push(beacon);
@@ -15024,22 +15033,30 @@ Seal: ${computeVouchSeal(role + '|' + name + '|' + body)}`);
       });
       const _gateRaycaster = new THREE.Raycaster();
       const _gatePtr = new THREE.Vector2();
-      if (renderer && renderer.domElement) {
-        renderer.domElement.addEventListener('pointerdown', ev => {
-          const arrEl = document.getElementById('arrivalGate');
-          if (arrEl && !arrEl.classList.contains('hidden')) return;
-          if (activePlaneIdx !== 0 || gatePuzzleUnlocked) return;
-          if (typeof portalCipherHitMeshes === 'undefined' || !portalCipherHitMeshes.length) return;
-          const rc = renderer.domElement.getBoundingClientRect();
-          _gatePtr.x = ((ev.clientX - rc.left) / rc.width) * 2 - 1;
-          _gatePtr.y = -((ev.clientY - rc.top) / rc.height) * 2 + 1;
-          _gateRaycaster.setFromCamera(_gatePtr, camera);
-          const hits = _gateRaycaster.intersectObjects(portalCipherHitMeshes, false);
-          if (hits.length > 0 && typeof hits[0].object.userData.cipherRingIdx === 'number') {
-            rotateGateRing(hits[0].object.userData.cipherRingIdx);
-          }
-        });
+      function _raycastPortalRings(ev) {
+        const arrEl = document.getElementById('arrivalGate');
+        if (arrEl && !arrEl.classList.contains('hidden')) return null;
+        if (activePlaneIdx !== 0 || gatePuzzleUnlocked) return null;
+        if (!renderer || !renderer.domElement || typeof portalCipherHitMeshes === 'undefined' || !portalCipherHitMeshes.length) return null;
+        const rc = renderer.domElement.getBoundingClientRect();
+        _gatePtr.x = ((ev.clientX - rc.left) / rc.width) * 2 - 1;
+        _gatePtr.y = -((ev.clientY - rc.top) / rc.height) * 2 + 1;
+        _gateRaycaster.setFromCamera(_gatePtr, camera);
+        const hits = _gateRaycaster.intersectObjects(portalCipherHitMeshes, false);
+        return (hits.length > 0 && typeof hits[0].object.userData.cipherRingIdx === 'number')
+          ? hits[0].object.userData.cipherRingIdx
+          : null;
       }
+      window.addEventListener('pointermove', ev => {
+        if (!renderer || !renderer.domElement) return;
+        const hitIdx = _raycastPortalRings(ev);
+        renderer.domElement.style.cursor = (hitIdx !== null) ? 'pointer' : '';
+      }, { passive: true });
+      window.addEventListener('pointerdown', ev => {
+        if (ev.target && ev.target.closest && ev.target.closest('button, a, input, textarea, .story-stage, .control-dock, .footer-actions, .portal-cipher-dock, .modal, .dealroom-modal, .arena-modal, .vouch-modal')) return;
+        const hitIdx = _raycastPortalRings(ev);
+        if (hitIdx !== null) rotateGateRing(hitIdx);
+      });
 
       // V36.0 Size/Scaling-Aware Platform Viewport Sync (Desktop / Tablet / Mobile)
       function syncPlatformViewportScale() {
