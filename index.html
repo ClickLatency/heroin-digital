@@ -12422,7 +12422,156 @@
         return { grp, mats, halos, spec };
       });
 
-      // V22.0 PLANE 05 SEMI-OPAQUE 3D fMRI DIAGNOSTIC SLICE PLATES OFF TO THE LEFT SIDE (Sagittal, Coronal & Axial Views!)
+      // =====================================================================
+      // V25.2 PLANE 05 ARTICULATED HOLOGRAPHIC 3D HUMAN FIGURE
+      // Demonstrates live body language & posture for each active emotion stage
+      // (01 Fear Recoil · 02 Isolation Slump · 03 Drive Reach · 04 Belonging Open · 05 Flow Mastery)
+      // =====================================================================
+      const holoHumanGroup = new THREE.Group();
+      holoHumanGroup.position.set(2.15, 0.92, -7.85);
+      holoHumanGroup.rotation.y = -0.38;
+      w3.add(holoHumanGroup);
+
+      const holoBodyMat = new THREE.MeshPhysicalMaterial({
+        color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.45,
+        roughness: 0.18, metalness: 0.25, clearcoat: 1.0,
+        transparent: true, opacity: 0.36, depthWrite: false
+      });
+      const holoWireMat = new THREE.MeshBasicMaterial({
+        color: 0x7dd3fc, wireframe: true, transparent: true, opacity: 0.28,
+        blending: THREE.AdditiveBlending, depthWrite: false
+      });
+      const holoJointMat = new THREE.MeshBasicMaterial({
+        color: 0xf8fafc, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending, depthWrite: false
+      });
+
+      function addHoloPart(parent, geo, x, y, z, rx, ry, rz) {
+        const m = new THREE.Mesh(geo, holoBodyMat);
+        m.position.set(x, y, z);
+        if (rx) m.rotation.x = rx;
+        if (ry) m.rotation.y = ry;
+        if (rz) m.rotation.z = rz;
+        const w = new THREE.Mesh(geo, holoWireMat);
+        m.add(w);
+        parent.add(m);
+        return m;
+      }
+
+      // Holographic base pedestal ring
+      const holoPedestalMat = new THREE.MeshBasicMaterial({
+        color: 0x38bdf8, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false
+      });
+      const holoPedRing = new THREE.Mesh(new THREE.RingGeometry(0.46, 0.54, 48), holoPedestalMat);
+      holoPedRing.rotation.x = -Math.PI / 2;
+      holoPedRing.position.y = -0.02;
+      holoHumanGroup.add(holoPedRing);
+      const holoPedInner = new THREE.Mesh(new THREE.RingGeometry(0.18, 0.22, 32), holoPedestalMat);
+      holoPedInner.rotation.x = -Math.PI / 2;
+      holoPedInner.position.y = -0.01;
+      holoHumanGroup.add(holoPedInner);
+
+      // Pelvis / Root
+      const hPelvis = new THREE.Group();
+      hPelvis.position.set(0, 1.04, 0);
+      holoHumanGroup.add(hPelvis);
+      addHoloPart(hPelvis, new THREE.CylinderGeometry(0.17, 0.145, 0.22, 14), 0, 0, 0);
+
+      // Spine / Torso Pivot
+      const hSpine = new THREE.Group();
+      hSpine.position.set(0, 0.12, 0);
+      hPelvis.add(hSpine);
+      addHoloPart(hSpine, new THREE.CylinderGeometry(0.21, 0.155, 0.54, 16), 0, 0.29, 0);
+      // Ribcage / Chest volume
+      addHoloPart(hSpine, new THREE.SphereGeometry(0.215, 16, 12), 0, 0.44, 0.015).scale.set(1.12, 0.96, 0.72);
+      // Heart / limbic glow core inside torso
+      const hHeartGlow = new THREE.Mesh(new THREE.SphereGeometry(0.068, 12, 10), holoJointMat);
+      hHeartGlow.position.set(0.03, 0.44, 0.09);
+      hSpine.add(hHeartGlow);
+
+      // Neck & Sculpted Head Pivot
+      const hHead = new THREE.Group();
+      hHead.position.set(0, 0.62, 0);
+      hSpine.add(hHead);
+      addHoloPart(hHead, new THREE.CylinderGeometry(0.068, 0.082, 0.14, 12), 0, 0.05, 0);
+      addHoloPart(hHead, new THREE.SphereGeometry(0.155, 18, 16), 0, 0.22, 0.01).scale.set(0.86, 1.08, 0.96);
+      // Glowing miniature brain core visible inside the holographic head
+      const hBrainCore = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 10), holoJointMat);
+      hBrainCore.position.set(0, 0.24, 0.0);
+      hBrainCore.scale.set(0.95, 0.85, 1.08);
+      hHead.add(hBrainCore);
+
+      // Left & Right Arms (Shoulder -> Upper Arm -> Elbow -> Forearm -> Hand)
+      function buildHoloArm(side) {
+        const sh = new THREE.Group();
+        sh.position.set(side * 0.285, 0.52, 0);
+        hSpine.add(sh);
+        sh.add(new THREE.Mesh(new THREE.SphereGeometry(0.062, 10, 8), holoJointMat));
+        addHoloPart(sh, new THREE.CylinderGeometry(0.058, 0.048, 0.34, 10), 0, -0.18, 0);
+        const el = new THREE.Group();
+        el.position.set(0, -0.35, 0);
+        sh.add(el);
+        el.add(new THREE.Mesh(new THREE.SphereGeometry(0.046, 10, 8), holoJointMat));
+        addHoloPart(el, new THREE.CylinderGeometry(0.046, 0.036, 0.30, 10), 0, -0.16, 0);
+        const hand = new THREE.Mesh(new THREE.SphereGeometry(0.048, 10, 8), holoJointMat);
+        hand.position.set(0, -0.33, 0.01);
+        hand.scale.set(0.75, 1.15, 0.45);
+        el.add(hand);
+        return { sh, el };
+      }
+      const hArmL = buildHoloArm(-1);
+      const hArmR = buildHoloArm(1);
+
+      // Left & Right Legs (grounded cleanly on pedestal y = 0)
+      function buildHoloLeg(side) {
+        const hip = new THREE.Group();
+        hip.position.set(side * 0.11, -0.10, 0);
+        hPelvis.add(hip);
+        addHoloPart(hip, new THREE.CylinderGeometry(0.078, 0.060, 0.46, 10), 0, -0.24, 0);
+        const knee = new THREE.Group();
+        knee.position.set(0, -0.46, 0);
+        hip.add(knee);
+        addHoloPart(knee, new THREE.CylinderGeometry(0.056, 0.042, 0.44, 10), 0, -0.23, 0);
+        const foot = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.045, 0.19), holoBodyMat);
+        foot.position.set(0, -0.46, 0.045);
+        knee.add(foot);
+        return { hip, knee };
+      }
+      const hLegL = buildHoloLeg(-1);
+      const hLegR = buildHoloLeg(1);
+
+      // Target pose library for the 5 Emotional Stages
+      const HOLO_EMOTION_POSES = [
+        // 0: FEAR & THREAT VIGILANCE (recoil back, hunched shoulders, forearms raised defensively)
+        { spX: -0.18, spY: -0.06, hdX: 0.12, hdY: 0.25, shLX: -1.15, shLZ: -0.28, elLX: -1.35, shRX: -1.25, shRZ: 0.26, elRX: -1.42, hipX: 0.14, kneeX: 0.24, pelY: 0.96 },
+        // 1: ISOLATION & SOCIAL PAIN (head bowed, shoulders slumped forward, arms hugged across chest)
+        { spX: 0.28, spY: 0.0, hdX: 0.44, hdY: -0.10, shLX: -0.82, shLZ: 0.46, elLX: -1.55, shRX: -0.86, shRZ: -0.46, elRX: -1.58, hipX: 0.04, kneeX: 0.08, pelY: 1.00 },
+        // 2: CURIOSITY & DOPAMINE DRIVE (forward lean, head lifted, right arm reaching forward/up)
+        { spX: 0.16, spY: 0.10, hdX: -0.16, hdY: -0.12, shLX: -0.25, shLZ: -0.18, elLX: -0.45, shRX: -1.48, shRZ: 0.16, elRX: -0.35, hipX: -0.06, kneeX: 0.08, pelY: 1.06 },
+        // 3: BELONGING & TRUST (open relaxed shoulders, warm receptive open-palm arms)
+        { spX: -0.04, spY: 0.0, hdX: -0.08, hdY: 0.0, shLX: -0.58, shLZ: -0.58, elLX: -0.62, shRX: -0.58, shRZ: 0.58, elRX: -0.62, hipX: 0.0, kneeX: 0.02, pelY: 1.05 },
+        // 4: SOVEREIGN FLOW & MASTERY (poised upright stance, balanced calm focus hands)
+        { spX: 0.0, spY: 0.05, hdX: -0.03, hdY: -0.05, shLX: -0.95, shLZ: -0.22, elLX: -1.05, shRX: -0.95, shRZ: 0.22, elRX: -1.05, hipX: 0.0, kneeX: 0.0, pelY: 1.06 }
+      ];
+
+      // Subtle holographic floating emotion ring + label below figure
+      let holoHumanStageLbl = null;
+      (function() {
+        const cv = document.createElement('canvas');
+        cv.width = 256; cv.height = 48;
+        const ctx = cv.getContext('2d');
+        ctx.fillStyle = 'rgba(4,9,20,0.72)'; ctx.fillRect(4,4,248,40);
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.strokeRect(5,5,246,38);
+        ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 14px monospace';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('LIVE BEHAVIORAL MODEL', 128, 24);
+        const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, opacity: 0.85, depthWrite: false }));
+        sp.position.set(0, -0.22, 0.25);
+        sp.scale.set(1.55, 0.29, 1);
+        holoHumanGroup.add(sp);
+        holoHumanStageLbl = sp;
+      })();
+
+            // V22.0 PLANE 05 SEMI-OPAQUE 3D fMRI DIAGNOSTIC SLICE PLATES OFF TO THE LEFT SIDE (Sagittal, Coronal & Axial Views!)
       // Provides live orthogonal MRI anatomical cross-sections showing the exact active subcortical & cortical hotspots for each emotion stage!
       const mriSideGalleryGroup = new THREE.Group();
       mriSideGalleryGroup.position.set(-3.35, 2.68, -8.85);
@@ -16567,7 +16716,7 @@
           const worldFocusB = nxtEmo.focusLocal.clone().applyMatrix4(brainAssembly.matrixWorld);
           const worldFocus = worldFocusA.lerp(worldFocusB, stageBlend);
 
-          const zoomClose = (emoIdx <= 2) ? -2.15 : -2.65; // Frame the entire brain unmistakably on all emotion stages!
+          const zoomClose = (emoIdx <= 2) ? -3.15 : -3.05; // Sweet-spot framing: bold full brain + side MRI triad + holographic human!
           camera.position.x += ((worldFocus.x * 0.25) - camera.position.x) * 0.08;
           camera.position.y += ((2.48 + (worldFocus.y - 2.45) * 0.22) - camera.position.y) * 0.08;
           camera.position.z += (zoomClose - camera.position.z) * 0.07;
@@ -16600,6 +16749,39 @@
             mtArr[idx * 6 + 3] = worldFocus.x; mtArr[idx * 6 + 4] = worldFocus.y; mtArr[idx * 6 + 5] = worldFocus.z;
           });
           mriTetherGeo.attributes.position.needsUpdate = true;
+
+          // V25.2 Animate Articulated Holographic Human Posture & Color to match active Emotion Stage!
+          const pA = HOLO_EMOTION_POSES[emoIdx] || HOLO_EMOTION_POSES[0];
+          const pB = HOLO_EMOTION_POSES[nextEmoIdx] || pA;
+          const bL = (k) => THREE.MathUtils.lerp(pA[k], pB[k], stageBlend);
+          const breath = Math.sin(t * (emoIdx === 0 ? 5.8 : 2.1)) * (emoIdx === 0 ? 0.03 : 0.015);
+          const scanHead = (emoIdx === 0) ? Math.sin(t * 4.4) * 0.22 : (emoIdx === 1 ? Math.sin(t * 1.1) * 0.08 : 0.0);
+          const shake = (emoIdx === 0) ? Math.sin(t * 24.0) * 0.012 : 0.0;
+
+          holoBodyMat.color.setHex(curEmo.hex);
+          holoBodyMat.emissive.setHex(curEmo.hex);
+          holoWireMat.color.setHex(curEmo.hex);
+          holoPedestalMat.color.setHex(curEmo.hex);
+          holoPedRing.rotation.z = t * 0.45;
+          holoPedInner.rotation.z = -t * 0.72;
+
+          hPelvis.position.y += ((bL('pelY') + breath) - hPelvis.position.y) * 0.1;
+          hSpine.rotation.x += ((bL('spX') + breath * 1.2) - hSpine.rotation.x) * 0.1;
+          hSpine.rotation.y += ((bL('spY') + shake) - hSpine.rotation.y) * 0.1;
+          hHead.rotation.x += (bL('hdX') - hHead.rotation.x) * 0.1;
+          hHead.rotation.y += ((bL('hdY') + scanHead) - hHead.rotation.y) * 0.12;
+          hArmL.sh.rotation.x += (bL('shLX') - hArmL.sh.rotation.x) * 0.1;
+          hArmL.sh.rotation.z += (bL('shLZ') - hArmL.sh.rotation.z) * 0.1;
+          hArmL.el.rotation.x += (bL('elLX') - hArmL.el.rotation.x) * 0.1;
+          hArmR.sh.rotation.x += (bL('shRX') - hArmR.sh.rotation.x) * 0.1;
+          hArmR.sh.rotation.z += (bL('shRZ') - hArmR.sh.rotation.z) * 0.1;
+          hArmR.el.rotation.x += (bL('elRX') - hArmR.el.rotation.x) * 0.1;
+          hLegL.hip.rotation.x += (bL('hipX') - hLegL.hip.rotation.x) * 0.1;
+          hLegL.knee.rotation.x += (bL('kneeX') - hLegL.knee.rotation.x) * 0.1;
+          hLegR.hip.rotation.x += (bL('hipX') - hLegR.hip.rotation.x) * 0.1;
+          hLegR.knee.rotation.x += (bL('kneeX') - hLegR.knee.rotation.x) * 0.1;
+          holoHumanGroup.position.set(worldFocus.x + 2.35, 1.02, worldFocus.z + 0.72);
+          holoHumanGroup.lookAt(camera.position.x - 0.9, 1.8, camera.position.z);
 
           // Update #brainEmotionHud live stage readout & active color-coded pill
           if (typeof updateBrainEmotionHud === 'function') {
