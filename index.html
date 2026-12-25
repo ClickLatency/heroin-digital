@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja" translate="no" class="notranslate">
 <head>
+  <!-- heroin.digital v27.0 // ACES Filmic Look-Dev + Procedural GLSL SDF + 30deg Isometric SVG + 4K/WebM Export -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>KAZZ // 超次元統括機構 · SOVEREIGN ARCHITECTURE</title>
@@ -6395,6 +6396,210 @@
       visibility: hidden !important;
     }
 
+
+    /* V27.0 Look-Dev Glassmorphism Drawer & 30-deg Isometric SVG */
+    .iso-byte-card {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(248, 196, 113, 0.24);
+      background: radial-gradient(circle at 18% 20%, rgba(28, 41, 66, 0.55), rgba(6, 10, 20, 0.92));
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .iso-byte-visual {
+      flex: 0 0 190px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .iso-byte-svg {
+      width: 190px;
+      height: auto;
+      overflow: visible;
+    }
+    .iso-byte-meta {
+      flex: 1 1 240px;
+      min-width: 210px;
+    }
+    .iso-byte-tiers {
+      margin-top: 8px;
+      display: grid;
+      gap: 4px;
+      font-size: 11px;
+      color: #CBD5E1;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .iso-byte-tiers span {
+      display: inline-block;
+      width: 58px;
+      font-weight: 700;
+    }
+    @keyframes isoFloat1 {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+    @keyframes isoFloat2 {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4.5px); }
+    }
+    @keyframes isoFloat3 {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6.5px); }
+    }
+    @keyframes isoLedPulse {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+    .iso-tier-1 { animation: isoFloat1 4.6s ease-in-out infinite; }
+    .iso-tier-2 { animation: isoFloat2 4.6s ease-in-out 0.35s infinite; }
+    .iso-tier-3 { animation: isoFloat3 4.6s ease-in-out 0.7s infinite; }
+    .iso-led-pulse { animation: isoLedPulse 2.4s ease-in-out infinite; }
+
+    /* Minimal Look-Dev Glassmorphism Overlay (Toggle via G) */
+    #lookdevToggleBtn {
+      position: fixed;
+      left: 16px;
+      bottom: 64px;
+      z-index: 62;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(144, 224, 239, 0.28);
+      background: rgba(6, 11, 22, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #90E0EF;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+      opacity: 0.72;
+    }
+    #lookdevToggleBtn:hover, #lookdevToggleBtn.open {
+      opacity: 1;
+      border-color: rgba(248, 196, 113, 0.65);
+      color: #F8C471;
+      background: rgba(10, 16, 30, 0.88);
+    }
+    #lookdevRecBadge {
+      position: fixed;
+      top: 66px;
+      right: 18px;
+      z-index: 95;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(248, 113, 113, 0.65);
+      background: rgba(24, 8, 12, 0.88);
+      color: #FCA5A5;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      display: none;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.35);
+    }
+    #lookdevRecBadge.active { display: inline-flex; }
+    .ld-rec-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #EF4444;
+      animation: isoLedPulse 0.9s ease-in-out infinite;
+    }
+    #lookdevPanel {
+      position: fixed;
+      left: 16px;
+      bottom: 98px;
+      z-index: 64;
+      width: 248px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(248, 196, 113, 0.30);
+      background: rgba(6, 10, 20, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+      color: #E2E8F0;
+      font-family: 'JetBrains Mono', monospace;
+      display: none;
+    }
+    #lookdevPanel.open { display: block; }
+    .ld-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      color: #F8C471;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .ld-close {
+      background: transparent;
+      border: none;
+      color: #94A3B8;
+      cursor: pointer;
+      font-size: 12px;
+      padding: 0 2px;
+    }
+    .ld-close:hover { color: #F8FAFC; }
+    .ld-row { margin-bottom: 9px; }
+    .ld-lbl {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9.5px;
+      color: #CBD5E1;
+      margin-bottom: 4px;
+    }
+    .ld-val { color: #5EFCE8; font-weight: 700; }
+    .ld-slider {
+      width: 100%;
+      accent-color: #F8C471;
+      height: 4px;
+      cursor: pointer;
+    }
+    .ld-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .ld-btn {
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(94, 252, 232, 0.34);
+      background: rgba(12, 24, 38, 0.78);
+      color: #E2E8F0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .ld-btn:hover {
+      border-color: #F8C471;
+      background: rgba(248, 196, 113, 0.14);
+      color: #FFE4B5;
+    }
+    .ld-hint {
+      margin-top: 7px;
+      font-size: 8.5px;
+      color: #64748B;
+      text-align: center;
+      letter-spacing: 0.08em;
+    }
+    @media (max-width: 680px) {
+      #lookdevToggleBtn { bottom: 118px; left: 10px; font-size: 8.5px; padding: 4px 8px; }
+      #lookdevPanel { bottom: 148px; left: 10px; width: 226px; }
+    }
+
   </style>
 </head>
 <body>
@@ -7154,6 +7359,78 @@
               </svg>
               <div class="brand-logo-name">WEED FOR WARRIORS</div>
               <div class="brand-logo-sub">Events &amp; Campaigns</div>
+            </div>
+          </div>
+        </div>
+
+        
+        <!-- V27.0 Crisp Animated 30-Degree Isometric 3D SVG: BYTE Sovereign Stack -->
+        <div class="iso-byte-card">
+          <div class="iso-byte-visual">
+            <svg class="iso-byte-svg" viewBox="0 0 320 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BYTE Sovereign 30-Degree Isometric Architecture Stack">
+              <defs>
+                <!-- Directional top-right key light gradients -->
+                <linearGradient id="isoTopObs" x1="100%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#27364F"/>
+                  <stop offset="100%" stop-color="#111A2B"/>
+                </linearGradient>
+                <linearGradient id="isoLeftObs" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#121B2E"/>
+                  <stop offset="100%" stop-color="#070B14"/>
+                </linearGradient>
+                <linearGradient id="isoRightObs" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1C2942"/>
+                  <stop offset="100%" stop-color="#0A101D"/>
+                </linearGradient>
+                <linearGradient id="isoTopGold" x1="100%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FFE2A8"/>
+                  <stop offset="100%" stop-color="#E59A4B"/>
+                </linearGradient>
+                <linearGradient id="isoLeftGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#B66E2E"/>
+                  <stop offset="100%" stop-color="#6B3C14"/>
+                </linearGradient>
+                <linearGradient id="isoRightGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#D98B42"/>
+                  <stop offset="100%" stop-color="#8A4F1C"/>
+                </linearGradient>
+                <linearGradient id="isoTopIce" x1="100%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#9DFCF0"/>
+                  <stop offset="100%" stop-color="#38BDF8"/>
+                </linearGradient>
+                <linearGradient id="isoLeftIce" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#165C7D"/>
+                  <stop offset="100%" stop-color="#0A2B3F"/>
+                </linearGradient>
+                <linearGradient id="isoRightIce" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#2286A8"/>
+                  <stop offset="100%" stop-color="#0F425C"/>
+                </linearGradient>
+                <filter id="isoGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="2.4" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+                <filter id="isoSoftShadow" x="-25%" y="-25%" width="150%" height="150%">
+                  <feGaussianBlur stdDeviation="5.5"/>
+                </filter>
+              </defs>
+              <polygon points="160.00,92.00 246.60,142.00 160.00,192.00 73.40,142.00" fill="rgba(0,0,0,0.52)" filter="url(#isoSoftShadow)"/>
+              <path d="M 113.23,107.00 L 102.84,101.00 L 102.84,35.00 L 125.36,48.00" fill="none" stroke="#5EFCE8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" filter="url(#isoGlow)"/><path d="M 208.50,108.00 L 218.89,102.00 L 218.89,69.00 L 203.30,78.00" fill="none" stroke="#F8C471" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.85" filter="url(#isoGlow)"/><path d="M 213.69,137.00 L 224.09,143.00 L 224.09,76.00 L 201.57,63.00" fill="none" stroke="#A78BFA" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" filter="url(#isoGlow)"/>
+              <g class="iso-tier-1"><polygon points="160.00,72.00 236.21,116.00 160.00,160.00 83.79,116.00" fill="url(#isoTopObs)" stroke="rgba(94,252,232,0.42)" stroke-width="0.9" stroke-linejoin="round"/><polygon points="83.79,116.00 160.00,160.00 160.00,176.00 83.79,132.00" fill="url(#isoLeftObs)" stroke="rgba(94,252,232,0.42)" stroke-width="0.9" stroke-linejoin="round"/><polygon points="236.21,116.00 160.00,160.00 160.00,176.00 236.21,132.00" fill="url(#isoRightObs)" stroke="rgba(94,252,232,0.42)" stroke-width="0.9" stroke-linejoin="round"/><polygon points="160.00,80.00 215.43,112.00 160.00,144.00 104.57,112.00" fill="url(#isoTopIce)" stroke="rgba(94,252,232,0.55)" stroke-width="0.7" stroke-linejoin="round"/><polygon points="104.57,112.00 160.00,144.00 160.00,148.00 104.57,116.00" fill="url(#isoLeftIce)" stroke="rgba(94,252,232,0.55)" stroke-width="0.7" stroke-linejoin="round"/><polygon points="215.43,112.00 160.00,144.00 160.00,148.00 215.43,116.00" fill="url(#isoRightIce)" stroke="rgba(94,252,232,0.55)" stroke-width="0.7" stroke-linejoin="round"/><circle cx="99.38" cy="133.00" r="2.0" fill="#5EFCE8" filter="url(#isoGlow)" class="iso-led-pulse"/><circle cx="109.77" cy="139.00" r="2.0" fill="#5EFCE8" filter="url(#isoGlow)" class="iso-led-pulse"/><circle cx="217.16" cy="135.00" r="2.0" fill="#F8C471" filter="url(#isoGlow)" class="iso-led-pulse"/><circle cx="206.77" cy="141.00" r="2.0" fill="#5EFCE8" filter="url(#isoGlow)" class="iso-led-pulse"/></g>
+              <g class="iso-tier-2"><polygon points="160.00,45.00 225.82,83.00 160.00,121.00 94.18,83.00" fill="url(#isoTopObs)" stroke="rgba(248,196,113,0.45)" stroke-width="0.9" stroke-linejoin="round"/><polygon points="94.18,83.00 160.00,121.00 160.00,136.00 94.18,98.00" fill="url(#isoLeftObs)" stroke="rgba(248,196,113,0.45)" stroke-width="0.9" stroke-linejoin="round"/><polygon points="225.82,83.00 160.00,121.00 160.00,136.00 225.82,98.00" fill="url(#isoRightObs)" stroke="rgba(248,196,113,0.45)" stroke-width="0.9" stroke-linejoin="round"/><polygon points="160.00,55.00 201.57,79.00 160.00,103.00 118.43,79.00" fill="url(#isoTopGold)" stroke="rgba(248,196,113,0.65)" stroke-width="0.75" stroke-linejoin="round"/><polygon points="118.43,79.00 160.00,103.00 160.00,107.00 118.43,83.00" fill="url(#isoLeftGold)" stroke="rgba(248,196,113,0.65)" stroke-width="0.75" stroke-linejoin="round"/><polygon points="201.57,79.00 160.00,103.00 160.00,107.00 201.57,83.00" fill="url(#isoRightGold)" stroke="rgba(248,196,113,0.65)" stroke-width="0.75" stroke-linejoin="round"/><circle cx="109.77" cy="100.00" r="2.1" fill="#F8C471" filter="url(#isoGlow)" class="iso-led-pulse"/><circle cx="120.16" cy="106.00" r="2.1" fill="#F8C471" filter="url(#isoGlow)" class="iso-led-pulse"/><circle cx="206.77" cy="102.00" r="2.1" fill="#5EFCE8" filter="url(#isoGlow)" class="iso-led-pulse"/></g>
+              <g class="iso-tier-3"><polygon points="160.00,20.00 211.96,50.00 160.00,80.00 108.04,50.00" fill="url(#isoTopObs)" stroke="rgba(167,139,250,0.55)" stroke-width="0.95" stroke-linejoin="round"/><polygon points="108.04,50.00 160.00,80.00 160.00,94.00 108.04,64.00" fill="url(#isoLeftObs)" stroke="rgba(167,139,250,0.55)" stroke-width="0.95" stroke-linejoin="round"/><polygon points="211.96,50.00 160.00,80.00 160.00,94.00 211.96,64.00" fill="url(#isoRightObs)" stroke="rgba(167,139,250,0.55)" stroke-width="0.95" stroke-linejoin="round"/><polygon points="160.00,24.00 184.25,38.00 160.00,52.00 135.75,38.00" fill="url(#isoTopGold)" stroke="rgba(255,230,170,0.85)" stroke-width="0.9" stroke-linejoin="round"/><polygon points="135.75,38.00 160.00,52.00 160.00,64.00 135.75,50.00" fill="url(#isoLeftGold)" stroke="rgba(255,230,170,0.85)" stroke-width="0.9" stroke-linejoin="round"/><polygon points="184.25,38.00 160.00,52.00 160.00,64.00 184.25,50.00" fill="url(#isoRightGold)" stroke="rgba(255,230,170,0.85)" stroke-width="0.9" stroke-linejoin="round"/><circle cx="121.89" cy="65.00" r="2.2" fill="#A78BFA" filter="url(#isoGlow)" class="iso-led-pulse"/><circle cx="134.02" cy="72.00" r="2.2" fill="#5EFCE8" filter="url(#isoGlow)" class="iso-led-pulse"/><circle cx="194.64" cy="67.00" r="2.2" fill="#F8C471" filter="url(#isoGlow)" class="iso-led-pulse"/></g>
+            </svg>
+          </div>
+          <div class="iso-byte-meta">
+            <div class="mono text-[9px] tracking-[0.18em]" style="color: #F8C471;">BYTE // 30° ISOMETRIC FLYWHEEL STACK</div>
+            <div class="text-[13px] font-semibold mt-1" style="color: #F8FAFC;">Self-Sustaining Esports &amp; AI Development Ecosystem</div>
+            <div class="iso-byte-tiers">
+              <div><span style="color:#A78BFA;">TIER 03</span> N3XUS AI Analytics &amp; Pro Division</div>
+              <div><span style="color:#F8C471;">TIER 02</span> Competitive Circuit, Camps &amp; Certifications</div>
+              <div><span style="color:#5EFCE8;">TIER 01</span> XP League OC Core Anchor (2020-Present)</div>
             </div>
           </div>
         </div>
@@ -10412,6 +10689,16 @@
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.35));
       renderer.setSize(window.innerWidth, window.innerHeight);
+      // V27.0 Look-Dev Tone Mapping & Color Pipeline (ACES Filmic + sRGB)
+      if ('toneMapping' in renderer && typeof THREE.ACESFilmicToneMapping !== 'undefined') {
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.16;
+      }
+      if ('outputEncoding' in renderer && typeof THREE.sRGBEncoding !== 'undefined') {
+        renderer.outputEncoding = THREE.sRGBEncoding;
+      }
+      window.__lookdevMotionScale = 1.0;
+      window.__lookdevRoughness = 0.36;
 
       const uTime = { value: 0 };
 
@@ -10644,17 +10931,48 @@
       let pmvCamZKick = 0.0;
       renderer.setClearColor(0x03050c, 1);
       // V5 Studio 3-Point Rim Lighting Rig for Richer Specular & Material Depth
-      const hemiLight = new THREE.HemisphereLight(0x90e0ef, 0x0b0f1c, 0.65);
+      // V27.0 Calibrated Studio 3-Point Key/Fill/Rim Rig + Volumetric Dust Motes
+      const hemiLight = new THREE.HemisphereLight(0x8be4f5, 0x070a14, 0.50);
       scene.add(hemiLight);
-      const keyLight = new THREE.DirectionalLight(0xffdfb0, 1.35);
+      const keyLight = new THREE.DirectionalLight(0xffe0b2, 1.55);
       keyLight.position.set(14, 18, 12);
       scene.add(keyLight);
-      const rimLight = new THREE.DirectionalLight(0x5efce8, 0.85);
-      rimLight.position.set(-16, 10, -14);
+      const rimLight = new THREE.DirectionalLight(0x5efce8, 1.15);
+      rimLight.position.set(-16, 11, -14);
       scene.add(rimLight);
-      const accentPoint = new THREE.PointLight(0xf4a261, 1.1, 48);
+      const fillLight = new THREE.DirectionalLight(0x3b6ca8, 0.42);
+      fillLight.position.set(-12, -5, 14);
+      scene.add(fillLight);
+      const accentPoint = new THREE.PointLight(0xf4a261, 1.25, 52);
       accentPoint.position.set(0, 6, -8);
       scene.add(accentPoint);
+
+      // Floating Ambient Dust Motes for Atmospheric Depth
+      const ldDustCount = 240;
+      const ldDustPos = new Float32Array(ldDustCount * 3);
+      const ldDustCol = new Float32Array(ldDustCount * 3);
+      for (let i = 0; i < ldDustCount; i++) {
+        ldDustPos[i * 3 + 0] = (Math.random() - 0.5) * 34;
+        ldDustPos[i * 3 + 1] = (Math.random() - 0.5) * 20 + 2.0;
+        ldDustPos[i * 3 + 2] = (Math.random() - 0.5) * 34 - 4.0;
+        const warm = i % 3 !== 0;
+        ldDustCol[i * 3 + 0] = warm ? 0.98 : 0.42;
+        ldDustCol[i * 3 + 1] = warm ? 0.78 : 0.96;
+        ldDustCol[i * 3 + 2] = warm ? 0.48 : 0.92;
+      }
+      const ldDustGeo = new THREE.BufferGeometry();
+      ldDustGeo.setAttribute('position', new THREE.BufferAttribute(ldDustPos, 3));
+      ldDustGeo.setAttribute('color', new THREE.BufferAttribute(ldDustCol, 3));
+      const ldDustMat = new THREE.PointsMaterial({
+        size: 0.09,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.42,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const lookdevDustPts = new THREE.Points(ldDustGeo, ldDustMat);
+      scene.add(lookdevDustPts);
       host.appendChild(renderer.domElement);
 
       // uTime hoisted above optical post-processing target
@@ -10775,6 +11093,249 @@
         gateArchGroup.add(new THREE.Mesh(ringGeo, ringMat));
       });
       w0.add(gateArchGroup);
+
+      // V27.0 Pure-Math Procedural GLSL SDF Raymarching Singularity (Plane 01 Gate)
+      // Morphing obsidian liquid metal + internal bioluminescent gold/cyan veins
+      // Includes: smin SDF blending, tetrahedral normals, 5-step SDF AO, soft penumbra shadows,
+      // Fresnel rim lighting, subsurface scattering approximation, 3D FBM micro-roughness, ACES tone mapping.
+      const w0SdfUniforms = {
+        uTime: { value: 0.0 },
+        uMouse: { value: new THREE.Vector2(0.0, 0.0) },
+        uRoughness: { value: 0.36 },
+        uExposure: { value: 1.16 }
+      };
+      const w0SdfTargetMouse = new THREE.Vector2(0.0, 0.0);
+      window.addEventListener('pointermove', function(ev) {
+        w0SdfTargetMouse.x = (ev.clientX / Math.max(1, window.innerWidth)) * 2.0 - 1.0;
+        w0SdfTargetMouse.y = -((ev.clientY / Math.max(1, window.innerHeight)) * 2.0 - 1.0);
+      }, { passive: true });
+
+      const w0SdfMat = new THREE.ShaderMaterial({
+        uniforms: w0SdfUniforms,
+        transparent: true,
+        depthWrite: false,
+        vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          precision highp float;
+          varying vec2 vUv;
+          uniform float uTime;
+          uniform vec2 uMouse;
+          uniform float uRoughness;
+          uniform float uExposure;
+
+          // Procedural 3D value noise & FBM (zero external texture dependencies)
+          float hash31(vec3 p) {
+            p = fract(p * 0.1031);
+            p += dot(p, p.yzx + 33.33);
+            return fract((p.x + p.y) * p.z);
+          }
+          float noise3(vec3 x) {
+            vec3 i = floor(x);
+            vec3 f = fract(x);
+            f = f * f * (3.0 - 2.0 * f);
+            return mix(
+              mix(mix(hash31(i + vec3(0,0,0)), hash31(i + vec3(1,0,0)), f.x),
+                  mix(hash31(i + vec3(0,1,0)), hash31(i + vec3(1,1,0)), f.x), f.y),
+              mix(mix(hash31(i + vec3(0,0,1)), hash31(i + vec3(1,0,1)), f.x),
+                  mix(hash31(i + vec3(0,1,1)), hash31(i + vec3(1,1,1)), f.x), f.y),
+              f.z
+            );
+          }
+          float fbm3(vec3 p) {
+            float v = 0.0;
+            float a = 0.5;
+            for (int i = 0; i < 4; i++) {
+              v += a * noise3(p);
+              p = p * 2.04 + vec3(13.1, 7.7, 5.3);
+              a *= 0.5;
+            }
+            return v;
+          }
+
+          // Smooth minimum (polynomial smin)
+          float smin(float a, float b, float k) {
+            float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
+            return mix(b, a, h) - k * h * (1.0 - h);
+          }
+
+          mat2 rot2(float a) {
+            float s = sin(a), c = cos(a);
+            return mat2(c, -s, s, c);
+          }
+
+          float sdTorus(vec3 p, vec2 t) {
+            vec2 q = vec2(length(p.xz) - t.x, p.y);
+            return length(q) - t.y;
+          }
+
+          float mapSDF(vec3 p) {
+            float t = uTime * 0.55;
+            vec3 q = p;
+            q.xz *= rot2(t * 0.45);
+            q.xy *= rot2(t * 0.25);
+
+            // Core morphing obsidian drop
+            float d = length(q) - (0.78 + 0.06 * sin(t * 1.4 + q.y * 2.5));
+
+            // 3 orbiting liquid-metal lobes smoothly blended via smin
+            vec3 o1 = vec3(cos(t * 1.1) * 0.85, sin(t * 0.9) * 0.55, sin(t * 1.1) * 0.72);
+            vec3 o2 = vec3(sin(t * 0.85 + 2.1) * 0.78, cos(t * 1.25) * 0.62, cos(t * 0.95) * 0.78);
+            vec3 o3 = vec3(cos(t * 1.3 + 4.2) * 0.68, sin(t * 1.1 + 1.5) * 0.74, sin(t * 0.75 + 2.0) * 0.66);
+
+            d = smin(d, length(q - o1) - 0.42, 0.48);
+            d = smin(d, length(q - o2) - 0.38, 0.46);
+            d = smin(d, length(q - o3) - 0.34, 0.44);
+
+            // Sculpted gyroscopic obsidian ring
+            vec3 rP = q;
+            rP.yz *= rot2(t * 0.65);
+            float dRing = sdTorus(rP, vec2(1.12, 0.085));
+            d = smin(d, dRing, 0.22);
+
+            // Subtle procedural FBM micro-displacement
+            float disp = (fbm3(q * 2.6 + vec3(0.0, -t * 0.4, 0.0)) - 0.5) * 0.055;
+            return d + disp;
+          }
+
+          // Tetrahedral normal calculation (4 taps)
+          vec3 calcNormal(vec3 p) {
+            const float e = 0.0022;
+            const vec2 k = vec2(1.0, -1.0);
+            return normalize(
+              k.xyy * mapSDF(p + k.xyy * e) +
+              k.yyx * mapSDF(p + k.yyx * e) +
+              k.yxy * mapSDF(p + k.yxy * e) +
+              k.xxx * mapSDF(p + k.xxx * e)
+            );
+          }
+
+          // 5-step SDF Ambient Occlusion
+          float calcAO(vec3 pos, vec3 nor) {
+            float occ = 0.0;
+            float sca = 1.0;
+            for (int i = 0; i < 5; i++) {
+              float h = 0.03 + 0.14 * float(i) / 4.0;
+              float d = mapSDF(pos + h * nor);
+              occ += (h - d) * sca;
+              sca *= 0.76;
+            }
+            return clamp(1.0 - 2.2 * occ, 0.05, 1.0);
+          }
+
+          // Soft penumbra shadow raymarch
+          float calcSoftShadow(vec3 ro, vec3 rd, float mint, float maxt, float k) {
+            float res = 1.0;
+            float t = mint;
+            for (int i = 0; i < 18; i++) {
+              float h = mapSDF(ro + rd * t);
+              res = min(res, k * h / max(t, 0.001));
+              t += clamp(h, 0.03, 0.25);
+              if (res < 0.004 || t > maxt) break;
+            }
+            return clamp(res, 0.08, 1.0);
+          }
+
+          // ACES Filmic Tone Mapping
+          vec3 acesFilm(vec3 x) {
+            const float a = 2.51;
+            const float b = 0.03;
+            const float c = 2.43;
+            const float d = 0.59;
+            const float e = 0.14;
+            return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
+          }
+
+          void main() {
+            vec2 p = vUv * 2.0 - 1.0;
+            float rad = length(p);
+            float vignetteMask = 1.0 - smoothstep(0.68, 0.99, rad);
+            if (vignetteMask < 0.004) discard;
+
+            // Interactive mouse-driven damped camera orbit
+            float yaw = uMouse.x * 0.55 + sin(uTime * 0.18) * 0.14;
+            float pitch = uMouse.y * 0.38;
+            vec3 ro = vec3(0.0, 0.0, 3.45);
+            ro.yz *= rot2(pitch);
+            ro.xz *= rot2(yaw);
+
+            vec3 ta = vec3(0.0);
+            vec3 ww = normalize(ta - ro);
+            vec3 uu = normalize(cross(ww, vec3(0.0, 1.0, 0.0)));
+            vec3 vv = cross(uu, ww);
+            vec3 rd = normalize(p.x * uu + p.y * vv + 1.65 * ww);
+
+            float t = 0.0;
+            float hit = 0.0;
+            for (int i = 0; i < 56; i++) {
+              vec3 pos = ro + rd * t;
+              float d = mapSDF(pos);
+              if (d < 0.0025) { hit = 1.0; break; }
+              t += d * 0.88;
+              if (t > 7.5) break;
+            }
+
+            if (hit < 0.5) {
+              // Subtle atmospheric halo around the obsidian core
+              float halo = exp(-rad * 3.4) * 0.18;
+              vec3 bgGlow = mix(vec3(0.96, 0.72, 0.36), vec3(0.32, 0.95, 0.88), 0.5 + 0.5 * sin(uTime * 0.4 + p.x));
+              gl_FragColor = vec4(bgGlow * halo * vignetteMask, halo * vignetteMask * 0.85);
+              return;
+            }
+
+            vec3 pos = ro + rd * t;
+            vec3 nor = calcNormal(pos);
+            vec3 viewDir = -rd;
+
+            // Procedural 3D FBM micro-roughness & internal bioluminescent veins
+            float micro = fbm3(pos * 6.5 + vec3(uTime * 0.12));
+            float rough = clamp(uRoughness + (micro - 0.5) * 0.22, 0.06, 0.95);
+            float veinNoise = abs(fbm3(pos * 3.2 - vec3(0.0, uTime * 0.28, 0.0)) - 0.5);
+            float veins = smoothstep(0.095, 0.012, veinNoise);
+
+            float ao = calcAO(pos, nor);
+            vec3 keyDir = normalize(vec3(0.68, 0.78, 0.55));
+            vec3 rimDir = normalize(vec3(-0.75, 0.45, -0.60));
+            float sh = calcSoftShadow(pos + nor * 0.01, keyDir, 0.04, 3.2, 10.0);
+
+            // PBR-inspired obsidian liquid metal shading
+            vec3 baseObsidian = vec3(0.032, 0.042, 0.068);
+            float diffKey = max(dot(nor, keyDir), 0.0) * sh;
+            float diffRim = max(dot(nor, rimDir), 0.0);
+            vec3 halfVec = normalize(keyDir + viewDir);
+            float specPow = mix(96.0, 10.0, rough);
+            float spec = pow(max(dot(nor, halfVec), 0.0), specPow) * sh * mix(1.45, 0.25, rough);
+
+            // Fresnel rim lighting
+            float fresnel = pow(1.0 - max(dot(nor, viewDir), 0.0), 3.6);
+
+            // Subsurface scattering approximation along internal veins
+            float sss = clamp(mapSDF(pos + keyDir * 0.35) * 2.4, 0.0, 1.0);
+            vec3 veinCol = mix(vec3(0.98, 0.72, 0.34), vec3(0.35, 0.98, 0.90), clamp(pos.y * 0.5 + 0.5, 0.0, 1.0));
+
+            vec3 col = baseObsidian * (0.28 + 0.72 * ao);
+            col += baseObsidian * vec3(1.0, 0.88, 0.72) * diffKey * 1.35;
+            col += vec3(1.0, 0.86, 0.64) * spec;
+            col += vec3(0.36, 0.96, 0.90) * (fresnel * 0.95 + diffRim * 0.28) * ao;
+            col += veinCol * (veins * (1.25 + 0.65 * sss) + sss * 0.16);
+
+            // Exposure + ACES Filmic + Gamma correction
+            col = acesFilm(col * uExposure);
+            col = pow(col, vec3(0.4545));
+
+            float alpha = clamp(vignetteMask * 0.94, 0.0, 1.0);
+            gl_FragColor = vec4(col, alpha);
+          }
+        `
+      });
+      const w0SdfMesh = new THREE.Mesh(new THREE.PlaneGeometry(6.8, 6.8), w0SdfMat);
+      w0SdfMesh.position.set(0, 2.15, -1.25);
+      w0.add(w0SdfMesh);
 
       const w0Flare = new THREE.Sprite(new THREE.SpriteMaterial({
         map: goldFlare, transparent: true, opacity: 0.78, blending: THREE.AdditiveBlending, depthWrite: false
@@ -16151,7 +16712,17 @@
         paceScale += (targetPace - paceScale) * 0.1;
         updatePaceHUD();
 
-        uTime.value += dt * (0.7 + Math.abs(paceScale) * 0.42);
+        const _ldSpd = (typeof window.__lookdevMotionScale === 'number' ? window.__lookdevMotionScale : 1.0);
+        uTime.value += dt * (0.7 + Math.abs(paceScale) * 0.42) * _ldSpd;
+        if (typeof w0SdfUniforms !== 'undefined') {
+          w0SdfUniforms.uTime.value += dt * _ldSpd;
+          w0SdfUniforms.uMouse.value.x += (w0SdfTargetMouse.x - w0SdfUniforms.uMouse.value.x) * Math.min(1, dt * 4.5);
+          w0SdfUniforms.uMouse.value.y += (w0SdfTargetMouse.y - w0SdfUniforms.uMouse.value.y) * Math.min(1, dt * 4.5);
+        }
+        if (typeof lookdevDustPts !== 'undefined') {
+          lookdevDustPts.rotation.y += dt * 0.022 * _ldSpd;
+          lookdevDustPts.position.y = Math.sin(uTime.value * 0.35) * 0.28;
+        }
         bassPulse *= 0.91;
         kickPulse *= 0.84;
         snarePulse *= 0.80;
@@ -17513,6 +18084,195 @@
           renderer.render(scene, camera);
         }
       }
+
+
+      // =====================================================================
+      // V27.0 LOOK-DEV STUDIO OVERLAY + 4K PNG [S] & 10s 60fps WEBM [R] EXPORT
+      // =====================================================================
+      (function initLookDevStudio() {
+        const toggleBtn = document.getElementById('lookdevToggleBtn');
+        const panel = document.getElementById('lookdevPanel');
+        const closeBtn = document.getElementById('lookdevCloseBtn');
+        const expSlider = document.getElementById('ldExpSlider');
+        const spdSlider = document.getElementById('ldSpdSlider');
+        const rghSlider = document.getElementById('ldRghSlider');
+        const expVal = document.getElementById('ldExpVal');
+        const spdVal = document.getElementById('ldSpdVal');
+        const rghVal = document.getElementById('ldRghVal');
+        const snap4kBtn = document.getElementById('ldSnap4kBtn');
+        const recWebmBtn = document.getElementById('ldRecWebmBtn');
+        const recBadge = document.getElementById('lookdevRecBadge');
+        const recText = document.getElementById('lookdevRecText');
+
+        function toggleLookDev(forceState) {
+          if (!panel || !toggleBtn) return;
+          const next = typeof forceState === 'boolean' ? forceState : !panel.classList.contains('open');
+          panel.classList.toggle('open', next);
+          toggleBtn.classList.toggle('open', next);
+        }
+
+        if (toggleBtn) toggleBtn.addEventListener('click', () => toggleLookDev());
+        if (closeBtn) closeBtn.addEventListener('click', () => toggleLookDev(false));
+
+        if (expSlider) {
+          expSlider.addEventListener('input', () => {
+            const v = parseFloat(expSlider.value) || 1.16;
+            if (expVal) expVal.textContent = v.toFixed(2);
+            if ('toneMappingExposure' in renderer) renderer.toneMappingExposure = v;
+            if (typeof w0SdfUniforms !== 'undefined') w0SdfUniforms.uExposure.value = v;
+            if (typeof keyLight !== 'undefined') keyLight.intensity = 1.55 * (v / 1.16);
+            if (typeof rimLight !== 'undefined') rimLight.intensity = 1.15 * (v / 1.16);
+          });
+        }
+
+        if (spdSlider) {
+          spdSlider.addEventListener('input', () => {
+            const v = parseFloat(spdSlider.value) || 1.0;
+            if (spdVal) spdVal.textContent = v.toFixed(2) + 'x';
+            window.__lookdevMotionScale = v;
+          });
+        }
+
+        if (rghSlider) {
+          rghSlider.addEventListener('input', () => {
+            const v = parseFloat(rghSlider.value) || 0.36;
+            if (rghVal) rghVal.textContent = v.toFixed(2);
+            window.__lookdevRoughness = v;
+            if (typeof w0SdfUniforms !== 'undefined') w0SdfUniforms.uRoughness.value = v;
+            try {
+              scene.traverse(obj => {
+                if (obj && obj.isMesh && obj.material) {
+                  const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+                  for (let i = 0; i < mats.length; i++) {
+                    const m = mats[i];
+                    if (m && typeof m.roughness === 'number') {
+                      if (typeof m.userData._origRoughness !== 'number') {
+                        m.userData._origRoughness = m.roughness;
+                      }
+                      m.roughness = Math.max(0.05, Math.min(0.98, m.userData._origRoughness * (v / 0.36)));
+                    }
+                  }
+                }
+              });
+            } catch (_) {}
+          });
+        }
+
+        // Export Hook [S]: 3840x2160 4K PNG Frame Capture
+        function capture4kPng() {
+          try {
+            const prevW = window.innerWidth;
+            const prevH = Math.max(1, window.innerHeight);
+            const prevPr = renderer.getPixelRatio ? renderer.getPixelRatio() : 1;
+            const prevAspect = camera.aspect;
+            const gl = renderer.getContext ? renderer.getContext() : null;
+            const maxDim = gl ? gl.getParameter(gl.MAX_RENDERBUFFER_SIZE) : 4096;
+            const outW = Math.min(3840, maxDim || 3840);
+            const outH = Math.round(outW * (2160 / 3840));
+
+            renderer.setPixelRatio(1);
+            renderer.setSize(outW, outH, false);
+            camera.aspect = outW / outH;
+            camera.updateProjectionMatrix();
+            renderer.setRenderTarget(null);
+            renderer.render(scene, camera);
+
+            const dataUrl = renderer.domElement.toDataURL('image/png');
+            const a = document.createElement('a');
+            a.download = 'heroin-digital-4k.png';
+            a.href = dataUrl;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+
+            renderer.setPixelRatio(prevPr);
+            renderer.setSize(prevW, prevH, false);
+            camera.aspect = prevAspect;
+            camera.updateProjectionMatrix();
+            renderer.render(scene, camera);
+          } catch (err) {
+            console.warn('4K PNG capture skipped:', err);
+          }
+        }
+
+        // Export Hook [R]: 10-Second 60fps WebM Loop via MediaRecorder
+        let isRecordingWebm = false;
+        function record10sWebm() {
+          if (isRecordingWebm) return;
+          if (!renderer.domElement || typeof renderer.domElement.captureStream !== 'function' || typeof MediaRecorder === 'undefined') {
+            alert('WebM canvas recording is not supported in this browser.');
+            return;
+          }
+          try {
+            isRecordingWebm = true;
+            const stream = renderer.domElement.captureStream(60);
+            const mimeCandidates = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+            let mimeType = '';
+            for (let i = 0; i < mimeCandidates.length; i++) {
+              if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(mimeCandidates[i])) {
+                mimeType = mimeCandidates[i];
+                break;
+              }
+            }
+            const recorder = mimeType ? new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 8000000 }) : new MediaRecorder(stream);
+            const chunks = [];
+            recorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+            recorder.onstop = () => {
+              isRecordingWebm = false;
+              if (recBadge) recBadge.classList.remove('active');
+              if (recWebmBtn) recWebmBtn.textContent = '10s WEBM [R]';
+              const blob = new Blob(chunks, { type: mimeType || 'video/webm' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.download = 'heroin-digital-10s-loop.webm';
+              a.href = url;
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              setTimeout(() => URL.revokeObjectURL(url), 4000);
+            };
+            recorder.start();
+            let remain = 10;
+            if (recBadge) recBadge.classList.add('active');
+            if (recText) recText.textContent = 'REC 10s (60FPS)';
+            if (recWebmBtn) recWebmBtn.textContent = 'REC 10s...';
+            const tick = setInterval(() => {
+              remain--;
+              if (remain > 0) {
+                if (recText) recText.textContent = 'REC ' + remain + 's (60FPS)';
+                if (recWebmBtn) recWebmBtn.textContent = 'REC ' + remain + 's...';
+              } else {
+                clearInterval(tick);
+                if (recorder.state !== 'inactive') recorder.stop();
+              }
+            }, 1000);
+          } catch (err) {
+            isRecordingWebm = false;
+            if (recBadge) recBadge.classList.remove('active');
+            console.warn('WebM record failed:', err);
+          }
+        }
+
+        if (snap4kBtn) snap4kBtn.addEventListener('click', capture4kPng);
+        if (recWebmBtn) recWebmBtn.addEventListener('click', record10sWebm);
+
+        window.addEventListener('keydown', (e) => {
+          if (e.metaKey || e.ctrlKey || e.altKey) return;
+          const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+          if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
+          const k = (e.key || '').toLowerCase();
+          if (k === 'g') {
+            e.preventDefault();
+            toggleLookDev();
+          } else if (k === 's') {
+            e.preventDefault();
+            capture4kPng();
+          } else if (k === 'r') {
+            e.preventDefault();
+            record10sWebm();
+          }
+        });
+      })();
 
       // =====================================================================
       // 6. ABOUT ME OVERLAY (3 Neon Green-Blue Screenshots)
@@ -22325,5 +23085,33 @@ Seal: ${computeVouchSeal(role + '|' + name + '|' + body)}`);
       animate();
     })();
   </script>
+
+  <!-- V27.0 Minimal Look-Dev Glassmorphism Drawer & Capture Controls -->
+  <button type="button" id="lookdevToggleBtn" title="Toggle Look-Dev Studio Controls (Shortcut: G)">LOOK-DEV [G]</button>
+  <div id="lookdevRecBadge" role="status" aria-live="polite"><span class="ld-rec-dot"></span><span id="lookdevRecText">REC 10s</span></div>
+  <aside id="lookdevPanel" aria-label="Real-Time Look-Dev Controls">
+    <div class="ld-head">
+      <span>LOOK-DEV // ACES FILMIC</span>
+      <button type="button" id="lookdevCloseBtn" class="ld-close" aria-label="Close Look-Dev">✕</button>
+    </div>
+    <div class="ld-row">
+      <div class="ld-lbl"><span>EXPOSURE</span><span id="ldExpVal" class="ld-val">1.16</span></div>
+      <input type="range" id="ldExpSlider" class="ld-slider" min="0.60" max="1.85" step="0.02" value="1.16" />
+    </div>
+    <div class="ld-row">
+      <div class="ld-lbl"><span>MOTION SPEED</span><span id="ldSpdVal" class="ld-val">1.00x</span></div>
+      <input type="range" id="ldSpdSlider" class="ld-slider" min="0.20" max="2.50" step="0.05" value="1.00" />
+    </div>
+    <div class="ld-row">
+      <div class="ld-lbl"><span>ROUGHNESS</span><span id="ldRghVal" class="ld-val">0.36</span></div>
+      <input type="range" id="ldRghSlider" class="ld-slider" min="0.05" max="0.95" step="0.02" value="0.36" />
+    </div>
+    <div class="ld-actions">
+      <button type="button" id="ldSnap4kBtn" class="ld-btn" title="Save 3840x2160 PNG (Shortcut: S)">4K PNG [S]</button>
+      <button type="button" id="ldRecWebmBtn" class="ld-btn" title="Record 10s 60fps WebM Loop (Shortcut: R)">10s WEBM [R]</button>
+    </div>
+    <div class="ld-hint">KEYS: [G] PANEL · [S] 4K PNG · [R] 10s LOOP</div>
+  </aside>
+
 </body>
 </html>
