@@ -110,7 +110,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/main.css?v=48" />
+  <link rel="stylesheet" href="css/main.css?v=49" />
 </head>
 <body>
   <div id="planeCanvas" aria-label="Six Independent Sovereign 3D Worlds"></div>
@@ -351,7 +351,7 @@
           <div class="voyage-unlock-ticks" aria-hidden="true"><span class="voyage-tick" id="uTick0"></span><span class="voyage-tick" id="uTick1"></span><span class="voyage-tick" id="uTick2"></span><span class="voyage-tick" id="uTick3"></span><span class="voyage-tick" id="uTick4"></span><span class="voyage-tick" id="uTick5"></span><span class="voyage-tick" id="uTick6"></span><span class="voyage-tick" id="uTick7"></span></div>
         </div>
         <button id="arenaTriggerBtn" type="button" class="arena-btn" title="Try Free Card Flip, Check 0/9 Founder Guarantee & Beat Kazz"><span class="emerald-gem-dot" aria-hidden="true"></span><span id="arenaTriggerLbl">FLIP · 0/9 FOUNDER</span></button>
-        <button id="vouchTriggerBtn" type="button" class="vouch-btn" title="Leave a Signed Vouch as a guest to earn 1x Free Emerald Ticket! Create an account only if you win to claim.">署名+1枚TICKET / VOUCH (+1 TICKET) ✦</button>
+        <button id="vouchTriggerBtn" type="button" class="vouch-btn" title="Leave a Signed Vouch as a guest to earn 1x Free Platinum Hail-Mary Ticket (1 in 1,275 odds)! Create an account only if you win to claim.">署名+1枚TICKET / VOUCH (+1 TICKET) ✦</button>
         <button id="sourcesBtn" type="button" class="sources-btn">出典 / SOURCES</button>
         <button id="briefingBtn" type="button" class="briefing-btn">支援・出資 / Donate | Invest ↗</button>
       </div>
@@ -431,131 +431,28 @@
     </div>
   </div>
 
-  <!-- First-Visit GOTY 3D Sanctuary & Broadcast PVM Master Monitor (GLSL 3D SDF + WebGPU TSL + WGSL @compute + NL Shader Compiler) -->
-  <div id="arrivalGate" class="arrival-gate hidden backrooms-intro goty-sanctuary" role="dialog" aria-modal="true" aria-label="3D Sanctuary Broadcast CRT Setup">
+  <!-- First-Visit Photorealistic Desk-Mounted Backrooms ProSync P70 / Kanonic CRT Terminal -->
+  <div id="arrivalGate" class="arrival-gate hidden backrooms-intro desk-anchored-crt" role="dialog" aria-modal="true" aria-label="ProSync P70 Backrooms Desk Terminal">
     <canvas id="arrival3dGlslCanvas" aria-hidden="true"></canvas>
-    <canvas id="arrivalWebgpuTslCanvas" aria-hidden="true"></canvas>
     <canvas id="backroomsBgCanvas" aria-hidden="true" style="display:none;"></canvas>
-    <canvas id="gateCymaticCanvas" aria-hidden="true" style="opacity:0.14; mix-blend-mode:screen;"></canvas>
+    <canvas id="gateCymaticCanvas" aria-hidden="true" style="display:none;"></canvas>
 
-    <!-- Top Sanctuary Telemetry Bar + Interactive LLM/AST -> WGSL/GLSL/TSL Shader Compiler Trigger -->
-    <div class="goty-top-bar">
-      <div class="goty-engine-pill mono">
-        <span class="goty-live-dot"></span>
-        <span id="arrivalEngineModeBadge">THREE r172 WEBGPU + TSL + GLSL SDF</span>
-      </div>
-      <button type="button" id="arrivalCompilerToggleBtn" class="goty-compiler-btn mono">
-        ⚡ LLM → WGSL · GLSL · TSL COMPILER
-      </button>
-    </div>
-
-    <!-- Interactive Natural-Language -> WGSL @compute / GLSL SDF / Three.js TSL Live Shader Compiler Drawer -->
-    <aside id="arrivalCompilerDrawer" class="goty-compiler-drawer" aria-label="Natural Language to WGSL GLSL TSL Shader Compiler">
-      <div class="goty-comp-head">
-        <span class="mono text-[10px] font-bold tracking-[0.14em]" style="color:#5EFCE8;">NL → AST → GPU SHADER COMPILER</span>
-        <button type="button" id="arrivalCompilerCloseBtn" class="goty-comp-close" aria-label="Close Shader Compiler">&times;</button>
-      </div>
-      <div class="goty-comp-row">
-        <input type="text" id="arrivalCompilerInput" class="goty-comp-input mono" value="Frosty winter wonderland mountain sanctuary, cyan emerald aurora sky, heavy crystalline blizzard snow, wet obsidian floor reflections" placeholder="Describe 3D lighting, weather, snow, aurora, reflections..." />
-        <button type="button" id="arrivalCompilerRunBtn" class="goty-comp-run mono">COMPILE ▸</button>
-      </div>
-      <div class="goty-comp-presets">
-        <button type="button" class="goty-preset-chip mono" data-compiler-preset="blizzard">❄ Winter Blizzard</button>
-        <button type="button" class="goty-preset-chip mono" data-compiler-preset="matrix">◈ Emerald Matrix</button>
-        <button type="button" class="goty-preset-chip mono" data-compiler-preset="eclipse">☀ Solar Eclipse</button>
-        <button type="button" class="goty-preset-chip mono" data-compiler-preset="cyber">⚡ Cyber Frost</button>
-      </div>
-      <div class="goty-comp-tabs">
-        <button type="button" class="goty-tab-btn mono active" data-compiler-tab="wgsl">WGSL @compute</button>
-        <button type="button" class="goty-tab-btn mono" data-compiler-tab="glsl">GLSL 3D SDF</button>
-        <button type="button" class="goty-tab-btn mono" data-compiler-tab="tsl">Three.js TSL</button>
-      </div>
-      <pre id="arrivalCompilerCodeOut" class="goty-comp-code mono"></pre>
-      <div id="arrivalCompilerStatus" class="goty-comp-status mono">✓ WGSL @compute + GLSL SDF READY</div>
-    </aside>
-
-    <!-- Left Isometric 3D Vector & Native SMIL Motion Telemetry Wing -->
-    <div class="goty-iso-wing left" aria-hidden="true">
-      <svg viewBox="0 0 180 220" class="goty-iso-svg">
-        <defs>
-          <linearGradient id="isoCyanGold" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#5EFCE8" stop-opacity="0.9"/>
-            <stop offset="100%" stop-color="#F8C471" stop-opacity="0.75"/>
-          </linearGradient>
-          <path id="isoOrbitTrack" d="M 90 34 L 154 71 L 154 145 L 90 182 L 26 145 L 26 71 Z" />
-        </defs>
-        <!-- Outer Isometric Hexagonal Spatial Cage -->
-        <use href="#isoOrbitTrack" fill="none" stroke="url(#isoCyanGold)" stroke-width="1.2" stroke-dasharray="6 4">
-          <animate attributeName="stroke-dashoffset" from="0" to="-40" dur="4s" repeatCount="indefinite" />
-        </use>
-        <!-- Inner Isometric 3D Cube Projections -->
-        <g transform="translate(90, 108)">
-          <g>
-            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="22s" repeatCount="indefinite" />
-            <polygon points="0,-44 38,-22 38,22 0,44 -38,22 -38,-22" fill="rgba(94,252,232,0.05)" stroke="#5EFCE8" stroke-width="1.15" />
-            <line x1="0" y1="-44" x2="0" y2="44" stroke="#38BDF8" stroke-width="0.8" stroke-opacity="0.6" />
-            <line x1="-38" y1="-22" x2="38" y2="22" stroke="#38BDF8" stroke-width="0.8" stroke-opacity="0.6" />
-            <line x1="38" y1="-22" x2="-38" y2="22" stroke="#F8C471" stroke-width="0.8" stroke-opacity="0.6" />
-          </g>
-          <circle r="5" fill="#F8C471">
-            <animate attributeName="r" values="3.5;6;3.5" dur="2.2s" repeatCount="indefinite" />
-            <animate attributeName="fill-opacity" values="0.95;0.45;0.95" dur="2.2s" repeatCount="indefinite" />
-          </circle>
-        </g>
-        <!-- SMIL Packet Orbiting Isometric Spline -->
-        <circle r="3.4" fill="#5EFCE8">
-          <animateMotion dur="5.5s" repeatCount="indefinite" rotate="auto">
-            <mpath href="#isoOrbitTrack" />
-          </animateMotion>
-        </circle>
-        <text x="90" y="206" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing="1.6">ISO-SDF // RAYMARCH 60HZ</text>
-      </svg>
-    </div>
-
-    <!-- Right Isometric 3D Vector Electron-Gun & Compute Workgroup Wing -->
-    <div class="goty-iso-wing right" aria-hidden="true">
-      <svg viewBox="0 0 180 220" class="goty-iso-svg">
-        <defs>
-          <path id="isoWavePath" d="M 24 110 C 54 56, 126 164, 156 110 C 126 56, 54 164, 24 110 Z" />
-        </defs>
-        <!-- Isometric Stacked Compute Workgroup Planes -->
-        <g stroke="#38BDF8" fill="rgba(14, 30, 52, 0.32)" stroke-width="1.1">
-          <polygon points="90,38 146,66 90,94 34,66">
-            <animate attributeName="stroke-opacity" values="0.35;0.95;0.35" dur="2.4s" begin="0s" repeatCount="indefinite" />
-          </polygon>
-          <polygon points="90,74 146,102 90,130 34,102" stroke="#5EFCE8">
-            <animate attributeName="stroke-opacity" values="0.35;0.95;0.35" dur="2.4s" begin="0.8s" repeatCount="indefinite" />
-          </polygon>
-          <polygon points="90,110 146,138 90,166 34,138" stroke="#F8C471">
-            <animate attributeName="stroke-opacity" values="0.35;0.95;0.35" dur="2.4s" begin="1.6s" repeatCount="indefinite" />
-          </polygon>
-        </g>
-        <use href="#isoWavePath" fill="none" stroke="#5EFCE8" stroke-width="1" stroke-opacity="0.45" />
-        <circle r="3.2" fill="#F8C471">
-          <animateMotion dur="3.8s" repeatCount="indefinite">
-            <mpath href="#isoWavePath" />
-          </animateMotion>
-        </circle>
-        <text x="90" y="206" text-anchor="middle" fill="#F8C471" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing="1.5">WGSL @WORKGROUP(64)</text>
-      </svg>
-    </div>
-
-    <!-- Sony PVM-20M4U Master Broadcast Studio CRT Monitor -->
-    <div class="crt-monitor-shell pvm-master-monitor">
-      <div class="pvm-rack-ear left" aria-hidden="true"></div>
-      <div class="pvm-rack-ear right" aria-hidden="true"></div>
-      <div class="pvm-vent-grille" aria-hidden="true"></div>
+    <!-- Physically Desk-Planted Weathered Beige ProSync P70 / Kanonic 4:3 CRT Monitor -->
+    <div class="crt-monitor-shell prosync-desk-crt">
       <div class="crt-bezel-top">
-        <span class="pvm-model-badge"><span class="pvm-tally-lamp"></span>TRINITRON PVM-20M4U // MASTER RGB</span>
-        <span class="pvm-sync-tag">CH 03 · 1080i SYNC · WINTER-26</span>
+        <span class="prosync-deboss">ProSync P70</span>
       </div>
-      <div class="crt-screen-cavity">
-        <div class="pvm-glass-glare" aria-hidden="true"></div>
-        <div class="pvm-scanlines" aria-hidden="true"></div>
-        <div class="crt-bios-header">
-          <span class="crt-bios-title">TERMINAL &gt;</span>
-          <span class="text-[10px]" style="color:#7DD3FC;">[HEROIN.DIGITAL // v48.0 GOTY]</span>
-        </div>
+      <div class="crt-inner-well">
+        <div class="crt-screen-cavity">
+          <div class="crt-bulb-reflection" aria-hidden="true"></div>
+          <div class="crt-phosphor-scanlines" aria-hidden="true"></div>
+          <div class="crt-bios-header">
+            <div>
+              <div class="crt-bios-title">MENU &gt;</div>
+              <div class="crt-bios-ver mono">v49.0</div>
+            </div>
+            <div class="crt-bios-code mono">[HEROIN.DIGITAL] &nbsp;*****</div>
+          </div>
         <div class="gate-card">
       <div class="gate-status-strip">
         <span class="gate-status-dot" aria-hidden="true"></span>
@@ -637,19 +534,20 @@
           <div class="crt-kbd-hint">MOUSE OR KEYBOARD: [↑↓] SELECT · [←→] ADJUST · [ENTER] INJECT</div>
         </div>
       </div>
+        </div>
       </div>
       <div class="crt-bezel-bottom">
-        <div class="pvm-brand-cluster">
-          <span class="crt-brand-kanonic">KANONIC // PVM-PRO</span>
-          <span class="pvm-sub-spec mono">HR TRINITRON · SUPER FINE PITCH</span>
-        </div>
-        <div class="crt-hw-buttons" aria-hidden="true">
-          <span class="pvm-rotary-knob" title="PHASE"></span>
-          <span class="pvm-rotary-knob" title="CHROMA"></span>
-          <span class="pvm-rotary-knob" title="APERTURE"></span>
-          <span class="crt-hw-btn"></span>
-          <span class="crt-hw-btn"></span>
-          <span class="crt-power-led"></span>
+        <span class="crt-brand-kanonic">Kanonic</span>
+        <div class="crt-osd-cluster" aria-hidden="true">
+          <div class="crt-osd-icons mono"><span>⊡</span><span>☼</span><span>◐</span><span>⊞</span><span>⏻</span></div>
+          <div class="crt-hw-buttons">
+            <span class="crt-hw-btn"></span>
+            <span class="crt-hw-btn"></span>
+            <span class="crt-hw-btn"></span>
+            <span class="crt-hw-btn"></span>
+            <span class="crt-power-led"></span>
+            <span class="crt-hw-btn power"></span>
+          </div>
         </div>
       </div>
     </div>
@@ -1634,9 +1532,9 @@
             <div class="mono text-[9.5px] mt-1" style="color: var(--muted);">4-Card Draw · Exact Odds: 11.53% (1 in 8.67) · 1.5% Slot</div>
           </button>
           <button type="button" class="arena-tier-btn platinum" id="tierPlatinumBtn">
-            <div class="mono text-[9px] tracking-[0.16em]" style="color: #E2E8F0;">TIER 2 · PLATINUM TICKET (DONATE / TIP)</div>
+            <div class="mono text-[9px] tracking-[0.16em]" style="color: #E2E8F0;">TIER 2 · PLATINUM HAIL-MARY (VOUCH / TIP)</div>
             <div class="text-[13.5px] font-semibold mt-1" style="color: #F8FAFC;">Match Card 1 Rank in BOTH Chosen Suits</div>
-            <div class="mono text-[9.5px] mt-1" style="color: var(--muted);" id="platOddsSummary">4-Card Base: 0.235% (1 in 425) · Capped at 5 Winners</div>
+            <div class="mono text-[9.5px] mt-1" style="color: var(--muted);" id="platOddsSummary">3-Card Base: 0.078% (1 in 1,275 Hail Mary) · Capped at 5 Winners</div>
           </button>
         </div>
 
@@ -1645,13 +1543,13 @@
           <div class="flex items-center justify-between flex-wrap gap-2">
             <span class="mono text-[9px] tracking-[0.14em]" style="color: #E8C48A;">PLATINUM COMMUNITY BOOST // ROUND 1 FUNDING MILESTONES</span>
             <label class="mono text-[9px] flex items-center gap-2" style="color: var(--ice);">
-              <span id="commGoalLbl">ROUND 1 PROGRESS: 25% (4-CARD BASE)</span>
+              <span id="commGoalLbl">ROUND 1 PROGRESS: 25% (3-CARD BASE)</span>
               <input type="range" id="commGoalSlider" min="0" max="125" step="25" value="25" style="width: 90px; accent-color: #34D399;" />
             </label>
           </div>
           <div class="arena-prog-track"><div id="commGoalFill" class="arena-prog-fill" style="width: 25%;"></div></div>
           <div class="mono text-[9px]" style="color: var(--muted);" id="commGoalDetail">
-            0-49%: 4 cards (0.235%) · 50%: +1 bonus card (0.471%) · 100%: +2 bonus cards (0.784%) · 125% Surge: +3 bonus cards (1.176%)
+            0-49%: 3 cards (0.078% · 1 in 1,275) · 50%: 4 cards (0.235% · 1 in 425) · 100%: 5 cards (0.471%) · 125% Surge: 6 cards (0.784%)
           </div>
         </div>
 
@@ -1682,7 +1580,7 @@
           <div style="flex: 1 1 280px;">
             <div class="mono text-[9px] tracking-[0.15em]" style="color: #6EE7B7;" id="arenaVouchSpinTag">🎁 GUEST VOUCH REWARD // 1× FREE OFFICIAL TICKET (NO ACCOUNT NEEDED TO PLAY)</div>
             <div class="text-[11.5px] leading-[1.48] mt-0.5" style="color: #F8FAFC;" id="arenaVouchSpinCopy">
-              Leave a Signed Vouch as a guest to earn <strong>1× FREE Official Emerald Ticket</strong> (11.53% odds for a 1.5% company slot). Play immediately as a guest, and <strong>if you win, you will be prompted to create a Sovereign Account to lock &amp; claim your winnings!</strong>
+              Leave a Signed Vouch as a guest to earn <strong>1× FREE Official Platinum Ticket</strong> (0.078% · 1 in 1,275 Hail-Mary shot at a 1.5% slot + +1 on 0/9 Founder Bar). Play immediately as a guest, and <strong>if you win, you will be prompted to create a Sovereign Account to lock &amp; claim your winnings!</strong>
             </div>
           </div>
           <div class="flex items-center gap-2">
@@ -1729,7 +1627,7 @@
             <div>
               <div class="mono text-[8.5px] tracking-[0.15em]" style="color: var(--muted);">LANE 01 · EXPLORER</div>
               <div class="text-[16px] font-bold mt-0.5" style="color: #F8FAFC;">$0 <span class="text-[11px] font-normal" style="color:var(--muted);">Free</span></div>
-              <div class="text-[11px] leading-[1.45] mt-1" style="color: var(--muted);">Leave a Signed Vouch for <strong>1× Free Guest Ticket</strong> (create account if you win to claim!), Practice Flips, Beat Kazz 238ms Duel &amp; Free AMOE.</div>
+              <div class="text-[11px] leading-[1.45] mt-1" style="color: var(--muted);">Leave a Signed Vouch for <strong>1× Free Platinum Hail-Mary Ticket</strong> (1 in 1,275 odds; create account if you win!), Practice Flips, Beat Kazz 238ms Duel &amp; Free AMOE.</div>
             </div>
             <div class="mono text-[8.5px]" style="color: #34D399;">LIVE RIGHT NOW</div>
           </div>
@@ -1896,7 +1794,7 @@
         <div class="legal-clause-box">
           <div class="mono text-[9.5px] tracking-[0.14em]" style="color: #6EE7B7;">02 // NO PURCHASE NECESSARY · FREE ALTERNATE METHOD OF ENTRY (AMOE) &amp; OFFICIAL ODDS</div>
           <p class="text-[11.5px] leading-[1.6] mt-1" style="color: rgba(226,232,240,0.86);">
-            <strong>NO PURCHASE, PAYMENT, OR DONATION IS NECESSARY TO ENTER OR WIN.</strong> A purchase or tip does not increase your odds within a given tier. Void where prohibited by law. Open to legal residents aged 18+. Exact mathematical odds per verified draw (52-card standard deck without replacement, optimal 2 live suits selected after Card 1): <strong>Tier 1 (Emerald): 11.53% (1 in 8.67)</strong> for matching Card 1's rank in either of 2 chosen remaining suits across 3 subsequent draws; <strong>Tier 2 (Platinum): 0.235% (1 in 425)</strong> base 4-card draw for matching both chosen remaining suits, scaling to 0.471% (5 cards), 0.784% (6 cards), or 1.176% (7 cards) if community milestones unlock bonus draws. To request a free AMOE entry code, email <code>kazzfortnite@gmail.com</code> with subject <code>AMOE ENTRY REQUEST - HEROIN.DIGITAL</code> and your full name and mailing address.
+            <strong>NO PURCHASE, PAYMENT, OR DONATION IS NECESSARY TO ENTER OR WIN.</strong> A purchase or tip does not increase your odds within a given tier. Void where prohibited by law. Open to legal residents aged 18+. Exact mathematical odds per verified draw (52-card standard deck without replacement, optimal 2 live suits selected after Card 1): <strong>Tier 1 (Emerald): 11.53% (1 in 8.67)</strong> for matching Card 1's rank in either of 2 chosen remaining suits across 3 subsequent draws; <strong>Tier 2 (Platinum — Vouch / Tip Hail-Mary): 0.078% (1 in 1,275)</strong> base 3-card draw for matching both chosen remaining suits, scaling to 0.235% (4 cards, 1 in 425), 0.471% (5 cards, 1 in 212.5), or 0.784% (6 cards, 1 in 127.5) if community milestones unlock bonus draws. To request a free AMOE entry code, email <code>kazzfortnite@gmail.com</code> with subject <code>AMOE ENTRY REQUEST - HEROIN.DIGITAL</code> and your full name and mailing address.
           </p>
         </div>
         <div class="legal-clause-box">
@@ -1937,9 +1835,9 @@
 
       <div class="vouch-spin-reward-banner" id="vouchModalRewardBox">
         <div>
-          <div class="mono text-[9px] tracking-[0.15em]" style="color: #6EE7B7;" id="vouchRewardHdr">🎁 GUEST VOUCH BONUS // EARN 1× FREE OFFICIAL EMERALD TICKET</div>
+          <div class="mono text-[9px] tracking-[0.15em]" style="color: #E2E8F0;" id="vouchRewardHdr">🎁 GUEST VOUCH BONUS // EARN 1× FREE PLATINUM HAIL-MARY TICKET</div>
           <p class="text-[11.5px] leading-[1.5] mt-0.5" style="color: #F8FAFC;" id="vouchRewardBody">
-            Leaving a Signed Vouch rewards you as a guest with <strong>1× Official Emerald Ticket</strong> (11.53% shot at a 1.5% allocation slot). No signup wall upfront: play your ticket right away, and <strong>if you hit a winning match, you will be prompted to create your Sovereign Account to claim your winnings!</strong>
+            Leaving a Signed Vouch rewards you as a guest with <strong>1× Official Platinum Ticket</strong> (a 0.078% · 1 in 1,275 Hail-Mary shot at a 1.5% allocation slot). No signup wall upfront: play your ticket right away, and <strong>if you hit a winning match, you will be prompted to create your Sovereign Account to claim your winnings!</strong>
           </p>
         </div>
       </div>
@@ -2153,7 +2051,7 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=48"></script>
+  <script type="module" src="js/main.js?v=49"></script>
 
   <!-- V27.0 Minimal Look-Dev Glassmorphism Drawer & Capture Controls -->
   <button type="button" id="lookdevToggleBtn" title="Toggle Look-Dev Studio Controls (Shortcut: G)">LOOK-DEV [G]</button>

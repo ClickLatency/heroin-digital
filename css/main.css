@@ -8391,395 +8391,292 @@ html[data-plane="7"] #planeTitle {
 }
 
 /* =========================================================================
-   V48.0 GOTY 3D ARRIVAL SANCTUARY, PVM-20M4U BROADCAST CRT & SHADER COMPILER
+   V49.0 PHOTOREALISTIC DESK-ANCHORED BACKROOMS PROSYNC P70 / KANONIC CRT
+   (Modeled directly after UE5 Escape-the-Backrooms reference 5895F221)
    ========================================================================= */
-:root {
-  --pvm-accent: #5efce8;
+
+#arrivalGate.desk-anchored-crt {
+  background: #1a1508 !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
+  padding: max(10px, env(safe-area-inset-top, 10px)) 10px 0 10px !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+#arrivalGate.desk-anchored-crt.hidden {
+  display: none !important;
 }
 
-#arrivalGate.goty-sanctuary {
-  background: #030712 !important;
-}
-
-#arrival3dGlslCanvas,
-#arrivalWebgpuTslCanvas {
+#arrival3dGlslCanvas {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
-  pointer-events: none;
-}
-#arrival3dGlslCanvas {
   z-index: 1;
-}
-#arrivalWebgpuTslCanvas {
-  z-index: 2;
-  opacity: 0.78;
-}
-#arrivalGate #gateCymaticCanvas {
-  z-index: 3;
-}
-
-/* Top Telemetry & Shader Compiler Bar inside #arrivalGate */
-.goty-top-bar {
-  position: fixed;
-  top: max(12px, env(safe-area-inset-top, 12px));
-  left: max(16px, env(safe-area-inset-left, 16px));
-  right: max(16px, env(safe-area-inset-right, 16px));
-  z-index: 12;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
   pointer-events: none;
 }
-.goty-engine-pill {
-  pointer-events: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(6, 12, 24, 0.88);
-  border: 1px solid rgba(94, 252, 232, 0.36);
-  color: #BAE6FD;
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.13em;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
-}
-.goty-live-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #34D399;
-  box-shadow: 0 0 10px #34D399;
-  animation: pvmTallyPulse 1.8s ease-in-out infinite;
-}
-.goty-compiler-btn {
-  pointer-events: auto;
-  padding: 6px 13px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, rgba(14, 34, 58, 0.94), rgba(8, 18, 34, 0.96));
-  border: 1px solid rgba(94, 252, 232, 0.55);
-  color: #5EFCE8;
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.11em;
-  cursor: pointer;
-  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.65), 0 0 18px rgba(94, 252, 232, 0.18);
-  transition: transform 0.16s ease, border-color 0.16s ease;
-}
-.goty-compiler-btn:hover {
-  border-color: #F8C471;
-  color: #F8FAFC;
-  transform: translateY(-1px);
-}
 
-/* Interactive NL -> WGSL / GLSL / TSL Shader Compiler Drawer */
-.goty-compiler-drawer {
-  position: fixed;
-  top: calc(max(12px, env(safe-area-inset-top, 12px)) + 40px);
-  right: max(16px, env(safe-area-inset-right, 16px));
-  z-index: 20;
-  width: min(420px, calc(100vw - 24px));
-  padding: 13px 14px;
-  border-radius: 14px;
-  background: rgba(6, 11, 22, 0.96);
-  border: 1px solid rgba(94, 252, 232, 0.45);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.88), 0 0 32px rgba(94, 252, 232, 0.14);
-  display: none;
-  flex-direction: column;
-  gap: 8px;
-  pointer-events: auto;
-}
-.goty-compiler-drawer.open {
-  display: flex;
-}
-.goty-comp-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.goty-comp-close {
-  background: none;
-  border: 1px solid rgba(148, 163, 184, 0.3);
-  color: #CBD5E1;
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 15px;
-  line-height: 1;
-}
-.goty-comp-row {
-  display: flex;
-  gap: 6px;
-}
-.goty-comp-input {
-  flex: 1;
-  min-width: 0;
-  padding: 7px 9px;
-  border-radius: 8px;
-  background: rgba(2, 6, 14, 0.92);
-  border: 1px solid rgba(148, 210, 255, 0.28);
-  color: #F8FAFC;
-  font-size: 11px;
-}
-.goty-comp-run {
-  padding: 7px 11px;
-  border-radius: 8px;
-  border: 1px solid #5EFCE8;
-  background: linear-gradient(135deg, #5EFCE8, #38BDF8);
-  color: #03111c;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  cursor: pointer;
-}
-.goty-comp-presets,
-.goty-comp-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-.goty-preset-chip,
-.goty-tab-btn {
-  padding: 4px 9px;
-  border-radius: 999px;
-  background: rgba(15, 25, 44, 0.9);
-  border: 1px solid rgba(148, 210, 255, 0.25);
-  color: #BAE6FD;
-  font-size: 9.5px;
-  cursor: pointer;
-}
-.goty-preset-chip:hover,
-.goty-tab-btn.active {
-  background: rgba(94, 252, 232, 0.20);
-  border-color: #5EFCE8;
-  color: #5EFCE8;
-}
-.goty-comp-code {
-  margin: 0;
-  padding: 9px 10px;
-  border-radius: 9px;
-  background: #02060f;
-  border: 1px solid rgba(94, 252, 232, 0.20);
-  color: #A5F3FC;
-  font-size: 9.8px;
-  line-height: 1.42;
-  max-height: 165px;
-  overflow: auto;
-  white-space: pre;
-  user-select: text;
-}
-.goty-comp-status {
-  font-size: 9px;
-  color: #6EE7B7;
-  letter-spacing: 0.06em;
-}
-
-/* Isometric 3D Vector & Native SMIL Telemetry Flanking Wings */
-.goty-iso-wing {
-  position: fixed;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 4;
-  width: clamp(135px, 14vw, 188px);
-  pointer-events: none;
-  opacity: 0.9;
-}
-.goty-iso-wing.left {
-  left: clamp(14px, 3vw, 48px);
-}
-.goty-iso-wing.right {
-  right: clamp(14px, 3vw, 48px);
-}
-.goty-iso-svg {
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 0 14px rgba(94, 252, 232, 0.22));
-}
-@media (max-width: 1040px) {
-  .goty-iso-wing { display: none !important; }
-}
-
-/* AAA Sony Trinitron PVM-20M4U Broadcast Master Studio Monitor Upgrade */
-#arrivalGate .crt-monitor-shell.pvm-master-monitor {
+/* Weathered Grimy Matte Beige-Putty ABS Plastic CRT Monitor Seated Flush on the Backrooms Desk! */
+#arrivalGate .crt-monitor-shell.prosync-desk-crt {
   position: relative !important;
-  z-index: 6 !important;
-  width: min(93vw, 595px) !important;
-  max-width: 595px !important;
-  margin-top: 26px !important;
-  padding: 16px 20px 14px !important;
-  border-radius: 14px !important;
-  background:
-    linear-gradient(165deg, #2d3544 0%, #1c222d 38%, #12161f 78%, #0b0e14 100%) !important;
-  border: 1.5px solid rgba(148, 175, 214, 0.34) !important;
+  z-index: 5 !important;
+  width: min(92vw, 660px) !important;
+  max-width: 660px !important;
+  max-height: calc(100dvh - 10px) !important;
+  margin: auto auto 0 auto !important;
+  padding: 20px 30px 14px 30px !important;
+  border-radius: 10px 10px 3px 3px !important;
+  /* Asymmetric Backrooms hallway lighting across dirty beige ABS plastic + procedural mold/grime grain */
+  background-image:
+    var(--plastic-grain-url, none),
+    radial-gradient(circle at 88% 22%, rgba(164, 145, 92, 0.32), transparent 52%),
+    radial-gradient(circle at 10% 80%, rgba(22, 18, 9, 0.48), transparent 55%),
+    linear-gradient(108deg, #4b432d 0%, #5c5238 44%, #6a5e40 78%, #534930 100%) !important;
+  background-size: 220px 220px, 100% 100%, 100% 100%, 100% 100% !important;
+  border-top: 1.5px solid rgba(186, 169, 118, 0.38) !important;
+  border-right: 2px solid rgba(175, 156, 102, 0.34) !important;
+  border-left: 2px solid rgba(36, 30, 16, 0.85) !important;
+  border-bottom: 4px solid #171309 !important;
   box-shadow:
-    inset 0 2px 2px rgba(255, 255, 255, 0.18),
-    inset 0 -6px 14px rgba(0, 0, 0, 0.85),
-    0 36px 100px rgba(0, 0, 0, 0.92),
-    0 0 75px rgba(56, 189, 248, 0.18) !important;
+    inset 2px 2px 5px rgba(205, 188, 136, 0.18),
+    inset -3px -6px 14px rgba(18, 14, 6, 0.72),
+    -24px 12px 48px rgba(0, 0, 0, 0.82),
+    24px 14px 44px rgba(0, 0, 0, 0.68),
+    0 10px 24px rgba(0, 0, 0, 0.96) !important;
+  overflow-y: auto !important;
 }
 
-.pvm-rack-ear {
-  position: absolute;
-  top: 22px;
-  bottom: 22px;
-  width: 9px;
-  border-radius: 4px;
-  background: linear-gradient(180deg, #3b4456, #181d26 50%, #2d3544);
-  border: 1px solid rgba(148, 163, 184, 0.3);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
-}
-.pvm-rack-ear.left { left: -10px; }
-.pvm-rack-ear.right { right: -10px; }
-
-.pvm-vent-grille {
-  height: 4px;
-  margin: -6px 24px 8px;
-  background: repeating-linear-gradient(
-    90deg,
-    rgba(4, 7, 13, 0.95) 0px,
-    rgba(4, 7, 13, 0.95) 8px,
-    rgba(148, 163, 184, 0.18) 8px,
-    rgba(148, 163, 184, 0.18) 11px
-  );
-  border-radius: 2px;
-}
-
-#arrivalGate .pvm-master-monitor .crt-bezel-top {
+/* Faded Silk-Screened "ProSync P70" Top-Left Stamp */
+#arrivalGate .prosync-desk-crt .crt-bezel-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 4px 8px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 9.5px;
+  justify-content: flex-start;
+  padding: 0 2px 10px 4px;
+}
+.prosync-deboss {
+  font-family: 'Archivo', 'Space Grotesk', sans-serif;
+  font-style: italic;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #CBD5E1;
-}
-.pvm-model-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: #E2E8F0;
-}
-.pvm-tally-lamp {
-  width: 14px;
-  height: 5px;
-  border-radius: 2px;
-  background: #FF3B5C;
-  box-shadow: 0 0 10px #FF3B5C, 0 0 18px rgba(255, 59, 92, 0.65);
-  animation: pvmTallyPulse 2.4s ease-in-out infinite;
-}
-@keyframes pvmTallyPulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.55; }
-}
-.pvm-sync-tag {
-  color: var(--pvm-accent);
-  font-size: 9px;
+  font-size: 16px;
+  letter-spacing: 0.03em;
+  color: rgba(34, 29, 17, 0.56);
+  text-shadow: 0 1px 0 rgba(196, 178, 128, 0.18);
 }
 
-/* Deep Recessed Aperture-Grille Trinitron Glass Tube Cavity */
-#arrivalGate .pvm-master-monitor .crt-screen-cavity {
-  position: relative;
-  padding: 15px 17px 13px !important;
-  border-radius: 14px !important;
-  background:
-    radial-gradient(ellipse at 50% 34%, rgba(16, 44, 92, 0.96) 0%, rgba(7, 19, 48, 0.98) 58%, rgba(3, 8, 22, 0.995) 100%) !important;
-  border: 3px solid #070a10 !important;
+/* Deep 3D Chamfered Inner Plastic Well Catching Faint Cobalt-Blue Screen Bounce */
+.crt-inner-well {
+  padding: 10px 11px 11px 11px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #1b170e 0%, #2a2417 48%, #383222 100%);
   box-shadow:
-    inset 0 0 38px rgba(0, 0, 0, 0.86),
-    inset 0 0 16px rgba(94, 252, 232, 0.16),
-    0 1px 0 rgba(255, 255, 255, 0.12) !important;
+    inset 5px 6px 14px rgba(0, 0, 0, 0.92),
+    inset -3px -4px 10px rgba(12, 34, 145, 0.28),
+    0 1px 0 rgba(195, 178, 126, 0.22);
+}
+
+/* Authentic Electric Cobalt-Ultramarine Curved 4:3 CRT Phosphor Glass Tube */
+#arrivalGate .prosync-desk-crt .crt-screen-cavity {
+  position: relative;
+  padding: 18px 22px 16px !important;
+  border-radius: 18px / 22px !important;
+  background:
+    radial-gradient(ellipse at 50% 46%, #0214d4 0%, #000cb0 52%, #00077a 82%, #000342 100%) !important;
+  border: 2px solid #020312 !important;
+  box-shadow:
+    inset 0 0 42px rgba(0, 1, 24, 0.88),
+    inset 0 0 14px rgba(36, 92, 255, 0.35),
+    0 0 22px rgba(8, 38, 220, 0.38) !important;
   overflow: hidden;
 }
 
-.pvm-glass-glare {
+/* Out-of-Focus Overhead Ceiling Bulb Specular Bokeh Spot on the Curved Glass (exact match to ref!) */
+.crt-bulb-reflection {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 5;
+  z-index: 6;
   background:
-    linear-gradient(128deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.02) 24%, transparent 42%);
+    radial-gradient(circle 16px at 48.5% 5.2%, rgba(235, 246, 255, 0.78) 0%, rgba(145, 190, 255, 0.30) 42%, transparent 78%),
+    radial-gradient(ellipse 38% 24% at 46% 8%, rgba(160, 198, 255, 0.08) 0%, transparent 70%),
+    linear-gradient(125deg, rgba(255, 255, 255, 0.045) 0%, transparent 32%);
 }
-.pvm-scanlines {
+
+/* Fine Horizontal Analog Raster Scanlines + Aperture Grille */
+.crt-phosphor-scanlines {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 5;
+  z-index: 6;
   background:
     repeating-linear-gradient(
       0deg,
-      rgba(0, 0, 0, 0.16) 0px,
-      rgba(0, 0, 0, 0.16) 1px,
+      rgba(0, 0, 18, 0.24) 0px,
+      rgba(0, 0, 18, 0.24) 1px,
       transparent 1px,
       transparent 3px
     );
-  opacity: 0.72;
 }
 
-#arrivalGate .pvm-master-monitor .gate-card {
-  width: 100% !important;
-  max-width: 100% !important;
+/* Retro White Pixel-Style CRT BIOS Header: "MENU >" & "[HEROIN.DIGITAL] *****" */
+#arrivalGate .prosync-desk-crt .crt-bios-header {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 2px solid rgba(0, 3, 52, 0.65);
+}
+#arrivalGate .prosync-desk-crt .crt-bios-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(20px, 2.5vw, 27px);
+  font-weight: 800;
+  letter-spacing: 0.10em;
+  color: #EEF6FF;
+  text-shadow: 0 0 10px rgba(165, 210, 255, 0.75), 1.5px 0 rgba(80, 150, 255, 0.5);
+  line-height: 1.05;
+}
+.crt-bios-ver {
+  font-size: 9.5px;
+  color: rgba(190, 218, 255, 0.72);
+  margin-top: 2px;
+  letter-spacing: 0.08em;
+}
+.crt-bios-code {
+  font-size: 11px;
+  font-weight: 700;
+  color: #EEF6FF;
+  letter-spacing: 0.12em;
+  text-shadow: 0 0 8px rgba(165, 210, 255, 0.65);
+  margin-top: 4px;
+}
+
+/* Restyle inner menu rows as authentic dark-navy CRT horizontal bar slots matching reference 5895F221! */
+#arrivalGate .prosync-desk-crt .gate-card {
+  position: relative;
+  z-index: 4;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
   padding: 0 !important;
 }
+#arrivalGate .prosync-desk-crt .gate-card > svg {
+  display: none !important;
+}
+#arrivalGate .prosync-desk-crt .gate-status-strip {
+  background: rgba(0, 3, 54, 0.62) !important;
+  border: none !important;
+  border-radius: 2px !important;
+  padding: 5px 10px !important;
+  margin-bottom: 6px !important;
+  color: #E8F3FF !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+}
+#arrivalGate .prosync-desk-crt .gate-lang-btn,
+#arrivalGate .prosync-desk-crt .gate-vol-box,
+#arrivalGate .prosync-desk-crt .gate-vol-pad {
+  background: rgba(0, 3, 56, 0.62) !important;
+  border: 1px solid rgba(120, 175, 255, 0.24) !important;
+  border-radius: 3px !important;
+  color: #EEF6FF !important;
+  text-shadow: 0 0 6px rgba(160, 205, 255, 0.5);
+}
+#arrivalGate .prosync-desk-crt .gate-lang-btn.active,
+#arrivalGate .prosync-desk-crt .gate-vol-pad.active {
+  background: rgba(190, 222, 255, 0.22) !important;
+  border-color: #EEF6FF !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 0 12px rgba(165, 210, 255, 0.42) !important;
+}
+#arrivalGate .prosync-desk-crt .gate-enter-btn.inject-mode {
+  background: rgba(0, 3, 58, 0.78) !important;
+  border: 1.5px solid #DCEBFF !important;
+  border-radius: 3px !important;
+  color: #FFFFFF !important;
+  text-shadow: 0 0 10px rgba(190, 225, 255, 0.85) !important;
+  box-shadow: 0 0 16px rgba(80, 145, 255, 0.35) !important;
+}
+#arrivalGate .prosync-desk-crt .gate-enter-btn.inject-mode:hover {
+  background: rgba(210, 232, 255, 0.22) !important;
+}
 
-.pvm-brand-cluster {
+/* Bottom Bezel: Black Silk-Screened "Kanonic" Left + Centered Recessed OSD Buttons & Square Orange Power LED! */
+#arrivalGate .prosync-desk-crt .crt-bezel-bottom {
+  position: relative !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: space-between !important;
+  margin-top: 10px !important;
+  padding: 2px 4px 2px !important;
+  min-height: 28px;
+}
+#arrivalGate .prosync-desk-crt .crt-brand-kanonic {
+  font-family: 'Archivo', 'Space Grotesk', sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.01em !important;
+  color: #16130b !important;
+  text-shadow: 0 1px 0 rgba(190, 172, 122, 0.25) !important;
+}
+.crt-osd-cluster {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  align-items: center;
+  gap: 3px;
 }
-#arrivalGate .pvm-master-monitor .crt-brand-kanonic {
-  color: #E2E8F0 !important;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9) !important;
-  font-size: 11px !important;
-  letter-spacing: 0.14em !important;
+.crt-osd-icons {
+  display: flex;
+  gap: 20px;
+  font-size: 8.5px;
+  color: rgba(28, 23, 12, 0.58);
+  padding-right: 6px;
 }
-.pvm-sub-spec {
-  font-size: 7.5px;
-  letter-spacing: 0.16em;
-  color: #94A3B8;
+#arrivalGate .prosync-desk-crt .crt-hw-buttons {
+  display: flex;
+  align-items: center;
+  gap: 7px;
 }
-.pvm-rotary-knob {
-  display: inline-block;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #475569, #1e293b 70%, #0f172a);
-  border: 1px solid rgba(148, 163, 184, 0.42);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.25);
-  margin-right: 3px;
+#arrivalGate .prosync-desk-crt .crt-hw-btn {
+  width: 22px;
+  height: 7px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #4b432d, #332d1d);
+  border: 1px solid #1b170d;
+  box-shadow: inset 0 1px 0 rgba(195, 178, 125, 0.25), 0 1px 2px rgba(0, 0, 0, 0.75);
+}
+#arrivalGate .prosync-desk-crt .crt-hw-btn.power {
+  width: 26px;
+  height: 8px;
+}
+#arrivalGate .prosync-desk-crt .crt-power-led {
+  width: 6px !important;
+  height: 5px !important;
+  border-radius: 1px !important;
+  background: #FFB347 !important;
+  box-shadow:
+    0 0 6px 2px rgba(255, 120, 20, 0.95),
+    0 0 16px 5px rgba(255, 95, 10, 0.55) !important;
 }
 
 @media (max-width: 680px) {
-  .goty-top-bar {
-    top: max(6px, env(safe-area-inset-top, 6px));
-    left: 8px;
-    right: 8px;
+  #arrivalGate .crt-monitor-shell.prosync-desk-crt {
+    width: calc(100vw - 12px) !important;
+    padding: 12px 14px 12px 14px !important;
   }
-  .goty-engine-pill {
-    font-size: 8px;
-    padding: 4px 8px;
-    max-width: 48vw;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  #arrivalGate .prosync-desk-crt .crt-screen-cavity {
+    padding: 12px 12px 11px !important;
   }
-  .goty-compiler-btn {
-    font-size: 8.2px;
-    padding: 5px 9px;
+  .crt-osd-cluster {
+    position: static;
+    transform: none;
+    align-items: flex-end;
   }
-  #arrivalGate .crt-monitor-shell.pvm-master-monitor {
-    margin-top: 32px !important;
-    padding: 11px 12px 10px !important;
-    width: calc(100vw - 16px) !important;
-  }
-  .pvm-rack-ear { display: none; }
+  .crt-osd-icons { display: none; }
 }

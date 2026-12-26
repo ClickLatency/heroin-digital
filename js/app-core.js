@@ -9580,8 +9580,8 @@ export function startAppCore() {
         const vb = document.getElementById('vouchTriggerBtn');
         if (vb) {
           vb.textContent = cm.tier === 'mobile'
-            ? (lang === 'ja' ? '応援+1枚 ✦' : 'VOUCH +1 TICKET ✦')
-            : (lang === 'ja' ? '応援メッセージ（無料チケット+1）✦' : 'LEAVE VOUCH (+1 FREE TICKET) ✦');
+            ? (lang === 'ja' ? '応援+プラチナ券 ✦' : 'VOUCH +1 PLATINUM ✦')
+            : (lang === 'ja' ? '応援署名（プラチナ挑戦券+1）✦' : 'LEAVE VOUCH (+1 PLATINUM TICKET) ✦');
         }
         const mfb = document.getElementById('manifestoBtnLabel');
         if (mfb) {
@@ -12622,7 +12622,7 @@ export function startAppCore() {
       // =====================================================================
       // 7. FIRST-VISIT GATE & ONE-TIME 5s REVERSE CIVILIZATION REVEAL
       // =====================================================================
-      const REVEAL_KEY = 'kazz_reveal_played_v48_goty';
+      const REVEAL_KEY = 'kazz_reveal_played_v49_desk_crt';
       function hasRevealPlayed() {
         try {
           if (localStorage.getItem(REVEAL_KEY) === '1') return true;
@@ -15118,10 +15118,11 @@ export function startAppCore() {
         if (arenaTier === 'emerald' || arenaTier === 'invbonus') return 3 + focusBoost;
         const slider = document.getElementById('commGoalSlider');
         const pct = slider ? parseInt(slider.value || '25', 10) : 25;
-        let base = 3;
-        if (pct >= 125) base = 6;
-        else if (pct >= 100) base = 5;
-        else if (pct >= 50) base = 4;
+        // Platinum Hail-Mary Base: 2 extra flips (3 cards total) -> exact 1 / C(51,2) = 1 in 1,275 (0.0784%) odds!
+        let base = 2;
+        if (pct >= 125) base = 5;
+        else if (pct >= 100) base = 4;
+        else if (pct >= 50) base = 3;
         return base + focusBoost;
       }
 
@@ -15144,10 +15145,10 @@ export function startAppCore() {
         if (fill) fill.style.width = Math.min(100, pct) + '%';
         const lbl = document.getElementById('commGoalLbl');
         const pOdds = document.getElementById('platOddsSummary');
-        let cardsN = 4, oddsStr = '0.235% (1 in 425)';
-        if (pct >= 125) { cardsN = 7; oddsStr = '1.176% (1 in 85)'; }
-        else if (pct >= 100) { cardsN = 6; oddsStr = '0.784% (1 in 127.5)'; }
-        else if (pct >= 50) { cardsN = 5; oddsStr = '0.471% (1 in 212.5)'; }
+        let cardsN = 3, oddsStr = '0.078% (1 in 1,275 Hail Mary)';
+        if (pct >= 125) { cardsN = 6; oddsStr = '0.784% (1 in 127.5)'; }
+        else if (pct >= 100) { cardsN = 5; oddsStr = '0.471% (1 in 212.5)'; }
+        else if (pct >= 50) { cardsN = 4; oddsStr = '0.235% (1 in 425)'; }
         if (lbl) lbl.textContent = `ROUND 1 PROGRESS: ${pct}% (${cardsN}-CARD PLATINUM)`;
         if (pOdds) pOdds.textContent = `${cardsN}-Card Active: ${oddsStr} · Capped at 5 Winners`;
 
@@ -16294,8 +16295,8 @@ copyEmailBtn.addEventListener('click', () => {
             ? 'ゲスト署名 / Vouch · 無料公式チケット1枚を獲得'
             : 'Leave a Guest Vouch · Earn 1× Free Official Ticket';
           document.getElementById('vouchLead').textContent = lang === 'ja'
-            ? 'ゲストのまま称号を選んで140文字以内の署名を刻むと、公式エメラルド無料チケット1枚（勝率11.53%・1.5%枠）が即座に装填されます。事前の会員登録は不要。見事当選した場合のみ、賞品請求用のアカウント作成画面が開きます。'
-            : 'Leave a signed 140-character vouch as a guest to instantly unlock 1× Free Official Emerald Ticket (11.53% odds for a 1.5% company slot). No upfront signup needed: if you win, you will be prompted to create an account to claim your winnings.';
+            ? 'ゲストのまま称号を選んで140文字以内の署名を刻むと、公式プラチナ挑戦チケット1枚（勝率0.078%・1/1,275の大穴枠）が即座に装填されます。事前の会員登録は不要。見事当選した場合のみ、賞品請求用のアカウント作成画面が開きます。'
+            : 'Leave a signed 140-character vouch as a guest to instantly unlock 1× Free Official Platinum Ticket (0.078% · 1 in 1,275 Hail-Mary shot at a 1.5% company slot). No upfront signup needed: if you win, you will be prompted to create an account to claim your winnings.';
         } else {
           if (vouchEncoreGate) vouchEncoreGate.classList.remove('hidden');
           if (vouchForm) vouchForm.classList.remove('vouch-form-locked');
@@ -16475,18 +16476,18 @@ copyEmailBtn.addEventListener('click', () => {
         return Boolean(sovereignAccount && sovereignAccount.registered);
       }
 
-      // Arm 1x Official Emerald Guest Spin upon leaving first Signed Vouch (anti-farm guarded: 1 free vouch spin per guest device)
+      // Arm 1x Official Platinum Hail-Mary Guest Spin upon leaving first Signed Vouch (1 in 1,275 base odds; anti-farm guarded: 1 free vouch spin per guest device)
       function grantGuestVouchSpinOnce(vouchSeal, signerName) {
         if (hasUsedVouchFreeSpinGrant()) return false;
         try { localStorage.setItem(VOUCH_SPIN_GRANTED_KEY, '1'); } catch (_) {}
         const cleanSeal = String(vouchSeal || '7A19F04C').replace(/[^A-Z0-9]/gi, '').toUpperCase().slice(0, 12);
-        const vouchTicketCode = 'VOUCH-TICKET-' + cleanSeal;
+        const vouchTicketCode = 'VOUCH-PLATINUM-' + cleanSeal;
         arenaVerifiedMode = true;
         verifiedRollsRemaining = 1;
         activeReceiptCode = vouchTicketCode;
-        arenaTier = 'emerald';
-        arenaTicketLabel = '1× GUEST VOUCH TICKET (' + (signerName || 'GUEST').slice(0, 14).toUpperCase() + ')';
-        savePendingRoll({ code: vouchTicketCode, tier: 'emerald', card1: null, deck: null, ts: new Date().toISOString() });
+        arenaTier = 'platinum';
+        arenaTicketLabel = '1× VOUCH PLATINUM HAIL-MARY (' + (signerName || 'GUEST').slice(0, 14).toUpperCase() + ')';
+        savePendingRoll({ code: vouchTicketCode, tier: 'platinum', card1: null, deck: null, ts: new Date().toISOString() });
         resetFlipGame();
         syncVouchSpinAndAccountBanners();
         return true;
@@ -16641,8 +16642,8 @@ copyEmailBtn.addEventListener('click', () => {
           return;
         }
 
-        if (arenaVerifiedMode && (activeReceiptCode.indexOf('VOUCH-TICKET-') === 0 || activeReceiptCode.indexOf('VOUCH-SPIN-') === 0)) {
-          if (spinTag) spinTag.textContent = isJa ? '✦ 署名特典：公式ゲストチケット1枚装填中！' : '✦ 1× GUEST VOUCH TICKET ARMED & READY!';
+        if (arenaVerifiedMode && (activeReceiptCode.indexOf('VOUCH-PLATINUM-') === 0 || activeReceiptCode.indexOf('VOUCH-TICKET-') === 0 || activeReceiptCode.indexOf('VOUCH-SPIN-') === 0)) {
+          if (spinTag) spinTag.textContent = isJa ? '✦ 署名特典：公式プラチナ挑戦チケット1枚装填中！' : '✦ 1× VOUCH PLATINUM HAIL-MARY TICKET ARMED!';
           if (spinCopy) spinCopy.textContent = isJa
             ? '下の「1. DEAL CARD 1」を押して勝負してください。見事マッチして当選した場合、その場でアカウント作成画面が開き当選権利を請求できます！'
             : 'Click "1. DEAL CARD 1" below to play your official guest ticket! If you hit a winning match, you will be prompted immediately to create your account and claim your winnings.';
@@ -16662,8 +16663,8 @@ copyEmailBtn.addEventListener('click', () => {
         } else {
           if (spinTag) spinTag.textContent = isJa ? '🎁 ゲスト署名特典 // 署名を残すと「無料公式チケット1枚」進呈！' : '🎁 GUEST VOUCH REWARD // LEAVE A VOUCH FOR 1× FREE TICKET';
           if (spinCopy) spinCopy.textContent = isJa
-            ? 'ゲストのまま署名（Vouch）を刻むと、公式エメラルド無料チケット1枚（勝率11.53%・1.5%枠）を獲得！事前の会員登録は不要で、当選した時だけアカウントを作成して権利を請求できます。'
-            : 'Leave a Signed Vouch as a guest to earn 1× FREE Official Emerald Ticket (11.53% odds at a 1.5% slot). Zero upfront registration: if you win, you will be prompted to create an account to claim your winnings!';
+            ? 'ゲストのまま署名（Vouch）を刻むと、公式プラチナ無料挑戦チケット1枚（勝率0.078%・1/1,275の大穴・1.5%枠）を獲得！事前の会員登録は不要で、当選した時だけアカウントを作成して権利を請求できます。'
+            : 'Leave a Signed Vouch as a guest to earn 1× FREE Official Platinum Ticket (0.078% · 1 in 1,275 Hail-Mary shot at a 1.5% slot; $10 unlocks 11.53% Emerald). Zero upfront registration—create an account only if you win!';
           if (goBtn) {
             goBtn.textContent = isJa ? '署名して無料チケット獲得 ✦' : 'LEAVE VOUCH FOR 1× TICKET ✦';
             goBtn.onclick = () => { closeArena(); openVouchModal('manual'); };
@@ -16676,12 +16677,12 @@ copyEmailBtn.addEventListener('click', () => {
         if (vrHdr) {
           vrHdr.textContent = hasUsedVouchFreeSpinGrant()
             ? (isJa ? '✓ 署名特典の無料公式チケット1枚は受け取り済みです' : '✓ 1× GUEST VOUCH TICKET ALREADY CLAIMED ON THIS DEVICE')
-            : (isJa ? '🎁 ゲスト署名特典 // 署名完了で「無料公式チケット1枚」を即時進呈！' : '🎁 GUEST VOUCH BONUS // EARN 1× FREE OFFICIAL EMERALD TICKET');
+            : (isJa ? '🎁 ゲスト署名特典 // 署名完了で「無料プラチナ挑戦チケット1枚」進呈！' : '🎁 GUEST VOUCH BONUS // EARN 1× FREE PLATINUM HAIL-MARY TICKET');
         }
         if (vrBody) {
           vrBody.textContent = isJa
-            ? 'ゲストのまま署名を刻むと、エメラルド・カードフリップの公式ゲストチケットが1枚即時付与されます。もし見事当選したら、その場でアカウント作成プロンプトが開き、あなたの当選権利（1.5%枠）を正式にロック＆請求できます。'
-            : 'Signing a Vouch awards guests 1× Official Emerald Ticket (11.53% odds at a 1.5% slot). Play right away as a guest: if you win, you will be prompted immediately to create an account so you can claim your winnings!';
+            ? 'ゲストのまま署名を刻むと、プラチナ・カードフリップ挑戦券（勝率0.078%・1/1,275の大穴一発勝負！）が1枚即時付与されます。見事引き当てた場合、その場でアカウント作成画面が開き当選枠（1.5%）を請求できます。'
+            : 'Signing a Vouch awards guests 1× Official Platinum Ticket—a true 1 in 1,275 (0.078%) Hail-Mary shot at a 1.5% slot (+1 toward your 0/9 Founder Bar; $10 unlocks 11.53% Emerald). Create an account only if you hit!';
         }
       }
       syncVouchSpinAndAccountBanners();
@@ -16713,7 +16714,7 @@ copyEmailBtn.addEventListener('click', () => {
               openArena('flip');
               showUnlockToast(lang === 'ja'
                 ? '🎁 署名特典：公式ゲストチケット1枚が装填されました！当選時はアカウント作成画面が開き権利を確定できます。'
-                : '🎁 Vouch Reward Armed: 1× Free Guest Ticket loaded! Deal Card 1 now. If you win, you will be prompted to create an account to claim.');
+                : '🎁 Vouch Platinum Hail-Mary Ticket Armed (1 in 1,275 odds)! Deal Card 1 now. If you hit, create an account to claim.');
             }, 850);
           } else {
             btn.textContent = lang === 'ja' ? `署名追加完了 ✓ ${seal}` : `VOUCH SEALED ✓ ${seal}`;
