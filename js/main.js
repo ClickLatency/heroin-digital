@@ -1,8 +1,8 @@
 // heroin.digital v48.0 — ES Module Entrypoint (Three.js r172 + WebGPU/TSL + GOTY Arrival Sanctuary)
 import { THREE } from './three-runtime.js';
-import { startAppCore } from './app-core.js?v=50';
-import { initWebGpuTslLayer } from './scenes/webgpu-tsl-layer.js?v=50';
-import { initArrivalGotyEngine } from './scenes/arrival-goty-engine.js?v=50';
+import { startAppCore } from './app-core.js?v=51';
+import { initWebGpuTslLayer } from './scenes/webgpu-tsl-layer.js?v=51';
+import { initArrivalGotyEngine } from './scenes/arrival-goty-engine.js?v=51';
 
 (function bootHeroinDigital() {
   const w = window.innerWidth || 390;

@@ -110,10 +110,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/main.css?v=50" />
+  <link rel="stylesheet" href="css/main.css?v=51" />
 </head>
 <body>
-  <div id="planeCanvas" aria-label="Six Independent Sovereign 3D Worlds"></div>
+  <div id="planeCanvas" aria-label="Eight Independent Sovereign 3D Worlds"></div>
   <div class="founding-watermark" aria-hidden="true">
     <div id="fwHuge" class="fw-huge">FOUNDING AGE</div>
     <div id="fwSub" class="fw-sub">DIGITAL GOLD RUSH · ERA OF IDEAS &amp; BUILDERS</div>
@@ -136,12 +136,12 @@
       </div>
       <div class="cf-bh-pills" id="cfBhPills">
         <button type="button" class="cf-bh-pill" data-bh-mass="0">OFF</button>
-        <button type="button" class="cf-bh-pill active" data-bh-mass="1.0">1× STELLAR</button>
-        <button type="button" class="cf-bh-pill" data-bh-mass="2.1">2.1× QUASAR</button>
-        <button type="button" class="cf-bh-pill" data-bh-mass="3.4">3.4× TON-618</button>
+        <button type="button" class="cf-bh-pill active" data-bh-mass="0.75">1× MICRO</button>
+        <button type="button" class="cf-bh-pill" data-bh-mass="1.45">2× STELLAR</button>
+        <button type="button" class="cf-bh-pill" data-bh-mass="2.40">3× QUASAR</button>
         <button type="button" class="cf-bh-pill reset" id="cfBhResetBtn" title="Reset captured orbits">↺ RESET</button>
       </div>
-      <div class="cf-bh-hint" id="cfBhHint">Move cursor / drag finger to bend light &amp; accrete matter · Hold = 2.2× tidal surge</div>
+      <div class="cf-bh-hint" id="cfBhHint">Localized Hill-sphere pull: sweep near stars/planets to bend &amp; accrete · Hold = 1.9× surge</div>
     </div>
   </aside>
   <aside id="brainEmotionHud" class="brain-emotion-hud" aria-live="polite">
@@ -354,7 +354,7 @@
       <div class="footer-actions">
         <div class="scroll-cue" style="margin-right: 6px;">
           <span class="cue-arrow">↕</span>
-          <span id="scrollCueViewport" class="autoscroll-h-port" data-autoscroll="horizontal"><span id="scrollCueText" class="autoscroll-h-track">自動巡航中 · スクロール ↓ 加速 ／ ↑ 減速・戻る</span></span>
+          <span id="scrollCueViewport" class="autoscroll-h-port" data-autoscroll="horizontal"><span id="scrollCueText" class="autoscroll-h-track">Scroll ↓ faster · ↑ slow / rewind</span></span>
         </div>
         <div id="voyageUnlockWidget" class="voyage-unlock-widget" role="button" tabindex="0" aria-live="polite" title="4x Evolving Musical Voyages (click to cycle/audition Loop 1/4 to 4/4)">
           <div class="voyage-unlock-top">
@@ -365,7 +365,7 @@
           <div class="voyage-unlock-ticks" aria-hidden="true"><span class="voyage-tick" id="uTick0"></span><span class="voyage-tick" id="uTick1"></span><span class="voyage-tick" id="uTick2"></span><span class="voyage-tick" id="uTick3"></span><span class="voyage-tick" id="uTick4"></span><span class="voyage-tick" id="uTick5"></span><span class="voyage-tick" id="uTick6"></span><span class="voyage-tick" id="uTick7"></span></div>
         </div>
         <button id="arenaTriggerBtn" type="button" class="arena-btn" title="Try Free Card Flip, Check 0/9 Founder Guarantee & Beat Kazz"><span class="emerald-gem-dot" aria-hidden="true"></span><span id="arenaTriggerLbl">FLIP · 0/9 FOUNDER</span></button>
-        <button id="vouchTriggerBtn" type="button" class="vouch-btn" title="Leave a Signed Vouch as a guest to earn 1x Free Platinum Hail-Mary Ticket (1 in 1,275 odds)! Create an account only if you win to claim.">署名+1枚TICKET / VOUCH (+1 TICKET) ✦</button>
+        <button id="vouchTriggerBtn" type="button" class="vouch-btn" title="Leave a Signed Vouch as a guest to earn 1x Free Platinum Hail-Mary Ticket (1 in 1,275 odds)! Create an account only if you win to claim.">LEAVE VOUCH (+1 PLATINUM TICKET) ✦</button>
         <button id="sourcesBtn" type="button" class="sources-btn">出典 / SOURCES</button>
         <button id="briefingBtn" type="button" class="briefing-btn">支援・出資 / Donate | Invest ↗</button>
       </div>
@@ -463,7 +463,7 @@
           <div class="crt-bios-header">
             <div>
               <div class="crt-bios-title">MENU &gt;</div>
-              <div class="crt-bios-ver mono">v50.0</div>
+              <div class="crt-bios-ver mono">v51.0</div>
             </div>
             <div class="crt-bios-code mono">[HEROIN.DIGITAL] &nbsp;*****</div>
           </div>
@@ -1677,7 +1677,7 @@
             <div>
               <div class="mono text-[9.5px] tracking-[0.14em]" style="color: #F8C471;" id="questLockTitle">🔒 REAL TICKETS, TIPS &amp; INVESTING UNLOCK AT 16 / 16 PLANES (CURRENT: 00 / 16)</div>
               <div class="text-[11.5px] mt-1" style="color: rgba(241,245,249,0.88);" id="questLockDesc">
-                Enjoy free practice flips &amp; Beat Kazz anytime! Real money rails unlock automatically once you ride all 7 planes twice so you genuinely understand the mission first.
+                Enjoy free practice flips &amp; Beat Kazz anytime! Real money rails unlock automatically once you ride all 8 planes twice so you genuinely understand the mission first.
               </div>
             </div>
             <button type="button" id="resumeVoyageFromArenaBtn" class="manifesto-trigger">RESUME VOYAGE →</button>
@@ -2065,7 +2065,7 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=50"></script>
+  <script type="module" src="js/main.js?v=51"></script>
 
   <!-- V27.0 Minimal Look-Dev Glassmorphism Drawer & Capture Controls -->
   <button type="button" id="lookdevToggleBtn" title="Toggle Look-Dev Studio Controls (Shortcut: G)">LOOK-DEV [G]</button>

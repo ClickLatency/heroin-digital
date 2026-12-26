@@ -8,7 +8,7 @@ import {
   PLANE_EXAMPLES,
   EXTRA_PLANE_EXAMPLES,
   PLANE_DOCK_KEYS
-} from './data/planes-data.js?v=50';
+} from './data/planes-data.js?v=51';
 import {
   ABOUT_DOSSIER,
   DEAL_HORIZONS,
@@ -19,7 +19,7 @@ import {
   ALLOWED_PAY_HOSTS,
   DISPATCH_POSTS,
   DEFAULT_SEED_VOUCHES
-} from './data/investor-data.js?v=50';
+} from './data/investor-data.js?v=51';
 import { REDTEAM_GITHUB_VAULT } from './data/redteam-vault.js';
 import {
   MODERN_CHORDS,
@@ -1864,90 +1864,137 @@ export function startAppCore() {
 
             if (uTransActive > 0.5) {
               float p = clamp(uTransProg, 0.0, 1.0);
-              float vel = clamp(uTransVel, 0.0, 1.0);
+              float vel = clamp(uTransVel, 0.0, 1.25);
               float dirS = uTransDir;
 
-              float waveRadius = p * 0.95;
-              float ring = exp(-pow((radDist - waveRadius) * 11.5, 2.0)) * vel * 0.055;
-              vec2 shockOff = normalize(centered + vec2(0.0001)) * ring;
+              float glitchTick = floor(uTime * 36.26);
 
+              // 1) Analog VHS Tracking Tear Band & Bottom Head-Switching Magnetic Jitter
+              float trackBandY = fract(1.05 - p * 1.65);
+              float trackEnv = exp(-pow((vUv.y - trackBandY) * 26.0, 2.0)) * vel;
+              float headSwitch = smoothstep(0.065, 0.0, vUv.y) * vel;
+              float vhsShearX = (sin(vUv.y * 190.0 + uTime * 55.0) * 0.032 * trackEnv)
+                              + ((hash12(vec2(floor(vUv.y * 95.0), glitchTick)) - 0.5) * 0.065 * (trackEnv + headSwitch));
+
+              // 2) Digital CapCut Macroblock Datamosh Displacement Grid
+              vec2 blockCell = floor(vUv * vec2(20.0, 12.0));
+              float blockRnd = hash12(blockCell + glitchTick);
+              float blockActive = step(0.84 - vel * 0.16, blockRnd) * vel;
+              vec2 datamoshOff = (vec2(hash12(blockCell * 1.7 + glitchTick), hash12(blockCell * 3.1 - glitchTick)) - 0.5)
+                               * vec2(0.11, 0.045) * blockActive;
+
+              float waveRadius = p * 1.02;
+              float ring = exp(-pow((radDist - waveRadius) * 12.5, 2.0)) * vel * 0.065;
+              vec2 shockOff = normalize(centered + vec2(0.0001)) * ring + vec2(vhsShearX, 0.0) + datamoshOff;
+
+              vec2 beatShake = vec2(
+                sin(uTime * 92.0) * 0.014,
+                cos(uTime * 108.0) * 0.011
+              ) * pow(clamp(vel, 0.0, 1.0), 2.0);
+
+              vec2 cShaken = centered + beatShake;
               vec2 uvA = vUv;
               vec2 uvB = vUv;
-              vec2 blurVecA = centered * vel * 0.22;
-              vec2 blurVecB = centered * vel * 0.22;
+              vec2 blurVecA = cShaken * vel * 0.26;
+              vec2 blurVecB = cShaken * vel * 0.26;
 
               if (uTransMode < 0.5) {
-                float zoomA = 1.0 / (1.0 + p * p * 2.35);
-                float zoomB = mix(2.45, 1.0, p);
-                float twist = vel * 0.14 * dirS * (0.4 + radDist);
-                uvA = 0.5 + (rot2(twist) * centered) * zoomA + shockOff;
-                uvB = 0.5 + (rot2(-twist * 0.65) * centered) * zoomB - shockOff;
-                blurVecA = centered * vel * 0.34;
-                blurVecB = centered * vel * 0.30;
+                float zoomA = 1.0 / (1.0 + p * p * 2.85);
+                float zoomB = mix(2.75, 1.0, p);
+                float twist = vel * 0.22 * dirS * (0.35 + radDist);
+                uvA = 0.5 + (rot2(twist) * cShaken) * zoomA + shockOff;
+                uvB = 0.5 + (rot2(-twist * 0.72) * cShaken) * zoomB - shockOff;
+                blurVecA = cShaken * vel * 0.38;
+                blurVecB = cShaken * vel * 0.34;
               } else if (uTransMode < 1.5) {
-                float angA = p * p * 0.78 * dirS;
-                float angB = -(1.0 - p) * (1.0 - p) * 0.78 * dirS;
-                float scA = mix(1.0, 2.35, p * p);
-                float scB = mix(0.42, 1.0, p);
-                uvA = 0.5 + (rot2(angA) * centered) * scA + shockOff;
-                uvB = 0.5 + (rot2(angB) * centered) * scB;
-                vec2 tang = vec2(-centered.y, centered.x);
-                blurVecA = (tang * 0.28 + centered * 0.16) * vel;
-                blurVecB = (tang * 0.28 - centered * 0.16) * vel;
+                float tiltA = p * p * 1.35 * dirS;
+                float tiltB = -(1.0 - p) * (1.0 - p) * 1.35 * dirS;
+                float perspA = max(0.28, 1.0 + cShaken.x * tiltA * 1.15);
+                float perspB = max(0.28, 1.0 + cShaken.x * tiltB * 1.15);
+                uvA = 0.5 + vec2((cShaken.x + tiltA * 0.58) / perspA, cShaken.y / perspA) + shockOff;
+                uvB = 0.5 + vec2((cShaken.x + tiltB * 0.58) / perspB, cShaken.y / perspB) - shockOff;
+                blurVecA = vec2(0.36 * dirS, cShaken.y * 0.18) * vel;
+                blurVecB = blurVecA;
               } else if (uTransMode < 2.5) {
-                float barrel = 1.0 + vel * radDist * radDist * 0.85;
-                float scA = 1.0 / (1.0 + p * p * 3.4);
-                float scB = mix(2.85, 1.0, p);
-                uvA = 0.5 + centered * scA * barrel + shockOff * 1.4;
-                uvB = 0.5 + centered * scB / barrel - shockOff;
-                blurVecA = centered * vel * 0.42;
-                blurVecB = centered * vel * 0.36;
+                float barrel = 1.0 + vel * radDist * radDist * 1.25;
+                float scA = 1.0 / (1.0 + p * p * 3.8);
+                float scB = mix(3.10, 1.0, p);
+                uvA = 0.5 + cShaken * scA * barrel + shockOff * 1.35;
+                uvB = 0.5 + cShaken * scB / barrel - shockOff;
+                blurVecA = cShaken * vel * 0.45;
+                blurVecB = cShaken * vel * 0.38;
               } else if (uTransMode < 3.5) {
-                float sliceBand = floor(vUv.y * 18.0);
-                float glitchJitter = (hash12(vec2(sliceBand, floor(uTime * 42.0))) - 0.5) * 0.085 * vel;
-                vec2 whipDir = vec2(1.28 * dirS, -0.24 * dirS);
-                uvA = vUv + whipDir * (p * p) + vec2(glitchJitter, 0.0);
-                uvB = vUv - whipDir * ((1.0 - p) * (1.0 - p)) + vec2(glitchJitter * 0.7, 0.0);
-                blurVecA = whipDir * vel * 0.26;
-                blurVecB = whipDir * vel * 0.26;
+                float sliceBand = floor(vUv.y * 24.0);
+                float bandSign = mod(sliceBand, 2.0) * 2.0 - 1.0;
+                float glitchJitter = (hash12(vec2(sliceBand, glitchTick)) - 0.5) * 0.14 * vel;
+                vec2 whipDir = vec2(1.42 * dirS, -0.18 * dirS * bandSign);
+                uvA = vUv + whipDir * (p * p) + vec2(glitchJitter, 0.0) + shockOff;
+                uvB = vUv - whipDir * ((1.0 - p) * (1.0 - p)) + vec2(glitchJitter * 0.75, 0.0) - shockOff;
+                blurVecA = whipDir * vel * 0.30;
+                blurVecB = whipDir * vel * 0.30;
               } else if (uTransMode < 4.5) {
-                float swirlA = p * p * 1.45 * exp(-radDist * 1.55) * dirS;
-                float swirlB = -(1.0 - p) * (1.0 - p) * 1.25 * exp(-radDist * 1.55) * dirS;
-                uvA = 0.5 + (rot2(swirlA) * centered) * (1.0 / (1.0 + p * p * 2.6)) + shockOff;
-                uvB = 0.5 + (rot2(swirlB) * centered) * mix(2.35, 1.0, p) - shockOff;
-                vec2 tang = vec2(-centered.y, centered.x);
-                blurVecA = (tang * 0.24 + centered * 0.26) * vel;
-                blurVecB = (tang * 0.24 + centered * 0.26) * vel;
+                float swirlA = p * p * 1.85 * exp(-radDist * 1.35) * dirS;
+                float swirlB = -(1.0 - p) * (1.0 - p) * 1.65 * exp(-radDist * 1.35) * dirS;
+                uvA = 0.5 + (rot2(swirlA) * cShaken) * (1.0 / (1.0 + p * p * 2.9)) + shockOff;
+                uvB = 0.5 + (rot2(swirlB) * cShaken) * mix(2.65, 1.0, p) - shockOff;
+                vec2 tang = vec2(-cShaken.y, cShaken.x);
+                blurVecA = (tang * 0.30 + cShaken * 0.26) * vel;
+                blurVecB = blurVecA;
               } else if (uTransMode < 5.5) {
-                vec2 vWhip = vec2(0.0, 1.15 * dirS);
-                float zoomA = 1.0 / (1.0 + p * 2.1);
-                uvA = 0.5 + centered * zoomA + vWhip * (p * p * 0.55);
-                uvB = 0.5 + centered * mix(1.95, 1.0, p) - vWhip * ((1.0 - p) * (1.0 - p) * 0.55);
-                blurVecA = vec2(centered.x * 0.36, (centered.y + 0.35 * dirS) * 0.32) * vel;
+                vec2 vWhip = vec2(0.0, 1.48 * dirS);
+                float zoomA = 1.0 / (1.0 + p * 2.45);
+                float perspY = max(0.35, 1.0 - cShaken.y * vel * 0.48 * dirS);
+                uvA = 0.5 + (cShaken / perspY) * zoomA + vWhip * (p * p * 0.68) + shockOff;
+                uvB = 0.5 + (cShaken * perspY) * mix(2.25, 1.0, p) - vWhip * ((1.0 - p) * (1.0 - p) * 0.68) - shockOff;
+                blurVecA = vec2(cShaken.x * 0.32, (cShaken.y + 0.46 * dirS) * 0.42) * vel;
                 blurVecB = blurVecA;
               } else {
-                float colSlice = (mod(floor(vUv.x * 12.0), 2.0) * 2.0 - 1.0) * 0.16 * vel;
-                vec2 rWhip = vec2(-1.35 * dirS, colSlice);
-                uvA = vUv + rWhip * (p * p);
-                uvB = vUv - rWhip * ((1.0 - p) * (1.0 - p));
-                blurVecA = vec2(-0.34 * dirS, colSlice * 0.5) * vel;
+                float colSlice = (mod(floor(vUv.x * 14.0), 2.0) * 2.0 - 1.0) * 0.22 * vel;
+                vec2 rWhip = vec2(-1.45 * dirS, colSlice);
+                uvA = vUv + rWhip * (p * p) + shockOff;
+                uvB = vUv - rWhip * ((1.0 - p) * (1.0 - p)) - shockOff;
+                blurVecA = vec2(-0.38 * dirS, colSlice * 0.55) * vel;
                 blurVecB = blurVecA;
               }
 
-              float dynChroma = uChroma + vel * 0.026 + uPunch * 0.005;
-              vec3 colA = sampleChromaMotion(tPrevDiffuse, uvA, blurVecA, dynChroma);
-              vec3 colB = sampleChromaMotion(tDiffuse, uvB, blurVecB, dynChroma);
+              // 3) TRUE 3D RED / CYAN ANAGLYPH STEREO PARALLAX ARTIFACTING (#FF123C vs #00F0FF)
+              vec2 anaglyphSplit = (vec2(0.026 * dirS, 0.004) + cShaken * 0.042) * vel;
+              float dynChroma = uChroma + vel * 0.018 + uPunch * 0.005;
 
-              float mixK = smoothstep(0.26, 0.72, p);
+              vec3 centerA = sampleChromaMotion(tPrevDiffuse, uvA, blurVecA * 0.85, dynChroma);
+              vec3 centerB = sampleChromaMotion(tDiffuse,     uvB, blurVecB * 0.85, dynChroma);
+              float redA   = texture2D(tPrevDiffuse, mirrorTileUv(uvA + anaglyphSplit)).r;
+              vec2  cyanA  = texture2D(tPrevDiffuse, mirrorTileUv(uvA - anaglyphSplit)).gb;
+              float redB   = texture2D(tDiffuse,     mirrorTileUv(uvB + anaglyphSplit)).r;
+              vec2  cyanB  = texture2D(tDiffuse,     mirrorTileUv(uvB - anaglyphSplit)).gb;
+
+              float anaglyphMix = clamp(vel * 0.88, 0.0, 0.92);
+              vec3 colA = mix(centerA, vec3(redA, cyanA.x, cyanA.y), anaglyphMix);
+              vec3 colB = mix(centerB, vec3(redB, cyanB.x, cyanB.y), anaglyphMix);
+
+              float mixK = smoothstep(0.32, 0.64, p);
               baseCol = mix(colA, colB, mixK);
 
-              float apex = exp(-pow((p - 0.48) * 7.5, 2.0)) * vel;
+              float vhsScan = 1.0 - (0.16 * vel) * (0.5 + 0.5 * sin(vUv.y * uRes.y * 1.15));
+              baseCol *= vhsScan;
+
+              float snow = step(0.86, hash12(vec2(vUv.x * 320.0, vUv.y * 240.0 + glitchTick))) * (trackEnv * 0.75 + headSwitch * 0.55);
+              baseCol += vec3(0.92, 0.96, 1.0) * snow;
+
+              float apex = exp(-pow((p - 0.48) * 8.5, 2.0)) * clamp(vel, 0.0, 1.2);
               float luma = dot(baseCol, vec3(0.2126, 0.7152, 0.0722));
-              vec3 highContrast = clamp((baseCol - 0.5) * (1.0 + apex * 0.75) + 0.5, 0.0, 1.4);
-              vec3 prismTint = mix(vec3(0.98, 0.78, 0.44), vec3(0.37, 0.99, 0.90), step(0.5, vUv.x + centered.y * 0.4));
-              baseCol = mix(baseCol, highContrast, min(1.0, vel * 0.85));
-              baseCol += prismTint * apex * (0.22 + luma * 0.34);
-              baseCol += vec3(1.0, 0.97, 0.90) * pow(apex, 2.2) * 0.18;
+              vec3 highContrast = clamp((baseCol - 0.48) * (1.0 + apex * 0.92) + 0.48, 0.0, 1.55);
+              baseCol = mix(baseCol, highContrast, min(1.0, vel * 0.88));
+
+              if (apex > 0.55 && blockActive > 0.65) {
+                baseCol = mix(baseCol, vec3(1.0) - baseCol * 0.85, 0.48);
+              }
+
+              float anamorphicStreak = exp(-pow(cShaken.y * 18.0, 2.0)) * exp(-abs(cShaken.x) * 2.2) * pow(apex, 1.4);
+              vec3 prismTint = mix(vec3(1.0, 0.12, 0.28), vec3(0.0, 0.95, 1.0), step(0.5, vUv.x + cShaken.y * 0.35));
+              baseCol += prismTint * apex * (0.20 + luma * 0.32);
+              baseCol += vec3(0.55, 0.94, 1.0) * anamorphicStreak * 0.58;
+              baseCol += vec3(1.0, 0.97, 0.92) * pow(apex, 2.4) * 0.22;
             } else {
               vec2 uv = 0.5 + centered * (1.0 - uPunch * 0.085);
               float bhShadowMask = 1.0;
@@ -1966,7 +2013,7 @@ export function startAppCore() {
                 vec2 dPerp = vec2(-dHat.y, dHat.x);
 
                 // Einstein radius theta_E^2 = (4GM/c^2)*(D_LS / (D_L*D_S)) ~ 3.85 * rs^1.35 in screen angular space
-                float thetaE2 = 11.5 * rs * rs;
+                float thetaE2 = 3.4 * rs * rs;
 
                 if (bImp < bc) {
                   // Inside critical photon-sphere shadow: background light plunges across the Event Horizon!
@@ -1998,7 +2045,7 @@ export function startAppCore() {
                 float rDiskLensed = length(vec2(tiltD.x, (abs(tiltD.y) - bc * 0.74) / 0.46)) + 1.85 * rs;
 
                 float rIsco = 3.0 * rs;
-                float rOuter = 9.2 * rs;
+                float rOuter = 6.1 * rs;
 
                 // Evaluate relativistic Keplerian velocity beta_orb = sqrt(r_s / (2*(r - r_s))) & Doppler factor delta^4
                 float phiAz = atan(tiltD.y, tiltD.x);
@@ -4240,14 +4287,14 @@ export function startAppCore() {
       // =========================================================================
       const cosmosBhState = {
         enabled: true,
-        massPreset: 1.0,
+        massPreset: 0.75,
         pressBoost: 1.0,
         pointerActive: false,
         ndc: new THREE.Vector2(0.18, 0.08),
         screenUv: new THREE.Vector2(0.59, 0.54),
         worldPos: new THREE.Vector3(2.2, 2.8, -15.0),
         targetWorldPos: new THREE.Vector3(2.2, 2.8, -15.0),
-        rsWorld: 0.42,
+        rsWorld: 0.085,
         spinA: 0.94,
         accretedSolar: 0.0,
         earthDisp: new THREE.Vector3(),
@@ -4308,7 +4355,7 @@ export function startAppCore() {
       const bhMatterUniforms = {
         uTime: uTime,
         uBhPos: { value: cosmosBhState.worldPos },
-        uRs: { value: 0.42 },
+        uRs: { value: 0.085 },
         uActive: { value: 1.0 }
       };
       const bhMatterPts = new THREE.Points(bhGeo, new THREE.ShaderMaterial({
@@ -4391,7 +4438,7 @@ export function startAppCore() {
         window.addEventListener('pointerdown', (ev) => {
           if (activePlaneIdx !== 2 || isUiControl(ev.target)) return;
           updateNdc(ev.clientX, ev.clientY);
-          cosmosBhState.pressBoost = 2.25;
+          cosmosBhState.pressBoost = 1.9;
         }, { passive: true });
 
         const releaseBoost = () => { cosmosBhState.pressBoost = 1.0; };
@@ -4911,32 +4958,60 @@ export function startAppCore() {
       // Zone 3: vmPFC + Temporal-Parietal Junction TPJ (Emerald #34D399 - Belonging/Trust/Empathy)
       // Zone 4: dlPFC Executive + Motor/Somatosensory + Visual Occipital (Cyan #38BDF8 - Flow/Executive Mastery)
       const brainHemisphereRecords = [];
+      function sculptCorticalVertex(nx, ny, nz, sideSign) {
+        let x = sideSign * (0.11 + Math.abs(nx) * 1.42);
+        let y = ny * 1.48;
+        let z = nz * 2.34;
+        if (z > 0.35) {
+          x *= (1.0 - (z - 0.35) * 0.11);
+          if (y < -0.15) y = -0.15 + (y + 0.15) * 0.38;
+        }
+        const tempMask = Math.exp(-Math.pow((z - 0.08) / 0.95, 2.0)) * Math.max(0.0, 1.0 - Math.max(0.0, y + 0.15) * 1.25);
+        x += sideSign * tempMask * 0.28;
+        if (y < -0.22) {
+          const occNotch = z < -0.55 ? 0.36 : 0.0;
+          y = -0.22 + (y + 0.22) * 0.44 - tempMask * 0.26 + occNotch;
+        }
+        const sylvianLine = y - (-0.10 - 0.24 * (z - 0.45));
+        const sylvianDepth = Math.exp(-Math.pow(sylvianLine / 0.13, 2.0)) * (Math.abs(x) > 0.72 && z > -0.85 && z < 1.15 ? 1.0 : 0.0);
+        x -= sideSign * sylvianDepth * 0.22;
+        y -= sylvianDepth * 0.05;
+
+        const centralLine = z - (0.05 - 0.28 * y);
+        const centralDepth = Math.exp(-Math.pow(centralLine / 0.11, 2.0)) * (y > 0.15 ? 1.0 : 0.0);
+        y -= centralDepth * 0.11;
+        x -= sideSign * centralDepth * 0.09;
+
+        const g1 = Math.sin(x * 10.5 + Math.cos(z * 7.2) * 2.1) * Math.cos(y * 9.6 + Math.sin(z * 6.4) * 1.9);
+        const g2 = Math.sin(z * 15.0 + y * 8.0) * 0.45;
+        const sulcusIndent = (g1 * 0.7 + g2 * 0.3);
+        const disp = 0.068 * sulcusIndent;
+        return {
+          x: x + sideSign * disp,
+          y: y + disp * 0.85,
+          z: z + disp * 0.85,
+          sulcusAO: 0.55 + 0.45 * THREE.MathUtils.clamp(sulcusIndent * 0.5 + 0.5 - sylvianDepth * 0.45 - centralDepth * 0.35, 0.0, 1.0)
+        };
+      }
+
       function createAnatomicalHemispherePoints(sideSign) {
-        const PTS = 3600, pos = new Float32Array(PTS * 3), col = new Float32Array(PTS * 3), zones = new Uint8Array(PTS);
+        const PTS = 4200, pos = new Float32Array(PTS * 3), col = new Float32Array(PTS * 3), zones = new Uint8Array(PTS);
         for (let i = 0; i < PTS; i++) {
           const theta = Math.random() * Math.PI * 2, phi = Math.acos(2 * Math.random() - 1);
-          let x = Math.abs(Math.sin(phi) * Math.cos(theta)) * sideSign;
-          x = sideSign * (0.14 + Math.abs(x) * 1.46);
-          let y = Math.cos(phi) * 1.52, z = Math.sin(phi) * Math.sin(theta) * 2.32;
-          if (y < -0.25) {
-            const tb = Math.exp(-Math.pow(z - 0.15, 2) * 0.9) * 0.42;
-            y = -0.25 + (y + 0.25) * 0.45 - tb * 0.35;
-            x += sideSign * tb * 0.35;
-          }
-          if (z > 0) x *= (1.0 - z * 0.08);
-          const gyri = 0.085 * Math.sin(x * 8.5 + Math.cos(z * 6.5) * 1.8) * Math.cos(y * 8.0 + Math.sin(z * 5.5) * 1.6);
-          const fx = x + sideSign * gyri, fy = y + gyri, fz = z + gyri;
+          const nx = Math.sin(phi) * Math.cos(theta), ny = Math.cos(phi), nz = Math.sin(phi) * Math.sin(theta);
+          const sv = sculptCorticalVertex(nx, ny, nz, sideSign);
+          const fx = sv.x, fy = sv.y, fz = sv.z;
           pos[i * 3] = fx; pos[i * 3 + 1] = fy; pos[i * 3 + 2] = fz;
 
           let zn = 4;
-          if (fy < -0.05 && fz > -0.35 && fz < 0.85 && Math.abs(fx) < 1.05) zn = 0; // Medial temporal / Amygdala projection
-          else if ((Math.abs(fx) < 0.58 && fy > 0.15 && fz > -0.75 && fz < 0.95) || (Math.abs(fx) > 0.85 && fy < 0.25 && Math.abs(fz) < 0.55)) zn = 1; // dACC & Anterior Insula
-          else if (fz > 0.65 && fy < 0.42 && Math.abs(fx) < 0.88) zn = 2; // Orbitofrontal / Striatal reward projection
-          else if ((fz > 1.15 && fy >= 0.05) || (fz < -0.25 && fz > -1.15 && fy > 0.05 && Math.abs(fx) > 0.92)) zn = 3; // vmPFC & Social TPJ
-          else zn = 4; // dlPFC, Sensorimotor strip & Visual Occipital
+          if (fy < -0.02 && fz > -0.35 && fz < 0.92 && Math.abs(fx) < 1.15) zn = 0;
+          else if ((Math.abs(fx) < 0.54 && fy > 0.18 && fz > -0.65 && fz < 1.05) || (Math.abs(fx) > 0.82 && Math.abs(fy + 0.04) < 0.30 && fz > -0.25 && fz < 0.78)) zn = 1;
+          else if (fz > 0.58 && fz < 1.55 && fy > -0.35 && fy < 0.42 && Math.abs(fx) < 0.86) zn = 2;
+          else if ((fz > 1.28 && fy >= -0.15 && fy < 0.62 && Math.abs(fx) < 0.72) || (fz < -0.32 && fz > -1.25 && fy > 0.08 && fy < 0.82 && Math.abs(fx) > 0.96)) zn = 3;
+          else zn = 4;
 
           zones[i] = zn;
-          col[i * 3] = 0.25; col[i * 3 + 1] = 0.55; col[i * 3 + 2] = 0.78;
+          col[i * 3] = 0.22 * sv.sulcusAO; col[i * 3 + 1] = 0.52 * sv.sulcusAO; col[i * 3 + 2] = 0.76 * sv.sulcusAO;
         }
         const g = new THREE.BufferGeometry();
         g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
@@ -4946,26 +5021,49 @@ export function startAppCore() {
       }
 
       const brainPointMat = new THREE.PointsMaterial({
-        size: 0.054, vertexColors: true, transparent: true, opacity: 0.84, blending: THREE.AdditiveBlending, depthWrite: false
+        size: 0.048, vertexColors: true, transparent: true, opacity: 0.86, blending: THREE.AdditiveBlending, depthWrite: false
       });
       brainAssembly.add(new THREE.Points(createAnatomicalHemispherePoints(-1), brainPointMat));
       brainAssembly.add(new THREE.Points(createAnatomicalHemispherePoints(1), brainPointMat));
 
       const corticalShellFadeU = { value: 1.0 };
+      const corticalActiveColorU = { value: new THREE.Color(0x38bdf8) };
       function createCorticalShell(sideSign) {
-        const geo = new THREE.SphereGeometry(1.0, 44, 34), p = geo.attributes.position;
+        const geo = new THREE.SphereGeometry(1.0, 56, 42), p = geo.attributes.position;
+        const aoArr = new Float32Array(p.count);
         for (let i = 0; i < p.count; i++) {
-          let x = sideSign * (0.14 + Math.abs(p.getX(i)) * 1.44), y = p.getY(i) * 1.50, z = p.getZ(i) * 2.30;
-          if (y < -0.25) y = -0.25 + (y + 0.25) * 0.45;
-          const fold = 0.055 * Math.sin(x * 8.5 + Math.cos(z * 6.0)) * Math.cos(y * 8.0);
-          p.setXYZ(i, x + sideSign * fold, y + fold, z + fold);
+          const sv = sculptCorticalVertex(p.getX(i), p.getY(i), p.getZ(i), sideSign);
+          p.setXYZ(i, sv.x, sv.y, sv.z);
+          aoArr[i] = sv.sulcusAO;
         }
+        geo.setAttribute('aSulcusAO', new THREE.BufferAttribute(aoArr, 1));
         geo.computeVertexNormals();
         return new THREE.Mesh(geo, new THREE.ShaderMaterial({
-          uniforms: { uShellFade: corticalShellFadeU },
+          uniforms: { uShellFade: corticalShellFadeU, uActCol: corticalActiveColorU },
           transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-          vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vN = normalize(normalMatrix*normal); vec4 mv = modelViewMatrix*vec4(position,1.0); vV = -mv.xyz; gl_Position = projectionMatrix*mv; }`,
-          fragmentShader: `uniform float uShellFade; varying vec3 vN; varying vec3 vV; void main(){ float r = pow(1.0 - max(dot(normalize(vN), normalize(vV)), 0.0), 2.3); gl_FragColor = vec4(mix(vec3(0.18,0.62,0.88), vec3(0.96,0.68,0.38), r), r * 0.34 * uShellFade); }`
+          vertexShader: `
+            attribute float aSulcusAO;
+            varying vec3 vN;
+            varying vec3 vV;
+            varying float vAO;
+            void main(){
+              vAO = aSulcusAO;
+              vN = normalize(normalMatrix * normal);
+              vec4 mv = modelViewMatrix * vec4(position, 1.0);
+              vV = -mv.xyz;
+              gl_Position = projectionMatrix * mv;
+            }`,
+          fragmentShader: `
+            uniform float uShellFade;
+            uniform vec3 uActCol;
+            varying vec3 vN;
+            varying vec3 vV;
+            varying float vAO;
+            void main(){
+              float fres = pow(1.0 - max(dot(normalize(vN), normalize(vV)), 0.0), 2.15);
+              vec3 sulcalTint = mix(vec3(0.06, 0.16, 0.30), uActCol, fres * 0.72) * vAO;
+              gl_FragColor = vec4(sulcalTint, (0.06 + fres * 0.32) * vAO * uShellFade);
+            }`
         }));
       }
       brainAssembly.add(createCorticalShell(-1));
@@ -5210,29 +5308,180 @@ export function startAppCore() {
         }
       ];
 
+      const stageDtiPathways = [
+        [
+          [[0.0, -1.12, -0.44], [-0.18, -0.62, -0.10], [-0.48, -0.28, 0.38]],
+          [[0.0, -1.12, -0.44], [ 0.18, -0.62, -0.10], [ 0.48, -0.28, 0.38]],
+          [[0.0,  0.08,  0.02], [-0.26, -0.10,  0.22], [-0.48, -0.28, 0.38]],
+          [[0.0,  0.08,  0.02], [ 0.26, -0.10,  0.22], [ 0.48, -0.28, 0.38]],
+          [[-0.48, -0.28, 0.38], [-0.36, 0.26, -0.18], [-0.12,  0.14,  0.12], [0.0, -0.45, -0.18]],
+          [[ 0.48, -0.28, 0.38], [ 0.36, 0.26, -0.18], [ 0.12,  0.14,  0.12], [0.0, -0.45, -0.18]]
+        ],
+        [
+          [[-0.52, -0.22,  0.28], [-0.58, -0.06, -0.32], [-0.32, 0.34, -0.45], [-0.10, 0.38, 0.22]],
+          [[ 0.52, -0.22,  0.28], [ 0.58, -0.06, -0.32], [ 0.32, 0.34, -0.45], [ 0.10, 0.38, 0.22]],
+          [[-0.92,  0.02,  0.26], [-0.52,  0.28,  0.34], [ 0.0,  0.54,  0.42]],
+          [[ 0.92,  0.02,  0.26], [ 0.52,  0.28,  0.34], [ 0.0,  0.54,  0.42]],
+          [[ 0.0,   0.46,  1.02], [ 0.0,   0.62,  0.32], [ 0.0,  0.52, -0.52]]
+        ],
+        [
+          [[0.0, -0.48, -0.16], [-0.16, -0.24, 0.28], [-0.28, -0.02, 0.72], [-0.58, 0.54, 1.38]],
+          [[0.0, -0.48, -0.16], [ 0.16, -0.24, 0.28], [ 0.28, -0.02, 0.72], [ 0.58, 0.54, 1.38]],
+          [[0.0, -0.48, -0.16], [-0.22, -0.12, 0.45], [-0.34,  0.18, 1.28]],
+          [[0.0, -0.48, -0.16], [ 0.22, -0.12, 0.45], [ 0.34,  0.18, 1.28]],
+          [[-0.28, -0.02, 0.72], [-0.42, 0.32, 0.48], [-0.35,  0.22, -0.12]],
+          [[ 0.28, -0.02, 0.72], [ 0.42, 0.32, 0.48], [ 0.35,  0.22, -0.12]]
+        ],
+        [
+          [[-0.34, 0.22, 1.56], [-0.82, 0.46, 0.52], [-1.10, 0.36, -0.60]],
+          [[ 0.34, 0.22, 1.56], [ 0.82, 0.46, 0.52], [ 1.10, 0.36, -0.60]],
+          [[-0.34, 0.22, 1.56], [-0.44, -0.06, 0.92], [-0.48, -0.28, 0.38]],
+          [[ 0.34, 0.22, 1.56], [ 0.44, -0.06, 0.92], [ 0.48, -0.28, 0.38]],
+          [[-0.34, 0.22, 1.56], [ 0.0,  0.26, 1.32], [ 0.34, 0.22, 1.56]]
+        ],
+        [
+          [[ 0.0, -0.88, -1.24], [ 0.0, -0.22, -0.45], [-0.22, 0.14, 0.05], [-0.76, 0.84, 1.18]],
+          [[ 0.0, -0.88, -1.24], [ 0.0, -0.22, -0.45], [ 0.22, 0.14, 0.05], [ 0.76, 0.84, 1.18]],
+          [[-0.60, 0.28, -1.82], [-0.88, 0.62, -0.48], [-0.76, 0.84, 1.18]],
+          [[ 0.60, 0.28, -1.82], [ 0.88, 0.62, -0.48], [ 0.76, 0.84, 1.18]],
+          [[-0.86, 0.68,  0.12], [-0.35, 0.42,  0.10], [ 0.35, 0.42, 0.10], [ 0.86, 0.68, 0.12]],
+          [[-0.60, 0.28, -1.82], [ 0.0, -0.88, -1.24], [ 0.60, 0.28, -1.82]]
+        ]
+      ];
+
+      const neuronCircuitSpikes = [];
+      const pyramidalSomaGeo = new THREE.ConeGeometry(0.052, 0.115, 5);
+      const boutonSphereGeo = new THREE.SphereGeometry(0.032, 10, 8);
+
       const emotionAnatGroups = EMOTION_STAGE_SPECS.map((spec, sIdx) => {
         const grp = new THREE.Group();
         const mats = [];
         const halos = [];
+        const tractMats = [];
         const flareTex = sIdx === 0 ? redFlare : (sIdx === 1 ? purpleFlare : (sIdx === 2 ? goldFlare : (sIdx === 3 ? greenFlare : iceFlare)));
-        spec.nodes.forEach(nd => {
-          const m = new THREE.MeshBasicMaterial({
-            color: spec.hex, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false
+
+        spec.nodes.forEach((nd, nIdx) => {
+          const m = new THREE.MeshPhysicalMaterial({
+            color: spec.hex, emissive: spec.hex, emissiveIntensity: 0.95,
+            roughness: 0.28, metalness: 0.15, clearcoat: 0.85,
+            transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false
           });
-          const mesh = new THREE.Mesh(new THREE.SphereGeometry(nd[3], 20, 16), m);
+          const mesh = new THREE.Mesh(new THREE.SphereGeometry(nd[3] * 0.82, 20, 16), m);
           mesh.position.set(nd[0], nd[1], nd[2]);
+          if (sIdx === 0 && nIdx < 2) mesh.scale.set(0.85, 0.78, 1.25);
+          else if (sIdx === 1 && nIdx === 0) mesh.scale.set(0.75, 0.65, 1.85);
+          else if (sIdx === 2 && nIdx < 2) mesh.scale.set(0.82, 0.85, 1.42);
           const hSp = new THREE.Sprite(new THREE.SpriteMaterial({
             map: flareTex, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false
           }));
           hSp.position.set(nd[0], nd[1], nd[2]);
-          hSp.scale.setScalar(nd[3] * 5.8);
+          hSp.scale.setScalar(nd[3] * 4.6);
           grp.add(mesh);
           grp.add(hSp);
           mats.push(m);
           halos.push(hSp);
         });
+
+        const paths = stageDtiPathways[sIdx] || [];
+        paths.forEach((ptsArr, pIdx) => {
+          const baseCurve = new THREE.CatmullRomCurve3(ptsArr.map(v => new THREE.Vector3(v[0], v[1], v[2])));
+          for (let fb = 0; fb < 5; fb++) {
+            const offAng = (fb / 5) * Math.PI * 2;
+            const offR = fb === 0 ? 0.0 : 0.036;
+            const fPts = ptsArr.map((v, k) => new THREE.Vector3(
+              v[0] + Math.cos(offAng + k) * offR,
+              v[1] + Math.sin(offAng + k) * offR,
+              v[2] + Math.cos(offAng * 1.7) * offR * 0.6
+            ));
+            const fCurve = new THREE.CatmullRomCurve3(fPts);
+            const tMat = new THREE.MeshBasicMaterial({
+              color: spec.hex, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false
+            });
+            if (fb === 0) {
+              const segN = 7;
+              for (let sg = 0; sg < segN; sg++) {
+                const u0 = (sg + 0.08) / segN, u1 = (sg + 0.86) / segN;
+                const p0 = fCurve.getPointAt(u0), pMid = fCurve.getPointAt((u0 + u1) * 0.5), p1 = fCurve.getPointAt(u1);
+                const myelinTube = new THREE.Mesh(
+                  new THREE.TubeGeometry(new THREE.CatmullRomCurve3([p0, pMid, p1]), 6, 0.017, 6, false),
+                  tMat
+                );
+                grp.add(myelinTube);
+              }
+            } else {
+              const fLine = new THREE.Line(
+                new THREE.BufferGeometry().setFromPoints(fCurve.getPoints(22)),
+                tMat
+              );
+              grp.add(fLine);
+            }
+            tractMats.push(tMat);
+          }
+
+          const somaPos = baseCurve.getPointAt(0.0);
+          const axonDir = baseCurve.getTangentAt(0.02).normalize();
+          const somaMat = new THREE.MeshBasicMaterial({
+            color: 0xffffff, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false
+          });
+          const somaMesh = new THREE.Mesh(pyramidalSomaGeo, somaMat);
+          somaMesh.position.copy(somaPos);
+          somaMesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), axonDir);
+          grp.add(somaMesh);
+          tractMats.push(somaMat);
+
+          const dendVerts = [];
+          for (let d = 0; d < 6; d++) {
+            const da = (d / 6) * Math.PI * 2 + pIdx;
+            const dDir = new THREE.Vector3(Math.cos(da) * 0.16, Math.sin(da) * 0.16, (d % 2 === 0 ? -0.14 : 0.12)).addScaledVector(axonDir, -0.08);
+            const midD = somaPos.clone().add(dDir);
+            dendVerts.push(somaPos.x, somaPos.y, somaPos.z, midD.x, midD.y, midD.z);
+            for (let b = -1; b <= 1; b += 2) {
+              const tip = midD.clone().add(new THREE.Vector3(dDir.x * 0.65 + b * 0.05, dDir.y * 0.65 - b * 0.04, dDir.z * 0.65 + b * 0.04));
+              dendVerts.push(midD.x, midD.y, midD.z, tip.x, tip.y, tip.z);
+            }
+          }
+          const dendMat = new THREE.LineBasicMaterial({
+            color: spec.hex, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false
+          });
+          grp.add(new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(dendVerts, 3)), dendMat));
+          tractMats.push(dendMat);
+
+          const termPos = baseCurve.getPointAt(1.0);
+          const termTan = baseCurve.getTangentAt(0.98).normalize();
+          const preBouton = new THREE.Mesh(boutonSphereGeo, somaMat);
+          preBouton.position.copy(termPos).addScaledVector(termTan, -0.025);
+          const postSpine = new THREE.Mesh(boutonSphereGeo, dendMat);
+          postSpine.position.copy(termPos).addScaledVector(termTan, 0.035);
+          grp.add(preBouton);
+          grp.add(postSpine);
+
+          const cleftBurst = new THREE.Sprite(new THREE.SpriteMaterial({
+            map: flareTex, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false
+          }));
+          cleftBurst.position.copy(termPos);
+          cleftBurst.scale.setScalar(0.22);
+          grp.add(cleftBurst);
+
+          for (let spk = 0; spk < 2; spk++) {
+            const apSprite = new THREE.Sprite(new THREE.SpriteMaterial({
+              map: flareTex, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false
+            }));
+            apSprite.scale.setScalar(0.19);
+            grp.add(apSprite);
+            neuronCircuitSpikes.push({
+              stageIdx: sIdx,
+              curve: baseCurve,
+              apSprite,
+              cleftBurst: spk === 0 ? cleftBurst : null,
+              somaMesh: spk === 0 ? somaMesh : null,
+              t: (pIdx * 0.21 + spk * 0.5) % 1.0,
+              speed: 0.62 + (pIdx % 3) * 0.18
+            });
+          }
+        });
+
         innerBrainGroup.add(grp);
-        return { grp, mats, halos, spec };
+        return { grp, mats, halos, tractMats, spec };
       });
 
       // =====================================================================
@@ -5930,8 +6179,8 @@ export function startAppCore() {
       dnaTowerGroup.position.set(0.0, 0.0, -7.2);
       w4.add(dnaTowerGroup);
 
-      const DNA_BP_COUNT = 44;
-      const DNA_Y_BOTTOM = -5.6;
+      const DNA_BP_COUNT = 58;
+      const DNA_Y_BOTTOM = -10.8;
       const DNA_RISE_PER_BP = 0.36;
       const DNA_HELIX_RAD = 1.62;
       const DNA_TWIST_PER_BP = 0.58;
@@ -8399,7 +8648,7 @@ export function startAppCore() {
         const poleMat = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.75, roughness: 0.35 });
         const bulbMat = new THREE.MeshBasicMaterial({ color: 0xffe4a8 });
         const trunkMat = new THREE.MeshStandardMaterial({ color: 0x4a3525, roughness: 0.9 });
-        const leafColor = style === 'osaka' ? 0xf472b6 : (style === 'seoul' ? 0xeab308 : 0x1f6f4a);
+        const leafColor = style === 'osaka' ? 0x2f7542 : (style === 'seoul' ? 0x3b7a38 : 0x256b3e);
         const leafMat = new THREE.MeshStandardMaterial({ color: leafColor, roughness: 0.75 });
 
         for (let z = -14.5; z <= 14.5; z += 2.4) {
@@ -8953,7 +9202,7 @@ export function startAppCore() {
 
           // Optional micro-grain luminance hint (capped at 14% opacity so it NEVER looks like a flat 2D satellite photo!)
           if (satImgsOpt && satImgsOpt.length) {
-            groundCtx.globalAlpha = 0.14;
+            groundCtx.globalAlpha = 0.78;
             satImgsOpt.forEach((it) => {
               groundCtx.drawImage(it.img, it.c * 256, it.r * 256, 256, 256);
             });
@@ -8984,7 +9233,22 @@ export function startAppCore() {
 
         const groundTex = new THREE.CanvasTexture(groundCv);
         groundTex.colorSpace = THREE.SRGBColorSpace;
-        groundTex.anisotropy = 8;
+        groundTex.anisotropy = 12;
+
+        // Drape real downloaded 1280x1280 aerial city orthophoto onto the sculpted 3D terrain!
+        (function loadW6DownloadedCityOrtho() {
+          const orthoMap = { oc: 'oc', osaka: 'osaka', sicily: 'sicily', seoul: 'seoul', newyork: 'nyc', nyc: 'nyc', ny: 'nyc', france: 'paris', paris: 'paris' };
+          const cid = orthoMap[spec.id] || spec.id;
+          const oImg = new Image();
+          oImg.onload = () => {
+            groundCtx.save();
+            groundCtx.globalAlpha = 0.84;
+            groundCtx.drawImage(oImg, 0, 0, 1024, 1024);
+            groundCtx.restore();
+            groundTex.needsUpdate = true;
+          };
+          oImg.src = `assets/city-tiles/${cid}-ortho.jpg`;
+        })();
 
         const terrainGeo = new THREE.PlaneGeometry(W6_GRID_W, W6_GRID_W, W6_GRID_SEG, W6_GRID_SEG);
         const vCount = (W6_GRID_SEG + 1) * (W6_GRID_SEG + 1);
@@ -9925,12 +10189,12 @@ export function startAppCore() {
         if (scrollEl) {
           if (cm.isTouch || cm.tier !== 'desktop') {
             scrollEl.textContent = lang === 'ja'
-              ? '自動巡航中 · 上下スワイプで速度調整 · タップで次元移動'
-              : 'Auto-cruising · Swipe ↑/↓ to pace · Tap seals to jump';
+              ? '上下スワイプで速度 · 左の印で移動'
+              : 'Swipe ↑/↓ pace · Tap seals to jump';
           } else {
             scrollEl.textContent = lang === 'ja'
-              ? '自動巡航中 · スクロール ↓ 加速 ／ ↑ 減速・前の次元へ戻る'
-              : 'Auto-cruising · Scroll ↓ accelerate / ↑ slow or rewind plane';
+              ? 'スクロール ↓ 加速 · ↑ 減速・戻る'
+              : 'Scroll ↓ faster · ↑ slow / rewind';
           }
         }
         document.getElementById('aboutBtnLabel').textContent = cm.tier === 'mobile'
@@ -10054,19 +10318,48 @@ export function startAppCore() {
           chOsc.connect(chGain); chGain.connect(padBus);
           if (reverbSend) chGain.connect(reverbSend);
           chOsc.start(hitT); chOsc.stop(hitT + 0.55);
+
+          const snapOsc = audioCtx.createOscillator();
+          const snapGain = audioCtx.createGain();
+          snapOsc.type = 'sawtooth';
+          snapOsc.frequency.setValueAtTime(1950, hitT);
+          snapOsc.frequency.exponentialRampToValueAtTime(140, hitT + 0.045);
+          snapGain.gain.setValueAtTime(0.0001, hitT);
+          snapGain.gain.linearRampToValueAtTime(0.085, hitT + 0.004);
+          snapGain.gain.exponentialRampToValueAtTime(0.0001, hitT + 0.055);
+          snapOsc.connect(snapGain); snapGain.connect(drumBus || padBus);
+          snapOsc.start(hitT); snapOsc.stop(hitT + 0.06);
+
+          const afterT = now + 0.34;
+          const aftOsc = audioCtx.createOscillator();
+          const aftGain = audioCtx.createGain();
+          aftOsc.type = 'sine';
+          aftOsc.frequency.setValueAtTime(84, afterT);
+          aftOsc.frequency.exponentialRampToValueAtTime(34, afterT + 0.16);
+          aftGain.gain.setValueAtTime(0.0001, afterT);
+          aftGain.gain.linearRampToValueAtTime(0.14, afterT + 0.01);
+          aftGain.gain.exponentialRampToValueAtTime(0.0001, afterT + 0.19);
+          aftOsc.connect(aftGain); aftGain.connect(drumBus || padBus);
+          aftOsc.start(afterT); aftOsc.stop(afterT + 0.20);
         } catch (_) {}
       }
 
       function evalPmvVelocityGraph(u) {
         const x = Math.max(0, Math.min(1, u));
         let prog;
-        if (x < 0.5) {
-          prog = 16.0 * Math.pow(x, 5);
+        if (x < 0.46) {
+          const k = x / 0.46;
+          prog = 0.48 * Math.pow(k, 5.2);
+        } else if (x < 0.50) {
+          prog = 0.48 + ((x - 0.46) / 0.04) * 0.06;
         } else {
-          const k = -2.0 * x + 2.0;
-          prog = 1.0 - Math.pow(k, 5) * 0.5;
+          const k = (x - 0.50) / 0.50;
+          prog = 0.54 + 0.46 * (1.0 - Math.pow(1.0 - k, 5.4));
         }
-        const vel = Math.exp(-Math.pow((x - 0.48) * 4.4, 2.0));
+        const primarySpike = Math.exp(-Math.pow((x - 0.48) * 5.8, 2.0)) * 1.12;
+        const aftershockBounce = Math.exp(-Math.pow((x - 0.76) * 13.5, 2.0)) * 0.36;
+        const preCoil = Math.exp(-Math.pow((x - 0.16) * 11.0, 2.0)) * 0.22;
+        const vel = Math.min(1.22, primarySpike + aftershockBounce + preCoil);
         return { prog, vel };
       }
 
@@ -10075,7 +10368,9 @@ export function startAppCore() {
         const prevIdx = activePlaneIdx;
         const forwardStep = ((wrappedIdx - prevIdx + PLANES.length) % PLANES.length) <= 3 && !startNearEnd;
         const dirSign = forwardStep ? 1.0 : -1.0;
-        const transMode = forwardStep ? (prevIdx % 7) : (wrappedIdx % 7);
+        const transMode = (prevIdx === 5 && wrappedIdx === 6 && forwardStep)
+          ? 5
+          : (forwardStep ? ((prevIdx * 2 + 1) % 7) : (wrappedIdx % 7));
 
         const switchScene = () => {
           activePlaneIdx = wrappedIdx;
@@ -10145,7 +10440,8 @@ export function startAppCore() {
         isTransitioning = true;
         pmvTransActive = true;
         pmvTransElapsed = 0.0;
-        pmvTransDuration = (prevIdx === 0 && wrappedIdx === 1 && !startNearEnd) ? 0.62 : 0.68;
+        const syncBpm = THREE.MathUtils.clamp(136 * (0.85 + Math.min(1.6, Math.abs(paceScale)) * 0.15), 112, 168);
+        pmvTransDuration = (60.0 / syncBpm) * 1.5;
 
         optUniforms.uTransActive.value = 1.0;
         optUniforms.uTransProg.value = 0.0;
@@ -11006,17 +11302,16 @@ export function startAppCore() {
           // V50.0 LIVE GENERAL-RELATIVISTIC BLACK HOLE CURSOR PHYSICS INTEGRATION
           // =====================================================================
           const anyModalBlocking = (aboutOpen || briefingOpen || arenaOpen || dispatchOpen || vouchOpen || koanOpen || popupOpen || gateOpen || revealRunning);
+          const idleScale = cosmosBhState.pointerActive ? 1.0 : 0.38;
           const effMass = (!anyModalBlocking && cosmosBhState.enabled)
-            ? (cosmosBhState.massPreset * cosmosBhState.pressBoost)
+            ? (cosmosBhState.massPreset * cosmosBhState.pressBoost * idleScale)
             : 0.0;
 
-          // 1) Exact 3D Ray-Plane Unprojection of User's Mouse / Cursor / Finger onto Cosmos Focal Plane
           const camDir = new THREE.Vector3();
           camera.getWorldDirection(camDir);
           const focalAnchor = new THREE.Vector3(0, 2.55, -15.0);
           if (!cosmosBhState.pointerActive) {
-            // Gentle figure-8 orbital patrol until user moves mouse or touches screen
-            cosmosBhState.ndc.set(Math.sin(t * 0.45) * 0.28, Math.cos(t * 0.32) * 0.16 + 0.08);
+            cosmosBhState.ndc.set(-0.44 + Math.sin(t * 0.28) * 0.05, 0.26 + Math.cos(t * 0.22) * 0.04);
           }
           const bhRay = new THREE.Vector3(cosmosBhState.ndc.x, cosmosBhState.ndc.y, 0.5).unproject(camera).sub(camera.position).normalize();
           const denom = bhRay.dot(camDir);
@@ -11026,13 +11321,11 @@ export function startAppCore() {
           }
           cosmosBhState.worldPos.lerp(cosmosBhState.targetWorldPos, Math.min(1.0, dt * 16.0));
 
-          // Project 3D Singularity back to screen UV + angular Schwarzschild radius theta_s = r_s / D_L
           const bhProj = cosmosBhState.worldPos.clone().project(camera);
           cosmosBhState.screenUv.set(bhProj.x * 0.5 + 0.5, bhProj.y * 0.5 + 0.5);
           const camToBhDist = Math.max(4.0, camera.position.distanceTo(cosmosBhState.worldPos));
 
-          // Physical Schwarzschild radius r_s = 2GM/c^2 in 3D world units
-          const rs3D = 0.36 * effMass;
+          const rs3D = 0.095 * effMass;
           cosmosBhState.rsWorld = rs3D;
           const fovRad = THREE.MathUtils.degToRad(camera.fov);
           const visibleHeightAtBh = 2.0 * camToBhDist * Math.tan(fovRad * 0.5);
@@ -11040,16 +11333,16 @@ export function startAppCore() {
 
           optUniforms.uBhActive.value += ((effMass > 0.01 ? 1.0 : 0.0) - optUniforms.uBhActive.value) * Math.min(1.0, dt * 8.0);
           optUniforms.uBhUv.value.copy(cosmosBhState.screenUv);
-          optUniforms.uBhRs.value = THREE.MathUtils.clamp(rsScreen, 0.006, 0.075);
+          optUniforms.uBhRs.value = THREE.MathUtils.clamp(rsScreen, 0.0028, 0.022);
           optUniforms.uBhSpin.value = cosmosBhState.spinA;
 
           bhMatterUniforms.uBhPos.value.copy(cosmosBhState.worldPos);
-          bhMatterUniforms.uRs.value = Math.max(0.05, rs3D);
+          bhMatterUniforms.uRs.value = Math.max(0.025, rs3D);
           bhMatterUniforms.uActive.value = optUniforms.uBhActive.value;
 
-          // 2) Symplectic-Verlet Integration of 1,800 Cosmic Matter Particles under Paczynski-Wiita GR Potential + Kerr Spin
           const simDt = Math.min(0.033, dt);
-          const GM = 26.0 * effMass;
+          const GM = 4.6 * effMass;
+          const rHill = 3.15 + 1.55 * effMass;
           const spinA = cosmosBhState.spinA;
           const bhX = cosmosBhState.worldPos.x, bhY = cosmosBhState.worldPos.y, bhZ = cosmosBhState.worldPos.z;
           // Kerr spin axis tilted slightly toward camera-up
@@ -11064,19 +11357,22 @@ export function startAppCore() {
             const r = Math.sqrt(dx * dx + dy * dy + dz * dz);
 
             if (effMass > 0.01) {
-              // Event Horizon Capture Check: r <= 1.05 * r_s -> swallowed into singularity!
-              if (r <= Math.max(0.24, rs3D * 1.08)) {
-                cosmosBhState.accretedSolar += 0.05 * cosmosBhState.massPreset;
+              if (r <= Math.max(0.085, rs3D * 1.08)) {
+                cosmosBhState.accretedSolar += 0.03 * cosmosBhState.massPreset;
                 respawnBhParticle(i, true);
+                continue;
+              }
+              const hillEnv = 1.0 - THREE.MathUtils.smoothstep(r, rHill * 0.45, rHill * 1.55);
+              if (hillEnv <= 0.002) {
+                px += vx * simDt * 0.25; py += vy * simDt * 0.25; pz += vz * simDt * 0.25;
+                bhThermalArr[i] += (1.0 - bhThermalArr[i]) * simDt * 2.5;
+                bhPosArr[i3] = px; bhPosArr[i3 + 1] = py; bhPosArr[i3 + 2] = pz;
                 continue;
               }
               const invR = 1.0 / Math.max(r, 0.001);
               const rx = dx * invR, ry = dy * invR, rz = dz * invR;
-
-              // Exact Paczynski-Wiita General-Relativistic Acceleration: a_PW = GM / (r - r_s)^2
-              // Reproduces unstable plunge inside r_ISCO = 3*r_s!
-              const effDenom = Math.max(r - rs3D, 0.22 + rs3D * 0.35);
-              const aPW = Math.min(185.0, GM / (effDenom * effDenom + 0.18));
+              const effDenom = Math.max(r - rs3D, 0.16 + rs3D * 0.35);
+              const aPW = Math.min(82.0, (GM / (effDenom * effDenom + 0.14)) * hillEnv);
 
               // Kerr Lense-Thirring Frame-Dragging Acceleration: a_LT ~ (2*G*J / c^2*r^3) * (s_hat x r_hat)
               // Cross product s_hat x (-r_hat) swirls matter azimuthally around the spinning horizon
@@ -11127,9 +11423,10 @@ export function startAppCore() {
               const curY = worldAnchor.y + dispVec.y;
               const curZ = worldAnchor.z + dispVec.z;
               const dx = bhX - curX, dy = bhY - curY, dz = bhZ - curZ;
-              const r = Math.max(0.45, Math.hypot(dx, dy, dz));
-              const denomPW = Math.max(r - rs3D, 0.55);
-              const pull = Math.min(48.0, (GM * 0.85 * massScale) / (denomPW * denomPW + 0.8));
+              const r = Math.max(0.35, Math.hypot(dx, dy, dz));
+              const bodyHill = 1.0 - THREE.MathUtils.smoothstep(r, rHill * 0.55, rHill * 1.35);
+              const denomPW = Math.max(r - rs3D, 0.45);
+              const pull = Math.min(22.0, ((GM * 0.72 * massScale) / (denomPW * denomPW + 0.65)) * bodyHill);
               // Azimuthal Kerr swirl + radial Paczynski-Wiita attraction
               const invR = 1.0 / r;
               const rx = dx * invR, ry = dy * invR, rz = dz * invR;
@@ -11459,26 +11756,59 @@ export function startAppCore() {
             });
           }
 
-          // Illuminate the 3D Anatomical Functional Nuclei & Halos for the active Emotional Stage!
+          corticalActiveColorU.value.setHex(curEmo.hex);
+
+          const stageWeights = [0, 0, 0, 0, 0];
           emotionAnatGroups.forEach((eg, idx) => {
             let w = 0.0;
             if (idx === emoIdx) w = 1.0 - stageBlend;
             else if (idx === nextEmoIdx) w = stageBlend;
-            const throb = 0.80 + 0.20 * Math.sin(t * 6.0 + idx);
-            eg.mats.forEach(m => { m.opacity = (0.04 + w * 0.90) * throb; });
+            stageWeights[idx] = w;
+            const throb = 0.82 + 0.18 * Math.sin(t * 6.0 + idx);
+            eg.mats.forEach(m => { m.opacity = (0.03 + w * 0.88) * throb; });
+            if (eg.tractMats) {
+              eg.tractMats.forEach(tm => { tm.opacity = (0.05 + w * 0.82) * throb; });
+            }
             eg.halos.forEach(h => {
-              h.material.opacity = w * 0.94 * throb;
-              h.scale.setScalar((0.75 + w * 0.65) * 1.35);
+              h.material.opacity = w * 0.92 * throb;
+              h.scale.setScalar((0.72 + w * 0.58) * 1.25);
             });
           });
 
+          const apStepSpeed = 0.72 + Math.abs(paceScale) * 0.45;
+          for (let si = 0; si < neuronCircuitSpikes.length; si++) {
+            const ns = neuronCircuitSpikes[si];
+            const sw = stageWeights[ns.stageIdx] || 0.0;
+            if (sw <= 0.02) {
+              ns.apSprite.material.opacity = 0.0;
+              if (ns.cleftBurst) ns.cleftBurst.material.opacity = 0.0;
+              continue;
+            }
+            ns.t = (ns.t + dt * ns.speed * apStepSpeed) % 1.0;
+            const nodePhase = ns.t * 7.0;
+            const saltatoryU = THREE.MathUtils.clamp((Math.floor(nodePhase) + THREE.MathUtils.smoothstep(nodePhase - Math.floor(nodePhase), 0.12, 0.88)) / 7.0, 0.0, 1.0);
+            ns.curve.getPointAt(saltatoryU, ns.apSprite.position);
+            ns.apSprite.material.opacity = sw * (0.55 + 0.45 * Math.sin(nodePhase * Math.PI));
+            ns.apSprite.scale.setScalar(0.16 + 0.09 * Math.sin(nodePhase * Math.PI));
+
+            if (ns.somaMesh) {
+              const somaFlash = ns.t < 0.16 ? (1.0 - ns.t / 0.16) : 0.0;
+              ns.somaMesh.scale.setScalar(1.0 + somaFlash * 0.55);
+            }
+            if (ns.cleftBurst) {
+              const cleftFire = ns.t > 0.82 ? Math.sin(((ns.t - 0.82) / 0.18) * Math.PI) : 0.0;
+              ns.cleftBurst.material.opacity = sw * cleftFire * 0.98;
+              ns.cleftBurst.scale.setScalar(0.18 + cleftFire * 0.46);
+            }
+          }
+
           // Color-shift inner white-matter tracts & 140 firing synaptic packets to match the active stimulus neurotransmitter!
           innerTractMat.color.setHex(curEmo.hex);
-          innerTractMat.opacity = 0.42 + (1.0 - corticalShellFadeU.value) * 0.42;
+          innerTractMat.opacity = 0.09 + (1.0 - corticalShellFadeU.value) * 0.11;
           innerSynMat.color.setHex(curEmo.hex);
           innerSynMat.opacity = 0.94;
           innerHubBridgeMat.color.setHex(curEmo.hex);
-          innerHubBridgeMat.opacity = 0.34;
+          innerHubBridgeMat.opacity = 0.08;
           innerLaminarMats.forEach((m, idx) => { m.opacity = (1.0 - corticalShellFadeU.value) * (0.14 - idx * 0.03); });
           innerNucleiList.forEach(nd => {
             nd.mat.opacity = 0.25;
@@ -11647,8 +11977,8 @@ export function startAppCore() {
 
           updateIsomerCompoundHud(compStageIdx);
 
-          const toDnaExitT = THREE.MathUtils.smoothstep(progress, 0.83, 0.88);
-          const dnaClimbT = THREE.MathUtils.smoothstep(progress, 0.84, 1.00);
+          const toDnaExitT = THREE.MathUtils.smoothstep(progress, 0.81, 0.875);
+          const dnaClimbT = THREE.MathUtils.smoothstep(progress, 0.86, 1.00);
 
           // Strict non-overlapping visibility: ONLY ONE compound/stage visible at a time; B-DNA strictly >= 0.835!
           molecularStageGroup.visible = progress < 0.855;
@@ -11784,30 +12114,38 @@ export function startAppCore() {
             });
           }
 
-          // Stage 4 (0.84-1.00 ONLY): B-DNA Double Helix Transition Portal spiraling straight into Plane 07!
           if (dnaTowerGroup.visible) {
-            dnaTowerGroup.position.set(0.0, -0.6, -6.8);
-            dnaTowerGroup.rotation.y = t * 0.18 + dnaClimbT * 1.65;
+            dnaTowerGroup.position.set(0.0, -1.2, -6.8);
+            dnaTowerGroup.rotation.y = t * 0.22 + dnaClimbT * 2.85;
           }
 
-          // Keep 3D spatial pins non-overlapping and matched to active stage
+          const diveEase = Math.pow(dnaClimbT, 1.55);
+          const dnaFlyY = THREE.MathUtils.lerp(7.55, -8.35, diveEase);
+
           if (w4Pins[0]) w4Pins[0].pos.set(-1.8, stageBaseY + 2.35, -9.2);
           if (w4Pins[1]) w4Pins[1].pos.set(0.0, stageBaseY + 2.35, -9.4);
-          if (w4Pins[2]) w4Pins[2].pos.set(0.0, THREE.MathUtils.lerp(-1.2, 4.8, dnaClimbT) + 1.6, -6.8);
+          if (w4Pins[2]) w4Pins[2].pos.set(0.0, dnaFlyY - 2.4, -6.8);
 
-          // Camera Trajectory: crisp studio portrait for solo compounds -> upper-atrium GPCR -> rapid 2.0 nm B-DNA portal climb at exit!
           const isReceptorStage = THREE.MathUtils.smoothstep(progress, 0.64, 0.72);
           const stageCamX = Math.sin(t * 0.16) * 0.14;
           const stageCamY = THREE.MathUtils.lerp(7.72, 7.65, isReceptorStage);
           const stageCamZ = THREE.MathUtils.lerp(-3.15, -2.75, isReceptorStage);
           const stageLookY = THREE.MathUtils.lerp(7.10, 5.75, isReceptorStage);
 
-          const climbAngle = THREE.MathUtils.lerp(-0.45, 0.95, dnaClimbT);
-          const dnaCamRadius = THREE.MathUtils.lerp(3.55, 2.75, dnaClimbT);
-          const dnaCamX = Math.sin(climbAngle) * dnaCamRadius * 0.65;
-          const dnaCamY = THREE.MathUtils.lerp(-3.2, 5.2, dnaClimbT);
-          const dnaCamZ = -6.8 + Math.cos(climbAngle) * dnaCamRadius;
-          const dnaLookY = dnaCamY + 1.75;
+          const spiralTheta = diveEase * 3.8 - 0.35;
+          const dnaBarrelRad = THREE.MathUtils.lerp(1.85, 0.52, THREE.MathUtils.smoothstep(progress, 0.83, 0.92));
+          const dnaCamX = Math.sin(spiralTheta) * dnaBarrelRad;
+          const dnaCamY = dnaFlyY;
+          const dnaCamZ = -6.8 + Math.cos(spiralTheta) * dnaBarrelRad;
+          const dnaLookX = Math.sin(spiralTheta + 0.65) * (dnaBarrelRad * 0.45);
+          const dnaLookY = dnaFlyY - 4.6;
+          const dnaLookZ = -6.8 + Math.cos(spiralTheta + 0.65) * (dnaBarrelRad * 0.45);
+
+          if (progress > 0.83) {
+            const targetDnaFov = (56 + getPortraitFovOffset()) + diveEase * 14.0;
+            camera.fov += (targetDnaFov - camera.fov) * 0.22;
+            camera.updateProjectionMatrix();
+          }
 
           camera.position.set(
             THREE.MathUtils.lerp(stageCamX, dnaCamX, toDnaExitT),
@@ -11815,9 +12153,9 @@ export function startAppCore() {
             THREE.MathUtils.lerp(stageCamZ, dnaCamZ, toDnaExitT)
           );
           camera.lookAt(
-            curLookX * 0.75,
-            THREE.MathUtils.lerp(stageLookY, dnaLookY, toDnaExitT) + curLookY * 0.38,
-            THREE.MathUtils.lerp(-9.4, -6.85, toDnaExitT)
+            THREE.MathUtils.lerp(0.0, dnaLookX, toDnaExitT) + curLookX * 0.65,
+            THREE.MathUtils.lerp(stageLookY, dnaLookY, toDnaExitT) + curLookY * 0.32,
+            THREE.MathUtils.lerp(-9.4, dnaLookZ, toDnaExitT)
           );
           electronCloud.position.y = Math.sin(t * 0.18) * 0.22;
 
@@ -12296,10 +12634,13 @@ export function startAppCore() {
                     const bhPx = cosmosBhState.screenUv.x * w;
                     const bhPy = (1.0 - cosmosBhState.screenUv.y) * h;
                     const pdx = bhPx - sx, pdy = bhPy - sy;
-                    const pDist = Math.max(36.0, Math.hypot(pdx, pdy));
-                    const pPull = Math.min(135.0, (240000.0 * cosmosBhState.massPreset * cosmosBhState.pressBoost) / (pDist * pDist + 1400.0));
-                    sx += (pdx / pDist) * pPull - (pdy / pDist) * pPull * 0.28;
-                    sy += (pdy / pDist) * pPull + (pdx / pDist) * pPull * 0.28;
+                    const pDist = Math.max(32.0, Math.hypot(pdx, pdy));
+                    if (pDist < 195.0) {
+                      const pEnv = 1.0 - THREE.MathUtils.smoothstep(pDist, 75.0, 195.0);
+                      const pPull = Math.min(48.0, ((64000.0 * cosmosBhState.massPreset * cosmosBhState.pressBoost) / (pDist * pDist + 1200.0)) * pEnv);
+                      sx += (pdx / pDist) * pPull - (pdy / pDist) * pPull * 0.24;
+                      sy += (pdy / pDist) * pPull + (pdx / pDist) * pPull * 0.24;
+                    }
                   }
                   pin.__sx = (pin.__sx === undefined) ? sx : (pin.__sx + (sx - pin.__sx) * 0.32);
                   pin.__sy = (pin.__sy === undefined) ? sy : (pin.__sy + (sy - pin.__sy) * 0.32);
@@ -15167,7 +15508,7 @@ export function startAppCore() {
         }
       }
 
-      function bindSafePaymentLink(id, rawUrl, labelName) {
+      function bindSafePaymentLink(id, rawUrl, labelName, customToastId) {
         const el = document.getElementById(id);
         if (!el) return;
         if (isConfiguredSafePayUrl(rawUrl)) {
@@ -15177,9 +15518,13 @@ export function startAppCore() {
           el.removeAttribute('target');
           el.addEventListener('click', e => {
             e.preventDefault();
-            const toast = document.getElementById('donateCopyToast');
+            const tId = customToastId || (id === 'memberStripeSubLink' ? 'memberActionToast' : 'donateCopyToast');
+            const toast = document.getElementById(tId) || document.getElementById('donateCopyToast');
+            try { if (navigator.clipboard) navigator.clipboard.writeText('kazzfortnite@gmail.com'); } catch (_) {}
             if (toast) {
-              toast.textContent = `${labelName} handle is locked in safe-placeholder mode until founder handle activation. Use Direct Email (kazzfortnite@gmail.com) until live checkout handles are active.`;
+              toast.textContent = (lang === 'ja')
+                ? `${labelName} の直接決済枠は現在個別案内中です。kazzfortnite@gmail.com をコピーしました（メールまたは3/9 Founder達成で即時発行）。`
+                : `${labelName} checkout is currently issued directly—copied kazzfortnite@gmail.com to clipboard (or unlock automatically at 3/9 Founder System).`;
             }
           });
         }
@@ -15373,8 +15718,8 @@ export function startAppCore() {
         setM('mf3Num', '第三条 // 現場の床から、直接あなたへ（GO DIRECT）', 'ARTICLE III // GOING DIRECT FROM THE ARENA FLOOR');
         setM('mf3Title', '6年間、毎日現場に立ち続けた事実だけが言葉に重みを与える。', 'Six years of showing up every single day beats any press release.');
         setM('mf3Body',
-          '巨大な既存企業は資金も人員も広報網も持っています。小さな挑戦者がそれを覆す唯一の武器は、圧倒的な熱量と現場の真実です。私はXP League Orange Countyの現地・オンラインのスタッフとコーチ陣と共に、ここ6年間毎日欠かさず現場に立ち、家族や若い選手たちと向き合い続けてきました。毎日の継続だけは誰にも偽装できません。私たちが作るすべての仕組みは、机上の空論ではなくこの現場の汗から生まれています。',
-          'Incumbents have bigger budgets, louder intermediaries, and polished credentials. An insurgent movement wins on intensity and proximity to truth. For the last 6 years, alongside our local and online XP League Orange County staff and coaches, I have shown up every single day to serve real families and young competitors. You cannot fake daily presence. Every tool we are building grows out of real sweat on that floor, not a whiteboard fantasy.'
+          '巨大な既存企業は資金も人員も広報網も持っています。小さな挑戦者がそれを覆す唯一の武器は、圧倒的な熱量と現場の真実です。私はここ6年間、XP League Orange County、大会運営（Tournament Administration）、リモート配信スタジオ（Remote Broadcasting Studio）、ライブeスポーツ制作の現地・オンラインスタッフやコーチ陣と共に、毎日欠かさず現場に立ち、家族や若い選手たちと向き合い続けてきました。毎日の継続だけは誰にも偽装できません。私たちが作るすべての仕組みは、机上の空論ではなくこの現場の汗から生まれています。',
+          'Incumbents have bigger budgets, louder intermediaries, and polished credentials. An insurgent movement wins on intensity and proximity to truth. For the last 6 years, alongside our local and online XP League Orange County, Tournament Administration, Remote Broadcasting Studio, and Live Esports Production staff and coaches, I have shown up every single day to serve real families and young competitors. You cannot fake daily presence. Every tool we are building grows out of real sweat on that floor, not a whiteboard fantasy.'
         );
         setM('mf4Num', '第四条 // 点と点を結ぶ「一つの生涯事業」', 'ARTICLE IV // THE SPACE BETWEEN THE FACTS');
         setM('mf4Title', '創業者から、人々へ。生涯をかけて積み上げる最後の城。', 'Why this is one lifelong work, by the founder, for the people.');
@@ -18095,6 +18440,21 @@ Seal: ${computeVouchSeal(role + '|' + name + '|' + body)}`);
               measureAutoScrollPort(st.port, false);
             }
             if (st.overflow <= 0) continue;
+          }
+          const parentStepBtn = st.port.closest && st.port.closest('.spot-step-btn');
+          if (parentStepBtn && !parentStepBtn.classList.contains('active')) {
+            if (st.pos !== 0) {
+              st.pos = 0; st.phase = 'START_DWELL'; st.timer = 0;
+              st.track.style.transform = 'translate3d(0, 0, 0)';
+            }
+            continue;
+          }
+          if (st.port.id === 'brandSubViewport' || st.port.id === 'scrollCueViewport') {
+            if (st.pos !== 0) {
+              st.pos = 0;
+              st.track.style.transform = 'translate3d(0, 0, 0)';
+            }
+            continue;
           }
           if (st.hovered || now < st.manualHoldUntil) continue;
 

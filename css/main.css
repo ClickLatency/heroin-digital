@@ -8756,3 +8756,80 @@ html[data-plane="2"] #planeLead {
   }
   .crt-osd-icons { display: none; }
 }
+
+
+/* =========================================================================
+   V51.0 MANIFESTO & UI MENU AUDIT HARDENING + CAPCUT / VHS ANAGLYPH STAMP
+   ========================================================================= */
+
+/* 1. Prevent mid-word marquee slicing on top header subtitle, footer scroll cue & 3 spotlight tabs */
+@media (min-width: 1100px) {
+  #brandSubViewport {
+    max-width: min(560px, 40vw) !important;
+  }
+  .spotlight-tour-wrap {
+    max-width: min(980px, 100%) !important;
+  }
+  .scroll-cue {
+    flex: 0 1 235px !important;
+    max-width: 235px !important;
+  }
+}
+.spot-step-btn:not(.active) .autoscroll-h-port {
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 86%, transparent 100%) !important;
+  mask-image: linear-gradient(90deg, #000 0%, #000 86%, transparent 100%) !important;
+}
+
+/* 2. Cleanly separate top Values Ticker from top-right #opticalScaleHud & top-left Founding Quote */
+@media (min-width: 681px) {
+  .values-ticker-wrap {
+    top: 56px !important;
+    opacity: 0.62 !important;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  }
+  .optical-scale-hud {
+    top: clamp(90px, 10.6vh, 108px) !important;
+  }
+  .pmv-quote-wrap {
+    top: 90px !important;
+  }
+}
+
+/* 3. Keep Manifesto / Dispatch 3-Tab Bar cleanly 3-across on mobile & tablet (never 2+1 orphan row!) */
+.dispatch-modal .arena-nav {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+@media (max-width: 540px) {
+  .dispatch-modal .arena-nav .arena-tab {
+    font-size: 8.6px !important;
+    padding: 7px 4px !important;
+    letter-spacing: 0.04em !important;
+  }
+}
+
+/* 4. TikTok / CapCut 3D Red-Cyan Anaglyph + VHS Glitch Impact Stamp */
+@keyframes pmvMasterpieceStamp {
+  0%   { opacity: 0; transform: scale(1.65) skewX(-12deg); filter: blur(6px); }
+  16%  { opacity: 0.98; transform: scale(0.92) skewX(5deg) translate3d(-4px, 0, 0); filter: blur(0px); }
+  26%  { opacity: 0.95; transform: scale(1.04) skewX(-3deg) translate3d(4px, -2px, 0); }
+  44%  { opacity: 0.88; transform: scale(0.99) skewX(0deg) translate3d(0, 0, 0); }
+  72%  { opacity: 0.54; transform: scale(1.06) skewX(1.5deg); }
+  100% { opacity: 0; transform: scale(1.24) skewX(0deg); filter: blur(4px); }
+}
+.pmv-impact-stamp.fire {
+  animation: pmvMasterpieceStamp 0.64s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+.pmv-stamp-kanji {
+  text-shadow:
+    -7px -1px 0 rgba(255, 20, 64, 0.88),
+     7px  1px 0 rgba(0, 240, 255, 0.88),
+    -2px  2px 0 rgba(255, 230, 120, 0.65),
+     0    0  52px rgba(0, 240, 255, 0.50) !important;
+}
+.pmv-stamp-code {
+  box-shadow:
+    -4px 0 0 rgba(255, 20, 64, 0.72),
+     4px 0 0 rgba(0, 240, 255, 0.72),
+     0 0 28px rgba(0, 255, 198, 0.35) !important;
+}
