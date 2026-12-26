@@ -7472,6 +7472,131 @@ export function startAppCore() {
         w6Clouds.push({ mesh: cl, vx: (ci % 2 === 0 ? 1 : -1) * (0.45 + (ci % 3) * 0.18) });
       }
 
+      // V48.0 DYNAMIC SEASONAL WINTER WONDERLAND & 6-FOLD CRYSTALLINE SNOWFLAKE GLSL SHADER
+      // Automatically peaks in Northern Hemisphere winter (Dec-Feb = 1.0), thaws gradually across March-April (-> 0.0),
+      // and leaves Southern California (Orange County) warm & clear year-round!
+      function computeW6SeasonalWinterFactor() {
+        const now = new Date();
+        const start = new Date(now.getFullYear(), 0, 0);
+        const doy = Math.floor((now - start) / 86400000); // 1..366
+        if (doy >= 335 || doy <= 59) return 1.0; // Dec 1 - Feb 28: Peak Winter Wonderland
+        if (doy >= 60 && doy <= 105) {
+          // Mar 1 - Apr 15: Gradual Spring Thaw (1.0 -> 0.0)
+          return 0.5 * (1.0 + Math.cos(Math.PI * (doy - 60) / 45.0));
+        }
+        if (doy >= 318 && doy < 335) {
+          // Nov 14 - Nov 30: Early Frost Ramp (0.0 -> 1.0)
+          return 0.5 * (1.0 - Math.cos(Math.PI * (doy - 318) / 17.0));
+        }
+        return 0.0;
+      }
+      const W6_SEASON_WINTER = computeW6SeasonalWinterFactor();
+      function getW6CityWinterIntensity(cityId) {
+        if (cityId === 'oc') return 0.0; // Southern California stays warm & snow-free!
+        if (cityId === 'osaka' || cityId === 'seoul' || cityId === 'newyork') return 1.0 * W6_SEASON_WINTER;
+        if (cityId === 'france') return 0.92 * W6_SEASON_WINTER;
+        if (cityId === 'sicily') return 0.55 * W6_SEASON_WINTER; // High-altitude Mt. Etna winter snowpack & flurries
+        return 0.0;
+      }
+
+      const W6_SNOW_COUNT = 3200;
+      const w6SnowGeo = new THREE.BufferGeometry();
+      const w6SnowPos = new Float32Array(W6_SNOW_COUNT * 3);
+      const w6SnowSeed = new Float32Array(W6_SNOW_COUNT * 3); // x: size, y: phase, z: fallSpeed
+      for (let si = 0; si < W6_SNOW_COUNT; si++) {
+        w6SnowPos[si * 3 + 0] = (Math.random() - 0.5) * 44.0;
+        w6SnowPos[si * 3 + 1] = (Math.random() - 0.5) * 26.0;
+        w6SnowPos[si * 3 + 2] = (Math.random() - 0.5) * 44.0;
+        w6SnowSeed[si * 3 + 0] = 0.55 + Math.random() * 1.15;
+        w6SnowSeed[si * 3 + 1] = Math.random() * Math.PI * 2.0;
+        w6SnowSeed[si * 3 + 2] = 0.85 + Math.random() * 0.95;
+      }
+      w6SnowGeo.setAttribute('position', new THREE.BufferAttribute(w6SnowPos, 3));
+      w6SnowGeo.setAttribute('aSeed', new THREE.BufferAttribute(w6SnowSeed, 3));
+
+      const w6SnowMat = new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        uniforms: {
+          uTime: { value: 0 },
+          uCamPos: { value: new THREE.Vector3() },
+          uIntensity: { value: 0.0 },
+          uMinAlt: { value: -5.0 },
+          uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 1.5) }
+        },
+        vertexShader: `
+          attribute vec3 aSeed;
+          uniform float uTime;
+          uniform vec3 uCamPos;
+          uniform float uIntensity;
+          uniform float uMinAlt;
+          uniform float uPixelRatio;
+          varying float vAlpha;
+          varying float vSpin;
+
+          void main() {
+            vec3 box = vec3(44.0, 26.0, 44.0);
+            vec3 halfBox = box * 0.5;
+            vec3 p = position;
+            // Turbulent 3D wind-curl drift + steady snowfall
+            float ph = aSeed.y;
+            p.y -= uTime * (1.25 * aSeed.z);
+            p.x += uTime * 0.42 + sin(uTime * 0.85 + ph) * 1.35;
+            p.z += cos(uTime * 0.72 + ph * 1.3) * 1.15;
+
+            // Seamless camera-centered toroidal wrap so snowflakes surround the drone at any scale!
+            vec3 wrapped = mod(p - uCamPos + halfBox, box) - halfBox + uCamPos;
+            float altFade = smoothstep(uMinAlt, uMinAlt + 1.2, wrapped.y);
+
+            vec4 mvPos = modelViewMatrix * vec4(wrapped, 1.0);
+            float dist = max(0.8, -mvPos.z);
+            gl_PointSize = clamp((19.0 * aSeed.x * uPixelRatio) / dist, 2.2, 26.0);
+            vSpin = uTime * (0.9 + aSeed.x * 0.8) * (mod(ph, 2.0) > 1.0 ? 1.0 : -1.0) + ph;
+            vAlpha = uIntensity * altFade * smoothstep(24.0, 6.0, dist) * smoothstep(0.4, 1.4, dist);
+            gl_Position = projectionMatrix * mvPos;
+          }
+        `,
+        fragmentShader: `
+          precision highp float;
+          varying float vAlpha;
+          varying float vSpin;
+
+          void main() {
+            if (vAlpha <= 0.01) discard;
+            vec2 uv = gl_PointCoord - 0.5;
+            float r = length(uv);
+            if (r > 0.5) discard;
+
+            // Rotate crystal & fold into 6-fold hexagonal dendritic symmetry (PI/3 sectors)
+            float c = cos(vSpin), s = sin(vSpin);
+            uv = mat2(c, -s, s, c) * uv;
+            float theta = atan(uv.y, uv.x);
+            float sector = abs(mod(theta + 3.14159265, 1.04719755) - 0.52359878);
+            float x = r * cos(sector);
+            float y = r * sin(sector);
+
+            // Main hexagonal dendrite spine + 3 feathery 60-degree crystal side-branches + central hex plate!
+            float spine = smoothstep(0.036, 0.010, y) * smoothstep(0.47, 0.34, x);
+            float branchCoord = x - y * 0.57735;
+            float branchWave = smoothstep(0.32, 0.82, sin(branchCoord * 42.0));
+            float branchLen = smoothstep(0.16, 0.04, y) * step(0.10, branchCoord) * step(branchCoord, 0.38);
+            float branches = branchWave * branchLen * 0.92;
+            float hexCore = smoothstep(0.13, 0.06, x);
+            float softBokeh = exp(-r * r * 14.0) * 0.42;
+
+            float crystal = clamp(max(max(spine, branches), hexCore) + softBokeh, 0.0, 1.0);
+            if (crystal < 0.04) discard;
+            vec3 iceCol = mix(vec3(0.78, 0.90, 1.0), vec3(1.0, 1.0, 1.0), crystal);
+            gl_FragColor = vec4(iceCol, crystal * vAlpha);
+          }
+        `
+      });
+      const w6SnowPoints = new THREE.Points(w6SnowGeo, w6SnowMat);
+      w6SnowPoints.frustumCulled = false;
+      w6SnowPoints.renderOrder = 28;
+      w6.add(w6SnowPoints);
+
       // LIVE ANIMATED BUILDING FACADE TEXTURES (Simulates Real Life Inside Office & Apartment Windows!)
       // Individual rooms turn lights on/off, shift warm tungsten living rooms vs cyan studio monitors, and show interior silhouettes!
       function createAnimatedW6FacadeRig(bgHex, warmA, warmB, coolCss, rows, cols) {
@@ -8591,6 +8716,18 @@ export function startAppCore() {
                 g = isVolc ? 0.42 : 0.76;
                 b = isVolc ? 0.36 : 0.80;
               }
+              // V48.0 Seasonal Winter Wonderland Frost & Snowpack (Osaka, Seoul, NYC, Paris full snow; Sicily alpine Mt. Etna snowline; OC untouched!)
+              const cityWin = getW6CityWinterIntensity(spec.id);
+              if (cityWin > 0.01 && waterMask[vIdx] === 0 && h > 0.08) {
+                const snowLine = spec.id === 'sicily' ? (4.2 + (1.0 - cityWin) * 4.5) : (0.35 + (1.0 - cityWin) * 3.2);
+                const driftNoise = w6Noise2(u * 22.0 + 3.7, v * 22.0 + 9.1) * 0.45;
+                let snowCover = THREE.MathUtils.smoothstep(snowLine, snowLine + 1.15, h + driftNoise) * cityWin;
+                // Keep glowing Mt. Etna summit magma lip warm
+                if (spec.id === 'sicily' && h > 14.2) snowCover *= 0.25;
+                r = THREE.MathUtils.lerp(r, 0.86, snowCover * 0.88);
+                g = THREE.MathUtils.lerp(g, 0.92, snowCover * 0.90);
+                b = THREE.MathUtils.lerp(b, 0.99, snowCover * 0.94);
+              }
               colAttr.setXYZ(vIdx, r, g, b);
             }
           }
@@ -8740,17 +8877,19 @@ export function startAppCore() {
           map: w6StoneMidTex, emissive: 0x332d2a, emissiveMap: w6StoneMidTex,
           emissiveIntensity: 0.78, roughness: 0.56, metalness: 0.18
         });
+        const _cityWinAmt = getW6CityWinterIntensity(spec.id);
+        const _fullWinterCity = (_cityWinAmt > 0.6 && spec.id !== 'sicily');
         const roofCapMat = new THREE.MeshStandardMaterial({
-          color: spec.style === 'med' ? 0xb45309 : (spec.style === 'paris' ? 0x334155 : 0x1e293b),
-          roughness: 0.65
+          color: _fullWinterCity ? 0xdce8f7 : (spec.style === 'med' ? 0xb45309 : (spec.style === 'paris' ? 0x334155 : 0x1e293b)),
+          roughness: _fullWinterCity ? 0.52 : 0.65
         });
         const treeCrownGeo = spec.style === 'oc'
           ? new THREE.ConeGeometry(0.42, 0.85, 6)
           : new THREE.DodecahedronGeometry(0.44, 1);
         treeCrownGeo.translate(0, 0.55, 0);
         const treeCrownMat = new THREE.MeshStandardMaterial({
-          color: spec.style === 'osaka' ? 0xdb2777 : (spec.style === 'med' ? 0x3f6212 : 0x15803d),
-          roughness: 0.82
+          color: _fullWinterCity ? 0xd4e6f9 : (spec.style === 'osaka' ? 0xdb2777 : (spec.style === 'med' ? 0x3f6212 : 0x15803d)),
+          roughness: 0.78
         });
 
         const tierAInst = new THREE.InstancedMesh(boxBaseGeo, glassTowerMat, TIER_A_N);
@@ -11260,7 +11399,22 @@ export function startAppCore() {
             w6CityRigs[ci].root.visible = (ci === cityIdx);
           }
           activeRig.startStreamingTerrain();
-          w6SkyMat.uniforms.uHorCol.value.setHex(activeRig.spec.skyHorHex || 0x6b3b2a);
+          const activeWinAmt = getW6CityWinterIntensity(activeRig.spec.id);
+          if (activeWinAmt > 0.55 && activeRig.spec.id !== 'sicily') {
+            // Crisp frosty winter wonderland twilight horizon
+            w6SkyMat.uniforms.uHorCol.value.setHex(0x274c77);
+            w6SkyMat.uniforms.uMidCol.value.setHex(0x102544);
+          } else {
+            w6SkyMat.uniforms.uHorCol.value.setHex(activeRig.spec.skyHorHex || 0x6b3b2a);
+            w6SkyMat.uniforms.uMidCol.value.setHex(0x132b4c);
+          }
+          w6SnowPoints.visible = (activeWinAmt > 0.02);
+          if (w6SnowPoints.visible) {
+            w6SnowMat.uniforms.uTime.value = t;
+            w6SnowMat.uniforms.uCamPos.value.copy(camera.position);
+            w6SnowMat.uniforms.uIntensity.value = Math.min(1.0, activeWinAmt * 0.95);
+            w6SnowMat.uniforms.uMinAlt.value = activeRig.spec.id === 'sicily' ? 3.8 : 0.12;
+          }
 
           // 1. Live Animated Building Interiors (Office & Apartment rooms turning on/off + moving window silhouettes at ~10 Hz!)
           if (t - _w6LastFacadeTick > 0.11) {
@@ -12468,7 +12622,7 @@ export function startAppCore() {
       // =====================================================================
       // 7. FIRST-VISIT GATE & ONE-TIME 5s REVERSE CIVILIZATION REVEAL
       // =====================================================================
-      const REVEAL_KEY = 'kazz_reveal_played_v17';
+      const REVEAL_KEY = 'kazz_reveal_played_v48_goty';
       function hasRevealPlayed() {
         try {
           if (localStorage.getItem(REVEAL_KEY) === '1') return true;
@@ -13252,7 +13406,7 @@ export function startAppCore() {
       // V33.0 BACKROOMS CORRIDOR CANVAS + CRT KEYBOARD NAV + GLITCH PULL-IN
       // =====================================================================
       (function initBackroomsCrtExperience() {
-        const bgCv = document.getElementById('backroomsBgCanvas');
+        const bgCv = null; // V48.0: Retired flat 2D painter in favor of js/scenes/arrival-goty-engine.js (3D GLSL SDF + WebGPU/TSL + WGSL @compute)
         if (bgCv) {
           const ctx = bgCv.getContext('2d');
           const brNoiseCv = document.createElement('canvas');
@@ -13481,6 +13635,7 @@ export function startAppCore() {
         window.addEventListener('keydown', e => {
           const gateEl = document.getElementById('arrivalGate');
           if (!gateEl || gateEl.classList.contains('hidden')) return;
+          if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA')) return;
           if (e.key === 'ArrowDown') {
             e.preventDefault();
             crtFocusIdx = (crtFocusIdx + 1) % 3;

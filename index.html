@@ -110,7 +110,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/main.css?v=47" />
+  <link rel="stylesheet" href="css/main.css?v=48" />
 </head>
 <body>
   <div id="planeCanvas" aria-label="Six Independent Sovereign 3D Worlds"></div>
@@ -431,19 +431,130 @@
     </div>
   </div>
 
-  <!-- First-Visit Magnetic Arrival Chamber (Harmonic Soundcheck + 5s IMAX Reverse-Civilization Countdown) -->
-  <div id="arrivalGate" class="arrival-gate hidden backrooms-intro" role="dialog" aria-modal="true" aria-label="Backrooms CRT Terminal Setup">
-    <canvas id="backroomsBgCanvas" aria-hidden="true"></canvas>
-    <canvas id="gateCymaticCanvas" aria-hidden="true" style="opacity:0.18; mix-blend-mode:screen;"></canvas>
-    <div class="crt-monitor-shell">
+  <!-- First-Visit GOTY 3D Sanctuary & Broadcast PVM Master Monitor (GLSL 3D SDF + WebGPU TSL + WGSL @compute + NL Shader Compiler) -->
+  <div id="arrivalGate" class="arrival-gate hidden backrooms-intro goty-sanctuary" role="dialog" aria-modal="true" aria-label="3D Sanctuary Broadcast CRT Setup">
+    <canvas id="arrival3dGlslCanvas" aria-hidden="true"></canvas>
+    <canvas id="arrivalWebgpuTslCanvas" aria-hidden="true"></canvas>
+    <canvas id="backroomsBgCanvas" aria-hidden="true" style="display:none;"></canvas>
+    <canvas id="gateCymaticCanvas" aria-hidden="true" style="opacity:0.14; mix-blend-mode:screen;"></canvas>
+
+    <!-- Top Sanctuary Telemetry Bar + Interactive LLM/AST -> WGSL/GLSL/TSL Shader Compiler Trigger -->
+    <div class="goty-top-bar">
+      <div class="goty-engine-pill mono">
+        <span class="goty-live-dot"></span>
+        <span id="arrivalEngineModeBadge">THREE r172 WEBGPU + TSL + GLSL SDF</span>
+      </div>
+      <button type="button" id="arrivalCompilerToggleBtn" class="goty-compiler-btn mono">
+        ⚡ LLM → WGSL · GLSL · TSL COMPILER
+      </button>
+    </div>
+
+    <!-- Interactive Natural-Language -> WGSL @compute / GLSL SDF / Three.js TSL Live Shader Compiler Drawer -->
+    <aside id="arrivalCompilerDrawer" class="goty-compiler-drawer" aria-label="Natural Language to WGSL GLSL TSL Shader Compiler">
+      <div class="goty-comp-head">
+        <span class="mono text-[10px] font-bold tracking-[0.14em]" style="color:#5EFCE8;">NL → AST → GPU SHADER COMPILER</span>
+        <button type="button" id="arrivalCompilerCloseBtn" class="goty-comp-close" aria-label="Close Shader Compiler">&times;</button>
+      </div>
+      <div class="goty-comp-row">
+        <input type="text" id="arrivalCompilerInput" class="goty-comp-input mono" value="Frosty winter wonderland mountain sanctuary, cyan emerald aurora sky, heavy crystalline blizzard snow, wet obsidian floor reflections" placeholder="Describe 3D lighting, weather, snow, aurora, reflections..." />
+        <button type="button" id="arrivalCompilerRunBtn" class="goty-comp-run mono">COMPILE ▸</button>
+      </div>
+      <div class="goty-comp-presets">
+        <button type="button" class="goty-preset-chip mono" data-compiler-preset="blizzard">❄ Winter Blizzard</button>
+        <button type="button" class="goty-preset-chip mono" data-compiler-preset="matrix">◈ Emerald Matrix</button>
+        <button type="button" class="goty-preset-chip mono" data-compiler-preset="eclipse">☀ Solar Eclipse</button>
+        <button type="button" class="goty-preset-chip mono" data-compiler-preset="cyber">⚡ Cyber Frost</button>
+      </div>
+      <div class="goty-comp-tabs">
+        <button type="button" class="goty-tab-btn mono active" data-compiler-tab="wgsl">WGSL @compute</button>
+        <button type="button" class="goty-tab-btn mono" data-compiler-tab="glsl">GLSL 3D SDF</button>
+        <button type="button" class="goty-tab-btn mono" data-compiler-tab="tsl">Three.js TSL</button>
+      </div>
+      <pre id="arrivalCompilerCodeOut" class="goty-comp-code mono"></pre>
+      <div id="arrivalCompilerStatus" class="goty-comp-status mono">✓ WGSL @compute + GLSL SDF READY</div>
+    </aside>
+
+    <!-- Left Isometric 3D Vector & Native SMIL Motion Telemetry Wing -->
+    <div class="goty-iso-wing left" aria-hidden="true">
+      <svg viewBox="0 0 180 220" class="goty-iso-svg">
+        <defs>
+          <linearGradient id="isoCyanGold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#5EFCE8" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#F8C471" stop-opacity="0.75"/>
+          </linearGradient>
+          <path id="isoOrbitTrack" d="M 90 34 L 154 71 L 154 145 L 90 182 L 26 145 L 26 71 Z" />
+        </defs>
+        <!-- Outer Isometric Hexagonal Spatial Cage -->
+        <use href="#isoOrbitTrack" fill="none" stroke="url(#isoCyanGold)" stroke-width="1.2" stroke-dasharray="6 4">
+          <animate attributeName="stroke-dashoffset" from="0" to="-40" dur="4s" repeatCount="indefinite" />
+        </use>
+        <!-- Inner Isometric 3D Cube Projections -->
+        <g transform="translate(90, 108)">
+          <g>
+            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="22s" repeatCount="indefinite" />
+            <polygon points="0,-44 38,-22 38,22 0,44 -38,22 -38,-22" fill="rgba(94,252,232,0.05)" stroke="#5EFCE8" stroke-width="1.15" />
+            <line x1="0" y1="-44" x2="0" y2="44" stroke="#38BDF8" stroke-width="0.8" stroke-opacity="0.6" />
+            <line x1="-38" y1="-22" x2="38" y2="22" stroke="#38BDF8" stroke-width="0.8" stroke-opacity="0.6" />
+            <line x1="38" y1="-22" x2="-38" y2="22" stroke="#F8C471" stroke-width="0.8" stroke-opacity="0.6" />
+          </g>
+          <circle r="5" fill="#F8C471">
+            <animate attributeName="r" values="3.5;6;3.5" dur="2.2s" repeatCount="indefinite" />
+            <animate attributeName="fill-opacity" values="0.95;0.45;0.95" dur="2.2s" repeatCount="indefinite" />
+          </circle>
+        </g>
+        <!-- SMIL Packet Orbiting Isometric Spline -->
+        <circle r="3.4" fill="#5EFCE8">
+          <animateMotion dur="5.5s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#isoOrbitTrack" />
+          </animateMotion>
+        </circle>
+        <text x="90" y="206" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing="1.6">ISO-SDF // RAYMARCH 60HZ</text>
+      </svg>
+    </div>
+
+    <!-- Right Isometric 3D Vector Electron-Gun & Compute Workgroup Wing -->
+    <div class="goty-iso-wing right" aria-hidden="true">
+      <svg viewBox="0 0 180 220" class="goty-iso-svg">
+        <defs>
+          <path id="isoWavePath" d="M 24 110 C 54 56, 126 164, 156 110 C 126 56, 54 164, 24 110 Z" />
+        </defs>
+        <!-- Isometric Stacked Compute Workgroup Planes -->
+        <g stroke="#38BDF8" fill="rgba(14, 30, 52, 0.32)" stroke-width="1.1">
+          <polygon points="90,38 146,66 90,94 34,66">
+            <animate attributeName="stroke-opacity" values="0.35;0.95;0.35" dur="2.4s" begin="0s" repeatCount="indefinite" />
+          </polygon>
+          <polygon points="90,74 146,102 90,130 34,102" stroke="#5EFCE8">
+            <animate attributeName="stroke-opacity" values="0.35;0.95;0.35" dur="2.4s" begin="0.8s" repeatCount="indefinite" />
+          </polygon>
+          <polygon points="90,110 146,138 90,166 34,138" stroke="#F8C471">
+            <animate attributeName="stroke-opacity" values="0.35;0.95;0.35" dur="2.4s" begin="1.6s" repeatCount="indefinite" />
+          </polygon>
+        </g>
+        <use href="#isoWavePath" fill="none" stroke="#5EFCE8" stroke-width="1" stroke-opacity="0.45" />
+        <circle r="3.2" fill="#F8C471">
+          <animateMotion dur="3.8s" repeatCount="indefinite">
+            <mpath href="#isoWavePath" />
+          </animateMotion>
+        </circle>
+        <text x="90" y="206" text-anchor="middle" fill="#F8C471" font-family="JetBrains Mono, monospace" font-size="8.5" letter-spacing="1.5">WGSL @WORKGROUP(64)</text>
+      </svg>
+    </div>
+
+    <!-- Sony PVM-20M4U Master Broadcast Studio CRT Monitor -->
+    <div class="crt-monitor-shell pvm-master-monitor">
+      <div class="pvm-rack-ear left" aria-hidden="true"></div>
+      <div class="pvm-rack-ear right" aria-hidden="true"></div>
+      <div class="pvm-vent-grille" aria-hidden="true"></div>
       <div class="crt-bezel-top">
-        <span>ProSync P70</span>
-        <span>CH 03 · VHS-IN</span>
+        <span class="pvm-model-badge"><span class="pvm-tally-lamp"></span>TRINITRON PVM-20M4U // MASTER RGB</span>
+        <span class="pvm-sync-tag">CH 03 · 1080i SYNC · WINTER-26</span>
       </div>
       <div class="crt-screen-cavity">
+        <div class="pvm-glass-glare" aria-hidden="true"></div>
+        <div class="pvm-scanlines" aria-hidden="true"></div>
         <div class="crt-bios-header">
-          <span class="crt-bios-title">MENU &gt;</span>
-          <span class="text-[10px]" style="color:#93C5FD;">[HEROIN.DIGITAL // v46.0]</span>
+          <span class="crt-bios-title">TERMINAL &gt;</span>
+          <span class="text-[10px]" style="color:#7DD3FC;">[HEROIN.DIGITAL // v48.0 GOTY]</span>
         </div>
         <div class="gate-card">
       <div class="gate-status-strip">
@@ -528,9 +639,14 @@
       </div>
       </div>
       <div class="crt-bezel-bottom">
-        <span class="crt-brand-kanonic">Kanonic</span>
+        <div class="pvm-brand-cluster">
+          <span class="crt-brand-kanonic">KANONIC // PVM-PRO</span>
+          <span class="pvm-sub-spec mono">HR TRINITRON · SUPER FINE PITCH</span>
+        </div>
         <div class="crt-hw-buttons" aria-hidden="true">
-          <span class="crt-hw-btn"></span>
+          <span class="pvm-rotary-knob" title="PHASE"></span>
+          <span class="pvm-rotary-knob" title="CHROMA"></span>
+          <span class="pvm-rotary-knob" title="APERTURE"></span>
           <span class="crt-hw-btn"></span>
           <span class="crt-hw-btn"></span>
           <span class="crt-power-led"></span>
@@ -2037,7 +2153,7 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=47"></script>
+  <script type="module" src="js/main.js?v=48"></script>
 
   <!-- V27.0 Minimal Look-Dev Glassmorphism Drawer & Capture Controls -->
   <button type="button" id="lookdevToggleBtn" title="Toggle Look-Dev Studio Controls (Shortcut: G)">LOOK-DEV [G]</button>

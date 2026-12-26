@@ -1970,6 +1970,123 @@ const liveAirplanes = [];
   }
 })();
 
+// V48.0 Dynamic Seasonal Winter Wonderland & Meter-Scale 6-Fold Hexagonal Dendritic Snowflake Shader
+function computeDroneSeasonalWinterFactor() {
+  const now = new Date();
+  const start = new Date(now.getFullYear(), 0, 0);
+  const doy = Math.floor((now - start) / 86400000);
+  if (doy >= 335 || doy <= 59) return 1.0; // Dec-Feb Peak Winter
+  if (doy >= 60 && doy <= 105) return 0.5 * (1.0 + Math.cos(Math.PI * (doy - 60) / 45.0)); // Mar-Apr Thaw
+  if (doy >= 318 && doy < 335) return 0.5 * (1.0 - Math.cos(Math.PI * (doy - 318) / 17.0)); // Nov Frost
+  return 0.0;
+}
+const DRONE_SEASON_WINTER = computeDroneSeasonalWinterFactor();
+
+function getProfileWinterIntensity(profile) {
+  if (profile === 'oc') return 0.0; // Southern California stays warm & snow-free!
+  if (profile === 'osaka' || profile === 'seoul' || profile === 'nyc') return 1.0 * DRONE_SEASON_WINTER;
+  if (profile === 'paris') return 0.92 * DRONE_SEASON_WINTER;
+  if (profile === 'sicily') return 0.60 * DRONE_SEASON_WINTER; // Mt. Etna alpine snowpack
+  if (profile === 'global') {
+    return Math.abs(realCityState.lat) >= 34.0 ? 0.85 * DRONE_SEASON_WINTER : 0.0;
+  }
+  return 0.0;
+}
+
+const DRONE_SNOW_N = 3400;
+const droneSnowGeo = new THREE.BufferGeometry();
+const droneSnowPos = new Float32Array(DRONE_SNOW_N * 3);
+const droneSnowSeed = new Float32Array(DRONE_SNOW_N * 3);
+for (let si = 0; si < DRONE_SNOW_N; si++) {
+  droneSnowPos[si * 3 + 0] = (Math.random() - 0.5) * 320;
+  droneSnowPos[si * 3 + 1] = (Math.random() - 0.5) * 180;
+  droneSnowPos[si * 3 + 2] = (Math.random() - 0.5) * 320;
+  droneSnowSeed[si * 3 + 0] = 0.6 + Math.random() * 1.25;
+  droneSnowSeed[si * 3 + 1] = Math.random() * Math.PI * 2;
+  droneSnowSeed[si * 3 + 2] = 0.8 + Math.random() * 0.95;
+}
+droneSnowGeo.setAttribute('position', new THREE.BufferAttribute(droneSnowPos, 3));
+droneSnowGeo.setAttribute('aSeed', new THREE.BufferAttribute(droneSnowSeed, 3));
+
+const droneSnowMat = new THREE.ShaderMaterial({
+  transparent: true,
+  depthWrite: false,
+  blending: THREE.AdditiveBlending,
+  uniforms: {
+    uTime: { value: 0 },
+    uCamPos: { value: new THREE.Vector3() },
+    uIntensity: { value: 0.0 },
+    uMinAlt: { value: 0.0 },
+    uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 1.75) }
+  },
+  vertexShader: `
+    attribute vec3 aSeed;
+    uniform float uTime;
+    uniform vec3 uCamPos;
+    uniform float uIntensity;
+    uniform float uMinAlt;
+    uniform float uPixelRatio;
+    varying float vAlpha;
+    varying float vSpin;
+
+    void main() {
+      vec3 box = vec3(320.0, 180.0, 320.0);
+      vec3 halfBox = box * 0.5;
+      vec3 p = position;
+      float ph = aSeed.y;
+      p.y -= uTime * (7.2 * aSeed.z);
+      p.x += uTime * 2.8 + sin(uTime * 0.75 + ph) * 9.5;
+      p.z += cos(uTime * 0.64 + ph * 1.3) * 8.5;
+
+      vec3 wrapped = mod(p - uCamPos + halfBox, box) - halfBox + uCamPos;
+      float altFade = smoothstep(uMinAlt, uMinAlt + 12.0, wrapped.y);
+
+      vec4 mvPos = modelViewMatrix * vec4(wrapped, 1.0);
+      float dist = max(2.5, -mvPos.z);
+      gl_PointSize = clamp((135.0 * aSeed.x * uPixelRatio) / dist, 2.2, 28.0);
+      vSpin = uTime * (0.85 + aSeed.x * 0.7) * (mod(ph, 2.0) > 1.0 ? 1.0 : -1.0) + ph;
+      vAlpha = uIntensity * altFade * smoothstep(175.0, 35.0, dist) * smoothstep(1.5, 6.0, dist);
+      gl_Position = projectionMatrix * mvPos;
+    }
+  `,
+  fragmentShader: `
+    precision highp float;
+    varying float vAlpha;
+    varying float vSpin;
+
+    void main() {
+      if (vAlpha <= 0.01) discard;
+      vec2 uv = gl_PointCoord - 0.5;
+      float r = length(uv);
+      if (r > 0.5) discard;
+
+      float c = cos(vSpin), s = sin(vSpin);
+      uv = mat2(c, -s, s, c) * uv;
+      float theta = atan(uv.y, uv.x);
+      float sector = abs(mod(theta + 3.14159265, 1.04719755) - 0.52359878);
+      float x = r * cos(sector);
+      float y = r * sin(sector);
+
+      float spine = smoothstep(0.036, 0.010, y) * smoothstep(0.47, 0.34, x);
+      float branchCoord = x - y * 0.57735;
+      float branchWave = smoothstep(0.30, 0.84, sin(branchCoord * 42.0));
+      float branchLen = smoothstep(0.16, 0.04, y) * step(0.10, branchCoord) * step(branchCoord, 0.38);
+      float branches = branchWave * branchLen * 0.92;
+      float hexCore = smoothstep(0.13, 0.06, x);
+      float bokeh = exp(-r * r * 14.0) * 0.40;
+
+      float crystal = clamp(max(max(spine, branches), hexCore) + bokeh, 0.0, 1.0);
+      if (crystal < 0.04) discard;
+      vec3 col = mix(vec3(0.80, 0.91, 1.0), vec3(1.0), crystal);
+      gl_FragColor = vec4(col, crystal * vAlpha);
+    }
+  `
+});
+const droneSnowPoints = new THREE.Points(droneSnowGeo, droneSnowMat);
+droneSnowPoints.frustumCulled = false;
+droneSnowPoints.renderOrder = 25;
+liveEcosystemGroup.add(droneSnowPoints);
+
 // Identify City Archetype from GPS Coordinates (Preset Cities OR Any Custom Lat/Lng Worldwide!)
 function detectCityPresetProfile(lat, lng) {
   if (Math.hypot(lat - 34.6873, lng - 135.5262) < 0.25) return 'osaka';
@@ -2251,6 +2368,16 @@ function buildKeylessRealWorld3DCity(lat, lng, cityLabel) {
           g = THREE.MathUtils.lerp(0.40, 0.52, parkN);
           b = THREE.MathUtils.lerp(0.47, 0.32, parkN);
         }
+        const winAmt = getProfileWinterIntensity(profile);
+        if (winAmt > 0.02 && realCityState.waterMask[idx] === 0 && h > 0.25) {
+          const snowLine = profile === 'sicily' ? (72 + (1.0 - winAmt) * 70) : (1.2 + (1.0 - winAmt) * 18);
+          const drift = smoothNoise(wx * 0.015, wz * 0.015, 777) * 6.0;
+          let cover = THREE.MathUtils.smoothstep(snowLine, snowLine + 12.0, h + drift) * winAmt;
+          if (profile === 'sicily' && Math.hypot(wx + 120, wz + 80) < 52) cover *= 0.15;
+          r = THREE.MathUtils.lerp(r, 0.84, cover * 0.88);
+          g = THREE.MathUtils.lerp(g, 0.90, cover * 0.90);
+          b = THREE.MathUtils.lerp(b, 0.98, cover * 0.94);
+        }
         col.setXYZ(idx, r, g, b);
       }
     }
@@ -2512,8 +2639,10 @@ function buildKeylessRealWorld3DCity(lat, lng, cityLabel) {
       _dummy.updateMatrix();
       trkIM.setMatrixAt(tc, _dummy.matrix);
       crnIM.setMatrixAt(tc, _dummy.matrix);
-      const isCherry = (profile === 'osaka' || profile === 'seoul') && (k % 6 === 0);
-      crnIM.setColorAt(tc, _tmpCol.setHex(isCherry ? blossomHex : leafHex));
+      const winTreeAmt = getProfileWinterIntensity(profile);
+      const isSnowTree = (winTreeAmt > 0.55 && profile !== 'sicily' && (k % 4 !== 0));
+      const isCherry = !isSnowTree && (profile === 'osaka' || profile === 'seoul') && (k % 6 === 0);
+      crnIM.setColorAt(tc, _tmpCol.setHex(isSnowTree ? 0xdbeafe : (isCherry ? blossomHex : leafHex)));
       tc++;
     }
     trkIM.count = tc; crnIM.count = tc;
@@ -2724,6 +2853,25 @@ function updateLiving3DEcosystem(dt, elapsed) {
   }
 
   const inReal3D = (state.worldMode === 'cesium' && !state.usingGoogleCesium);
+  let activeSnowInt = 0.0;
+  let minSnowAlt = 0.0;
+  if (inReal3D) {
+    activeSnowInt = getProfileWinterIntensity(realCityState.presetId);
+    minSnowAlt = realCityState.presetId === 'sicily' ? 68.0 : 0.5;
+  } else if (state.worldMode === 'procedural') {
+    const pTxt = (state.promptText || '').toLowerCase();
+    const isSoCalOrWarm = pTxt.includes('orange county') || pTxt.includes('socal') || pTxt.includes('desert') || pTxt.includes('tropical');
+    if (!isSoCalOrWarm && DRONE_SEASON_WINTER > 0.05) {
+      activeSnowInt = (pTxt.includes('snow') || pTxt.includes('winter') || pTxt.includes('tundra') || pTxt.includes('fjord')) ? (0.85 * DRONE_SEASON_WINTER) : 0.0;
+    }
+  }
+  droneSnowPoints.visible = (activeSnowInt > 0.02);
+  if (droneSnowPoints.visible) {
+    droneSnowMat.uniforms.uTime.value = elapsed;
+    droneSnowMat.uniforms.uCamPos.value.copy(camera.position);
+    droneSnowMat.uniforms.uIntensity.value = activeSnowInt;
+    droneSnowMat.uniforms.uMinAlt.value = minSnowAlt;
+  }
 
   // 2. Animate 12 Sculpted 3D Airliners Banking Overhead with Double-Flash Strobes & Contrails!
   for (let ai = 0; ai < liveAirplanes.length; ai++) {

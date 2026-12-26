@@ -8389,3 +8389,397 @@ html[data-plane="7"] #planeTitle {
   font-size: clamp(16.5px, 1.85vw, 24px) !important;
   line-height: 1.24 !important;
 }
+
+/* =========================================================================
+   V48.0 GOTY 3D ARRIVAL SANCTUARY, PVM-20M4U BROADCAST CRT & SHADER COMPILER
+   ========================================================================= */
+:root {
+  --pvm-accent: #5efce8;
+}
+
+#arrivalGate.goty-sanctuary {
+  background: #030712 !important;
+}
+
+#arrival3dGlslCanvas,
+#arrivalWebgpuTslCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#arrival3dGlslCanvas {
+  z-index: 1;
+}
+#arrivalWebgpuTslCanvas {
+  z-index: 2;
+  opacity: 0.78;
+}
+#arrivalGate #gateCymaticCanvas {
+  z-index: 3;
+}
+
+/* Top Telemetry & Shader Compiler Bar inside #arrivalGate */
+.goty-top-bar {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top, 12px));
+  left: max(16px, env(safe-area-inset-left, 16px));
+  right: max(16px, env(safe-area-inset-right, 16px));
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+}
+.goty-engine-pill {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(6, 12, 24, 0.88);
+  border: 1px solid rgba(94, 252, 232, 0.36);
+  color: #BAE6FD;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+}
+.goty-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34D399;
+  box-shadow: 0 0 10px #34D399;
+  animation: pvmTallyPulse 1.8s ease-in-out infinite;
+}
+.goty-compiler-btn {
+  pointer-events: auto;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(14, 34, 58, 0.94), rgba(8, 18, 34, 0.96));
+  border: 1px solid rgba(94, 252, 232, 0.55);
+  color: #5EFCE8;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  cursor: pointer;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.65), 0 0 18px rgba(94, 252, 232, 0.18);
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+.goty-compiler-btn:hover {
+  border-color: #F8C471;
+  color: #F8FAFC;
+  transform: translateY(-1px);
+}
+
+/* Interactive NL -> WGSL / GLSL / TSL Shader Compiler Drawer */
+.goty-compiler-drawer {
+  position: fixed;
+  top: calc(max(12px, env(safe-area-inset-top, 12px)) + 40px);
+  right: max(16px, env(safe-area-inset-right, 16px));
+  z-index: 20;
+  width: min(420px, calc(100vw - 24px));
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: rgba(6, 11, 22, 0.96);
+  border: 1px solid rgba(94, 252, 232, 0.45);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.88), 0 0 32px rgba(94, 252, 232, 0.14);
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: auto;
+}
+.goty-compiler-drawer.open {
+  display: flex;
+}
+.goty-comp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.goty-comp-close {
+  background: none;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  color: #CBD5E1;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+}
+.goty-comp-row {
+  display: flex;
+  gap: 6px;
+}
+.goty-comp-input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: rgba(2, 6, 14, 0.92);
+  border: 1px solid rgba(148, 210, 255, 0.28);
+  color: #F8FAFC;
+  font-size: 11px;
+}
+.goty-comp-run {
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1px solid #5EFCE8;
+  background: linear-gradient(135deg, #5EFCE8, #38BDF8);
+  color: #03111c;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+.goty-comp-presets,
+.goty-comp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.goty-preset-chip,
+.goty-tab-btn {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(15, 25, 44, 0.9);
+  border: 1px solid rgba(148, 210, 255, 0.25);
+  color: #BAE6FD;
+  font-size: 9.5px;
+  cursor: pointer;
+}
+.goty-preset-chip:hover,
+.goty-tab-btn.active {
+  background: rgba(94, 252, 232, 0.20);
+  border-color: #5EFCE8;
+  color: #5EFCE8;
+}
+.goty-comp-code {
+  margin: 0;
+  padding: 9px 10px;
+  border-radius: 9px;
+  background: #02060f;
+  border: 1px solid rgba(94, 252, 232, 0.20);
+  color: #A5F3FC;
+  font-size: 9.8px;
+  line-height: 1.42;
+  max-height: 165px;
+  overflow: auto;
+  white-space: pre;
+  user-select: text;
+}
+.goty-comp-status {
+  font-size: 9px;
+  color: #6EE7B7;
+  letter-spacing: 0.06em;
+}
+
+/* Isometric 3D Vector & Native SMIL Telemetry Flanking Wings */
+.goty-iso-wing {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: clamp(135px, 14vw, 188px);
+  pointer-events: none;
+  opacity: 0.9;
+}
+.goty-iso-wing.left {
+  left: clamp(14px, 3vw, 48px);
+}
+.goty-iso-wing.right {
+  right: clamp(14px, 3vw, 48px);
+}
+.goty-iso-svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 14px rgba(94, 252, 232, 0.22));
+}
+@media (max-width: 1040px) {
+  .goty-iso-wing { display: none !important; }
+}
+
+/* AAA Sony Trinitron PVM-20M4U Broadcast Master Studio Monitor Upgrade */
+#arrivalGate .crt-monitor-shell.pvm-master-monitor {
+  position: relative !important;
+  z-index: 6 !important;
+  width: min(93vw, 595px) !important;
+  max-width: 595px !important;
+  margin-top: 26px !important;
+  padding: 16px 20px 14px !important;
+  border-radius: 14px !important;
+  background:
+    linear-gradient(165deg, #2d3544 0%, #1c222d 38%, #12161f 78%, #0b0e14 100%) !important;
+  border: 1.5px solid rgba(148, 175, 214, 0.34) !important;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.18),
+    inset 0 -6px 14px rgba(0, 0, 0, 0.85),
+    0 36px 100px rgba(0, 0, 0, 0.92),
+    0 0 75px rgba(56, 189, 248, 0.18) !important;
+}
+
+.pvm-rack-ear {
+  position: absolute;
+  top: 22px;
+  bottom: 22px;
+  width: 9px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #3b4456, #181d26 50%, #2d3544);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+}
+.pvm-rack-ear.left { left: -10px; }
+.pvm-rack-ear.right { right: -10px; }
+
+.pvm-vent-grille {
+  height: 4px;
+  margin: -6px 24px 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(4, 7, 13, 0.95) 0px,
+    rgba(4, 7, 13, 0.95) 8px,
+    rgba(148, 163, 184, 0.18) 8px,
+    rgba(148, 163, 184, 0.18) 11px
+  );
+  border-radius: 2px;
+}
+
+#arrivalGate .pvm-master-monitor .crt-bezel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #CBD5E1;
+}
+.pvm-model-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #E2E8F0;
+}
+.pvm-tally-lamp {
+  width: 14px;
+  height: 5px;
+  border-radius: 2px;
+  background: #FF3B5C;
+  box-shadow: 0 0 10px #FF3B5C, 0 0 18px rgba(255, 59, 92, 0.65);
+  animation: pvmTallyPulse 2.4s ease-in-out infinite;
+}
+@keyframes pvmTallyPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+.pvm-sync-tag {
+  color: var(--pvm-accent);
+  font-size: 9px;
+}
+
+/* Deep Recessed Aperture-Grille Trinitron Glass Tube Cavity */
+#arrivalGate .pvm-master-monitor .crt-screen-cavity {
+  position: relative;
+  padding: 15px 17px 13px !important;
+  border-radius: 14px !important;
+  background:
+    radial-gradient(ellipse at 50% 34%, rgba(16, 44, 92, 0.96) 0%, rgba(7, 19, 48, 0.98) 58%, rgba(3, 8, 22, 0.995) 100%) !important;
+  border: 3px solid #070a10 !important;
+  box-shadow:
+    inset 0 0 38px rgba(0, 0, 0, 0.86),
+    inset 0 0 16px rgba(94, 252, 232, 0.16),
+    0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  overflow: hidden;
+}
+
+.pvm-glass-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  background:
+    linear-gradient(128deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.02) 24%, transparent 42%);
+}
+.pvm-scanlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.16) 0px,
+      rgba(0, 0, 0, 0.16) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  opacity: 0.72;
+}
+
+#arrivalGate .pvm-master-monitor .gate-card {
+  width: 100% !important;
+  max-width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.pvm-brand-cluster {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+#arrivalGate .pvm-master-monitor .crt-brand-kanonic {
+  color: #E2E8F0 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.14em !important;
+}
+.pvm-sub-spec {
+  font-size: 7.5px;
+  letter-spacing: 0.16em;
+  color: #94A3B8;
+}
+.pvm-rotary-knob {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #475569, #1e293b 70%, #0f172a);
+  border: 1px solid rgba(148, 163, 184, 0.42);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+  margin-right: 3px;
+}
+
+@media (max-width: 680px) {
+  .goty-top-bar {
+    top: max(6px, env(safe-area-inset-top, 6px));
+    left: 8px;
+    right: 8px;
+  }
+  .goty-engine-pill {
+    font-size: 8px;
+    padding: 4px 8px;
+    max-width: 48vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .goty-compiler-btn {
+    font-size: 8.2px;
+    padding: 5px 9px;
+  }
+  #arrivalGate .crt-monitor-shell.pvm-master-monitor {
+    margin-top: 32px !important;
+    padding: 11px 12px 10px !important;
+    width: calc(100vw - 16px) !important;
+  }
+  .pvm-rack-ear { display: none; }
+}
