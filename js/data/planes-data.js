@@ -106,8 +106,8 @@ export const PLANES = [
           ja: {
             tag: '第02層 // 実社会のAI推論 · 3D解析とコーチングの進化',
             pillar: '裏返る四次元セルと分岐する子テッセラクト。壊れる未来を刈り取り、勝つ時間軸だけを現実化する',
-            title: '次の一手を打つ前に、世界をより澄んだ目で見通す。',
-            lead: '中央の超立方体が四次元回転で内側と外側を反転させ、周囲に分岐した子テッセラクト群が「失敗ルートの赤き消滅」と「検証通過ルートの黄金統合」を実演する。64MiBのFortniteバイナリを空間再構築する独自3DリプレイパーサーとAI競技コーチは、まさにこの四次元思考から生まれた。',
+            title: 'ツール、コネクタ、アプリ——次世代モデルがすべて内包していくもの。どれほど激しいノイズの中でも、最も眩い光は貫き通る。',
+            lead: '私たちが集中するのはハーネス、エコシステム、そして業界の揺れ動きに左右されない独立したプロセス——正しいシステムと現場の一次知見・・それこそが他と一線を画す。',
             offshoots: [
               {
                 seed: '04 // ローカル完結型 3Dリプレイ解析エンジン',
@@ -132,8 +132,8 @@ export const PLANES = [
           en: {
             tag: 'PLANE 02 // REAL-WORLD AI REASONING · 3D TELEMETRY & COACHING',
             pillar: 'AI MATERIAL DISCOVERY, GLOBAL WEATHER MODELS & REAL-TIME 3D TELEMETRY',
-            title: 'Seeing more clearly before making the next move.',
-            lead: 'Our multi-agent orchestration runs competing 30/60/90-day builds in parallel, kills failing branches early, and ships the survivors. The same spatial tooling powers our 64 MiB binary Fortnite 3D replay parser and N3XUS coaching engine.',
+            title: 'Tools, connectors, apps- all things the next version model will contain. The brightest light still shines through even through the loudest noise.',
+            lead: 'We focus on the harness, the ecosystem, and the processes that allow us to remain independent of the industry’s sway- proper systems and firsthand knowledge.. this is what sets this apart',
             offshoots: [
               {
                 seed: 'PROJECT 04 // UNOFFICIAL 3D REPLAY PARSERS (FORTNITE)',
@@ -166,8 +166,8 @@ export const PLANES = [
           ja: {
             tag: '第03層 // 宇宙・地球科学のAI · 実社会のスケール運用',
             pillar: 'AIが地球軌道・太陽系共鳴・銀河暗黒物質・930億光年の膨張方程式をリアルタイム解読する',
-            title: 'AIは遠い世界を地図にしている…だが、私たちの世界を守るのは誰だ？',
-            lead: '左上のライブ数理解析HUDを見てほしい。AIが地球J2摂動軌道（秒速7.66km）、太陽系リアプノフ安定限界、天の川銀河の暗黒物質ハロー（質量比84%）、観測可能な宇宙（直径930億光年）のフリードマン方程式を順次収束させる。この計算規律と同じ骨格で、全米U18リーグ自動化と100万人超のコミュニティ基盤を動かしてきた。',
+            title: 'ようこそ最前線へ——私たちと共に、重力に抗おう。',
+            lead: '開発し、革新し、反復せよ——圧力や重力に押されてではなく、「限界」と信じる壁の向こうへ挑む渇望から。唯一の敗北は、諦めることだけだ。',
             offshoots: [
               {
                 seed: '07 // 全米U18 eスポーツリーグ運営の自動化',
@@ -192,8 +192,8 @@ export const PLANES = [
           en: {
             tag: 'PLANE 03 // AI IN SPACE & EARTH SCIENCE · REAL-WORLD SCALE',
             pillar: 'EXOPLANET DISCOVERY · BLACK HOLE IMAGING · SATELLITE WILDFIRE DETECTION',
-            title: 'AI is mapping distant worlds… but who is protecting our own?',
-            lead: 'AI already discovers exoplanets in NASA Kepler and TESS telescope data, sharpens black hole imaging, and detects wildfires from orbit before they spread. Our own work—running remote competitions and guiding 1M+ community members—comes from that same hunger to learn and build at real scale.',
+            title: 'Welcome to the frontier—come defy gravity alongside us.',
+            lead: 'Develop, innovate, iterate- not from pressure or gravity, but the desire to push beyond what we believe is “the limit”. The only loss comes from giving up.',
             offshoots: [
               {
                 seed: 'PROJECT 07 // AUTOMATED NATIONWIDE U18 ESPORTS LEAGUE OPS',

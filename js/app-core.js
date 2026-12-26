@@ -8,7 +8,7 @@ import {
   PLANE_EXAMPLES,
   EXTRA_PLANE_EXAMPLES,
   PLANE_DOCK_KEYS
-} from './data/planes-data.js';
+} from './data/planes-data.js?v=50';
 import {
   ABOUT_DOSSIER,
   DEAL_HORIZONS,
@@ -19,7 +19,7 @@ import {
   ALLOWED_PAY_HOSTS,
   DISPATCH_POSTS,
   DEFAULT_SEED_VOUCHES
-} from './data/investor-data.js';
+} from './data/investor-data.js?v=50';
 import { REDTEAM_GITHUB_VAULT } from './data/redteam-vault.js';
 import {
   MODERN_CHORDS,
@@ -1783,7 +1783,11 @@ export function startAppCore() {
         uTransProg: { value: 0.0 },
         uTransVel: { value: 0.0 },
         uTransMode: { value: 0.0 },
-        uTransDir: { value: 1.0 }
+        uTransDir: { value: 1.0 },
+        uBhActive: { value: 0.0 },
+        uBhUv: { value: new THREE.Vector2(0.5, 0.5) },
+        uBhRs: { value: 0.018 },
+        uBhSpin: { value: 0.94 }
       };
       const optQuadMat = new THREE.ShaderMaterial({
         uniforms: optUniforms,
@@ -1807,6 +1811,10 @@ export function startAppCore() {
           uniform float uTransVel;
           uniform float uTransMode;
           uniform float uTransDir;
+          uniform float uBhActive;
+          uniform vec2  uBhUv;
+          uniform float uBhRs;
+          uniform float uBhSpin;
           varying vec2 vUv;
 
           float hash12(vec2 p) {
@@ -1942,11 +1950,103 @@ export function startAppCore() {
               baseCol += vec3(1.0, 0.97, 0.90) * pow(apex, 2.2) * 0.18;
             } else {
               vec2 uv = 0.5 + centered * (1.0 - uPunch * 0.085);
+              float bhShadowMask = 1.0;
+              vec3 bhEmission = vec3(0.0);
+
+              // V50.0 GENERAL-RELATIVISTIC KERR / SCHWARZSCHILD BLACK HOLE GRAVITATIONAL LENSING
+              // Solves the exact Gravitational Lens Equation beta = theta - (theta_E^2 / |theta|^2)*theta,
+              // critical photon-capture shadow b_c = (3*sqrt(3)/2)*r_s = 2.598*r_s, Kerr Lense-Thirring twist,
+              // n=1 relativistic photon ring, and Beloborodov-bent Doppler-beamed Novikov-Thorne accretion disk!
+              if (uBhActive > 0.001) {
+                float rs = uBhRs * uBhActive;
+                float bc = 2.598076 * rs; // Exact Schwarzschild photon capture impact parameter (3*sqrt(3)/2)*r_s
+                vec2 dVec = vec2((uv.x - uBhUv.x) * aspect, uv.y - uBhUv.y);
+                float bImp = length(dVec);
+                vec2 dHat = dVec / max(bImp, 1e-5);
+                vec2 dPerp = vec2(-dHat.y, dHat.x);
+
+                // Einstein radius theta_E^2 = (4GM/c^2)*(D_LS / (D_L*D_S)) ~ 3.85 * rs^1.35 in screen angular space
+                float thetaE2 = 11.5 * rs * rs;
+
+                if (bImp < bc) {
+                  // Inside critical photon-sphere shadow: background light plunges across the Event Horizon!
+                  bhShadowMask = 0.0;
+                } else {
+                  // Strong-field logarithmic photon-ring divergence near b -> bc^+ plus Einstein 1/b deflection
+                  float nearPhoton = (0.42 * rs * rs * rs) / (max(bImp - 0.90 * bc, 0.06 * rs) * (bImp + 0.2 * rs));
+                  float lensFactor = 1.0 - (thetaE2 / (bImp * bImp + 0.14 * rs * rs)) - nearPhoton;
+                  // Kerr gravitomagnetic frame-dragging azimuthal light twist (~ 2GJ / (c^2 * b^3))
+                  float kerrTwist = uBhSpin * (1.45 * rs * rs) / (bImp * bImp + 0.28 * rs * rs);
+                  vec2 betaVec = dVec * lensFactor + dPerp * (kerrTwist * bImp);
+                  uv = uBhUv + vec2(betaVec.x / aspect, betaVec.y);
+                  // Smooth anti-aliased horizon edge right at b = b_c
+                  bhShadowMask = smoothstep(bc, bc + rs * 0.14, bImp);
+                }
+
+                // 1) Razor-sharp n=1 & n=2 Relativistic Photon Sphere Rings at b = b_c
+                float photonRing1 = exp(-pow((bImp - bc) / max(rs * 0.11, 1e-4), 2.0));
+                float photonRing2 = exp(-pow((bImp - bc * 1.08) / max(rs * 0.22, 1e-4), 2.0)) * 0.45;
+
+                // 2) Inclined Relativistic Accretion Disk (i = 74 deg, tilted 16 deg) with Beloborodov GR light bending!
+                // Upper & lower lensed images of the far disk arch directly around the black hole shadow, while the
+                // foreground equatorial disk crosses cleanly in front of the shadow!
+                vec2 tiltD = rot2(-0.28) * dVec;
+                float cosInc = 0.2756; // cos(74 deg)
+                // Primary equatorial + upper lensed disk radius mapping
+                float rDiskFront = length(vec2(tiltD.x, tiltD.y / cosInc));
+                // Gravitationally lensed far-side disk image bent over top & under bottom of b_c!
+                float rDiskLensed = length(vec2(tiltD.x, (abs(tiltD.y) - bc * 0.74) / 0.46)) + 1.85 * rs;
+
+                float rIsco = 3.0 * rs;
+                float rOuter = 9.2 * rs;
+
+                // Evaluate relativistic Keplerian velocity beta_orb = sqrt(r_s / (2*(r - r_s))) & Doppler factor delta^4
+                float phiAz = atan(tiltD.y, tiltD.x);
+                for (int img = 0; img < 2; img++) {
+                  float rD = (img == 0) ? rDiskFront : rDiskLensed;
+                  // Foreground bar crosses in front of shadow only on the near side (tiltD.y < 0)
+                  float occ = (img == 0)
+                    ? ((bImp < bc && tiltD.y > 0.02 * rs) ? 0.0 : 1.0)
+                    : smoothstep(bc * 0.86, bc * 1.04, bImp);
+
+                  if (rD > rIsco * 0.88 && rD < rOuter && occ > 0.01) {
+                    float radialProf = smoothstep(rIsco * 0.88, rIsco * 1.25, rD) * exp(-(rD - rIsco) / (2.55 * rs));
+                    // Spiral magneto-rotational instability (MRI) turbulence filaments
+                    float mriAng = atan(tiltD.y / (img == 0 ? cosInc : 0.46), tiltD.x);
+                    float spiralTurb = 0.68 + 0.32 * sin(mriAng * 4.0 - uTime * 5.2 + log(max(rD, 1e-4)) * 9.5);
+                    // Relativistic orbital beta & Lorentz gamma
+                    float betaOrb = clamp(sqrt(rs / max(2.0 * (rD - rs), 0.35 * rs)), 0.05, 0.64);
+                    float gammaL = inversesqrt(max(1.0 - betaOrb * betaOrb, 0.15));
+                    // Line-of-sight projection cos(phi)*sin(i): left side approaches (+), right side recedes (-)
+                    float losBeta = -betaOrb * (tiltD.x / max(rD, 1e-4)) * 0.96;
+                    float deltaDopp = 1.0 / max(gammaL * (1.0 - losBeta), 0.28);
+                    // Gravitational redshift sqrt(1 - r_s / r)
+                    float gravRed = sqrt(clamp(1.0 - rs / max(rD, 1.08 * rs), 0.05, 1.0));
+                    float gTot = clamp(deltaDopp * gravRed, 0.25, 2.35);
+                    float flux = radialProf * spiralTurb * pow(gTot, 2.6) * (img == 0 ? 1.0 : 0.62) * occ;
+
+                    // Blackbody Doppler color shift: redshifted crimson-amber -> solar gold -> blue-white plasma
+                    vec3 cRed  = vec3(0.92, 0.24, 0.08);
+                    vec3 cGold = vec3(1.00, 0.78, 0.38);
+                    vec3 cBlue = vec3(0.72, 0.93, 1.00);
+                    vec3 diskCol = (gTot < 1.0)
+                      ? mix(cRed, cGold, smoothstep(0.35, 1.0, gTot))
+                      : mix(cGold, cBlue, smoothstep(1.0, 2.05, gTot));
+                    bhEmission += diskCol * flux * 0.92;
+                  }
+                }
+
+                // Add asymmetric Doppler-brightened Photon Ring
+                float ringDoppler = 0.78 - 0.38 * (tiltD.x / max(bImp, 1e-4));
+                vec3 pRingCol = mix(vec3(1.0, 0.74, 0.36), vec3(0.78, 0.96, 1.0), clamp(ringDoppler - 0.4, 0.0, 1.0));
+                bhEmission += pRingCol * (photonRing1 * 1.35 + photonRing2) * ringDoppler;
+              }
+
               vec2 dir = centered * (uChroma + uPunch * 0.0055) * (0.35 + dist * 1.35);
-              float r = texture2D(tDiffuse, clamp(uv + dir, 0.001, 0.999)).r;
-              float g = texture2D(tDiffuse, clamp(uv, 0.001, 0.999)).g;
-              float b = texture2D(tDiffuse, clamp(uv - dir, 0.001, 0.999)).b;
-              baseCol = vec3(r, g, b);
+              float r = texture2D(tDiffuse, mirrorTileUv(uv + dir)).r;
+              float g = texture2D(tDiffuse, mirrorTileUv(uv)).g;
+              float b = texture2D(tDiffuse, mirrorTileUv(uv - dir)).b;
+              baseCol = vec3(r, g, b) * bhShadowMask + bhEmission;
             }
 
             vec2 px = 1.0 / max(uRes, vec2(1.0));
@@ -2231,7 +2331,8 @@ export function startAppCore() {
 
       portalCipherSpec.forEach((sp, rIdx) => {
         const rg = new THREE.Group();
-        rg.position.z = 0.56 + rIdx * 0.06;
+        // V50.0 Co-center all 3 Hextech lock gimbals on a unified 3D spherical pivot so X/Y/Z gyroscopic spin orbits cleanly!
+        rg.position.set(0, 0, 0.54);
         rg.renderOrder = 24 + rIdx;
         const rMat = new THREE.MeshPhysicalMaterial({
           color: sp.col,
@@ -2290,10 +2391,60 @@ export function startAppCore() {
           tk.rotation.z = -ka;
           rg.add(tk);
         }
+        // V50.0 Arcane Hextech Etched Rune Track & Brass Gimbal Trunnion Calipers on each 3D Ring
+        const runeTrack = new THREE.Mesh(
+          new THREE.TorusGeometry(sp.rad - 0.14, 0.022, 10, 72),
+          new THREE.MeshBasicMaterial({ color: sp.col, transparent: true, opacity: 0.46, blending: THREE.AdditiveBlending, depthWrite: false })
+        );
+        rg.add(runeTrack);
+        for (let tr = 0; tr < 2; tr++) {
+          const trAng = tr * Math.PI + (rIdx * Math.PI * 0.5);
+          const caliper = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.048, 0.048, 0.28, 10),
+            new THREE.MeshStandardMaterial({ color: 0xf8c471, emissive: sp.em, emissiveIntensity: 0.85, metalness: 0.88, roughness: 0.2 })
+          );
+          caliper.position.set(Math.cos(trAng) * sp.rad, Math.sin(trAng) * sp.rad, 0);
+          caliper.rotation.z = trAng + Math.PI * 0.5;
+          rg.add(caliper);
+        }
+
         rg.userData.beaconMat = beaconMat;
         rg.userData.ringMat = rMat;
         gateArchGroup.add(rg);
         portalCipherRingGroups.push(rg);
+      });
+
+      // V50.0 HEXTECH INNER 3-AXIS (X, Y, Z) ARCANE CONTAINMENT GYROSCOPE RINGS AROUND CORE
+      const hextechInnerGyros = [];
+      [
+        { rad: 1.48, tube: 0.036, col: 0x5efce8, axis: 'x', spd:  1.45 },
+        { rad: 1.30, tube: 0.032, col: 0xf8c471, axis: 'y', spd: -1.72 },
+        { rad: 1.14, tube: 0.028, col: 0xa78bfa, axis: 'z', spd:  2.05 }
+      ].forEach((hg, hIdx) => {
+        const gGrp = new THREE.Group();
+        gGrp.position.set(0, 0, 0.54);
+        const mainArc = new THREE.Mesh(
+          new THREE.TorusGeometry(hg.rad, hg.tube, 14, 64),
+          new THREE.MeshStandardMaterial({
+            color: hg.col, emissive: hg.col, emissiveIntensity: 1.65,
+            metalness: 0.72, roughness: 0.18, transparent: true, opacity: 0.90
+          })
+        );
+        gGrp.add(mainArc);
+        // 6 Hextech Arcane Rune Teeth along each inner gyro
+        for (let rn = 0; rn < 6; rn++) {
+          const ra = (rn / 6) * Math.PI * 2;
+          const runeBit = new THREE.Mesh(
+            new THREE.BoxGeometry(0.05, 0.16, 0.09),
+            new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 })
+          );
+          runeBit.position.set(Math.cos(ra) * hg.rad, Math.sin(ra) * hg.rad, 0);
+          runeBit.rotation.z = ra + Math.PI * 0.5;
+          gGrp.add(runeBit);
+        }
+        gGrp.userData = hg;
+        gateArchGroup.add(gGrp);
+        hextechInnerGyros.push(gGrp);
       });
 
       // 4B) V40.0 INTERLOCKING 3D GEARS, COGS, VERNIER DIALS & KINETIC ENERGY CONDUITS
@@ -3840,6 +3991,8 @@ export function startAppCore() {
       // 4) Volumetric H-alpha / O-III / S-II Emission Nebula Shader
       // 5) Laniakea Supercluster Cosmic Web Filaments
       // =========================================================================
+      let cosmosM31Group = null;
+      let cosmosMilkyWayBand = null;
       try {
         // 1. Authentic astronomical tilts & proportions
         if (typeof earthSphere !== 'undefined') earthSphere.rotation.z = 23.44 * Math.PI / 180;
@@ -3914,6 +4067,7 @@ export function startAppCore() {
         milkyWayBand.rotation.z = 62.87 * Math.PI / 180; // True Milky Way galactic tilt
         milkyWayBand.rotation.x = 0.28;
         w1.add(milkyWayBand);
+        cosmosMilkyWayBand = milkyWayBand;
 
         // 3. Andromeda Galaxy (M31) tilted 77° barred spiral + M32 & M110 dwarf companions
         const m31Group = new THREE.Group();
@@ -3942,6 +4096,7 @@ export function startAppCore() {
         m31Group.position.set(-14.5, 6.2, -22.0);
         m31Group.rotation.set(77 * Math.PI / 180, 0.35, -0.42);
         w1.add(m31Group);
+        cosmosM31Group = m31Group;
 
         // 4. Volumetric H-alpha / O-III / S-II Emission Nebula Backdrop (GLSL FBM)
         const realNebulaMat = new THREE.ShaderMaterial({
@@ -4042,6 +4197,7 @@ export function startAppCore() {
         { r: 0.48, dist: 12.6, col: 0xe8c48a, ang: 4.1, ring: true },   // Ringed Saturn-like
         { r: 0.34, dist: 15.8, col: 0x56cfe1, ang: 5.2, ring: false }   // Ice giant
       ];
+      const cosmosPlanetBodies = [];
       planetSpecs.forEach(ps => {
         const orbPts = [];
         for (let k = 0; k <= 64; k++) {
@@ -4056,7 +4212,8 @@ export function startAppCore() {
           new THREE.SphereGeometry(ps.r, 24, 18),
           new THREE.MeshStandardMaterial({ color: ps.col, roughness: 0.65, metalness: 0.15 })
         );
-        pm.position.set(Math.cos(ps.ang) * ps.dist, 0, Math.sin(ps.ang) * ps.dist);
+        const restPos = new THREE.Vector3(Math.cos(ps.ang) * ps.dist, 0, Math.sin(ps.ang) * ps.dist);
+        pm.position.copy(restPos);
         if (ps.ring) {
           const rng = new THREE.Mesh(
             new THREE.RingGeometry(ps.r * 1.45, ps.r * 2.35, 48),
@@ -4066,7 +4223,210 @@ export function startAppCore() {
           pm.add(rng);
         }
         neighborPlanetsGroup.add(pm);
+        cosmosPlanetBodies.push({
+          mesh: pm,
+          restPos: restPos.clone(),
+          disp: new THREE.Vector3(),
+          vel: new THREE.Vector3()
+        });
       });
+
+      // =========================================================================
+      // V50.0 MATHEMATICALLY COMPUTED KERR / PACZYNSKI-WIITA BLACK HOLE ENGINE
+      // - 1,800 Dynamic 3D Symplectic-Verlet Test-Mass Stars & Plasma Filaments
+      // - Exact Paczynski-Wiita GR Potential: Phi(r) = -GM / (r - r_s) -> ISCO = 3*r_s
+      // - Kerr Lense-Thirring Gravitomagnetic Frame-Dragging (a* = 0.94c)
+      // - Weyl Tidal Tensor Spaghettification & Relativistic Doppler/Redshift Shader
+      // =========================================================================
+      const cosmosBhState = {
+        enabled: true,
+        massPreset: 1.0,
+        pressBoost: 1.0,
+        pointerActive: false,
+        ndc: new THREE.Vector2(0.18, 0.08),
+        screenUv: new THREE.Vector2(0.59, 0.54),
+        worldPos: new THREE.Vector3(2.2, 2.8, -15.0),
+        targetWorldPos: new THREE.Vector3(2.2, 2.8, -15.0),
+        rsWorld: 0.42,
+        spinA: 0.94,
+        accretedSolar: 0.0,
+        earthDisp: new THREE.Vector3(),
+        earthVel: new THREE.Vector3(),
+        galDisp: new THREE.Vector3(),
+        galVel: new THREE.Vector3(),
+        m31Disp: new THREE.Vector3(),
+        m31Vel: new THREE.Vector3(),
+        pinDisps: [new THREE.Vector2(), new THREE.Vector2(), new THREE.Vector2()],
+        pinVels: [new THREE.Vector2(), new THREE.Vector2(), new THREE.Vector2()]
+      };
+
+      const BH_PARTICLE_N = 1800;
+      const bhPosArr = new Float32Array(BH_PARTICLE_N * 3);
+      const bhVelArr = new Float32Array(BH_PARTICLE_N * 3);
+      const bhColArr = new Float32Array(BH_PARTICLE_N * 3);
+      const bhThermalArr = new Float32Array(BH_PARTICLE_N); // Doppler + tidal heat scalar [0..2.5]
+
+      function respawnBhParticle(idx, outerBias) {
+        const rad = (outerBias ? 11.5 : 3.2) + Math.random() * 19.5;
+        const th = Math.random() * Math.PI * 2;
+        const u = (Math.random() - 0.5) * 2.0;
+        const s = Math.sqrt(Math.max(0, 1 - u * u));
+        // Concentrate 65% near cosmic equatorial plane for rich spiral accretion streams
+        const flatY = (Math.random() < 0.65) ? 0.34 : 0.85;
+        const px = rad * s * Math.cos(th);
+        const py = 2.55 + rad * u * flatY;
+        const pz = -15.0 + rad * s * Math.sin(th);
+        bhPosArr[idx * 3 + 0] = px;
+        bhPosArr[idx * 3 + 1] = py;
+        bhPosArr[idx * 3 + 2] = pz;
+        // Initial Keplerian tangential orbital velocity around cosmos center
+        const vMag = 1.65 / Math.sqrt(Math.max(2.0, rad * 0.25));
+        bhVelArr[idx * 3 + 0] = -Math.sin(th) * vMag;
+        bhVelArr[idx * 3 + 1] = (Math.random() - 0.5) * 0.25;
+        bhVelArr[idx * 3 + 2] =  Math.cos(th) * vMag;
+        bhThermalArr[idx] = 1.0;
+
+        const pal = [
+          [0.72, 0.88, 1.00],
+          [1.00, 0.86, 0.60],
+          [0.45, 0.96, 0.92],
+          [0.98, 0.65, 0.42],
+          [0.82, 0.70, 1.00]
+        ][idx % 5];
+        bhColArr[idx * 3 + 0] = pal[0];
+        bhColArr[idx * 3 + 1] = pal[1];
+        bhColArr[idx * 3 + 2] = pal[2];
+      }
+
+      for (let i = 0; i < BH_PARTICLE_N; i++) respawnBhParticle(i, false);
+
+      const bhGeo = new THREE.BufferGeometry();
+      bhGeo.setAttribute('position', new THREE.BufferAttribute(bhPosArr, 3));
+      bhGeo.setAttribute('aCol', new THREE.BufferAttribute(bhColArr, 3));
+      bhGeo.setAttribute('aTherm', new THREE.BufferAttribute(bhThermalArr, 1));
+
+      const bhMatterUniforms = {
+        uTime: uTime,
+        uBhPos: { value: cosmosBhState.worldPos },
+        uRs: { value: 0.42 },
+        uActive: { value: 1.0 }
+      };
+      const bhMatterPts = new THREE.Points(bhGeo, new THREE.ShaderMaterial({
+        uniforms: bhMatterUniforms,
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        vertexShader: `
+          attribute vec3 aCol;
+          attribute float aTherm;
+          uniform vec3 uBhPos;
+          uniform float uRs;
+          uniform float uActive;
+          varying vec3 vCol;
+          varying float vAlpha;
+          void main() {
+            vec3 toBh = uBhPos - position;
+            float dist = length(toBh);
+            // Gravitational redshift g_red = sqrt(1 - r_s / r) near event horizon
+            float gRed = (uActive > 0.01)
+              ? sqrt(clamp(1.0 - (uRs / max(dist, uRs * 1.02)), 0.0, 1.0))
+              : 1.0;
+            // Relativistic Doppler & tidal compressional heating color shift
+            vec3 hotBlue = vec3(0.76, 0.95, 1.0);
+            vec3 hotGold = vec3(1.0, 0.78, 0.36);
+            vec3 redHorizon = vec3(0.92, 0.18, 0.06);
+            vec3 c = mix(aCol, hotGold, clamp((aTherm - 1.0) * 0.65, 0.0, 1.0));
+            c = mix(c, hotBlue, clamp((aTherm - 1.65) * 0.85, 0.0, 1.0));
+            c = mix(redHorizon, c, smoothstep(0.05, 0.55, gRed));
+            vCol = c;
+            vAlpha = clamp(gRed * (0.45 + 0.45 * min(aTherm, 2.0)), 0.0, 0.96);
+            vec4 mv = modelViewMatrix * vec4(position, 1.0);
+            float tidalSize = 1.0 + clamp((aTherm - 1.0) * 0.55, 0.0, 1.4);
+            gl_PointSize = clamp((22.0 * tidalSize) / max(1.0, -mv.z * 0.22), 1.4, 9.5);
+            gl_Position = projectionMatrix * mv;
+          }
+        `,
+        fragmentShader: `
+          varying vec3 vCol;
+          varying float vAlpha;
+          void main() {
+            float d = length(gl_PointCoord - vec2(0.5));
+            if (d > 0.5) discard;
+            float core = exp(-d * d * 22.0);
+            gl_FragColor = vec4(vCol, core * vAlpha);
+          }
+        `
+      }));
+      w1.add(bhMatterPts);
+
+      function resetCosmosBlackHoleOrbits() {
+        cosmosBhState.accretedSolar = 0.0;
+        cosmosBhState.earthDisp.set(0, 0, 0); cosmosBhState.earthVel.set(0, 0, 0);
+        cosmosBhState.galDisp.set(0, 0, 0);   cosmosBhState.galVel.set(0, 0, 0);
+        cosmosBhState.m31Disp.set(0, 0, 0);   cosmosBhState.m31Vel.set(0, 0, 0);
+        cosmosPlanetBodies.forEach(pb => { pb.disp.set(0, 0, 0); pb.vel.set(0, 0, 0); pb.mesh.scale.set(1, 1, 1); });
+        cosmosBhState.pinDisps.forEach(v => v.set(0, 0));
+        cosmosBhState.pinVels.forEach(v => v.set(0, 0));
+        for (let i = 0; i < BH_PARTICLE_N; i++) respawnBhParticle(i, false);
+        bhGeo.attributes.position.needsUpdate = true;
+        bhGeo.attributes.aTherm.needsUpdate = true;
+      }
+
+      // Pointer & Touch Tracking for Plane 03 Black Hole Cursor / Finger Singularity
+      (function bindCosmosBlackHoleInput() {
+        const updateNdc = (clientX, clientY) => {
+          const w = Math.max(1, window.innerWidth);
+          const h = Math.max(1, window.innerHeight);
+          cosmosBhState.ndc.x = (clientX / w) * 2.0 - 1.0;
+          cosmosBhState.ndc.y = -((clientY / h) * 2.0 - 1.0);
+          cosmosBhState.pointerActive = true;
+        };
+        const isUiControl = (el) => !!(el && el.closest && el.closest('button, a, input, textarea, select, .cf-bh-tool, .offshoot-card, .spot-tabs, .plane-rail, header, footer, .modal-backdrop'));
+
+        window.addEventListener('pointermove', (ev) => {
+          if (activePlaneIdx !== 2) return;
+          updateNdc(ev.clientX, ev.clientY);
+        }, { passive: true });
+
+        window.addEventListener('pointerdown', (ev) => {
+          if (activePlaneIdx !== 2 || isUiControl(ev.target)) return;
+          updateNdc(ev.clientX, ev.clientY);
+          cosmosBhState.pressBoost = 2.25;
+        }, { passive: true });
+
+        const releaseBoost = () => { cosmosBhState.pressBoost = 1.0; };
+        window.addEventListener('pointerup', releaseBoost, { passive: true });
+        window.addEventListener('pointercancel', releaseBoost, { passive: true });
+
+        window.addEventListener('touchmove', (ev) => {
+          if (activePlaneIdx !== 2 || !ev.touches || !ev.touches.length) return;
+          if (isUiControl(ev.target)) return;
+          const tc = ev.touches[0];
+          updateNdc(tc.clientX, tc.clientY);
+        }, { passive: true });
+
+        // Bind #cfBlackHoleTool HUD controls
+        const bindToolBtns = () => {
+          document.querySelectorAll('#cfBhPills .cf-bh-pill[data-bh-mass]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const m = parseFloat(btn.getAttribute('data-bh-mass') || '1');
+              cosmosBhState.massPreset = m;
+              cosmosBhState.enabled = m > 0.001;
+              document.querySelectorAll('#cfBhPills .cf-bh-pill[data-bh-mass]').forEach(b => b.classList.toggle('active', b === btn));
+            });
+          });
+          const rst = document.getElementById('cfBhResetBtn');
+          if (rst) {
+            rst.addEventListener('click', (e) => {
+              e.stopPropagation();
+              resetCosmosBlackHoleOrbits();
+            });
+          }
+        };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindToolBtns, { once: true });
+        else setTimeout(bindToolBtns, 0);
+      })();
 
       // Procedural Swirling Spiral Galaxy Sprite Texture for dozens of distinct distant galaxies
       function makeSpiralGalaxyTex(hueA, hueB) {
@@ -10125,16 +10485,51 @@ export function startAppCore() {
           portalMembraneUniforms.uOpen.value += (targetOpen - portalMembraneUniforms.uOpen.value) * Math.min(1, dt * 3.5);
         }
         if (typeof portalCipherRingGroups !== 'undefined' && typeof gateRingSteps !== 'undefined') {
+          // V50.0 HEXTECH 3-PLANE (X, Y, Z) GYROSCOPIC ASTROLABE LOCK MECHANICS
+          // Smoothly flatten gyroscopic pitch/yaw only at the very end of fly-through so camera crosses threshold cleanly!
+          const curPl0 = PLANES[0];
+          const p0Prog = (activePlaneIdx === 0 && curPl0) ? Math.max(0, Math.min(1, planeElapsed / curPl0.duration)) : 0;
+          const flyClear = 1.0 - THREE.MathUtils.smoothstep(p0Prog, 0.64, 0.94) * 0.88;
+          const isUnlocked = (typeof gatePuzzleUnlocked !== 'undefined' && gatePuzzleUnlocked);
+          const hexOverdrive = isUnlocked ? 1.38 : 1.0;
+
           for (let ri = 0; ri < 3; ri++) {
             const rg = portalCipherRingGroups[ri];
             if (!rg) continue;
             const targetAng = -((gateRingSteps[ri] || 0) * Math.PI * 0.5);
             portalCipherCurZ[ri] += (targetAng - portalCipherCurZ[ri]) * Math.min(1, dt * 10);
-            rg.rotation.z = portalCipherCurZ[ri];
             const aligned = ((gateRingSteps[ri] || 0) % 4) === 0;
+
+            // Orthogonal 3-Plane (X, Y, Z) Hextech Gimbal Tumbling:
+            // Ring 0 (Outer Gold): X-axis primary tumble + Y precession + Z cipher/overdrive spin
+            // Ring 1 (Middle Cyan): Y-axis primary tumble + X counter-precession + Z counter-spin
+            // Ring 2 (Inner Violet): Z-axis primary spin + coupled diagonal X & Y Hextech gyro tumble
+            if (ri === 0) {
+              rg.rotation.x = (t * 0.72 * hexOverdrive + Math.sin(t * 0.45) * 0.28) * flyClear;
+              rg.rotation.y = (Math.cos(t * 0.51) * 0.62 * hexOverdrive) * flyClear;
+              rg.rotation.z = portalCipherCurZ[0] + (isUnlocked ? t * 0.44 : Math.sin(t * 0.65) * 0.14);
+            } else if (ri === 1) {
+              rg.rotation.x = (Math.sin(t * 0.63 + 1.1) * 0.74 * hexOverdrive) * flyClear;
+              rg.rotation.y = (-t * 0.92 * hexOverdrive) * flyClear;
+              rg.rotation.z = portalCipherCurZ[1] - (isUnlocked ? t * 0.58 : Math.cos(t * 0.72) * 0.16);
+            } else {
+              rg.rotation.x = (-t * 1.12 * hexOverdrive) * flyClear;
+              rg.rotation.y = (t * 0.84 * hexOverdrive) * flyClear;
+              rg.rotation.z = portalCipherCurZ[2] + t * (isUnlocked ? 1.18 : 0.42);
+            }
+
             if (rg.userData.beaconMat) {
               rg.userData.beaconMat.emissive.setHex(aligned ? 0x5efce8 : portalCipherSpec[ri].col);
-              rg.userData.beaconMat.emissiveIntensity = aligned ? 2.6 : 1.5;
+              rg.userData.beaconMat.emissiveIntensity = aligned ? 2.8 : 1.7;
+            }
+          }
+          if (typeof hextechInnerGyros !== 'undefined') {
+            for (let hi = 0; hi < hextechInnerGyros.length; hi++) {
+              const hg = hextechInnerGyros[hi];
+              const sp = hg.userData.spd * hexOverdrive;
+              hg.rotation.x = (hi === 0 ? t * sp : Math.sin(t * 0.9 + hi) * 0.85) * flyClear;
+              hg.rotation.y = (hi === 1 ? t * sp : Math.cos(t * 0.8 + hi) * 0.85) * flyClear;
+              hg.rotation.z = (hi === 2 ? t * sp : t * sp * 0.45);
             }
           }
           // V40.0 Progressive Kinetic Gear Coupling & Energy Surge Animation
@@ -10151,6 +10546,8 @@ export function startAppCore() {
               const targetSpd = engaged ? g.baseSpeed * boost : (g.tier === 1 ? 0.12 : 0.0);
               g.curSpeed += (targetSpd - g.curSpeed) * Math.min(1, dt * 4.5);
               g.mesh.rotation.z += g.curSpeed * g.dir * dt;
+              g.mesh.rotation.x = Math.sin(t * 1.15 + gi * 0.9) * 0.34 * (0.35 + 0.65 * g.engageT);
+              g.mesh.rotation.y = Math.cos(t * 0.95 + gi * 1.2) * 0.34 * (0.35 + 0.65 * g.engageT);
               g.mesh.material.emissiveIntensity = engaged ? (1.1 + 0.55 * alignedCount + 0.25 * Math.sin(t * 6.0 + gi)) : 0.14;
               g.dialMat.opacity = engaged ? 0.92 : 0.22;
             }
@@ -10603,6 +11000,206 @@ export function startAppCore() {
           }
           camera.position.set(cX, cY, cZ);
           camera.lookAt(lX + curLookX * 1.35, lY + curLookY * 0.80, lZ);
+          camera.updateMatrixWorld();
+
+          // =====================================================================
+          // V50.0 LIVE GENERAL-RELATIVISTIC BLACK HOLE CURSOR PHYSICS INTEGRATION
+          // =====================================================================
+          const anyModalBlocking = (aboutOpen || briefingOpen || arenaOpen || dispatchOpen || vouchOpen || koanOpen || popupOpen || gateOpen || revealRunning);
+          const effMass = (!anyModalBlocking && cosmosBhState.enabled)
+            ? (cosmosBhState.massPreset * cosmosBhState.pressBoost)
+            : 0.0;
+
+          // 1) Exact 3D Ray-Plane Unprojection of User's Mouse / Cursor / Finger onto Cosmos Focal Plane
+          const camDir = new THREE.Vector3();
+          camera.getWorldDirection(camDir);
+          const focalAnchor = new THREE.Vector3(0, 2.55, -15.0);
+          if (!cosmosBhState.pointerActive) {
+            // Gentle figure-8 orbital patrol until user moves mouse or touches screen
+            cosmosBhState.ndc.set(Math.sin(t * 0.45) * 0.28, Math.cos(t * 0.32) * 0.16 + 0.08);
+          }
+          const bhRay = new THREE.Vector3(cosmosBhState.ndc.x, cosmosBhState.ndc.y, 0.5).unproject(camera).sub(camera.position).normalize();
+          const denom = bhRay.dot(camDir);
+          if (Math.abs(denom) > 0.001) {
+            const rayT = THREE.MathUtils.clamp(focalAnchor.clone().sub(camera.position).dot(camDir) / denom, 5.0, 42.0);
+            cosmosBhState.targetWorldPos.copy(camera.position).addScaledVector(bhRay, rayT);
+          }
+          cosmosBhState.worldPos.lerp(cosmosBhState.targetWorldPos, Math.min(1.0, dt * 16.0));
+
+          // Project 3D Singularity back to screen UV + angular Schwarzschild radius theta_s = r_s / D_L
+          const bhProj = cosmosBhState.worldPos.clone().project(camera);
+          cosmosBhState.screenUv.set(bhProj.x * 0.5 + 0.5, bhProj.y * 0.5 + 0.5);
+          const camToBhDist = Math.max(4.0, camera.position.distanceTo(cosmosBhState.worldPos));
+
+          // Physical Schwarzschild radius r_s = 2GM/c^2 in 3D world units
+          const rs3D = 0.36 * effMass;
+          cosmosBhState.rsWorld = rs3D;
+          const fovRad = THREE.MathUtils.degToRad(camera.fov);
+          const visibleHeightAtBh = 2.0 * camToBhDist * Math.tan(fovRad * 0.5);
+          const rsScreen = rs3D / Math.max(1.0, visibleHeightAtBh);
+
+          optUniforms.uBhActive.value += ((effMass > 0.01 ? 1.0 : 0.0) - optUniforms.uBhActive.value) * Math.min(1.0, dt * 8.0);
+          optUniforms.uBhUv.value.copy(cosmosBhState.screenUv);
+          optUniforms.uBhRs.value = THREE.MathUtils.clamp(rsScreen, 0.006, 0.075);
+          optUniforms.uBhSpin.value = cosmosBhState.spinA;
+
+          bhMatterUniforms.uBhPos.value.copy(cosmosBhState.worldPos);
+          bhMatterUniforms.uRs.value = Math.max(0.05, rs3D);
+          bhMatterUniforms.uActive.value = optUniforms.uBhActive.value;
+
+          // 2) Symplectic-Verlet Integration of 1,800 Cosmic Matter Particles under Paczynski-Wiita GR Potential + Kerr Spin
+          const simDt = Math.min(0.033, dt);
+          const GM = 26.0 * effMass;
+          const spinA = cosmosBhState.spinA;
+          const bhX = cosmosBhState.worldPos.x, bhY = cosmosBhState.worldPos.y, bhZ = cosmosBhState.worldPos.z;
+          // Kerr spin axis tilted slightly toward camera-up
+          const sxAxis = 0.22, syAxis = 0.95, szAxis = 0.22;
+
+          for (let i = 0; i < BH_PARTICLE_N; i++) {
+            const i3 = i * 3;
+            let px = bhPosArr[i3], py = bhPosArr[i3 + 1], pz = bhPosArr[i3 + 2];
+            let vx = bhVelArr[i3], vy = bhVelArr[i3 + 1], vz = bhVelArr[i3 + 2];
+
+            const dx = bhX - px, dy = bhY - py, dz = bhZ - pz;
+            const r = Math.sqrt(dx * dx + dy * dy + dz * dz);
+
+            if (effMass > 0.01) {
+              // Event Horizon Capture Check: r <= 1.05 * r_s -> swallowed into singularity!
+              if (r <= Math.max(0.24, rs3D * 1.08)) {
+                cosmosBhState.accretedSolar += 0.05 * cosmosBhState.massPreset;
+                respawnBhParticle(i, true);
+                continue;
+              }
+              const invR = 1.0 / Math.max(r, 0.001);
+              const rx = dx * invR, ry = dy * invR, rz = dz * invR;
+
+              // Exact Paczynski-Wiita General-Relativistic Acceleration: a_PW = GM / (r - r_s)^2
+              // Reproduces unstable plunge inside r_ISCO = 3*r_s!
+              const effDenom = Math.max(r - rs3D, 0.22 + rs3D * 0.35);
+              const aPW = Math.min(185.0, GM / (effDenom * effDenom + 0.18));
+
+              // Kerr Lense-Thirring Frame-Dragging Acceleration: a_LT ~ (2*G*J / c^2*r^3) * (s_hat x r_hat)
+              // Cross product s_hat x (-r_hat) swirls matter azimuthally around the spinning horizon
+              const tx = -(syAxis * rz - szAxis * ry);
+              const ty = -(szAxis * rx - sxAxis * rz);
+              const tz = -(sxAxis * ry - syAxis * rx);
+              const aKerr = Math.min(95.0, (2.4 * GM * spinA * Math.max(0.25, rs3D)) / (r * r * r + 0.65));
+
+              // Shakura-Sunyaev alpha-viscosity radial angular-momentum transport inside accretion zone (r < 9*r_s)
+              const inDisk = r < Math.max(3.5, rs3D * 9.5);
+              const drag = inDisk ? 0.65 : 0.08;
+
+              vx += (rx * aPW + tx * aKerr - vx * drag) * simDt;
+              vy += (ry * aPW + ty * aKerr - vy * drag) * simDt;
+              vz += (rz * aPW + tz * aKerr - vz * drag) * simDt;
+
+              // Compute relativistic thermal / Doppler intensity scalar for vertex shader
+              const speed2 = vx * vx + vy * vy + vz * vz;
+              bhThermalArr[i] = Math.min(2.6, 0.85 + Math.sqrt(speed2) * 0.14 + (rs3D * 2.2) / Math.max(r, 0.25));
+            } else {
+              // Gentle cosmic drift when Black Hole is toggled OFF
+              const cx = -px, cz = -15.0 - pz;
+              const cr = Math.max(1.5, Math.hypot(cx, cz));
+              vx += (cx / cr) * 0.18 * simDt;
+              vz += (cz / cr) * 0.18 * simDt;
+              bhThermalArr[i] += (1.0 - bhThermalArr[i]) * simDt * 2.0;
+            }
+
+            px += vx * simDt;
+            py += vy * simDt;
+            pz += vz * simDt;
+
+            // Respawn if slingshotted beyond 42 units from Cosmos anchor
+            if (Math.abs(px) > 42 || Math.abs(py - 2.55) > 32 || Math.abs(pz + 15.0) > 42) {
+              respawnBhParticle(i, true);
+              continue;
+            }
+            bhPosArr[i3] = px; bhPosArr[i3 + 1] = py; bhPosArr[i3 + 2] = pz;
+            bhVelArr[i3] = vx; bhVelArr[i3 + 1] = vy; bhVelArr[i3 + 2] = vz;
+          }
+          bhGeo.attributes.position.needsUpdate = true;
+          bhGeo.attributes.aTherm.needsUpdate = true;
+
+          // 3) Mathematically Pull & Tidally Spaghettify Surrounding 3D Celestial Bodies (Earth, Planets, Milky Way, Andromeda)!
+          const integrateCelestialBody = (worldAnchor, dispVec, velVec, springK, massScale, targetMesh, baseScale) => {
+            if (effMass > 0.01) {
+              const curX = worldAnchor.x + dispVec.x;
+              const curY = worldAnchor.y + dispVec.y;
+              const curZ = worldAnchor.z + dispVec.z;
+              const dx = bhX - curX, dy = bhY - curY, dz = bhZ - curZ;
+              const r = Math.max(0.45, Math.hypot(dx, dy, dz));
+              const denomPW = Math.max(r - rs3D, 0.55);
+              const pull = Math.min(48.0, (GM * 0.85 * massScale) / (denomPW * denomPW + 0.8));
+              // Azimuthal Kerr swirl + radial Paczynski-Wiita attraction
+              const invR = 1.0 / r;
+              const rx = dx * invR, ry = dy * invR, rz = dz * invR;
+              const swirl = pull * 0.36 * spinA;
+              velVec.x += (rx * pull - rz * swirl - dispVec.x * springK - velVec.x * 1.85) * simDt;
+              velVec.y += (ry * pull              - dispVec.y * springK - velVec.y * 1.85) * simDt;
+              velVec.z += (rz * pull + rx * swirl - dispVec.z * springK - velVec.z * 1.85) * simDt;
+
+              // Volume-Preserving Weyl Tidal Tensor Spaghettification: stretch along r_hat, compress perp by (1+tidal)^(-1/2)
+              if (targetMesh) {
+                const tidal = THREE.MathUtils.clamp((GM * 0.16) / (r * r * r + 1.4), 0.0, 0.68);
+                const sPar = baseScale * (1.0 + tidal);
+                const sPerp = baseScale / Math.sqrt(1.0 + tidal);
+                // Project radial stretch onto local X/Y/Z components smoothly
+                targetMesh.scale.set(
+                  THREE.MathUtils.lerp(sPerp, sPar, Math.abs(rx)),
+                  THREE.MathUtils.lerp(sPerp, sPar, Math.abs(ry)),
+                  THREE.MathUtils.lerp(sPerp, sPar, Math.abs(rz))
+                );
+              }
+            } else {
+              velVec.x += (-dispVec.x * (springK * 1.6) - velVec.x * 2.6) * simDt;
+              velVec.y += (-dispVec.y * (springK * 1.6) - velVec.y * 2.6) * simDt;
+              velVec.z += (-dispVec.z * (springK * 1.6) - velVec.z * 2.6) * simDt;
+              if (targetMesh) targetMesh.scale.setScalar(baseScale);
+            }
+            dispVec.addScaledVector(velVec, simDt);
+            dispVec.clampLength(0, 11.5);
+          };
+
+          // Pull Earth System
+          const earthBaseWorld = new THREE.Vector3(earthSystem.position.x, 2.55 + earthSystem.position.y, -15.0 + earthSystem.position.z);
+          integrateCelestialBody(earthBaseWorld, cosmosBhState.earthDisp, cosmosBhState.earthVel, 2.4, 1.0, earthSystem, earthScale);
+          earthSystem.position.add(cosmosBhState.earthDisp);
+
+          // Pull All 4 Solar System Neighbor Planets (Mars, Gas Giant, Ringed Saturn, Ice Giant)
+          const cosRotY = Math.cos(neighborPlanetsGroup.rotation.y), sinRotY = Math.sin(neighborPlanetsGroup.rotation.y);
+          const npScale = neighborPlanetsGroup.scale.x || 1.0;
+          cosmosPlanetBodies.forEach((pb) => {
+            const wx = (pb.restPos.x * cosRotY + pb.restPos.z * sinRotY) * npScale;
+            const wz = (-pb.restPos.x * sinRotY + pb.restPos.z * cosRotY) * npScale;
+            const worldP = new THREE.Vector3(wx, 2.55, -15.0 + wz);
+            integrateCelestialBody(worldP, pb.disp, pb.vel, 2.0, 1.25, pb.mesh, 1.0);
+            pb.mesh.position.set(
+              pb.restPos.x + (pb.disp.x * cosRotY - pb.disp.z * sinRotY) / Math.max(0.15, npScale),
+              pb.restPos.y + pb.disp.y / Math.max(0.15, npScale),
+              pb.restPos.z + (pb.disp.x * sinRotY + pb.disp.z * cosRotY) / Math.max(0.15, npScale)
+            );
+          });
+
+          // Pull Milky Way Galaxy & Andromeda (M31) Spiral Galaxy
+          integrateCelestialBody(new THREE.Vector3(0, 2.55, -15.0), cosmosBhState.galDisp, cosmosBhState.galVel, 2.8, 0.75, null, galScale);
+          galaxySystem.position.copy(cosmosBhState.galDisp);
+          if (cosmosM31Group) {
+            integrateCelestialBody(new THREE.Vector3(-14.5, 6.2, -22.0), cosmosBhState.m31Disp, cosmosBhState.m31Vel, 2.2, 0.95, cosmosM31Group, 1.0);
+            cosmosM31Group.position.set(-14.5 + cosmosBhState.m31Disp.x, 6.2 + cosmosBhState.m31Disp.y, -22.0 + cosmosBhState.m31Disp.z);
+          }
+          if (cosmosMilkyWayBand) {
+            cosmosMilkyWayBand.position.set(cosmosBhState.galDisp.x * 0.45, cosmosBhState.galDisp.y * 0.45, cosmosBhState.galDisp.z * 0.45);
+          }
+
+          // Update Live Black Hole Telemetry in #cosmosFormulaHud
+          const bhReadEl = document.getElementById('cfBhReadout');
+          if (bhReadEl) {
+            const solarM = (24.0 * effMass + cosmosBhState.accretedSolar).toFixed(1);
+            const rsKm = (2.953 * (24.0 * effMass + cosmosBhState.accretedSolar)).toFixed(0);
+            setTextIfChanged(bhReadEl, effMass > 0.01
+              ? `M=${solarM}M☉ · r_s=${rsKm}km · +${cosmosBhState.accretedSolar.toFixed(1)}M☉`
+              : (lang === 'ja' ? '特異点オフ' : 'SINGULARITY OFF'));
+          }
 
         } else if (activePlaneIdx === 3) {
           // V16.0 PLANE 04 (MITOSIS): AI-Guided Cell Manipulation & Health / Precision Medicine Applications
@@ -11695,6 +12292,15 @@ export function startAppCore() {
                 }
                 if (sy >= 86 && sy <= maxPinY) {
                   placedBoxes.push({ x: sx, y: sy });
+                  if (activePlaneIdx === 2 && typeof cosmosBhState !== 'undefined' && cosmosBhState.enabled && optUniforms.uBhActive.value > 0.05) {
+                    const bhPx = cosmosBhState.screenUv.x * w;
+                    const bhPy = (1.0 - cosmosBhState.screenUv.y) * h;
+                    const pdx = bhPx - sx, pdy = bhPy - sy;
+                    const pDist = Math.max(36.0, Math.hypot(pdx, pdy));
+                    const pPull = Math.min(135.0, (240000.0 * cosmosBhState.massPreset * cosmosBhState.pressBoost) / (pDist * pDist + 1400.0));
+                    sx += (pdx / pDist) * pPull - (pdy / pDist) * pPull * 0.28;
+                    sy += (pdy / pDist) * pPull + (pdx / pDist) * pPull * 0.28;
+                  }
                   pin.__sx = (pin.__sx === undefined) ? sx : (pin.__sx + (sx - pin.__sx) * 0.32);
                   pin.__sy = (pin.__sy === undefined) ? sy : (pin.__sy + (sy - pin.__sy) * 0.32);
                   pin.el.style.transform = `translate3d(${pin.__sx.toFixed(1)}px, ${pin.__sy.toFixed(1)}px, 0) translate(-50%, -50%)`;
@@ -11827,6 +12433,9 @@ export function startAppCore() {
           optUniforms.uTransVel.value = preCutVel;
         }
 
+        if (activePlaneIdx !== 2 && typeof optUniforms !== 'undefined' && optUniforms.uBhActive) {
+          optUniforms.uBhActive.value *= Math.max(0.0, 1.0 - dt * 10.0);
+        }
         const speedStress = Math.min(1.0, Math.max(0, (Math.abs(paceScale) - 1.0) / 2.2));
         optUniforms.uChroma.value = 0.00022 + speedStress * 0.0022;
         const _ldBloomK = (typeof window.__lookdevBloomScale === 'number' ? window.__lookdevBloomScale : 1.0);
@@ -13201,8 +13810,9 @@ export function startAppCore() {
             while (diff < -Math.PI) diff += Math.PI * 2;
             cipher3dAngles[rIdx] += diff * Math.min(1, dt * 11);
 
-            const ringTiltX = curTiltX + (rIdx - 1) * 0.06;
-            const ringTiltY = curTiltY + Math.sin(now * 0.001 + rIdx) * 0.05;
+            const sec = now * 0.001;
+            const ringTiltX = rIdx === 0 ? (sec * 0.85) : (rIdx === 1 ? Math.sin(sec * 0.7) * 0.65 : -sec * 1.1);
+            const ringTiltY = rIdx === 1 ? (-sec * 0.95) : (rIdx === 0 ? Math.cos(sec * 0.6) * 0.55 : sec * 0.8);
 
             // Back rim shadow + metallic bevel ring segments
             for (let s = 0; s < segs; s++) {

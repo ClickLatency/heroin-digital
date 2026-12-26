@@ -8384,10 +8384,86 @@ html[data-plane="7"] .p8-sky-engine-bar {
   }
 }
 
-/* Plane 08 Two-Sentence Headline Balanced Fit */
+/* Plane 02 & Plane 08 Two-Sentence Headline + Full Subheader Balanced Fit */
+html[data-plane="1"] #planeTitle,
 html[data-plane="7"] #planeTitle {
   font-size: clamp(16.5px, 1.85vw, 24px) !important;
   line-height: 1.24 !important;
+}
+html[data-plane="1"] #planeLead,
+html[data-plane="2"] #planeLead {
+  -webkit-line-clamp: 3 !important;
+  max-width: min(1040px, 100%) !important;
+}
+
+/* Plane 03 Kerr / Paczynski-Wiita Black Hole Cursor Gravity Tool inside #cosmosFormulaHud */
+.cf-bh-tool {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid rgba(94, 252, 232, 0.22);
+  pointer-events: auto;
+}
+.cf-bh-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.4px;
+  letter-spacing: 0.08em;
+}
+.cf-bh-title {
+  color: #F8C471;
+  font-weight: 700;
+}
+.cf-bh-readout {
+  color: #5EFCE8;
+  font-variant-numeric: tabular-nums;
+}
+.cf-bh-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 5px;
+}
+.cf-bh-pill {
+  appearance: none;
+  cursor: pointer;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.2px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 3px 6.5px;
+  border-radius: 5px;
+  color: #CBD5E1;
+  background: rgba(10, 18, 34, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+}
+.cf-bh-pill:hover {
+  border-color: rgba(248, 196, 113, 0.65);
+  color: #FFFFFF;
+}
+.cf-bh-pill.active {
+  background: rgba(248, 196, 113, 0.20);
+  border-color: #F8C471;
+  color: #FFFBEB;
+  box-shadow: 0 0 10px rgba(248, 196, 113, 0.25);
+}
+.cf-bh-pill.reset {
+  border-color: rgba(94, 252, 232, 0.36);
+  color: #99F6E4;
+}
+.cf-bh-hint {
+  margin-top: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  color: rgba(148, 163, 184, 0.88);
+  letter-spacing: 0.03em;
+}
+@media (max-width: 680px) {
+  .cf-bh-hint { display: none; }
+  .cf-bh-pill { padding: 3px 5.5px; font-size: 7.8px; }
 }
 
 /* =========================================================================
