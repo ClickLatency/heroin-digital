@@ -14105,8 +14105,22 @@ export function startAppCore() {
         stage.innerHTML = html;
       }
 
+      function syncCardDrawCeremonyStepper(phase) {
+        const s1 = document.getElementById('cdStep1');
+        const s2 = document.getElementById('cdStep2');
+        const s3 = document.getElementById('cdStep3');
+        if (!s1 || !s2 || !s3) return;
+        s1.classList.toggle('active', phase === 'idle');
+        s1.classList.toggle('done', phase !== 'idle');
+        s2.classList.toggle('active', phase === 'pick_suits');
+        s2.classList.toggle('done', phase === 'done');
+        s3.classList.toggle('active', phase === 'done');
+        s3.classList.toggle('done', false);
+      }
+
       function resetFlipGame() {
         flipPhase = 'idle';
+        syncCardDrawCeremonyStepper('idle');
         card1 = null;
         chosenSuits.clear();
         if (verifiedRollsRemaining <= 0) {
@@ -14123,7 +14137,7 @@ export function startAppCore() {
         const st = document.getElementById('flipStatusText');
         if (d1) { d1.disabled = false; d1.style.opacity = '1'; }
         if (fr) { fr.disabled = true; fr.style.opacity = '0.45'; }
-        if (st) st.textContent = 'Step 1: Click DEAL CARD 1 to draw your target rank (Ace-King).';
+        if (st) st.textContent = 'Act I: Click DEAL CARD 1 to draw your target rank (Ace-King).';
         syncArenaUI();
       }
 
@@ -14160,6 +14174,7 @@ export function startAppCore() {
           }
           chosenSuits.clear();
           flipPhase = 'pick_suits';
+          syncCardDrawCeremonyStepper('pick_suits');
           dealCard1Btn.disabled = true;
           dealCard1Btn.style.opacity = '0.45';
           const stage = document.getElementById('cardsStage');
@@ -14206,6 +14221,7 @@ export function startAppCore() {
         flipRestBtn.addEventListener('click', async e => {
           if (!passHumanActionGuard(e) || flipPhase !== 'pick_suits' || !card1) return;
           flipPhase = 'done';
+          syncCardDrawCeremonyStepper('done');
           flipRestBtn.disabled = true;
           flipRestBtn.style.opacity = '0.45';
 
@@ -15110,13 +15126,29 @@ copyEmailBtn.addEventListener('click', () => {
       const VOUCH_STORAGE_KEY = 'kazz_signed_vouches_v1';
       /* [EXTRACTED TO ES MODULE: const DEFAULT_SEED_VOUCHES =] */
 
+      function deduplicateVouches(items) {
+        const seen = new Set();
+        const out = [];
+        for (let i = 0; i < items.length; i++) {
+          const v = items[i];
+          if (!v || !v.body) continue;
+          const sig = String(v.name || '').trim().toLowerCase() + '|' + String(v.body || '').trim().toLowerCase();
+          const hKey = String(v.hash || '').trim().toUpperCase();
+          if (seen.has(sig) || (hKey && seen.has('H:' + hKey))) continue;
+          seen.add(sig);
+          if (hKey) seen.add('H:' + hKey);
+          out.push(v);
+        }
+        return out;
+      }
+
       function loadVouches() {
         try {
           const raw = localStorage.getItem(VOUCH_STORAGE_KEY);
           if (raw && raw.length <= 16384) {
             const parsed = JSON.parse(raw);
             if (Array.isArray(parsed) && parsed.length) {
-              const clean = parsed
+              const clean = deduplicateVouches(parsed
                 .filter(v => v && typeof v === 'object')
                 .slice(0, 25)
                 .map(v => ({
@@ -15125,16 +15157,20 @@ copyEmailBtn.addEventListener('click', () => {
                   body: String(v.body || '').slice(0, 140),
                   hash: String(v.hash || '0x7A19·F04C').slice(0, 20)
                 }))
-                .filter(v => v.body.length > 0);
-              if (clean.length) return clean;
+                .filter(v => v.body.length > 0));
+              if (clean.length) {
+                if (clean.length !== parsed.length) saveVouches(clean);
+                return clean;
+              }
             }
           }
         } catch (_) {}
-        return DEFAULT_SEED_VOUCHES.slice();
+        return deduplicateVouches(DEFAULT_SEED_VOUCHES.slice());
       }
 
       function saveVouches(list) {
-        try { localStorage.setItem(VOUCH_STORAGE_KEY, JSON.stringify(list.slice(0, 25))); } catch (_) {}
+        const deduped = deduplicateVouches(Array.isArray(list) ? list : []).slice(0, 25);
+        try { localStorage.setItem(VOUCH_STORAGE_KEY, JSON.stringify(deduped)); } catch (_) {}
       }
 
       function computeVouchSeal(str) {
@@ -15345,6 +15381,7 @@ copyEmailBtn.addEventListener('click', () => {
       }
 
       const VOUCH_SPIN_GRANTED_KEY = 'heroin_vouch_spin_granted_v1';
+      const VOUCH_SUBMITTED_KEY = 'heroin_vouch_submitted_v1';
       const SOVEREIGN_ACCOUNT_KEY = 'heroin_sovereign_account_v1';
       const UNCLAIMED_WIN_KEY = 'heroin_unclaimed_win_v1';
 
@@ -15376,6 +15413,10 @@ copyEmailBtn.addEventListener('click', () => {
       }
       function hasUsedVouchFreeSpinGrant() {
         try { return localStorage.getItem(VOUCH_SPIN_GRANTED_KEY) === '1'; } catch (_) { return false; }
+      }
+      function hasSubmittedVouch() {
+        try { if (localStorage.getItem(VOUCH_SUBMITTED_KEY) === '1') return true; } catch (_) {}
+        return hasUsedVouchFreeSpinGrant();
       }
 
       let sovereignAccount = loadSovereignAccount();
@@ -15580,57 +15621,107 @@ copyEmailBtn.addEventListener('click', () => {
           }
         }
 
-        // Also sync Vouch Modal reward banner language
+        // Enforce Account Sign-Up Gate & Hide All Vouch Options Permanently Once Submitted
+        const alreadyVouched = hasSubmittedVouch();
+        const registered = isSovereignAccountRegistered();
+        const vouchAccountGate = document.getElementById('vouchAccountGate');
+        const vouchRewardBox = document.getElementById('vouchModalRewardBox');
+        const arenaVouchBanner = document.getElementById('arenaVouchSpinBanner');
+
+        if (vouchTriggerBtn) {
+          vouchTriggerBtn.style.display = alreadyVouched ? 'none' : '';
+        }
+        if (vouchRewardBox) {
+          vouchRewardBox.style.display = alreadyVouched ? 'none' : '';
+        }
+        if (vouchAccountGate) {
+          vouchAccountGate.classList.toggle('hidden', alreadyVouched || registered);
+        }
+        if (vouchForm) {
+          vouchForm.style.display = (alreadyVouched || !registered) ? 'none' : '';
+          if (registered && vouchNameInput && !vouchNameInput.value.trim()) {
+            vouchNameInput.value = sovereignAccount.name || '';
+          }
+        }
+        if (arenaVouchBanner && alreadyVouched && !pendingUnclaimedWin && !(arenaVerifiedMode && activeReceiptCode.indexOf('VOUCH-') === 0)) {
+          arenaVouchBanner.style.display = 'none';
+        } else if (arenaVouchBanner) {
+          arenaVouchBanner.style.display = '';
+        }
+
         const vrHdr = document.getElementById('vouchRewardHdr');
         const vrBody = document.getElementById('vouchRewardBody');
-        if (vrHdr) {
-          vrHdr.textContent = hasUsedVouchFreeSpinGrant()
-            ? (isJa ? '✓ 署名特典の無料公式チケット1枚は受け取り済みです' : '✓ 1× GUEST VOUCH TICKET ALREADY CLAIMED ON THIS DEVICE')
-            : (isJa ? '🎁 ゲスト署名特典 // 署名完了で「無料プラチナ挑戦チケット1枚」進呈！' : '🎁 GUEST VOUCH BONUS // EARN 1× FREE PLATINUM HAIL-MARY TICKET');
+        if (vrHdr && !alreadyVouched) {
+          vrHdr.textContent = isJa
+            ? '🎁 アカウント署名特典 // 無料アカウント登録＋署名で「プラチナ挑戦券1枚」進呈'
+            : '🎁 VERIFIED VOUCH BONUS // SIGN UP & VOUCH FOR 1× FREE PLATINUM TICKET';
         }
-        if (vrBody) {
+        if (vrBody && !alreadyVouched) {
           vrBody.textContent = isJa
-            ? 'ゲストのまま署名を刻むと、プラチナ・カードフリップ挑戦券（勝率0.078%・1/1,275の大穴一発勝負！）が1枚即時付与されます。見事引き当てた場合、その場でアカウント作成画面が開き当選枠（1.5%）を請求できます。'
-            : 'Signing a Vouch awards guests 1× Official Platinum Ticket—a true 1 in 1,275 (0.078%) Hail-Mary shot at a 1.5% slot (+1 toward your 0/9 Founder Bar; $10 unlocks 11.53% Emerald). Create an account only if you hit!';
+            ? 'スパム・重複防止のため無料アカウント登録後に1回限り署名できます。署名完了で公式プラチナ挑戦券1枚（1/1,275・0.078%）が即座に装填されます。'
+            : 'To prevent spam and duplicate entries, leaving a vouch requires a free Sovereign Account (strictly 1 permanent vouch per account). Sealing your vouch awards 1× Official Platinum Ticket.';
         }
       }
       syncVouchSpinAndAccountBanners();
 
+      const vouchAccountGateForm = document.getElementById('vouchAccountGate');
+      if (vouchAccountGateForm) {
+        vouchAccountGateForm.addEventListener('submit', async e => {
+          e.preventDefault();
+          const nameVal = (document.getElementById('vouchRegName').value || '').trim().slice(0, 48);
+          const emailVal = (document.getElementById('vouchRegEmail').value || '').trim().slice(0, 80);
+          const passVal = (document.getElementById('vouchRegPass').value || '');
+          if (!nameVal || !emailVal || passVal.length < 6) return;
+          const pHash = await computeSha256Hex('SOV_ACC_V1|' + emailVal.toLowerCase() + '|' + passVal);
+          const accId = 'SOV-' + fnv1aHex(emailVal.toLowerCase() + '|' + nameVal).slice(0, 8);
+          sovereignAccount = {
+            registered: true,
+            name: nameVal,
+            email: emailVal,
+            passHash: pHash.slice(0, 32),
+            accountId: accId,
+            createdAt: new Date().toISOString(),
+            claimedWins: Array.isArray(sovereignAccount.claimedWins) ? sovereignAccount.claimedWins : []
+          };
+          saveSovereignAccount(sovereignAccount);
+          if (vouchNameInput) vouchNameInput.value = nameVal;
+          syncVouchSpinAndAccountBanners();
+        });
+      }
+
       if (vouchForm) {
         vouchForm.addEventListener('submit', e => {
           e.preventDefault();
+          if (!isSovereignAccountRegistered() || hasSubmittedVouch()) {
+            syncVouchSpinAndAccountBanners();
+            return;
+          }
           const role = vouchRoleSelect.value || 'Visionary';
-          const name = vouchNameInput.value.trim().slice(0, 42);
+          const name = (vouchNameInput.value.trim() || sovereignAccount.name || 'Member').slice(0, 42);
           const body = vouchBodyInput.value.trim().slice(0, 140);
           if (!name || !body) return;
           const seal = computeVouchSeal(role + '|' + name + '|' + body);
           const list = loadVouches();
           list.unshift({ role, name, body, hash: seal });
           saveVouches(list);
+          try { localStorage.setItem(VOUCH_SUBMITTED_KEY, '1'); } catch (_) {}
           renderVouchWall();
           vouchBodyInput.value = '';
           vouchCharCount.textContent = '0 / 140';
           const spinGranted = (typeof grantGuestVouchSpinOnce === 'function') ? grantGuestVouchSpinOnce(seal, name) : false;
-          const btn = document.getElementById('vouchSubmitBtn');
+          syncVouchSpinAndAccountBanners();
           if (spinGranted) {
-            btn.textContent = lang === 'ja'
-              ? `署名完了 · 無料公式チケット1枚を起動中! ♦ ${seal}`
-              : `VOUCH SEALED · LAUNCHING YOUR 1× FREE TICKET! ♦ ${seal}`;
             setTimeout(() => {
-              btn.textContent = 'SIGN & SEAL VOUCH ✦';
               vouchOpen = false;
               vouchBackdrop.classList.remove('open');
               openArena('flip');
               showUnlockToast(lang === 'ja'
-                ? '🎁 署名特典：公式ゲストチケット1枚が装填されました！当選時はアカウント作成画面が開き権利を確定できます。'
-                : '🎁 Vouch Platinum Hail-Mary Ticket Armed (1 in 1,275 odds)! Deal Card 1 now. If you hit, create an account to claim.');
-            }, 850);
+                ? '🎁 署名完了：公式プラチナ挑戦券1枚が装填されました！カードを引いてください。'
+                : '🎁 Vouch Sealed! Your 1× Official Platinum Ticket is armed in the Card Draw Stage.');
+            }, 600);
           } else {
-            btn.textContent = lang === 'ja' ? `署名追加完了 ✓ ${seal}` : `VOUCH SEALED ✓ ${seal}`;
-            setTimeout(() => {
-              btn.textContent = 'SIGN & SEAL VOUCH ✦';
-              restartVoyageAndResyncAudio();
-            }, 950);
+            vouchOpen = false;
+            vouchBackdrop.classList.remove('open');
           }
         });
       }

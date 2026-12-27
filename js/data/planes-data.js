@@ -350,9 +350,9 @@ export const PLANES = [
             lead: 'まず閉環アゴニスト鍵 Δ9-THC、次に同一化学式 C₂₁H₃₀O₂ で開環シールドとなる CBD、さらに脳内内因性神経脂質アナンダミド (C₂₂H₃₇NO₂) を1種類ずつ単独PBRモデルで精密に解剖。続いて7回膜貫通CB1受容体への選択的ロックと細胞内シグナル伝達を実証し、次の次元へ移る最後の瞬間のみ2nmのB-DNA二重螺旋が出現して次章へと誘う。',
             offshoots: [
               {
-                seed: '16 // 実機・OSセキュリティ検証（Sony実証済・次はWindows）',
-                product: 'ゲームおよびプラットフォームの低レイヤ境界・耐改ざん・カーネル保護のセキュリティ検証研究（検証達成: Sony境界 ｜ 次期研究対象: Windows / Microsoft保護境界）。攻撃手法を知り尽くすからこそ堅牢な盾が作れる。',
-                gate: '米国平均1,022万ドルの過去最高データ侵害損失(IBM 2025)に対抗する実践的バイナリ・境界監査力',
+                seed: '16 // 隔離オフライン低レイヤ・セキュリティ境界研究（コンソールHID → Windowsカーネル）',
+                product: '自社所有のオフライン実機ベンチにて、コンソール／HIDプロトコル・耐改ざんハンドシェイク・OSカーネル信頼境界を検証し、防御アーキテクチャへ還元する低レイヤ研究。',
+                gate: '米国平均1,022万ドルのデータ侵害損失(IBM 2025)に対抗する防御志向のバイナリ・境界監査力',
                 snapId: 'security-research-kernel'
               },
               {
@@ -376,9 +376,9 @@ export const PLANES = [
             lead: 'AI now stabilizes superheated plasma inside nuclear fusion reactors, accelerates safer battery chemistry, and helps design targeted medicines down to a single molecular bond. Our hardware, firmware, and security research is built on that same respect for fundamentals.',
             offshoots: [
               {
-                seed: 'PROJECT 16 // SECURITY TESTING RESEARCH (DEFEATED: SONY | NEXT: WINDOWS)',
-                product: 'Deep low-level game and platform security testing research auditing hardware-software trust boundaries, anti-tamper handshakes, and kernel telemetry (Defeated: Sony | Next: Windows / Microsoft).',
-                gate: 'Offensive-grade boundary comprehension turned into defensive armor against $10.22M breaches',
+                seed: 'PROJECT 16 // AUTHORIZED SECURITY BOUNDARY RESEARCH (CONSOLE/HID → WINDOWS KERNEL)',
+                product: 'Offline lab research auditing hardware-software trust boundaries, USB/HID protocol handshakes, anti-tamper integrity, and Windows kernel/hypervisor telemetry on owned test benches.',
+                gate: 'Low-level trust-boundary mastery converted into defensive hardening against $10.22M breaches',
                 snapId: 'security-research-kernel'
               },
               {
@@ -492,7 +492,7 @@ export const PLANES = [
           en: {
             tag: 'PLANE 08 // SKY · LIVING STREETS TO GLOBAL 3D CITIES',
             pillar: 'ORANGE COUNTY · OSAKA · SICILY · SEOUL · NEW YORK · PARIS // KNOWLEDGE IS POWER',
-            title: 'Built for people who never stop iterating - whether that be themselves, their next software update, or a completely radical business plan. Why give YC (Y Combinator) all the power?',
+            title: 'Built for people who never stop iterating—on themselves, their software, or a completely radical business model. No gatekeepers required.',
             lead: 'Dive down to street level where real people walk and live—starting in our Orange County home across Costa Mesa, Newport Harbor, Huntington, Irvine, and Anaheim—then zoom skyward across Osaka, Sicily, Seoul, New York, and Paris. Knowledge is power. We want to work with those who seek more knowledge in the pursuit of self-betterment and the good of humankind.',
             offshoots: [
               {
@@ -938,14 +938,14 @@ export const EXTRA_PLANE_EXAMPLES = {
           titleJa: 'プラットフォーム境界セキュリティ研究 & 専用ハードウェア開発',
           titleEn: 'Platform Security Boundary Research & Custom Hardware Stack',
           img: 'assets/showcase-isomers-3d.webp',
-          kpis: ['SONY → WINDOWS', 'C/C++ · RUST FW', 'FPGA / CUSTOM PCB'],
+          kpis: ['HID → OS KERNEL', 'C/C++ · RUST FW', 'FPGA / CUSTOM PCB'],
           bulletsJa: [
-            'コンソールからOSカーネル境界（Sony達成 → 次期Windows）まで踏み込む低レイヤ検証力',
+            'オフライン実機ベンチでのコンソールHID・OSカーネル信頼境界の防御志向セキュリティ検証',
             'USB/BTバス解析・署名済みインラインFWからエッジCVエンドポイント、FPGA、独自PCB設計まで垂直実装',
             '1ビットのプロトコル不整合も見逃さない防御・ハードウェア一体設計'
           ],
           bulletsEn: [
-            'Low-level platform & anti-tamper security testing research (Defeated: Sony | Next: Windows)',
+            'Offline lab security boundary research across console/HID protocols and Windows kernel telemetry',
             'Full-stack hardware engineering across bare-metal inline firmware, edge CV endpoints, FPGA logic & custom PCBs',
             'Bit-exact hardware-software boundary mastery turned into resilient embedded & defensive systems'
           ],

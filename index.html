@@ -1481,11 +1481,11 @@
   </section>
 
   <!-- Track 3: Emerald & Platinum Card Flip Arena, $0/mo Checkout & Donate Hub, Beat Kazz Skill Challenge, Legal Compliance -->
-  <div id="arenaBackdrop" class="about-backdrop" role="dialog" aria-modal="true" aria-labelledby="arenaTitle">
-    <div class="about-modal arena-modal">
-      <div class="dealroom-topbar" style="border-bottom-color: rgba(52, 211, 153, 0.22);">
+  <div id="arenaBackdrop" class="about-backdrop arena-fullscreen-backdrop" role="dialog" aria-modal="true" aria-labelledby="arenaTitle">
+    <div class="about-modal arena-modal arena-fullscreen-stage">
+      <div class="dealroom-topbar arena-stage-topbar" style="border-bottom-color: rgba(52, 211, 153, 0.24);">
         <div class="dealroom-class-tag" style="color: #6EE7B7;">
-          <span>TRACK 03 // EMERALD · PLATINUM · SKILL ARENA</span>
+          <span>CARD DRAW SYSTEM // 52-CARD DETERMINISTIC PRESENTATION &amp; ARENA</span>
         </div>
         <div class="flex items-center gap-3">
           <span class="dealroom-live-pill" style="border-color: rgba(52, 211, 153, 0.42); color: #6EE7B7;"><span class="dealroom-live-dot"></span><span id="arenaPoolBadge">15.0% POOL · 10 SLOTS OPEN</span></span>
@@ -1493,22 +1493,22 @@
         </div>
       </div>
 
-      <div>
-        <h2 id="arenaTitle" class="mincho text-xl sm:text-[24px]" style="color: var(--fg);">Emerald Card Flip, Tip Jar &amp; Beat Kazz Challenge</h2>
-        <p id="arenaSub" class="text-xs leading-[1.6] mt-1" style="color: var(--muted);">
-          Play a free interactive demo flip, unlock a $10 Emerald Ticket (Tier 1) or Donate for a Platinum Ticket (Tier 2), or test yourself in the Beat Kazz skill challenge. Built so every visitor leaves with something memorable, whether you back the project today or not.
+      <div class="arena-stage-hero-hdr">
+        <h2 id="arenaTitle" class="mincho text-2xl sm:text-[30px]" style="color: var(--fg);">The 52-Card Draw Presentation &amp; Founder System</h2>
+        <p id="arenaSub" class="text-xs sm:text-[13px] leading-[1.6] mt-1" style="color: var(--muted); max-width: 780px;">
+          Full-screen cryptographic card draw: deal your Target Rank, lock 2 suits, and reveal the remaining draws with live SHA-256 audit seals and deterministic 0/9 Founder System progression.
         </p>
       </div>
 
       <div class="arena-nav arena-nav-5" role="tablist" aria-label="Arena Navigation">
-        <button type="button" class="arena-tab active" data-arena-tab="flip" id="arenaTab0">01 · CARD FLIP</button>
+        <button type="button" class="arena-tab active" data-arena-tab="flip" id="arenaTab0">01 · CARD DRAW STAGE</button>
         <button type="button" class="arena-tab" data-arena-tab="checkout" id="arenaTab1">02 · TICKETS &amp; TIP</button>
         <button type="button" class="arena-tab" data-arena-tab="skill" id="arenaTab2">03 · BEAT KAZZ</button>
         <button type="button" class="arena-tab" data-arena-tab="vault" id="arenaTab3">04 · TICKET VAULT</button>
         <button type="button" class="arena-tab" data-arena-tab="legal" id="arenaTab4">05 · LEGAL &amp; RULES</button>
       </div>
 
-      <!-- Arena Panel 01: Playable Emerald (Tier 1) & Platinum (Tier 2) Card Flip -->
+      <!-- Arena Panel 01: Full-Screen Ceremonial Card Draw Presentation -->
       <section class="arena-panel active" id="arenaPanel-flip" role="tabpanel">
         <!-- V31.0 Direct 6-Digit Alphanumeric+Symbol VIP Ticket Redemption Bar -->
         <div class="vip-code-bar">
@@ -1603,31 +1603,39 @@
           </div>
         </div>
 
-        <!-- Interactive Card Table -->
-        <div class="arena-table-felt">
-          <div class="flex items-center justify-between flex-wrap gap-2">
-            <span class="mono text-[9.5px] tracking-[0.14em]" style="color: #6EE7B7;" id="flipModeBadge">MODE: INTERACTIVE DEMO FLIP (FREE PLAY)</span>
-            <span class="mono text-[9.5px]" style="color: #E8C48A;" id="flipStatusText">Step 1: Click DEAL CARD 1 to draw your target rank (Ace-King).</span>
+        <!-- Full-Screen Ceremonial Card Draw Stage -->
+        <div class="arena-table-felt card-draw-presentation-stage">
+          <div class="cd-ceremony-stepper mono" id="cdCeremonyStepper">
+            <div class="cd-step active" id="cdStep1"><span class="cd-step-num">ACT I</span> DEAL TARGET CARD</div>
+            <div class="cd-step-arrow">→</div>
+            <div class="cd-step" id="cdStep2"><span class="cd-step-num">ACT II</span> LOCK 2 SUITS</div>
+            <div class="cd-step-arrow">→</div>
+            <div class="cd-step" id="cdStep3"><span class="cd-step-num">ACT III</span> REVEAL &amp; SHA-256 SEAL</div>
           </div>
 
-          <div class="cards-stage" id="cardsStage">
-            <div class="flip-card facedown"><span class="mono text-[10px]" style="color:#6EE7B7;">CARD 1</span></div>
-            <div class="flip-card facedown"><span class="mono text-[10px]" style="color:var(--muted);">CARD 2</span></div>
-            <div class="flip-card facedown"><span class="mono text-[10px]" style="color:var(--muted);">CARD 3</span></div>
-            <div class="flip-card facedown"><span class="mono text-[10px]" style="color:var(--muted);">CARD 4</span></div>
+          <div class="flex items-center justify-between flex-wrap gap-2 cd-stage-meta">
+            <span class="mono text-[10px] tracking-[0.16em]" style="color: #6EE7B7;" id="flipModeBadge">MODE: INTERACTIVE DEMO FLIP (FREE PLAY)</span>
+            <span class="mono text-[10.5px]" style="color: #F8C471;" id="flipStatusText">Act I: Click DEAL CARD 1 to draw your target rank (Ace-King).</span>
           </div>
 
-          <div class="suit-picker" id="suitPicker">
+          <div class="cards-stage cards-stage-hero" id="cardsStage">
+            <div class="flip-card facedown"><span class="mono text-[11px]" style="color:#6EE7B7;">CARD 1</span></div>
+            <div class="flip-card facedown"><span class="mono text-[11px]" style="color:var(--muted);">CARD 2</span></div>
+            <div class="flip-card facedown"><span class="mono text-[11px]" style="color:var(--muted);">CARD 3</span></div>
+            <div class="flip-card facedown"><span class="mono text-[11px]" style="color:var(--muted);">CARD 4</span></div>
+          </div>
+
+          <div class="suit-picker suit-picker-hero" id="suitPicker">
             <button type="button" class="suit-btn" data-suit="S" id="suitS">♠ SPADES</button>
             <button type="button" class="suit-btn" data-suit="H" id="suitH">♥ HEARTS</button>
             <button type="button" class="suit-btn" data-suit="D" id="suitD">♦ DIAMONDS</button>
             <button type="button" class="suit-btn" data-suit="C" id="suitC">♣ CLUBS</button>
           </div>
 
-          <div class="flex items-center justify-center flex-wrap gap-3">
-            <button type="button" id="dealCard1Btn" class="deal-action-primary mono" style="width: auto; padding: 10px 20px; border-color: rgba(52, 211, 153, 0.65);">1. DEAL CARD 1 ♦</button>
-            <button type="button" id="flipRestBtn" class="deal-action-primary mono" style="width: auto; padding: 10px 20px; opacity: 0.45;" disabled>2. FLIP REMAINING CARDS ↗</button>
-            <button type="button" id="resetFlipBtn" class="deal-action-sec mono" style="padding: 10px 14px;">RESET DECK</button>
+          <div class="flex items-center justify-center flex-wrap gap-3 cd-action-deck">
+            <button type="button" id="dealCard1Btn" class="deal-action-primary mono cd-primary-cta" style="width: auto; padding: 12px 26px; border-color: rgba(52, 211, 153, 0.72);">1. DEAL CARD 1 ♦</button>
+            <button type="button" id="flipRestBtn" class="deal-action-primary mono cd-primary-cta" style="width: auto; padding: 12px 26px; opacity: 0.45;" disabled>2. FLIP REMAINING CARDS ↗</button>
+            <button type="button" id="resetFlipBtn" class="deal-action-sec mono" style="padding: 12px 18px;">RESET DECK</button>
           </div>
           <div id="flipAuditSealBox" class="audit-seal-box"></div>
         </div>
@@ -1869,6 +1877,31 @@
           <button type="button" id="vouchContinueBtn" class="deal-action-sec mono">RETURN TO PLANE</button>
         </div>
       </div>
+
+      <!-- Account Sign-Up Gate (Required before leaving a vouch to prevent spam/duplicates) -->
+      <form id="vouchAccountGate" class="vouch-account-gate hidden" autocomplete="off" style="padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(94, 252, 232, 0.34); background: rgba(7, 15, 26, 0.92); margin-bottom: 14px;">
+        <div class="mono text-[9.5px] tracking-[0.16em]" style="color: #5EFCE8;" id="vouchGateEyebrow">VERIFIED ACCOUNT REQUIRED // ANTI-SPAM VOUCH GATE</div>
+        <p class="text-[11.5px] leading-[1.55] mt-1" style="color: #CBD5E1;" id="vouchGateDesc">
+          Leaving a public vouch requires a free Sovereign Account (1 permanent vouch per account). Sign up below to unlock the vouch form and your 1× Platinum Ticket.
+        </p>
+        <div class="vouch-form-grid" style="margin-top: 10px;">
+          <div class="vouch-field">
+            <label for="vouchRegName" class="vouch-label">FULL NAME / HANDLE</label>
+            <input id="vouchRegName" class="vouch-input" type="text" maxlength="48" placeholder="e.g. Alex Chen" required />
+          </div>
+          <div class="vouch-field">
+            <label for="vouchRegEmail" class="vouch-label">EMAIL ADDRESS</label>
+            <input id="vouchRegEmail" class="vouch-input" type="email" maxlength="80" placeholder="you@domain.com" required />
+          </div>
+        </div>
+        <div class="vouch-field" style="margin-top: 8px;">
+          <label for="vouchRegPass" class="vouch-label">PASSPHRASE (MIN 6 CHARS)</label>
+          <input id="vouchRegPass" class="vouch-input" type="password" minlength="6" maxlength="64" placeholder="Create a passphrase to lock your account" required />
+        </div>
+        <div class="deal-action-row" style="margin-top: 11px;">
+          <button type="submit" id="vouchRegSubmitBtn" class="deal-action-primary mono">CREATE FREE ACCOUNT TO VOUCH ✦</button>
+        </div>
+      </form>
 
       <form id="vouchForm" autocomplete="off">
         <div class="vouch-form-grid">
