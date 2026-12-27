@@ -611,7 +611,7 @@ export class EarthTileEngine {
     this._precipPoints = new THREE.Points(geo, mat);
     this._precipPoints.frustumCulled = false;
     this._precipPoints.visible = false;
-    this.rootGroup.add(this._precipPoints);
+    this.root.add(this._precipPoints);
   }
 
   /**
@@ -2087,7 +2087,36 @@ export class EarthTileEngine {
   }
 
   _parseOverpassJson(data, maxCount = 4000) {
-    if (!data || !Array.isArray(data.elements)) return [];
+    if (!data) return [];
+    // Fast path for pre-compiled quantized v2 local city OSM bundles
+    if (data.v === 2 && Array.isArray(data.o) && Array.isArray(data.b)) {
+      const oLat = data.o[0];
+      const oLng = data.o[1];
+      const invScale = 1e-5;
+      const limit = Math.min(data.b.length, maxCount);
+      const footprints = new Array(limit);
+      let outLen = 0;
+      for (let i = 0; i < limit; i++) {
+        const entry = data.b[i];
+        const heightM = entry[0];
+        const flat = entry[1];
+        const pts = flat.length >> 1;
+        if (pts < 3) continue;
+        const ring = new Array(pts);
+        let sumLat = 0, sumLng = 0;
+        for (let p = 0; p < pts; p++) {
+          const lat = oLat + flat[p * 2] * invScale;
+          const lng = oLng + flat[p * 2 + 1] * invScale;
+          ring[p] = [lat, lng];
+          sumLat += lat;
+          sumLng += lng;
+        }
+        footprints[outLen++] = { ring, holes: [], cLat: sumLat / pts, cLng: sumLng / pts, heightM };
+      }
+      footprints.length = outLen;
+      return footprints;
+    }
+    if (!Array.isArray(data.elements)) return [];
     const nodes = new Map();
     const waysById = new Map();
     const ways = [];

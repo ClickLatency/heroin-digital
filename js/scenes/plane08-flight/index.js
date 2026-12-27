@@ -14,7 +14,7 @@ import { DroneController } from './drone-controller.js';
 import { Capture1080pController } from './capture-1080p.js';
 import { FlightHud } from './flight-hud.js';
 import { fetchLiveWeather } from './live-weather.js';
-import { setWebGpuOverlaySuppressed } from '../webgpu-tsl-layer.js?v=53';
+import { setWebGpuOverlaySuppressed } from '../webgpu-tsl-layer.js?v=54';
 
 const DEG2RAD = Math.PI / 180.0;
 
