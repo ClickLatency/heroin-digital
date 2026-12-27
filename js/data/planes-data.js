@@ -461,7 +461,7 @@ export const PLANES = [
           kanji: '空',
           scaleLabel: '08 · SKY',
           bgHex: 0x030816,
-          fogDensity: 0.0075,
+          fogDensity: 0.00010,
           duration: 66000,
           ja: {
             tag: '第08層 // SKY · オレンジカウンティから世界6都市を巡る立体都市と人間の営み',

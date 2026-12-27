@@ -866,7 +866,7 @@ container.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 scene.fog = new THREE.FogExp2(state.cur.fogColor, state.cur.fogDensity);
 
-const camera = new THREE.PerspectiveCamera(73.7, window.innerWidth / window.innerHeight, 0.25, 4200);
+const camera = new THREE.PerspectiveCamera(73.7, window.innerWidth / window.innerHeight, 0.25, 12000);
 // 24mm full-frame horizontal equivalent ~73.7 deg vertical/diagonal feel
 
 // Post-processing pipeline
@@ -941,10 +941,11 @@ const skyUniforms = {
   uCloudDensity: { value: 0.45 }
 };
 const skyDome = new THREE.Mesh(
-  new THREE.SphereGeometry(5400, 40, 24),
+  new THREE.SphereGeometry(3600, 40, 24),
   new THREE.ShaderMaterial({
     side: THREE.BackSide,
     depthWrite: false,
+    fog: false,
     uniforms: skyUniforms,
     vertexShader: `
       varying vec3 vWorldDir;
