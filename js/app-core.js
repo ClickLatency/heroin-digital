@@ -13935,10 +13935,11 @@ export function startAppCore() {
       
 
       function switchArenaTab(tabId) {
-        document.querySelectorAll('.arena-tab').forEach(b => b.classList.toggle('active', b.dataset.arenaTab === tabId));
-        document.querySelectorAll('.arena-panel').forEach(p => p.classList.toggle('active', p.id === 'arenaPanel-' + tabId));
+        if (!tabId) return;
+        document.querySelectorAll('[data-arena-tab]').forEach(b => b.classList.toggle('active', b.dataset.arenaTab === tabId));
+        document.querySelectorAll('[id^="arenaPanel-"]').forEach(p => p.classList.toggle('active', p.id === 'arenaPanel-' + tabId));
       }
-      document.querySelectorAll('.arena-tab').forEach(b => b.addEventListener('click', () => switchArenaTab(b.dataset.arenaTab)));
+      document.querySelectorAll('[data-arena-tab]').forEach(b => b.addEventListener('click', () => switchArenaTab(b.dataset.arenaTab)));
 
       function syncArenaCheckoutLock() {
         const unlocked = true; // Streamlined: Donate, Tickets & Investing unobstructed from arrival

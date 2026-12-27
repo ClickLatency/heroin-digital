@@ -277,17 +277,17 @@ export const INVESTOR_PROJECT_SNAPSHOTS = [
         {
           id: 'hardware-pcb-endpoints',
           cat: 'hardware',
-          code: 'SNAP 09 // BRIDGECONNECTOR & CUSTOM PCBS',
-          titleEn: 'Hardware Development: BridgeConnector ($39), Inline Firmware & Custom PCBs',
-          titleJa: 'ハードウェア垂直開発：BridgeConnector($39)からインラインFW・専用基板(PCB)まで',
-          status: 'STAGE 1 SW READY ($25 MARGIN) -> INLINE FW & PCB BENCH',
-          kpis: ['$39 DIAGNOSTIC SW', 'SIGNED INLINE FW', 'CUSTOM PCB / FPGA'],
-          aboutEn: 'Hardware kills startups that order inventory before demand exists. BridgeConnector ships as $39 Mac diagnostic software ($25 unit margin) first, funding small-batch PCBs only after customers pay.',
-          aboutJa: 'いきなり大量在庫を抱えるハードスタートアップの罠を避け、まず高粗利な診断ソフトで実需と顧客を掴み、検証されたボトルネックだけを専用基板・物理デバイスへ昇華させる垂直モデル。',
-          howEn: 'Starts with signed macOS controller/USB-audio pairing recovery software ($39, ~$25 unit margin), graduates into compiled microcontroller inline firmware on DualSense test benches, and targets traceable small-batch PCBs.',
-          howJa: 'Mac Remote Playのペアリング・USB音声競合を直す署名済みソフト($39・粗利$25)を第1段とし、実機ベンチ済みマイコンFWから小ロット追跡可能な専用PCB／FPGA端末へ段階拡張する。',
-          setupEn: 'SETUP & DAILY FLOW: [30-Day License & Customer Pain Validation] -> [Ship Signed $39 Software Suite] -> [90-Day Unit-Margin Gate] -> [Inline Microcontroller Firmware Bench] -> [Small-Batch Traceable Custom PCB Manufacturing].',
-          setupJa: '構成・日次フロー: [30日権利確認＆顧客検証] → [$39署名ソフト出荷] → [90日単体黒字ゲート] → [実機インラインFWベンチ検証] → [在庫リスクゼロの小ロット専用PCB製造]。'
+          code: 'SNAP 09 // EMBEDDED FW, CV ENDPOINTS & CUSTOM PCBS',
+          titleEn: 'Hardware Engineering: Embedded Firmware, CV Endpoints, FPGA & Custom PCBs',
+          titleJa: 'ハードウェア開発力：組込FW・エッジCVエンドポイント・FPGA・独自基板(PCB)',
+          status: 'FULL-STACK CAPABILITY · HOST BUS TO CUSTOM SILICON',
+          kpis: ['C/C++ · RUST FW', 'EDGE CV · FPGA/HDL', 'MULTI-LAYER PCB'],
+          aboutEn: 'Full-stack hardware and embedded systems capability bridging host OS drivers, bare-metal microcontroller firmware, real-time computer vision edge endpoints, programmable FPGA logic, and custom multi-layer PCB design.',
+          aboutJa: 'ホストOSのバス解析・ドライバから、ベアメタル／RTOSマイコンファームウェア、リアルタイムエッジCV推論、FPGA論理設計、多層独自PCBの回路設計・実機立ち上げまでを一貫して担うフルスタック・ハードウェア開発力。',
+          howEn: 'Spans USB/Bluetooth HID & audio bus diagnostics, signed macOS/Linux host tooling, compiled C/C++/Rust inline controller firmware, quantized edge CV inference pipelines, Verilog/HDL FPGA cores, and schematic-to-gerber PCB layout with logic-analyzer bench bring-up.',
+          howJa: 'USB/Bluetooth HID・音声バスの低レイヤ解析、署名済みホストツール、C/C++/Rustによるリアルタイム組込FW、量子化エッジCV推論パイプライン、Verilog/HDLによるFPGAコア実装、回路図・ガーバー出力からオシロ／ロジックアナライザによる実機検証までを網羅する。',
+          setupEn: 'SCOPE & TECH STACK: [Host USB/BLE HID & Bus Diagnostics] -> [C/C++/Rust Bare-Metal & RTOS Inline Firmware] -> [Edge CV Endpoints & FPGA/HDL Logic] -> [Multi-Layer Schematic & Custom PCB Layout] -> [Oscilloscope, Logic Analyzer & Hardware Bench Bring-Up].',
+          setupJa: '技術スコープ・開発フロー: [USB/BLE HID・バス解析＆ホストツール] → [C/C++/Rustベアメタル／RTOS組込FW] → [エッジCVエンドポイント＆FPGA/HDL論理設計] → [多層回路図＆独自PCBレイアウト] → [オシロ・ロジックアナライザ実機立ち上げ]。'
         },
         {
           id: 'live-analytics-cognitive',

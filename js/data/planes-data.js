@@ -356,9 +356,9 @@ export const PLANES = [
                 snapId: 'security-research-kernel'
               },
               {
-                seed: '17 // ハードウェア開発：診断ソフト・ファームウェア・独自基板',
-                product: 'Mac用ペアリング診断スイートBridgeConnector($39)から、署名済みインラインFW、CVハードエンドポイント、小ロット追跡可能な専用基板(PCB/FPGA)までを一気通貫で開発。',
-                gate: 'ソフト実需と単体粗利($25/件)を証明した後にのみハード製造へ進む在庫リスクゼロ設計',
+                seed: '17 // ハードウェア開発：CVエンドポイント・組込FW・独自基板(PCB/FPGA)',
+                product: 'USB/BT HIDプロトコル解析・署名済みホストツールから、C/C++/Rustによるリアルタイム組込ファームウェア、エッジCV推論エンドポイント、FPGA論理設計、多層独自PCBの回路設計・実機立ち上げまでを垂直統合で実装。',
+                gate: '技術スタック: C/C++ · Rust · Verilog/HDL · USB/BLE HID · エッジCV · 多層PCB設計＆実機検証',
                 snapId: 'hardware-pcb-endpoints'
               },
               {
@@ -383,8 +383,8 @@ export const PLANES = [
               },
               {
                 seed: 'PROJECT 17 // HARDWARE DEV: CV ENDPOINTS, FIRMWARE & CUSTOM PCBS',
-                product: 'Full-stack hardware pipeline from BridgeConnector ($39 signed Mac diagnostic suite) and compiled inline controller firmware down to CV hardware endpoints, FPGA logic, and custom PCBs.',
-                gate: '90-day software unit-margin proof ($25 margin) required before committing PCB batch capital',
+                product: 'End-to-end hardware engineering spanning low-level USB/Bluetooth HID & bus diagnostics, bare-metal C/C++/Rust inline firmware, low-latency edge CV endpoints, FPGA/HDL logic, and multi-layer custom PCB schematic capture & board bring-up.',
+                gate: 'Stack & Capabilities: C/C++ · Rust · Verilog/HDL · USB/BLE HID · Edge CV · KiCad/Altium PCB Bring-Up',
                 snapId: 'hardware-pcb-endpoints'
               },
               {
@@ -609,22 +609,22 @@ export const PLANE_EXAMPLES = {
         },
         '0-2': {
           tag: 'PLANE 01 // SILICON TO SOFTWARE VERTICAL',
-          titleJa: 'BridgeConnector: OS診断ソフトから専用基板までの垂直統合',
-          titleEn: 'BridgeConnector: Desktop Diagnostics Down to Custom Silicon',
+          titleJa: 'フルスタック・ハードウェア開発：組込FWから独自基板・FPGAまで',
+          titleEn: 'Full-Stack Hardware Engineering: Firmware Down to Custom Silicon',
           img: 'assets/showcase-isomers-3d.webp',
-          kpis: ['$39 DIAGNOSTIC SW', '$25 UNIT MARGIN', 'INLINE FW + PCB'],
+          kpis: ['C/C++ · RUST FW', 'EDGE CV + FPGA', 'CUSTOM PCB BRING-UP'],
           bulletsJa: [
-            '第1段階: 署名済みMac復旧・ペアリング診断ソフトで即時キャッシュフローを確立',
-            '第2段階: 実機ベンチ済みのDualSenseインラインFWから専用追跡基板(PCB)へ拡張',
-            '需要が証明された後にのみハードウェア製造資金を投下する損失限定モデル'
+            'ホスト〜デバイス層: USB/Bluetooth HID・オーディオバス解析と署名済み診断・制御ドライバ実装',
+            '組込・エッジ層: ベアメタル／RTOSリアルタイムFW、低遅延CV推論エンドポイント、FPGA/HDL論理設計',
+            '物理基板層: 多層回路図・PCBレイアウト設計、ロジックアナライザ実機検証、小ロット試作・立ち上げ'
           ],
           bulletsEn: [
-            'Stage 1: Signed $39 Mac diagnostic & recovery software generating $25 unit margin',
-            'Stage 2: Compiled inline firmware graduating into traceable small-batch custom PCBs',
-            'Hardware capital unlocks strictly after software customer pull is proven'
+            'Host-to-Device Layer: USB/Bluetooth HID & audio bus diagnostics, signed host tooling, and protocol telemetry',
+            'Embedded & Edge Layer: Bare-metal/RTOS C/C++/Rust inline firmware, quantized CV endpoints, and FPGA/HDL logic',
+            'Physical Board Layer: Multi-layer schematic capture, custom PCB layout, oscilloscope/logic bring-up, and small-batch prototyping'
           ],
-          captionJa: 'ソフトのスピードと物理ハードの参入障壁を一つの事業体で両立する。',
-          captionEn: 'Software pays the bills first ($39 Mac app, $25 unit margin); custom PCBs ship only after customer demand is proven.'
+          captionJa: 'OSドライバ・組込ファームウェアから物理基板の回路設計・実機立ち上げまで一気通貫で担える垂直技術力。',
+          captionEn: 'Vertical engineering reach from host bus diagnostics and compiled firmware straight down to custom PCBs and FPGA logic.'
         },
         '1-0': {
           tag: 'PLANE 02 // 4D HYPERCUBE & PARALLEL TIMELINES',
@@ -938,16 +938,16 @@ export const EXTRA_PLANE_EXAMPLES = {
           titleJa: 'プラットフォーム境界セキュリティ研究 & 専用ハードウェア開発',
           titleEn: 'Platform Security Boundary Research & Custom Hardware Stack',
           img: 'assets/showcase-isomers-3d.webp',
-          kpis: ['SONY → WINDOWS', '$39 MAC SUITE', 'FPGA / CUSTOM PCB'],
+          kpis: ['SONY → WINDOWS', 'C/C++ · RUST FW', 'FPGA / CUSTOM PCB'],
           bulletsJa: [
             'コンソールからOSカーネル境界（Sony達成 → 次期Windows）まで踏み込む低レイヤ検証力',
-            'BridgeConnector($39)から署名済みインラインFW、CVハードエンドポイントへ垂直展開',
+            'USB/BTバス解析・署名済みインラインFWからエッジCVエンドポイント、FPGA、独自PCB設計まで垂直実装',
             '1ビットのプロトコル不整合も見逃さない防御・ハードウェア一体設計'
           ],
           bulletsEn: [
             'Low-level platform & anti-tamper security testing research (Defeated: Sony | Next: Windows)',
-            'Graduates $39 signed diagnostic software into inline firmware, CV endpoints & custom PCBs',
-            'Bit-exact hardware-software boundary mastery turned into commercial defensive products'
+            'Full-stack hardware engineering across bare-metal inline firmware, edge CV endpoints, FPGA logic & custom PCBs',
+            'Bit-exact hardware-software boundary mastery turned into resilient embedded & defensive systems'
           ],
           captionJa: '最深部のバイナリと物理基板の両方を触れる稀有なフルスタック実装力。',
           captionEn: 'Rare full-stack reach from kernel/protocol boundaries straight down to custom silicon.'
