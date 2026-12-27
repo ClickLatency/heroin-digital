@@ -1,4 +1,4 @@
-// heroin.digital — Plane 08: SKY // Unified Lifecycle Controller (mount / update / resize / unmount / dispose)
+// heroin.digital - Plane 08: SKY // Unified Lifecycle Controller (mount / update / resize / unmount / dispose)
 // Combines:
 //   - EarthTileEngine (7x7 crack-free DEM + 512x512 super-ortho + bundled OSM & Overpass 3D buildings + TSL/GLSL sky)
 //   - Google3DTilesBridge (On-Demand CesiumJS + Google Photorealistic 3D Tiles @ SSE 4.0 + EGM96 geoid alignment)
@@ -14,7 +14,7 @@ import { DroneController } from './drone-controller.js';
 import { Capture1080pController } from './capture-1080p.js';
 import { FlightHud } from './flight-hud.js';
 import { fetchLiveWeather } from './live-weather.js';
-import { setWebGpuOverlaySuppressed } from '../webgpu-tsl-layer.js?v=52';
+import { setWebGpuOverlaySuppressed } from '../webgpu-tsl-layer.js?v=53';
 
 const DEG2RAD = Math.PI / 180.0;
 

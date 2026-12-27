@@ -1,4 +1,4 @@
-// heroin.digital — Plane 08: FLIGHT // High-Fidelity Zero-Key Photorealistic 3D Earth Engine (v52.1)
+// heroin.digital - Plane 08: FLIGHT // High-Fidelity Zero-Key Photorealistic 3D Earth Engine (v52.1)
 // World-Fidelity Architecture:
 // - 7x7 adaptive multi-ring Web Mercator streaming grid (z14-z16 with hysteresis & parent underlay retention)
 // - Exact spherical Web Mercator per-vertex projection (1:1 orthophoto & DEM alignment, zero North-South drift)

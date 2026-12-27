@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Plane 08 · SKY // Psychedelic Sub-Plane — Geometry, Dimension, Ideation, Purpose & Willpower</title>
+<title>Plane 08 · SKY // Psychedelic Sub-Plane - Geometry, Dimension, Ideation, Purpose & Willpower</title>
 <meta name="referrer" content="strict-origin-when-cross-origin" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -47,7 +47,7 @@
   #stage.dragging { cursor: grabbing; }
   .mono { font-family: 'JetBrains Mono', monospace; }
 
-  /* Top Bar — Opaque Obsidian, Zero Backdrop-Filter for 60fps Metal Safety */
+  /* Top Bar - Opaque Obsidian, Zero Backdrop-Filter for 60fps Metal Safety */
   .top-hud {
     position: fixed;
     top: 14px;
@@ -659,7 +659,7 @@ const HALF_Z = SPAN_Z * 0.5;
 const worldRoot = new THREE.Group();
 scene.add(worldRoot);
 
-// 1) PURPOSE — Golden-Cyan Harmonic Meridian Arches & Spine Beacons
+// 1) PURPOSE - Golden-Cyan Harmonic Meridian Arches & Spine Beacons
 const archGroup = [];
 const archGeo = new THREE.TorusGeometry(34, 0.55, 12, 64, Math.PI * 1.35);
 const archMat = createPrismMaterial(0.12, false);
@@ -671,7 +671,7 @@ for (let i = 0; i < 16; i++) {
   archGroup.push(m);
 }
 
-// 2) DIMENSION — True 4D Hypercubes (Tesseracts) projected into 3D
+// 2) DIMENSION - True 4D Hypercubes (Tesseracts) projected into 3D
 const tesseracts = [];
 const tessVerts4D = [];
 for (let i = 0; i < 16; i++) {
@@ -739,7 +739,7 @@ function updateTesseracts(t) {
   }
 }
 
-// 3) GEOMETRY & WILLPOWER — Torus-Knot Wormhole Portals + Sacred Octahedra & Gyroscopes
+// 3) GEOMETRY & WILLPOWER - Torus-Knot Wormhole Portals + Sacred Octahedra & Gyroscopes
 const portals = [];
 const knotGeo = new THREE.TorusKnotGeometry(16, 1.35, 110, 14, 3, 5);
 const knotMat = createPrismMaterial(0.45, false);
@@ -770,7 +770,7 @@ for (let i = 0; i < 28; i++) {
   monoliths.push(m);
 }
 
-// 4) IDEATION — Floating Luminous Thought-Sparks & Star-Filament Field
+// 4) IDEATION - Floating Luminous Thought-Sparks & Star-Filament Field
 const SPARK_COUNT = 1600;
 const sparkPos = new Float32Array(SPARK_COUNT * 3);
 const sparkColors = new Float32Array(SPARK_COUNT * 3);

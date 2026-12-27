@@ -1,4 +1,4 @@
-// heroin.digital v34.0 — Plane Data, Quotes, Examples & Dock Keys (ES Module)
+// heroin.digital v34.0 - Plane Data, Quotes, Examples & Dock Keys (ES Module)
 
 export const PLANE_MARKET_STATS = [
         {
@@ -106,8 +106,8 @@ export const PLANES = [
           ja: {
             tag: '第02層 // 実社会のAI推論 · 3D解析とコーチングの進化',
             pillar: '裏返る四次元セルと分岐する子テッセラクト。壊れる未来を刈り取り、勝つ時間軸だけを現実化する',
-            title: 'ツール、コネクタ、アプリ——次世代モデルがすべて内包していくもの。どれほど激しいノイズの中でも、最も眩い光は貫き通る。',
-            lead: '私たちが集中するのはハーネス、エコシステム、そして業界の揺れ動きに左右されない独立したプロセス——正しいシステムと現場の一次知見・・それこそが他と一線を画す。',
+            title: 'ツール、コネクタ、アプリ：次世代モデルがすべて内包していくもの。どれほど激しいノイズの中でも、最も眩い光は貫き通る。',
+            lead: '私たちが集中するのはハーネス、エコシステム、そして業界の揺れ動きに左右されない独立したプロセス：正しいシステムと現場の一次知見・・それこそが他と一線を画す。',
             offshoots: [
               {
                 seed: '04 // ローカル完結型 3Dリプレイ解析エンジン',
@@ -166,8 +166,8 @@ export const PLANES = [
           ja: {
             tag: '第03層 // 宇宙・地球科学のAI · 実社会のスケール運用',
             pillar: 'AIが地球軌道・太陽系共鳴・銀河暗黒物質・930億光年の膨張方程式をリアルタイム解読する',
-            title: 'ようこそ最前線へ——私たちと共に、重力に抗おう。',
-            lead: '開発し、革新し、反復せよ——圧力や重力に押されてではなく、「限界」と信じる壁の向こうへ挑む渇望から。唯一の敗北は、諦めることだけだ。',
+            title: 'ようこそ最前線へ：私たちと共に、重力に抗おう。',
+            lead: '開発し、革新し、反復せよ：圧力や重力に押されてではなく、「限界」と信じる壁の向こうへ挑む渇望から。唯一の敗北は、諦めることだけだ。',
             offshoots: [
               {
                 seed: '07 // 全米U18 eスポーツリーグ運営の自動化',
@@ -192,7 +192,7 @@ export const PLANES = [
           en: {
             tag: 'PLANE 03 // AI IN SPACE & EARTH SCIENCE · REAL-WORLD SCALE',
             pillar: 'EXOPLANET DISCOVERY · BLACK HOLE IMAGING · SATELLITE WILDFIRE DETECTION',
-            title: 'Welcome to the frontier—come defy gravity alongside us.',
+            title: 'Welcome to the frontier, come defy gravity alongside us.',
             lead: 'Develop, innovate, iterate- not from pressure or gravity, but the desire to push beyond what we believe is “the limit”. The only loss comes from giving up.',
             offshoots: [
               {
@@ -443,7 +443,7 @@ export const PLANES = [
               },
               {
                 seed: 'PROJECT 20 // ALTITUDE SPEED+ & SUBSCRIPTION-NATIVE ORCHESTRATION',
-                product: 'Our model-agnostic take on OpenAI’s Skydive workflow—running across any LLM or agent on flat-rate subscriptions instead of metered API burn.',
+                product: 'Our model-agnostic take on OpenAI’s Skydive workflow, running across any LLM or agent on flat-rate subscriptions instead of metered API burn.',
                 gate: 'Hard 30/60/90-day unit-margin gates decide what scales and what gets cut',
                 snapId: 'altitude-speed-plus'
               },
@@ -482,7 +482,7 @@ export const PLANES = [
                 snapId: 'million-community-billion-clicks'
               },
               {
-                seed: '24 // 知は力なり — 共に学び、より良い未来を築くパートナーへ',
+                seed: '24 // 知は力なり - 共に学び、より良い未来を築くパートナーへ',
                 product: '初期$2,500創業枠（15.25%）、R1 AI基盤枠（月$250-$500）、$10エメラルド挑戦、チップ支援、$4.99市民評議会まで、志を共有する全ての人に扉を開いている。',
                 gate: '下の「支援・出資 / Donate | Invest」から全プロジェクト詳細と協業ロゴを確認可能',
                 snapId: 'multi-sector-b2b-b2c-np'
@@ -492,8 +492,8 @@ export const PLANES = [
           en: {
             tag: 'PLANE 08 // SKY · LIVING STREETS TO GLOBAL 3D CITIES',
             pillar: 'ORANGE COUNTY · OSAKA · SICILY · SEOUL · NEW YORK · PARIS // KNOWLEDGE IS POWER',
-            title: 'Built for people who never stop iterating—on themselves, their software, or a completely radical business model. No gatekeepers required.',
-            lead: 'Dive down to street level where real people walk and live—starting in our Orange County home across Costa Mesa, Newport Harbor, Huntington, Irvine, and Anaheim—then zoom skyward across Osaka, Sicily, Seoul, New York, and Paris. Knowledge is power. We want to work with those who seek more knowledge in the pursuit of self-betterment and the good of humankind.',
+            title: 'Built for people who never stop iterating: on themselves, their software, or a completely radical business model. No gatekeepers required.',
+            lead: 'Dive down to street level where real people walk and live, starting in our Orange County home across Costa Mesa, Newport Harbor, Huntington, Irvine, and Anaheim, then zoom skyward across Osaka, Sicily, Seoul, New York, and Paris. Knowledge is power. We want to work with those who seek more knowledge in the pursuit of self-betterment and the good of humankind.',
             offshoots: [
               {
                 seed: 'PROJECT 22 // BORDERLESS REMOTE TOURNAMENT ADMIN & CLOUD BROADCAST STUDIO',

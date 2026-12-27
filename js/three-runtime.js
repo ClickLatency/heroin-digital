@@ -1,4 +1,4 @@
-// heroin.digital v34.0 — Three.js r172 + WebGPU/TSL + Draco GLTF Runtime Bootstrap
+// heroin.digital v34.0 - Three.js r172 + WebGPU/TSL + Draco GLTF Runtime Bootstrap
 import * as THREE_CORE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';

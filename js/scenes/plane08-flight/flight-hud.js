@@ -1,4 +1,4 @@
-// heroin.digital — Plane 08: SKY // Streamlined Visitor-First Drone HUD
+// heroin.digital - Plane 08: SKY // Streamlined Visitor-First Drone HUD
 // Skinned to heroin.digital design tokens (Space Grotesk + JetBrains Mono, opaque dark obsidian surfaces,
 // zero backdrop-filter for Metal 60fps safety, gold/cyan accents).
 //
@@ -102,7 +102,7 @@ export class FlightHud {
 
     const cityButtonsHtml = HERO_CITIES.map((c, idx) => {
       const label = c.id === 'oc' ? 'OC' : (c.id === 'nyc' ? 'NYC' : c.shortLabel);
-      return `<button type="button" class="p8-city-pill${idx === 0 ? ' active' : ''}" data-city-id="${c.id}" title="Fly to ${c.shortLabel} — ${c.subtitle}">${label}</button>`;
+      return `<button type="button" class="p8-city-pill${idx === 0 ? ' active' : ''}" data-city-id="${c.id}" title="Fly to ${c.shortLabel} - ${c.subtitle}">${label}</button>`;
     }).join('');
 
     hud.innerHTML = `
@@ -438,7 +438,7 @@ export class FlightHud {
         }, 650);
       } catch (err) {
         e.apiStatusMsg.style.color = '#FB7185';
-        e.apiStatusMsg.textContent = `✕ ${err && err.message ? err.message : 'Connection failed — restored Zero-Key Earth 3D.'}`;
+        e.apiStatusMsg.textContent = `✕ ${err && err.message ? err.message : 'Connection failed - restored Zero-Key Earth 3D.'}`;
       } finally {
         e.apiActivateBtn.disabled = false;
       }
@@ -524,7 +524,7 @@ export class FlightHud {
       });
     } catch (err) {
       if (err && err.name === 'AbortError') return;
-      resBox.innerHTML = `<div class="p8-search-msg mono">SEARCH OFFLINE — USE CITY PILLS OR MAP</div>`;
+      resBox.innerHTML = `<div class="p8-search-msg mono">SEARCH OFFLINE - USE CITY PILLS OR MAP</div>`;
     }
   }
 
@@ -533,7 +533,7 @@ export class FlightHud {
     const meta = this.callbacks.getGoogleKeyMeta ? this.callbacks.getGoogleKeyMeta() : {};
     this.els.apiSessionCheck.checked = Boolean(meta.rememberInSession);
     this.els.apiKeyInput.placeholder = meta.hasKey
-      ? `Saved in session (${meta.masked}) — paste new or click Activate`
+      ? `Saved in session (${meta.masked}) - paste new or click Activate`
       : 'Paste Google Maps Platform API Key (AIza...)';
     this.els.apiStatusMsg.style.color = meta.active ? '#34D399' : '#90E0EF';
     this.els.apiStatusMsg.textContent = meta.active

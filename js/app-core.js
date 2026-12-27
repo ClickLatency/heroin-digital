@@ -1,4 +1,4 @@
-// heroin.digital v34.0 — Core Interactive 7-Plane Application (ES Module, Three.js r172)
+// heroin.digital v34.0 - Core Interactive 7-Plane Application (ES Module, Three.js r172)
 import { THREE, createDracoGltfLoader } from './three-runtime.js';
 import {
   PLANE_MARKET_STATS,
@@ -8,7 +8,7 @@ import {
   PLANE_EXAMPLES,
   EXTRA_PLANE_EXAMPLES,
   PLANE_DOCK_KEYS
-} from './data/planes-data.js?v=52';
+} from './data/planes-data.js?v=53';
 import {
   ABOUT_DOSSIER,
   DEAL_HORIZONS,
@@ -19,7 +19,7 @@ import {
   ALLOWED_PAY_HOSTS,
   DISPATCH_POSTS,
   DEFAULT_SEED_VOUCHES
-} from './data/investor-data.js?v=52';
+} from './data/investor-data.js?v=53';
 import { REDTEAM_GITHUB_VAULT } from './data/redteam-vault.js';
 import {
   MODERN_CHORDS,
@@ -2417,7 +2417,7 @@ export function startAppCore() {
         rg.add(hitBand);
         portalCipherHitMeshes.push(hitBand);
 
-        // Glowing 3D Crystal Alignment Beacon mounted at 12 o'clock (y = +rad) — always visible above membrane
+        // Glowing 3D Crystal Alignment Beacon mounted at 12 o'clock (y = +rad) - always visible above membrane
         const beaconMat = new THREE.MeshStandardMaterial({
           color: 0xffffff, emissive: sp.col, emissiveIntensity: 3.4, metalness: 0.08, roughness: 0.08, depthTest: false
         });
@@ -2542,17 +2542,17 @@ export function startAppCore() {
       const portalGears = [];
       const portalEnergyConduits = [];
       const gearSpecs = [
-        // Tier 1 (1/3 aligned — Gold flank primary drives + lower idlers)
+        // Tier 1 (1/3 aligned - Gold flank primary drives + lower idlers)
         { tier: 1, x: -3.55, y:  0.85, inR: 0.24, outR: 0.66, teeth: 14, dir:  1, speed: 1.4, col: 0xd4a373, em: 0xf59e0b },
         { tier: 1, x:  3.55, y:  0.85, inR: 0.24, outR: 0.66, teeth: 14, dir: -1, speed: 1.4, col: 0xd4a373, em: 0xf59e0b },
         { tier: 1, x: -3.45, y: -0.35, inR: 0.16, outR: 0.44, teeth: 10, dir: -1, speed: 2.0, col: 0x94a3b8, em: 0xf8c471 },
         { tier: 1, x:  3.45, y: -0.35, inR: 0.16, outR: 0.44, teeth: 10, dir:  1, speed: 2.0, col: 0x94a3b8, em: 0xf8c471 },
-        // Tier 2 (2/3 aligned — Cyan planetary pinions & upper crown dials)
+        // Tier 2 (2/3 aligned - Cyan planetary pinions & upper crown dials)
         { tier: 2, x: -2.85, y:  2.28, inR: 0.20, outR: 0.56, teeth: 12, dir: -1, speed: 2.5, col: 0x38bdf8, em: 0x0ea5e9 },
         { tier: 2, x:  2.85, y:  2.28, inR: 0.20, outR: 0.56, teeth: 12, dir:  1, speed: 2.5, col: 0x38bdf8, em: 0x0ea5e9 },
         { tier: 2, x: -2.65, y: -1.85, inR: 0.22, outR: 0.58, teeth: 12, dir:  1, speed: 2.3, col: 0x64748b, em: 0x38bdf8 },
         { tier: 2, x:  2.65, y: -1.85, inR: 0.22, outR: 0.58, teeth: 12, dir: -1, speed: 2.3, col: 0x64748b, em: 0x38bdf8 },
-        // Tier 3 (3/3 aligned — Full kinetic overdrive flywheels & crown escapement)
+        // Tier 3 (3/3 aligned - Full kinetic overdrive flywheels & crown escapement)
         { tier: 3, x: -1.65, y:  3.25, inR: 0.18, outR: 0.48, teeth: 10, dir:  1, speed: 4.2, col: 0xa78bfa, em: 0x5efce8 },
         { tier: 3, x:  1.65, y:  3.25, inR: 0.18, outR: 0.48, teeth: 10, dir: -1, speed: 4.2, col: 0xa78bfa, em: 0x5efce8 },
         { tier: 3, x:  0.00, y: -3.48, inR: 0.34, outR: 0.78, teeth: 16, dir:  1, speed: 3.6, col: 0x5efce8, em: 0x10b981 },
@@ -5551,7 +5551,7 @@ export function startAppCore() {
               const root = gltf.scene;
               if (!root) return;
 
-              // Upgrade PBR skin/fabric/hair materials — keep 100% authentic natural human textures (never tint green!)
+              // Upgrade PBR skin/fabric/hair materials - keep 100% authentic natural human textures (never tint green!)
               root.traverse((ch) => {
                 if (ch.isMesh) {
                   ch.castShadow = true;
@@ -5662,7 +5662,7 @@ export function startAppCore() {
 
       // 5 Realistic Human Body-Language & Stance Presets in Upright Character Space (+X = char left, -X = char right, +Y = up, +Z = forward)
       const HOLO_EMOTION_POSES = [
-        // 0: FEAR & THREAT VIGILANCE — guarded defensive stance, weight slightly back, forearms raised protectively
+        // 0: FEAR & THREAT VIGILANCE - guarded defensive stance, weight slightly back, forearms raised protectively
         {
           spPitch: -0.06, spYaw: -0.08, spRoll: 0.02, hdPitch: 0.06, hdYaw: 0.18, hipDrop: -0.035,
           uL: [0.30, -0.78, 0.42], fL: [-0.14, 0.36, 0.88],
@@ -5670,7 +5670,7 @@ export function startAppCore() {
           thL: [0.06, -0.98, 0.15], shL: [0.05, -0.98, -0.14],
           thR: [-0.08, -0.98, 0.12], shR: [-0.06, -0.98, -0.14]
         },
-        // 1: ISOLATION & SOCIAL PAIN — introspective bowed gaze, shoulders drawn in, arms folded across torso
+        // 1: ISOLATION & SOCIAL PAIN - introspective bowed gaze, shoulders drawn in, arms folded across torso
         {
           spPitch: 0.16, spYaw: 0.02, spRoll: -0.03, hdPitch: 0.28, hdYaw: -0.08, hipDrop: -0.02,
           uL: [0.20, -0.88, 0.34], fL: [-0.62, 0.12, 0.68],
@@ -5678,7 +5678,7 @@ export function startAppCore() {
           thL: [0.04, -0.99, 0.05], shL: [0.04, -0.99, -0.06],
           thR: [-0.05, -0.99, 0.04], shR: [-0.05, -0.99, -0.06]
         },
-        // 2: CURIOSITY & DOPAMINE DRIVE — confident engaged lean, chin lifted, right hand raised in expressive point/focus
+        // 2: CURIOSITY & DOPAMINE DRIVE - confident engaged lean, chin lifted, right hand raised in expressive point/focus
         {
           spPitch: 0.07, spYaw: 0.10, spRoll: 0.02, hdPitch: -0.10, hdYaw: -0.10, hipDrop: 0.0,
           uL: [0.22, -0.96, -0.04], fL: [0.14, -0.88, 0.44],
@@ -5686,7 +5686,7 @@ export function startAppCore() {
           thL: [0.05, -0.99, -0.04], shL: [0.05, -0.99, -0.08],
           thR: [-0.08, -0.98, 0.12], shR: [-0.07, -0.99, -0.05]
         },
-        // 3: BELONGING & TRUST — natural relaxed Vice-City street contrapposto stance, open receptive arms
+        // 3: BELONGING & TRUST - natural relaxed Vice-City street contrapposto stance, open receptive arms
         {
           spPitch: -0.02, spYaw: -0.04, spRoll: 0.03, hdPitch: -0.04, hdYaw: 0.04, hipDrop: 0.0,
           uL: [0.30, -0.92, 0.16], fL: [0.24, -0.76, 0.58],
@@ -5694,7 +5694,7 @@ export function startAppCore() {
           thL: [0.07, -0.99, 0.04], shL: [0.07, -0.99, -0.04],
           thR: [-0.04, -0.99, 0.02], shR: [-0.04, -0.99, -0.03]
         },
-        // 4: SOVEREIGN FLOW & MASTERY — composed grounded posture, relaxed natural arms at sides, steady gaze
+        // 4: SOVEREIGN FLOW & MASTERY - composed grounded posture, relaxed natural arms at sides, steady gaze
         {
           spPitch: 0.0, spYaw: 0.05, spRoll: -0.02, hdPitch: -0.03, hdYaw: -0.04, hipDrop: 0.0,
           uL: [0.21, -0.97, 0.03], fL: [0.12, -0.92, 0.36],
@@ -7332,7 +7332,7 @@ export function startAppCore() {
       laOcGroup.add(cryptoRing);
 
       // 4) ICONIC LOS ANGELES ARCHITECTURAL LANDMARKS (6th St Viaduct Arches · Walt Disney Concert Hall · Griffith Observatory)
-      // 4A) 6th Street Viaduct ("Ribbon of Light" — 6 glowing tilted concrete arches spanning the LA Arts District!)
+      // 4A) 6th Street Viaduct ("Ribbon of Light" - 6 glowing tilted concrete arches spanning the LA Arts District!)
       const sixthStGrp = new THREE.Group();
       sixthStGrp.position.set(11.4, 0.03, -15.2);
       const sixthDeck = new THREE.Mesh(
@@ -7361,7 +7361,7 @@ export function startAppCore() {
       }
       laOcGroup.add(sixthStGrp);
 
-      // 4B) Walt Disney Concert Hall (Bunker Hill — sweeping brushed silver-titanium curved sails!)
+      // 4B) Walt Disney Concert Hall (Bunker Hill - sweeping brushed silver-titanium curved sails!)
       const disneyHallGrp = new THREE.Group();
       disneyHallGrp.position.set(11.6, 0.03, -9.2);
       const titaniumMat = new THREE.MeshPhysicalMaterial({
@@ -7997,7 +7997,7 @@ export function startAppCore() {
       registerPin(6, 6.8, 5.4, -16.5, 'DTLA摩天楼と6番街バイアダクトへ加速', 'B2B・B2C・非営利の3車線が複利合流する本線', 'DTLA SKYLINE & 6TH ST VIADUCT', 'B2B, D2C & Non-Profit lanes compounding across Los Angeles');
 
       // =====================================================================
-      // WORLD 6 (PLANE 08 — SKY): PHOTOREALISTIC 1080P 3D EARTH & GOOGLE 3D TILES ENGINE
+      // WORLD 6 (PLANE 08 - SKY): PHOTOREALISTIC 1080P 3D EARTH & GOOGLE 3D TILES ENGINE
       // =====================================================================
       const w6 = new THREE.Group();
       w6.visible = false;
@@ -11474,7 +11474,7 @@ export function startAppCore() {
                 a.target = '_blank';
                 a.rel = 'noopener noreferrer';
                 a.style.cssText = 'color:#6EE7B7; text-decoration:underline; font-weight:700;';
-                a.textContent = (payload.handle ? `${payload.handle} — ` : '') + safeUrl + ' ↗';
+                a.textContent = (payload.handle ? `${payload.handle} - ` : '') + safeUrl + ' ↗';
                 outEl.appendChild(a);
                 if (payload.note) {
                   const n = document.createElement('div');
@@ -12899,7 +12899,7 @@ export function startAppCore() {
         warpRafId = requestAnimationFrame(stepWarp);
       }
 
-      // Plane 08: Sky — Dedicated Inline Drone Launch Bar (visible ONLY on Plane 08!)
+      // Plane 08: Sky - Dedicated Inline Drone Launch Bar (visible ONLY on Plane 08!)
       (function mountPlane08DroneEngineBar() {
         const stage = document.getElementById('storyStage');
         if (!stage || document.getElementById('p8SkyEngineBar')) return;
@@ -12944,7 +12944,7 @@ export function startAppCore() {
         jumpSegWrap.appendChild(b);
       });
 
-      // Keyboard quick-jump (1-8 & ArrowLeft/ArrowRight — completely safe when modals or text inputs are active!)
+      // Keyboard quick-jump (1-8 & ArrowLeft/ArrowRight - completely safe when modals or text inputs are active!)
       window.addEventListener('keydown', e => {
         if (gateOpen || revealRunning || aboutOpen || briefingOpen || arenaOpen || dispatchOpen || vouchOpen || koanOpen) return;
         const ae = document.activeElement;
@@ -13477,7 +13477,7 @@ export function startAppCore() {
             if (toast) {
               toast.textContent = (lang === 'ja')
                 ? `${labelName} の直接決済枠は現在個別案内中です。kazzfortnite@gmail.com をコピーしました（メールまたは3/9 Founder達成で即時発行）。`
-                : `${labelName} checkout is currently issued directly—copied kazzfortnite@gmail.com to clipboard (or unlock automatically at 3/9 Founder System).`;
+                : `${labelName} checkout is currently issued directly; copied kazzfortnite@gmail.com to clipboard (or unlock automatically at 3/9 Founder System).`;
             }
           });
         }
@@ -13660,25 +13660,25 @@ export function startAppCore() {
         setM('mf1Title', 'コピペ量産と平均点の焼き直しには、もううんざりだ。', 'I’m sick of the copy-paste slop.');
         setM('mf1Body',
           '2026年のネットを開けば、3秒で気づく。どこのローンチも同じテンプレ、同じコピペばかりで、正直あの「平均点の焼き直し」には吐き気がする。借り物の映像、誰かが代筆した綺麗な挨拶、金で買った拍手、まだ1人も救っていないのに数十億円を名乗るスライド。テンプレの後ろに隠れた瞬間、「中身に本気じゃない」と自分でバラしているようなものだ。見栄はいくらでも盛れるが、美意識と本物の仕事、そして不都合な真実を言う覚悟だけは誤魔化せない。',
-          'Open any launch page in 2026 and you can feel it in three seconds. Everyone uses the same shit, the same damn copy-paste, and honestly—that median-average regurgitation makes me sick. Borrowed sizzle reels, ghostwritten LinkedIn speeches, paid hype, and founders waving around fifty-million-dollar decks before they’ve helped a single real person. When you hide behind a template, you’re telling the room you don’t actually give a damn about what’s inside. You can fake a lot of things online, but you can’t fake taste, real work, or telling the truth when it’s uncomfortable.'
+          'Open any launch page in 2026 and you can feel it in three seconds. Everyone uses the same shit, the same damn copy-paste, and honestly, that median-average regurgitation makes me sick. Borrowed sizzle reels, ghostwritten LinkedIn speeches, paid hype, and founders waving around fifty-million-dollar decks before they’ve helped a single real person. When you hide behind a template, you’re telling the room you don’t actually give a damn about what’s inside. You can fake a lot of things online, but you can’t fake taste, real work, or telling the truth when it’s uncomfortable.'
         );
         setM('mf2Num', '第二条 // 主役は人間、機械は裏方', 'ARTICLE II // PEOPLE FIRST, MACHINES IN THE BACK');
         setM('mf2Title', '技術は裏方に引っ込んでいろ。', 'Put the tech in the background where it belongs.');
         setM('mf2Body',
           'シリコンバレーの半分は、人間をボトルネック扱いしてソフトを主役に据えたがる。完全に逆だ。良い道具は黙って裏方に回り、泥臭い雑務を片づけて、現場の人間が本来の仕事に集中できるようにするものだ。AIハーネスもハードウェア計測もデータベースも、目的は一つ。コーチや作り手や親から時間を奪う雑用とバグを潰し、目の前の相手と向き合うときに100%の自分でいられるようにするためだ。',
-          'Half of Silicon Valley talks like humans are the bottleneck and software is the main character. That’s backwards. Good tools should stay out of the way—quiet, dependable, doing the ugly grunt work behind the scenes so the person in the room can actually do their job. Our AI harnesses, hardware telemetry, and databases exist for one reason: to kill the busywork and broken tooling that drain coaches, builders, and parents, so when someone sits down across from you, they get all of your attention—not half of it while you fight a spreadsheet.'
+          'Half of Silicon Valley talks like humans are the bottleneck and software is the main character. That’s backwards. Good tools should stay out of the way: quiet, dependable, doing the ugly grunt work behind the scenes so the person in the room can actually do their job. Our AI harnesses, hardware telemetry, and databases exist for one reason: to kill the busywork and broken tooling that drain coaches, builders, and parents, so when someone sits down across from you, they get all of your attention, not half of it while you fight a spreadsheet.'
         );
         setM('mf3Num', '第三条 // 現場の床から直接語る（GO DIRECT）', 'ARTICLE III // GOING DIRECT FROM THE FLOOR');
         setM('mf3Title', '6年間、毎日現場に立った事実はプレスリリース千本に勝つ。', 'Six years on the floor beats a thousand press releases.');
         setM('mf3Body',
           '大企業には予算も広報代理店も立派な肩書もある。好きにやればいい。私はここ6年間、XP League Orange County、大会運営（Tournament Administration）、リモート配信スタジオ（Remote Broadcasting Studio）、ライブeスポーツ制作の現地・オンラインスタッフやコーチ陣と一緒に、毎日欠かさず現場に立ち、本物の家族や若い選手たちと向き合ってきた。6年分の「毎日」だけは金で買えない。私たちが作っているものは全部、スライドの上の空想じゃなく、その現場の課題を潰す中から生まれた。',
-          'Big incumbents have deeper pockets, louder PR agencies, and shinier logos. Fine. Let them have the press releases. For the past six years, I’ve been on the floor every single day alongside our local and online XP League Orange County, Tournament Administration, Remote Broadcasting Studio, and Live Esports Production staff and coaches—working directly with real families and young competitors. Nobody can buy six years of showing up. Everything we’re shipping came out of fixing real headaches in that room, not guessing from a pitch deck.'
+          'Big incumbents have deeper pockets, louder PR agencies, and shinier logos. Fine. Let them have the press releases. For the past six years, I’ve been on the floor every single day alongside our local and online XP League Orange County, Tournament Administration, Remote Broadcasting Studio, and Live Esports Production staff and coaches, working directly with real families and young competitors. Nobody can buy six years of showing up. Everything we’re shipping came out of fixing real headaches in that room, not guessing from a pitch deck.'
         );
         setM('mf4Num', '第四条 // 仲介なし、領収書は全部出す', 'ARTICLE IV // NO GATEKEEPERS, ALL RECEIPTS');
         setM('mf4Title', '言い訳もフィルターもなし。私からあなたへ直接届ける。', 'One body of work, straight from me to you.');
         setM('mf4Body',
           '育成の現場、本物の居場所、決定論的なソフト検証、独自エッジハード、そして領収書まで全部公開する$2,500の負債整理がなぜ同じページに並んでいるのかとよく聞かれる。全部、同じ一つの賭けだからだ。誤魔化さず、作り込みに執着し、門番に頭を下げずにゼロから本物を築けるという証明。仲介人も、綺麗な言い換えも、企業のフィルターもいらない。私自身の言葉で、直接あなたに話している。',
-          'People sometimes ask how youth coaching, real community, deterministic software verification, custom edge hardware, and a $2,500 personal-debt-clearance ask—with every single receipt posted in public—belong on the same page. Because it’s all the same bet: that you can tell the plain truth, care obsessively about the craft, and build something real from scratch without begging gatekeepers for permission. No middlemen, no spin, no corporate filter. I’m talking straight to you.'
+          'People sometimes ask how youth coaching, real community, deterministic software verification, custom edge hardware, and a $2,500 personal-debt-clearance ask (with every single receipt posted in public) belong on the same page. Because it’s all the same bet: that you can tell the plain truth, care obsessively about the craft, and build something real from scratch without begging gatekeepers for permission. No middlemen, no spin, no corporate filter. I’m talking straight to you.'
         );
       }
 
@@ -14450,7 +14450,7 @@ export function startAppCore() {
           arenaTicketLabel = 'VIP 6-DIGIT FREE TICKET (' + raw + ')';
           savePendingRoll({ code: raw, tier: 'emerald', card1: null, deck: null, ts: new Date().toISOString() });
           vipSixInp.value = '';
-          if (vipSixMsg) vipSixMsg.innerHTML = '<span style="color:#5EFCE8; font-weight:700;">✦ +1 FREE OFFICIAL EMERALD TICKET ACTIVATED — DEAL YOUR HAND BELOW!</span>';
+          if (vipSixMsg) vipSixMsg.innerHTML = '<span style="color:#5EFCE8; font-weight:700;">✦ +1 FREE OFFICIAL EMERALD TICKET ACTIVATED - DEAL YOUR HAND BELOW!</span>';
           flipPhase = 'idle';
           card1 = null;
           chosenSuits.clear();
@@ -15614,7 +15614,7 @@ copyEmailBtn.addEventListener('click', () => {
           if (spinTag) spinTag.textContent = isJa ? '🎁 ゲスト署名特典 // 署名を残すと「無料公式チケット1枚」進呈！' : '🎁 GUEST VOUCH REWARD // LEAVE A VOUCH FOR 1× FREE TICKET';
           if (spinCopy) spinCopy.textContent = isJa
             ? 'ゲストのまま署名（Vouch）を刻むと、公式プラチナ無料挑戦チケット1枚（勝率0.078%・1/1,275の大穴・1.5%枠）を獲得！事前の会員登録は不要で、当選した時だけアカウントを作成して権利を請求できます。'
-            : 'Leave a Signed Vouch as a guest to earn 1× FREE Official Platinum Ticket (0.078% · 1 in 1,275 Hail-Mary shot at a 1.5% slot; $10 unlocks 11.53% Emerald). Zero upfront registration—create an account only if you win!';
+            : 'Leave a Signed Vouch as a guest to earn 1× FREE Official Platinum Ticket (0.078% · 1 in 1,275 Hail-Mary shot at a 1.5% slot; $10 unlocks 11.53% Emerald). Zero upfront registration: create an account only if you win!';
           if (goBtn) {
             goBtn.textContent = isJa ? '署名して無料チケット獲得 ✦' : 'LEAVE VOUCH FOR 1× TICKET ✦';
             goBtn.onclick = () => { closeArena(); openVouchModal('manual'); };

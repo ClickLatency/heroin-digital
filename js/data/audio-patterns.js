@@ -1,4 +1,4 @@
-// heroin.digital v34.0 — 4-Movement Sequencer Chords, Volume Ladder & Guitar Patterns (ES Module)
+// heroin.digital v34.0 - 4-Movement Sequencer Chords, Volume Ladder & Guitar Patterns (ES Module)
 
 export const MODERN_CHORDS = [
         {

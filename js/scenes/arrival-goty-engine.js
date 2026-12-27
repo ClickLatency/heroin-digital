@@ -1,4 +1,4 @@
-// heroin.digital v49.0 — Photorealistic Unreal-Style 3D Raymarched Backrooms Desk & Shallow-DOF Lens Engine
+// heroin.digital v49.0 - Photorealistic Unreal-Style 3D Raymarched Backrooms Desk & Shallow-DOF Lens Engine
 // Physically anchors the weathered ProSync P70 / Kanonic 4:3 CRT monitor onto a textured Backrooms desk
 // with tangled VGA/power cables, red-LED surge strip, knocked-over bottle, left graffiti wall,
 // warm-yellow damp chevron Level-0 corridor & buzzing fluorescent ceiling lights in f/1.8 Vogel-disk bokeh.

@@ -1,4 +1,4 @@
-// heroin.digital — Plane 08: FLIGHT // Guided Tour <-> Free-Fly Drone Physics Controller
+// heroin.digital - Plane 08: FLIGHT // Guided Tour <-> Free-Fly Drone Physics Controller
 // - Flight Modes: CINE [1] (ultra-smooth cinema pans), NORMAL [2] (balanced), SPORT [3] (high-speed agile banking)
 // - Controls: W/A/S/D horizontal, Space/E ascend, Shift/Q descend, mouse drag or pointer-lock 360 free-look,
 //             scroll wheel speed/FOV, 1/2/3 mode switch, R resume guided tour, H clean-feed HUD toggle

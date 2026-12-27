@@ -1,4 +1,4 @@
-// heroin.digital — Plane 08: FLIGHT // True 1080p (1920x1080) Render Lock, PNG Snapshot & 60fps WebM Recorder
+// heroin.digital - Plane 08: FLIGHT // True 1080p (1920x1080) Render Lock, PNG Snapshot & 60fps WebM Recorder
 // - 1080P toggle locks internal rendering buffer strictly to 1920x1080 (pixelRatio = 1, aspect = 16/9)
 //   while scaling cleanly to fit the browser viewport (aspect-locked 16:9 letterbox / contain)
 // - Snapshot (PNG): exports a crisp 1920x1080 canvas-only PNG frame (zero HUD clutter)

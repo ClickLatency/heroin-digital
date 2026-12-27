@@ -1,4 +1,4 @@
-// heroin.digital — Plane 08: FLIGHT // 66-Second 6-City Guided Tour Director & Living-City Actors
+// heroin.digital - Plane 08: FLIGHT // 66-Second 6-City Guided Tour Director & Living-City Actors
 // - Hero Cities (66s total = 11.0s per city):
 //     1. Orange County (Costa Mesa / Newport Coast)
 //     2. Osaka (Umeda / Dotonbori)

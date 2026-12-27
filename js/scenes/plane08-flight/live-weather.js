@@ -1,4 +1,4 @@
-// heroin.digital — Plane 08: SKY // Real-Time Weather & Visibility Service (Open-Meteo, Zero API Key)
+// heroin.digital - Plane 08: SKY // Real-Time Weather & Visibility Service (Open-Meteo, Zero API Key)
 // Fetches live temperature, WMO weather code, cloud cover, visibility (meters), precipitation,
 // snowfall, wind speed/direction, and local solar time for any (lat, lng).
 

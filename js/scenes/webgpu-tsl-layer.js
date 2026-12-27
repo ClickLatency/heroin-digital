@@ -1,4 +1,4 @@
-// heroin.digital v52.2 — Native Three.js r172 WebGPU + TSL Layer & Physically Grounded Flight Atmosphere
+// heroin.digital v52.2 - Native Three.js r172 WebGPU + TSL Layer & Physically Grounded Flight Atmosphere
 // World-Fidelity Visual Architecture:
 //   - Multi-component Rayleigh + compressed Henyey-Greenstein Mie (g = 0.86) + Chappuis Ozone Sky Scattering
 //   - Non-periodic 4-azimuth FBM Fresnel Ocean at y = 0.0 (zero Cartesian moiré, zero shoreline Z-scalloping,

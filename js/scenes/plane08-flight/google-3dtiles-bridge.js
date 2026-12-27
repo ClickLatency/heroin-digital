@@ -1,4 +1,4 @@
-// heroin.digital — Plane 08: SKY // High-Fidelity Lazy-Loaded CesiumJS + Google Photorealistic 3D Tiles Bridge (v52.2)
+// heroin.digital - Plane 08: SKY // High-Fidelity Lazy-Loaded CesiumJS + Google Photorealistic 3D Tiles Bridge (v52.2)
 // World-Fidelity Architecture:
 // - Zero upfront cost: lazy-loads CesiumJS 1.119.0 only when a Google Maps Platform API key is supplied
 // - Crisp 1080p Photorealistic 3D Tiles tuning:

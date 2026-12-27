@@ -1,5 +1,5 @@
 // AES-256-GCM encrypted vault for the Restricted / Red-Team GitHub account.
-// Sealed locally via seal_redteam_vault.mjs — zero plaintext handle or password stored.
+// Sealed locally via seal_redteam_vault.mjs - zero plaintext handle or password stored.
 export const REDTEAM_GITHUB_VAULT = {
   sealed: true,
   iterations: 150000,
