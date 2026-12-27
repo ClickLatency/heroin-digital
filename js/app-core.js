@@ -13657,28 +13657,28 @@ export function startAppCore() {
           '“One person plus the truth is a majority. And as Cicero wrote two thousand years ago: it is a great joy to look up at the stars tonight, and infinitely better to look at them beside friends you trust.”'
         );
         setM('mf1Num', '第一条 // 偽物とテンプレートが溢れる時代に', 'ARTICLE I // EVERYTHING FEELS FAKE NOW');
-        setM('mf1Title', '私たちは「誰も愛していない量産品」を作らない。', 'We refuse to build another orphan template.');
+        setM('mf1Title', 'コピペ量産と平均点の焼き直しには、もううんざりだ。', 'I’m sick of the copy-paste slop.');
         setM('mf1Body',
-          '2026年のインターネットを見渡せば、同じような借物の映像、AIが自動生成した無機質な美辞麗句、買われた拡散数、そして1人の人間も幸せにしていないうちから数十億円の価値を装うスライドばかりが並んでいます。言葉を偽る組織は、中身に愛がないことを自ら告白しています。美意識、手触りのある職人技、そして徹底した正直さだけは偽装できません。それこそが本物を見分ける唯一のスコアボードです。',
-          'Look around the internet in 2026. Every launch uses the same borrowed video, the same rented AI prose, the same bought applause, and the same hollow pitch deck pretending to be worth fifty million dollars before serving a single human being. When a company fakes its voice, it tells you nobody actually loves what is inside. Beauty, craft, and radical honesty cannot be faked. They are the scoreboard.'
+          '2026年のネットを開けば、3秒で気づく。どこのローンチも同じテンプレ、同じコピペばかりで、正直あの「平均点の焼き直し」には吐き気がする。借り物の映像、誰かが代筆した綺麗な挨拶、金で買った拍手、まだ1人も救っていないのに数十億円を名乗るスライド。テンプレの後ろに隠れた瞬間、「中身に本気じゃない」と自分でバラしているようなものだ。見栄はいくらでも盛れるが、美意識と本物の仕事、そして不都合な真実を言う覚悟だけは誤魔化せない。',
+          'Open any launch page in 2026 and you can feel it in three seconds. Everyone uses the same shit, the same damn copy-paste, and honestly—that median-average regurgitation makes me sick. Borrowed sizzle reels, ghostwritten LinkedIn speeches, paid hype, and founders waving around fifty-million-dollar decks before they’ve helped a single real person. When you hide behind a template, you’re telling the room you don’t actually give a damn about what’s inside. You can fake a lot of things online, but you can’t fake taste, real work, or telling the truth when it’s uncomfortable.'
         );
-        setM('mf2Num', '第二条 // 主役は常に「人間」であり、技術ではない', 'ARTICLE II // THE HUMAN IS THE HERO, NEVER THE MACHINE');
-        setM('mf2Title', '人間の可能性を拡張する「知性の自転車」を、静かな黒子として。', 'A bicycle for human capability, quiet in the background.');
+        setM('mf2Num', '第二条 // 主役は人間、機械は裏方', 'ARTICLE II // PEOPLE FIRST, MACHINES IN THE BACK');
+        setM('mf2Title', '技術は裏方に引っ込んでいろ。', 'Put the tech in the background where it belongs.');
         setM('mf2Body',
-          'ディストピアの物語はいつも「機械」を主役に据え、人間に「乗り遅れるな、さもなくば轢かれるぞ」と脅しをかけます。しかし私たちが本当に生きたい未来では、主役はいつだって人間であり、優れた技術は電気や空気のように静かに背後へ溶け込みます。私たちがAI検証基盤やエッジ機器やデータベースを築くのは、指導者や親や作り手を置き換えるためではありません。雑務とシステム障害を取り除き、目の前の人間に100%の熱量で向き合える時間を取り戻すためです。',
-          'Every dystopian story puts the machine in the foreground and tells human beings to get on the tracks or get out of the way. Every future worth living in puts human beings in the center and makes technology ambient, reliable, and invisible. We do not build AI harnesses, hardware telemetry, and clean databases to replace coaches, builders, or parents. We build them to strip away administrative rot and software failure so a leader can look the person across from them in the eye and give them 100% of their presence.'
+          'シリコンバレーの半分は、人間をボトルネック扱いしてソフトを主役に据えたがる。完全に逆だ。良い道具は黙って裏方に回り、泥臭い雑務を片づけて、現場の人間が本来の仕事に集中できるようにするものだ。AIハーネスもハードウェア計測もデータベースも、目的は一つ。コーチや作り手や親から時間を奪う雑用とバグを潰し、目の前の相手と向き合うときに100%の自分でいられるようにするためだ。',
+          'Half of Silicon Valley talks like humans are the bottleneck and software is the main character. That’s backwards. Good tools should stay out of the way—quiet, dependable, doing the ugly grunt work behind the scenes so the person in the room can actually do their job. Our AI harnesses, hardware telemetry, and databases exist for one reason: to kill the busywork and broken tooling that drain coaches, builders, and parents, so when someone sits down across from you, they get all of your attention—not half of it while you fight a spreadsheet.'
         );
-        setM('mf3Num', '第三条 // 現場の床から、直接あなたへ（GO DIRECT）', 'ARTICLE III // GOING DIRECT FROM THE ARENA FLOOR');
-        setM('mf3Title', '6年間、毎日現場に立ち続けた事実だけが言葉に重みを与える。', 'Six years of showing up every single day beats any press release.');
+        setM('mf3Num', '第三条 // 現場の床から直接語る（GO DIRECT）', 'ARTICLE III // GOING DIRECT FROM THE FLOOR');
+        setM('mf3Title', '6年間、毎日現場に立った事実はプレスリリース千本に勝つ。', 'Six years on the floor beats a thousand press releases.');
         setM('mf3Body',
-          '巨大な既存企業は資金も人員も広報網も持っています。小さな挑戦者がそれを覆す唯一の武器は、圧倒的な熱量と現場の真実です。私はここ6年間、XP League Orange County、大会運営（Tournament Administration）、リモート配信スタジオ（Remote Broadcasting Studio）、ライブeスポーツ制作の現地・オンラインスタッフやコーチ陣と共に、毎日欠かさず現場に立ち、家族や若い選手たちと向き合い続けてきました。毎日の継続だけは誰にも偽装できません。私たちが作るすべての仕組みは、机上の空論ではなくこの現場の汗から生まれています。',
-          'Incumbents have bigger budgets, louder intermediaries, and polished credentials. An insurgent movement wins on intensity and proximity to truth. For the last 6 years, alongside our local and online XP League Orange County, Tournament Administration, Remote Broadcasting Studio, and Live Esports Production staff and coaches, I have shown up every single day to serve real families and young competitors. You cannot fake daily presence. Every tool we are building grows out of real sweat on that floor, not a whiteboard fantasy.'
+          '大企業には予算も広報代理店も立派な肩書もある。好きにやればいい。私はここ6年間、XP League Orange County、大会運営（Tournament Administration）、リモート配信スタジオ（Remote Broadcasting Studio）、ライブeスポーツ制作の現地・オンラインスタッフやコーチ陣と一緒に、毎日欠かさず現場に立ち、本物の家族や若い選手たちと向き合ってきた。6年分の「毎日」だけは金で買えない。私たちが作っているものは全部、スライドの上の空想じゃなく、その現場の課題を潰す中から生まれた。',
+          'Big incumbents have deeper pockets, louder PR agencies, and shinier logos. Fine. Let them have the press releases. For the past six years, I’ve been on the floor every single day alongside our local and online XP League Orange County, Tournament Administration, Remote Broadcasting Studio, and Live Esports Production staff and coaches—working directly with real families and young competitors. Nobody can buy six years of showing up. Everything we’re shipping came out of fixing real headaches in that room, not guessing from a pitch deck.'
         );
-        setM('mf4Num', '第四条 // 点と点を結ぶ「一つの生涯事業」', 'ARTICLE IV // THE SPACE BETWEEN THE FACTS');
-        setM('mf4Title', '創業者から、人々へ。生涯をかけて積み上げる最後の城。', 'Why this is one lifelong work, by the founder, for the people.');
+        setM('mf4Num', '第四条 // 仲介なし、領収書は全部出す', 'ARTICLE IV // NO GATEKEEPERS, ALL RECEIPTS');
+        setM('mf4Title', '言い訳もフィルターもなし。私からあなたへ直接届ける。', 'One body of work, straight from me to you.');
         setM('mf4Body',
-          'なぜ日々の育成現場、マズロー第3階層の「居場所と結束」、決定論的AIハーネス、エッジ基板、そして領収書まで100%公開する初期$2,500の負債整理ラウンドが一つに繋がっているのか。それは、立ち位置を日替わりで変える者に「複利」は決して宿らないからです。誠実に働き、真実を語り、仲間に報いる人間がゼロから永続する機構を築けることを証明する。仲介者は使いません。私自身の言葉と責任で、直接あなたをこの旅へ招きます。',
-          'Why connect youth coaching, Maslow’s third row of human belonging, deterministic software verification, edge hardware, and a $2,500 personal-debt-clearance ask with every receipt in plain sight? Because you cannot compound something if you keep changing what you stand for. All of it is one lifelong mission: proving that sovereign, disciplined people who tell the truth and care deeply about craft can still build enduring institutions together from scratch. I am not filtering this through gatekeepers. I am coming directly to you.'
+          '育成の現場、本物の居場所、決定論的なソフト検証、独自エッジハード、そして領収書まで全部公開する$2,500の負債整理がなぜ同じページに並んでいるのかとよく聞かれる。全部、同じ一つの賭けだからだ。誤魔化さず、作り込みに執着し、門番に頭を下げずにゼロから本物を築けるという証明。仲介人も、綺麗な言い換えも、企業のフィルターもいらない。私自身の言葉で、直接あなたに話している。',
+          'People sometimes ask how youth coaching, real community, deterministic software verification, custom edge hardware, and a $2,500 personal-debt-clearance ask—with every single receipt posted in public—belong on the same page. Because it’s all the same bet: that you can tell the plain truth, care obsessively about the craft, and build something real from scratch without begging gatekeepers for permission. No middlemen, no spin, no corporate filter. I’m talking straight to you.'
         );
       }
 
