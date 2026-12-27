@@ -469,6 +469,11 @@ export class EarthTileEngine {
     this.timeOfDayHours = 16.15;
     this.haze = 0.22;
     this.exposure = 1.12;
+    this.weatherState = null;
+    this._precipPoints = null;
+    this._precipPos = null;
+    this._precipCount = 640;
+    this._stormFlash = 0;
     this._lastGridCheckKey = '';
     this._masterAbort = null;
   }
@@ -559,6 +564,54 @@ export class EarthTileEngine {
         this.renderer.toneMappingExposure = this.exposure;
       }
     }
+  }
+
+  setWeather(weather) {
+    this.weatherState = weather || null;
+    if (!weather) {
+      if (this._precipPoints) this._precipPoints.visible = false;
+      return;
+    }
+    this.setEnvironment({
+      haze: weather.haze,
+      exposure: weather.exposure
+    });
+    if (weather.precip01 > 0.05) {
+      this._ensurePrecipSystem();
+      const isSnow = weather.precipType === 'snow';
+      this._precipPoints.material.color.setHex(isSnow ? 0xf0f7ff : 0x9fd3ff);
+      this._precipPoints.material.size = isSnow ? 2.4 : 1.5;
+      this._precipPoints.material.opacity = THREE.MathUtils.clamp(0.22 + weather.precip01 * 0.55, 0.18, 0.78);
+      this._precipPoints.visible = true;
+    } else if (this._precipPoints) {
+      this._precipPoints.visible = false;
+    }
+  }
+
+  _ensurePrecipSystem() {
+    if (this._precipPoints) return;
+    const count = this._precipCount;
+    const pos = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      pos[i * 3] = (Math.random() - 0.5) * 180;
+      pos[i * 3 + 1] = (Math.random() - 0.5) * 110;
+      pos[i * 3 + 2] = (Math.random() - 0.5) * 180;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const mat = new THREE.PointsMaterial({
+      color: 0x9fd3ff,
+      size: 1.5,
+      transparent: true,
+      opacity: 0.45,
+      depthWrite: false,
+      sizeAttenuation: true
+    });
+    this._precipPos = pos;
+    this._precipPoints = new THREE.Points(geo, mat);
+    this._precipPoints.frustumCulled = false;
+    this._precipPoints.visible = false;
+    this.rootGroup.add(this._precipPoints);
   }
 
   /**
@@ -2704,6 +2757,12 @@ export class EarthTileEngine {
       this.atmosphere.setGridPerimeter(gridCx, gridCz, fullHalfSpan * 0.68, fullHalfSpan * 0.97);
     }
 
+    const wx = this.weatherState;
+    const cloud01 = wx ? wx.cloudCover01 : 0;
+    const storm01 = wx ? wx.storm01 : 0;
+    const precip01 = wx ? wx.precip01 : 0;
+    const visM = wx ? wx.visibilityM : 16000;
+
     const atm = this.atmosphere.update({
       dt,
       elapsed,
@@ -2711,6 +2770,17 @@ export class EarthTileEngine {
       timeOfDayHours: this.timeOfDayHours,
       haze: this.haze
     });
+
+    // Occasional lightning pulse during live thunderstorms
+    if (storm01 > 0.5) {
+      if (this._stormFlash > 0.01) {
+        this._stormFlash = Math.max(0, this._stormFlash - dt * 4.5);
+      } else if (Math.random() < dt * 0.18) {
+        this._stormFlash = 0.75 + Math.random() * 0.35;
+      }
+    } else {
+      this._stormFlash = 0;
+    }
 
     // Texel-snapped directional sun shadow anchor (eliminates shadow swimming while moving)
     const texelWorldSnap = (this._shadowExtent / 2048) * 4.0;
@@ -2728,24 +2798,34 @@ export class EarthTileEngine {
     );
 
     const sunAboveHorizon = THREE.MathUtils.smoothstep(atm.sunElevation, -0.04, 0.16);
-    this.sunLight.intensity = (0.15 + atm.dayAmt * 2.85) * sunAboveHorizon;
+    const weatherSunDamp = Math.max(0.28, 1.0 - cloud01 * 0.45 - storm01 * 0.25);
+    this.sunLight.intensity = (0.15 + atm.dayAmt * 2.85) * sunAboveHorizon * weatherSunDamp + this._stormFlash * 1.4;
     this.sunLight.color.setRGB(
       1.0,
       THREE.MathUtils.lerp(0.56, 0.96, atm.dayAmt),
       THREE.MathUtils.lerp(0.32, 0.89, atm.dayAmt)
     );
+    if (cloud01 > 0.35) {
+      this.sunLight.color.lerp(new THREE.Color(0xcbd5e1), (cloud01 - 0.35) * 0.55);
+    }
 
-    this.hemiLight.color.copy(atm.fogColor).lerp(new THREE.Color(0xdbeeff), 0.45);
+    const overcastTint = new THREE.Color(storm01 > 0.5 ? 0x3b485b : 0x8ea0b5);
+    const weatherFogColor = atm.fogColor.clone().lerp(overcastTint, Math.min(0.65, cloud01 * 0.48 + storm01 * 0.28));
+    if (this._stormFlash > 0.02) {
+      weatherFogColor.lerp(new THREE.Color(0xdbeafe), this._stormFlash * 0.35);
+    }
+
+    this.hemiLight.color.copy(weatherFogColor).lerp(new THREE.Color(0xdbeeff), 0.35);
     this.hemiLight.groundColor.setRGB(
       THREE.MathUtils.lerp(0.03, 0.18, atm.dayAmt),
       THREE.MathUtils.lerp(0.03, 0.17, atm.dayAmt),
       THREE.MathUtils.lerp(0.04, 0.16, atm.dayAmt)
     );
-    this.hemiLight.intensity = 0.24 + atm.dayAmt * 0.88;
+    this.hemiLight.intensity = (0.24 + atm.dayAmt * 0.88) * (1.0 - storm01 * 0.22) + this._stormFlash * 0.6;
     this.rimLight.intensity = 0.16 + (1.0 - atm.dayAmt) * 0.36;
 
     // Reactive PBR night windows on extruded 3D buildings & flowing inland water shimmer
-    this.buildingMaterial.emissiveIntensity = 0.03 + atm.nightWindowFactor * 1.35;
+    this.buildingMaterial.emissiveIntensity = 0.03 + Math.max(atm.nightWindowFactor, storm01 * 0.45) * 1.35;
     if (this.inlandWaterNormalTex) {
       this.inlandWaterNormalTex.offset.set(elapsed * 0.012, elapsed * 0.008);
     }
@@ -2753,10 +2833,29 @@ export class EarthTileEngine {
       this.inlandWaterMaterial.opacity = 0.42 + atm.dayAmt * 0.16;
     }
 
-    // Keep global scene fog synced for any living-city actors that use Three's standard fog
+    // Animate 3D rain/snow curtain around camera when live weather has precipitation
+    if (this._precipPoints && this._precipPoints.visible && cameraPos) {
+      this._precipPoints.position.set(cameraPos.x, cameraPos.y, cameraPos.z);
+      const isSnow = wx && wx.precipType === 'snow';
+      const fallSpeed = isSnow ? (14 + precip01 * 12) : (68 + precip01 * 48);
+      const driftX = (wx ? Math.sin((wx.windDirDeg || 0) * DEG2RAD) * (wx.windSpeedKph || 8) * 0.35 : 4);
+      const arr = this._precipPos;
+      for (let i = 0; i < this._precipCount; i++) {
+        const ix = i * 3;
+        arr[ix] += driftX * dt;
+        arr[ix + 1] -= fallSpeed * dt;
+        if (arr[ix + 1] < -55) arr[ix + 1] = 55;
+        if (arr[ix] > 90) arr[ix] -= 180;
+        if (arr[ix] < -90) arr[ix] += 180;
+      }
+      this._precipPoints.geometry.attributes.position.needsUpdate = true;
+    }
+
+    // Keep global scene fog synced to real-time visibility meters & haze
     if (this.scene && this.scene.fog) {
-      this.scene.fog.color.copy(atm.fogColor);
-      this.scene.fog.density = 0.000038 + this.haze * 0.000145;
+      this.scene.fog.color.copy(weatherFogColor);
+      const visDensityBoost = wx ? THREE.MathUtils.clamp((16000 - visM) / 16000, 0, 1) * 0.00028 : 0;
+      this.scene.fog.density = 0.000038 + this.haze * 0.000145 + visDensityBoost;
     }
   }
 

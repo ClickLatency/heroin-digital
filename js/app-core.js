@@ -12908,11 +12908,11 @@ export function startAppCore() {
         bar.className = 'p8-sky-engine-bar interactive';
         bar.innerHTML =
           '<div class="mono text-[9.5px] tracking-[0.12em]" style="color:#A5F3FC;">' +
-            '<strong style="color:#5EFCE8;">PLANE 08 // SKY DRONE:</strong> Fly 6 live 3D cities right here or open the full-screen sandbox' +
+            '<strong style="color:#5EFCE8;">PLANE 08 // SKY DRONE:</strong> Live-weather 3D Earth right here, or enter the psychedelic sub-plane sandbox' +
           '</div>' +
           '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
             '<button type="button" id="p8InlineFlyBtn" class="p8-sky-engine-link" style="border:none;cursor:pointer;">FLY DRONE HERE</button>' +
-            '<a href="plane07-drone-engine.html" target="_blank" rel="noopener noreferrer" class="p8-sky-engine-link p8-sky-engine-link-ghost">SANDBOX ↗</a>' +
+            '<a href="plane07-drone-engine.html" target="_blank" rel="noopener noreferrer" class="p8-sky-engine-link p8-sky-engine-link-ghost">PSYCHEDELIC SANDBOX ↗</a>' +
           '</div>';
         stage.appendChild(bar);
         const flyBtn = bar.querySelector('#p8InlineFlyBtn');

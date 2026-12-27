@@ -47,6 +47,7 @@ export class FlightHud {
     onSnapshotPng,
     onToggleRecordWebm,
     onEnvironmentChange,
+    onToggleLiveWeather,
     onActivateGoogle3D,
     onDeactivateGoogle3D,
     onClearGoogle3DKey,
@@ -61,6 +62,7 @@ export class FlightHud {
       onSnapshotPng,
       onToggleRecordWebm,
       onEnvironmentChange,
+      onToggleLiveWeather,
       onActivateGoogle3D,
       onDeactivateGoogle3D,
       onClearGoogle3DKey,
@@ -71,6 +73,7 @@ export class FlightHud {
     this.cleanFeed = false;
     this.toolsOpen = false;
     this.apiModalOpen = false;
+    this.liveWeatherEnabled = true;
     this.engineMode = 'EARTH_3D';
     this.engineLoading = false;
 
@@ -122,7 +125,8 @@ export class FlightHud {
 
         <div class="p8-divider p8-hide-sm" aria-hidden="true"></div>
 
-        <div class="p8-mini-telem mono p8-hide-sm" title="Altitude above ground and active 3D engine">
+        <div class="p8-mini-telem mono p8-hide-sm" title="Live weather, visibility, altitude, and active 3D engine">
+          <span class="p8-engine-pill" id="p8WeatherBadge" title="Real-time weather & visibility at drone coordinates">WX SYNC...</span>
           <span id="p8ValAgl">175m</span>
           <span class="p8-engine-pill" id="p8EngineBadge">EARTH 3D</span>
         </div>
@@ -182,7 +186,10 @@ export class FlightHud {
         </div>
 
         <!-- Atmosphere & Lighting Sliders -->
-        <div class="p8-section-lbl mono">ATMOSPHERE &amp; LIGHTING</div>
+        <div class="p8-section-lbl mono" style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+          <span>ATMOSPHERE &amp; LIVE WEATHER</span>
+          <button type="button" class="p8-btn active mono" id="p8LiveWeatherBtn" style="padding:2px 7px;font-size:9px;" title="Sync sky, haze & visibility to real-time weather at the drone's coordinates">LIVE WX: ON</button>
+        </div>
         <label class="p8-slider-row mono">
           <span>TIME OF DAY <strong id="p8TodVal">16:51</strong></span>
           <input type="range" id="p8TodSlider" min="0" max="24" step="0.08" value="16.85" />
@@ -261,6 +268,8 @@ export class FlightHud {
     this.els = {
       statusDot: hud.querySelector('#p8StatusDot'),
       statusText: hud.querySelector('#p8StatusText'),
+      weatherBadge: hud.querySelector('#p8WeatherBadge'),
+      liveWeatherBtn: hud.querySelector('#p8LiveWeatherBtn'),
       engineBadge: hud.querySelector('#p8EngineBadge'),
       controlModeBtn: hud.querySelector('#p8ControlModeBtn'),
       controlsBanner: hud.querySelector('#p8ControlsBanner'),
@@ -356,6 +365,12 @@ export class FlightHud {
     e.todSlider.addEventListener('input', emitEnv);
     e.hazeSlider.addEventListener('input', emitEnv);
     e.expSlider.addEventListener('input', emitEnv);
+
+    if (e.liveWeatherBtn) {
+      e.liveWeatherBtn.addEventListener('click', () => {
+        if (this.callbacks.onToggleLiveWeather) this.callbacks.onToggleLiveWeather();
+      });
+    }
 
     e.cleanFeedBtn.addEventListener('click', () => this.toggleCleanFeed());
     e.cleanRestoreBtn.addEventListener('click', () => this.toggleCleanFeed(false));
@@ -571,6 +586,32 @@ export class FlightHud {
       badge.textContent = 'EARTH 3D';
       badge.classList.remove('is-google');
       this.els.googleApiBtn.classList.remove('active');
+    }
+  }
+
+  syncWeatherState(weather, enabled) {
+    this.liveWeatherEnabled = Boolean(enabled);
+    if (this.els.liveWeatherBtn) {
+      this.els.liveWeatherBtn.classList.toggle('active', this.liveWeatherEnabled);
+      this.els.liveWeatherBtn.textContent = this.liveWeatherEnabled ? 'LIVE WX: ON' : 'LIVE WX: OFF';
+    }
+    if (this.els.weatherBadge) {
+      if (!this.liveWeatherEnabled) {
+        this.els.weatherBadge.textContent = 'WX MANUAL';
+      } else if (weather) {
+        this.els.weatherBadge.textContent = `${weather.icon} ${weather.tempF}°F · ${weather.visibilityKm}KM`;
+        this.els.weatherBadge.title = `Live Weather: ${weather.label} · ${weather.tempF}°F · Cloud ${weather.cloudCover}% · Visibility ${weather.visibilityKm} km`;
+      } else {
+        this.els.weatherBadge.textContent = 'WX SYNC...';
+      }
+    }
+    if (this.liveWeatherEnabled && weather) {
+      this.envState.haze = weather.haze;
+      this.envState.exposure = weather.exposure;
+      this.els.hazeSlider.value = String(weather.haze.toFixed(2));
+      this.els.hazeVal.textContent = `${Math.round(weather.haze * 100)}%`;
+      this.els.expSlider.value = String(weather.exposure.toFixed(2));
+      this.els.expVal.textContent = weather.exposure.toFixed(2);
     }
   }
 

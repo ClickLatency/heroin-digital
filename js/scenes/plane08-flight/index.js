@@ -13,6 +13,7 @@ import { CityTourDirector, HERO_CITIES } from './city-tour-director.js';
 import { DroneController } from './drone-controller.js';
 import { Capture1080pController } from './capture-1080p.js';
 import { FlightHud } from './flight-hud.js';
+import { fetchLiveWeather } from './live-weather.js';
 import { setWebGpuOverlaySuppressed } from '../webgpu-tsl-layer.js?v=52';
 
 const DEG2RAD = Math.PI / 180.0;
@@ -30,6 +31,26 @@ export function createPlane08Flight({
   let mounted = false;
   let savedCameraState = null;
   let inspectionPose = null;
+  let liveWeatherEnabled = true;
+  let lastWeatherCell = '';
+  let activeWeather = null;
+  let weatherAbort = null;
+
+  function refreshLiveWeatherFor(lat, lng, force = false) {
+    if (!mounted || !liveWeatherEnabled) return;
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+    const cell = `${Math.round(lat * 4) / 4},${Math.round(lng * 4) / 4}`;
+    if (!force && cell === lastWeatherCell) return;
+    lastWeatherCell = cell;
+    if (weatherAbort) { try { weatherAbort.abort(); } catch (_) {} }
+    weatherAbort = new AbortController();
+    fetchLiveWeather(lat, lng, weatherAbort.signal).then((wx) => {
+      if (!mounted || !liveWeatherEnabled || !wx) return;
+      activeWeather = wx;
+      earthEngine.setWeather(wx);
+      if (enableHud && hud) hud.syncWeatherState(wx, true);
+    }).catch(() => {});
+  }
 
   const earthEngine = new EarthTileEngine({
     renderer,
@@ -133,7 +154,22 @@ export function createPlane08Flight({
         return capture1080p.toggleRecording(slug);
       },
       onEnvironmentChange: (envState) => {
+        liveWeatherEnabled = false;
+        earthEngine.setWeather(null);
         earthEngine.setEnvironment(envState);
+        if (hud) hud.syncWeatherState(activeWeather, false);
+      },
+      onToggleLiveWeather: () => {
+        liveWeatherEnabled = !liveWeatherEnabled;
+        if (liveWeatherEnabled) {
+          lastWeatherCell = '';
+          const st = droneController ? droneController.state : null;
+          if (st) refreshLiveWeatherFor(st.lat, st.lng, true);
+          if (hud) hud.syncWeatherState(activeWeather, true);
+        } else {
+          earthEngine.setWeather(null);
+          if (hud) hud.syncWeatherState(activeWeather, false);
+        }
       },
       onActivateGoogle3D: async (rawKey, remember) => {
         return googleBridge.activateWithKey(rawKey, remember, droneController.state);
@@ -286,12 +322,15 @@ export function createPlane08Flight({
       earthEngine.setEnvironment(hud.envState);
       hud.mount();
       hud.syncEngineState({ engine: 'EARTH_3D', loading: false });
+      hud.syncWeatherState(activeWeather, liveWeatherEnabled);
       hud.syncCaptureState({
         locked1080p: capture1080p.isLocked(),
         recording: capture1080p.isRecording(),
         recElapsedSec: 0
       });
     }
+    lastWeatherCell = '';
+    refreshLiveWeatherFor(startCity.centerLat, startCity.centerLng, true);
   }
 
   function update({ dt, elapsed, tourProgress = 0, paceScale = 1.0 }) {
@@ -306,6 +345,10 @@ export function createPlane08Flight({
       haze: earthEngine.haze,
       exposure: earthEngine.exposure
     };
+
+    if (!inspectionPose && liveWeatherEnabled) {
+      refreshLiveWeatherFor(st.lat, st.lng, false);
+    }
 
     if (!googleBridge.active) {
       earthEngine.update({
@@ -364,6 +407,7 @@ export function createPlane08Flight({
     if (!mounted) return;
     mounted = false;
     inspectionPose = null;
+    if (weatherAbort) { try { weatherAbort.abort(); } catch (_) {} weatherAbort = null; }
 
     setWebGpuOverlaySuppressed(false);
     capture1080p.unmount();
