@@ -1145,7 +1145,7 @@ html[data-p8-clean-feed] #storyStage,html[data-p8-clean-feed] .values-ticker-wra
 #arrivalGate .vhs-90s-crt .crt-kbd-hint{color:#FFE84D !important;letter-spacing:0.10em !important;font-weight:700 !important;text-shadow:-1px 0 rgba(255,36,80,0.6),1px 0 rgba(0,242,255,0.6) !important}
 @media (max-width: 680px){.vhs-osd-topbar{font-size:8.8px;gap:4px}.vhs-osd-date,.crt-bezel-spec{display:none}#arrivalGate .vhs-90s-crt .crt-bios-title{font-size:15px !important}}
 
-/* v56.0 — UEFN 5.5 Lumen Photorealistic Corridor, Macro Broadcast PVM Chassis & Smoked-Glass Tactical OSD */
+/* v56.0 - UEFN 5.5 Lumen Photorealistic Corridor, Macro Broadcast PVM Chassis & Smoked-Glass Tactical OSD */
 @keyframes ue5CameraSettle{0%{opacity:0;transform:scale(1.016) translateY(6px);filter:blur(4px) brightness(0.76)}100%{opacity:1;transform:scale(1) translateY(0);filter:blur(0) brightness(1)}}
 @keyframes ue5LiveTally{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.42;transform:scale(0.88)}}
 #arrivalGate.ue5-photoreal-arrival{background:#07090d !important;display:flex !important;align-items:flex-end !important;justify-content:center !important;padding:max(8px,env(safe-area-inset-top,8px)) 12px 0 12px !important;overflow:hidden !important}
@@ -1227,7 +1227,7 @@ html[data-p8-clean-feed] #storyStage,html[data-p8-clean-feed] .values-ticker-wra
 #arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .crt-kbd-hint{color:rgba(148,163,184,0.82) !important;font-size:8.3px !important;font-weight:500 !important;letter-spacing:0.12em !important;text-shadow:0 1px 3px rgba(0,0,0,0.9) !important;margin-top:2px !important}
 #arrivalGate.ue5-photoreal-arrival .crt-focus-row{outline:1.5px solid rgba(232,185,116,0.85) !important;outline-offset:2px !important;border-radius:5px !important;box-shadow:0 0 14px rgba(232,185,116,0.22) !important}
 
-/* v57.0 — Relit PVM Curved-Glass Tube Optics + Cyberpunk × Honkai: Star Rail / Genshin 52-Card Warp Draw */
+/* v57.0 - Relit PVM Curved-Glass Tube Optics + Cyberpunk x Honkai: Star Rail / Genshin 52-Card Warp Draw */
 #arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .crt-screen-cavity.vhs-osd-screen.ue5-pvm-screen{box-shadow:inset 0 22px 34px rgba(0,0,0,0.95),inset 16px 0 28px rgba(0,0,0,0.82),inset -16px 0 28px rgba(0,0,0,0.82),inset 0 -14px 24px rgba(0,0,0,0.88),inset 0 0 74px rgba(0,0,0,0.96),inset 0 0 22px rgba(125,211,252,0.09) !important}
 #arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .crt-bulb-reflection{z-index:8 !important;opacity:0.68 !important;background:radial-gradient(ellipse 30% 4.8% at 50% 6.5%,rgba(255,248,232,0.24) 0%,rgba(218,234,255,0.09) 48%,transparent 100%),radial-gradient(ellipse 68% 34% at 46% 12%,rgba(195,220,255,0.075) 0%,transparent 70%),linear-gradient(132deg,rgba(180,210,255,0.06) 0%,transparent 28%,transparent 74%,rgba(168,85,247,0.03) 88%,rgba(52,211,153,0.035) 100%) !important}
 #arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .gate-lang-btn,#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .gate-vol-box,#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .gate-status-strip{background:rgba(4,8,14,0.58) !important;border-color:rgba(186,214,242,0.17) !important}

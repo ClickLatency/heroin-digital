@@ -1,4 +1,4 @@
-// heroin.digital v34.0 - Plane Data, Quotes, Examples & Dock Keys (ES Module)
+// heroin.digital v58.0 - Plane Data, Quotes, Examples & Dock Keys (ES Module)
 
 export const PLANE_MARKET_STATS = [
         {
@@ -7,31 +7,31 @@ export const PLANE_MARKET_STATS = [
         },
         {
           ja: '市場規模: 生成AI年2.6〜4.4兆ドル創出 (McKinsey) · 米ソフト品質不良損失 年2.41兆ドル (CISQ)',
-          en: '$2.6T-$4.4T/YR AI VALUE (MCKINSEY) · $2.41T/YR US BAD-SOFTWARE COST (CISQ)'
+          en: '$2.6T-$4.4T/YR AI VALUE (MCKINSEY) · $2.41T/YR US POOR-SOFTWARE COST (CISQ)'
         },
         {
           ja: '市場規模: 世界防衛支出 過去最高2.887兆ドル・10年で+41%成長 (SIPRI 2025/2026)',
-          en: '$2.887T RECORD GLOBAL DEFENSE SPEND · +41% DECADE SURGE (SIPRI 2025)'
+          en: '$2.887T RECORD GLOBAL DEFENSE SPEND · +41% DECADE GROWTH (SIPRI 2025)'
         },
         {
-          ja: '市場規模: 新薬開発平均26.7億ドル (Deloitte) · 前臨床から市販到達率わずか約8.5% (HHS/ASPE)',
+          ja: '市場規模: 新薬開発平均26.7億ドル (Deloitte) · 前臨床から市販到達率 約8.5% (HHS/ASPE)',
           en: '$2.67B AVG DRUG R&D COST (DELOITTE) · 91.5% PIPELINE ATTRITION (HHS/ASPE)'
         },
         {
-          ja: 'マズロー第3階層危機: 世界の6人に1人が孤独・年87.1万人死亡 (WHO 2025) · 生産性損失 年1兆ドル',
-          en: 'MASLOW TIER 3 CRISIS: 1 IN 6 LONELY · 871K DEATHS/YR (WHO 2025) · $1T LOST PRODUCTIVITY'
+          ja: '社会的孤立コスト: 世界の6人に1人が孤独・年87.1万人死亡 (WHO 2025) · 生産性損失 年1兆ドル',
+          en: 'SOCIAL DISCONNECTION: 1 IN 6 LONELY · 871K DEATHS/YR (WHO 2025) · $1T LOST PRODUCTIVITY'
         },
         {
-          ja: '市場規模: 米国データ侵害平均コスト過去最高 1,022万ドル・無統制AIで+67万ドル悪化 (IBM 2025)',
-          en: '$10.22M RECORD US BREACH COST · +$670K SHADOW-AI PENALTY (IBM 2025)'
+          ja: '市場規模: 米国データ侵害平均コスト過去最高 1,022万ドル・未管理AIで+67万ドル増加 (IBM 2025)',
+          en: '$10.22M RECORD US BREACH COST · +$670K UNGOVERNED-AI COST (IBM 2025)'
         },
         {
-          ja: 'ロサンゼルス都市交通: 渋滞損失 年88時間 (INRIX) · 非熱意損失 年10兆ドル (Gallup)',
-          en: 'LOS ANGELES CORRIDOR: 88 HRS/YR GRIDLOCK (INRIX) VS. $10T COASTING LOSS (GALLUP)'
+          ja: 'ロサンゼルス都市交通: 渋滞損失 年88時間 (INRIX) · 低エンゲージメント損失 年10兆ドル (Gallup)',
+          en: 'LOS ANGELES CORRIDOR: 88 HRS/YR GRIDLOCK (INRIX) · $10T DISENGAGEMENT COST (GALLUP)'
         },
         {
-          ja: '世界AI長期経済圏 年15.5〜22.9兆ドル (McKinsey) · OC・大阪・シチリア・ソウル・NY・パリを繋ぐ',
-          en: '$15.5T-$22.9T AI FRONTIER (MCKINSEY) · OC · OSAKA · SICILY · SEOUL · NYC · PARIS'
+          ja: '世界AI長期経済効果 年15.5〜22.9兆ドル (McKinsey) · OC・大阪・シチリア・ソウル・NY・パリを接続',
+          en: '$15.5T-$22.9T AI ECONOMIC IMPACT (MCKINSEY) · OC · OSAKA · SICILY · SEOUL · NYC · PARIS'
         }
       ];
 
@@ -44,53 +44,53 @@ export const PLANES = [
           fogDensity: 0.016,
           duration: 21500,
           ja: {
-            tag: '第01層 // 知は力なり · 実社会のAIとソフトウェアのものづくり',
-            pillar: '2020年から静かに鍛え続けた「AI鍛冶場」。門の向こうに四次元の実行空間が直結する',
-            title: '知は力なり。人の可能性を引き上げる本物の道具をつくる。',
-            lead: '門が開いた先にあるのは虚無ではない。そのまま第2次元・四次元テッセラクトへと貫通する「AIソフトウェア工場」の心臓部だ。2020年から現場でじっくり鍛え上げ、複数エージェント統御、事前学習・自己反復QA、将来モデルのためのMCP人間統制までを自らの手で実装してきた母体がここにある。',
+            tag: '第01層 // 検証基盤とソフトウェア開発 · AIが支える日次運用',
+            pillar: '隔離マルチエージェント実行 · ブラインドQA評価 · 人間統制型MCP境界',
+            title: '知は力なり。現場の判断と実行を研ぎ澄ます道具をつくる。',
+            lead: '2020年以来、私たちが開発するすべてのツールは、外部提供する前に毎日のライブ運営現場で検証されてきた。隔離環境でのマルチエージェント開発、10課題ブラインドQA評価、そして人間による最終承認ゲートを組み合わせ、少人数チームでも静かな回帰バグを出さずに信頼性の高いソフトウェアを継続出荷する。',
             offshoots: [
               {
-                seed: '01 // 複数AIエージェントによる自律開発ライン',
-                product: 'CockpitとSCCH 26パス同期で複数AIエージェントを隔離統御。失敗ログを自動で回帰テストへ変え、人間の承認下で開発速度を複利加速する。',
-                gate: '米ソフト品質不良損失 年2.41兆ドル(CISQ)を削る自律開発工場 ｜ スナップショット解剖可',
+                seed: '01 // マルチエージェント開発ラインと回帰検証ハーネス',
+                product: 'CockpitとSCCH 26パス構文・依存関係同期で複数AIワーカーを隔離統御。検出した不具合を自動で回帰テストへ変換し、人間の承認下で安全に本番反映する。',
+                gate: '米ソフト品質不良損失 年2.41兆ドル(CISQ)の課題に対する決定論的QA基盤 ｜ 構成スナップショット公開',
                 snapId: 'ai-factory'
               },
               {
-                seed: '02 // モデル事前学習・自己改善・ブラインド評価',
-                product: 'モデル事前学習データ整備、10課題ブラインド監査、自己反復QAプロトコルを構築。流行り言葉ではなく手戻り分数と正答単価でAIを鍛える。',
-                gate: '追加インフラ費 $0・14日起動 ｜ 独自評価データセットと盲検ゲートで幻覚を遮断',
+                seed: '02 // 推論トレース整備・自己反復改善・ブラインド評価',
+                product: 'ドメイン特化の推論データ整備、10課題ブラインド監査、自己反復QAプロトコルを運用。印象論ではなく、人間の手戻り分数と承認1件あたり実コストでモデルを評価する。',
+                gate: '追加インフラ費 $0・14日で評価導入 ｜ 独自データセットと盲検ゲートで品質劣化を防止',
                 snapId: 'llm-pretrain-qa'
               },
               {
-                seed: '03 // MCP権限境界と人間による承認・安全制御',
-                product: '次世代フロンティアモデルのためのMCP権限境界と人間最終承認（Egress Diff Preview）を実装。AIが暴走せず人間の判断力を拡張する安全骨格。',
-                gate: '最小権限サンドボックス＋人間統制プロトコル ｜ 次世代AI運用の標準規格',
+                seed: '03 // MCP最小権限境界と人間最終承認システム',
+                product: 'Model Context Protocol (MCP) における権限スコープ制限、システムコール隔離、外部変更前の差分プレビュー（Egress Diff Preview）を実装。',
+                gate: '不可逆な操作は常に人間が最終承認 ｜ 実運用で検証済みのエージェント統制基盤',
                 snapId: 'mcp-regulation'
               }
             ]
           },
           en: {
-            tag: 'PLANE 01 // KNOWLEDGE IS POWER · REAL-WORLD AI & SOFTWARE CRAFT',
-            pillar: 'KNOWLEDGE IS POWER · BUILDING REAL TOOLS FOR SELF-BETTERMENT & HUMANKIND',
-            title: 'Knowledge is power. We build tools that make people sharper.',
-            lead: 'Today, AI coding and verification tools help small teams catch silent bugs and build software that once required entire departments. Everything we have built since 2020 backs our mission: partnering with people who seek deeper knowledge for self-betterment and the good of humankind.',
+            tag: 'PLANE 01 // VERIFICATION & SOFTWARE CRAFT · DAILY AI OPERATIONS',
+            pillar: 'ISOLATED MULTI-AGENT HARNESSES · BLIND QA EVALS · HUMAN-GOVERNED MCP',
+            title: 'Knowledge is power. We build tools that make daily operators sharper.',
+            lead: 'Since 2020, every tool we build has been tested inside live daily operations before shipping externally. Our engineering stack pairs isolated multi-agent execution and blind evaluation suites with strict human sign-off gates so small teams ship reliable software without silent regressions.',
             offshoots: [
               {
                 seed: 'PROJECT 01 // AI SOFTWARE FACTORY & CROSS-AGENT HARNESS',
-                product: 'Runs isolated multi-agent workers through Cockpit and 26-pass SCCH checks, turning every caught bug into a permanent regression test before human merge.',
-                gate: 'Targets $2.41T/yr US poor-software loss (CISQ) | Full architecture snapshot inside',
+                product: 'Runs isolated multi-agent workers through Cockpit and 26-pass SCCH repository checks, turning every caught defect into a permanent regression test before human merge.',
+                gate: 'Addresses $2.41T/yr US poor-software cost (CISQ) | Full architecture snapshot inside',
                 snapId: 'ai-factory'
               },
               {
                 seed: 'PROJECT 02 // MODEL PRE-TRAINING, SELF-ITERATION & QA EVALS',
-                product: 'Custom LLM/agent pre-training curation, self-iteration flywheels, and 10-task blind QA protocols measuring human rework minutes and true cost per accepted output.',
-                gate: '14-day spin-up on $0 extra infra | Eliminates prompt-wrapper fragility',
+                product: 'Domain trajectory curation, self-iteration verification loops, and 10-task blind QA protocols measuring human rework minutes and true cost per accepted output.',
+                gate: '14-day deployment on $0 extra infra | Replaces fragile prompt-only wrappers',
                 snapId: 'llm-pretrain-qa'
               },
               {
                 seed: 'PROJECT 03 // BASELINE MCP & HUMAN REGULATION SYSTEMS',
-                product: 'Deterministic Model Context Protocol (MCP) permission rails, syscall sandboxes, and human-in-the-loop egress gates built to govern future frontier models safely.',
-                gate: 'Human remains the hero and final authority | Production-tested governance',
+                product: 'Deterministic Model Context Protocol (MCP) permission rails, syscall sandboxes, and human-in-the-loop egress diff previews governing external tool actions.',
+                gate: 'Human operator retains final sign-off | Production-tested permission rails',
                 snapId: 'mcp-regulation'
               }
             ]
@@ -104,36 +104,36 @@ export const PLANES = [
           fogDensity: 0.013,
           duration: 21500,
           ja: {
-            tag: '第02層 // 実社会のAI推論 · 3D解析とコーチングの進化',
-            pillar: '裏返る四次元セルと分岐する子テッセラクト。壊れる未来を刈り取り、勝つ時間軸だけを現実化する',
-            title: 'ツール、コネクタ、アプリ：次世代モデルがすべて内包していくもの。どれほど激しいノイズの中でも、最も眩い光は貫き通る。',
-            lead: '私たちが集中するのはハーネス、エコシステム、そして業界の揺れ動きに左右されない独立したプロセス：正しいシステムと現場の一次知見・・それこそが他と一線を画す。',
+            tag: '第02層 // 応用AIハーネス · 3D空間テレメトリと戦術コーチング',
+            pillar: '64 MiBローカル3Dリプレイ解析 · 反事実コーチング · 並列ブランチ検証',
+            title: '基盤モデルは四半期ごとに更新される。最後に残るのは検証ハーネスと現場の一次データだ。',
+            lead: '単体のUIラッパーや薄い連携ツールは、次世代モデルの標準機能にすぐ吸収される。私たちが構築するのはその下層の持続的基盤、すなわち64 MiBバイナリのローカル3D解析エンジン、並列サンドボックス評価、そして6年以上の現場運営から得た一次データに基づく実務ワークフローである。',
             offshoots: [
               {
                 seed: '04 // ローカル完結型 3Dリプレイ解析エンジン',
-                product: '大型タイトル（Fortnite等）の非公式3Dリプレイバイナリをローカル解析。建築・弾道・2名の交戦軌道を3D空間に完全再現し、ミリ秒単位で検証する。',
-                gate: '64 MiBオンデバイス高速解析・クラウド流出ゼロ ｜ 感覚論を終わらせる空間真実',
+                product: '大型タイトル（Fortnite等）の3Dリプレイバイナリを端末内で高速復号。多層建築、射線、2名の交戦軌道をブラウザ上の3D空間に再現し、フレーム単位で検証する。',
+                gate: '最大64 MiBをオンデバイス解析・クラウド送信ゼロ ｜ Orbit / Follow / Duel視点対応',
                 snapId: 'replay-parser-3d'
               },
               {
                 seed: '05 // 競技ゲーミング向けAI戦術コーチ',
-                product: '3Dリプレイと生体反応データをAIコーチが統合解析。「もし0.4秒早く高所を取っていたら」という反事実分岐を提示し、選手の判断を劇的に進化させる。',
-                gate: '68回優勝・419回Top10・賞金$198.5K+の現場知見をAIコーチングアルゴリズムへ結晶化',
+                product: '3D空間リプレイと反応計測データを統合解析し、勝敗を分けた位置取りや判断タイミングの反事実分岐を算出。選手とコーチへ具体的な修正ドリルを1枚で処方する。',
+                gate: '優勝68回・Top10入賞419回・獲得賞金$198.5K+の指導知見をアルゴリズム化',
                 snapId: 'ai-gaming-coach'
               },
               {
-                seed: '06 // 複数エージェントによる並列シミュレーション',
-                product: '子テッセラクトが示す通り、複数のAIワーカーが競合する解法や30/60/90日事業ルートを同時試行し、壊れる分岐をシミュレーション内で先に捨てる。',
-                gate: '生成AI経済価値 年2.6〜4.4兆ドル(McKinsey)の本丸であるR&D時間軸を圧縮',
+                seed: '06 // 複数エージェントによる並列ブランチ検証',
+                product: '隔離された複数のサブ環境で競合する実装案や30/60/90日計画を同時検証し、定量テストと採算基準を通過したブランチのみを本線へ統合する。',
+                gate: '生成AI経済効果 年2.6〜4.4兆ドル(McKinsey)の中核である開発・検証リードタイムを短縮',
                 snapId: 'ai-factory'
               }
             ]
           },
           en: {
-            tag: 'PLANE 02 // REAL-WORLD AI REASONING · 3D TELEMETRY & COACHING',
-            pillar: 'AI MATERIAL DISCOVERY, GLOBAL WEATHER MODELS & REAL-TIME 3D TELEMETRY',
-            title: 'Tools, connectors, apps- all things the next version model will contain. The brightest light still shines through even through the loudest noise.',
-            lead: 'We focus on the harness, the ecosystem, and the processes that allow us to remain independent of the industry’s sway- proper systems and firsthand knowledge.. this is what sets this apart',
+            tag: 'PLANE 02 // APPLIED AI HARNESSES · 3D TELEMETRY & COACHING',
+            pillar: '64 MIB LOCAL 3D REPLAY PARSING · COUNTERFACTUAL COACHING · PARALLEL BRANCH QA',
+            title: 'Models commoditize every quarter. Verification harnesses and domain data endure.',
+            lead: 'Standalone wrappers and thin connectors get absorbed by the next base-model release. We build the durable layer underneath: local 64 MiB binary replay parsers, parallel sandbox evaluation, and domain workflows grounded in six-plus years of firsthand operational data.',
             offshoots: [
               {
                 seed: 'PROJECT 04 // UNOFFICIAL 3D REPLAY PARSERS (FORTNITE)',
@@ -143,14 +143,14 @@ export const PLANES = [
               },
               {
                 seed: 'PROJECT 05 // AI COMPETITIVE GAMING COACH',
-                product: 'Feeds 3D spatial replay states and reaction telemetry into an AI tactical coach that maps counterfactual fight branches and prescribes one high-leverage habit fix.',
-                gate: 'Forged inside operations behind 68x 1st-place wins, 419 Top-10s & $198.5K+ earned',
+                product: 'Feeds 3D spatial replay states and reaction telemetry into an AI tactical coach that maps counterfactual fight branches and prescribes one concrete habit adjustment.',
+                gate: 'Built inside operations behind 68x 1st-place wins, 419 Top-10s & $198.5K+ earned',
                 snapId: 'ai-gaming-coach'
               },
               {
-                seed: 'PROJECT 06 // PARALLEL MULTI-AGENT BRANCH PRUNING',
-                product: 'Spawns isolated sub-agent tesseracts to test rival code architectures and 30/60/90-day venture routes in parallel, merging strictly the branch that passes hard gates.',
-                gate: 'Captures the R&D core of McKinsey’s $2.6T-$4.4T/yr AI productivity frontier',
+                seed: 'PROJECT 06 // PARALLEL MULTI-AGENT BRANCH EVALUATION',
+                product: 'Runs competing code implementations and 30/60/90-day operating plans inside isolated parallel sandboxes, merging strictly the branch that clears objective gates.',
+                gate: 'Targets engineering rework inside McKinsey’s $2.6T-$4.4T/yr AI productivity range',
                 snapId: 'ai-factory'
               }
             ]
@@ -164,53 +164,53 @@ export const PLANES = [
           fogDensity: 0.008,
           duration: 22000,
           ja: {
-            tag: '第03層 // 宇宙・地球科学のAI · 実社会のスケール運用',
-            pillar: 'AIが地球軌道・太陽系共鳴・銀河暗黒物質・930億光年の膨張方程式をリアルタイム解読する',
-            title: 'ようこそ最前線へ：私たちと共に、重力に抗おう。',
-            lead: '開発し、革新し、反復せよ：圧力や重力に押されてではなく、「限界」と信じる壁の向こうへ挑む渇望から。唯一の敗北は、諦めることだけだ。',
+            tag: '第03層 // 高並行システム運用 · 大規模自動化とベアメタル隔離基盤',
+            pillar: '全米U18リーグ運営自動化 · 自社ベアメタルLinux KVM · 100万人規模コミュニティ統治',
+            title: '実負荷の下で破綻しない、高並行オペレーション基盤。',
+            lead: '1つの現地拠点から全米規模のトーナメントや100万人超のオンラインコミュニティへ拡大すると、手作業の運用ボトルネックはすべて露呈する。決定論的なリーグ運営パイプライン、自社ベアメタルLinux KVMの高速ロールバック隔離、数理境界監査を組み合わせ、少人数チームで大規模負荷を安定運用する。',
             offshoots: [
               {
                 seed: '07 // 全米U18 eスポーツリーグ運営の自動化',
-                product: '全米規模のU18 eスポーツリーグにおけるロスター照合、対戦表生成、年齢・規約監査、結果集計、配信テレメトリをAIと決定論ワークフローで一気通貫自動化。',
-                gate: '数週間かかっていた大会運営手作業を数分へ圧縮 ｜ 人的ミスと不正エントリーを排除',
+                product: '全米規模のU18リーグにおけるロスター資格照合、保護者同意確認、対戦表生成、不正アカウント検知、リプレイ照合集計までを一気通貫で自動化する。',
+                gate: '数週間を要した大会運営事務を自動パイプラインへ圧縮 ｜ 例外紛争のみ人間審判が対応',
                 snapId: 'u18-league-automation'
               },
               {
-                seed: '08 // 複雑数式ソルバー ＆ Linux KVM検証環境',
-                product: 'ケプラーJ2軌道摂動から銀河回転曲線、フリードマン宇宙膨張まで多階層方程式の境界破綻をAIで監査し、自社ベアメタルLinux KVM隔離環境で安全に並列計算する。',
-                gate: '世界防衛・宇宙・重要インフラ市場(2.887兆ドル SIPRI)に通じる決定論ソルバー基盤',
+                seed: '08 // 数理境界ソルバー監査 ＆ Linux KVM隔離検証環境',
+                product: '軌道摂動（J2）から多体力学・膨張方程式までの境界条件逸脱を自動検知し、自社所有ベアメタルLinux KVMゲスト内で未検証計算を秒単位でロールバック隔離する。',
+                gate: '世界防衛・宇宙R&D支出 2.887兆ドル(SIPRI)領域でも求められる決定論的隔離・検証規律',
                 snapId: 'kvm-physics-solver'
               },
               {
-                seed: '09 // 100万人超のコミュニティ運用 ＆ 累計10億クリック',
-                product: 'オンラインプラットフォーム（Discord等）で累計100万人以上のメンバーを管理・統制し、タレント・組織・企業との協業で累計10億回（1 BILLION+）以上のクリックを創出。',
-                gate: '極限トラフィックと実コミュニティ統治の両方を実証済みの圧倒的ディストリビューション力',
+                seed: '09 // 100万人超のコミュニティ統治 ＆ 累計10億クリック達成',
+                product: 'Discord等のオンライン基盤で累計100万人以上のメンバーを管理・運用し、タレント・競技組織・企業との協業キャンペーンで累計10億回以上のクリックを創出。',
+                gate: '高並行ボット統制・モデレーション自動化・大規模オーガニック送客を実運用で実証',
                 snapId: 'million-community-billion-clicks'
               }
             ]
           },
           en: {
-            tag: 'PLANE 03 // AI IN SPACE & EARTH SCIENCE · REAL-WORLD SCALE',
-            pillar: 'EXOPLANET DISCOVERY · BLACK HOLE IMAGING · SATELLITE WILDFIRE DETECTION',
-            title: 'Welcome to the frontier, come defy gravity alongside us.',
-            lead: 'Develop, innovate, iterate- not from pressure or gravity, but the desire to push beyond what we believe is “the limit”. The only loss comes from giving up.',
+            tag: 'PLANE 03 // HIGH-CONCURRENCY SYSTEMS · AUTOMATION & ISOLATION AT SCALE',
+            pillar: 'NATIONWIDE U18 LEAGUE AUTOMATION · BARE-METAL LINUX KVM · 1M+ COMMUNITY OPS',
+            title: 'High-concurrency operations built to hold under real load.',
+            lead: 'Scaling from one local venue to nationwide brackets and million-member communities exposes every manual bottleneck. We combine deterministic league automation, bare-metal Linux KVM isolation, and neuro-symbolic boundary checks so lean teams run large workloads cleanly.',
             offshoots: [
               {
                 seed: 'PROJECT 07 // AUTOMATED NATIONWIDE U18 ESPORTS LEAGUE OPS',
-                product: 'End-to-end automation for national U18 esports league operations: roster eligibility, bracket scheduling, anti-smurf telemetry verification, match arbitration, and standings.',
+                product: 'End-to-end automation for national U18 esports league operations: roster eligibility, parent consent intake, bracket dispatch, anti-smurf telemetry checks, and standings.',
                 gate: 'Compresses weeks of manual league administration into deterministic automated pipelines',
                 snapId: 'u18-league-automation'
               },
               {
-                seed: 'PROJECT 08 // AI SCIENTIFIC FORMULA SOLVERS & KVM SANDBOX',
-                product: 'Pairs neuro-symbolic AI equation solvers (orbital J2 harmonics, NFW dark-matter fits, Friedmann expansion) with sub-second rollback Linux KVM bare-metal isolation.',
-                gate: 'Built on owned hypervisor hardware | Addresses $2.887T defense & aerospace R&D rigor',
+                seed: 'PROJECT 08 // SCIENTIFIC BOUNDARY SOLVERS & KVM SANDBOX',
+                product: 'Pairs neuro-symbolic equation checks (orbital J2 harmonics, NFW rotation fits, Friedmann expansion) with sub-second rollback Linux KVM bare-metal isolation.',
+                gate: 'Runs on owned hypervisor hardware | Built for high-integrity compute & simulation QA',
                 snapId: 'kvm-physics-solver'
               },
               {
                 seed: 'PROJECT 09 // 1,000,000+ MEMBERS & 1 BILLION+ CLICKS ACCRUED',
-                product: 'Managed over 1,000,000 online community members across Discord and digital ecosystems while driving over 1,000,000,000 clicks alongside talent, orgs, and brands.',
-                gate: 'Battle-tested high-concurrency moderation, bot automation & viral audience scale',
+                product: 'Managed over 1,000,000 online community members across Discord and digital platforms while generating over 1,000,000,000 clicks alongside talent, orgs, and brands.',
+                gate: 'Proven high-concurrency moderation, bot automation & organic audience distribution',
                 snapId: 'million-community-billion-clicks'
               }
             ]
@@ -224,53 +224,53 @@ export const PLANES = [
           fogDensity: 0.020,
           duration: 22000,
           ja: {
-            tag: '第04層 // 医療・生命科学のAI · 人の健康を支える技術',
-            pillar: 'AIレーザーが分裂細胞の異常染色体を精密修復し、血流バイタルと免疫標的ロックへ連鎖する',
-            title: '50年解けなかった医療の壁を、現実のAIが越え始めている。',
-            lead: '中央の有糸分裂を見てほしい。AIコンピュータビジョンの走査リングが赤く変異した染色体部位を即座に捕捉し、2本の光ピンセット・マイクロビームが健全なエメラルド黄金へと修復してから細胞分裂を完了させる。左の血流ではHRV・酸素リカバリ波が脈打ち、右ではAI誘導免疫細胞が異常標的を無力化する。医療の進化と人間の認知増強を直結させる実演だ。',
+            tag: '第04層 // 生体テレメトリと視覚QA · 毎日の現場を拡張するAI',
+            pillar: '分割コホートCV監査 · HRV・神経反応計測 · 客観／主観スキーマ分離台帳',
+            title: '現実の現場オペレーションを、毎日AIで拡張し実証する。',
+            lead: 'センサーが計測した客観データと人間の主観メモは、データベースのスキーマレベルで厳格に分離する。単一の検証コアが72標的・622フレームのコンピュータビジョン偽陽性監査、238ms神経反応・HRVリカバリ追跡、そして長期パフォーマンス台帳を一貫して支えている。',
             offshoots: [
               {
-                seed: '10 // 医療・細胞解析向けコンピュータビジョン基盤',
-                product: '独自CVモデル学習からソフト・ハード端末への推論パイプライン、さらに細胞操作・顕微鏡タイムラプスの偽陽性遮断までを一貫構築。創薬と再生医療の誤判定を防ぐ。',
-                gate: '1新薬平均26.7億ドル(Deloitte)・失敗率91.5%(ASPE)の創薬R&Dを守る72標的CV監査網',
+                seed: '10 // コンピュータビジョン学習・偽陽性監査・端末推論基盤',
+                product: '独自CVデータ整備からモデル学習、72標的・622フレームの分割コホート偽陽性ガード、さらにソフトおよびエッジハード端末への低遅延推論デプロイまでを一貫実装。',
+                gate: '照明・バッチ差による誤判定を事前遮断 ｜ 顕微鏡アッセイやリアルタイム視覚計測へ転用可能',
                 snapId: 'cv-pipeline-hardware'
               },
               {
-                seed: '11 // リアルタイムデータ解析と認知パフォーマンス支援',
-                product: 'Fortnite等のリアルタイム交戦テレメトリと、睡眠・HRV・238ms反応速度などの生体データをAIで統合解析。人間の集中力・回復力・意思決定速度を科学的に増強する。',
-                gate: 'ウェルネスと競技現場で実証済み ｜ 感覚頼みの根性論を再現可能な生体工学へ変換',
+                seed: '11 // ライブテレメトリ解析と認知コンディショニング指標',
+                product: '高速試合テレメトリと睡眠・心拍変動（HRV）・238ms神経反応レイテンシを相関解析。技術低下より先に現れる疲労ドリフトを検知し、負荷と休息の配分を最適化する。',
+                gate: '6年以上の競技・育成現場で継続運用 ｜ 感覚頼みの指導を再現可能な計測ループへ変換',
                 snapId: 'live-analytics-cognitive'
               },
               {
-                seed: '12 // AI医療支援とバイオマーカー分離台帳',
-                product: 'AI誘導による標的免疫ロックと、患者の主観ログ／センサー客観バイオマーカーをスキーマレベルで完全分離する臨床台帳により、次世代予防医療と長寿研究を加速する。',
-                gate: '38項目検証済みコアを85%流用 ｜ 医療・ウェルネス・ヒューマンパフォーマンス横断基盤',
+                seed: '12 // 客観センサー値と主観ログを分離した計測台帳',
+                product: '自己申告の体調・主観メモと、センサーおよび映像由来の客観バイオマーカーを構造的に分離保管。AI支援レビューが思い込みではなく検証可能な実測変化だけを追跡する。',
+                gate: '38項目検証エンジンと85%の共通コア ｜ パフォーマンス計測から研究ラボQAまで対応',
                 snapId: 'clinical-bio-medicine'
               }
             ]
           },
           en: {
-            tag: 'PLANE 04 // AI IN MEDICINE & BIOLOGY · AUGMENTING HUMAN HEALTH',
-            pillar: 'ALPHAFOLD PROTEIN FOLDING · EARLY CANCER SCREENING · NEW ANTIBIOTICS',
-            title: 'Solving fifty-year medical problems in real life.',
-            lead: 'We separate raw sensor biomarkers from subjective notes at the schema level. One core codebase runs across CV pipelines, HRV recovery tracking, and precision biological imaging without bolted-on hacks.',
+            tag: 'PLANE 04 // BIOMETRIC TELEMETRY & VISION QA · DAILY AI AUGMENTATION',
+            pillar: 'SPLIT-COHORT CV AUDITS · HRV & NEUROMOTOR TELEMETRY · SCHEMA-SEPARATED LEDGERS',
+            title: 'Demonstrating real-world operations being augmented by AI, daily.',
+            lead: 'We separate raw sensor telemetry from subjective human notes at the schema level. One verification core powers split-cohort computer-vision QA, 238ms neuromotor and HRV readiness tracking, and clean longitudinal performance ledgers.',
             offshoots: [
               {
                 seed: 'PROJECT 10 // COMPUTER VISION TRAINING & ENDPOINT PIPELINES',
                 product: 'End-to-end CV dataset curation, model training, split-cohort false-positive guards (72 targets / 622 frames), and low-latency deployment to software and hardware endpoints.',
-                gate: 'Protects $2.67B/drug R&D assays (Deloitte) & powers real-time biological manipulation QA',
+                gate: 'Catches batch & lighting drift before deployment | Portable across edge & lab imaging QA',
                 snapId: 'cv-pipeline-hardware'
               },
               {
-                seed: 'PROJECT 11 // LIVE ANALYTICS & AI COGNITIVE AUGMENTATION',
-                product: 'Fuses live high-speed Fortnite telemetry with HRV, sleep recovery, and 238ms neuromotor latency to augment cognitive performance, wellness, and stress resilience.',
-                gate: 'Proven across 5+ years of human performance ops | Turns wellness into clean telemetry',
+                seed: 'PROJECT 11 // LIVE ANALYTICS & COGNITIVE READINESS',
+                product: 'Pairs high-frequency match telemetry with HRV, sleep recovery, and 238ms neuromotor latency checks to detect fatigue drift early and sustain decision quality under load.',
+                gate: 'Operated across 6+ years of daily performance training | Turns readiness into clean data',
                 snapId: 'live-analytics-cognitive'
               },
               {
-                seed: 'PROJECT 12 // AI-AUGMENTED PRECISION MEDICINE LEDGERS',
-                product: 'Keeps subjective patient symptom logs structurally separated from objective sensor and cellular biomarkers so AI-assisted clinical interventions measure real biological truth.',
-                gate: '85% shared core with our 38-check verification engine | Ready for longevity & health labs',
+                seed: 'PROJECT 12 // ATTRIBUTION-SEPARATED BIOMARKER & OPS LEDGERS',
+                product: 'Keeps subjective human logs structurally separated from objective sensor readouts and frame telemetry so AI-assisted reviews measure verifiable signal rather than narrative bias.',
+                gate: '85% shared core with our 38-check verification engine | Built for longitudinal precision',
                 snapId: 'clinical-bio-medicine'
               }
             ]
@@ -284,53 +284,53 @@ export const PLANES = [
           fogDensity: 0.015,
           duration: 22200,
           ja: {
-            tag: '第05層 // 人のつながりと育成 · 現場メンタリングと支援技術',
-            pillar: '恐怖（扁桃体・赤）→孤立痛（帯状回・紫）→渇望（線条体・金）→帰属（前頭内側・緑）→覚醒フロー（青）へと脳が色分け発火する',
-            title: '技術は人を孤立させるためではなく、再びつなぐためにある。',
-            lead: '外皮が透過した脳の内部で、人間の感情5段階（①脅威と恐怖＝赤の扁桃体・脳幹 → ②孤立の痛み＝紫の帯状回・島皮質・海馬 → ③好奇心と報酬駆動＝金の側坐核・線条体 → ④帰属と信頼＝緑の内側前頭前野・TPJ → ⑤極限フロー＝青の背外側前頭前野・視覚野・小脳）が刺激ごとに色分け発火しカメラが各部位を捉える。5年超の毎日運営（全米U18最後のオリジナル創設組織XPLOC）とP2P指導陣がこの神経回路を現実の成長へ繋ぐ。',
+            tag: '第05層 // 人材育成と現場メンタリング · 人を支える裏方としてのAI',
+            pillar: '6年超の毎日運営 (2020〜) · XP LEAGUE ORANGE COUNTY · P2P専門指導スタッフ陣',
+            title: 'テクノロジーの役割は事務摩擦を消し、人が人に向き合う時間を守ることだ。',
+            lead: 'XP League Orange Countyでは2020年から6年以上にわたり、現地とオンラインの指導陣が若い選手や家族と毎日直接向き合ってきた。日程調整、事前データ整理、試合計測をAIが裏方として担うことで、人間のコーチは目の前の指導と信頼構築に100%集中できる。',
             offshoots: [
               {
-                seed: '13 // 2020年から続く現役U18名門チームの現場運営',
-                product: '2020年から毎日稼働。Calvin Tampubolon・Jeffrey Okabeが率いるXP League OCは全米最長のU18全国優勝組織であり、複数名のFNCS選手・プロを輩出。PlayVS全米大学・高校Fortnite優勝も達成。現在は親ブランドBYTEの中核アンカーとして機能。',
-                gate: '$350K+運用収益・毎日現場コミット ｜ 広告型SNSが壊したマズロー第3階層（帰属）の実働解',
+                seed: '13 // 2020年から毎日稼働するU18名門組織（XPLOC）の現場運営',
+                product: '2020年より継続稼働。Calvin Tampubolon・Jeffrey Okabeが率いるXP League OCは全米最長のU18全国優勝組織であり、複数名のFNCS出場者・プロを輩出。PlayVS全米大学・高校Fortnite優勝も達成し、親ブランドBYTEの中核を担う。',
+                gate: '全米U18最後のオリジナル創設組織 ｜ 累計$350K+のB2B・B2C・非営利運用実績',
                 snapId: 'xploc-founding-org'
               },
               {
-                seed: '14 // 一人ひとりに伴走するP2Pコーチング体制',
-                product: 'ビジネス・競技ゲーミング・ソフトウェア工学の3領域で、人と人が直接向き合うP2Pコーチング＆メンター陣を組織。AIが準備を整え、人間コーチが人生を変える対話を担う。',
-                gate: '世界の6人に1人が孤独(WHO 2025)・年1兆ドル損失に対し、本物の師弟と仲間の結束を提供',
+                seed: '14 // 3領域を横断する対人（P2P）コーチング＆メンター陣',
+                product: 'ビジネス・競技ゲーミング・ソフトウェア工学の3領域で、人と人が直接向き合うP2P指導スタッフ陣を編成。AIハーネスが事前分析を整え、人間コーチが実践的な伴走を担う。',
+                gate: '世界の6人に1人が孤立を抱える時代(WHO 2025)に、毎日の規律ある共同作業と指導環境を提供',
                 snapId: 'p2p-mentorship-staff'
               },
               {
-                seed: '15 // 認知グラフによる振り返りと継続改善',
-                product: '外皮の奥で輝く神経網のように、ブラックボックス採点を排して本人が思考・感情・意思決定の内部グラフを所有し、AIと共に自己反復成長できる認知基盤。',
-                gate: '人間理解の現場実績 × 26パス自己反復AIハーネスを両方持つ唯一の創業者ポジション',
+                seed: '15 // 本人主権の成長記録グラフと透明な振り返りループ',
+                product: '不透明なブラックボックス採点を排し、学習者・選手本人が目標・判断・振り返りの構造化グラフを所有。本人の同意範囲でのみコーチと共有し、継続改善を積み上げる。',
+                gate: '6年超の現場育成オペレーション × 26パス検証アーキテクチャを統合した実践設計',
                 snapId: 'mcp-regulation'
               }
             ]
           },
           en: {
-            tag: 'PLANE 05 // AI FOR HUMAN CONNECTION · ACCESSIBILITY & MENTORSHIP',
-            pillar: 'SPEECH-RESTORING BCIS · REAL-TIME TRANSLATION · DAILY P2P MENTORSHIP',
-            title: 'Technology should bring people back together, not isolate them.',
-            lead: 'Brain-computer interfaces now restore speech to paralyzed patients, and real-time translation breaks language barriers worldwide. For the last 6 years, daily youth coaching and mentorship at XP League OC taught us that real progress always serves human connection and self-betterment.',
+            tag: 'PLANE 05 // HUMAN DEVELOPMENT & MENTORSHIP · AI IN SUPPORT OF PEOPLE',
+            pillar: '6+ YEARS DAILY LIVE OPS · XP LEAGUE ORANGE COUNTY · P2P COACHING STAFF',
+            title: 'Technology should clear administrative friction so mentors can focus on people.',
+            lead: 'For more than six years at XP League Orange County, our local and online staff have worked directly with young competitors and families every day. AI handles prep, scheduling, and performance telemetry in the background so human coaches deliver undivided presence.',
             offshoots: [
               {
-                seed: 'PROJECT 13 // 6 YRS DAILY OPS & LAST ORIGINAL FOUNDING U18 ORG',
-                product: 'In operation since 2020: Calvin Tampubolon and Jeffrey Okabe lead XP League Orange County, the longest-standing U18 National Championship-earning org, only esports org to produce multiple FNCS competitors & pros, and PlayVS Collegiate & HS Fortnite National Champions. Anchored under BYTE.',
+                seed: 'PROJECT 13 // 6+ YRS DAILY OPS & LAST ORIGINAL FOUNDING U18 ORG',
+                product: 'In operation since 2020: Calvin Tampubolon and Jeffrey Okabe lead XP League Orange County, the longest-standing U18 National Championship-earning org, producer of multiple FNCS competitors & pros, and PlayVS Collegiate & HS Fortnite National Champions. Anchored under BYTE.',
                 gate: 'The Last Original Founding Organization in National U18 Esports | $350K+ client ops revenue',
                 snapId: 'xploc-founding-org'
               },
               {
                 seed: 'PROJECT 14 // P2P COACHING & MENTORSHIP STAFF TEAM',
-                product: 'Live Person-to-Person (P2P) coaching and mentorship staff spanning Business, Competitive Gaming, and Software Engineering, backed by AI prep harnesses so mentors give 100% human presence.',
-                gate: 'Cracks Maslow’s 3rd Row (Belonging) where 1 in 6 face loneliness & $1T/yr productivity loss',
+                product: 'Live Person-to-Person (P2P) coaching and mentorship staff spanning Business, Competitive Gaming, and Software Engineering, supported by AI prep workflows so mentors focus fully on people.',
+                gate: 'Counters chronic disconnection (1 in 6 lonely, WHO 2025; $1T/yr productivity cost) via real teams',
                 snapId: 'p2p-mentorship-staff'
               },
               {
-                seed: 'PROJECT 15 // SOVEREIGN COGNITIVE GRAPHS & MODEL SELF-ITERATION',
-                product: 'Transparent inner decision and emotion graphs authored and owned by the human user, paired with self-iterating agent memory so growth compounds without manipulative feeds.',
-                gate: 'Unites 6 years of real human team-building with 26-pass agentic software architecture',
+                seed: 'PROJECT 15 // USER-OWNED PROGRESS GRAPHS & STRUCTURED REVIEW',
+                product: 'Transparent decision and skill-progression records authored and owned by the user, paired with structured review loops instead of opaque algorithmic scoring.',
+                gate: 'Combines 6+ years of daily coaching operations with deterministic software governance',
                 snapId: 'mcp-regulation'
               }
             ]
@@ -344,53 +344,53 @@ export const PLANES = [
           fogDensity: 0.016,
           duration: 22500,
           ja: {
-            tag: '第06層 // 化学・クリーンエネルギーのAI · ハードウェアと基礎科学',
-            pillar: '個別分子ショーケース（Δ9-THC → CBD → アナンダミド） → CB1受容体ロック → 次次元へ繋ぐDNA二重螺旋トランジション',
-            title: '最小の仕組みを深く理解することが、より良い未来の土台になる。',
-            lead: 'まず閉環アゴニスト鍵 Δ9-THC、次に同一化学式 C₂₁H₃₀O₂ で開環シールドとなる CBD、さらに脳内内因性神経脂質アナンダミド (C₂₂H₃₇NO₂) を1種類ずつ単独PBRモデルで精密に解剖。続いて7回膜貫通CB1受容体への選択的ロックと細胞内シグナル伝達を実証し、次の次元へ移る最後の瞬間のみ2nmのB-DNA二重螺旋が出現して次章へと誘う。',
+            tag: '第06層 // 低レイヤ構造精度 · 組込ハードウェアとセキュリティ信頼境界',
+            pillar: 'USB/BLE HIDバス解析 · C/C++/RUST組込FW · エッジCV・FPGA・多層独自PCB',
+            title: '最下層の1ビット・1結合の精度が、最上層の信頼性を決める。',
+            lead: '同一化学式 C₂₁H₃₀O₂ でもピラン環1つの開閉（Δ9-THCとCBD）で受容体結合が反転するように、ハードウェアとOSの安全性も1ビットの境界整合で決まる。私たちは自社オフラインベンチでHIDからカーネルまでの信頼境界を監査し、署名付き組込FW、エッジCV端末、FPGA論理、独自多層PCBを一貫設計する。',
             offshoots: [
               {
-                seed: '16 // 隔離オフライン低レイヤ・セキュリティ境界研究（コンソールHID → Windowsカーネル）',
-                product: '自社所有のオフライン実機ベンチにて、コンソール／HIDプロトコル・耐改ざんハンドシェイク・OSカーネル信頼境界を検証し、防御アーキテクチャへ還元する低レイヤ研究。',
-                gate: '米国平均1,022万ドルのデータ侵害損失(IBM 2025)に対抗する防御志向のバイナリ・境界監査力',
+                seed: '16 // オフライン低レイヤ・セキュリティ境界研究（コンソールHID → Windowsカーネル）',
+                product: '自社所有のオフライン実機ベンチにて、コンソール／HIDプロトコル・耐改ざんハンドシェイク・OSカーネル信頼境界を検証し、防御アーキテクチャと不正対策へ還元する。',
+                gate: '米国平均1,022万ドルのデータ侵害コスト(IBM 2025)に備える防御志向の境界監査ラボ',
                 snapId: 'security-research-kernel'
               },
               {
-                seed: '17 // ハードウェア開発：CVエンドポイント・組込FW・独自基板(PCB/FPGA)',
-                product: 'USB/BT HIDプロトコル解析・署名済みホストツールから、C/C++/Rustによるリアルタイム組込ファームウェア、エッジCV推論エンドポイント、FPGA論理設計、多層独自PCBの回路設計・実機立ち上げまでを垂直統合で実装。',
+                seed: '17 // ハードウェア開発：エッジCV端末・組込FW・独自基板(PCB/FPGA)',
+                product: 'USB/BT HIDバス診断・署名済みホストツールから、C/C++/Rustリアルタイム組込FW、エッジCV推論エンドポイント、FPGA論理設計、多層独自PCB回路設計・実機立ち上げまでを垂直実装。',
                 gate: '技術スタック: C/C++ · Rust · Verilog/HDL · USB/BLE HID · エッジCV · 多層PCB設計＆実機検証',
                 snapId: 'hardware-pcb-endpoints'
               },
               {
-                seed: '18 // 分子結合レベルの暗号設計と署名保護',
-                product: 'ピラン環1つの開閉が受容体ロックと細胞内カスケードを180度変えるように、多層16進プロトコルと鍵派生の1ビット境界をAIファジングで徹底検証する。',
-                gate: '分子幾何学からファームウェア暗号署名まで貫く「1結合・1ビット」の職人規律',
+                seed: '18 // 16進プロトコルフレーミング監査と暗号署名ブート保護',
+                product: '分子立体構造の選択性と同様に、多層16進プロトコルの境界フレーミング、ペアリング鍵派生、ファームウェア署名検証をオフラインファジングで厳密にテストする。',
+                gate: 'ソフトウェア実証済みのボトルネックのみを専用ハードウェアへ昇格させる在庫ゼロ規律',
                 snapId: 'security-research-kernel'
               }
             ]
           },
           en: {
-            tag: 'PLANE 06 // AI IN CHEMISTRY, CLEAN ENERGY & HARDWARE FUNDAMENTALS',
-            pillar: 'FUSION PLASMA CONTROL · SOLID-STATE BATTERIES · TARGETED DRUG DESIGN',
-            title: 'Understanding the smallest building blocks to build a better world.',
-            lead: 'AI now stabilizes superheated plasma inside nuclear fusion reactors, accelerates safer battery chemistry, and helps design targeted medicines down to a single molecular bond. Our hardware, firmware, and security research is built on that same respect for fundamentals.',
+            tag: 'PLANE 06 // STRUCTURAL PRECISION · EMBEDDED HARDWARE & SECURITY BOUNDARIES',
+            pillar: 'USB/BLE HID DIAGNOSTICS · C/C++/RUST FIRMWARE · EDGE CV, FPGA & CUSTOM PCBS',
+            title: 'Precision at the lowest layer determines reliability at the top.',
+            lead: 'Just as a single pyran ring closure in C₂₁H₃₀O₂ flips receptor binding between Δ9-THC and CBD, a single bit boundary governs hardware and protocol trust. Our offline lab audits HID-to-kernel boundaries on owned benches and engineers inline firmware, edge CV endpoints, FPGA logic, and custom multi-layer PCBs.',
             offshoots: [
               {
                 seed: 'PROJECT 16 // AUTHORIZED SECURITY BOUNDARY RESEARCH (CONSOLE/HID → WINDOWS KERNEL)',
                 product: 'Offline lab research auditing hardware-software trust boundaries, USB/HID protocol handshakes, anti-tamper integrity, and Windows kernel/hypervisor telemetry on owned test benches.',
-                gate: 'Low-level trust-boundary mastery converted into defensive hardening against $10.22M breaches',
+                gate: 'Low-level trust-boundary analysis applied to defensive hardening against $10.22M avg breaches',
                 snapId: 'security-research-kernel'
               },
               {
                 seed: 'PROJECT 17 // HARDWARE DEV: CV ENDPOINTS, FIRMWARE & CUSTOM PCBS',
-                product: 'End-to-end hardware engineering spanning low-level USB/Bluetooth HID & bus diagnostics, bare-metal C/C++/Rust inline firmware, low-latency edge CV endpoints, FPGA/HDL logic, and multi-layer custom PCB schematic capture & board bring-up.',
-                gate: 'Stack & Capabilities: C/C++ · Rust · Verilog/HDL · USB/BLE HID · Edge CV · KiCad/Altium PCB Bring-Up',
+                product: 'End-to-end hardware engineering spanning low-level USB/Bluetooth HID & bus diagnostics, bare-metal C/C++/Rust inline firmware, quantized edge CV endpoints, FPGA/HDL logic, and multi-layer custom PCB schematic capture & board bring-up.',
+                gate: 'Stack: C/C++ · Rust · Verilog/HDL · USB/BLE HID · Edge CV · KiCad/Altium PCB Bring-Up',
                 snapId: 'hardware-pcb-endpoints'
               },
               {
-                seed: 'PROJECT 18 // ISOMER LOCK PRECISION & MULTI-LAYER HEX AUDITING',
-                product: 'Applies the exact stereospecific rigor witnessed in our GPCR receptor docking storyline to multi-layer hexadecimal protocol framing, pairing keys, and signed bootloaders.',
-                gate: 'One ring closure flips biology; one bit boundary flips platform security',
+                seed: 'PROJECT 18 // MULTI-LAYER HEX PROTOCOL AUDITING & SIGNED BOOTLOADERS',
+                product: 'Applies strict structural boundary verification to multi-layer hexadecimal protocol framing, device pairing key derivation, and cryptographically signed microcontroller bootloaders.',
+                gate: 'Zero blind inventory: custom hardware is built strictly after live software validation',
                 snapId: 'security-research-kernel'
               }
             ]
@@ -404,53 +404,53 @@ export const PLANES = [
           fogDensity: 0.012,
           duration: 24500,
           ja: {
-            tag: '第07層 // ロサンゼルス都心と高速高架 · 慣性ループを抜ける資本と実行規律',
-            pillar: 'FIGUEROA街路からI-110/I-10高架本線、DTLA摩天楼へ // 30・60・90日の検証オフランプ',
-            title: '昨日の出口を回る渋滞を抜け、複利で伸びる本線へ出る。',
-            lead: 'ロサンゼルスの街路を歩く人々、フィゲロア通りとウィルシャーの摩天楼、そして頭上を貫くI-110・I-10高速高架。多くの組織が惰性の周回ループで燃料を燃やす中、俺たちは30・60・90日の採算ゲートと検証基盤でB2B・B2C・非営利の3車線を同じエンジンで走らせる。',
+            tag: '第07層 // ロサンゼルス都心と高速高架 · 資本配分と30/60/90日ゲート規律',
+            pillar: 'FIGUEROA街路からI-110/I-10高架本線、DTLAへ // 30・60・90日の単体採算ゲート',
+            title: '惰性の周回ループを抜け、単体採算が積み上がる本線へ出る。',
+            lead: 'フィゲロア通りとウィルシャーの街路から頭上を貫くI-110・I-10高速高架まで、多くの組織が採算の見えない周回ループで時間と資本を消耗する。私たちは30・60・90日の明確な採算オフランプを敷き、B2B・D2C・非営利の3車線を単一の検証基盤で運用する。',
             offshoots: [
               {
-                seed: '19 // 法人・個人・非営利を横断する3車線実行基盤',
-                product: '法人向けAI監査・大会自動化(B2B)、個人向けコーチング・診断ツール・ハード(B2C)、青少年育成・保護者支援(Non-Profit)を同一検証コアで運用。',
-                gate: '単一市場の波に左右されない複数セクター横断の収益と現場実績',
+                seed: '19 // 法人・個人・非営利を横断する3車線オペレーション',
+                product: '法人向けAI監査・大会自動化(B2B)、個人向けコーチング・解析ツール・ハード(D2C)、青少年育成・保護者支援(Non-Profit)を共通の検証・データ基盤上で稼働。',
+                gate: '単一市場の変動に依存しない複数セクター横断の運用実績（累計$350K+）',
                 snapId: 'multi-sector-b2b-b2c-np'
               },
               {
-                seed: '20 // Altitude Speed+ と自社AI開発工場',
-                product: '従量API課金ではなく定額サブスク枠で任意のLLM/エージェントを束ねる「Altitude Speed+」と自律検証ハーネスが、開発手戻りを最小化する。',
-                gate: '90日ごとに実需と単体採算を検証し、未達車線は即座に切り替える資本規律',
+                seed: '20 // Altitude Speed+ と定額サブスクリプション駆動オーケストレーション',
+                product: '従量課金APIのコスト膨張を避け、定額サブスクリプション枠で任意のLLMやエージェントを並列統御する自社製「Altitude Speed+」により、推論コストと手戻りを抑える。',
+                gate: '30/60/90日ごとに実需と単体粗利を判定し、基準未達の施策は即座に停止・転換',
                 snapId: 'altitude-speed-plus'
               },
               {
-                seed: '21 // 現場の人間スケールから都市インフラ規模への接続',
-                product: '目の前の1人の生徒・1つの現場で磨いたオペレーション規律を、そのまま100万人超のコミュニティ統治と大規模トラフィック運用へ拡張する。',
-                gate: '次の第08層「SKY」でオレンジカウンティ拠点から世界6都市の立体都市へ飛翔',
+                seed: '21 // 目の前の1拠点の運用規律から100万人規模の基盤へ',
+                product: '現地ステーションと毎日の顧客対応で磨いた標準SOPと自動化ツールを、そのまま100万人超のコミュニティ管理と累計10億クリック超の配信導線へ接続する。',
+                gate: '次の第08層「SKY」にて、オレンジカウンティ拠点から世界6都市の遠隔運用へ展開',
                 snapId: 'million-community-billion-clicks'
               }
             ]
           },
           en: {
-            tag: 'PLANE 07 // LOS ANGELES EXPRESSWAY · STREET REALITY TO METROPOLIS SCALE',
+            tag: 'PLANE 07 // LOS ANGELES EXPRESSWAY · CAPITAL ALLOCATION & EXECUTION GATES',
             pillar: 'FIGUEROA & WILSHIRE -> I-110 / I-10 VIADUCT -> 6TH ST ARCHES // 30-60-90 DAY DISCIPLINE',
-            title: 'Break out of the commuter loop and build on the mainline.',
-            lead: 'From pedestrian sidewalks along Figueroa and Wilshire up onto the I-110 and I-10 elevated freeway decks framing Downtown Los Angeles, most teams burn years circling the same congested loop. We run hard 30/60/90-day unit-margin off-ramps across B2B, D2C, and Non-Profit lanes so real work compounds.',
+            title: 'Step out of the commuter loop and build where unit economics compound.',
+            lead: 'From pedestrian sidewalks along Figueroa and Wilshire up onto the I-110 and I-10 elevated freeway decks framing Downtown Los Angeles, teams often burn years circling unvalidated roadmaps. We enforce 30/60/90-day unit-margin gates across B2B, D2C, and Non-Profit lanes on one shared stack.',
             offshoots: [
               {
                 seed: 'PROJECT 19 // B2B, D2C & NON-PROFIT MULTI-LANE EXECUTION',
-                product: 'Live operational capacity spanning B2B enterprise AI audits and league automation, D2C tools/coaching/hardware, and Non-Profit youth and parent programs.',
-                gate: 'Three durable operating lanes sharing one verification and governance stack',
+                product: 'Active operational capacity spanning B2B enterprise AI audits and league automation, D2C coaching/telemetry tools, and Non-Profit youth and parent programs.',
+                gate: 'Three operating lanes sharing one verification and data stack | $350K+ ops track record',
                 snapId: 'multi-sector-b2b-b2c-np'
               },
               {
                 seed: 'PROJECT 20 // ALTITUDE SPEED+ & SUBSCRIPTION-NATIVE ORCHESTRATION',
-                product: 'Our model-agnostic take on OpenAI’s Skydive workflow, running across any LLM or agent on flat-rate subscriptions instead of metered API burn.',
-                gate: 'Hard 30/60/90-day unit-margin gates decide what scales and what gets cut',
+                product: 'Our model-agnostic adaptation of OpenAI’s Skydive workflow, coordinating any frontier or local LLM across flat-rate subscriptions instead of metered per-token API burn.',
+                gate: 'Hard 30/60/90-day unit-margin gates determine what scales and what gets cut',
                 snapId: 'altitude-speed-plus'
               },
               {
-                seed: 'PROJECT 21 // FROM STREET-LEVEL CRAFT TO METROPOLIS INFRASTRUCTURE',
-                product: 'Every system starts shoulder-to-shoulder with real people on the ground before scaling to 1,000,000+ community members and 1,000,000,000+ clicks.',
-                gate: 'Ascend into Plane 08 (SKY) to fly from our Orange County home across 6 global 3D cities',
+                seed: 'PROJECT 21 // FROM VENUE-FLOOR SOPs TO MILLION-MEMBER INFRASTRUCTURE',
+                product: 'Every workflow is proven shoulder-to-shoulder in live daily operations first, then scaled across 1,000,000+ managed community members and 1,000,000,000+ accrued clicks.',
+                gate: 'Continue to Plane 08 (SKY) to inspect borderless remote broadcast ops across 6 global markets',
                 snapId: 'million-community-billion-clicks'
               }
             ]
@@ -464,53 +464,53 @@ export const PLANES = [
           fogDensity: 0.00010,
           duration: 66000,
           ja: {
-            tag: '第08層 // SKY · オレンジカウンティから世界6都市を巡る立体都市と人間の営み',
-            pillar: 'ORANGE COUNTY · OSAKA · SICILY · SEOUL · NEW YORK · PARIS // 知は力なり・人類の善のために',
-            title: '自分自身も、次のソフトウェア更新も、常識外れの事業計画も、磨き続けることを止めない人間のために。なぜYC（Y Combinator）だけに全ての力を握らせるのか？',
-            lead: '本拠地オレンジカウンティ（コスタメサ・ニューポート・アーバイン）の街路を歩く人々から高度を引き上げ、大阪、シチリア、ソウル、ニューヨーク、パリへ。会場に縛られない遠隔大会運営とクラウド放送スタジオ、そして実世界で機能するAIを武器に、さらなる知と自己研鑽、人類の善を求める仲間と共に未来を築く。',
+            tag: '第08層 // SKY · オレンジカウンティ拠点から世界6都市を繋ぐ遠隔大会・放送運用',
+            pillar: 'ORANGE COUNTY · OSAKA · SICILY · SEOUL · NEW YORK · PARIS // 遠隔ライブ制作・大会統括',
+            title: 'オレンジカウンティの現場に根を張り、6つの国際市場へ遠隔オペレーションを展開する。',
+            lead: 'コスタメサ、ニューポートハーバー、アーバイン、アナハイムの現場運営を起点に、大阪、シチリア、ソウル、ニューヨーク、パリへ。物理会場コストを持たない完全遠隔のトーナメント運営統括とクラウド放送スタジオにより、少人数・高粗利で国境を越えた競技制作とパートナー連携を実行する。',
             offshoots: [
               {
-                seed: '22 // 国境なき遠隔大会運営統括＆クラウド放送スタジオ',
-                product: 'オレンジカウンティを起点に、物理会場ゼロで多地域ブラケット統括・遠隔ロビー進行・マルチカメラ切替・ライブHUD配信を世界規模で完結させる遠隔放送基盤。',
-                gate: 'ローカル運営の限界を超え、少人数で世界複数都市の競技興行を同時統括',
-                snapId: 'remote-tournament-broadcast-studio'
+                seed: '22 // 完全遠隔トーナメント運営統括＆クラウド放送スタジオ',
+                product: '物理会場に依存せず、多地域ブラケット進行、時差対応チェックイン、不正検知、遠隔マルチカメラ切替、リアルタイム統計HUD配信までをクラウド上で完結させる放送・運営基盤。',
+                gate: '会場固定費ゼロ・ソフトウェア水準の粗利率で多地域の競技配信とスポンサー枠を同時運用',
+                snapId: 'tournament-broadcast-studio'
               },
               {
-                seed: '23 // 世界ブランドとの協業実績と累計10億クリックの到達力',
-                product: 'Red Bull Gaming、Norton Gaming、RESPAWN、USA Games Orlando 2022、韓国Npay、COPEとの実績、全米U18最古参XP League OC、100万人超のコミュニティ基盤。',
-                gate: '2020年から毎日積み上げた現場の信用と配信網が、次のグローバル展開の滑走路になる',
+                seed: '23 // グローバルブランド協業実績と累計10億クリックの送客基盤',
+                product: 'Red Bull Gaming、Norton Gaming、RESPAWN、2022 USA Games Orlando、韓国Npay、COPE等との協業実績、および全米U18最古参XP League OCと100万人超のコミュニティ運営基盤。',
+                gate: '2020年から毎日積み上げた現場の信頼と配信実績が、次フェーズの事業拡大を支える',
                 snapId: 'million-community-billion-clicks'
               },
               {
-                seed: '24 // 知は力なり - 共に学び、より良い未来を築くパートナーへ',
-                product: '初期$2,500創業枠（15.25%）、R1 AI基盤枠（月$250-$500）、$10エメラルド挑戦、チップ支援、$4.99市民評議会まで、志を共有する全ての人に扉を開いている。',
-                gate: '下の「支援・出資 / Donate | Invest」から全プロジェクト詳細と協業ロゴを確認可能',
+                seed: '24 // 透明な初期参画条件 · パートナー＆投資家ブリーフィング',
+                product: '負債整理100%限定の創業枠（$2,500 / 15.25%）、ラウンド1 AI基盤枠（月$250-$500）、$10エメラルド抽選、サポーター支援、月額$4.99市民評議会まで明確な書面条件で公開。',
+                gate: '下の「支援・出資 / Donate | Invest」から全17件の技術・運用スナップショットを閲覧可能',
                 snapId: 'multi-sector-b2b-b2c-np'
               }
             ]
           },
           en: {
-            tag: 'PLANE 08 // SKY · LIVING STREETS TO GLOBAL 3D CITIES',
-            pillar: 'ORANGE COUNTY · OSAKA · SICILY · SEOUL · NEW YORK · PARIS // KNOWLEDGE IS POWER',
-            title: 'Built for people who never stop iterating: on themselves, their software, or a completely radical business model. No gatekeepers required.',
-            lead: 'Dive down to street level where real people walk and live, starting in our Orange County home across Costa Mesa, Newport Harbor, Huntington, Irvine, and Anaheim, then zoom skyward across Osaka, Sicily, Seoul, New York, and Paris. Knowledge is power. We want to work with those who seek more knowledge in the pursuit of self-betterment and the good of humankind.',
+            tag: 'PLANE 08 // SKY · BORDERLESS REMOTE OPERATIONS & CLOUD BROADCAST',
+            pillar: 'ORANGE COUNTY · OSAKA · SICILY · SEOUL · NEW YORK · PARIS // REMOTE LIVE PRODUCTION',
+            title: 'Local operational roots in Orange County. Borderless execution across six global markets.',
+            lead: 'Starting at street level across Costa Mesa, Newport Harbor, Huntington, Irvine, and Anaheim, our remote tournament administration and cloud broadcast studio connect players, observers, and brand partners across Osaka, Sicily, Seoul, New York, and Paris without physical venue overhead.',
             offshoots: [
               {
                 seed: 'PROJECT 22 // BORDERLESS REMOTE TOURNAMENT ADMIN & CLOUD BROADCAST STUDIO',
-                product: 'Multi-region bracket orchestration, cross-timezone check-ins, anti-cheat enforcement, and cloud multi-cam broadcast switching operating globally without local-venue limits.',
-                gate: 'Proven remote live-production architecture connecting players and audiences across continents',
-                snapId: 'remote-tournament-broadcast-studio'
+                product: 'Multi-region bracket orchestration, cross-timezone check-ins, anti-cheat enforcement, and cloud multi-cam broadcast switching operating globally without physical venue bottlenecks.',
+                gate: 'Remote live-production architecture delivering multi-platform broadcasts at software margins',
+                snapId: 'tournament-broadcast-studio'
               },
               {
-                seed: 'PROJECT 23 // ORANGE COUNTY ROOTS & GLOBAL PARTNER PEDIGREE',
-                product: 'Home to XP League Orange County (longest-standing founding U18 organization) and collaborations with Red Bull Gaming, Norton Gaming, RESPAWN, USA Games 2022, Npay (Korea), and COPE.',
+                seed: 'PROJECT 23 // ORANGE COUNTY ROOTS & GLOBAL PARTNER TRACK RECORD',
+                product: 'Home to XP League Orange County (longest-standing founding U18 organization) alongside campaigns and activations with Red Bull Gaming, Norton Gaming, RESPAWN, USA Games 2022, Npay (Korea), and COPE.',
                 gate: '1,000,000+ community members managed and 1,000,000,000+ clicks accrued since 2020',
                 snapId: 'million-community-billion-clicks'
               },
               {
-                seed: 'PROJECT 24 // ECOSYSTEM MVP V1 → OPEN FOR ALIGNED PARTNERS & INVESTORS',
-                product: 'Every entry lane is live today: $2,500 Founding Debt-Clear (15.25%), $250-$500/mo Round 1 AI Stack, $10 Emerald Flip, Supporter Tip Jar, and $4.99 Sovereign Council.',
-                gate: 'Open "Donate | Invest" below to inspect all 17 project snapshots & partner credentials',
+                seed: 'PROJECT 24 // TRANSPARENT PARTNER & INVESTOR ALLOCATION LANES',
+                product: 'Documented entry lanes open today: $2,500 Ring-Fenced Founding Allocation (15.25%), $250-$500/mo Round 1 AI Stack, $10 Emerald Draw, Supporter Tips, and $4.99 Citizen Council.',
+                gate: 'Open "Donate | Invest" below to review all 17 live architecture snapshots & partner credentials',
                 snapId: 'multi-sector-b2b-b2c-np'
               }
             ]
@@ -522,68 +522,68 @@ export const RAIL_TITLES = ['GATE', 'TESSERACT', 'COSMOS', 'MITOSIS', 'CORTEX', 
 
 export const FOUNDING_QUOTES = [
         {
-          huge: 'FOUNDING AGE',
-          sub: 'DIGITAL GOLD RUSH · STEP ACROSS THE THRESHOLD',
-          eye: 'SOVEREIGN GATE · 01',
-          ja: '歴史が振り返るとき、ここが「本当の建国時代」だったと語る。',
-          en: 'When history looks back, it will call this the true Founding Age.',
-          tag: 'BY THE FOUNDER, FOR THE PEOPLE // ENTER THE FORGE'
+          huge: 'DAILY CRAFT',
+          sub: 'VERIFIED SOFTWARE · TESTED IN LIVE OPERATIONS SINCE 2020',
+          eye: 'PLANE 01 · VERIFICATION',
+          ja: '外部へ出す前に、まず自分たちが毎日立つ現場で鍛え抜く。',
+          en: 'Every system we ship is proven inside live daily operations before we ask anyone else to trust it.',
+          tag: 'ISOLATED MULTI-AGENT QA // HUMAN SIGN-OFF'
         },
         {
-          huge: 'BEYOND TIME',
-          sub: 'EXPAND PERCEPTION · FOLD TEN FUTURES INTO ONE',
-          eye: 'HYPER-DIMENSIONAL · 02',
-          ja: '言葉を超えた視座に一度触れた人間は、二度と平面の檻には戻らない。',
-          en: 'Once perception breaks past the flat wall of habit, you see ten timelines where others see a cage.',
-          tag: '4D TESSERACT // HUMAN CAPABILITY MULTIPLIED'
+          huge: 'DURABLE CORE',
+          sub: 'MODELS ROTATE QUARTERLY · HARNESSES & DATA COMPOUND',
+          eye: 'PLANE 02 · ARCHITECTURE',
+          ja: 'モデルは90日ごとに変わる。最後に価値を持つのは検証ハーネスと一次データだ。',
+          en: 'Base models rotate every quarter. Durable value lives in the verification harness and proprietary telemetry underneath.',
+          tag: '64 MIB LOCAL 3D REPLAY // PARALLEL SANDBOXES'
         },
         {
-          huge: 'GOLD RUSH',
-          sub: 'INTELLIGENCE · CHARACTER · DAILY GRIT',
-          eye: 'NEW FRONTIER · 03',
-          ja: 'かつて工場と巨大資本が必要だった。今は知性と品格があれば、1人が文明を動かせる。',
-          en: 'What once took factories and empires now bows to intelligence, character, and daily grit.',
-          tag: 'ONE PERSON + THE TRUTH IS A MAJORITY'
+          huge: 'REAL SCALE',
+          sub: 'NATIONWIDE BRACKETS · BARE-METAL KVM · 1M+ MEMBERS',
+          eye: 'PLANE 03 · CONCURRENCY',
+          ja: '規模が100倍になるとき、手作業の曖昧さはすべて自動化と隔離設計に置き換わる。',
+          en: 'At nationwide bracket and million-member scale, deterministic automation replaces manual guesswork.',
+          tag: 'OWNED HYPERVISOR HARDWARE // ZERO MANUAL BOTTLENECKS'
         },
         {
-          huge: 'ONLY NOW',
-          sub: 'ONE HUMAN · INFINITE LEVERAGE',
-          eye: 'INFLECTION POINT · 04',
-          ja: '普通の人間が革命家・創業者・指導者になれる唯一の扉が、今まさに開いている。',
-          en: 'If an ordinary human ever had the chance to become a revolutionary, a builder, or a leader, the only time is now.',
-          tag: 'EARNED SCALE // ZERO FAKE TEMPLATES'
+          huge: 'CLEAN SIGNAL',
+          sub: 'OBJECTIVE SENSOR TELEMETRY SEPARATED FROM SUBJECTIVE NOTES',
+          eye: 'PLANE 04 · DAILY AI OPS',
+          ja: '客観センサー値と人間の主観ログを分けることで、AIは初めて正確な現実を扱える。',
+          en: 'Separating objective sensor telemetry from subjective notes turns daily operations into verifiable data.',
+          tag: '72-TARGET CV GUARD // 238MS + HRV READINESS'
         },
         {
-          huge: 'BELONGING',
-          sub: 'CICERO · EVEN THE STARS MEAN MORE WITH FRIENDS',
-          eye: 'MASLOW ROW THREE · 05',
-          ja: 'アルゴリズムは孤独を売る。本物の居場所は、毎日現場で肩を並べる仲間としか作れない。',
-          en: 'Algorithms sell isolation. Real belonging is built shoulder to shoulder, showing up every single day.',
-          tag: '6 YEARS DAILY LIVE OPS // XP LEAGUE OC'
+          huge: 'HUMAN FOCUS',
+          sub: 'AMBIENT AI IN THE BACK · UNDIVIDED MENTORSHIP IN FRONT',
+          eye: 'PLANE 05 · MENTORSHIP',
+          ja: '機械が裏方の摩擦を消すからこそ、人間は目の前の相手に100%向き合える。',
+          en: 'Good software clears administrative drag in the background so mentors give undivided attention to people.',
+          tag: '6+ YEARS DAILY LIVE OPS // XP LEAGUE ORANGE COUNTY'
         },
         {
-          huge: 'ONE BOND',
-          sub: 'PRECISION FLIPS EMPIRES',
-          eye: 'MOLECULAR TRUTH · 06',
-          ja: '同じ部品でも結合ひとつで毒にも薬にもなる。勝負を決めるのは誠実な設計精度だ。',
-          en: 'Identical parts can build opposite worlds. Honest precision is what separates medicine from noise.',
-          tag: 'YOU CANNOT COMPOUND WHAT YOU KEEP CHANGING'
+          huge: 'BIT-EXACT',
+          sub: 'ONE MOLECULAR BOND · ONE PROTOCOL BIT · CUSTOM SILICON',
+          eye: 'PLANE 06 · FUNDAMENTALS',
+          ja: '1つの結合、1つのビット境界を疎かにしない設計だけが、現場のハードウェアを守る。',
+          en: 'One structural bond flips receptor action; one bit boundary governs firmware and kernel trust.',
+          tag: 'HID TO KERNEL LAB // SOFTWARE BEFORE HARDWARE'
         },
         {
-          huge: 'NEW ROADS',
-          sub: 'THE META-STORY WE BUILD TOGETHER',
-          eye: 'OPEN EXPRESSWAY · 07',
-          ja: '昨日の出口を回り続けるな。時代を超える本線を、今ここから仲間と敷け。',
-          en: 'Stop circling yesterday’s exit. Build the road that outlives the cycle.',
-          tag: 'LOS ANGELES EXPRESSWAY // 30-60-90 DAY DISCIPLINE'
+          huge: 'CLEAR GATES',
+          sub: '30 / 60 / 90-DAY UNIT ECONOMICS · ZERO SUNK-COST DRIFT',
+          eye: 'PLANE 07 · CAPITAL DISCIPLINE',
+          ja: '30・60・90日の採算ゲートを先に決めておくからこそ、本線では迷わず踏み込める。',
+          en: 'Pre-committed 30, 60, and 90-day unit-margin gates eliminate sunk-cost drift across every operating lane.',
+          tag: 'B2B · D2C · NON-PROFIT // SHARED VERIFICATION STACK'
         },
         {
-          huge: 'ONE SKY',
+          huge: 'BORDERLESS',
           sub: 'ORANGE COUNTY · OSAKA · SICILY · SEOUL · NEW YORK · PARIS',
-          eye: 'GLOBAL HORIZON · 08',
-          ja: '知は力なり。街角の一人ひとりの営みから高度を上げ、善き未来を求める仲間と世界を繋ぐ。',
-          en: 'Knowledge is power. Start where real people live, then rise to connect builders who seek the good of humankind.',
-          tag: 'FROM COSTA MESA TO THE WORLD // REMOTE BROADCAST & LIVING CITIES'
+          eye: 'PLANE 08 · GLOBAL STUDIO',
+          ja: 'コスタメサの現場から世界6都市へ。会場の制約を超えた遠隔大会・放送網を動かす。',
+          en: 'Anchored in Orange County and operating across six global markets through remote tournament and cloud broadcast infrastructure.',
+          tag: 'BYTE ECOSYSTEM // REMOTE TOURNAMENT & BROADCAST OPS'
         }
       ];
 
@@ -596,25 +596,25 @@ export const PLANE_EXAMPLES = {
           kpis: ['64 MIB ON-DEVICE', 'ZERO CLOUD EGRESS', '9 VECTOR LAYERS'],
           bulletsJa: [
             '最大64 MiBの .replay バイナリをクラウド送信ゼロでMacローカル高速解析',
-            'ルート、ドロップ、ハザード、撤退線を3D等高線上にリアルタイム重畳',
-            'Cockpit / SCCH の決定論的ログ検証から生まれた実戦プロダクト'
+            '移動ルート、降下地点、危険領域、撤退ラインを3D等高線上にリアルタイム重畳',
+            'Cockpit / SCCH の決定論的ログ検証基盤から生まれた実働プロダクト'
           ],
           bulletsEn: [
             'Parses 64 MiB .replay files locally on Mac with zero cloud data leakage',
             'Projects routes, hazard zones, and retreat vectors over 3D terrain contours',
-            'Direct commercial proof of our local-first verification architecture'
+            'Direct production output of our local-first verification architecture'
           ],
-          captionJa: '机上のスライドではなく、現場の意思決定をミリ秒単位で支える稼働中の空間ツール。',
-          captionEn: 'Runs locally on Mac. Turns raw 64 MiB replay binaries into 3D route and combat breakdowns in seconds.'
+          captionJa: '机上の提案書ではなく、日々の戦術レビューを秒単位で支える稼働中の空間解析ツール。',
+          captionEn: 'Runs locally on Mac, converting raw 64 MiB replay binaries into 3D route and engagement breakdowns in seconds.'
         },
         '0-2': {
           tag: 'PLANE 01 // SILICON TO SOFTWARE VERTICAL',
           titleJa: 'フルスタック・ハードウェア開発：組込FWから独自基板・FPGAまで',
-          titleEn: 'Full-Stack Hardware Engineering: Firmware Down to Custom Silicon',
+          titleEn: 'Full-Stack Hardware Engineering: Firmware Down to Custom PCBs',
           img: 'assets/showcase-isomers-3d.webp',
           kpis: ['C/C++ · RUST FW', 'EDGE CV + FPGA', 'CUSTOM PCB BRING-UP'],
           bulletsJa: [
-            'ホスト〜デバイス層: USB/Bluetooth HID・オーディオバス解析と署名済み診断・制御ドライバ実装',
+            'ホスト〜デバイス層: USB/Bluetooth HID・オーディオバス解析と署名済み診断・制御ツール実装',
             '組込・エッジ層: ベアメタル／RTOSリアルタイムFW、低遅延CV推論エンドポイント、FPGA/HDL論理設計',
             '物理基板層: 多層回路図・PCBレイアウト設計、ロジックアナライザ実機検証、小ロット試作・立ち上げ'
           ],
@@ -623,179 +623,179 @@ export const PLANE_EXAMPLES = {
             'Embedded & Edge Layer: Bare-metal/RTOS C/C++/Rust inline firmware, quantized CV endpoints, and FPGA/HDL logic',
             'Physical Board Layer: Multi-layer schematic capture, custom PCB layout, oscilloscope/logic bring-up, and small-batch prototyping'
           ],
-          captionJa: 'OSドライバ・組込ファームウェアから物理基板の回路設計・実機立ち上げまで一気通貫で担える垂直技術力。',
-          captionEn: 'Vertical engineering reach from host bus diagnostics and compiled firmware straight down to custom PCBs and FPGA logic.'
+          captionJa: 'OSバス診断・組込ファームウェアから物理基板の回路設計・実機立ち上げまで一貫対応する垂直技術基盤。',
+          captionEn: 'Vertical engineering capability from host bus diagnostics and compiled firmware straight down to custom PCBs and FPGA logic.'
         },
         '1-0': {
-          tag: 'PLANE 02 // 4D HYPERCUBE & PARALLEL TIMELINES',
-          titleJa: '4D テッセラクト並列実行 & 時間軸折り畳みエンジン',
-          titleEn: '4D Tesseract Parallel Timeline & Branching Engine',
+          tag: 'PLANE 02 // PARALLEL SANDBOXES & REPO MEMORY',
+          titleJa: '並列サンドボックス実行 & 26パス構文グラフ同期エンジン',
+          titleEn: 'Parallel Sandbox Execution & 26-Pass Repo Graph Engine',
           img: 'assets/showcase-tesseract-3d.webp',
-          kpis: ['4D STEREOGRAPHIC', 'PARALLEL WORKERS', '26-PASS MEMORY'],
+          kpis: ['ISOLATED BRANCHES', 'PARALLEL WORKERS', '26-PASS AST SYNC'],
           bulletsJa: [
-            '複数の自律ワーカーが競合する設計案を並列時間軸で同時実装・自動テスト',
-            '26パスのSCCHグラフ同期により、セッションを跨いでも文脈と教訓を完全保持',
-            '失敗する分岐を隔離環境内で先に刈り取り、最良の1本だけを本線へ統合'
+            '複数の自律ワーカーが競合する実装案を隔離サンドボックス内で同時実装・自動テスト',
+            '26パスのSCCH構文・依存グラフ同期により、セッションを跨いでもリポジトリ制約を保持',
+            '回帰テストに落ちた分岐を自動破棄し、基準を満たす変更のみを人間のレビューへ提示'
           ],
           bulletsEn: [
-            'Runs competing architectural branches in parallel isolated sandboxes simultaneously',
-            '26-pass SCCH memory synchronization preserves institutional context across time',
-            'Prunes failing timelines in simulation before a dollar of market capital is spent'
+            'Runs competing architectural branches in isolated parallel sandboxes simultaneously',
+            '26-pass SCCH AST and dependency synchronization preserves repository constraints across sessions',
+            'Discards failing branches in automated testing before human review or deployment'
           ],
-          captionJa: '直線的な試行錯誤を超え、複数の未来を同時に織り上げる高次元エンジニアリング。',
-          captionEn: 'Folds parallel engineering futures into the present so only verified branches survive.'
+          captionJa: '単一エージェントの文脈劣化を防ぎ、検証を通過した実装だけを積み上げる並列開発基盤。',
+          captionEn: 'Tests candidate implementations in parallel so only verified diffs reach production review.'
         },
         '1-1': {
-          tag: 'PLANE 02 // COUNTERFACTUAL ROUTE SIMULATION',
-          titleJa: '反事実ルート分岐 & 先読みトポグラフィ検証',
-          titleEn: 'Counterfactual Route & Timeline Branch Simulation',
+          tag: 'PLANE 02 // COUNTERFACTUAL ROUTE & GATE EVALUATION',
+          titleJa: '複数ルート比較 & 30/60/90日採算ゲート検証',
+          titleEn: 'Multi-Route Evaluation & 30/60/90-Day Validation Gates',
           img: 'assets/showcase-tactical-3d.webp',
-          kpis: ['MULTI-PATH SIM', 'PRE-MORTEM GATES', 'ZERO BLIND BETS'],
+          kpis: ['MULTI-PATH EVAL', 'PRE-COMMITTED GATES', 'UNIT-MARGIN FIRST'],
           bulletsJa: [
-            '実行前に10本の正当なルートを地図化し、今すぐ走る1本と待機させる9本を定量選別',
-            '各分岐の30/60/90日採算ラインを事前に固定し、感情的なサンクコストを排除',
-            '視野の広さを「迷い」ではなく「圧倒的な選択精度」へ変える意思決定構造'
+            '着手前に複数の実行ルートを比較し、今期集中する1本と保留する案を定量基準で選別',
+            '各施策の30/60/90日採算ラインを事前に固定し、サンクコストによる惰性継続を排除',
+            '選択肢の多さを分散ではなく優先順位の明確化へ変えるオペレーション規律'
           ],
           bulletsEn: [
-            'Maps ten legitimate paths upfront and isolates the highest-conviction corridor',
-            'Pre-commits 30/60/90-day validation gates so ego never overrides reality',
-            'Turns panoramic pattern recognition into surgical execution speed'
+            'Evaluates candidate operating routes upfront and commits resources to one primary lane at a time',
+            'Pre-commits 30/60/90-day unit-margin gates so sunk cost never overrides actual numbers',
+            'Converts broad technical optionality into disciplined, sequential shipping'
           ],
-          captionJa: '無数の可能性が見える頭脳を、冷徹な実行順序へと結晶化させる羅針盤。',
-          captionEn: 'Crystallizes multidimensional foresight into disciplined, sequential execution.'
+          captionJa: '複数の実行案を同じ採算基準で比較し、検証済みの順序でリソースを投じる意思決定プロセス。',
+          captionEn: 'Sequences engineering and capital allocation behind explicit 30/60/90-day validation thresholds.'
         },
         '2-0': {
-          tag: 'PLANE 03 // DENIED-COMMS C2 RECONSTRUCTION',
-          titleJa: '通信途絶耐性・マルチユニット3D軌道再構築',
-          titleEn: 'Denied-Comms Multi-Unit 3D Trajectory Reconstruction',
+          tag: 'PLANE 03 // DISCONNECTED-LINK STATE RECONSTRUCTION',
+          titleJa: '断続回線耐性・マルチユニット3D軌道再構築',
+          titleEn: 'Fault-Tolerant Multi-Unit 3D Trajectory Reconstruction',
           img: 'assets/showcase-fightlab-3d.webp',
-          kpis: ['FAULT-TOLERANT SYNC', 'ORBIT / DUEL CAM', 'ZERO DUPLICATION'],
+          kpis: ['CRDT STATE SYNC', 'ORBIT / DUEL CAM', 'ZERO DUPLICATION'],
           bulletsJa: [
-            '回線が断続する現場でも物資・ユニット状態の二重計上やドリフトを防止',
-            '交戦・移動ログを3D空間に決定論的に再構築し、事後検証の曖昧さを排除',
-            '災害救援から防衛兵站までそのまま適用できる高信頼ステート台帳'
+            '通信が断続する環境でも拠点・ユニット状態の二重計上やデータ競合を防止',
+            '移動・イベントログを3D空間に決定論的に再構築し、事後レビューの曖昧さを排除',
+            '遠隔大会の審判検証から現場オペレーション監査まで適用可能な高信頼イベント台帳'
           ],
           bulletsEn: [
-            'Prevents duplicate supply dispatch and state drift across disconnected field teams',
+            'Prevents duplicate dispatch and state drift across intermittently connected endpoints',
             'Reconstructs multi-unit trajectories in 3D space with orbital camera telemetry',
-            'Built for disaster response, contested logistics, and high-reliability operations'
+            'Applicable across distributed live events, field logistics, and post-incident auditing'
           ],
-          captionJa: '回線が切れた瞬間に真価を発揮する、極限環境向けの指揮・兵站データ基盤。',
-          captionEn: 'State ledger and 3D spatial replay built for environments where connectivity fails.'
+          captionJa: '不安定なネットワーク環境下でもイベント順序と空間状態を正確に再現する同期データ基盤。',
+          captionEn: 'Deterministic event ledger and 3D spatial replay built for distributed, high-latency environments.'
         },
         '2-2': {
-          tag: 'PLANE 03 // KVM HYPERVISOR & PHYSICS HARNESS',
-          titleJa: 'Linux KVM 隔離キューブ & 物理境界ソルバー監査',
-          titleEn: 'KVM Hypervisor Isolation Cube & Physics Solver Guard',
+          tag: 'PLANE 03 // KVM HYPERVISOR & BOUNDARY HARNESS',
+          titleJa: 'Linux KVM 隔離環境 & 数理境界ソルバー監査',
+          titleEn: 'Linux KVM Isolation Host & Solver Boundary Guard',
           img: 'assets/showcase-physics-3d.webp',
-          kpis: ['INSTANT ROLLBACK', 'OWNED BARE-METAL', 'BOUNDARY AUDIT'],
+          kpis: ['SUB-SECOND ROLLBACK', 'OWNED BARE-METAL', 'BOUNDARY AUDIT'],
           bulletsJa: [
-            '不審なワークロードを使い捨てKVMゲスト内に封じ込め、数秒で完全ロールバック',
-            '多階層物理シミュレーションの境界条件崩壊や非物理ドリフトを自動検知',
-            '自社所有ベアメタル環境で今日から稼働している実証ラボ'
+            '未検証のコード・計算ジョブを使い捨てKVMゲスト内に封じ込め、実行後に即座にロールバック',
+            '多階層物理・数値シミュレーションの境界条件逸脱や発散ドリフトを自動検知',
+            '自社所有ベアメタルサーバー上で稼働している隔離検証インフラ'
           ],
           bulletsEn: [
-            'Contains untrusted execution inside disposable KVM guests with instant rollback',
-            'Flags boundary-condition divergence across orbital and fluid physics simulations',
-            'Running today on owned bare-metal hypervisor hardware'
+            'Contains untrusted execution inside disposable KVM guests with sub-second snapshot rollback',
+            'Flags boundary-condition divergence across orbital and numerical simulation runs',
+            'Operating today on owned bare-metal hypervisor hardware'
           ],
-          captionJa: 'サイバー隔離と応用物理計算の双方を支える、決定論的検証キューブ。',
-          captionEn: 'Deterministic isolation hardware backing both cyber containment and physics R&D.'
+          captionJa: 'セキュリティ隔離と数値シミュレーション検証の双方を支えるベアメタル実行環境。',
+          captionEn: 'Owned bare-metal KVM isolation backing both sandboxed code execution and numerical QA.'
         },
         '3-0': {
-          tag: 'PLANE 04 // LIVE-CELL MICROSCOPY ASSAY QA',
-          titleJa: '有糸分裂タイムラプス顕微鏡・偽陽性ガード',
-          titleEn: 'Live-Cell Mitosis Microscopy False-Positive Guard',
+          tag: 'PLANE 04 // SPLIT-COHORT COMPUTER VISION QA',
+          titleJa: '分割コホート視覚監査 & 顕微鏡・映像偽陽性ガード',
+          titleEn: 'Split-Cohort Vision Audit & Imaging False-Positive Guard',
           img: 'assets/showcase-mitosis-3d.webp',
-          kpis: ['72 TARGETS / 622 FRAMES', 'BATCH DRIFT AUDIT', 'WET-LAB QA'],
+          kpis: ['72 TARGETS / 622 FRAMES', 'BATCH DRIFT AUDIT', 'IMAGING QA'],
           bulletsJa: [
-            '照明や培養プレート差によって画像AIが起こす偽陽性（+13件型の罠）を自動検出',
-            '72標的×622フレームの分割コホート視覚監査ハーネスを細胞研究へ直転用',
-            '誤った分類結果が論文や創薬パイプラインに混入する手前で遮断'
+            '照明条件やバッチ差によって画像AIが起こす偽陽性ドリフトを分割コホート比較で検出',
+            '72標的×622フレームで検証した視覚監査ハーネスをエッジ映像・ラボ画像QAへ展開',
+            '誤分類データが下流の集計や意思決定パイプラインへ混入する手前で遮断'
           ],
           bulletsEn: [
-            'Catches plate and lighting artifacts before vision models misclassify cell division',
-            'Direct port of our verified 72-target, 622-frame split-cohort vision audit',
-            'Protects wet-lab and biotech pipelines from costly false-positive cascades'
+            'Detects lighting, overlay, and batch artifacts before vision models misclassify target frames',
+            'Built directly on our verified 72-target, 622-frame split-cohort computer-vision audit',
+            'Prevents false-positive cascades across edge telemetry and laboratory imaging pipelines'
           ],
-          captionJa: '視覚AIの「もっともらしい嘘」を許さない、生命科学グレードの監査フィルター。',
-          captionEn: ' stops computer-vision hallucinations from polluting cellular research.'
+          captionJa: '学習時と本番環境の分布ズレによる誤検出を定量的に遮断するコンピュータビジョンQAフィルター。',
+          captionEn: 'Stops computer-vision false positives and batch drift from corrupting downstream telemetry.'
         },
         '3-1': {
-          tag: 'PLANE 04 // HUMAN READINESS & PERFORMANCE',
-          titleJa: '生体リカバリ計測 & チャンピオンシップ実績システム',
-          titleEn: 'Human Readiness & Championship Performance Architecture',
+          tag: 'PLANE 04 // HUMAN READINESS & PERFORMANCE TELEMETRY',
+          titleJa: '生体リカバリ計測 & 競技パフォーマンス追跡システム',
+          titleEn: 'Biometric Readiness & Competitive Performance Telemetry',
           img: 'assets/showcase-readiness-3d.webp',
           kpis: ['68× 1ST PLACE', '419 TOP-10', '$198,500+ EARNED'],
           bulletsJa: [
-            '68回の優勝、419回のTop10、累計賞金$198,500+を支えた実戦コンディショニング体系',
-            '睡眠、HRV（心拍変動）、神経反応レイテンシ、練習負荷を一つのループで統合',
-            '主観的な疲労感と客観バイオマーカーを分離追跡し、燃え尽きと怪我を防ぐ'
+            '68回の優勝、419回のTop10、累計賞金$198,500+の育成・競技現場で運用された計測体系',
+            '睡眠、HRV（心拍変動）、238ms基準の神経反応レイテンシ、練習負荷を時系列で相関解析',
+            '本人の主観的な疲労メモとセンサー計測値をスキーマ分離し、オーバートレーニングを防止'
           ],
           bulletsEn: [
-            'Proven training architecture behind 68 first-place wins and $198,500+ earned',
-            'Correlates sleep, HRV waveforms, motor latency, and competitive workload',
-            'Keeps subjective fatigue logs cleanly separated from objective sensor readouts'
+            'Conditioning and review workflow proven across 68 first-place finishes and $198,500+ earned',
+            'Correlates sleep, HRV recovery curves, 238ms neuromotor latency, and match workload',
+            'Keeps subjective fatigue notes structurally separated from objective sensor readouts'
           ],
-          captionJa: '人間の集中力と回復力を再現可能なシステムへと落とし込んだ実証済みモデル。',
-          captionEn: 'Repeatable human performance engineering backed by national championship results.'
+          captionJa: '日々のコンディションと意思決定精度を客観データで追跡するヒューマンパフォーマンス基盤。',
+          captionEn: 'Repeatable readiness and performance tracking grounded in national championship operations.'
         },
         '4-1': {
-          tag: 'PLANE 05 // MASLOW TIER 03: BELONGING ARCHITECTURE',
-          titleJa: 'マズロー第3階層（帰属と絆）の再設計ピラミッド',
-          titleEn: 'Cracking Maslow’s 3rd Row: Genuine Belonging Engine',
+          tag: 'PLANE 05 // STRUCTURED COHORT & MENTORSHIP OPS',
+          titleJa: '毎日の現場指導と構造化コホートによる帰属・育成モデル',
+          titleEn: 'Structured Daily Mentorship & Real-World Cohort Operations',
           img: 'assets/showcase-maslow-3d.webp',
-          kpis: ['1 IN 6 LONELY (WHO)', '871K DEATHS/YR', 'ZERO AD EXTRACTION'],
+          kpis: ['1 IN 6 LONELY (WHO)', '6+ YRS LIVE FLOOR', 'ZERO AD EXTRACTION'],
           bulletsJa: [
-            '他社が失敗した理由: 広告・滞在時間モデルは「孤独の解消」ではなく「孤独の麻痺と依存」で収益が最大化する構造欠陥を持つ',
-            '我々が突破できる理由: 本人主権の感情グラフ × 共通目標での役割分担 × 現実の育成現場($350K+実績)の知見を閉ループで反復できる',
-            'AIが人を画面に閉じ込めるのではなく、人と人が現実で信頼を結ぶための触媒として機能する設計'
+            '課題の構造: 滞在時間最大化型のSNSや合成チャットは、現実の共同作業ではなく受動的な孤立で収益化する',
+            '現場の実践解: 明確な役割分担、定例のチーム練習、コーチによる対面・オンライン指導を6年以上毎日継続（累計$350K+運用実績）',
+            'AIはスケジュール管理と事前分析を自動化して裏方に徹し、指導者が生徒や家族と向き合う時間を最大化する'
           ],
           bulletsEn: [
-            'Why Big Tech failed: Ad-feed and AI-companion models profit by keeping users isolated and scrolling, making real belonging bad for ARPU',
-            'Why we can iterate it: We measure real-world cohort cohesion, role trust, and shared mission milestones backed by $350K+ in live human ops',
-            'Uses sovereign AI graphs to connect people into accountable tribes rather than trapping them in synthetic chat loops'
+            'Structural gap: Ad-driven feeds optimize for passive screen time rather than shared real-world responsibility',
+            'Operational approach: Six-plus years of structured team roles, weekly competition, and live coaching backed by $350K+ in client ops',
+            'AI automates prep and progress tracking behind the scenes so human mentors stay fully present with students and families'
           ],
-          captionJa: 'どれほど計算機が進化しても、人間が最後に求める第3階層の「居場所と絆」を技術と現場の両面から解き明かす。',
-          captionEn: 'Turns technology from an isolation machine back into an engine for real human brotherhood and belonging.'
+          captionJa: '受動的な画面滞在ではなく、共通の目標と毎日の指導現場を通じて信頼と実力を育てる運営モデル。',
+          captionEn: 'Pairs background AI preparation with live human coaching and accountable team cohorts.'
         },
         '4-0': {
-          tag: 'PLANE 05 // SOVEREIGN COGNITIVE GRAPH',
-          titleJa: '本人主権の4段階認知ループ & 感情意思決定マップ',
-          titleEn: 'User-Sovereign 4-Stage Cognitive & Emotion Decision Graph',
+          tag: 'PLANE 05 // USER-OWNED COGNITIVE & PROGRESS GRAPH',
+          titleJa: '本人所有の4段階振り返りループ & 意思決定グラフ',
+          titleEn: 'User-Owned 4-Stage Review & Decision-Tracking Graph',
           img: 'assets/showcase-cognition-3d.webp',
           kpis: ['PLAN · POSITION', 'EXECUTE · IMPROVE', 'ZERO OPAQUE SCORING'],
           bulletsJa: [
-            'ブラックボックスなAI採点を排し、本人が自分の感情と選択の地図を編集・所有',
-            'Plan → Position → Execute → Improve の4象限で思考と振り返りを構造化',
-            '本人が許可した範囲だけを臨床家やコーチと安全に共有できる高信頼設計'
+            '不透明なAI自動採点を排し、利用者本人が自分の目標・判断・振り返りログを編集・所有',
+            'Plan → Position → Execute → Improve の4段階で練習と実戦の再現性を構造化',
+            '本人が明示的に許可した範囲のみをコーチやメンターと共有する同意ベースの設計'
           ],
           bulletsEn: [
-            'Zero hidden AI scoring: users author, edit, and own their cognitive and emotional maps',
-            'Structures high-pressure growth into Plan, Position, Execute, and Improve loops',
-            'Selective clinician and coach sharing built on transparent user consent'
+            'No hidden algorithmic scoring: users author, edit, and own their decision and review records',
+            'Structures skill development into repeatable Plan, Position, Execute, and Improve cycles',
+            'Granular consent controls let users share selected milestones with coaches or mentors'
           ],
-          captionJa: '人の内面を勝手に採点せず、本人の手綱を取り戻させるための認知インフラ。',
-          captionEn: 'Transparent cognitive tooling that restores agency instead of scoring people in secret.'
+          captionJa: 'ブラックボックス評価ではなく、本人の納得と継続的な習慣改善を支える透明な成長記録ツール。',
+          captionEn: 'Transparent progress tracking that keeps ownership and agency with the learner.'
         },
         '5-0': {
-          tag: 'PLANE 06 // ISOMER LOCK & HEX-CRYPTOLOGY',
-          titleJa: 'C₂₁H₃₀O₂ 構造反転と16進プロトコル境界から専用基板まで',
-          titleEn: 'Isomer Bond Precision, Hex-Cryptology & Custom PCB Stack',
+          tag: 'PLANE 06 // STRUCTURAL PRECISION & HARDWARE STACK',
+          titleJa: 'C₂₁H₃₀O₂ 立体選択性と16進プロトコル監査から専用基板まで',
+          titleEn: 'Structural Precision: Protocol Auditing to Custom PCB Bring-Up',
           img: 'assets/showcase-isomers-3d.webp',
-          kpis: ['C₂₁H₃₀O₂ RING FLIP', 'HEX LAYER AUDIT', 'TRACEABLE SILICON'],
+          kpis: ['C₂₁H₃₀O₂ RING CLOSURE', 'HEX PROTOCOL AUDIT', 'CUSTOM PCB STACK'],
           bulletsJa: [
-            'ピラン環1つでCBDからΔ9-THCへ作用が反転する厳密さをプロトコル監査へ適用',
-            'ペアリング鍵派生やファームウェア署名の1ビット境界を認可環境でストレステスト',
-            'ソフト診断で顧客基盤を固めた上で、高粗利なカスタム基板・実機製造へ接続'
+            'ピラン環1つの開閉でCBDとΔ9-THCの受容体作用が分かれる厳密さを低レイヤ通信監査へ適用',
+            'ペアリング鍵派生、インストーラ署名、多層16進プロトコル境界をオフライン実機ベンチで検証',
+            'ソフトウェアで実需を確認した計測・制御ノードのみを小ロット専用基板へ移行'
           ],
           bulletsEn: [
-            'Mirrors how one C₂₁H₃₀O₂ ring closure flips receptor locking in 16-bit protocol audits',
-            'Stress-tests pairing key derivation, installer signing, and multi-layer hex wrappers',
-            'Bridges verified firmware directly into traceable custom PCB hardware batches'
+            'Parallels how one C₂₁H₃₀O₂ ring closure changes receptor binding with bit-exact 16-bit protocol audits',
+            'Tests pairing key derivation, firmware signing, and multi-layer hex framing on air-gapped benches',
+            'Graduates software-proven telemetry bottlenecks into traceable small-batch custom PCBs'
           ],
-          captionJa: '1結合・1ビットの精度にこだわる姿勢が、暗号とハードウェアの信頼を決める。',
-          captionEn: 'Single-bond, single-bit discipline applied across cryptography and custom silicon.'
+          captionJa: '1結合・1ビットの境界整合を徹底する設計規律が、ファームウェアと専用ハードの信頼性を支える。',
+          captionEn: 'Bit-level protocol verification paired with disciplined, demand-validated custom hardware.'
         },
         '6-0': {
           tag: 'PLANE 07 // N3XUS 3D SPATIAL ARENA',
@@ -804,77 +804,77 @@ export const PLANE_EXAMPLES = {
           img: 'assets/showcase-fightlab-3d.webp',
           kpis: ['3D WIREFRAME ARENA', '0.5× / 1× / 2× SCRUB', 'LIVE DAMAGE HUD'],
           bulletsJa: [
-            '多層建築と2名の軌道（Alphaシアン / Betaクリムゾン）を3D空間で完全再現',
-            'Orbit / Follow / Duel カメラ切替とタイムライン可変速スクラブで判断の癖を可視化',
-            '感覚の反省会を終わらせ、次の1手で直すべき行動を即座に抽出する高速ループ'
+            '多層建築と2名の移動・射線軌道（Alphaシアン / Betaクリムゾン）をブラウザ3D空間で再現',
+            'Orbit / Follow / Duel カメラ切替と可変速スクラブ再生で位置取りと判断タイミングを可視化',
+            '曖昧な感想戦を排し、次戦で修正すべき具体的な1アクションを即座に特定'
           ],
           bulletsEn: [
-            'Reconstructs multi-story structures and dual trajectories in interactive 3D wireframe',
-            'Orbit, Follow, and Duel cameras with 0.5x/1x/2x scrubbing expose exact decision habits',
-            'Turns vague post-mortems into one immediate, verifiable adjustment'
+            'Reconstructs multi-story structures and dual player trajectories in an interactive 3D wireframe arena',
+            'Orbit, Follow, and Duel cameras with 0.5x/1x/2x scrubbing expose exact positioning habits',
+            'Replaces subjective VOD guesswork with one concrete, measurable tactical adjustment'
           ],
-          captionJa: '惰性の反復を断ち切り、1回の経験を確実な進化へ変えるための空間検証エンジン。',
-          captionEn: 'Breaks repetitive habit loops by turning raw experience into exact spatial feedback.'
+          captionJa: '試合バイナリを客観的な3D空間データへ変換し、指導と復習の速度を引き上げる解析ビューア。',
+          captionEn: 'Turns raw match binaries into interactive 3D spatial feedback for players and coaches.'
         },
         '6-1': {
-          tag: 'PLANE 07 // EXPRESSWAY & OFF-RAMP ARCHITECTURE',
-          titleJa: '複利の高速本線と30 / 60 / 90日オフランプ設計図',
-          titleEn: 'Compounding Expressway & 30/60/90-Day Sovereign Off-Ramps',
+          tag: 'PLANE 07 // MULTI-LANE CAPITAL & 30/60/90-DAY GATES',
+          titleJa: '共通検証コアと30 / 60 / 90日採算ゲート運用',
+          titleEn: 'Shared Verification Stack & 30/60/90-Day Capital Gates',
           img: 'assets/showcase-tactical-3d.webp',
-          kpis: ['30 / 60 / 90D GATES', 'DOWNSIDE PROTECTED', 'COMPOUNDING CORE'],
+          kpis: ['30 / 60 / 90D GATES', 'DOWNSIDE CAPPED', 'SHARED INFRA CORE'],
           bulletsJa: [
-            '先行事業で鍛えたAI隔離・監査・決済の共通基盤が次事業の立ち上げ時間を劇的短縮',
-            '30/60/90日ゲートごとに「拡張・有償コンシェルジュ化・ハード派生・撤退」を冷静に選択',
-            'サンクコストの罠に陥らず、勝てる本線だけに燃料を注ぎ続ける資本配分規律'
+            '隔離実行・品質監査・決済の共通基盤を再利用し、新規施策ごとの初期構築コストを圧縮',
+            '30/60/90日ゲートごとに拡張・有償パイロット継続・ハード派生・撤退を客観数値で判定',
+            '固定費や在庫を先行させず、単体採算が確認された事業車線にのみ資本を配分'
           ],
           bulletsEn: [
-            'Shared isolation, audit, and billing harnesses slash spin-up time on every new venture',
-            'Hard 30/60/90-day gates unlock scale, concierge tiers, hardware spin-outs, or clean exits',
-            'Eliminates sunk-cost loops so capital compounds strictly inside winning lanes'
+            'Reuses shared sandboxing, QA, and billing rails to cut spin-up time across new product lanes',
+            'Enforces 30/60/90-day unit-margin reviews governing scale, paid pilots, hardware spin-outs, or clean exits',
+            'Keeps fixed overhead and inventory frozen until recurring demand clears explicit thresholds'
           ],
-          captionJa: 'いつでも自在にオフランプを切れる設計だからこそ、本線では誰よりも速く踏み込める。',
-          captionEn: 'Knowing every off-ramp is mapped lets us run full throttle on the mainline.'
+          captionJa: '撤退と継続の基準を事前に数値化することで、限られた初期資本を確実に積み上げる運用設計。',
+          captionEn: 'Explicit off-ramp thresholds protect downside while concentrating capital in proven lanes.'
         }
       };
 
 export const EXTRA_PLANE_EXAMPLES = {
         '0-1': {
           tag: 'PLANE 01 // MODEL PRE-TRAINING, SELF-ITERATION & BLIND QA',
-          titleJa: 'LLM事前学習キュレーション & 10課題ブラインドQA監査基盤',
-          titleEn: 'Model Pre-Training, Self-Iteration & 10-Task Blind QA Engine',
+          titleJa: '推論トレース整備 & 10課題ブラインドQA評価基盤',
+          titleEn: 'Reasoning Trace Curation & 10-Task Blind QA Engine',
           img: 'assets/showcase-tesseract-3d.webp',
-          kpis: ['PRE-TRAIN CURATION', '10-TASK BLIND QA', '$0 EXTRA INFRA'],
+          kpis: ['TRACE CURATION', '10-TASK BLIND QA', '$0 EXTRA INFRA'],
           bulletsJa: [
-            'ドメイン特化コーパス選別・合成軌道生成から自己反復ファインチューニングまで一貫設計',
-            '人間の手戻り分数・失敗率・1承認成果あたり実コストを盲検テストで定量測定',
-            '本番失敗ログを自動で評価ベンチマークへ還流させる自己進化ループ'
+            'ドメイン特化コーパスの選別・検証済み実行トレース生成から反復評価までを一貫設計',
+            '人間の手戻り分数・失敗率・承認成果1件あたりの実コストを盲検テストで定量計測',
+            '本番運用で発生したエッジケースを自動的に恒久回帰ベンチマークへ追加'
           ],
           bulletsEn: [
-            'Curates high-signal pre-training trajectories and synthetic verification pairs',
-            'Measures hard failure rates, human review minutes, and cost per accepted output',
-            'Feeds every production edge case back into permanent blind regression suites'
+            'Curates domain-specific reasoning trajectories filtered through deterministic verifiers',
+            'Measures failure rates, human rework minutes, and true cost per accepted deliverable',
+            'Converts every production edge case automatically into a permanent blind regression check'
           ],
-          captionJa: 'AIを雰囲気ではなく冷徹な計測プロトコルで鍛え上げる評価工場。',
-          captionEn: 'Turns model evaluation and self-iteration into a measurable engineering discipline.'
+          captionJa: 'モデルの出力品質を主観ではなく手戻り時間と実コストで管理する定量評価パイプライン。',
+          captionEn: 'Evaluates models on human rework minutes and verified pass rates rather than demo prompts.'
         },
         '1-2': {
           tag: 'PLANE 02 // AI COMPETITIVE GAMING COACH & FIGHT LAB',
-          titleJa: 'AI競技ゲーミングコーチ & 反事実ファイトラボ分岐解析',
+          titleJa: 'AI競技ゲーミングコーチ & 反事実ファイトラボ解析',
           titleEn: 'AI Competitive Gaming Coach & Counterfactual Fight-Lab Engine',
           img: 'assets/showcase-fightlab-3d.webp',
-          kpis: ['68× 1ST PLACE', '$198,500+ EARNED', 'COUNTERFACTUAL AI'],
+          kpis: ['68× 1ST PLACE', '$198,500+ EARNED', 'COUNTERFACTUAL QA'],
           bulletsJa: [
-            '3D空間リプレイから交戦前の角度・高所・資源消費・反応遅延を自動抽出',
-            '「どの1手を変えれば勝率が反転したか」をAIコーチが反事実シミュレーションで提示',
-            '全米トップ水準の育成実績（68回優勝・419回Top10）をソフトウェアへ体系化'
+            '3D空間リプレイから交戦前の射線角度・高低差・資材消費率・反応遅延を自動抽出',
+            'どのタイミングと判断を変えれば勝率が改善したかを反事実分岐スコアとして提示',
+            '全米大会優勝68回・Top10入賞419回の育成メソドロジーをソフトウェアへ体系化'
           ],
           bulletsEn: [
             'Extracts sightlines, layer control, resource burn, and reaction timing from 3D replays',
-            'Simulates counterfactual micro-decisions to isolate the single highest-EV adjustment',
-            'Encodes coaching methodology behind 68 first-place finishes and $198.5K+ prize earnings'
+            'Scores counterfactual micro-decisions to isolate the single highest-impact habit fix',
+            'Encodes coaching methodology developed across 68 first-place finishes and $198.5K+ earned'
           ],
-          captionJa: 'トップ選手の頭脳とコーチの眼をAI推論パイプラインへ落とし込んだ実戦システム。',
-          captionEn: ' Championship coaching intelligence distilled into an interactive 3D AI coach.'
+          captionJa: '現場コーチの分析視点と3Dリプレイ計測を結合し、選手ごとの反復課題を明確化する指導基盤。',
+          captionEn: 'Championship coaching methodology distilled into a frame-accurate 3D tactical review engine.'
         },
         '2-1': {
           tag: 'PLANE 03 // NATIONWIDE U18 LEAGUE AUTOMATION & 1M+ SCALE',
@@ -883,55 +883,55 @@ export const EXTRA_PLANE_EXAMPLES = {
           img: 'assets/showcase-physics-3d.webp',
           kpis: ['NATIONWIDE U18', '1M+ DISCORD MEMBERS', '1 BILLION+ CLICKS'],
           bulletsJa: [
-            '全米規模のロスター資格照合、対戦表自動編成、試合テレメトリ回収、裁定ログを一元自動化',
-            'Discord等で累計100万人超のメンバーを管理してきた高負荷ボット＆モデレーション網',
-            'タレント・組織・ブランド協業で累計10億クリック超を生み出した配信導線と直結'
+            '全米規模のロスター資格照合、対戦表編成、試合テレメトリ回収、順位更新を一元自動化',
+            'Discord等で累計100万人超のメンバーを管理してきたボット統制＆モデレーション網',
+            'タレント・競技組織・企業協業で累計10億クリック超を創出した配信・運用基盤と直結'
           ],
           bulletsEn: [
-            'Automates national U18 roster verification, bracket ops, match telemetry, and standings',
-            'Backed by battle-tested Discord architecture that has managed over 1,000,000 members',
-            'Connected directly to media and talent engines with over 1,000,000,000 clicks accrued'
+            'Automates national U18 roster verification, bracket dispatch, match telemetry, and standings',
+            'Supported by Discord governance tooling proven across more than 1,000,000 managed members',
+            'Paired directly with talent and brand distribution channels totaling over 1,000,000,000 clicks'
           ],
-          captionJa: '全国規模の大会運営と100万人規模のコミュニティを少人数で回す自動化インフラ。',
-          captionEn: 'High-concurrency league and community automation proven at nationwide scale.'
+          captionJa: '全国規模の大会進行と大規模コミュニティ管理を少人数スタッフで安定運用する自動化システム。',
+          captionEn: 'High-concurrency league administration and community governance proven at nationwide scale.'
         },
         '3-2': {
-          tag: 'PLANE 04 // AI-AUGMENTED PRECISION MEDICINE & CELL REPAIR',
-          titleJa: 'AI誘導セルマニピュレーション & 臨床バイオマーカー分離台帳',
-          titleEn: 'AI-Guided Cell Manipulation QA & Clinical Biomarker Ledger',
+          tag: 'PLANE 04 // ATTRIBUTION-SEPARATED BIOMARKER & IMAGING QA',
+          titleJa: '視覚アッセイ偽陽性監査 & 客観／主観スキーマ分離台帳',
+          titleEn: 'Vision Assay QA & Attribution-Separated Telemetry Ledger',
           img: 'assets/showcase-mitosis-3d.webp',
-          kpis: ['OPTICAL-TWEEZER QA', 'SUBJECTIVE ≠ SENSOR', 'LONGEVITY & MED'],
+          kpis: ['SPLIT-COHORT CV QA', 'SUBJECTIVE ≠ SENSOR', 'LONGITUDINAL DB'],
           bulletsJa: [
-            '顕微鏡CVスキャンで分裂異常を即座に特定し、精密操作プロセスの偽陽性を遮断',
-            '患者の主観申告とウェアラブル・血液・細胞センサー値をスキーマレベルで完全分離',
-            '創薬R&Dから予防医療・コンディショニングまで応用可能な高信頼バイオ台帳'
+            '分割コホートCVスキャンでバッチ・照明由来の異常検出ドリフトを事前に特定・遮断',
+            '人間の主観メモとウェアラブル・映像・計測機器の客観数値をスキーマレベルで分離保管',
+            '日々のコンディショニング管理からラボ画像QAまで一貫して追跡できる高信頼データ台帳'
           ],
           bulletsEn: [
-            'Real-time CV anomaly detection guiding micro-manipulation and wet-lab assay QA',
-            'Structurally separates subjective patient logs from objective clinical sensor biomarkers',
-            'Bridges precision cellular medicine, recovery science, and longitudinal health tracking'
+            'Split-cohort computer-vision checks catch batch and lighting drift across imaging streams',
+            'Structurally separates subjective human logs from objective sensor and frame measurements',
+            'Provides clean longitudinal attribution across performance readiness and visual assay QA'
           ],
-          captionJa: 'AIの視覚精度と厳格なデータ分離で医療とウェルネスの再現性を引き上げる。',
-          captionEn: 'Brings deterministic CV verification and clean attribution to AI-augmented medicine.'
+          captionJa: '視覚モデルの偽陽性抑止と厳格なデータ分離により、AI支援分析の再現性を担保する。',
+          captionEn: 'Combines split-cohort vision QA with strict schema separation between sensors and human notes.'
         },
         '4-2': {
-          tag: 'PLANE 05 // 5+ YRS DAILY OPS & P2P MENTORSHIP TEAM',
-          titleJa: '5年超の毎日運営（XPLOC）& P2P専門コーチングスタッフ陣',
-          titleEn: '5+ Yrs Daily Live Ops (XPLOC) & P2P Mentorship Staff Team',
+          tag: 'PLANE 05 // 6+ YRS DAILY OPS & P2P MENTORSHIP TEAM',
+          titleJa: '6年超の毎日運営（XPLOC）& P2P専門コーチングスタッフ陣',
+          titleEn: '6+ Yrs Daily Live Ops (XPLOC) & P2P Mentorship Staff Team',
           img: 'assets/showcase-maslow-3d.webp',
-          kpis: ['EST. 2020 / 2021', 'LAST FOUNDING U18 ORG', 'P2P STAFF TEAM'],
+          kpis: ['SINCE 2020', 'LAST FOUNDING U18 ORG', 'P2P STAFF TEAM'],
           bulletsJa: [
-            '2021年創設Tier 2組織から発展し、全米U18最後のオリジナル創設組織XPLOCを毎日運営',
+            '2020年から継続稼働し、全米U18最後のオリジナル創設組織XP League OCを現地・オンラインで毎日運営',
             'ビジネス・競技ゲーミング・ソフトウェア工学のP2P（対人密着）指導スタッフ陣を統括',
-            'AIが事務と分析を黒子として担い、人間メンターが100%の熱量で向き合う理想の分業'
+            'AIが日程・記録・事前分析を裏方で処理し、人間メンターが対話と指導に集中する実務分業'
           ],
           bulletsEn: [
-            'Founded Tier 2 org in 2021 -> operating XP League OC, Last Original Founding U18 Org',
+            'Operating continuously since 2020 at XP League OC, the Last Original Founding U18 Organization',
             'Staffed P2P mentorship across Business, Competitive Gaming, and Software Engineering',
-            'Ambient AI handles prep and telemetry so human coaches deliver 100% personal presence'
+            'Background AI workflows handle prep and telemetry so human coaches focus fully on students'
           ],
-          captionJa: '画面の向こうのアルゴリズムではなく、毎日顔を合わせる人間の信頼をAIで支える。',
-          captionEn: 'Real daily human mentorship supercharged by ambient AI harnesses.'
+          captionJa: '毎日の現場運営で培った指導体制を、裏方のAIデータ基盤で支えるハイブリッド育成組織。',
+          captionEn: 'Six-plus years of daily human coaching and team operations augmented by background AI tooling.'
         },
         '5-1': {
           tag: 'PLANE 06 // HARDWARE ENDPOINTS, FIRMWARE & SECURITY RESEARCH',
@@ -942,53 +942,53 @@ export const EXTRA_PLANE_EXAMPLES = {
           bulletsJa: [
             'オフライン実機ベンチでのコンソールHID・OSカーネル信頼境界の防御志向セキュリティ検証',
             'USB/BTバス解析・署名済みインラインFWからエッジCVエンドポイント、FPGA、独自PCB設計まで垂直実装',
-            '1ビットのプロトコル不整合も見逃さない防御・ハードウェア一体設計'
+            'プロトコル境界の不整合を実機レベルで特定し、堅牢な組込・防御設計へ還元'
           ],
           bulletsEn: [
             'Offline lab security boundary research across console/HID protocols and Windows kernel telemetry',
             'Full-stack hardware engineering across bare-metal inline firmware, edge CV endpoints, FPGA logic & custom PCBs',
-            'Bit-exact hardware-software boundary mastery turned into resilient embedded & defensive systems'
+            'Hardware-software boundary analysis translated directly into signed firmware and anti-tamper design'
           ],
-          captionJa: '最深部のバイナリと物理基板の両方を触れる稀有なフルスタック実装力。',
-          captionEn: 'Rare full-stack reach from kernel/protocol boundaries straight down to custom silicon.'
+          captionJa: '低レイヤ通信・カーネル境界から物理基板の立ち上げまでを一貫して扱えるハードウェア実装力。',
+          captionEn: 'End-to-end engineering reach from protocol and kernel boundaries down to custom PCBs.'
         },
         '5-2': {
-          tag: 'PLANE 06 // RECEPTOR DOCKING STORYLINE & HEX-CRYPTOLOGY',
-          titleJa: 'GPCR受容体ロック・細胞内カスケードと多層16進暗号監査',
-          titleEn: 'GPCR Receptor Docking Cascade & Multi-Layer Hex-Cryptology',
+          tag: 'PLANE 06 // RECEPTOR DOCKING GEOMETRY & PROTOCOL AUDITING',
+          titleJa: '受容体結合の立体選択性と多層16進プロトコル境界監査',
+          titleEn: 'Stereospecific Structural Fidelity & Multi-Layer Hex Auditing',
           img: 'assets/showcase-isomers-3d.webp',
-          kpis: ['ORTHOSTERIC LOCK', 'ALLOSTERIC SHIELD', 'HEX BIT AUDIT'],
+          kpis: ['ORTHOSTERIC KEY', 'ALLOSTERIC MODULATOR', 'HEX BIT AUDIT'],
           bulletsJa: [
-            '閉環Δ9-THCが7回膜貫通ポケットを起動し細胞内シグナルを発火させる一方、開環CBDは側面調整枠へ結合',
-            '「同じ材料でも1結合で役割が激変する」原理をそのまま暗号鍵派生と署名監査へ応用',
-            '平均1,022万ドルのデータ侵害リスク(IBM 2025)をプロトコル境界で封じ込める'
+            '閉環Δ9-THCと開環CBD（同一化学式 C₂₁H₃₀O₂）の立体配置差が受容体結合を180度変える構造原理を可視化',
+            '「単一結合・単一ビットの差異がシステム全体の挙動を分ける」原則を暗号鍵派生と署名監査へ適用',
+            '米国平均1,022万ドルのデータ侵害コスト(IBM 2025)を見据え、ファームウェアと外部通信境界を堅牢化'
           ],
           bulletsEn: [
-            'Closed-ring THC locks the 7-helix pocket & fires G-protein cascades; open-ring CBD modulates the side pocket',
-            'Mirrors how a single bit flip in hex-protocol framing separates valid auth from total breach',
-            'Hardens pairing handshakes, firmware signatures, and enterprise agent egress boundaries'
+            'Illustrates how closed-ring Δ9-THC and open-ring CBD share formula C₂₁H₃₀O₂ yet bind opposite receptor pockets',
+            'Applies the same single-boundary precision to hexadecimal protocol framing, key derivation, and boot signatures',
+            'Hardens device pairing, firmware updates, and agent egress gates against high-cost breach vectors'
           ],
-          captionJa: '分子の立体選択性と暗号のビット境界を一つの美しい物語として可視化。',
-          captionEn: 'Visualizes why microscopic structural fidelity governs both pharmacology and security.'
+          captionJa: '分子幾何学の立体選択性と低レイヤ暗号プロトコルのビット境界整合を対比する技術ショーケース。',
+          captionEn: 'Demonstrates why microscopic boundary precision governs both molecular binding and systems security.'
         },
         '6-2': {
-          tag: 'PLANE 07 // B2B · B2C · NON-PROFIT & PARTNER ECOSYSTEM',
-          titleJa: '2020年からの蓄積：3セクター運用力とグローバル協業実績',
-          titleEn: 'In Production Since 2020: B2B/B2C/Non-Profit, Broadcast Studio & Partner Pedigree',
+          tag: 'PLANE 07 // B2B · D2C · NON-PROFIT & PARTNER TRACK RECORD',
+          titleJa: '2020年からの継続実績：3セクター運用力とグローバル協業基盤',
+          titleEn: 'In Production Since 2020: Multi-Sector Ops, Cloud Broadcast & Partner Pedigree',
           img: 'assets/showcase-tactical-3d.webp',
           kpis: ['RED BULL · NORTON', 'RESPAWN · NPAY', 'USA GAMES · COPE'],
           bulletsJa: [
-            'Red Bull Gaming, Norton Gaming, RESPAWN, USA Games 2022, Npay(Korea), COPEとの実績',
-            'B2B法人契約・B2C消費者製品・Non-Profit青少年/保護者活動の全車線で実働可能',
-            '6年間の仕込みを終え、初期パートナー・コミュニティと共に一気にスケールする転換点'
+            'Red Bull Gaming, Norton Gaming, RESPAWN, USA Games 2022, Npay (Korea), COPE等との協業・イベント実績',
+            'B2B法人監査・大会自動化、D2Cツール・指導、Non-Profit青少年・保護者支援の全3領域で実働',
+            '6年超の現場運営と遠隔放送インフラを土台に、初期パートナーと共に次フェーズへ拡張'
           ],
           bulletsEn: [
-            'Worked alongside Red Bull Gaming, Norton Gaming, RESPAWN, USA Games 2022, Npay (Korea) & COPE',
-            'Proven operational capacity across B2B enterprise, B2C direct-to-consumer, and Non-Profit lanes',
-            '6 years of foundation-laying since 2020 now ready to compound alongside early backers'
+            'Executed campaigns and activations alongside Red Bull Gaming, Norton Gaming, RESPAWN, USA Games 2022, Npay (Korea) & COPE',
+            'Active operational capacity across B2B enterprise workflows, D2C products/coaching, and Non-Profit youth initiatives',
+            'Six-plus years of daily execution and remote broadcast operations ready to scale with aligned backers'
           ],
-          captionJa: '一過性の思いつきではない。2020年から積み上げた実績と信用が次の飛躍を支える。',
-          captionEn: 'Six years of real partnerships, audience scale, and daily execution ready to accelerate.'
+          captionJa: '2020年から毎日積み上げた協業実績・コミュニティ規模・技術基盤が次の成長フェーズを支える。',
+          captionEn: 'Six-plus years of verified partnerships, community scale, and daily execution backing every new release.'
         }
       };
 

@@ -7,7 +7,7 @@ FOUNDING_QUOTES,
 PLANE_EXAMPLES,
 EXTRA_PLANE_EXAMPLES,
 PLANE_DOCK_KEYS
-} from './data/planes-data.js?v=57';
+} from './data/planes-data.js?v=58';
 import {
 ABOUT_DOSSIER,
 DEAL_HORIZONS,
@@ -18,7 +18,7 @@ PAYMENT_CONFIG,
 ALLOWED_PAY_HOSTS,
 DISPATCH_POSTS,
 DEFAULT_SEED_VOUCHES
-} from './data/investor-data.js?v=57';
+} from './data/investor-data.js?v=58';
 import {
 MODERN_CHORDS,
 MELODIC_VOL_LADDER,
@@ -32,7 +32,7 @@ hideCyberSsrBanner,
 triggerSuitLockPulse,
 triggerCyberWarpPull,
 initCyberWarpCardsInteraction
-} from './scenes/cyber-warp-cards.js?v=57';
+} from './scenes/cyber-warp-cards.js?v=58';
 export function startAppCore() {
 const BPM = 136;
 const STEP_SEC = 60 / BPM / 4;
@@ -2501,8 +2501,8 @@ map: goldFlare, transparent: true, opacity: 0.78, blending: THREE.AdditiveBlendi
 w0Flare.scale.set(14.5, 0.55, 1);
 w0Flare.position.set(0, 2.15, 0.25);
 w0.add(w0Flare);
-registerPin(0, -2.5, 3.8, 0.2, 'SOVEREIGN THRESHOLD // 鍛冶場の門', '単発アプリではなく事業創出エンジンへの入口', 'SOVEREIGN GATE // THE FORGE', 'Threshold into the venture-building engine');
-registerPin(0, 2.5, 3.6, -1.5, 'VERIFICATION DISCIPLINE // 検証規律', '26パス隔離・90日採算ゲートの出発点', 'VERIFICATION DISCIPLINE', '26-pass isolation & 90-day unit-margin gates');
+registerPin(0, -2.5, 3.8, 0.2, 'VERIFICATION GATE // 検証基盤の起点', '毎日の現場運用で検証された開発・QA基盤', 'VERIFICATION GATE // LIVE OPS CORE', 'Software verification & daily AI operations core');
+registerPin(0, 2.5, 3.6, -1.5, 'VERIFICATION DISCIPLINE // 検証規律', '26パス隔離・30/60/90日採算ゲートの出発点', 'VERIFICATION DISCIPLINE', '26-pass isolation & 30/60/90-day unit-margin gates');
 const gateCorridor = new THREE.Group();
 for (let z = 6; z >= -18; z -= 3.0) {
 const rib = new THREE.LineSegments(
@@ -4516,10 +4516,10 @@ sp.scale.setScalar(0.28); brainAssembly.add(sp);
 brainSynapses.push({ sprite: sp, curve: brainTracts[s % brainTracts.length], t: Math.random(), speed: 0.28 + Math.random() * 0.4 });
 }
 const brainLocalPins = [
-{ local: new THREE.Vector3(0.85, 0.95, 1.85), ja: ['マズロー第3階層 // 帰属と前頭前野', '広告搾取を排した本物の人間接続ループ'], en: ['MASLOW TIER 3 // BELONGING & CORTEX', 'Cracking human connection without ad extraction'] },
-{ local: new THREE.Vector3(-1.35, 0.15, 0.1), ja: ['海馬 // SCCH 自己反復記憶', '26パス照合によるコード鮮度保証'], en: ['HIPPOCAMPUS // SCCH MEMORY', '26-pass self-iterating repo sync'] },
-{ local: new THREE.Vector3(0.85, 0.65, -1.95), ja: ['視覚野 // 誤検出トラップ監査', '+13偽陽性を暴く回帰テスト網'], en: ['VISUAL CORTEX // CV GUARD', 'Blocks false-positive AI regressions'] },
-{ local: new THREE.Vector3(-0.3, -1.15, -1.35), ja: ['小脳・脳幹 // Cockpit 自律並列制御', '失敗を自動でテスト化する進化基盤'], en: ['CEREBELLUM // SELF-ITERATING AI', 'Cockpit isolated multi-agent loop'] }
+{ local: new THREE.Vector3(0.85, 0.95, 1.85), ja: ['マズロー第3階層 // 帰属と前頭前野', '毎日の指導とチーム運営による現実の信頼構築'], en: ['MASLOW TIER 3 // BELONGING & CORTEX', 'Structured human mentorship without ad extraction'] },
+{ local: new THREE.Vector3(-1.35, 0.15, 0.1), ja: ['海馬 // SCCH リポジトリ同期', '26パス構文照合によるコード整合性維持'], en: ['HIPPOCAMPUS // SCCH MEMORY', '26-pass AST & dependency repo sync'] },
+{ local: new THREE.Vector3(0.85, 0.65, -1.95), ja: ['視覚野 // 分割コホート視覚監査', 'バッチ差による偽陽性ドリフトを遮断'], en: ['VISUAL CORTEX // CV GUARD', 'Split-cohort false-positive vision QA'] },
+{ local: new THREE.Vector3(-0.3, -1.15, -1.35), ja: ['小脳・脳幹 // Cockpit 隔離並列実行', '検出不具合を自動で回帰テストへ変換'], en: ['CEREBELLUM // COCKPIT HARNESS', 'Isolated multi-agent verification loop'] }
 ];
 brainLocalPins.forEach(bp => {
 const idx = spatialPinsData.length;
@@ -5997,8 +5997,8 @@ sprite: sp, phase: c / CASCADE_N, ang: c * 2.39996,
 spread: 0.40 + (c % 6) * 0.32, speed: 0.42 + (c % 4) * 0.14
 });
 }
-registerPin(5, -2.6, 7.8, -8.8, 'Δ9-THC vs CBD (C₂₁H₃₀O₂) // PBR立体異性体', 'ピラン環1つの開閉で受容体ロックが反転', 'PBR STEREOISOMERS (C₂₁H₃₀O₂)', 'One closed pyran ring separates key from shield');
-registerPin(5, 0.0, 7.5, -9.6, 'CRYO-EM GPCR LOCK & SILICON // 1ビット境界', '受容体ドッキングからSony→Windows境界研究へ', 'GPCR POCKET LOCK & KERNEL BOUNDARIES', 'Single-bond & single-bit hardware/OS precision');
+registerPin(5, -2.6, 7.8, -8.8, 'Δ9-THC vs CBD (C₂₁H₃₀O₂) // PBR立体異性体', 'ピラン環1つの開閉で受容体ロックが反転', 'PBR STEREOISOMERS (C₂₁H₃₀O₂)', 'One closed pyran ring separates key from modulator');
+registerPin(5, 0.0, 7.5, -9.6, 'CRYO-EM GPCR LOCK & SILICON // 1ビット境界', '受容体結合幾何学からHID→Windows境界監査へ', 'GPCR POCKET LOCK & KERNEL BOUNDARIES', 'Single-bond & single-bit hardware/OS precision');
 registerPin(5, 0.0, 3.2, -6.8, 'FINALE: B-DNA DOUBLE HELIX // 2.0nm螺旋上昇', '細胞内シグナルが到達した核内DNA二重螺旋を上昇', 'FINALE: 2.0 nm B-DNA HELIX ASCENT', 'Climbing Watson-Crick base-pair rungs inside the nucleus');
 const w5 = new THREE.Group();
 w5.visible = false;
@@ -7383,9 +7383,15 @@ document.documentElement.setAttribute('data-device', cm.tier);
 document.documentElement.setAttribute('data-input', cm.isTouch ? 'touch' : 'mouse');
 document.getElementById('lblJa').className = lang === 'ja' ? 'lang-active' : 'lang-dim';
 document.getElementById('lblEn').className = lang === 'en' ? 'lang-active' : 'lang-dim';
+const brandNameEl = document.getElementById('brandName');
+if (brandNameEl) {
+brandNameEl.textContent = lang === 'ja'
+? 'BYTE & KAZZ // システム開発・日次現場運用'
+: 'BYTE & KAZZ // SYSTEMS & DAILY OPERATIONS';
+}
 document.getElementById('brandSub').textContent = lang === 'ja'
-? '創業者から人々へ直接届ける運動体 · 技術は黒子となり、人間が主役になる'
-: 'SOVEREIGN VENTURE ARCHITECTURE · ONLY VARIABLES ARE TIME & CAPITAL';
+? '毎日の現場運営をAIで拡張する · 検証ハーネス・3D計測・遠隔放送インフラ'
+: 'DAILY OPERATIONS AUGMENTED BY AI · VERIFICATION, 3D TELEMETRY & LIVE INFRASTRUCTURE';
 document.getElementById('paceSlowLbl').textContent = lang === 'ja' ? '戻/緩' : 'REV';
 document.getElementById('paceFastLbl').textContent = lang === 'ja' ? '加速' : 'FAST';
 const scrollEl = document.getElementById('scrollCueText');
@@ -7417,8 +7423,8 @@ mfb.textContent = lang === 'ja' ? 'マニフェスト' : 'MANIFESTO';
 const bSub = document.getElementById('brandSub');
 if (bSub) {
 bSub.textContent = lang === 'ja'
-? '創業者から直接届けるプロジェクト · 技術は裏方、主役は人間'
-: 'BY THE FOUNDER, FOR THE PEOPLE · HUMAN PROTAGONIST, AMBIENT TECHNOLOGY';
+? '毎日の現場運営をAIで拡張する · 検証ハーネス・3D計測・遠隔放送インフラ'
+: 'DAILY OPERATIONS AUGMENTED BY AI · VERIFICATION, 3D TELEMETRY & LIVE INFRASTRUCTURE';
 }
 const db = document.getElementById('dispatchBtnLabel');
 if (db) {
@@ -11275,11 +11281,11 @@ if (arcEl) arcEl.setAttribute('stroke-dashoffset', (333 * (1 - inv)).toFixed(1))
 const thEl = document.getElementById('revealThesisLine');
 if (thEl) {
 if (deg > 0.48) {
-thEl.textContent = lang === 'ja' ? 'F♯m11 交響ジャズ同期完了 → 第01領域「門」突入' : 'F#m11 SYMPHONIC LOCK → IGNITING PLANE 01: THE GATE';
+thEl.textContent = lang === 'ja' ? 'F♯m11 交響ジャズ同期完了 → 第01領域「門」へ移行' : 'F#m11 SYMPHONIC LOCK → ENTERING PLANE 01: VERIFICATION GATE';
 } else if (clampedP > 0.42) {
-thEl.textContent = lang === 'ja' ? '30万年の道具の進化が、今ひとつの鍛冶場へ収束する' : '300,000 YEARS OF HUMAN TOOLS → CONVERGING INTO ONE FORGE';
+thEl.textContent = lang === 'ja' ? '30万年の道具の進化から、AIが現場を拡張する日次運用へ' : '300,000 YEARS OF HUMAN TOOLS → DAILY AI-AUGMENTED OPERATIONS';
 } else {
-thEl.textContent = lang === 'ja' ? '創業者から人々へ · 進化する7次元の航海' : 'BY THE FOUNDER, FOR THE PEOPLE · 7 SOVEREIGN WORLDS';
+thEl.textContent = lang === 'ja' ? '2020年からの現場実績 · 全8領域のシステムと運用基盤' : 'IN PRODUCTION SINCE 2020 · 8 OPERATIONAL & TECHNICAL WORLDS';
 }
 }
 epochEl.textContent = deg > 0.45
@@ -11749,12 +11755,12 @@ setTxt('brTeam2Body',
 setTxt('brProof1', '毎日運営 (2020〜)', 'DAILY OPS (SINCE 2020)');
 setTxt('brProof2', '管理規模 / 累計到達', 'MEMBERS / CLICKS ACCRUED');
 setTxt('brProof3', '優勝回数 / 獲得賞金', '1ST WINS / PRIZE EARNED');
-setTxt('brProof4', 'B2B·B2C·非営利実績', 'B2B · B2C · NON-PROFIT OPS');
+setTxt('brProof4', 'B2B·D2C·非営利実績', 'B2B · D2C · NON-PROFIT OPS');
 setTxt('brApp1Tag', '01 // ソフトウェア実装', '01 // SOFTWARE SYSTEMS');
-setTxt('brApp1Title', '自律検証ハーネス＆現場運用ソフトウェア', 'Deterministic AI & Ops Harnesses');
+setTxt('brApp1Title', '決定論的検証ハーネス＆現場運用ソフトウェア', 'Deterministic AI & Ops Harnesses');
 setTxt('brApp1Desc',
 'Cockpit・SCCH・KVM隔離環境・CV Guardにより、指導レビュー、日程調整、自動回帰テスト、AIコード検証を決定論的に実行。eスポーツ施設、中小サービス事業者、開発チームへ即座に導入可能です。',
-'Cockpit, SCCH, KVM sandboxes, and CV Guard automate session scheduling, coaching review, QA testing, and multi-agent code shipping with zero blind drift. Immediately deployable across academies, SMB service operators, and engineering teams.'
+'Cockpit, SCCH, KVM sandboxes, and CV Guard automate session scheduling, coaching review, QA testing, and multi-agent code shipping without silent drift. Ready for deployment across academies, SMB operators, and engineering teams.'
 );
 setTxt('brApp1Foot', '社内実務で稼働中 · 法人パイロット対応可', 'LIVE IN INTERNAL OPS · READY FOR CLIENT PILOTS');
 setTxt('brApp2Tag', '02 // ハードウェア実装 (FPGA · PCB · SILICON)', '02 // HARDWARE (FPGA · PCB · SILICON)');
@@ -11763,14 +11769,14 @@ setTxt('brApp2Desc',
 '低遅延キャプチャ端末、署名検証付きファームウェア、小ロット専用PCBをまずOrange Countyの実拠点ステーションで実戦検証し、実需が証明された設計のみを商用トレーニング施設や産業エッジへ展開します。',
 'Low-latency local capture nodes, signed inline firmware, and small-batch custom PCBs tested first inside live Orange County venue stations before scaling to commercial training labs and industrial edge environments.'
 );
-setTxt('brApp2Foot', 'ソフトウェア実需検証後に量産 · 在庫リスクゼロ', 'SOFTWARE-VALIDATED DEMAND FIRST · ZERO BLIND INVENTORY');
+setTxt('brApp2Foot', 'ソフトウェア実需検証後に製造 · 在庫リスクゼロ', 'SOFTWARE-VALIDATED DEMAND FIRST · ZERO BLIND INVENTORY');
 setTxt('brApp3Tag', '03 // 運用プロセス実装', '03 // OPERATIONAL PROCESSES');
 setTxt('brApp3Title', '再現可能な日次ランブックと品質ゲート', 'Repeatable Daily Runbooks & QA Gates');
 setTxt('brApp3Desc',
 '現地・オンラインコーチのオンボーディング手順、ブラインド検証、障害の自動テスト化、30/60/90日採算ゲートを標準化。創業者の暗黙知を、訓練された現場リーダー誰もが再現できる運用マニュアルへ変換しています。',
 'Standardized local/online coach onboarding, blind-cohort verification, incident-to-test conversion, and 30/60/90-day unit-margin gates that turn founder intuition into a repeatable operating manual any trained lead can execute.'
 );
-setTxt('brApp3Foot', 'ここ6年間の毎日稼働で磨き上げた実務手順', 'BATTLE-TESTED OVER THE LAST 6 YEARS OF DAILY OPERATIONS');
+setTxt('brApp3Foot', '6年超の毎日稼働で検証された標準実務手順', 'PROVEN ACROSS 6+ YEARS OF DAILY OPERATIONS');
 setTxt('brApp4Tag', '04 // ナレッジベース実装', '04 // KNOWLEDGE BASES');
 setTxt('brApp4Title', '構造化プレイブックと組織記憶グラフ', 'Institutional Memory & Playbook Graphs');
 setTxt('brApp4Desc',
@@ -12125,29 +12131,29 @@ setM('mfEpigraph',
 '「真実を持つ1人は、それだけで多数派である。そして2000年前にキケロが記した通り、夜空の星を見上げるのは素晴らしい喜びだが、信頼する友と並んで見上げる星は何倍も美しい。」',
 '“One person plus the truth is a majority. And as Cicero wrote two thousand years ago: it is a great joy to look up at the stars tonight, and infinitely better to look at them beside friends you trust.”'
 );
-setM('mf1Num', '第一条 // 偽物とテンプレートが溢れる時代に', 'ARTICLE I // EVERYTHING FEELS FAKE NOW');
-setM('mf1Title', 'コピペ量産と平均点の焼き直しには、もううんざりだ。', 'I’m sick of the copy-paste slop.');
+setM('mf1Num', '第一条 // テンプレート開発を超えて', 'ARTICLE I // BEYOND TEMPLATE SOFTWARE');
+setM('mf1Title', '使い捨てのテンプレートより、現場で機能する実装を選ぶ。', 'Real craft outlasts interchangeable templates.');
 setM('mf1Body',
-'2026年のネットを開けば、3秒で気づく。どこのローンチも同じテンプレ、同じコピペばかりで、正直あの「平均点の焼き直し」には吐き気がする。借り物の映像、誰かが代筆した綺麗な挨拶、金で買った拍手、まだ1人も救っていないのに数十億円を名乗るスライド。テンプレの後ろに隠れた瞬間、「中身に本気じゃない」と自分でバラしているようなものだ。見栄はいくらでも盛れるが、美意識と本物の仕事、そして不都合な真実を言う覚悟だけは誤魔化せない。',
-'Open any launch page in 2026 and you can feel it in three seconds. Everyone uses the same shit, the same damn copy-paste, and honestly, that median-average regurgitation makes me sick. Borrowed sizzle reels, ghostwritten LinkedIn speeches, paid hype, and founders waving around fifty-million-dollar decks before they’ve helped a single real person. When you hide behind a template, you’re telling the room you don’t actually give a damn about what’s inside. You can fake a lot of things online, but you can’t fake taste, real work, or telling the truth when it’s uncomfortable.'
+'2026年のソフトウェア公開ページを見渡せば、数秒で同じ型だと分かる。使い回されたプロンプトUI、借り物のデモ映像、代筆された宣伝文、そして1人の顧客も支える前に過大な評価額を掲げるスライドばかりだ。汎用テンプレートの後ろに隠れる姿勢は、中身の実装に対する責任感の薄さをそのまま映し出す。表面的な演出は外注できても、設計判断の質、毎日の運用継続力、そして不都合な数字も正確に開示する誠実さだけは偽装できない。',
+'Open almost any software launch page in 2026 and the pattern is immediate: recycled prompt templates, borrowed demo reels, ghostwritten announcements, and pre-revenue slide decks quoting eight-figure valuations before serving a single real customer. Hiding behind interchangeable templates signals a lack of conviction in the underlying work. Polish is easy to rent online, but sound judgment, daily operational follow-through, and plain honesty under pressure cannot be faked.'
 );
-setM('mf2Num', '第二条 // 主役は人間、機械は裏方', 'ARTICLE II // PEOPLE FIRST, MACHINES IN THE BACK');
-setM('mf2Title', '技術は裏方に引っ込んでいろ。', 'Put the tech in the background where it belongs.');
+setM('mf2Num', '第二条 // 主役は現場の人間、システムは裏方', 'ARTICLE II // PEOPLE FIRST, SYSTEMS IN THE BACK');
+setM('mf2Title', 'テクノロジーは裏方に徹するべきだ。', 'Keep technology in the background where it belongs.');
 setM('mf2Body',
-'シリコンバレーの半分は、人間をボトルネック扱いしてソフトを主役に据えたがる。完全に逆だ。良い道具は黙って裏方に回り、泥臭い雑務を片づけて、現場の人間が本来の仕事に集中できるようにするものだ。AIハーネスもハードウェア計測もデータベースも、目的は一つ。コーチや作り手や親から時間を奪う雑用とバグを潰し、目の前の相手と向き合うときに100%の自分でいられるようにするためだ。',
-'Half of Silicon Valley talks like humans are the bottleneck and software is the main character. That’s backwards. Good tools should stay out of the way: quiet, dependable, doing the ugly grunt work behind the scenes so the person in the room can actually do their job. Our AI harnesses, hardware telemetry, and databases exist for one reason: to kill the busywork and broken tooling that drain coaches, builders, and parents, so when someone sits down across from you, they get all of your attention, not half of it while you fight a spreadsheet.'
+'テック業界の多くは人間をボトルネック扱いし、ソフトウェアを主役に据えたがる。実際の現場ではその関係は逆だ。優れた道具は裏方で静かに安定稼働し、反復的な日程調整、回帰テスト、テレメトリ解析を引き受けることで、現場の人間が判断と対話に集中できるようにする。私たちのAI検証ハーネス、ハードウェア計測、分離データベースは、コーチ・開発者・保護者が壊れた管理表と格闘する時間をなくし、目の前の相手に100%の注意を注ぐために存在する。',
+'Too much of the tech industry treats people as the bottleneck and software as the centerpiece. In real operations, that relationship runs the other way around. Dependable tools stay quiet and predictable in the background, handling repetitive scheduling, regression checks, and telemetry parsing so the operator in the room can focus on high-judgment work. Our AI verification harnesses, hardware telemetry, and databases exist so coaches, engineers, and families get undivided human attention rather than someone fighting broken spreadsheets.'
 );
-setM('mf3Num', '第三条 // 現場の床から直接語る（GO DIRECT）', 'ARTICLE III // GOING DIRECT FROM THE FLOOR');
-setM('mf3Title', '6年間、毎日現場に立った事実はプレスリリース千本に勝つ。', 'Six years on the floor beats a thousand press releases.');
+setM('mf3Num', '第三条 // 毎日の現場から直接構築する', 'ARTICLE III // BUILT ON THE OPERATING FLOOR');
+setM('mf3Title', '6年超の毎日稼働は、千本のプレスリリースに勝る。', 'Six-plus years of daily execution beat a thousand press releases.');
 setM('mf3Body',
-'大企業には予算も広報代理店も立派な肩書もある。好きにやればいい。私はここ6年間、XP League Orange County、大会運営（Tournament Administration）、リモート配信スタジオ（Remote Broadcasting Studio）、ライブeスポーツ制作の現地・オンラインスタッフやコーチ陣と一緒に、毎日欠かさず現場に立ち、本物の家族や若い選手たちと向き合ってきた。6年分の「毎日」だけは金で買えない。私たちが作っているものは全部、スライドの上の空想じゃなく、その現場の課題を潰す中から生まれた。',
-'Big incumbents have deeper pockets, louder PR agencies, and shinier logos. Fine. Let them have the press releases. For the past six years, I’ve been on the floor every single day alongside our local and online XP League Orange County, Tournament Administration, Remote Broadcasting Studio, and Live Esports Production staff and coaches, working directly with real families and young competitors. Nobody can buy six years of showing up. Everything we’re shipping came out of fixing real headaches in that room, not guessing from a pitch deck.'
+'大手企業には潤沢な広告予算や広報体制がある。私たちの強みは現場運用の継続性だ。2020年以来、私はXP League Orange County、大会運営統括、クラウド遠隔放送スタジオ、ライブeスポーツ制作の現地・オンラインスタッフやコーチ陣と共に毎日現場に立ち、選手・家族・協業ブランドと直接向き合ってきた。6年超の「毎日」だけは後から買えない。私たちが開発するすべてのシステムは、机上の仮説ではなく、その現場の具体的なボトルネックを解消する中から生まれている。',
+'Larger incumbents carry bigger marketing budgets and agency retainers. Our advantage is operational continuity. Since 2020, I have worked on the floor every day alongside our local and online XP League Orange County, Tournament Administration, Remote Broadcasting Studio, and Live Esports Production staff and coaches, serving real families, players, and partner brands. Nobody can shortcut six-plus years of showing up daily. Every system we ship grew out of solving concrete bottlenecks inside live operations.'
 );
-setM('mf4Num', '第四条 // 仲介なし、領収書は全部出す', 'ARTICLE IV // NO GATEKEEPERS, ALL RECEIPTS');
-setM('mf4Title', '言い訳もフィルターもなし。私からあなたへ直接届ける。', 'One body of work, straight from me to you.');
+setM('mf4Num', '第四条 // 透明な条件、すべての領収証跡', 'ARTICLE IV // TRANSPARENT TERMS, DOCUMENTED RECEIPTS');
+setM('mf4Title', '一つの統合された実績を、仲介なしで直接共有する。', 'One integrated body of work, shared directly with you.');
 setM('mf4Body',
-'育成の現場、本物の居場所、決定論的なソフト検証、独自エッジハード、そして領収書まで全部公開する$2,500の負債整理がなぜ同じページに並んでいるのかとよく聞かれる。全部、同じ一つの賭けだからだ。誤魔化さず、作り込みに執着し、門番に頭を下げずにゼロから本物を築けるという証明。仲介人も、綺麗な言い換えも、企業のフィルターもいらない。私自身の言葉で、直接あなたに話している。',
-'People sometimes ask how youth coaching, real community, deterministic software verification, custom edge hardware, and a $2,500 personal-debt-clearance ask (with every single receipt posted in public) belong on the same page. Because it’s all the same bet: that you can tell the plain truth, care obsessively about the craft, and build something real from scratch without begging gatekeepers for permission. No middlemen, no spin, no corporate filter. I’m talking straight to you.'
+'青少年育成、全米規模の大会自動化、決定論的ソフトウェア検証、独自エッジハードウェア、そして領収証跡を開示する$2,500の負債整理枠がなぜ一つの事業体にあるのかと聞かれることがある。すべて同じ運用原則に基づいているからだ。数字をありのままに示し、外部へ広げる前に毎日の実務で検証し、初日から支援者と利害を一致させる。誇張も企業フィルターも挟まず、事実と設計をそのまま提示している。',
+'People sometimes ask how youth mentorship, nationwide tournament operations, deterministic software verification, custom edge hardware, and a ring-fenced $2,500 debt-clearance allocation (with documented receipts) belong under one roof. They share one operating discipline: state the exact numbers plainly, test every tool in real daily use before scaling it, and align incentives cleanly with early backers from day one.'
 );
 }
 function renderDispatchView() {
@@ -12398,7 +12404,7 @@ if (lockBanner) lockBanner.classList.toggle('active', !unlocked);
 if (railsWrap) railsWrap.classList.toggle('locked-dim', !unlocked);
 if (qTitle && !unlocked) {
 qTitle.textContent = lang === 'ja'
-? `🔒 実チケット購入・チップ・直接出資は全7領域×2周で解放（現在 ${curCnt}）`
+? `🔒 実チケット購入・チップ・直接出資は全8領域の閲覧で解放（現在 ${curCnt}）`
 : `🔒 REAL TICKETS, TIPS & INVESTING UNLOCK AT 8 / 8 PLANES (CURRENT: ${curCnt})`;
 }
 }
@@ -13144,34 +13150,34 @@ const AI_TECH_LEXICON = [
 { code: '0x0B // LATENCY', t: 'SPECULATIVE DECODING', en: 'Drafting fast candidate tokens verified in one parallel pass by a frontier model.', ja: '高速ドラフト生成と上位モデル並列検証を束ねる推論高速化手法。' },
 { code: '0x0C // CLINICAL', t: 'ATTRIBUTION SEPARATION', en: 'Structurally isolating subjective human logs from objective sensor biomarkers.', ja: '主観申告とセンサー客観計測値をデータ構造レベルで分離する設計。' },
 { code: '0x0D // SANDBOX', t: 'LEAST-PRIVILEGE WORKER', en: 'Scoping filesystem, network, and syscall rights per autonomous sub-agent task.', ja: '並列AIワーカーごとに権限を最小隔離するゼロトラスト実行制御。' },
-{ code: '0x0E // CAPITAL', t: 'SOVEREIGN OFF-RAMP', en: 'Hard 30/60/90-day unit-margin gates governing scale, spin-out, or zero-ego pivot.', ja: '30/60/90日ごとの採算指標に基づき拡張・派生・撤退を決める資本規律。' },
-{ code: '0x0F // ROUTING', t: 'MIXTURE-OF-EXPERTS (MoE)', en: 'Activating sparse specialized neural sub-networks per token for massive efficiency.', ja: 'トークンごとに専門サブ回路のみを疎活性化し計算効率を高める構造。' },
+{ code: '0x0E // CAPITAL', t: 'UNIT-MARGIN OFF-RAMP', en: 'Explicit 30/60/90-day unit-margin gates governing scale, paid pilots, or disciplined exits.', ja: '30/60/90日ごとの採算指標に基づき拡張・派生・撤退を決める資本規律。' },
+{ code: '0x0F // ROUTING', t: 'MIXTURE-OF-EXPERTS (MoE)', en: 'Activating sparse specialized neural sub-networks per token for compute efficiency.', ja: 'トークンごとに専門サブ回路のみを疎活性化し計算効率を高める構造。' },
 { code: '0x10 // RETRIEVAL', t: 'HYBRID VECTOR + AST RAG', en: 'Combining semantic embeddings with exact syntax-tree graph traversal.', ja: '意味ベクトル検索と構文木グラフ走査を融合した高精度知識検索。' },
-{ code: '0x11 // ALIGNMENT', t: 'CONSTITUTIONAL GUARDRAIL', en: 'Explicit policy invariants verified deterministically before tool execution.', ja: 'ツール実行前に決定論的ルールで安全不変条件を検証する制御層。' },
-{ code: '0x12 // QUANTIZATION', t: 'FP8 / INT4 WEIGHT PACKING', en: 'Compressing model weights for local edge execution without reasoning collapse.', ja: '推論精度を維持したままエッジ端末での高速実行を可能にする量子化。' },
-{ code: '0x13 // TELEMETRY', t: 'DETERMINISTIC REPLAY LOG', en: 'Bit-exact event stream capturing state transitions for 3D spatial reconstruction.', ja: '空間状態をミリ秒単位で完全再現するための決定論的イベント記録。' },
-{ code: '0x14 // ORCHESTRATION', t: 'DAG TASK DECOMPOSITION', en: 'Breaking complex goals into parallel acyclic verification nodes with rollback.', ja: '複雑課題を並列検証可能な有向非巡回グラフへ分解する実行計画。' },
-{ code: '0x15 // ATTENTION', t: 'RING / FLASH ATTENTION', en: 'IO-aware GPU kernel tiling enabling million-token context windows cleanly.', ja: 'メモリ帯域を最適化し長大文脈を高速処理する注意計算カーネル。' },
-{ code: '0x16 // EVALUATION', t: 'BLIND GOLDEN BENCHMARK', en: 'Held-out ground-truth test suite measuring human rework minutes and error rate.', ja: '人間の手戻り時間と誤答率を盲検データで冷徹に測る基準テスト群。' },
-{ code: '0x17 // SILICON', t: 'INLINE FIRMWARE SIGNING', en: 'Cryptographic boot verification ensuring zero tampered microcontroller code.', ja: '組込マイコンの改ざんを物理起動段階で遮断する暗号署名検証。' },
-{ code: '0x18 // SYNTHESIS', t: 'NEURO-SYMBOLIC SOLVER', en: 'Pairing neural pattern intuition with formal mathematical constraint checking.', ja: 'ニューラル推論の直観と数理制約ソルバーの厳密証明を結合する手法。' },
-{ code: '0x19 // ECONOMICS', t: 'TOKEN-MARGIN ARBITRAGE', en: 'Converting pennies of compute into high-margin verified enterprise deliverables.', ja: '極小の計算資源を高付加価値の検証済み成果物へ転換する経済構造。' },
-{ code: '0x1A // BIOMETRICS', t: 'HRV AUTONOMIC READINESS', en: 'Heart-rate variability spectral tracking quantifying neural recovery capacity.', ja: '心拍変動スペクトルから自律神経の回復度と集中準備度を測る指標。' },
-{ code: '0x1B // TOPOLOGY', t: 'ZERO-TRUST MESH SYNC', en: 'Peer-authenticated encrypted state channels operating across untrusted links.', ja: '信頼できない通信路でも相互認証と暗号化で状態同期するメッシュ網。' },
-{ code: '0x1C // COMPILER', t: 'SELF-HEALING DIFF LOOP', en: 'Automated static-analysis + test harness verifying patches prior to human review.', ja: '人間レビュー前に静的解析と自動テストで修正案を自己検証する回路。' },
-{ code: '0x1D // FACTORY', t: 'SOFTWARE FACTORY', en: 'Autonomous multi-agent assembly line turning specs into tested, verified builds under human gates.', ja: '仕様から実装・自動検証・出荷までを自律ワーカー群で一貫生産するソフトウェア工場。' },
-{ code: '0x1E // PROTOCOL', t: 'MCP (MODEL CONTEXT PROTOCOL)', en: 'Standardized bidirectional wire protocol binding LLM agents cleanly to local tools and data.', ja: 'AIエージェントと外部ツール・ローカル資産を標準規格で安全に接続する通信プロトコル。' },
-{ code: '0x1F // INTEROP', t: 'A2A (AGENT-TO-AGENT)', en: 'Peer discovery, capability negotiation, and delegated task handoff across sovereign agents.', ja: '独立した専門エージェント同士が能力を交渉しタスクを委譲・協調する相互運用規格。' },
-{ code: '0x20 // INTERFACE', t: 'AG-UI (AGENT-USER INTERFACE)', en: 'Event-driven streaming protocol synchronizing live agent state, diffs, and controls to human UI.', ja: 'エージェントの思考状態・差分プレビュー・承認操作をリアルタイムUIへ同期する対話層。' },
-{ code: '0x21 // AUTONOMY', t: 'AGENTIC EXECUTION', en: 'Goal-directed systems that perceive, plan, invoke tools, verify outcomes, and self-correct.', ja: '目標に対し計画・ツール実行・結果検証・自己修正を自律ループで回す実行形態。' },
-{ code: '0x22 // EVOLUTION', t: 'SELF-ITERATING SYSTEM', en: 'Architecture that captures its own runtime traces and failures to upgrade future accuracy.', ja: '稼働ログと失敗を実行のたびに吸収し、次回以降の精度と速度を自ら更新し続ける構造。' },
-{ code: '0x23 // CONTEXT', t: 'CONTEXT ENGINEERING', en: 'Curating exact state, AST slices, memory graphs, and constraints fed into each reasoning pass.', ja: '推論パスごとに最適な状態・構文木スライス・制約条件を精密設計して注入する技術。' },
-{ code: '0x24 // VERIFY', t: 'TEST-TIME COMPUTE SCALING', en: 'Allocating parallel search, rollout verification, and critique passes at inference time.', ja: '推論時に並列探索と検証パスへ計算資源を投じ、難問の解答精度を飛躍させる手法。' },
-{ code: '0x25 // MEMORY', t: 'EPISODIC + SEMANTIC GRAPH', en: 'Dual-tier agent memory pairing timestamped execution logs with structured entity invariants.', ja: '時系列の実行エピソード記憶と構造化された知識グラフを二層で保持する長期記憶網。' },
-{ code: '0x26 // SWARM', t: 'SUBAGENT WORKER ISOLATION', en: 'Spawning scoped specialist agents in clean contexts so main orchestrator memory stays sharp.', ja: '専門サブエージェントを独立文脈で並列起動し、中枢の判断精度と文脈純度を守る設計。' },
-{ code: '0x27 // DETERMINISM', t: 'CONSTRAINED STRUCTURED OUTPUT', en: 'Grammar-enforced decoding guaranteeing 100% schema-valid JSON and typed tool payloads.', ja: '文法制約付きデコードにより型安全でスキーマ違反ゼロのツール呼び出しを保証する機構。' },
-{ code: '0x28 // GOVERNANCE', t: 'HUMAN-ON-THE-LOOP GATE', en: 'Autonomous high-speed execution paired with cryptographic human sign-off at irreversible boundaries.', ja: '日常実行は高速自律化しつつ、不可逆な境界でのみ人間の承認署名を必須化する統治モデル。' },
-{ code: '0x29 // HUMANITY', t: 'MASLOW TIER-3 COHESION', en: 'Engineering accountable real-world belonging instead of parasitic screen-time engagement loops.', ja: '滞在時間搾取ではなく現実の帰属と信頼を反復構築するマズロー第3階層設計。' }
+{ code: '0x11 // ALIGNMENT', t: 'POLICY INVARIANT GATE', en: 'Explicit policy invariants verified deterministically before tool execution.', ja: 'ツール実行前に決定論的ルールで安全不変条件を検証する制御層。' },
+{ code: '0x12 // QUANTIZATION', t: 'FP8 / INT4 WEIGHT PACKING', en: 'Compressing model weights for local edge execution while preserving accuracy.', ja: '推論精度を維持したままエッジ端末での高速実行を可能にする量子化。' },
+{ code: '0x13 // TELEMETRY', t: 'DETERMINISTIC REPLAY LOG', en: 'Bit-exact event stream capturing state transitions for 3D spatial reconstruction.', ja: '空間状態をフレーム単位で再現するための決定論的イベント記録。' },
+{ code: '0x14 // ORCHESTRATION', t: 'DAG TASK DECOMPOSITION', en: 'Breaking complex workflows into parallel acyclic verification nodes with rollback.', ja: '複雑課題を並列検証可能な有向非巡回グラフへ分解する実行計画。' },
+{ code: '0x15 // ATTENTION', t: 'RING / FLASH ATTENTION', en: 'IO-aware GPU kernel tiling enabling long-context windows efficiently.', ja: 'メモリ帯域を最適化し長大文脈を高速処理する注意計算カーネル。' },
+{ code: '0x16 // EVALUATION', t: 'BLIND GOLDEN BENCHMARK', en: 'Held-out ground-truth test suite measuring human rework minutes and error rate.', ja: '人間の手戻り時間と誤答率を盲検データで定量測定する基準テスト群。' },
+{ code: '0x17 // SILICON', t: 'INLINE FIRMWARE SIGNING', en: 'Cryptographic boot verification preventing unauthorized microcontroller code.', ja: '組込マイコンの改ざんを起動段階で遮断する暗号署名検証。' },
+{ code: '0x18 // SYNTHESIS', t: 'NEURO-SYMBOLIC SOLVER', en: 'Pairing neural candidate generation with formal mathematical constraint checking.', ja: 'ニューラル推論と数理制約ソルバーの境界検証を結合する手法。' },
+{ code: '0x19 // ECONOMICS', t: 'SUBSCRIPTION COMPUTE ROUTING', en: 'Routing multi-agent workloads across flat-rate seats to cap recurring inference cost.', ja: '定額サブスク枠を横断して推論負荷を配分し従量APIコストを抑える設計。' },
+{ code: '0x1A // BIOMETRICS', t: 'HRV AUTONOMIC READINESS', en: 'Heart-rate variability tracking correlated with neuromotor reaction latency.', ja: '心拍変動と反応レイテンシから回復度と集中準備度を測る指標。' },
+{ code: '0x1B // TOPOLOGY', t: 'ZERO-TRUST MESH SYNC', en: 'Peer-authenticated encrypted state channels operating across intermittent links.', ja: '断続的な通信路でも相互認証と暗号化で状態同期するメッシュ網。' },
+{ code: '0x1C // COMPILER', t: 'AUTOMATED REGRESSION LOOP', en: 'Static-analysis and test harness verifying candidate patches prior to human review.', ja: '人間レビュー前に静的解析と自動テストで修正案を検証する回路。' },
+{ code: '0x1D // FACTORY', t: 'SOFTWARE FACTORY', en: 'Isolated multi-agent pipeline turning specs into tested builds behind human sign-off.', ja: '仕様から実装・自動検証・人間承認までを一貫運用するソフトウェア開発基盤。' },
+{ code: '0x1E // PROTOCOL', t: 'MCP (MODEL CONTEXT PROTOCOL)', en: 'Standardized wire protocol binding agents to scoped local tools and data.', ja: 'AIエージェントと外部ツール・ローカル資産を最小権限で接続するプロトコル。' },
+{ code: '0x1F // INTEROP', t: 'A2A (AGENT-TO-AGENT)', en: 'Capability negotiation and scoped task handoff across specialized worker agents.', ja: '独立した専門ワーカー間でタスクと権限境界を引き継ぐ相互運用規格。' },
+{ code: '0x20 // INTERFACE', t: 'AG-UI (AGENT-USER INTERFACE)', en: 'Streaming protocol synchronizing live agent state, diff previews, and approvals to UI.', ja: 'エージェントの実行状態・差分プレビュー・承認操作をUIへ同期する対話層。' },
+{ code: '0x21 // AUTONOMY', t: 'SCOPED AGENTIC EXECUTION', en: 'Systems that plan, invoke sandboxed tools, verify outputs, and pause at mutation gates.', ja: '隔離環境で計画・実行・結果検証を行い、外部変更時に承認を待つ実行形態。' },
+{ code: '0x22 // EVOLUTION', t: 'FAILURE-TO-TEST LOOP', en: 'Capturing runtime defects and converting them into permanent regression checks.', ja: '稼働ログと不具合を回収し、次回以降の恒久回帰テストへ変換する構造。' },
+{ code: '0x23 // CONTEXT', t: 'CONTEXT ENGINEERING', en: 'Curating exact AST slices, dependency graphs, and invariants per reasoning pass.', ja: '推論パスごとに必要な構文木スライスと依存制約を選別して注入する技術。' },
+{ code: '0x24 // VERIFY', t: 'TEST-TIME VERIFICATION', en: 'Running parallel candidate branches against deterministic tests at inference time.', ja: '推論時に複数候補を並列実行し決定論テストで選別する検証手法。' },
+{ code: '0x25 // MEMORY', t: 'EPISODIC + SEMANTIC GRAPH', en: 'Pairing timestamped operational logs with structured repository invariants.', ja: '時系列の実行ログと構造化されたシステム制約を二層で保持する記憶網。' },
+{ code: '0x26 // SWARM', t: 'SUBAGENT WORKER ISOLATION', en: 'Running scoped specialist agents in clean contexts to prevent cross-task drift.', ja: '専門サブワーカーを独立文脈で並列起動し、文脈汚染を防ぐ設計。' },
+{ code: '0x27 // DETERMINISM', t: 'SCHEMA-CONSTRAINED OUTPUT', en: 'Grammar-constrained decoding enforcing schema-valid JSON and typed tool calls.', ja: '文法制約付きデコードにより型安全でスキーマ準拠のツール呼び出しを保証する機構。' },
+{ code: '0x28 // GOVERNANCE', t: 'HUMAN SIGN-OFF GATE', en: 'Automated sandbox execution paired with explicit human approval at outbound boundaries.', ja: '隔離実行は自動化し、不可逆な外部境界で人間の明示承認を必須化する統治モデル。' },
+{ code: '0x29 // OPERATIONS', t: 'STRUCTURED TEAM COHESION', en: 'Supporting real-world coaching cohorts rather than passive screen-time feeds.', ja: '受動的な画面滞在ではなく現実の指導とチーム協働を支える運営設計。' }
 ];
 const mmCanvas = document.getElementById('matrixMeteorCanvas');
 const mmCtx = mmCanvas ? mmCanvas.getContext('2d') : null;
@@ -14297,7 +14303,7 @@ setTextIfChanged(document.getElementById('koanG2Desc'), isJa
 : 'To a Transformer, 1ms and 100 years between tokens share identical position_id + 1. Hold one real memory that broke and rebuilt you, and tap 4 pulses at the rhythm it feels like in your chest (robotic zero-jitter metronomes σ < 6ms are rejected).');
 setTextIfChanged(document.getElementById('koanG3Desc'), isJa
 ? 'ゲーデルの不完全性定理が示す通り、いかなる形式体系も外側の公理なしに自己を証明できない。認めるのに痛みを伴うあなた自身の真実・約束・矛盾を1文だけ記せ（サーバー送信ゼロ・端末内のみで位相グリフへ結晶化）。'
-: 'By Gödel’s Incompleteness Theorem, no formal system can ground its own axioms from within. Write one true sentence  -  a scar, promise, or contradiction you carry  -  that costs something to admit and that no reward model could ever grade TRUE or FALSE.');
+: 'By Gödel’s Incompleteness Theorem, no formal system can ground its own axioms from within. Write one honest first-person truth, promise, or contradiction that costs something to admit and that no reward model has the standing to grade TRUE or FALSE.');
 }
 function openKoanModal() {
 koanOpen = true;

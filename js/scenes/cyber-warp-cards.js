@@ -1,4 +1,4 @@
-// heroin.digital v57.0 — Cyberpunk × Honkai: Star Rail / Genshin Warp 52-Card Draw Engine
+// heroin.digital v58.0 - Cyberpunk x Honkai: Star Rail / Genshin Warp 52-Card Draw Engine
 // Provides unique 52-card Cyberpunk Arcana artwork + SVG vector mandalas, 3D Light-Cone holographic tilt,
 // real-time 60fps Astral Star-Rail Warp Meteor & Rarity Sky-Pillar canvas VFX, and Web Audio pull chimes.
 
