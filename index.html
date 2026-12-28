@@ -110,9 +110,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/main.css?v=54" />
-  <link rel="stylesheet" href="css/modals-deferred.css?v=54" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="css/modals-deferred.css?v=54" /></noscript>
+  <link rel="stylesheet" href="css/main.css?v=55" />
+  <link rel="stylesheet" href="css/modals-deferred.css?v=55" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="css/modals-deferred.css?v=55" /></noscript>
 </head>
 <body>
   <div id="planeCanvas" aria-label="Eight Independent Sovereign 3D Worlds"></div>
@@ -454,20 +454,38 @@
     <canvas id="gateCymaticCanvas" aria-hidden="true" style="display:none;"></canvas>
 
     <!-- Physically Desk-Planted Weathered Beige ProSync P70 / Kanonic 4:3 CRT Monitor -->
-    <div class="crt-monitor-shell prosync-desk-crt">
+    <div class="crt-monitor-shell prosync-desk-crt vhs-90s-crt">
       <div class="crt-bezel-top">
         <span class="prosync-deboss">ProSync P70</span>
+        <span class="crt-bezel-spec mono">TRINITRON · HI-FI STEREO</span>
       </div>
       <div class="crt-inner-well">
-        <div class="crt-screen-cavity">
+        <div class="crt-screen-cavity vhs-osd-screen">
           <div class="crt-bulb-reflection" aria-hidden="true"></div>
+          <div class="crt-aperture-grille" aria-hidden="true"></div>
           <div class="crt-phosphor-scanlines" aria-hidden="true"></div>
-          <div class="crt-bios-header">
-            <div>
-              <div class="crt-bios-title">MENU &gt;</div>
-              <div class="crt-bios-ver mono">v51.0</div>
+          <div class="vhs-tracking-band" aria-hidden="true"></div>
+
+          <!-- 1990s VCR Top On-Screen Display (OSD) Transport & Timecode Bar -->
+          <div class="vhs-osd-topbar mono" aria-hidden="true">
+            <div class="vhs-osd-left">
+              <span class="vhs-osd-play">▶ PLAY</span>
+              <span class="vhs-osd-badge">SP</span>
+              <span class="vhs-osd-hifi">HI-FI STEREO</span>
             </div>
-            <div class="crt-bios-code mono">[HEROIN.DIGITAL] &nbsp;*****</div>
+            <div class="vhs-osd-right">
+              <span class="vhs-osd-ch">LINE 1</span>
+              <span id="vhsTapeCounter" class="vhs-osd-counter">00:00:14</span>
+              <span class="vhs-osd-date">DEC 27 1996</span>
+            </div>
+          </div>
+
+          <div class="crt-bios-header vhs-menu-banner">
+            <div>
+              <div class="crt-bios-title">■ VHS SYSTEM MENU ■</div>
+              <div class="crt-bios-ver mono">TAPE 01 // HEROIN.DIGITAL · v55.0</div>
+            </div>
+            <div class="crt-bios-code mono">TRACKING [AUTO]</div>
           </div>
         <div class="gate-card">
       <div class="gate-status-strip">
@@ -480,19 +498,19 @@
         <path d="M21 20H27.5V31.5L37.5 20H45L33.5 33L45.5 47H38L27.5 34.5V47H21V20Z" fill="#F8FAFC"/>
         <path d="M33.2 33.4L45.5 47H38L29.6 37L33.2 33.4Z" fill="#F4A261"/>
       </svg>
-      <div class="mono text-[10px] tracking-[0.22em]" style="color: var(--gold); margin-bottom: 10px;">KAZZ // HEROIN.DIGITAL</div>
+      <div class="vhs-osd-sec-label mono"><span>01. AUDIO / LANGUAGE</span><span>[CH-03]</span></div>
       <h2 id="gateHeadline" style="display:none;"></h2>
       <p id="gateSub" style="display:none;"></p>
 
       <div class="gate-lang-row">
-        <button type="button" id="gateLangEn" class="gate-lang-btn active">English (EN)</button>
-        <button type="button" id="gateLangJa" class="gate-lang-btn">日本語 (Japanese)</button>
+        <button type="button" id="gateLangEn" class="gate-lang-btn active">▶ ENGLISH [EN]</button>
+        <button type="button" id="gateLangJa" class="gate-lang-btn">日本語 [JA]</button>
       </div>
 
       <div class="gate-vol-box">
-        <div class="flex items-center justify-between mono text-[10px]" style="color: var(--ice); margin-bottom: 6px;">
-          <span id="gateVolLbl">HARMONIC SOUNDCHECK / 音量</span>
-          <span id="gateVolPct" style="color: var(--gold); font-weight: 700;">65%</span>
+        <div class="flex items-center justify-between mono text-[10px] vhs-vol-head">
+          <span id="gateVolLbl">02. HI-FI SOUNDCHECK / 音量</span>
+          <span id="gateVolPct" class="vhs-vol-pct">65%</span>
         </div>
         <div class="gate-vol-presets" id="gateVolPresets" role="group" aria-label="Melodic Volume Presets">
           <button type="button" class="gate-vol-pad" data-vol="0">
@@ -518,7 +536,7 @@
         </div>
         <input id="gateVolSlider" class="vol-slider gate-vol-slider" type="range" min="0" max="100" value="65" style="width: 100%;" aria-label="Initial Audio Volume" />
         <div class="gate-pitch-row">
-          <span id="gatePitchBadge" class="gate-pitch-badge">♪ TAP ANY VOLUME TO AUDITION F#m11 TONE</span>
+          <span id="gatePitchBadge" class="gate-pitch-badge">♪ TAP ANY LEVEL TO AUDITION F#m11 HI-FI TONE</span>
           <span class="gate-eq-bars" id="gateEqBars" aria-hidden="true">
             <span class="gate-eq-bar"></span><span class="gate-eq-bar"></span><span class="gate-eq-bar"></span><span class="gate-eq-bar"></span><span class="gate-eq-bar"></span><span class="gate-eq-bar"></span><span class="gate-eq-bar"></span><span class="gate-eq-bar"></span>
           </span>
@@ -527,17 +545,16 @@
       </div>
 
       <div class="gate-action-slot" id="gateActionSlot">
+        <div class="vhs-osd-sec-label mono"><span>03. TAPE PLAYBACK</span><span>[SP MODE]</span></div>
         <div class="inject-arrow-wrap">
           <span class="tech-chevrons left" aria-hidden="true">
-            <svg viewBox="0 0 14 18" fill="none"><path d="M2 2L11 9L2 16" stroke="#5EFCE8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <svg viewBox="0 0 14 18" fill="none"><path d="M2 2L11 9L2 16" stroke="#5EFCE8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <svg viewBox="0 0 14 18" fill="none"><path d="M2 2L11 9L2 16" stroke="#F8C471" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 14 18" fill="none"><path d="M2 2L11 9L2 16" stroke="#5CFF7A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 14 18" fill="none"><path d="M2 2L11 9L2 16" stroke="#FFE84D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </span>
           <button type="button" id="gateEnterBtn" class="gate-enter-btn inject-mode mono">I N J E C T</button>
           <span class="tech-chevrons right" aria-hidden="true">
-            <svg viewBox="0 0 14 18" fill="none"><path d="M12 2L3 9L12 16" stroke="#F8C471" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <svg viewBox="0 0 14 18" fill="none"><path d="M12 2L3 9L12 16" stroke="#5EFCE8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <svg viewBox="0 0 14 18" fill="none"><path d="M12 2L3 9L12 16" stroke="#5EFCE8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 14 18" fill="none"><path d="M12 2L3 9L12 16" stroke="#FFE84D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg viewBox="0 0 14 18" fill="none"><path d="M12 2L3 9L12 16" stroke="#5CFF7A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </span>
         </div>
         <div id="syringeStage" class="syringe-stage" role="button" tabindex="0" aria-label="Hold to drain syringe and enter">
@@ -547,7 +564,7 @@
             <span id="syringePct" class="syringe-pct">100%</span>
           </div>
         </div>
-          <div class="crt-kbd-hint">MOUSE OR KEYBOARD: [↑↓] SELECT · [←→] ADJUST · [ENTER] INJECT</div>
+          <div class="crt-kbd-hint">[↑↓] SELECT · [←→] ADJUST · [ENTER] PLAY / INJECT · HI-FI SP</div>
         </div>
       </div>
         </div>
@@ -2100,7 +2117,7 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=54"></script>
+  <script type="module" src="js/main.js?v=55"></script>
 
   <!-- V27.0 Minimal Look-Dev Glassmorphism Drawer & Capture Controls -->
   <button type="button" id="lookdevToggleBtn" title="Toggle Look-Dev Studio Controls (Shortcut: G)">LOOK-DEV [G]</button>

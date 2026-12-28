@@ -7,7 +7,7 @@ FOUNDING_QUOTES,
 PLANE_EXAMPLES,
 EXTRA_PLANE_EXAMPLES,
 PLANE_DOCK_KEYS
-} from './data/planes-data.js?v=54';
+} from './data/planes-data.js?v=55';
 import {
 ABOUT_DOSSIER,
 DEAL_HORIZONS,
@@ -18,7 +18,7 @@ PAYMENT_CONFIG,
 ALLOWED_PAY_HOSTS,
 DISPATCH_POSTS,
 DEFAULT_SEED_VOUCHES
-} from './data/investor-data.js?v=54';
+} from './data/investor-data.js?v=55';
 import {
 MODERN_CHORDS,
 MELODIC_VOL_LADDER,
@@ -7008,7 +7008,7 @@ let _p8PendingTakeControl = false;
 const _ensurePlane08 = () => {
 if (_p8Instance) return Promise.resolve(_p8Instance);
 if (!_p8Promise) {
-_p8Promise = import('./scenes/plane08-flight/index.js?v=54')
+_p8Promise = import('./scenes/plane08-flight/index.js?v=55')
 .then((mod) => {
 _p8Instance = mod.createPlane08Flight(plane08Config);
 if (_p8WantMount && !_p8Instance.isMounted) {
@@ -10006,7 +10006,7 @@ const isJa = (lang === 'ja');
 let _rtVault = window.__HEROIN_RT_VAULT || null;
 const loadRedteamVault = async () => {
 if (_rtVault) return _rtVault;
-const mod = await import('./data/redteam-vault.js?v=54');
+const mod = await import('./data/redteam-vault.js?v=55');
 _rtVault = mod.REDTEAM_GITHUB_VAULT || null;
 window.__HEROIN_RT_VAULT = _rtVault;
 return _rtVault;
