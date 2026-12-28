@@ -11,6 +11,9 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' https://heroin.digital https://cdn.jsdelivr.net https://threejs.org https://server.arcgisonline.com https://services.arcgisonline.com https://s3.amazonaws.com https://*.basemaps.cartocdn.com https://tile.googleapis.com https://*.googleapis.com https://*.gstatic.com data: blob:; connect-src 'self' https://cdn.jsdelivr.net https://threejs.org https://www.gstatic.com https://server.arcgisonline.com https://services.arcgisonline.com https://s3.amazonaws.com https://*.basemaps.cartocdn.com https://overpass-api.de https://overpass.kumi.systems https://nominatim.openstreetmap.org https://api.open-meteo.com https://tile.googleapis.com https://*.googleapis.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <link rel="preload" as="image" href="assets/ue5-arrival-env.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/ue5-crt-chassis.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/ue5-crt-feed.webp" fetchpriority="high" />
   <link rel="preload" as="image" href="assets/rev10-01-orbital.webp" />
   <link rel="preload" as="image" href="assets/rev10-02-fiber.webp" />
   <link rel="preload" as="image" href="assets/rev10-03-highways.webp" />
@@ -110,9 +113,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/main.css?v=55" />
-  <link rel="stylesheet" href="css/modals-deferred.css?v=55" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="css/modals-deferred.css?v=55" /></noscript>
+  <link rel="stylesheet" href="css/main.css?v=57" />
+  <link rel="stylesheet" href="css/modals-deferred.css?v=57" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="css/modals-deferred.css?v=57" /></noscript>
 </head>
 <body>
   <div id="planeCanvas" aria-label="Eight Independent Sovereign 3D Worlds"></div>
@@ -447,142 +450,126 @@
     </div>
   </div>
 
-  <!-- First-Visit Photorealistic Desk-Mounted Backrooms ProSync P70 / Kanonic CRT Terminal -->
-  <div id="arrivalGate" class="arrival-gate hidden backrooms-intro desk-anchored-crt" role="dialog" aria-modal="true" aria-label="ProSync P70 Backrooms Desk Terminal">
+  <!-- First-Visit Photorealistic UEFN 5.5 Lumen Corridor & Broadcast PVM Field Monitor -->
+  <div id="arrivalGate" class="arrival-gate hidden backrooms-intro desk-anchored-crt ue5-photoreal-arrival" role="dialog" aria-modal="true" aria-label="UEFN 5.5 Broadcast PVM Desk Terminal">
     <canvas id="arrival3dGlslCanvas" aria-hidden="true"></canvas>
     <canvas id="backroomsBgCanvas" aria-hidden="true" style="display:none;"></canvas>
     <canvas id="gateCymaticCanvas" aria-hidden="true" style="display:none;"></canvas>
 
-    <!-- Physically Desk-Planted Weathered Beige ProSync P70 / Kanonic 4:3 CRT Monitor -->
-    <div class="crt-monitor-shell prosync-desk-crt vhs-90s-crt">
-      <div class="crt-bezel-top">
-        <span class="prosync-deboss">ProSync P70</span>
-        <span class="crt-bezel-spec mono">TRINITRON · HI-FI STEREO</span>
+    <!-- Subtle Non-Interactive UEFN 5.5 CineCamera Viewport Telemetry Corners -->
+    <div class="ue5-viewport-hud mono" aria-hidden="true">
+      <div class="ue5-vh-corner tl">
+        <div class="ue5-vh-primary"><span class="ue5-vh-live-dot"></span>UEFN 5.5 // LUMEN GI · HARDWARE RAY TRACING</div>
+        <div class="ue5-vh-sub">CINE_CAM_01 · 35MM ANAMORPHIC · T2.0 · 24.00 FPS</div>
       </div>
+      <div class="ue5-vh-corner tr">
+        <div class="ue5-vh-primary">NANITE STREAMING · QUIXEL MEGASCANS</div>
+        <div class="ue5-vh-sub">ACES FILMIC · EV +0.15 · 4000K TROFFER</div>
+      </div>
+    </div>
+
+    <!-- Macro-Photographed Broadcast PVM-20M4U CRT Monitor Physically Planted on Operator Workbench -->
+    <div class="crt-monitor-shell prosync-desk-crt vhs-90s-crt ue5-pvm-crt">
       <div class="crt-inner-well">
-        <div class="crt-screen-cavity vhs-osd-screen">
+        <div class="crt-screen-cavity vhs-osd-screen ue5-pvm-screen">
+          <!-- Live Subterranean 01 · GATE Photorealistic Camera Feed Behind Smoked-Glass Broadcast OSD -->
+          <img class="ue5-crt-live-feed" src="assets/ue5-crt-feed.webp" alt="" decoding="async" aria-hidden="true" />
+          <div class="ue5-crt-feed-scrim" aria-hidden="true"></div>
           <div class="crt-bulb-reflection" aria-hidden="true"></div>
           <div class="crt-aperture-grille" aria-hidden="true"></div>
           <div class="crt-phosphor-scanlines" aria-hidden="true"></div>
-          <div class="vhs-tracking-band" aria-hidden="true"></div>
 
-          <!-- 1990s VCR Top On-Screen Display (OSD) Transport & Timecode Bar -->
-          <div class="vhs-osd-topbar mono" aria-hidden="true">
+          <!-- Broadcast SDI Camera Transport & Live 30fps SMPTE Timecode Bar -->
+          <div class="vhs-osd-topbar ue5-pvm-topbar mono" aria-hidden="true">
             <div class="vhs-osd-left">
-              <span class="vhs-osd-play">▶ PLAY</span>
-              <span class="vhs-osd-badge">SP</span>
-              <span class="vhs-osd-hifi">HI-FI STEREO</span>
+              <span class="vhs-osd-play ue5-rec-live"><span class="ue5-rec-dot"></span>LIVE</span>
+              <span class="vhs-osd-badge">SDI-A</span>
+              <span class="vhs-osd-hifi">48kHz PCM</span>
             </div>
             <div class="vhs-osd-right">
-              <span class="vhs-osd-ch">LINE 1</span>
-              <span id="vhsTapeCounter" class="vhs-osd-counter">00:00:14</span>
-              <span class="vhs-osd-date">DEC 27 1996</span>
+              <span class="vhs-osd-ch">CAM 01 · GATE</span>
+              <span id="vhsTapeCounter" class="vhs-osd-counter">00:00:14:18</span>
             </div>
           </div>
 
-          <div class="crt-bios-header vhs-menu-banner">
+          <div class="crt-bios-header vhs-menu-banner ue5-pvm-banner">
             <div>
-              <div class="crt-bios-title">■ VHS SYSTEM MENU ■</div>
-              <div class="crt-bios-ver mono">TAPE 01 // HEROIN.DIGITAL · v55.0</div>
+              <div class="crt-bios-title">PVM-20M4U // SUB-LEVEL GATE 01</div>
+              <div class="crt-bios-ver mono">UEFN 5.5 LUMEN STREAM // HEROIN.DIGITAL</div>
             </div>
-            <div class="crt-bios-code mono">TRACKING [AUTO]</div>
+            <div class="crt-bios-code mono">GENLOCK [LOCK]</div>
           </div>
-        <div class="gate-card">
-      <div class="gate-status-strip">
-        <span class="gate-status-dot" aria-hidden="true"></span>
-        <span id="gateStatusText">8 WORLDS · 4× JAZZ-SYMPHONIC VOYAGES READY</span>
-      </div>
-      <svg width="40" height="46" viewBox="0 0 60 68" fill="none" style="margin: 0 auto 8px;" aria-hidden="true">
-        <path d="M30 3L55 13V33C55 49.5 44.2 60.8 30 65C15.8 60.8 5 49.5 5 33V13L30 3Z" fill="rgba(5,9,18,0.9)" stroke="#F4A261" stroke-width="2.4"/>
-        <path d="M30 8.5L50 16.5V32.5C50 45.8 41.3 55.2 30 59C18.7 55.2 10 45.8 10 32.5V16.5L30 8.5Z" stroke="rgba(144,224,239,0.5)" stroke-width="1.2"/>
-        <path d="M21 20H27.5V31.5L37.5 20H45L33.5 33L45.5 47H38L27.5 34.5V47H21V20Z" fill="#F8FAFC"/>
-        <path d="M33.2 33.4L45.5 47H38L29.6 37L33.2 33.4Z" fill="#F4A261"/>
-      </svg>
-      <div class="vhs-osd-sec-label mono"><span>01. AUDIO / LANGUAGE</span><span>[CH-03]</span></div>
-      <h2 id="gateHeadline" style="display:none;"></h2>
-      <p id="gateSub" style="display:none;"></p>
 
-      <div class="gate-lang-row">
-        <button type="button" id="gateLangEn" class="gate-lang-btn active">▶ ENGLISH [EN]</button>
-        <button type="button" id="gateLangJa" class="gate-lang-btn">日本語 [JA]</button>
-      </div>
+          <div class="gate-card">
+            <div class="gate-status-strip">
+              <span class="gate-status-dot" aria-hidden="true"></span>
+              <span id="gateStatusText">8 WORLDS · EVOLVING JAZZ-SYMPHONIC SCORE</span>
+            </div>
+            <div class="vhs-osd-sec-label mono"><span>01. AUDIO / LOCALE</span><span>[CH-01]</span></div>
+            <h2 id="gateHeadline" style="display:none;"></h2>
+            <p id="gateSub" style="display:none;"></p>
 
-      <div class="gate-vol-box">
-        <div class="flex items-center justify-between mono text-[10px] vhs-vol-head">
-          <span id="gateVolLbl">02. HI-FI SOUNDCHECK / 音量</span>
-          <span id="gateVolPct" class="vhs-vol-pct">65%</span>
-        </div>
-        <div class="gate-vol-presets" id="gateVolPresets" role="group" aria-label="Melodic Volume Presets">
-          <button type="button" class="gate-vol-pad" data-vol="0">
-            <span class="gate-vol-pad-pct">MUTE</span>
-            <span class="gate-vol-pad-note">SILENT</span>
-          </button>
-          <button type="button" class="gate-vol-pad" data-vol="28">
-            <span class="gate-vol-pad-pct">28%</span>
-            <span class="gate-vol-pad-note">♪ C#4</span>
-          </button>
-          <button type="button" class="gate-vol-pad active" data-vol="65">
-            <span class="gate-vol-pad-pct">65%</span>
-            <span class="gate-vol-pad-note">♪ A4</span>
-          </button>
-          <button type="button" class="gate-vol-pad" data-vol="82">
-            <span class="gate-vol-pad-pct">82%</span>
-            <span class="gate-vol-pad-note">♪ C#5</span>
-          </button>
-          <button type="button" class="gate-vol-pad" data-vol="100">
-            <span class="gate-vol-pad-pct">100%</span>
-            <span class="gate-vol-pad-note">♪ F#5</span>
-          </button>
-        </div>
-        <input id="gateVolSlider" class="vol-slider gate-vol-slider" type="range" min="0" max="100" value="65" style="width: 100%;" aria-label="Initial Audio Volume" />
-        <div class="gate-pitch-row">
-          <span id="gatePitchBadge" class="gate-pitch-badge">♪ TAP ANY LEVEL TO AUDITION F#m11 HI-FI TONE</span>
-          <span class="gate-eq-bars" id="gateEqBars" aria-hidden="true">
-            <span class="gate-eq-bar"></span><span class="gate-eq-bar"></span><span class="gate-eq-bar"></span><span class="gate-eq-bar"></span><span class="gate-eq-bar"></span><span class="gate-eq-bar"></span><span class="gate-eq-bar"></span><span class="gate-eq-bar"></span>
-          </span>
-        </div>
-        <button type="button" id="gateMuteToggle" class="gate-mute-toggle mono" aria-pressed="true" style="margin-top:6px;">AUDIO ON · TAP TO MUTE</button>
-      </div>
+            <div class="gate-lang-row">
+              <button type="button" id="gateLangEn" class="gate-lang-btn active">ENGLISH [EN]</button>
+              <button type="button" id="gateLangJa" class="gate-lang-btn">日本語 [JA]</button>
+            </div>
 
-      <div class="gate-action-slot" id="gateActionSlot">
-        <div class="vhs-osd-sec-label mono"><span>03. TAPE PLAYBACK</span><span>[SP MODE]</span></div>
-        <div class="inject-arrow-wrap">
-          <span class="tech-chevrons left" aria-hidden="true">
-            <svg viewBox="0 0 14 18" fill="none"><path d="M2 2L11 9L2 16" stroke="#5CFF7A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <svg viewBox="0 0 14 18" fill="none"><path d="M2 2L11 9L2 16" stroke="#FFE84D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-          <button type="button" id="gateEnterBtn" class="gate-enter-btn inject-mode mono">I N J E C T</button>
-          <span class="tech-chevrons right" aria-hidden="true">
-            <svg viewBox="0 0 14 18" fill="none"><path d="M12 2L3 9L12 16" stroke="#FFE84D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <svg viewBox="0 0 14 18" fill="none"><path d="M12 2L3 9L12 16" stroke="#5CFF7A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-        </div>
-        <div id="syringeStage" class="syringe-stage" role="button" tabindex="0" aria-label="Hold to drain syringe and enter">
-          <canvas id="injectSyringeCanvas" width="360" height="104"></canvas>
-          <div class="syringe-hint">
-            <span id="syringeHintLbl">HOLD TO ENTER</span>
-            <span id="syringePct" class="syringe-pct">100%</span>
-          </div>
-        </div>
-          <div class="crt-kbd-hint">[↑↓] SELECT · [←→] ADJUST · [ENTER] PLAY / INJECT · HI-FI SP</div>
-        </div>
-      </div>
-        </div>
-      </div>
-      <div class="crt-bezel-bottom">
-        <span class="crt-brand-kanonic">Kanonic</span>
-        <div class="crt-osd-cluster" aria-hidden="true">
-          <div class="crt-osd-icons mono"><span>⊡</span><span>☼</span><span>◐</span><span>⊞</span><span>⏻</span></div>
-          <div class="crt-hw-buttons">
-            <span class="crt-hw-btn"></span>
-            <span class="crt-hw-btn"></span>
-            <span class="crt-hw-btn"></span>
-            <span class="crt-hw-btn"></span>
-            <span class="crt-power-led"></span>
-            <span class="crt-hw-btn power"></span>
+            <div class="gate-vol-box">
+              <div class="flex items-center justify-between mono text-[10px] vhs-vol-head">
+                <span id="gateVolLbl">HARMONIC SOUNDCHECK / VOLUME</span>
+                <span id="gateVolPct" class="vhs-vol-pct">65%</span>
+              </div>
+              <div class="gate-vol-presets" id="gateVolPresets" role="group" aria-label="Melodic Volume Presets">
+                <button type="button" class="gate-vol-pad" data-vol="0">
+                  <span class="gate-vol-pad-pct">MUTE</span>
+                  <span class="gate-vol-pad-note">SILENT</span>
+                </button>
+                <button type="button" class="gate-vol-pad" data-vol="28">
+                  <span class="gate-vol-pad-pct">28%</span>
+                  <span class="gate-vol-pad-note">♪ C#4</span>
+                </button>
+                <button type="button" class="gate-vol-pad active" data-vol="65">
+                  <span class="gate-vol-pad-pct">65%</span>
+                  <span class="gate-vol-pad-note">♪ A4</span>
+                </button>
+                <button type="button" class="gate-vol-pad" data-vol="82">
+                  <span class="gate-vol-pad-pct">82%</span>
+                  <span class="gate-vol-pad-note">♪ C#5</span>
+                </button>
+                <button type="button" class="gate-vol-pad" data-vol="100">
+                  <span class="gate-vol-pad-pct">100%</span>
+                  <span class="gate-vol-pad-note">♪ F#5</span>
+                </button>
+              </div>
+              <input id="gateVolSlider" class="vol-slider gate-vol-slider" type="range" min="0" max="100" value="65" style="width: 100%;" aria-label="Initial Audio Volume" />
+              <div class="gate-pitch-row">
+                <span id="gatePitchBadge" class="gate-pitch-badge">♪ TAP ANY LEVEL TO AUDITION F#m11 HI-FI TONE</span>
+                <span class="gate-eq-bars" id="gateEqBars" aria-hidden="true">
+                  <span class="gate-eq-bar"></span><span class="gate-eq-bar"></span><span class="gate-eq-bar"></span><span class="gate-eq-bar"></span><span class="gate-eq-bar"></span><span class="gate-eq-bar"></span><span class="gate-eq-bar"></span><span class="gate-eq-bar"></span>
+                </span>
+              </div>
+              <button type="button" id="gateMuteToggle" class="gate-mute-toggle mono" aria-pressed="true" style="margin-top:5px;">AUDIO ON · TAP TO MUTE</button>
+            </div>
+
+            <div class="gate-action-slot" id="gateActionSlot">
+              <div class="vhs-osd-sec-label mono"><span>03. SEQUENCE LAUNCH</span><span>[GATE-01]</span></div>
+              <div class="inject-arrow-wrap">
+                <button type="button" id="gateEnterBtn" class="gate-enter-btn inject-mode mono">I N J E C T</button>
+              </div>
+              <div id="syringeStage" class="syringe-stage" role="button" tabindex="0" aria-label="Hold to drain harmonic serum and enter">
+                <canvas id="injectSyringeCanvas" width="360" height="104"></canvas>
+                <div class="syringe-hint">
+                  <span id="syringeHintLbl">HOLD TO ENTER</span>
+                  <span id="syringePct" class="syringe-pct">100%</span>
+                </div>
+              </div>
+              <div class="crt-kbd-hint">[↑↓] SELECT · [←→] LEVEL · [ENTER] INJECT SEQUENCE</div>
+            </div>
           </div>
         </div>
       </div>
+      <!-- Real Macro Studio Photograph of Weathered Broadcast PVM Chassis, Rubber Gasket, Buttons & Knobs -->
+      <img class="ue5-crt-chassis-img" src="assets/ue5-crt-chassis.webp" alt="" decoding="sync" draggable="false" aria-hidden="true" />
     </div>
   </div>
 
@@ -1504,7 +1491,7 @@
     <div class="about-modal arena-modal arena-fullscreen-stage">
       <div class="dealroom-topbar arena-stage-topbar" style="border-bottom-color: rgba(52, 211, 153, 0.24);">
         <div class="dealroom-class-tag" style="color: #6EE7B7;">
-          <span>CARD DRAW SYSTEM // 52-CARD DETERMINISTIC PRESENTATION &amp; ARENA</span>
+          <span>CARD DRAW SYSTEM // 52-CARD DETERMINISTIC DRAW &amp; ARENA</span>
         </div>
         <div class="flex items-center gap-3">
           <span class="dealroom-live-pill" style="border-color: rgba(52, 211, 153, 0.42); color: #6EE7B7;"><span class="dealroom-live-dot"></span><span id="arenaPoolBadge">15.0% POOL · 10 SLOTS OPEN</span></span>
@@ -1513,9 +1500,9 @@
       </div>
 
       <div class="arena-stage-hero-hdr">
-        <h2 id="arenaTitle" class="mincho text-2xl sm:text-[30px]" style="color: var(--fg);">The 52-Card Draw Presentation &amp; Founder System</h2>
+        <h2 id="arenaTitle" class="mincho text-2xl sm:text-[30px]" style="color: var(--fg);">The 52-Card Draw &amp; Founder System</h2>
         <p id="arenaSub" class="text-xs sm:text-[13px] leading-[1.6] mt-1" style="color: var(--muted); max-width: 780px;">
-          Full-screen cryptographic card draw: deal your Target Rank, lock 2 suits, and reveal the remaining draws with live SHA-256 audit seals and deterministic 0/9 Founder System progression.
+          Astral Cyberpunk Warp Draw: deal your Target Rank, lock 2 Faction Suits, and launch the multi-card warp cascade with live SHA-256 audit seals and deterministic 0/9 Founder System progression.
         </p>
       </div>
 
@@ -1527,7 +1514,7 @@
         <button type="button" class="arena-tab" data-arena-tab="legal" id="arenaTab4">05 · LEGAL &amp; RULES</button>
       </div>
 
-      <!-- Arena Panel 01: Full-Screen Ceremonial Card Draw Presentation -->
+      <!-- Arena Panel 01: Full-Screen Ceremonial 52-Card Draw -->
       <section class="arena-panel active" id="arenaPanel-flip" role="tabpanel">
         <!-- V31.0 Direct 6-Digit Alphanumeric+Symbol VIP Ticket Redemption Bar -->
         <div class="vip-code-bar">
@@ -1622,39 +1609,45 @@
           </div>
         </div>
 
-        <!-- Full-Screen Ceremonial Card Draw Stage -->
-        <div class="arena-table-felt card-draw-presentation-stage">
+        <!-- Full-Screen Cyberpunk Astral Warp 52-Card Draw Stage -->
+        <div class="arena-table-felt card-draw-presentation-stage cyber-warp-stage">
+          <canvas id="cyberPullStageCanvas" class="cyber-pull-stage-canvas" aria-hidden="true"></canvas>
+          <div id="cyberSsrBanner" class="cyber-ssr-banner mono" aria-hidden="true">
+            <span class="cyber-ssr-stars">★★★★★</span>
+            <span id="cyberSsrBannerTxt">WARP RESONANCE // TARGET RANK MATCHED</span>
+          </div>
+
           <div class="cd-ceremony-stepper mono" id="cdCeremonyStepper">
             <div class="cd-step active" id="cdStep1"><span class="cd-step-num">ACT I</span> DEAL TARGET CARD</div>
             <div class="cd-step-arrow">→</div>
             <div class="cd-step" id="cdStep2"><span class="cd-step-num">ACT II</span> LOCK 2 SUITS</div>
             <div class="cd-step-arrow">→</div>
-            <div class="cd-step" id="cdStep3"><span class="cd-step-num">ACT III</span> REVEAL &amp; SHA-256 SEAL</div>
+            <div class="cd-step" id="cdStep3"><span class="cd-step-num">ACT III</span> WARP REVEAL &amp; SHA-256</div>
           </div>
 
           <div class="flex items-center justify-between flex-wrap gap-2 cd-stage-meta">
             <span class="mono text-[10px] tracking-[0.16em]" style="color: #6EE7B7;" id="flipModeBadge">MODE: INTERACTIVE DEMO FLIP (FREE PLAY)</span>
-            <span class="mono text-[10.5px]" style="color: #F8C471;" id="flipStatusText">Act I: Click DEAL CARD 1 to draw your target rank (Ace-King).</span>
+            <span class="mono text-[10.5px]" style="color: #F8C471;" id="flipStatusText">Act I: Click DEAL CARD 1 to summon your target rank (Ace-King).</span>
           </div>
 
-          <div class="cards-stage cards-stage-hero" id="cardsStage">
-            <div class="flip-card facedown"><span class="mono text-[11px]" style="color:#6EE7B7;">CARD 1</span></div>
-            <div class="flip-card facedown"><span class="mono text-[11px]" style="color:var(--muted);">CARD 2</span></div>
-            <div class="flip-card facedown"><span class="mono text-[11px]" style="color:var(--muted);">CARD 3</span></div>
-            <div class="flip-card facedown"><span class="mono text-[11px]" style="color:var(--muted);">CARD 4</span></div>
+          <div class="cards-stage cards-stage-hero cyber-cards-stage" id="cardsStage">
+            <div class="flip-card cyber-gacha-card facedown primary-slot" data-slot="1"><div class="cyber-card-inner"><div class="cyber-card-art-wrap" aria-hidden="true"><img class="cyber-card-art-img cyber-back-img" src="assets/cyber-card-back.webp" alt="" decoding="async" draggable="false" /><div class="cyber-card-art-vignette facedown-vig"></div><div class="cyber-card-scanlines"></div></div><div class="cyber-card-holo-foil" aria-hidden="true"></div><div class="cyber-facedown-hud"><span class="cyber-fd-top mono">WARP·01</span><span class="cyber-fd-mid mono">CARD 1</span><span class="cyber-fd-bot mono">TARGET LOCK</span></div></div></div>
+            <div class="flip-card cyber-gacha-card facedown" data-slot="2"><div class="cyber-card-inner"><div class="cyber-card-art-wrap" aria-hidden="true"><img class="cyber-card-art-img cyber-back-img" src="assets/cyber-card-back.webp" alt="" decoding="async" draggable="false" /><div class="cyber-card-art-vignette facedown-vig"></div><div class="cyber-card-scanlines"></div></div><div class="cyber-card-holo-foil" aria-hidden="true"></div><div class="cyber-facedown-hud"><span class="cyber-fd-top mono">WARP·02</span><span class="cyber-fd-mid mono">CARD 2</span><span class="cyber-fd-bot mono">STANDBY</span></div></div></div>
+            <div class="flip-card cyber-gacha-card facedown" data-slot="3"><div class="cyber-card-inner"><div class="cyber-card-art-wrap" aria-hidden="true"><img class="cyber-card-art-img cyber-back-img" src="assets/cyber-card-back.webp" alt="" decoding="async" draggable="false" /><div class="cyber-card-art-vignette facedown-vig"></div><div class="cyber-card-scanlines"></div></div><div class="cyber-card-holo-foil" aria-hidden="true"></div><div class="cyber-facedown-hud"><span class="cyber-fd-top mono">WARP·03</span><span class="cyber-fd-mid mono">CARD 3</span><span class="cyber-fd-bot mono">STANDBY</span></div></div></div>
+            <div class="flip-card cyber-gacha-card facedown" data-slot="4"><div class="cyber-card-inner"><div class="cyber-card-art-wrap" aria-hidden="true"><img class="cyber-card-art-img cyber-back-img" src="assets/cyber-card-back.webp" alt="" decoding="async" draggable="false" /><div class="cyber-card-art-vignette facedown-vig"></div><div class="cyber-card-scanlines"></div></div><div class="cyber-card-holo-foil" aria-hidden="true"></div><div class="cyber-facedown-hud"><span class="cyber-fd-top mono">WARP·04</span><span class="cyber-fd-mid mono">CARD 4</span><span class="cyber-fd-bot mono">STANDBY</span></div></div></div>
           </div>
 
-          <div class="suit-picker suit-picker-hero" id="suitPicker">
-            <button type="button" class="suit-btn" data-suit="S" id="suitS">♠ SPADES</button>
-            <button type="button" class="suit-btn" data-suit="H" id="suitH">♥ HEARTS</button>
-            <button type="button" class="suit-btn" data-suit="D" id="suitD">♦ DIAMONDS</button>
-            <button type="button" class="suit-btn" data-suit="C" id="suitC">♣ CLUBS</button>
+          <div class="suit-picker suit-picker-hero cyber-suit-picker" id="suitPicker">
+            <button type="button" class="suit-btn cyber-suit-btn" data-suit="S" id="suitS">♠ SPADES</button>
+            <button type="button" class="suit-btn cyber-suit-btn" data-suit="H" id="suitH">♥ HEARTS</button>
+            <button type="button" class="suit-btn cyber-suit-btn" data-suit="D" id="suitD">♦ DIAMONDS</button>
+            <button type="button" class="suit-btn cyber-suit-btn" data-suit="C" id="suitC">♣ CLUBS</button>
           </div>
 
-          <div class="flex items-center justify-center flex-wrap gap-3 cd-action-deck">
-            <button type="button" id="dealCard1Btn" class="deal-action-primary mono cd-primary-cta" style="width: auto; padding: 12px 26px; border-color: rgba(52, 211, 153, 0.72);">1. DEAL CARD 1 ♦</button>
-            <button type="button" id="flipRestBtn" class="deal-action-primary mono cd-primary-cta" style="width: auto; padding: 12px 26px; opacity: 0.45;" disabled>2. FLIP REMAINING CARDS ↗</button>
-            <button type="button" id="resetFlipBtn" class="deal-action-sec mono" style="padding: 12px 18px;">RESET DECK</button>
+          <div class="flex items-center justify-center flex-wrap gap-3 cd-action-deck cyber-action-deck">
+            <button type="button" id="dealCard1Btn" class="deal-action-primary mono cd-primary-cta cyber-warp-cta" style="width: auto; padding: 12px 28px;">1. DEAL CARD 1 ✦</button>
+            <button type="button" id="flipRestBtn" class="deal-action-primary mono cd-primary-cta cyber-warp-cta cyber-warp-multi" style="width: auto; padding: 12px 28px; opacity: 0.45;" disabled>2. WARP REMAINING CARDS ↗</button>
+            <button type="button" id="resetFlipBtn" class="deal-action-sec mono cyber-reset-cta" style="padding: 12px 20px;">RESET DECK</button>
           </div>
           <div id="flipAuditSealBox" class="audit-seal-box"></div>
         </div>
@@ -2117,7 +2110,7 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=55"></script>
+  <script type="module" src="js/main.js?v=57"></script>
 
   <!-- V27.0 Minimal Look-Dev Glassmorphism Drawer & Capture Controls -->
   <button type="button" id="lookdevToggleBtn" title="Toggle Look-Dev Studio Controls (Shortcut: G)">LOOK-DEV [G]</button>

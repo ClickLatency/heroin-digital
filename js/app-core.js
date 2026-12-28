@@ -7,7 +7,7 @@ FOUNDING_QUOTES,
 PLANE_EXAMPLES,
 EXTRA_PLANE_EXAMPLES,
 PLANE_DOCK_KEYS
-} from './data/planes-data.js?v=55';
+} from './data/planes-data.js?v=57';
 import {
 ABOUT_DOSSIER,
 DEAL_HORIZONS,
@@ -18,12 +18,21 @@ PAYMENT_CONFIG,
 ALLOWED_PAY_HOSTS,
 DISPATCH_POSTS,
 DEFAULT_SEED_VOUCHES
-} from './data/investor-data.js?v=55';
+} from './data/investor-data.js?v=57';
 import {
 MODERN_CHORDS,
 MELODIC_VOL_LADDER,
 GUITAR_PATTERNS
 } from './data/audio-patterns.js';
+import {
+renderCyberCardMarkup,
+renderCyberFacedownMarkup,
+ensureCyberWarpLoop,
+hideCyberSsrBanner,
+triggerSuitLockPulse,
+triggerCyberWarpPull,
+initCyberWarpCardsInteraction
+} from './scenes/cyber-warp-cards.js?v=57';
 export function startAppCore() {
 const BPM = 136;
 const STEP_SEC = 60 / BPM / 4;
@@ -511,6 +520,7 @@ if (audioCtx.state === 'suspended') {
 try { audioCtx.resume(); } catch (_) {}
 }
 gateCymaticPulse = 1.0;
+window.__arrivalAudioPulse = 1.0;
 gateCymaticFreqRatio = (ladderIdx + 1) / MELODIC_VOL_LADDER.length;
 let leadHz = entry.hz;
 let graceHz = activeChord.jazzVoicing[ladderIdx % activeChord.jazzVoicing.length];
@@ -10188,9 +10198,17 @@ gateLangEn.classList.toggle('active', !isJa);
 }
 function drawHorizontalSyringe(sCtx, fillAmt, morphAmt, jitterX, jitterY, timeSec) {
 const W = 360, H = 104;
-const P = 4;
+const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
+if (syringeCanvas && (syringeCanvas.width !== Math.round(W * dpr) || syringeCanvas.height !== Math.round(H * dpr))) {
+syringeCanvas.width = Math.round(W * dpr);
+syringeCanvas.height = Math.round(H * dpr);
+}
+sCtx.save();
+sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 sCtx.clearRect(0, 0, W, H);
-sCtx.imageSmoothingEnabled = false;
+sCtx.imageSmoothingEnabled = true;
+sCtx.imageSmoothingQuality = 'high';
+
 if (morphAmt < 1) {
 for (let i = 0; i < syringeParticles.length; i++) {
 const pt = syringeParticles[i];
@@ -10198,85 +10216,222 @@ const k = Math.min(1, Math.max(0, (morphAmt - pt.delay) / (1 - pt.delay + 0.001)
 const ease = 1 - Math.pow(1 - k, 3);
 const x = pt.sx + (pt.tx - pt.sx) * ease;
 const y = pt.sy + (pt.ty - pt.sy) * ease;
-sCtx.globalAlpha = (1 - ease) * 0.92;
+sCtx.globalAlpha = (1 - ease) * 0.78;
 sCtx.fillStyle = pt.col;
-sCtx.fillRect(Math.round(x / P) * P, Math.round(y / P) * P, P, P);
+sCtx.beginPath();
+sCtx.arc(x, y, 1.35 + (1 - ease) * 0.9, 0, Math.PI * 2);
+sCtx.fill();
 }
-sCtx.globalAlpha = Math.max(0, (morphAmt - 0.35) / 0.65);
+sCtx.globalAlpha = Math.max(0, (morphAmt - 0.25) / 0.75);
 } else {
 sCtx.globalAlpha = 1;
 }
-const ox = Math.round(jitterX);
-const oy = Math.round(jitterY);
-function pRect(gx, gy, gw, gh, col) {
-sCtx.fillStyle = col;
-sCtx.fillRect(ox + gx * P, oy + gy * P, gw * P, gh * P);
+
+const ox = jitterX * 0.7;
+const oy = jitterY * 0.7;
+sCtx.translate(ox, oy);
+
+const cy = 50;
+const barrelL = 94, barrelR = 236, barrelW = barrelR - barrelL;
+const barrelH = 34, barrelTop = cy - barrelH * 0.5;
+const travel = (1 - fillAmt) * 120;
+const stopperL = barrelL + 6 + travel;
+const stopperW = 14;
+const thumbX = 14 + travel;
+
+const makeCylGrad = (y0, h, stops) => {
+const g = sCtx.createLinearGradient(0, y0, 0, y0 + h);
+for (let i = 0; i < stops.length; i++) g.addColorStop(stops[i][0], stops[i][1]);
+return g;
+};
+
+const tiMetal = [
+[0.00, '#141922'], [0.16, '#4b5563'], [0.32, '#cbd5e1'],
+[0.44, '#f8fafc'], [0.58, '#64748b'], [0.84, '#1e293b'], [1.00, '#0b0f17']
+];
+const darkAnodized = [
+[0.00, '#090c12'], [0.22, '#27303f'], [0.38, '#64748b'],
+[0.54, '#1e2532'], [0.86, '#0d1118'], [1.00, '#05070b']
+];
+const brassCollar = [
+[0.00, '#291a09'], [0.20, '#855824'], [0.36, '#f3c98b'],
+[0.50, '#fff3db'], [0.68, '#9a682c'], [0.90, '#3b250d'], [1.00, '#1a1005']
+];
+
+// Soft ambient contact shadow beneath machined injector
+const shG = sCtx.createRadialGradient(175, cy + 22, 6, 175, cy + 22, 145);
+shG.addColorStop(0, 'rgba(0, 0, 0, 0.58)');
+shG.addColorStop(1, 'rgba(0, 0, 0, 0)');
+sCtx.fillStyle = shG;
+sCtx.fillRect(15, cy + 8, 320, 32);
+
+// 1. Machined Titanium Plunger Rod & Cross-Rib
+const rodL = thumbX + 11;
+const rodW = Math.max(2, stopperL - rodL);
+sCtx.fillStyle = makeCylGrad(cy - 6, 12, tiMetal);
+sCtx.fillRect(rodL, cy - 6, rodW, 12);
+sCtx.fillStyle = 'rgba(15, 23, 42, 0.58)';
+sCtx.fillRect(rodL, cy - 1.2, rodW, 2.4);
+
+// Machined Thumb-Rest Cap with Knurled Grooves
+sCtx.fillStyle = makeCylGrad(cy - 19, 38, darkAnodized);
+sCtx.beginPath();
+sCtx.roundRect(thumbX, cy - 19, 11, 38, 2.5);
+sCtx.fill();
+sCtx.strokeStyle = 'rgba(226, 232, 240, 0.28)';
+sCtx.lineWidth = 0.8;
+sCtx.stroke();
+for (let ky = cy - 14; ky <= cy + 14; ky += 3.5) {
+sCtx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+sCtx.fillRect(thumbX + 2, ky, 7, 1);
 }
-const travel = Math.round((1 - fillAmt) * 31);
-const stopperX = 24 + travel;
-const rodEndX = stopperX;
-const thumbX = 2 + travel;
-const chamberRight = 58;
-pRect(thumbX - 1, 6, 4, 14, 'rgba(20,30,42,0.75)');
-pRect(20, 4, 4, 18, 'rgba(20,30,42,0.75)');
-pRect(22, 7, 38, 12, 'rgba(20,30,42,0.75)');
-pRect(thumbX, 7, 2, 12, '#8494a6');
-pRect(thumbX, 7, 2, 2, '#d6e5f5');
-pRect(thumbX, 17, 2, 2, '#485462');
-const shaftW = Math.max(1, rodEndX - (thumbX + 2));
-pRect(thumbX + 2, 10, shaftW, 6, '#7b8fa3');
-pRect(thumbX + 2, 10, shaftW, 1, '#c8daec');
-pRect(thumbX + 2, 12, shaftW, 1, '#f2f8ff');
-pRect(thumbX + 2, 15, shaftW, 1, '#485462');
-pRect(22, 8, 37, 10, '#0a131a');
-pRect(22, 7, 38, 1, '#8ba3b8');
-pRect(22, 18, 38, 1, '#3d4f5f');
-if (stopperX > 22) {
-pRect(22, 8, stopperX - 22, 10, '#101d26');
-pRect(22, 9, stopperX - 22, 1, '#395a6b');
+
+// 2. Rear Anodized Finger-Flange Collar
+sCtx.fillStyle = makeCylGrad(cy - 25, 50, darkAnodized);
+sCtx.beginPath();
+sCtx.roundRect(barrelL - 9, cy - 25, 10, 50, 2.5);
+sCtx.fill();
+sCtx.strokeStyle = 'rgba(203, 213, 225, 0.30)';
+sCtx.lineWidth = 0.85;
+sCtx.stroke();
+
+// 3. Smoked Borosilicate Glass Barrel Cavity
+const glassBg = sCtx.createLinearGradient(0, barrelTop, 0, barrelTop + barrelH);
+glassBg.addColorStop(0.00, 'rgba(6, 10, 18, 0.94)');
+glassBg.addColorStop(0.25, 'rgba(15, 24, 38, 0.86)');
+glassBg.addColorStop(0.55, 'rgba(8, 13, 22, 0.90)');
+glassBg.addColorStop(1.00, 'rgba(3, 6, 12, 0.96)');
+sCtx.fillStyle = glassBg;
+sCtx.beginPath();
+sCtx.roundRect(barrelL, barrelTop, barrelW, barrelH, 3);
+sCtx.fill();
+
+// 4. Pressurized Harmonic Serum Chamber (Refractive Cyan-Tungsten Bioluminescence)
+const serumL = stopperL + stopperW;
+const serumW = Math.max(0, (barrelR - 2) - serumL);
+if (serumW > 0.5) {
+const serG = sCtx.createLinearGradient(0, barrelTop + 3, 0, barrelTop + barrelH - 3);
+serG.addColorStop(0.00, '#164e63');
+serG.addColorStop(0.22, '#38bdf8');
+serG.addColorStop(0.44, '#bae6fd');
+serG.addColorStop(0.68, '#0284c7');
+serG.addColorStop(1.00, '#082f49');
+sCtx.fillStyle = serG;
+sCtx.fillRect(serumL, barrelTop + 3, serumW, barrelH - 6);
+
+// Warm tungsten subsurface core glow near meniscus
+const menG = sCtx.createRadialGradient(serumL + 3, cy, 1, serumL + 8, cy, 24);
+menG.addColorStop(0, 'rgba(243, 201, 139, 0.72)');
+menG.addColorStop(0.45, 'rgba(125, 211, 252, 0.36)');
+menG.addColorStop(1, 'rgba(56, 189, 248, 0)');
+sCtx.fillStyle = menG;
+sCtx.fillRect(serumL, barrelTop + 3, Math.min(serumW, 34), barrelH - 6);
+
+// Concave optical liquid meniscus highlight
+sCtx.fillStyle = 'rgba(240, 249, 255, 0.82)';
+sCtx.fillRect(serumL, barrelTop + 3.5, 1.6, barrelH - 7);
+
+// Micro-cavitation bubbles drifting forward during pressurization
+for (let b = 0; b < 5; b++) {
+const bx = serumL + 5 + ((timeSec * (22 + b * 7) + b * 29) % Math.max(4, serumW - 6));
+const by = cy + Math.sin(timeSec * 3.1 + b * 2.1) * 7.5;
+const br = 0.9 + (b % 3) * 0.55;
+if (bx < barrelR - 4) {
+sCtx.fillStyle = 'rgba(240, 249, 255, 0.65)';
+sCtx.beginPath();
+sCtx.arc(bx, by, br, 0, Math.PI * 2);
+sCtx.fill();
 }
-const serumW = Math.max(0, chamberRight - (stopperX + 3));
-if (serumW > 0) {
-pRect(stopperX + 3, 8, serumW, 10, '#00c69e');
-pRect(stopperX + 3, 8, serumW, 2, '#6effda');
-pRect(stopperX + 3, 16, serumW, 2, '#007662');
-const shimmerX = stopperX + 3 + Math.floor(((timeSec * 18) % Math.max(1, serumW)));
-if (shimmerX < chamberRight) {
-pRect(shimmerX, 9, 1, 6, '#d6fff4');
-}
-pRect(stopperX + 3, 8, 1, 10, '#c8ffef');
-}
-for (let tx = 25; tx < 57; tx += 4) {
-pRect(tx, 9, 2, 1, 'rgba(205,242,255,0.55)');
-if (tx % 8 === 1) {
-pRect(tx, 11, 1, 3, 'rgba(220,238,250,0.72)');
-} else {
-pRect(tx, 12, 1, 2, 'rgba(180,206,224,0.55)');
 }
 }
-pRect(stopperX, 8, 3, 10, '#2c303a');
-pRect(stopperX + 1, 8, 1, 10, '#5a6173');
-pRect(stopperX + 2, 8, 1, 10, '#12141a');
-pRect(20, 5, 2, 16, '#8494a6');
-pRect(20, 5, 2, 2, '#e2eef9');
-pRect(20, 19, 2, 2, '#485462');
-pRect(59, 8, 4, 10, '#e09e4e');
-pRect(59, 8, 4, 2, '#ffd68a');
-pRect(59, 16, 4, 2, '#966026');
-pRect(63, 10, 2, 6, '#9eb2c4');
-pRect(63, 10, 2, 1, '#e6f0fa');
-pRect(65, 11, 2, 4, '#c4d4e4');
-pRect(67, 12, 16, 2, '#c8d8e8');
-pRect(67, 12, 18, 1, '#f4f9ff');
-pRect(83, 13, 2, 1, '#7a8ea3');
-sCtx.globalAlpha = 1;
+
+// 5. Dual Viton Elastomer O-Ring Piston Stopper
+sCtx.fillStyle = makeCylGrad(barrelTop + 2.5, barrelH - 5, darkAnodized);
+sCtx.fillRect(stopperL, barrelTop + 2.5, stopperW, barrelH - 5);
+sCtx.fillStyle = '#05070b';
+sCtx.fillRect(stopperL + 2.5, barrelTop + 2, 2.5, barrelH - 4);
+sCtx.fillRect(stopperL + stopperW - 5, barrelTop + 2, 2.5, barrelH - 4);
+sCtx.fillStyle = makeCylGrad(barrelTop + 3, barrelH - 6, tiMetal);
+sCtx.fillRect(stopperL + 6, barrelTop + 3, 2, barrelH - 6);
+
+// 6. Borosilicate Cylindrical Specular Glass Reflections & Laser-Etched mL Scale
+const specTop = sCtx.createLinearGradient(0, barrelTop + 1, 0, barrelTop + 9);
+specTop.addColorStop(0, 'rgba(255, 255, 255, 0.42)');
+specTop.addColorStop(0.45, 'rgba(226, 232, 240, 0.14)');
+specTop.addColorStop(1, 'rgba(255, 255, 255, 0)');
+sCtx.fillStyle = specTop;
+sCtx.fillRect(barrelL + 1, barrelTop + 1.5, barrelW - 2, 7.5);
+
+sCtx.fillStyle = 'rgba(148, 163, 184, 0.14)';
+sCtx.fillRect(barrelL + 1, barrelTop + barrelH - 4, barrelW - 2, 2);
+
+sCtx.strokeStyle = 'rgba(226, 232, 240, 0.34)';
+sCtx.lineWidth = 1.0;
+sCtx.strokeRect(barrelL + 0.5, barrelTop + 0.5, barrelW - 1, barrelH - 1);
+
+sCtx.fillStyle = 'rgba(241, 245, 249, 0.62)';
+sCtx.font = '600 6.5px "JetBrains Mono", monospace';
+for (let i = 1; i <= 20; i++) {
+const tx = barrelL + (i / 21) * barrelW;
+const major = (i % 5 === 0);
+sCtx.fillStyle = major ? 'rgba(248, 250, 252, 0.72)' : 'rgba(203, 213, 225, 0.38)';
+sCtx.fillRect(tx, barrelTop + 3, 0.9, major ? 7.5 : 4.2);
+if (major) {
+sCtx.fillText((i / 20).toFixed(1), tx - 5, barrelTop + 17.5);
+}
+}
+
+// 7. Precision Machined Brass/Tungsten Luer-Lock Collar & Stepped Stainless Hub
+sCtx.fillStyle = makeCylGrad(barrelTop + 2, barrelH - 4, brassCollar);
+sCtx.beginPath();
+sCtx.roundRect(barrelR, barrelTop + 2, 15, barrelH - 4, [0, 2.5, 2.5, 0]);
+sCtx.fill();
+for (let kx = barrelR + 3; kx <= barrelR + 11; kx += 2.6) {
+sCtx.fillStyle = 'rgba(15, 10, 4, 0.36)';
+sCtx.fillRect(kx, barrelTop + 3, 1, barrelH - 6);
+}
+
+sCtx.fillStyle = makeCylGrad(cy - 9, 18, tiMetal);
+sCtx.beginPath();
+sCtx.roundRect(barrelR + 15, cy - 9, 11, 18, [0, 2, 2, 0]);
+sCtx.fill();
+
+sCtx.fillStyle = makeCylGrad(cy - 4.5, 9, tiMetal);
+sCtx.fillRect(barrelR + 26, cy - 4.5, 9, 9);
+
+// 8. Surgical Bevel Stainless Steel Hypodermic Cannula Needle
+const needleL = barrelR + 35;
+const needleTipX = 342;
+const needleG = sCtx.createLinearGradient(0, cy - 1.6, 0, cy + 1.8);
+needleG.addColorStop(0.0, '#f8fafc');
+needleG.addColorStop(0.45, '#94a3b8');
+needleG.addColorStop(1.0, '#1e293b');
+sCtx.fillStyle = needleG;
+sCtx.beginPath();
+sCtx.moveTo(needleL, cy - 1.5);
+sCtx.lineTo(needleTipX - 6, cy - 1.5);
+sCtx.lineTo(needleTipX, cy + 1.4);
+sCtx.lineTo(needleL, cy + 1.5);
+sCtx.closePath();
+sCtx.fill();
+
+// Specular glint on needle bevel tip
+const glintAlpha = 0.45 + 0.45 * Math.sin(timeSec * 5.0);
+sCtx.fillStyle = `rgba(224, 242, 254, ${glintAlpha.toFixed(2)})`;
+sCtx.beginPath();
+sCtx.arc(needleTipX - 1.5, cy + 0.4, 1.6, 0, Math.PI * 2);
+sCtx.fill();
+
+// 9. Atomized Pressurized Serum Mist & Micro-Droplets
 for (let d = 0; d < syringeDroplets.length; d++) {
 const dr = syringeDroplets[d];
-sCtx.globalAlpha = Math.max(0, dr.life);
+sCtx.globalAlpha = Math.max(0, dr.life) * 0.85;
 sCtx.fillStyle = dr.col;
-sCtx.fillRect(Math.round(dr.x / P) * P, Math.round(dr.y / P) * P, P, P);
+sCtx.beginPath();
+sCtx.arc(dr.x, dr.y, dr.r || 1.4, 0, Math.PI * 2);
+sCtx.fill();
 }
-sCtx.globalAlpha = 1;
+sCtx.restore();
 }
 function tickSyringeLoop(ts) {
 if (!syringeActivated || syringeCompleted) return;
@@ -10290,14 +10445,16 @@ if (syringeMorph >= 0.85) {
 if (syringeHolding) {
 const speed = 0.56 + (1 - syringeFill) * 0.28;
 syringeFill = Math.max(0, syringeFill - dt * speed);
-if (Math.random() < 0.85) {
+window.__arrivalAudioPulse = Math.max(window.__arrivalAudioPulse || 0, 0.48 + (1 - syringeFill) * 0.65);
+if (Math.random() < 0.9) {
 syringeDroplets.push({
-x: 342,
-y: 48 + (Math.random() - 0.5) * 6,
-vx: 95 + Math.random() * 140,
-vy: (Math.random() - 0.5) * 44,
-life: 0.9,
-col: Math.random() < 0.45 ? '#aaffea' : '#00ffc6'
+x: 341,
+y: 50 + (Math.random() - 0.5) * 3.2,
+vx: 110 + Math.random() * 155,
+vy: (Math.random() - 0.5) * 32,
+r: 0.75 + Math.random() * 1.35,
+life: 0.88,
+col: Math.random() < 0.35 ? '#f3c98b' : (Math.random() < 0.6 ? '#e0f2fe' : '#38bdf8')
 });
 }
 } else if (syringeFill < 1) {
@@ -10308,24 +10465,24 @@ for (let i = syringeDroplets.length - 1; i >= 0; i--) {
 const dr = syringeDroplets[i];
 dr.x += dr.vx * dt;
 dr.y += dr.vy * dt;
-dr.vy += 45 * dt;
-dr.life -= dt * 2.4;
-if (dr.life <= 0 || dr.x > 364) syringeDroplets.splice(i, 1);
+dr.vy += 28 * dt;
+dr.life -= dt * 2.6;
+if (dr.life <= 0 || dr.x > 362) syringeDroplets.splice(i, 1);
 }
 const pct = Math.max(0, Math.round(syringeFill * 100));
 syringePct.textContent = pct + '%';
 if (syringeHintLbl) {
 if (syringeHolding) {
-syringeHintLbl.textContent = lang === 'ja' ? 'DRAINING… // 注入中' : 'DRAINING… // KEEP HOLDING';
+syringeHintLbl.textContent = lang === 'ja' ? 'PRESSURIZING… // 注入中' : 'PRESSURIZING… // KEEP HOLDING';
 } else if (syringeFill < 0.98) {
-syringeHintLbl.textContent = lang === 'ja' ? 'HOLD UNTIL EMPTY // 空になるまで長押し' : 'HOLD UNTIL EMPTY // DON’T LET GO';
+syringeHintLbl.textContent = lang === 'ja' ? 'HOLD UNTIL EMPTY // 空になるまで長押し' : 'HOLD UNTIL EMPTY // MAINTAIN PRESSURE';
 } else {
-syringeHintLbl.textContent = lang === 'ja' ? 'HOLD TO DRAIN // 長押しで注入' : 'HOLD TO DRAIN // UNTIL EMPTY';
+syringeHintLbl.textContent = lang === 'ja' ? 'HOLD TO INJECT // 長押しで注入' : 'HOLD TO INJECT // UNTIL EMPTY';
 }
 }
-const jitterAmp = syringeHolding ? (0.8 + (1 - syringeFill) * 2.8) : 0;
-const jx = (Math.random() - 0.5) * jitterAmp * 2;
-const jy = (Math.random() - 0.5) * jitterAmp * 1.4;
+const jitterAmp = syringeHolding ? (0.45 + (1 - syringeFill) * 1.55) : 0;
+const jx = (Math.random() - 0.5) * jitterAmp * 1.6;
+const jy = (Math.random() - 0.5) * jitterAmp * 1.1;
 const sCtx = syringeCanvas.getContext('2d');
 drawHorizontalSyringe(sCtx, syringeFill, syringeMorph, jx, jy, ts * 0.001);
 if (syringeHolding) {
@@ -10749,7 +10906,7 @@ syringeStage.classList.remove('active', 'holding');
 gateOpen = true;
 resetGatePuzzle();
 syncGateCopy();
-arrivalGate.classList.remove('hidden');
+arrivalGate.classList.remove('hidden', 'crt-suck-in');
 startGateCymaticLoop();
 }
 if (brandCrestBtn) {
@@ -12227,6 +12384,7 @@ function switchArenaTab(tabId) {
 if (!tabId) return;
 document.querySelectorAll('[data-arena-tab]').forEach(b => b.classList.toggle('active', b.dataset.arenaTab === tabId));
 document.querySelectorAll('[id^="arenaPanel-"]').forEach(p => p.classList.toggle('active', p.id === 'arenaPanel-' + tabId));
+if (tabId === 'flip') requestAnimationFrame(() => ensureCyberWarpLoop());
 }
 document.querySelectorAll('[data-arena-tab]').forEach(b => b.addEventListener('click', () => switchArenaTab(b.dataset.arenaTab)));
 function syncArenaCheckoutLock() {
@@ -12271,6 +12429,7 @@ currentDeck = pending.deck;
 flipPhase = 'pick_suits';
 }
 }
+initCyberWarpCardsInteraction();
 renderFounderSystemUI();
 syncArenaUI();
 if (typeof syncVouchSpinAndAccountBanners === 'function') syncVouchSpinAndAccountBanners();
@@ -12280,9 +12439,9 @@ if (d1b) { d1b.disabled = true; d1b.style.opacity = '0.45'; }
 const stage = document.getElementById('cardsStage');
 const totalExtra = getExtraDrawCount();
 if (stage) {
-let html = renderCardMarkup(card1, 'target-card', 'RECOVERED #' + card1.rank);
+let html = renderCardMarkup(card1, 'target-card', 'RECOVERED #' + card1.rank, 0);
 for (let i = 2; i <= 1 + totalExtra; i++) {
-html += `<div class="flip-card facedown"><span class="mono text-[10px]" style="color:var(--muted);">CARD ${i}</span></div>`;
+html += renderCyberFacedownMarkup(i, false, chosenSuits.size > 0);
 }
 stage.innerHTML = html;
 }
@@ -12296,6 +12455,7 @@ const st = document.getElementById('flipStatusText');
 if (st) st.textContent = `CRASH RECOVERY: Restored active ticket & Target ${RANK_LABELS[card1.rank]}! Select suits to finish your draw.`;
 }
 if (arenaBackdrop) arenaBackdrop.classList.add('open');
+requestAnimationFrame(() => ensureCyberWarpLoop());
 }
 function closeArena() {
 arenaOpen = false;
@@ -12360,22 +12520,18 @@ const tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp;
 }
 return deck;
 }
-function renderCardMarkup(card, extraCls, label) {
-const sm = SUIT_META[card.suit];
-const rk = RANK_LABELS[card.rank];
-return `<div class="flip-card revealed ${sm.red ? 'red' : ''} ${extraCls || ''}">
-          <div style="align-self:flex-start; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:14px; line-height:1;">${rk}${sm.sym}</div>
-          <div style="font-size:28px; line-height:1;">${sm.sym}</div>
-          <div class="mono" style="font-size:8px; letter-spacing:0.1em; opacity:0.75;">${escapeHtmlSafe(label || '')}</div>
-        </div>`;
+function renderCardMarkup(card, extraCls, label, animIdx) {
+return renderCyberCardMarkup(card, extraCls, label, animIdx || 0);
 }
 function renderFacedownStage() {
 const stage = document.getElementById('cardsStage');
 if (!stage) return;
+hideCyberSsrBanner();
+initCyberWarpCardsInteraction();
 const total = 1 + getExtraDrawCount();
 let html = '';
 for (let i = 1; i <= total; i++) {
-html += `<div class="flip-card facedown"><span class="mono text-[10px]" style="color:${i === 1 ? '#6EE7B7' : 'var(--muted)'};">CARD ${i}</span></div>`;
+html += renderCyberFacedownMarkup(i, i === 1, false);
 }
 stage.innerHTML = html;
 }
@@ -12449,11 +12605,12 @@ dealCard1Btn.style.opacity = '0.45';
 const stage = document.getElementById('cardsStage');
 const totalExtra = getExtraDrawCount();
 if (stage) {
-let html = renderCardMarkup(card1, 'target-card', 'TARGET #' + card1.rank);
+let html = renderCardMarkup(card1, 'target-card', 'TARGET #' + RANK_LABELS[card1.rank], 0);
 for (let i = 2; i <= 1 + totalExtra; i++) {
-html += `<div class="flip-card facedown"><span class="mono text-[10px]" style="color:var(--muted);">CARD ${i}</span></div>`;
+html += renderCyberFacedownMarkup(i, false, false);
 }
 stage.innerHTML = html;
+requestAnimationFrame(() => triggerCyberWarpPull([0], false));
 }
 document.querySelectorAll('.suit-btn').forEach(b => {
 const isUsed = b.dataset.suit === card1.suit;
@@ -12477,6 +12634,7 @@ btn.classList.remove('selected');
 chosenSuits.add(s);
 btn.classList.add('selected');
 }
+triggerSuitLockPulse(s, chosenSuits.size);
 const ready = arenaTier === 'platinum' ? chosenSuits.size === 2 : chosenSuits.size >= 1;
 if (flipRestBtn) {
 flipRestBtn.disabled = !ready;
@@ -12505,17 +12663,21 @@ for (let i = 0; i < extra; i++) drawn.push(currentDeck.pop());
 const matchedSuits = new Set();
 const stage = document.getElementById('cardsStage');
 if (stage) {
-let html = renderCardMarkup(card1, 'target-card', 'TARGET #' + card1.rank);
+let html = renderCardMarkup(card1, 'target-card warp-settled', 'TARGET #' + RANK_LABELS[card1.rank], 0);
 drawn.forEach((c, idx) => {
 const hit = c.rank === card1.rank && chosenSuits.has(c.suit);
 if (hit) matchedSuits.add(c.suit);
-html += renderCardMarkup(c, hit ? 'win-hit' : '', hit ? 'MATCH!' : 'DRAW ' + (idx + 2));
+html += renderCardMarkup(c, hit ? 'win-hit' : '', hit ? 'SSR MATCH!' : 'WARP ' + (idx + 2), idx);
 });
 stage.innerHTML = html;
 }
 const won = arenaTier === 'platinum'
 ? (chosenSuits.size === 2 && matchedSuits.size === 2)
 : (matchedSuits.size >= 1);
+if (stage) {
+const revealSlots = drawn.map((_, idx) => idx + 1);
+requestAnimationFrame(() => triggerCyberWarpPull(revealSlots, won, RANK_LABELS[card1.rank]));
+}
 const st = document.getElementById('flipStatusText');
 const sealBox = document.getElementById('flipAuditSealBox');
 let pityMilestoneMsg = '';
@@ -12627,6 +12789,7 @@ return VIP_TKT_ALNUM.charAt(h % VIP_TKT_ALNUM.length) === chk;
 }
 const _arenaSparks = [];
 let _arenaFxRunning = false;
+window.__fireArenaWinSparks = fireArenaSparks;
 function fireArenaSparks(x, y, count) {
 const cv = document.getElementById('arenaFxCanvas');
 if (!cv) return;
