@@ -1629,3 +1629,171 @@ html[data-device="mobile"] .pcd-sub-hint{font-size:10.5px}
 html[data-device="mobile"] .pcd-ring-btn{flex-direction:column !important;align-items:center !important;text-align:center !important;gap:5px !important;padding:8px 4px !important}
 html[data-device="mobile"] .pcd-ring-copy{align-items:center}
 
+/* v62.0 - Continuous 60fps Card Motion Graphics, Plain-English How-to-Win Guide & Neo-Tech Bonus Case Unbox */
+@keyframes cyberCardIdleBreath{
+  0%,100%{transform:perspective(1150px) translateY(0px) rotateX(1.4deg) rotateY(-2.0deg)}
+  50%{transform:perspective(1150px) translateY(-6px) rotateX(-1.4deg) rotateY(2.0deg)}
+}
+@keyframes cyberArtLiveDrift{
+  0%{transform:scale(var(--art-zoom,1.08)) translate3d(0%,0%,0);filter:hue-rotate(var(--art-hue,0deg)) contrast(1.07) saturate(1.14) brightness(1.0)}
+  50%{transform:scale(calc(var(--art-zoom,1.08) + 0.065)) translate3d(-2.2%,-1.8%,0);filter:hue-rotate(calc(var(--art-hue,0deg) + 8deg)) contrast(1.12) saturate(1.24) brightness(1.08)}
+  100%{transform:scale(var(--art-zoom,1.08)) translate3d(1.6%,1.2%,0);filter:hue-rotate(var(--art-hue,0deg)) contrast(1.07) saturate(1.14) brightness(1.0)}
+}
+@keyframes cyberHoloRainbowFlow{
+  0%{background-position:0% 0%;opacity:0.42}
+  50%{background-position:100% 100%;opacity:0.64}
+  100%{background-position:0% 0%;opacity:0.42}
+}
+
+.cyber-card-vfx-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;mix-blend-mode:screen}
+.flip-card.cyber-gacha-card:not(.is-tilting):not(.warp-incoming):not(.win-hit){animation:cyberCardIdleBreath 4.2s ease-in-out infinite}
+.flip-card.cyber-gacha-card:nth-child(2):not(.is-tilting):not(.warp-incoming):not(.win-hit){animation-delay:-1.05s}
+.flip-card.cyber-gacha-card:nth-child(3):not(.is-tilting):not(.warp-incoming):not(.win-hit){animation-delay:-2.10s}
+.flip-card.cyber-gacha-card:nth-child(4):not(.is-tilting):not(.warp-incoming):not(.win-hit){animation-delay:-3.15s}
+.flip-card.cyber-gacha-card.revealed .cyber-card-art-img{animation:cyberArtLiveDrift 7.2s ease-in-out infinite alternate !important}
+.flip-card.cyber-gacha-card:nth-child(2).revealed .cyber-card-art-img{animation-delay:-1.8s !important}
+.flip-card.cyber-gacha-card:nth-child(3).revealed .cyber-card-art-img{animation-delay:-3.6s !important}
+.flip-card.cyber-gacha-card:nth-child(4).revealed .cyber-card-art-img{animation-delay:-5.2s !important}
+.cyber-card-holo-foil{background-size:200% 200% !important;animation:cyberHoloRainbowFlow 5.4s ease-in-out infinite}
+.cyber-sigil-spin{animation-duration:10.5s !important}
+.cyber-sigil-spin-rev{animation-duration:7.8s !important}
+.cyber-card-prism-glare{animation-duration:3.2s !important}
+
+/* Top Dual-Mode Switcher (52-Card Draw vs. Neo-Tech Bonus Case Unbox) */
+.cd-mode-switcher{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:780px;width:100%;margin:0 auto 14px}
+.cd-mode-switch-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:10px 14px;border-radius:12px;border:1.5px solid rgba(148,163,184,0.26);background:rgba(7,13,25,0.82);color:#CBD5E1;cursor:pointer;transition:all 0.2s ease}
+.cd-mode-switch-btn:hover{border-color:rgba(94,252,232,0.58);color:#FFFFFF;transform:translateY(-1px)}
+.cd-mode-switch-btn.active{background:linear-gradient(180deg,rgba(16,64,58,0.88),rgba(6,22,28,0.95));border-color:#34D399;color:#F8FAFC;box-shadow:0 10px 28px rgba(0,0,0,0.55),0 0 22px rgba(52,211,153,0.22)}
+.cd-mode-switch-btn.bonus-accent.active{background:linear-gradient(180deg,rgba(54,38,10,0.90),rgba(12,18,34,0.96));border-color:#FBBF24;box-shadow:0 10px 28px rgba(0,0,0,0.6),0 0 26px rgba(251,191,36,0.28)}
+.cd-ms-title{font-size:11.5px;font-weight:800;letter-spacing:0.13em}
+.cd-ms-sub{font-size:9px;letter-spacing:0.11em;color:#94A3B8}
+.cd-mode-switch-btn.active .cd-ms-sub{color:#A7F3D0}
+.cd-mode-switch-btn.bonus-accent.active .cd-ms-sub{color:#FDE68A}
+
+/* Simple 3-Step Plain-English "HOW TO WIN" Guide */
+.cd-howto-box{width:100%;max-width:960px;margin:0 auto 12px;padding:11px 14px 12px;border-radius:13px;background:rgba(6,12,24,0.84);border:1px solid rgba(94,252,232,0.24)}
+.cd-howto-hdr{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:10px;font-weight:700;letter-spacing:0.15em;color:#5EFCE8;margin-bottom:8px}
+.cd-howto-hdr span{color:#F8C471}
+.cd-howto-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.cd-howto-card{display:flex !important;flex-direction:column !important;align-items:flex-start !important;gap:4px !important;padding:9px 11px !important;border-radius:10px !important;background:rgba(11,19,35,0.86) !important;border:1px solid rgba(148,163,184,0.22) !important;text-align:left;transition:border-color 0.22s ease,box-shadow 0.22s ease,background 0.22s ease}
+.cd-howto-card.active{border-color:#F8C471 !important;background:linear-gradient(180deg,rgba(48,36,14,0.65),rgba(11,19,35,0.92)) !important;box-shadow:0 0 18px rgba(248,196,113,0.20)}
+.cd-howto-card.done{border-color:rgba(52,211,153,0.52) !important;background:rgba(6,38,34,0.52) !important}
+.cd-ht-top{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:9px;font-weight:700;letter-spacing:0.12em;color:#94A3B8}
+.cd-howto-card.active .cd-ht-top{color:#FDE68A}
+.cd-howto-card.done .cd-ht-top{color:#6EE7B7}
+.cd-ht-body{font-family:'Space Grotesk',sans-serif;font-size:11.8px;line-height:1.42;color:#E2E8F0;font-weight:400;letter-spacing:normal}
+.cd-ht-body strong{color:#FFFFFF;font-weight:700}
+.nt-quick-jump-cta{border-color:rgba(251,191,36,0.58) !important;color:#FDE68A !important;background:rgba(45,32,8,0.62) !important}
+.nt-quick-jump-cta:hover{border-color:#FDE047 !important;background:rgba(68,48,10,0.82) !important;color:#FFFFFF !important}
+
+/* Bonus Draw: Neo-Tech Case-Opening Console (#ntBonusStageWrap) */
+.nt-bonus-stage{--nt-active-acc:#5EFCE8;--nt-active-glow:rgba(94,252,232,0.52);--nt-chest-hue:14deg;width:100%;max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.nt-bonus-stage.hidden,#cdClassicCardView.hidden,.nt-outcome-card.hidden{display:none !important}
+.nt-bonus-header{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 14px;border-radius:12px;background:rgba(5,11,22,0.86);border:1px solid rgba(94,252,232,0.24)}
+.nt-bonus-subcopy{font-family:'Space Grotesk',sans-serif;font-size:12px;line-height:1.45;color:#CBD5E1;margin-top:3px;max-width:620px}
+.nt-bonus-subcopy strong{color:#F8FAFC}
+.nt-bonus-badges{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.nt-telemetry-pill{padding:4px 10px;border-radius:999px;font-size:9.2px;font-weight:700;letter-spacing:0.11em;background:rgba(12,20,38,0.92);border:1px solid rgba(248,196,113,0.45);color:#FDE68A}
+.nt-telemetry-pill.emerald{border-color:rgba(52,211,153,0.48);color:#6EE7B7}
+
+/* 5 Selectable Neo-Tech Vault Tiers (0.01% -> 1.00% Gold) */
+.nt-case-tier-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.nt-case-tier-btn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:9px 10px;border-radius:11px;background:rgba(8,14,28,0.88);border:1.5px solid rgba(148,163,184,0.24);color:#E2E8F0;cursor:pointer;text-align:left;transition:all 0.18s ease}
+.nt-case-tier-btn:hover{border-color:var(--nt-c-acc,#5EFCE8);transform:translateY(-2px)}
+.nt-case-tier-btn.active{border-color:var(--nt-c-acc,#5EFCE8);background:linear-gradient(180deg,rgba(16,28,50,0.95),rgba(7,13,26,0.98));box-shadow:0 10px 24px rgba(0,0,0,0.6),0 0 20px var(--nt-c-glow,rgba(94,252,232,0.35))}
+.nt-ct-top{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:8.8px;font-weight:700;letter-spacing:0.1em;color:#94A3B8}
+.nt-ct-odds{color:var(--nt-c-acc,#FDE047)}
+.nt-ct-name{font-family:'Space Grotesk',sans-serif;font-size:11.5px;font-weight:700;color:#F8FAFC;line-height:1.2}
+.nt-ct-sub{font-size:8.3px;letter-spacing:0.06em;color:#94A3B8}
+
+/* Interactive Neo-Tech Hardware Chest + Horizontal Conveyor Grid */
+.nt-chest-command-grid{display:grid;grid-template-columns:255px minmax(0,1fr);gap:14px;align-items:stretch}
+@keyframes ntChestLaser{0%{top:10%;opacity:0}15%{opacity:0.88}85%{opacity:0.88}100%{top:88%;opacity:0}}
+@keyframes ntChestUnsealShake{0%{transform:scale(1)}25%{transform:scale(0.97) rotate(-0.8deg)}55%{transform:scale(1.035) rotate(0.6deg)}100%{transform:scale(1)}}
+.nt-chest-hero{position:relative;border-radius:14px;overflow:hidden;border:1.5px solid var(--nt-active-acc,#5EFCE8);background:#040812;cursor:pointer;box-shadow:0 16px 38px rgba(0,0,0,0.75),0 0 26px rgba(94,252,232,0.18);display:flex;align-items:center;justify-content:center;min-height:168px;user-select:none;transition:transform 0.2s ease,box-shadow 0.25s ease}
+.nt-chest-hero:hover{transform:translateY(-2px) scale(1.01);box-shadow:0 20px 44px rgba(0,0,0,0.85),0 0 32px var(--nt-active-glow)}
+.nt-chest-hero.unsealing{animation:ntChestUnsealShake 0.42s cubic-bezier(0.22,1,0.36,1)}
+.nt-chest-img{width:100%;height:100%;object-fit:cover;filter:hue-rotate(var(--nt-chest-hue,0deg)) contrast(1.08) saturate(1.12);transition:filter 0.3s ease,transform 0.35s ease}
+.nt-chest-hero:hover .nt-chest-img{transform:scale(1.04)}
+.nt-chest-laser-scan{position:absolute;left:6%;right:6%;height:2px;background:linear-gradient(90deg,transparent,var(--nt-active-acc,#5EFCE8),#FFFFFF,var(--nt-active-acc,#5EFCE8),transparent);box-shadow:0 0 12px var(--nt-active-acc,#5EFCE8);animation:ntChestLaser 2.9s linear infinite;pointer-events:none}
+.nt-chest-clamp{position:absolute;top:24%;bottom:24%;width:7px;background:linear-gradient(180deg,#475569,#E2E8F0,#334155);border:1px solid rgba(94,252,232,0.6);border-radius:3px;transition:transform 0.28s cubic-bezier(0.22,1,0.36,1);pointer-events:none}
+.nt-chest-clamp.left{left:5px}
+.nt-chest-clamp.right{right:5px}
+.nt-chest-hero.unsealing .nt-chest-clamp.left{transform:translateX(-8px)}
+.nt-chest-hero.unsealing .nt-chest-clamp.right{transform:translateX(8px)}
+.nt-chest-hud-svg{position:absolute;inset:0;width:100%;height:100%;color:var(--nt-active-acc,#5EFCE8);pointer-events:none}
+.nt-chest-tap-lbl{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);padding:3px 10px;border-radius:999px;background:rgba(3,8,18,0.86);border:1px solid var(--nt-active-acc,#5EFCE8);font-size:8.6px;font-weight:700;letter-spacing:0.14em;color:#F8FAFC;white-space:nowrap}
+
+.nt-reel-and-controls{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-width:0}
+.nt-reel-viewport{position:relative;width:100%;height:132px;border-radius:13px;background:linear-gradient(180deg,#030711 0%,#071122 50%,#030711 100%);border:1.5px solid rgba(148,163,184,0.30);overflow:hidden;box-shadow:inset 0 0 32px rgba(0,0,0,0.92)}
+.nt-reel-track{display:flex;align-items:center;gap:10px;height:100%;padding:10px 0;will-change:transform;transform:translate3d(16px,0,0)}
+.nt-reel-laser-line{position:absolute;top:0;bottom:0;left:50%;width:2.5px;transform:translateX(-50%);z-index:8;background:linear-gradient(180deg,#FDE047,#5EFCE8,#FDE047);box-shadow:0 0 14px #FDE047,0 0 24px rgba(94,252,232,0.85);pointer-events:none}
+.nt-reel-laser-top,.nt-reel-laser-bot{position:absolute;left:50%;transform:translateX(-50%);z-index:9;font-size:11px;color:#FDE047;text-shadow:0 0 10px #FDE047;pointer-events:none;line-height:1}
+.nt-reel-laser-top{top:2px}
+.nt-reel-laser-bot{bottom:2px}
+.nt-reel-shutter{position:absolute;top:0;bottom:0;width:72px;z-index:6;pointer-events:none}
+.nt-reel-shutter.left{left:0;background:linear-gradient(90deg,rgba(3,6,15,0.95),transparent)}
+.nt-reel-shutter.right{right:0;background:linear-gradient(270deg,rgba(3,6,15,0.95),transparent)}
+
+.nt-reel-tile{flex:0 0 148px;width:148px;height:110px;border-radius:10px;padding:7px 9px;background:var(--nt-ed-bg,rgba(8,20,38,0.95));border:1.5px solid var(--nt-ed-bdr,rgba(56,189,248,0.48));border-bottom:3.5px solid var(--nt-ed-col,#38BDF8);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 8px 18px rgba(0,0,0,0.65);user-select:none}
+.nt-reel-tile.nt-tile-gold{background:radial-gradient(circle at 50% 42%,rgba(120,84,12,0.88),rgba(24,16,4,0.98));border:2px solid #FDE047;border-bottom:4px solid #F59E0B;box-shadow:0 0 24px rgba(253,224,71,0.52),inset 0 0 14px rgba(253,224,71,0.25)}
+.nt-reel-tile.winning-stop{transform:scale(1.045);box-shadow:0 0 26px rgba(94,252,232,0.65);z-index:5}
+.nt-reel-tile.nt-tile-gold.winning-stop{box-shadow:0 0 36px rgba(253,224,71,0.95)}
+.nt-tile-top{display:flex;align-items:center;justify-content:space-between;font-size:8px;font-weight:700;letter-spacing:0.1em;color:#94A3B8}
+.nt-tile-gold .nt-tile-top{color:#FEF08A}
+.nt-tile-chip-svg{width:76px;height:46px;margin:0 auto}
+.nt-tile-chip-svg svg{width:100%;height:100%}
+.nt-tile-art-wrap{width:54px;height:54px;margin:0 auto;border-radius:8px;overflow:hidden;border:1px solid rgba(253,224,71,0.65)}
+.nt-tile-art-wrap img{width:100%;height:100%;object-fit:cover}
+.nt-tile-bot{text-align:center}
+.nt-tile-title{font-family:'Space Grotesk',sans-serif;font-size:10.5px;font-weight:700;color:#F8FAFC;letter-spacing:0.05em}
+.nt-tile-gold .nt-tile-title{color:#FDE047;text-shadow:0 0 8px rgba(253,224,71,0.65)}
+.nt-tile-sub{font-size:7.6px;letter-spacing:0.1em;color:var(--nt-ed-col,#7DD3FC)}
+.nt-tile-gold .nt-tile-sub{color:#FDE68A}
+
+.nt-action-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nt-unbox-cta{flex:1 1 240px;padding:12px 22px !important;font-size:11.5px !important;letter-spacing:0.14em !important}
+.nt-turbo-btn{padding:12px 16px !important;font-size:10px !important}
+.nt-turbo-btn.active{border-color:#5EFCE8 !important;color:#5EFCE8 !important;background:rgba(12,48,52,0.72) !important}
+
+/* Outcome Reveal Card: Titan Quote Ledger OR Sovereign Gold Special Item */
+@keyframes ntOutcomeReveal{0%{opacity:0;transform:translateY(10px) scale(0.98)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.nt-outcome-card{padding:16px 18px;border-radius:14px;background:linear-gradient(165deg,rgba(7,14,28,0.96),rgba(4,8,18,0.98));border:1.5px solid rgba(94,252,232,0.42);box-shadow:0 18px 46px rgba(0,0,0,0.78)}
+.nt-outcome-card.pop-in{animation:ntOutcomeReveal 0.34s cubic-bezier(0.22,1,0.36,1) both}
+.nt-outcome-card.is-gold-win{background:radial-gradient(circle at 20% 30%,rgba(92,64,8,0.52),rgba(7,11,22,0.98) 68%);border:2px solid #FDE047;box-shadow:0 22px 58px rgba(0,0,0,0.88),0 0 44px rgba(253,224,71,0.34)}
+.nt-out-quote-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.nt-out-q-badge{padding:3px 10px;border-radius:999px;border:1px solid rgba(56,189,248,0.5);background:rgba(8,20,38,0.85);font-size:9.2px;font-weight:700;letter-spacing:0.12em}
+.nt-out-q-count{font-size:9px;letter-spacing:0.13em;color:#F8C471}
+.nt-titan-blockquote{font-family:'Space Grotesk',Georgia,serif;font-size:clamp(15px,1.75vw,19px);line-height:1.52;font-weight:500;color:#F8FAFC;margin:4px 0 14px;padding-left:14px;border-left:3px solid var(--nt-q-col,#5EFCE8)}
+.nt-out-quote-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.nt-out-cite{font-size:9px;letter-spacing:0.12em;color:#94A3B8}
+.nt-unbox-again-btn{width:auto !important;padding:9px 18px !important;font-size:10.5px !important}
+
+.nt-out-gold-layout{display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;align-items:center}
+.nt-out-gold-img-wrap{width:170px;height:170px;border-radius:14px;overflow:hidden;border:2px solid #FDE047;box-shadow:0 0 28px rgba(253,224,71,0.45)}
+.nt-out-gold-img-wrap img{width:100%;height:100%;object-fit:cover}
+.nt-out-eyebrow{font-size:10px;font-weight:800;letter-spacing:0.15em;margin-bottom:4px}
+.nt-out-gold-title{font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;color:#FFFBEB;margin-bottom:10px}
+.nt-float-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.nt-float-cell{padding:7px 9px;border-radius:8px;background:rgba(4,8,18,0.86);border:1px solid rgba(253,224,71,0.32);display:flex;flex-direction:column;gap:2px}
+.nt-float-cell span{font-size:8px;letter-spacing:0.1em;color:#94A3B8}
+.nt-float-cell strong{font-size:11px;color:#FDE047}
+.nt-float-bar-wrap{position:relative;height:8px;border-radius:999px;overflow:visible;margin-bottom:12px}
+.nt-float-bar-gradient{width:100%;height:100%;border-radius:999px;background:linear-gradient(90deg,#34D399 0%,#5EFCE8 7%,#38BDF8 15%,#FBBF24 38%,#EF4444 100%)}
+.nt-float-bar-marker{position:absolute;top:-4px;width:4px;height:16px;border-radius:2px;background:#FFFFFF;box-shadow:0 0 8px #FFFFFF;transform:translateX(-50%)}
+
+.nt-recent-strip{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:8px 11px;border-radius:10px;background:rgba(4,9,18,0.72);border:1px solid rgba(148,163,184,0.18)}
+.nt-hist-chip{padding:4px 9px;border-radius:999px;background:rgba(10,18,34,0.9);border:1px solid rgba(56,189,248,0.42);color:#E2E8F0;font-size:8.6px;letter-spacing:0.08em;cursor:pointer;transition:transform 0.15s ease}
+.nt-hist-chip:hover{transform:translateY(-1px);color:#FFFFFF}
+.nt-hist-chip.is-gold{background:rgba(78,54,8,0.92);border-color:#FDE047;color:#FEF08A;font-weight:700}
+
+@media (max-width: 820px){
+  .cd-howto-grid{grid-template-columns:1fr}
+  .nt-case-tier-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nt-chest-command-grid{grid-template-columns:1fr}
+  .nt-chest-hero{min-height:142px;max-height:175px}
+  .nt-out-gold-layout{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .nt-float-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+

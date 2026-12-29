@@ -162,6 +162,7 @@ export function renderCyberCardMarkup(card, extraCls, label, animIdx = 0) {
         <div class="cyber-card-art-vignette"></div>
         <div class="cyber-card-scanlines"></div>
       </div>
+      <canvas class="cyber-card-vfx-canvas" width="184" height="276" aria-hidden="true"></canvas>
       <div class="cyber-card-holo-foil" aria-hidden="true"></div>
       <div class="cyber-card-prism-glare" aria-hidden="true"></div>
       <div class="cyber-card-frame-brackets" aria-hidden="true"></div>
@@ -204,6 +205,7 @@ export function renderCyberFacedownMarkup(slotNum, isPrimaryTarget = false, isAr
         <div class="cyber-card-art-vignette facedown-vig"></div>
         <div class="cyber-card-scanlines"></div>
       </div>
+      <canvas class="cyber-card-vfx-canvas" width="184" height="276" aria-hidden="true"></canvas>
       <div class="cyber-card-holo-foil" aria-hidden="true"></div>
       <div class="cyber-facedown-reticle" aria-hidden="true">
         <svg viewBox="0 0 100 100">
@@ -607,7 +609,117 @@ function renderWarpStageFrame(ts) {
     _stageFlashAlpha = 0;
   }
 
+  // 7. Live 60fps Per-Card Motion Graphics (Rising Plasma Embers, Laser Scan Sweep & Orbiting Energy Arcs)
+  renderPerCardLiveMotion(tSec);
+
   _rafId = requestAnimationFrame(renderWarpStageFrame);
+}
+
+function renderPerCardLiveMotion(tSec) {
+  const stageEl = document.getElementById('cardsStage');
+  if (!stageEl || stageEl.closest('.hidden')) return;
+  const canvases = stageEl.querySelectorAll('.cyber-card-vfx-canvas');
+  for (let cIdx = 0; cIdx < canvases.length; cIdx++) {
+    const cv = canvases[cIdx];
+    const cCtx = cv.getContext('2d');
+    if (!cCtx) continue;
+    const W = cv.width || 184;
+    const H = cv.height || 276;
+    cCtx.clearRect(0, 0, W, H);
+
+    const cardEl = cv.closest('.cyber-gacha-card');
+    const suit = (cardEl && cardEl.getAttribute('data-suit')) || '';
+    const isFacedown = cardEl && cardEl.classList.contains('facedown');
+    const isArmed = cardEl && cardEl.classList.contains('is-armed');
+    const isSSR = cardEl && cardEl.classList.contains('win-hit');
+    const isTarget = cardEl && cardEl.classList.contains('target-card');
+    const st = SUIT_CYBER_THEME[suit] || null;
+    const rgb = isSSR
+      ? [253, 224, 71]
+      : (st ? st.trailRgb : (isArmed ? [94, 252, 232] : [56, 189, 248]));
+    const phase = cIdx * 1.37;
+
+    cCtx.save();
+    cCtx.globalCompositeOperation = 'lighter';
+
+    // A. Periodic Holographic Telemetry Laser Scan-Bar Sweeping Vertically
+    const scanU = ((tSec * 0.42 + cIdx * 0.27) % 1.35) - 0.17;
+    if (scanU >= -0.12 && scanU <= 1.12) {
+      const sy = scanU * H;
+      const sg = cCtx.createLinearGradient(0, sy - 24, 0, sy + 6);
+      sg.addColorStop(0, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0)`);
+      sg.addColorStop(0.78, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${isFacedown ? 0.16 : 0.26})`);
+      sg.addColorStop(0.96, 'rgba(255, 255, 255, 0.55)');
+      sg.addColorStop(1, `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0)`);
+      cCtx.fillStyle = sg;
+      cCtx.fillRect(0, sy - 24, W, 30);
+    }
+
+    // B. Continuous Rising Cyber-Plasma Embers & Energy Streamers
+    const emberCount = isSSR ? 18 : (isFacedown ? 9 : 14);
+    for (let p = 0; p < emberCount; p++) {
+      const seed = p * 19.73 + cIdx * 7.1;
+      const spd = 0.22 + (p % 5) * 0.065;
+      const prog = 1.0 - ((tSec * spd + seed * 0.13) % 1.0);
+      const curl = Math.sin(prog * 7.5 + seed + tSec * 1.8) * 14;
+      const px = ((seed * 37.0) % (W - 24)) + 12 + curl;
+      const py = prog * (H + 16) - 8;
+      const alpha = Math.sin(Math.min(1, Math.max(0, prog)) * Math.PI) * (isSSR ? 0.88 : 0.68);
+      const rad = 1.2 + (p % 3) * 0.85;
+
+      cCtx.fillStyle = p % 3 === 0
+        ? `rgba(255, 255, 255, ${(alpha * 0.85).toFixed(3)})`
+        : `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${alpha.toFixed(3)})`;
+      cCtx.beginPath();
+      cCtx.arc(px, py, rad, 0, Math.PI * 2);
+      cCtx.fill();
+
+      // Vertical motion streak tail
+      cCtx.strokeStyle = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${(alpha * 0.45).toFixed(3)})`;
+      cCtx.lineWidth = rad * 0.8;
+      cCtx.beginPath();
+      cCtx.moveTo(px, py);
+      cCtx.lineTo(px - curl * 0.18, py + 9 + (p % 3) * 4);
+      cCtx.stroke();
+    }
+
+    // C. Orbiting Energy Nodes & Crackling Cyber-Lightning around Center Sigil
+    const cx = W * 0.5;
+    const cy = H * 0.5;
+    const orbitR = isFacedown ? 36 : 42;
+    const nodeCount = (isSSR || isTarget) ? 3 : 2;
+    for (let n = 0; n < nodeCount; n++) {
+      const ang = tSec * (1.85 + n * 0.4) * (n % 2 === 0 ? 1 : -1) + phase + n * 2.1;
+      const nx = cx + Math.cos(ang) * orbitR;
+      const ny = cy + Math.sin(ang) * orbitR * 0.88;
+
+      // Glowing comet arc tail
+      cCtx.strokeStyle = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0.52)`;
+      cCtx.lineWidth = 1.6;
+      cCtx.beginPath();
+      for (let t = 0; t <= 6; t++) {
+        const ta = ang - (t * 0.11 * (n % 2 === 0 ? 1 : -1));
+        const tx = cx + Math.cos(ta) * orbitR;
+        const ty = cy + Math.sin(ta) * orbitR * 0.88;
+        if (t === 0) cCtx.moveTo(tx, ty);
+        else cCtx.lineTo(tx, ty);
+      }
+      cCtx.stroke();
+
+      cCtx.fillStyle = '#FFFFFF';
+      cCtx.beginPath();
+      cCtx.arc(nx, ny, 2.1, 0, Math.PI * 2);
+      cCtx.fill();
+    }
+
+    // D. Animated Corner Circuit Pulse Bars
+    const pulseW = 18 + 14 * (0.5 + 0.5 * Math.sin(tSec * 3.4 + phase));
+    cCtx.fillStyle = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 0.55)`;
+    cCtx.fillRect(10, 44, pulseW, 1.5);
+    cCtx.fillRect(W - 10 - pulseW, H - 52, pulseW, 1.5);
+
+    cCtx.restore();
+  }
 }
 
 export function ensureCyberWarpLoop() {

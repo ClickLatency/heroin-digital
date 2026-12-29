@@ -7,7 +7,7 @@ FOUNDING_QUOTES,
 PLANE_EXAMPLES,
 EXTRA_PLANE_EXAMPLES,
 PLANE_DOCK_KEYS
-} from './data/planes-data.js?v=61';
+} from './data/planes-data.js?v=62';
 import {
 ABOUT_DOSSIER,
 DEAL_HORIZONS,
@@ -18,12 +18,12 @@ PAYMENT_CONFIG,
 ALLOWED_PAY_HOSTS,
 DISPATCH_POSTS,
 DEFAULT_SEED_VOUCHES
-} from './data/investor-data.js?v=61';
+} from './data/investor-data.js?v=62';
 import {
 MODERN_CHORDS,
 MELODIC_VOL_LADDER,
 GUITAR_PATTERNS
-} from './data/audio-patterns.js?v=61';
+} from './data/audio-patterns.js?v=62';
 import {
 renderCyberCardMarkup,
 renderCyberFacedownMarkup,
@@ -32,7 +32,10 @@ hideCyberSsrBanner,
 triggerSuitLockPulse,
 triggerCyberWarpPull,
 initCyberWarpCardsInteraction
-} from './scenes/cyber-warp-cards.js?v=61';
+} from './scenes/cyber-warp-cards.js?v=62';
+import {
+initNeoTechBonusCase
+} from './scenes/neotech-bonus-case.js?v=62';
 export function startAppCore() {
 const BPM = 136;
 const STEP_SEC = 60 / BPM / 4;
@@ -7022,7 +7025,7 @@ let _p8PendingTakeControl = false;
 const _ensurePlane08 = () => {
 if (_p8Instance) return Promise.resolve(_p8Instance);
 if (!_p8Promise) {
-_p8Promise = import('./scenes/plane08-flight/index.js?v=61')
+_p8Promise = import('./scenes/plane08-flight/index.js?v=62')
 .then((mod) => {
 _p8Instance = mod.createPlane08Flight(plane08Config);
 if (_p8WantMount && !_p8Instance.isMounted) {
@@ -10034,7 +10037,7 @@ const isJa = (lang === 'ja');
 let _rtVault = window.__HEROIN_RT_VAULT || null;
 const loadRedteamVault = async () => {
 if (_rtVault) return _rtVault;
-const mod = await import('./data/redteam-vault.js?v=61');
+const mod = await import('./data/redteam-vault.js?v=62');
 _rtVault = mod.REDTEAM_GITHUB_VAULT || null;
 window.__HEROIN_RT_VAULT = _rtVault;
 return _rtVault;
@@ -12460,6 +12463,7 @@ flipPhase = 'pick_suits';
 }
 }
 initCyberWarpCardsInteraction();
+initNeoTechBonusCase();
 renderFounderSystemUI();
 syncArenaUI();
 if (typeof syncVouchSpinAndAccountBanners === 'function') syncVouchSpinAndAccountBanners();
@@ -12596,7 +12600,7 @@ const fr = document.getElementById('flipRestBtn');
 const st = document.getElementById('flipStatusText');
 if (d1) { d1.disabled = false; d1.style.opacity = '1'; }
 if (fr) { fr.disabled = true; fr.style.opacity = '0.45'; }
-if (st) st.textContent = 'Act I: Click DEAL CARD 1 to draw your target rank (Ace-King).';
+if (st) st.textContent = 'Step 1: Click "1. DEAL CARD 1" below to reveal your Target Number.';
 syncArenaUI();
 }
 const tierEmeraldBtn = document.getElementById('tierEmeraldBtn');
@@ -12649,7 +12653,7 @@ b.classList.toggle('disabled-suit', isUsed);
 b.disabled = isUsed;
 });
 const st = document.getElementById('flipStatusText');
-if (st) st.textContent = `Target Rank: ${RANK_LABELS[card1.rank]}! Step 2: Select ${arenaTier === 'platinum' ? '2 remaining suits (BOTH must hit)' : 'up to 2 remaining suits (EITHER hits)'}.`;
+if (st) st.textContent = `Step 2: Your Target Number is ${RANK_LABELS[card1.rank]}! Pick ${arenaTier === 'platinum' ? '2 suits below (both must match)' : '2 suits below (matching either suit wins)'}.`;
 });
 }
 document.querySelectorAll('.suit-btn').forEach(btn => {
@@ -12669,6 +12673,15 @@ const ready = arenaTier === 'platinum' ? chosenSuits.size === 2 : chosenSuits.si
 if (flipRestBtn) {
 flipRestBtn.disabled = !ready;
 flipRestBtn.style.opacity = ready ? '1' : '0.45';
+}
+const st = document.getElementById('flipStatusText');
+if (st && card1) {
+if (ready) {
+const pickedSyms = Array.from(chosenSuits).map(k => (SUIT_META[k] ? SUIT_META[k].sym : k)).join(' or ');
+st.textContent = `Step 3: Click "2. FLIP REMAINING CARDS" - any ${RANK_LABELS[card1.rank]} of ${pickedSyms} wins!`;
+} else {
+st.textContent = `Step 2: Your Target Number is ${RANK_LABELS[card1.rank]}! Pick 2 suits below.`;
+}
 }
 });
 });
@@ -12761,12 +12774,12 @@ st.textContent = `WINNING HIT ON ${RANK_LABELS[card1.rank]}! Create your Soverei
 st.textContent = `VERIFIED ACCOUNT WIN ON ${RANK_LABELS[card1.rank]}! Bound to your Sovereign Account (${sovereignAccount.email}). Export your Claim JSON in Tab 04 or email kazzfortnite@gmail.com.`;
 }
 } else {
-st.textContent = `DEMO HIT! Matched ${RANK_LABELS[card1.rank]} in practice mode. Leave a Signed Vouch for your 1× Real Guest Ticket (if you win on your Vouch Ticket, you'll be prompted to create an account to claim!).`;
+st.textContent = `YOU WON! Matched Target ${RANK_LABELS[card1.rank]}! Leave a Signed Vouch for 1× Free Official Ticket, hit RESET DECK, or try BONUS DRAW above.`;
 }
 } else {
 st.textContent = wasVerified
-? `Verified single-roll completed on ${RANK_LABELS[card1.rank]} (no match, +1 added to your 0/9 Founder Guarantee bar). Hit RESET DECK for Free Demo Mode.`
-: `No match on ${RANK_LABELS[card1.rank]} in practice mode. Leave a Signed Vouch to earn 1× Free Official Guest Ticket, or hit RESET DECK.`;
+? `Verified roll finished on ${RANK_LABELS[card1.rank]} (no match, +1 added to your 0/9 Founder Guarantee bar). Click RESET DECK or try BONUS DRAW.`
+: `No ${RANK_LABELS[card1.rank]} match this round. Click RESET DECK to play again, or switch to BONUS DRAW above to unbox Neo-Tech Vaults!`;
 }
 }
 if (won && wasVerified && typeof handleVerifiedWinClaimPrompt === 'function') {

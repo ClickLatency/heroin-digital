@@ -1,8 +1,8 @@
-// heroin.digital v61.0 - ES Module Entrypoint (Three.js r172 + WebGPU/TSL + 35mm Backrooms In-Scene CRT Engine + HSR/Genshin Cyber Warp Cards)
+// heroin.digital v62.0 - ES Module Entrypoint (Three.js r172 + WebGPU/TSL + 35mm Backrooms In-Scene CRT Engine + Live-Motion Cyber Cards & Neo-Tech Bonus Unbox)
 import { THREE } from './three-runtime.js';
-import { startAppCore } from './app-core.js?v=61';
-import { initWebGpuTslLayer } from './scenes/webgpu-tsl-layer.js?v=61';
-import { initArrivalGotyEngine } from './scenes/arrival-goty-engine.js?v=61';
+import { startAppCore } from './app-core.js?v=62';
+import { initWebGpuTslLayer } from './scenes/webgpu-tsl-layer.js?v=62';
+import { initArrivalGotyEngine } from './scenes/arrival-goty-engine.js?v=62';
 
 (function bootHeroinDigital() {
   const w = window.innerWidth || 390;

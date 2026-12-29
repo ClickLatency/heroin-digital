@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja" translate="no" class="notranslate">
 <head>
-  <!-- heroin.digital v61.0 // BYTE & Kazz · AI-Augmented Daily Operations, Verification Harnesses & Live Esports Infrastructure -->
+  <!-- heroin.digital v62.0 // BYTE & Kazz · AI-Augmented Daily Operations, Verification Harnesses & Live Esports Infrastructure -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>BYTE &amp; Kazz | AI-Augmented Daily Operations, Verification Harnesses &amp; Live Esports Infrastructure</title>
@@ -105,9 +105,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/main.css?v=61" />
-  <link rel="stylesheet" href="css/modals-deferred.css?v=61" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="css/modals-deferred.css?v=61" /></noscript>
+  <link rel="stylesheet" href="css/main.css?v=62" />
+  <link rel="stylesheet" href="css/modals-deferred.css?v=62" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="css/modals-deferred.css?v=62" /></noscript>
 </head>
 <body>
   <div id="planeCanvas" aria-label="Eight Operational 3D Worlds"></div>
@@ -1584,47 +1584,130 @@
           </div>
         </div>
 
-        <!-- Full-Screen Cyberpunk Astral Warp 52-Card Draw Stage -->
+        <!-- Full-Screen Cyberpunk 52-Card Draw & Neo-Tech Bonus Case-Opening Stage -->
         <div class="arena-table-felt card-draw-presentation-stage cyber-warp-stage">
           <canvas id="cyberPullStageCanvas" class="cyber-pull-stage-canvas" aria-hidden="true"></canvas>
-          <div id="cyberSsrBanner" class="cyber-ssr-banner mono" aria-hidden="true">
-            <span class="cyber-ssr-stars">★★★★★</span>
-            <span id="cyberSsrBannerTxt">WARP RESONANCE // TARGET RANK MATCHED</span>
+
+          <!-- Top Game Mode Switcher: 52-Card Draw vs. Neo-Tech Bonus Draw Case Unbox -->
+          <div class="cd-mode-switcher mono" role="tablist" aria-label="Select Draw Mode">
+            <button type="button" id="modeSwitchCardsBtn" class="cd-mode-switch-btn active">
+              <span class="cd-ms-title">🃏 52-CARD DRAW</span>
+              <span class="cd-ms-sub">11.53% WIN ODDS (~1 IN 9)</span>
+            </button>
+            <button type="button" id="modeSwitchBonusBtn" class="cd-mode-switch-btn bonus-accent">
+              <span class="cd-ms-title">⚡ BONUS DRAW · NEO-TECH UNBOX</span>
+              <span class="cd-ms-sub">0.01% - 1.00% GOLD · 32 TITAN ARCHIVES</span>
+            </button>
           </div>
 
-          <div class="cd-ceremony-stepper mono" id="cdCeremonyStepper">
-            <div class="cd-step active" id="cdStep1"><span class="cd-step-num">ACT I</span> DEAL TARGET CARD</div>
-            <div class="cd-step-arrow">→</div>
-            <div class="cd-step" id="cdStep2"><span class="cd-step-num">ACT II</span> LOCK 2 SUITS</div>
-            <div class="cd-step-arrow">→</div>
-            <div class="cd-step" id="cdStep3"><span class="cd-step-num">ACT III</span> WARP REVEAL &amp; SHA-256</div>
+          <!-- VIEW A: 52-CARD DRAW WITH SIMPLE PLAIN-ENGLISH 'HOW TO WIN' DIRECTIONS -->
+          <div id="cdClassicCardView">
+            <div id="cyberSsrBanner" class="cyber-ssr-banner mono" aria-hidden="true">
+              <span class="cyber-ssr-stars">★★★★★</span>
+              <span id="cyberSsrBannerTxt">WINNING MATCH // TARGET CARD HIT!</span>
+            </div>
+
+            <div class="cd-howto-box" id="cdCeremonyStepper" aria-label="How to Win in 3 Simple Steps">
+              <div class="cd-howto-hdr mono">HOW TO WIN IN 3 SIMPLE STEPS <span>11.53% WIN CHANCE (1 IN 8.67)</span></div>
+              <div class="cd-howto-grid">
+                <div class="cd-step cd-howto-card active" id="cdStep1">
+                  <div class="cd-ht-top mono"><span class="cd-step-num">STEP 1</span><span>SET YOUR NUMBER</span></div>
+                  <div class="cd-ht-body">Click <strong>1. DEAL CARD 1</strong> to flip Card 1. Its rank (for example, <strong>9</strong> or <strong>A</strong>) becomes your <strong>Target Number</strong>.</div>
+                </div>
+                <div class="cd-step cd-howto-card" id="cdStep2">
+                  <div class="cd-ht-top mono"><span class="cd-step-num">STEP 2</span><span>PICK 2 SUITS</span></div>
+                  <div class="cd-ht-body">Choose <strong>2 of the 3 remaining suits</strong> (♠, ♥, ♦, or ♣) below that you think will appear.</div>
+                </div>
+                <div class="cd-step cd-howto-card" id="cdStep3">
+                  <div class="cd-ht-top mono"><span class="cd-step-num">STEP 3</span><span>MATCH 1 CARD TO WIN</span></div>
+                  <div class="cd-ht-body">Click <strong>2. FLIP REMAINING CARDS</strong>. If <strong>any</strong> drawn card has <strong>your Target Number + either chosen suit</strong>, <strong>YOU WIN!</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between flex-wrap gap-2 cd-stage-meta">
+              <span class="mono text-[10px] tracking-[0.16em]" style="color: #6EE7B7;" id="flipModeBadge">MODE: INTERACTIVE DEMO FLIP (FREE PLAY)</span>
+              <span class="mono text-[11px] font-semibold" style="color: #F8C471;" id="flipStatusText">Step 1: Click &ldquo;1. DEAL CARD 1&rdquo; below to reveal your Target Number.</span>
+            </div>
+
+            <div class="cards-stage cards-stage-hero cyber-cards-stage" id="cardsStage">
+              <div class="flip-card cyber-gacha-card facedown primary-slot" data-slot="1"><div class="cyber-card-inner"><div class="cyber-card-art-wrap" aria-hidden="true"><img class="cyber-card-art-img cyber-back-img" src="assets/cyber-card-back.webp" alt="" decoding="async" draggable="false" /><div class="cyber-card-art-vignette facedown-vig"></div><div class="cyber-card-scanlines"></div></div><canvas class="cyber-card-vfx-canvas" width="184" height="276" aria-hidden="true"></canvas><div class="cyber-card-holo-foil" aria-hidden="true"></div><div class="cyber-facedown-hud"><span class="cyber-fd-top mono">WARP·01</span><span class="cyber-fd-mid mono">CARD 1</span><span class="cyber-fd-bot mono">TARGET NUMBER</span></div></div></div>
+              <div class="flip-card cyber-gacha-card facedown" data-slot="2"><div class="cyber-card-inner"><div class="cyber-card-art-wrap" aria-hidden="true"><img class="cyber-card-art-img cyber-back-img" src="assets/cyber-card-back.webp" alt="" decoding="async" draggable="false" /><div class="cyber-card-art-vignette facedown-vig"></div><div class="cyber-card-scanlines"></div></div><canvas class="cyber-card-vfx-canvas" width="184" height="276" aria-hidden="true"></canvas><div class="cyber-card-holo-foil" aria-hidden="true"></div><div class="cyber-facedown-hud"><span class="cyber-fd-top mono">WARP·02</span><span class="cyber-fd-mid mono">CARD 2</span><span class="cyber-fd-bot mono">STANDBY</span></div></div></div>
+              <div class="flip-card cyber-gacha-card facedown" data-slot="3"><div class="cyber-card-inner"><div class="cyber-card-art-wrap" aria-hidden="true"><img class="cyber-card-art-img cyber-back-img" src="assets/cyber-card-back.webp" alt="" decoding="async" draggable="false" /><div class="cyber-card-art-vignette facedown-vig"></div><div class="cyber-card-scanlines"></div></div><canvas class="cyber-card-vfx-canvas" width="184" height="276" aria-hidden="true"></canvas><div class="cyber-card-holo-foil" aria-hidden="true"></div><div class="cyber-facedown-hud"><span class="cyber-fd-top mono">WARP·03</span><span class="cyber-fd-mid mono">CARD 3</span><span class="cyber-fd-bot mono">STANDBY</span></div></div></div>
+              <div class="flip-card cyber-gacha-card facedown" data-slot="4"><div class="cyber-card-inner"><div class="cyber-card-art-wrap" aria-hidden="true"><img class="cyber-card-art-img cyber-back-img" src="assets/cyber-card-back.webp" alt="" decoding="async" draggable="false" /><div class="cyber-card-art-vignette facedown-vig"></div><div class="cyber-card-scanlines"></div></div><canvas class="cyber-card-vfx-canvas" width="184" height="276" aria-hidden="true"></canvas><div class="cyber-card-holo-foil" aria-hidden="true"></div><div class="cyber-facedown-hud"><span class="cyber-fd-top mono">WARP·04</span><span class="cyber-fd-mid mono">CARD 4</span><span class="cyber-fd-bot mono">STANDBY</span></div></div></div>
+            </div>
+
+            <div class="suit-picker suit-picker-hero cyber-suit-picker" id="suitPicker">
+              <button type="button" class="suit-btn cyber-suit-btn" data-suit="S" id="suitS">♠ SPADES</button>
+              <button type="button" class="suit-btn cyber-suit-btn" data-suit="H" id="suitH">♥ HEARTS</button>
+              <button type="button" class="suit-btn cyber-suit-btn" data-suit="D" id="suitD">♦ DIAMONDS</button>
+              <button type="button" class="suit-btn cyber-suit-btn" data-suit="C" id="suitC">♣ CLUBS</button>
+            </div>
+
+            <div class="flex items-center justify-center flex-wrap gap-3 cd-action-deck cyber-action-deck">
+              <button type="button" id="dealCard1Btn" class="deal-action-primary mono cd-primary-cta cyber-warp-cta" style="width: auto; padding: 12px 26px;">1. DEAL CARD 1 ✦</button>
+              <button type="button" id="flipRestBtn" class="deal-action-primary mono cd-primary-cta cyber-warp-cta cyber-warp-multi" style="width: auto; padding: 12px 26px; opacity: 0.45;" disabled>2. FLIP REMAINING CARDS ↗</button>
+              <button type="button" id="resetFlipBtn" class="deal-action-sec mono cyber-reset-cta" style="padding: 12px 18px;">RESET DECK</button>
+              <button type="button" id="openBonusCaseQuickBtn" class="deal-action-sec mono nt-quick-jump-cta" style="padding: 12px 18px;">⚡ BONUS CASE UNBOX ✦</button>
+            </div>
+            <div id="flipAuditSealBox" class="audit-seal-box"></div>
           </div>
 
-          <div class="flex items-center justify-between flex-wrap gap-2 cd-stage-meta">
-            <span class="mono text-[10px] tracking-[0.16em]" style="color: #6EE7B7;" id="flipModeBadge">MODE: INTERACTIVE DEMO FLIP (FREE PLAY)</span>
-            <span class="mono text-[10.5px]" style="color: #F8C471;" id="flipStatusText">Act I: Click DEAL CARD 1 to summon your target rank (Ace-King).</span>
-          </div>
+          <!-- VIEW B: BONUS DRAW // NEO-TECH CASE-OPENING & ROCKEFELLER 'TITAN' ARCHIVE -->
+          <div id="ntBonusStageWrap" class="nt-bonus-stage hidden" aria-live="polite">
+            <div class="nt-bonus-header">
+              <div>
+                <div class="mono text-[10px] tracking-[0.18em]" style="color:#5EFCE8;">NEO-TECH HARDWARE VAULT // CS-STYLE SPECIAL ITEM ODDS (0.01% - 1.00% GOLD)</div>
+                <div class="nt-bonus-subcopy">Select any Vault tier from <strong>0.01% Well-Worn</strong> up to <strong>1.00% Factory New</strong> Gold odds. Every non-Gold chest unlocks one of <strong>32 non-repeating excerpts</strong> from Ron Chernow's <em>Titan: The Life of John D. Rockefeller, Sr.</em></div>
+              </div>
+              <div class="nt-bonus-badges mono">
+                <span id="ntActiveCaseBadge" class="nt-telemetry-pill">MK-III · CS-SPEC BENCHMARK // 0.26% GOLD (1 in 385)</span>
+                <span id="ntArchiveProgressPill" class="nt-telemetry-pill emerald">TITAN QUOTES: 0 / 32 · UNBOXED: 0</span>
+              </div>
+            </div>
 
-          <div class="cards-stage cards-stage-hero cyber-cards-stage" id="cardsStage">
-            <div class="flip-card cyber-gacha-card facedown primary-slot" data-slot="1"><div class="cyber-card-inner"><div class="cyber-card-art-wrap" aria-hidden="true"><img class="cyber-card-art-img cyber-back-img" src="assets/cyber-card-back.webp" alt="" decoding="async" draggable="false" /><div class="cyber-card-art-vignette facedown-vig"></div><div class="cyber-card-scanlines"></div></div><div class="cyber-card-holo-foil" aria-hidden="true"></div><div class="cyber-facedown-hud"><span class="cyber-fd-top mono">WARP·01</span><span class="cyber-fd-mid mono">CARD 1</span><span class="cyber-fd-bot mono">TARGET LOCK</span></div></div></div>
-            <div class="flip-card cyber-gacha-card facedown" data-slot="2"><div class="cyber-card-inner"><div class="cyber-card-art-wrap" aria-hidden="true"><img class="cyber-card-art-img cyber-back-img" src="assets/cyber-card-back.webp" alt="" decoding="async" draggable="false" /><div class="cyber-card-art-vignette facedown-vig"></div><div class="cyber-card-scanlines"></div></div><div class="cyber-card-holo-foil" aria-hidden="true"></div><div class="cyber-facedown-hud"><span class="cyber-fd-top mono">WARP·02</span><span class="cyber-fd-mid mono">CARD 2</span><span class="cyber-fd-bot mono">STANDBY</span></div></div></div>
-            <div class="flip-card cyber-gacha-card facedown" data-slot="3"><div class="cyber-card-inner"><div class="cyber-card-art-wrap" aria-hidden="true"><img class="cyber-card-art-img cyber-back-img" src="assets/cyber-card-back.webp" alt="" decoding="async" draggable="false" /><div class="cyber-card-art-vignette facedown-vig"></div><div class="cyber-card-scanlines"></div></div><div class="cyber-card-holo-foil" aria-hidden="true"></div><div class="cyber-facedown-hud"><span class="cyber-fd-top mono">WARP·03</span><span class="cyber-fd-mid mono">CARD 3</span><span class="cyber-fd-bot mono">STANDBY</span></div></div></div>
-            <div class="flip-card cyber-gacha-card facedown" data-slot="4"><div class="cyber-card-inner"><div class="cyber-card-art-wrap" aria-hidden="true"><img class="cyber-card-art-img cyber-back-img" src="assets/cyber-card-back.webp" alt="" decoding="async" draggable="false" /><div class="cyber-card-art-vignette facedown-vig"></div><div class="cyber-card-scanlines"></div></div><div class="cyber-card-holo-foil" aria-hidden="true"></div><div class="cyber-facedown-hud"><span class="cyber-fd-top mono">WARP·04</span><span class="cyber-fd-mid mono">CARD 4</span><span class="cyber-fd-bot mono">STANDBY</span></div></div></div>
-          </div>
+            <!-- 5 Selectable Neo-Tech Vault Tiers (0.01% Well-Worn -> 1.00% Factory New) -->
+            <div id="ntCaseTierRow" class="nt-case-tier-row" role="group" aria-label="Select Neo-Tech Vault Gold Odds Tier"></div>
 
-          <div class="suit-picker suit-picker-hero cyber-suit-picker" id="suitPicker">
-            <button type="button" class="suit-btn cyber-suit-btn" data-suit="S" id="suitS">♠ SPADES</button>
-            <button type="button" class="suit-btn cyber-suit-btn" data-suit="H" id="suitH">♥ HEARTS</button>
-            <button type="button" class="suit-btn cyber-suit-btn" data-suit="D" id="suitD">♦ DIAMONDS</button>
-            <button type="button" class="suit-btn cyber-suit-btn" data-suit="C" id="suitC">♣ CLUBS</button>
-          </div>
+            <!-- Interactive Neo-Tech Hardware Chest + Controls -->
+            <div class="nt-chest-command-grid">
+              <div id="ntChestHeroBox" class="nt-chest-hero" role="button" tabindex="0" title="Click to Unseal Neo-Tech Vault">
+                <img src="assets/neotech-vault-chest.webp" alt="Neo-Tech Forged Carbon Hardware Vault" class="nt-chest-img" decoding="async" draggable="false" />
+                <div class="nt-chest-laser-scan" aria-hidden="true"></div>
+                <div class="nt-chest-clamp left" aria-hidden="true"></div>
+                <div class="nt-chest-clamp right" aria-hidden="true"></div>
+                <svg class="nt-chest-hud-svg" viewBox="0 0 240 135" aria-hidden="true">
+                  <path d="M12 24 V10 H28 M212 10 H228 V24 M12 111 V125 H28 M212 125 H228 V111" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.82"/>
+                  <circle cx="120" cy="68" r="24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-dasharray="5 4" class="cyber-sigil-spin"/>
+                  <polygon points="120,49 136,58 136,78 120,87 104,78 104,58" fill="rgba(4,10,20,0.48)" stroke="#FDE047" stroke-width="1.1"/>
+                </svg>
+                <div class="nt-chest-tap-lbl mono">TAP VAULT TO UNSEAL ✦</div>
+              </div>
 
-          <div class="flex items-center justify-center flex-wrap gap-3 cd-action-deck cyber-action-deck">
-            <button type="button" id="dealCard1Btn" class="deal-action-primary mono cd-primary-cta cyber-warp-cta" style="width: auto; padding: 12px 28px;">1. DEAL CARD 1 ✦</button>
-            <button type="button" id="flipRestBtn" class="deal-action-primary mono cd-primary-cta cyber-warp-cta cyber-warp-multi" style="width: auto; padding: 12px 28px; opacity: 0.45;" disabled>2. WARP REMAINING CARDS ↗</button>
-            <button type="button" id="resetFlipBtn" class="deal-action-sec mono cyber-reset-cta" style="padding: 12px 20px;">RESET DECK</button>
+              <div class="nt-reel-and-controls">
+                <!-- 60fps High-Speed Horizontal Unboxing Conveyor Reel -->
+                <div id="ntReelViewport" class="nt-reel-viewport">
+                  <div class="nt-reel-laser-top" aria-hidden="true">▼</div>
+                  <div class="nt-reel-laser-line" aria-hidden="true"></div>
+                  <div class="nt-reel-laser-bot" aria-hidden="true">▲</div>
+                  <div class="nt-reel-shutter left" aria-hidden="true"></div>
+                  <div class="nt-reel-shutter right" aria-hidden="true"></div>
+                  <div id="ntReelTrack" class="nt-reel-track"></div>
+                </div>
+
+                <div class="nt-action-row">
+                  <button type="button" id="ntUnboxMainBtn" class="deal-action-primary mono nt-unbox-cta">⚡ UNBOX MK-III VAULT (0.26% GOLD)</button>
+                  <button type="button" id="ntTurboToggleBtn" class="deal-action-sec mono nt-turbo-btn">⚡ TURBO 1.5s: OFF</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Unboxed Outcome Card: Rockefeller Titan Quote Dossier OR ★ Sovereign Gold Glove/Blade Float Inspection -->
+            <div id="ntOutcomeCard" class="nt-outcome-card hidden"></div>
+
+            <!-- Collected Titan Archives & Recent Drops Strip -->
+            <div id="ntRecentDropsStrip" class="nt-recent-strip"></div>
           </div>
-          <div id="flipAuditSealBox" class="audit-seal-box"></div>
         </div>
       </section>
 
@@ -2085,7 +2168,7 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=61"></script>
+  <script type="module" src="js/main.js?v=62"></script>
 
   <!-- V27.0 Minimal Look-Dev Glassmorphism Drawer & Capture Controls -->
   <button type="button" id="lookdevToggleBtn" title="Toggle Look-Dev Studio Controls (Shortcut: G)">LOOK-DEV [G]</button>
