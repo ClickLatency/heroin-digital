@@ -18,15 +18,20 @@ export function setWebGpuOverlaySuppressed(suppressed) {
 }
 
 function updateLookDevEngineBadge(label) {
-  const drawer = document.getElementById('lookDevDrawer');
+  const drawer = document.getElementById('lookdevPanel') || document.getElementById('lookDevDrawer');
   if (!drawer) return;
   let badge = document.getElementById('ldEngineBadge');
   if (!badge) {
     badge = document.createElement('div');
     badge.id = 'ldEngineBadge';
     badge.className = 'mono';
-    badge.style.cssText = 'font-size:9px;letter-spacing:0.12em;color:#5efce8;margin-bottom:8px;padding:4px 7px;border:1px solid rgba(94,252,232,0.28);border-radius:4px;background:rgba(6,12,24,0.72);';
-    drawer.insertBefore(badge, drawer.firstChild);
+    badge.style.cssText = 'font-size:9px;letter-spacing:0.12em;color:#5efce8;margin:6px 0 8px;padding:4px 7px;border:1px solid rgba(94,252,232,0.28);border-radius:4px;background:rgba(6,12,24,0.72);';
+    const headEl = drawer.querySelector('.ld-head');
+    if (headEl && headEl.nextSibling) {
+      drawer.insertBefore(badge, headEl.nextSibling);
+    } else {
+      drawer.insertBefore(badge, drawer.firstChild);
+    }
   }
   badge.textContent = label;
 }

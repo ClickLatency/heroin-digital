@@ -1,8 +1,8 @@
-// heroin.digital v56.0 - UE5.5 Lumen Photorealistic Corridor, Depth-Parallax & Dynamic Bounce WebGL2 Engine
-// Renders the raw 35mm / Quixel Megascans Backrooms concrete corridor & riveted hardwood operator desk
-// with occlusion-aware 3D depth-map camera parallax, live Virtual Shadow Map (VSM) / GTAO monitor contact
-// shadows, real-time Lumen screen bounce light across wood grain, BNC connectors & broadcast VTR deck,
-// subtle fluorescent ballast micro-fluctuation, physical dust motes, and ACES Filmic cinema grading.
+// heroin.digital v60.0 - Unified In-Camera 35mm Backrooms & Photorealistic CRT Computer Monitor WebGL2 Engine
+// Renders a single-camera 2K 35mm photograph of the Backrooms & vintage beige CRT computer monitor on the desk
+// (with dedicated 16:9 landscape and 9:16 mobile portrait film plates), occlusion-aware 3D depth parallax,
+// horizontal-deflection CRT electron-beam ignition, in-shader curved-tube P22 phosphor CCTV Gate feed behind
+// real ceiling-troffer glass reflections, dynamic desk/bezel phosphor bounce, and idle countdown prefetch.
 
 const UE5_ARRIVAL_VERT = `#version 300 es
 precision highp float;
@@ -21,33 +21,25 @@ out vec4 fragColor;
 
 uniform sampler2D uEnvTex;
 uniform sampler2D uDepthTex;
+uniform sampler2D uFeedTex;
 uniform vec2  uRes;
 uniform float uTime;
-uniform vec2  uMouse;
-uniform vec4  uMonRect;    // (centerX, bottomY, halfWidth, height) in bottom-up [0..1] viewport UV
-uniform float uAudioPulse; // [0..1.5] live harmonic F#m11 tone / injector surge
+uniform vec2  uCamVec;
+uniform vec2  uParallaxAmt;
+uniform vec2  uUvSpan;
+uniform vec2  uPhotoAnchor;
+uniform vec4  uGlassRect;  // (u0, v0_gl, u1, v1_gl) of inner CRT glass in photoUv space
+uniform float uAudioPulse; // [0..1.5] live harmonic F#m11 tone / phase-lock surge
 uniform float uScreenLum;  // [0.25..1.15] base CRT screen luminance from volume/power
 uniform float uFadeIn;     // [0..1] smooth exposure fade once photography is resident on GPU
+uniform float uCrtBoot;    // [0..1] authentic horizontal-deflection CRT tube ignition sweep
+
+const float MON_DEPTH = 0.78;
 
 float hash21(vec2 p) {
   p = fract(p * vec2(234.34, 435.345));
   p += dot(p, p + 34.23);
   return fract(p.x * p.y);
-}
-
-// Desk-anchored object-fit: cover mapping so the foreground riveted wood workbench
-// stays physically aligned under the PVM monitor across 16:9, 16:10, 21:9, and 9:16 viewports.
-vec2 viewportToPhotoUv(vec2 uv) {
-  float viewAsp = uRes.x / max(uRes.y, 1.0);
-  const float texAsp = 16.0 / 9.0;
-  vec2 scale = vec2(1.0);
-  if (viewAsp > texAsp) {
-    scale.y = texAsp / viewAsp;
-  } else {
-    scale.x = viewAsp / texAsp;
-  }
-  const vec2 anchor = vec2(0.5, 0.135);
-  return (uv - anchor) * scale * 0.966 + anchor;
 }
 
 vec3 srgbToLinear(vec3 c) {
@@ -64,124 +56,188 @@ vec3 acesFilmic(vec3 x) {
 }
 
 void main() {
-  vec2 baseUv = viewportToPhotoUv(vUv);
+  vec2 baseUv = (vUv - 0.5) * uUvSpan + uPhotoAnchor;
 
-  // Subtle handheld 35mm CineCamera breathing + damped pointer parallax
-  vec2 breath = vec2(
-    sin(uTime * 0.41) * 0.08 + cos(uTime * 0.23) * 0.04,
-    cos(uTime * 0.34) * 0.07
-  );
-  vec2 camVec = uMouse * 0.88 + breath;
-  vec2 parallaxAmt = vec2(0.0135, 0.0085);
-
-  // 3-step occlusion-aware depth-map ray refinement (foreground props occlude background corridor cleanly)
+  // 3-step occlusion-aware depth-map ray refinement (rigid foreground monitor occludes deep Backrooms maze)
   float d0 = texture(uDepthTex, clamp(baseUv, 0.002, 0.998)).r;
-  vec2 pUv1 = baseUv - camVec * (d0 - 0.30) * parallaxAmt;
+  vec2 pUv1 = baseUv - uCamVec * (d0 - 0.30) * uParallaxAmt;
   float d1 = texture(uDepthTex, clamp(pUv1, 0.002, 0.998)).r;
-  vec2 pUv2 = baseUv - camVec * (max(d0, d1) - 0.30) * parallaxAmt;
+  vec2 pUv2 = baseUv - uCamVec * (max(d0, d1) - 0.30) * uParallaxAmt;
   vec3 ctrl = texture(uDepthTex, clamp(pUv2, 0.002, 0.998)).rgb;
   float depth = ctrl.r;
   float bounceMask = ctrl.g;
   float fluorMask = ctrl.b;
 
-  vec2 finalUv = clamp(baseUv - camVec * (depth - 0.30) * parallaxAmt, 0.002, 0.998);
+  vec2 finalUv = clamp(baseUv - uCamVec * (depth - 0.30) * uParallaxAmt, 0.002, 0.998);
 
-  // Subtle vintage anamorphic prime lateral chromatic dispersion toward frame edges
+  // Subtle 35mm prime lens lateral chromatic dispersion toward outer frame edges
   vec2 centered = vUv - 0.5;
   float r2 = dot(centered, centered);
-  vec2 caShift = centered * (0.00065 * (0.35 + r2 * 1.65));
+  vec2 caShift = centered * (0.00048 * (0.25 + r2 * 1.45));
 
   float colR = texture(uEnvTex, clamp(finalUv + caShift, 0.002, 0.998)).r;
   vec3  colG = texture(uEnvTex, finalUv).rgb;
   float colB = texture(uEnvTex, clamp(finalUv - caShift, 0.002, 0.998)).b;
   vec3 linCol = srgbToLinear(vec3(colR, colG.g, colB));
 
-  // Subtle 4000K overhead linear fluorescent ballast micro-fluctuation (realistic industrial power hum)
-  float lineHum = 0.992 + 0.008 * sin(uTime * 37.7) * cos(uTime * 11.3);
-  float rareDip = 1.0 - 0.045 * smoothstep(0.985, 1.0, sin(uTime * 1.73) * sin(uTime * 4.19));
+  // Subtle 4000K Backrooms fluorescent ballast micro-hum & occasional distant tube dip
+  float lineHum = 0.993 + 0.007 * sin(uTime * 37.7) * cos(uTime * 11.3);
+  float rareDip = 1.0 - 0.042 * smoothstep(0.986, 1.0, sin(uTime * 1.73) * sin(uTime * 4.19));
   float ballast = lineHum * rareDip;
-  linCol *= mix(1.0, ballast, clamp(fluorMask * 1.25 + (1.0 - depth) * 0.42, 0.0, 1.0));
+  linCol *= mix(1.0, ballast, clamp(fluorMask * 1.2 + (1.0 - depth) * 0.36, 0.0, 1.0));
 
-  // Live UE5 Virtual Shadow Map (VSM) & GTAO Contact Shadow under the photographed PVM CRT chassis
-  float monCx = uMonRect.x;
-  float monBy = uMonRect.y;
-  float monHw = max(uMonRect.z, 0.08);
-  float monH  = max(uMonRect.w, 0.12);
+  // In-Camera Curved CRT Glass Tube: composite live subterranean Gate 01 CCTV phosphor raster
+  // UNDERNEATH the real photographed ceiling-troffer glass reflections!
+  vec2 monShift = uCamVec * (MON_DEPTH - 0.30) * uParallaxAmt;
+  vec2 monPhotoUv = baseUv - monShift;
+  vec2 gCenter = 0.5 * (uGlassRect.xy + uGlassRect.zw);
+  vec2 gHalf   = max(0.5 * (uGlassRect.zw - uGlassRect.xy), vec2(0.001));
+  vec2 g = (monPhotoUv - gCenter) / gHalf;
 
-  // Tight physical contact crease directly beneath the monitor bezel base & rubber feet
-  vec2 footDelta = vec2((vUv.x - monCx) / (monHw * 0.96), (vUv.y - (monBy + 0.006)) / 0.024);
-  float tightCrease = exp(-dot(footDelta, footDelta) * 1.85);
+  // Convex CRT tube superellipse SDF matching the photographed black rubber bezel gasket
+  vec2 gBarrel = g * (1.0 + 0.024 * dot(g.yx, g.yx));
+  vec2 q = abs(gBarrel) - vec2(0.926, 0.918);
+  float sdf = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - 0.074;
+  float glassMask = 1.0 - smoothstep(-0.014, 0.007, sdf);
 
-  // Broad soft overhead-troffer occlusion penumbra cast forward and outward across the wood workbench
-  vec2 penDelta = vec2((vUv.x - monCx) / (monHw * 1.32), (vUv.y - (monBy - 0.012)) / 0.085);
-  float softUmbra = exp(-dot(penDelta, penDelta) * 1.25);
+  if (glassMask > 0.001) {
+    // Convex glass barrel distortion + subtle CCTV camera drift
+    vec2 curvedG = g * (1.0 + 0.072 * dot(g, g));
+    vec2 cctvDrift = vec2(sin(uTime * 0.27) * 0.006 - uCamVec.x * 0.008, cos(uTime * 0.21) * 0.005 - uCamVec.y * 0.006);
+    vec2 feedUv = 0.5 + curvedG * 0.468 + cctvDrift;
 
-  // Rear occlusion behind monitor silhouette so no bright halo leaks around the chassis perimeter
-  vec2 bodyDelta = vec2(
-    max(abs(vUv.x - monCx) - monHw * 0.86, 0.0) / 0.055,
-    max(abs(vUv.y - (monBy + monH * 0.48)) - monH * 0.44, 0.0) / 0.055
-  );
-  float rearOcc = exp(-dot(bodyDelta, bodyDelta) * 1.4) * 0.36;
+    // Analog RGB electron-gun lateral convergence separation near curved corners
+    float conv = 0.0020 * (0.30 + dot(g, g));
+    float fR = texture(uFeedTex, clamp(feedUv + vec2(conv, 0.0), 0.008, 0.992)).r;
+    float fG = texture(uFeedTex, clamp(feedUv, 0.008, 0.992)).g;
+    float fB = texture(uFeedTex, clamp(feedUv - vec2(conv, 0.0), 0.008, 0.992)).b;
+    vec3 feedLin = srgbToLinear(vec3(fR, fG, fB));
 
-  float deskPresence = smoothstep(0.32, 0.62, depth);
-  float shadowFactor = 1.0 - clamp(tightCrease * 0.86 + softUmbra * 0.54, 0.0, 0.92) * deskPresence;
-  shadowFactor *= (1.0 - rearOcc);
-  linCol *= shadowFactor;
+    // Grade live CCTV feed to P22 broadcast phosphor palette with readable OSD contrast center-band
+    float luma = dot(feedLin, vec3(0.2126, 0.7152, 0.0722));
+    vec3 p22Tint = mix(vec3(luma * 0.82, luma * 1.06, luma * 1.12), feedLin, 0.68);
 
-  // Real-Time UE5 Lumen Screen-Space & Desk Specular Bounce Light from the PVM CRT Glass
-  // Combines subterranean Gate cyan-slate phosphor emission + warm tungsten floodlight bounce
-  vec2 scrCenter = vec2(monCx, monBy + monH * 0.54);
-  vec2 dScr = vec2((vUv.x - scrCenter.x) / (monHw * 1.65), (vUv.y - (monBy - 0.02)) / 0.24);
-  float deskSpill = exp(-dot(dScr, dScr) * 1.15) * smoothstep(monBy + 0.06, monBy - 0.14, vUv.y + 0.06);
-  float propRim = exp(-pow((vUv.x - scrCenter.x) / (monHw * 1.95), 2.0) - pow((vUv.y - (monBy + monH * 0.28)) / (monH * 0.85), 2.0));
+    // 480i horizontal raster scanlines + Sony Trinitron vertical aperture-grille micro-triads
+    float scanline = 0.80 + 0.20 * sin(gl_FragCoord.y * 2.094395);
+    int triad = int(mod(gl_FragCoord.x, 3.0));
+    vec3 grille = (triad == 0)
+      ? vec3(1.10, 0.94, 0.94)
+      : ((triad == 1) ? vec3(0.94, 1.09, 0.95) : vec3(0.94, 0.95, 1.10));
 
-  float flickerScan = 0.97 + 0.03 * sin(uTime * 19.4 + sin(uTime * 4.2));
-  float bounceEnergy = (uScreenLum * 0.72 + uAudioPulse * 0.68) * flickerScan;
-  vec3 gateCyanBounce = vec3(0.055, 0.165, 0.265);
-  vec3 gateAmberBounce = vec3(0.245, 0.135, 0.045);
-  vec3 bounceTint = mix(gateCyanBounce, gateAmberBounce, clamp(0.28 + uAudioPulse * 0.38, 0.0, 0.75));
+    // Subtle rolling AC refresh bar & curved shadow-mask edge falloff into the rubber gasket
+    float humBar = 1.0 + 0.045 * exp(-pow(fract(g.y * 0.5 + 0.5 - uTime * 0.09) - 0.5, 2.0) * 85.0);
+    float tubeVig = (1.0 - 0.22 * dot(g, g)) * smoothstep(0.010, -0.055, sdf);
+    // Keep inner OSD zone gently dimmed so phosphor text stays razor-legible over live video
+    float osdContrast = 0.54 + 0.34 * smoothstep(0.35, 0.98, length(g));
 
-  // Modulate bounce by photographed wood/metal/VTR specular receptivity (ctrl.g)
-  float specReceptivity = 0.22 + bounceMask * 1.35;
-  linCol += bounceTint * (deskSpill * 0.42 + propRim * 0.16) * specReceptivity * bounceEnergy * (0.4 + 0.6 * shadowFactor);
+    // Horizontal-deflection CRT tube power-on ignition: horizontal scanline expands vertically into 4:3 raster
+    float bootExpand = mix(0.014, 1.08, smoothstep(0.10, 1.0, uCrtBoot));
+    float bootAperture = 1.0 - smoothstep(bootExpand - 0.038, bootExpand + 0.022, abs(g.y));
+    float bootLineFlash = (1.0 - smoothstep(0.18, 0.88, uCrtBoot))
+      * exp(-pow(g.y / max(bootExpand * 0.45, 0.018), 2.0) * 3.4)
+      * smoothstep(0.01, 0.14, uCrtBoot);
 
-  // Local warm amber monitor power-LED reflection pinpoint on the varnished wood desk (bottom-right of bezel)
-  vec2 ledPos = vec2(monCx + monHw * 0.68, monBy - 0.012);
-  vec2 dLed = (vUv - ledPos) / vec2(0.055, 0.022);
-  float ledGlow = exp(-dot(dLed, dLed) * 1.6) * deskPresence;
-  linCol += vec3(0.34, 0.11, 0.015) * ledGlow * (0.55 + 0.45 * bounceMask);
+    float beamPower = (0.36 + 0.62 * uScreenLum + 0.34 * uAudioPulse) * humBar;
+    vec3 phosphorEmission = p22Tint * grille * scanline * tubeVig * osdContrast * beamPower * bootAperture;
+    phosphorEmission += vec3(0.42, 0.96, 0.86) * bootLineFlash * 0.58 * tubeVig;
 
-  // Subtle physical airborne dust motes drifting inside the overhead fluorescent corridor light cones
+    // Add electron-beam phosphor emission UNDERNEATH the real photographed ceiling troffer reflections!
+    vec3 realGlassSurface = linCol * 1.05;
+    linCol = mix(linCol, realGlassSurface + phosphorEmission, glassMask);
+  }
+
+  // Real-time CRT phosphor bounce light spilling onto the monitor's inner beige bevel, wooden desk, VGA cable & VHS tapes
+  vec2 dDesk = (monPhotoUv - vec2(gCenter.x, uGlassRect.y - 0.03)) / vec2(gHalf.x * 1.85, 0.22);
+  float deskSpill = exp(-dot(dDesk, dDesk) * 1.18);
+  vec2 dBezel = (monPhotoUv - gCenter) / (gHalf * 1.24);
+  float bezelHalo = exp(-dot(dBezel, dBezel) * 1.65) * (1.0 - glassMask);
+
+  float flickerScan = 0.975 + 0.025 * sin(uTime * 19.4 + sin(uTime * 4.2));
+  float bounceEnergy = (uScreenLum * 0.58 + uAudioPulse * 0.66) * flickerScan;
+  vec3 cyanPhosphorBounce = vec3(0.048, 0.145, 0.175);
+  vec3 amberPhosphorBounce = vec3(0.205, 0.135, 0.048);
+  vec3 bounceCol = mix(cyanPhosphorBounce, amberPhosphorBounce, clamp(0.24 + uAudioPulse * 0.42, 0.0, 0.78));
+
+  linCol += bounceCol * (deskSpill * 0.34 + bezelHalo * 0.22) * (0.18 + bounceMask * 1.25) * bounceEnergy;
+
+  // Subtle physical airborne dust motes drifting through the Backrooms fluorescent light cones
   float aspect = uRes.x / max(uRes.y, 1.0);
   vec2 moteSpace = vec2((vUv.x - 0.5) * aspect, vUv.y - 0.5);
-  float lightCone = smoothstep(0.18, 0.86, vUv.y) * (1.0 - depth * 0.65);
+  float lightCone = smoothstep(0.18, 0.92, vUv.y) * (1.0 - depth * 0.68);
   for (int layer = 0; layer < 2; layer++) {
-    float sc = (layer == 0) ? 26.0 : 42.0;
+    float sc = (layer == 0) ? 28.0 : 44.0;
     vec2 drift = (layer == 0)
-      ? vec2(uTime * 0.014, -uTime * 0.021)
-      : vec2(-uTime * 0.011, -uTime * 0.016);
-    vec2 gridUv = moteSpace * sc + drift + camVec * (0.18 * float(layer + 1));
+      ? vec2(uTime * 0.012, -uTime * 0.018)
+      : vec2(-uTime * 0.009, -uTime * 0.014);
+    vec2 gridUv = moteSpace * sc + drift + uCamVec * (0.16 * float(layer + 1));
     vec2 cell = floor(gridUv);
     float rnd = hash21(cell + float(layer) * 71.7);
-    if (rnd > 0.972) {
+    if (rnd > 0.974) {
       vec2 f = fract(gridUv) - 0.5 - 0.22 * vec2(sin(uTime * 0.7 + rnd * 30.0), cos(uTime * 0.6 + rnd * 24.0));
-      float radius = (layer == 0) ? 95.0 : 145.0;
+      float radius = (layer == 0) ? 105.0 : 155.0;
       float mote = exp(-dot(f, f) * radius);
-      float shimmer = 0.45 + 0.55 * sin(uTime * 1.6 + rnd * 50.0);
-      linCol += vec3(0.26, 0.23, 0.16) * mote * shimmer * lightCone * 0.35;
+      float shimmer = 0.45 + 0.55 * sin(uTime * 1.5 + rnd * 50.0);
+      linCol += vec3(0.24, 0.22, 0.16) * mote * shimmer * lightCone * 0.30;
     }
   }
 
-  // Subtle optical 35mm anamorphic vignette + ACES Filmic tone mapping + fine Kodak 5219 film grain
-  linCol *= (1.0 - r2 * 0.28) * 1.08;
+  // Subtle natural 35mm lens falloff + ACES Filmic grading + fine Kodak Vision3 500T grain
+  linCol *= (1.0 - r2 * 0.20) * 1.04;
   vec3 graded = acesFilmic(linCol);
   vec3 outSrgb = pow(graded, vec3(1.0 / 2.2));
 
-  float grain = (hash21(gl_FragCoord.xy + fract(uTime * 17.3) * 131.0) - 0.5) * 0.013;
+  float grain = (hash21(gl_FragCoord.xy + fract(uTime * 17.3) * 131.0) - 0.5) * 0.011;
   outSrgb = clamp(outSrgb + grain, 0.0, 1.0) * uFadeIn;
 
   fragColor = vec4(outSrgb, 1.0);
 }`;
+
+// Exact measured inner CRT glass coordinates (u0, v0_gl, u1, v1_gl) in bottom-up photoUv space
+const DESKTOP_PLATE = {
+  texAsp: 16.0 / 9.0,
+  glassRect: [0.3706, 0.3248, 0.6294, 0.6752],
+  anchor: [0.5000, 0.4920],
+  parallax: [0.0120, 0.0074]
+};
+
+const MOBILE_PLATE = {
+  texAsp: 9.0 / 16.0,
+  glassRect: [0.3052, 0.4125, 0.7065, 0.5912],
+  anchor: [0.5058, 0.5018],
+  parallax: [0.0080, 0.0052]
+};
+
+const MON_DEPTH = 0.78;
+
+function computePlateProjection(vw, vh, isPortrait) {
+  const viewAsp = vw / Math.max(vh, 1.0);
+  const plate = isPortrait ? MOBILE_PLATE : DESKTOP_PLATE;
+  let spanX, spanY;
+
+  if (!isPortrait) {
+    // Frame the Backrooms room + desk + centered CRT monitor with generous glass size and zero UV out-of-bounds
+    spanY = 0.74;
+    spanX = spanY * (viewAsp / plate.texAsp);
+    if (spanX > 0.94) {
+      spanX = 0.94;
+      spanY = spanX * (plate.texAsp / viewAsp);
+    } else if (spanX < 0.44) {
+      spanX = 0.44;
+      spanY = Math.min(0.94, spanX * (plate.texAsp / viewAsp));
+      spanX = spanY * (viewAsp / plate.texAsp);
+    }
+  } else {
+    // Portrait phone: frame full beige CRT monitor bezel (~95% width) + ceiling troffers above + desk below
+    spanX = Math.min(0.92, Math.max(0.535, 0.64 * (viewAsp / plate.texAsp)));
+    spanY = spanX * (plate.texAsp / viewAsp);
+    if (spanY > 0.92) {
+      spanY = 0.92;
+      spanX = spanY * (viewAsp / plate.texAsp);
+    }
+  }
+
+  return { plate, spanX, spanY };
+}
 
 function loadImageElement(src) {
   return new Promise((resolve, reject) => {
@@ -216,7 +272,7 @@ function createFallbackTexture(gl, r, g, b) {
   return tex;
 }
 
-// Live 30fps SMPTE Broadcast Timecode (00:00:14:00) ticking on the PVM SDI status bar
+// Live 30fps SMPTE Broadcast Timecode (00:00:14:18) ticking on the CRT status line
 function startSmpteTimecodeCounter(gateEl) {
   const counterEl = document.getElementById('vhsTapeCounter');
   if (!counterEl || counterEl.dataset.wired === '1') return;
@@ -240,6 +296,39 @@ function startSmpteTimecodeCounter(gateEl) {
   }, 100);
 }
 
+const COUNTDOWN_PREFETCH_FRAMES = [
+  'assets/rev10-01-orbital.webp',
+  'assets/rev10-02-fiber.webp',
+  'assets/rev10-03-highways.webp',
+  'assets/rev10-04-steam.webp',
+  'assets/rev10-05-sail.webp',
+  'assets/rev10-06-citadel.webp',
+  'assets/rev10-07-aqueduct.webp',
+  'assets/rev10-08-ziggurat.webp',
+  'assets/rev10-09-settlement.webp',
+  'assets/rev10-10-primordial.webp'
+];
+
+let _countdownPrefetched = false;
+function scheduleIdleCountdownPrefetch() {
+  if (_countdownPrefetched) return;
+  _countdownPrefetched = true;
+  const run = () => {
+    COUNTDOWN_PREFETCH_FRAMES.forEach((src, idx) => {
+      setTimeout(() => {
+        const im = new Image();
+        im.decoding = 'async';
+        im.src = src;
+      }, idx * 90);
+    });
+  };
+  if (typeof window.requestIdleCallback === 'function') {
+    window.requestIdleCallback(run, { timeout: 1800 });
+  } else {
+    setTimeout(run, 650);
+  }
+}
+
 export async function initArrivalGotyEngine() {
   const gateEl = document.getElementById('arrivalGate');
   const glCanvas = document.getElementById('arrival3dGlslCanvas');
@@ -249,7 +338,7 @@ export async function initArrivalGotyEngine() {
 
   let targetMx = 0, targetMy = 0, curMx = 0, curMy = 0;
   const shellEl = gateEl.querySelector('.crt-monitor-shell');
-  const liveFeedEl = gateEl.querySelector('.ue5-crt-live-feed');
+  const cavityEl = gateEl.querySelector('.crt-screen-cavity');
   const volSliderEl = document.getElementById('gateVolSlider');
 
   window.addEventListener('pointermove', (e) => {
@@ -270,7 +359,7 @@ export async function initArrivalGotyEngine() {
     gl.shaderSource(sh, src);
     gl.compileShader(sh);
     if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-      console.warn('[UE5 Arrival Lumen Shader]', gl.getShaderInfoLog(sh));
+      console.warn('[Arrival Backrooms CRT Shader]', gl.getShaderInfoLog(sh));
       gl.deleteShader(sh);
       return null;
     }
@@ -290,36 +379,68 @@ export async function initArrivalGotyEngine() {
   const vao = gl.createVertexArray();
   gl.bindVertexArray(vao);
 
-  const uEnvTexLoc     = gl.getUniformLocation(prog, 'uEnvTex');
-  const uDepthTexLoc   = gl.getUniformLocation(prog, 'uDepthTex');
-  const uResLoc        = gl.getUniformLocation(prog, 'uRes');
-  const uTimeLoc       = gl.getUniformLocation(prog, 'uTime');
-  const uMouseLoc      = gl.getUniformLocation(prog, 'uMouse');
-  const uMonRectLoc    = gl.getUniformLocation(prog, 'uMonRect');
-  const uAudioPulseLoc = gl.getUniformLocation(prog, 'uAudioPulse');
-  const uScreenLumLoc  = gl.getUniformLocation(prog, 'uScreenLum');
-  const uFadeInLoc     = gl.getUniformLocation(prog, 'uFadeIn');
+  const uEnvTexLoc      = gl.getUniformLocation(prog, 'uEnvTex');
+  const uDepthTexLoc    = gl.getUniformLocation(prog, 'uDepthTex');
+  const uFeedTexLoc     = gl.getUniformLocation(prog, 'uFeedTex');
+  const uResLoc         = gl.getUniformLocation(prog, 'uRes');
+  const uTimeLoc        = gl.getUniformLocation(prog, 'uTime');
+  const uCamVecLoc      = gl.getUniformLocation(prog, 'uCamVec');
+  const uParallaxAmtLoc = gl.getUniformLocation(prog, 'uParallaxAmt');
+  const uUvSpanLoc      = gl.getUniformLocation(prog, 'uUvSpan');
+  const uPhotoAnchorLoc = gl.getUniformLocation(prog, 'uPhotoAnchor');
+  const uGlassRectLoc   = gl.getUniformLocation(prog, 'uGlassRect');
+  const uAudioPulseLoc  = gl.getUniformLocation(prog, 'uAudioPulse');
+  const uScreenLumLoc   = gl.getUniformLocation(prog, 'uScreenLum');
+  const uFadeInLoc      = gl.getUniformLocation(prog, 'uFadeIn');
+  const uCrtBootLoc     = gl.getUniformLocation(prog, 'uCrtBoot');
 
-  let envTex = createFallbackTexture(gl, 10, 11, 13);
-  let depthTex = createFallbackTexture(gl, 96, 64, 16);
-  let photosReady = false;
+  let deskEnvTex   = createFallbackTexture(gl, 24, 22, 16);
+  let deskDepthTex = createFallbackTexture(gl, 96, 64, 16);
+  let mobEnvTex    = deskEnvTex;
+  let mobDepthTex  = deskDepthTex;
+  let feedTex      = createFallbackTexture(gl, 8, 14, 18);
+
+  let deskReady = false;
+  let mobReady = false;
   let fadeVal = 0.0;
+  let crtBootVal = 0.0;
 
-  Promise.all([
+  // Load primary plate for current viewport orientation first for fastest first paint
+  const bootPortrait = (window.innerWidth / Math.max(window.innerHeight, 1)) < 0.90;
+
+  const loadDesktopSet = () => Promise.all([
     loadImageElement('assets/ue5-arrival-env.webp'),
     loadImageElement('assets/ue5-arrival-depth.webp')
   ]).then(([envImg, depthImg]) => {
-    const nextEnv = createPhotoTexture(gl, envImg);
-    const nextDepth = createPhotoTexture(gl, depthImg);
-    gl.deleteTexture(envTex);
-    gl.deleteTexture(depthTex);
-    envTex = nextEnv;
-    depthTex = nextDepth;
-    photosReady = true;
-  }).catch((err) => {
-    console.warn('[UE5 Arrival Assets]', err);
-    photosReady = true;
+    deskEnvTex = createPhotoTexture(gl, envImg);
+    deskDepthTex = createPhotoTexture(gl, depthImg);
+    deskReady = true;
   });
+
+  const loadMobileSet = () => Promise.all([
+    loadImageElement('assets/ue5-arrival-env-mobile.webp'),
+    loadImageElement('assets/ue5-arrival-depth-mobile.webp')
+  ]).then(([envImg, depthImg]) => {
+    mobEnvTex = createPhotoTexture(gl, envImg);
+    mobDepthTex = createPhotoTexture(gl, depthImg);
+    mobReady = true;
+  });
+
+  loadImageElement('assets/ue5-crt-feed.webp').then((feedImg) => {
+    feedTex = createPhotoTexture(gl, feedImg);
+  }).catch(() => {});
+
+  if (bootPortrait) {
+    loadMobileSet().catch(() => { mobReady = true; }).finally(() => {
+      scheduleIdleCountdownPrefetch();
+      loadDesktopSet().catch(() => { deskReady = true; });
+    });
+  } else {
+    loadDesktopSet().catch(() => { deskReady = true; }).finally(() => {
+      scheduleIdleCountdownPrefetch();
+      loadMobileSet().catch(() => { mobReady = true; });
+    });
+  }
 
   let smoothPulse = 0.0;
   let lastTs = 0;
@@ -333,25 +454,61 @@ export async function initArrivalGotyEngine() {
 
     const dt = lastTs ? Math.min(0.05, Math.max(0.001, (now - lastTs) * 0.001)) : 0.016;
     lastTs = now;
+    const tSec = now * 0.001;
 
-    if (photosReady && fadeVal < 1.0) {
-      fadeVal = Math.min(1.0, fadeVal + dt * 2.8);
+    const vw = Math.max(1, window.innerWidth);
+    const vh = Math.max(1, window.innerHeight);
+    const usePortrait = (vw / vh) < 0.90 && mobReady;
+
+    if (usePortrait ? mobReady : deskReady) {
+      if (fadeVal < 1.0) fadeVal = Math.min(1.0, fadeVal + dt * 3.0);
+      if (crtBootVal < 1.0) crtBootVal = Math.min(1.0, crtBootVal + dt * 1.65);
     }
 
-    // Damped cinema tripod fluid-head inertia
+    // Damped 35mm fluid-head camera inertia + organic handheld micro-breathing
     curMx += (targetMx - curMx) * 0.055;
     curMy += (targetMy - curMy) * 0.055;
 
+    const breathX = Math.sin(tSec * 0.41) * 0.075 + Math.cos(tSec * 0.23) * 0.035;
+    const breathY = Math.cos(tSec * 0.34) * 0.065;
+    const camVecX = curMx * 0.88 + breathX;
+    const camVecY = curMy * 0.88 + breathY;
+
+    const { plate, spanX, spanY } = computePlateProjection(vw, vh, usePortrait);
+    const [pAx, pAy] = plate.anchor;
+    const [parX, parY] = plate.parallax;
+    const [gu0, gv0, gu1, gv1] = plate.glassRect;
+
+    // Exact lockstep DOM projection of the CRT glass opening (0.00px drift against WebGL2 glass tube)
+    const monShiftX = camVecX * (MON_DEPTH - 0.30) * parX;
+    const monShiftY = camVecY * (MON_DEPTH - 0.30) * parY;
+
+    const vUvX0 = 0.5 + (gu0 + monShiftX - pAx) / spanX;
+    const vUvX1 = 0.5 + (gu1 + monShiftX - pAx) / spanX;
+    const vUvY0 = 0.5 + (gv0 + monShiftY - pAy) / spanY;
+    const vUvY1 = 0.5 + (gv1 + monShiftY - pAy) / spanY;
+
+    const glassLeftPx = vUvX0 * vw;
+    const glassWidthPx = Math.max(160, (vUvX1 - vUvX0) * vw);
+    const glassTopPx = (1.0 - vUvY1) * vh;
+    const glassHeightPx = Math.max(130, (vUvY1 - vUvY0) * vh);
+
     if (shellEl) {
-      shellEl.style.setProperty('--crt-glare-x', `${(46.0 + curMx * 5.2).toFixed(2)}%`);
-      shellEl.style.setProperty('--crt-glare-y', `${(8.0 - curMy * 3.4).toFixed(2)}%`);
-    }
-    if (liveFeedEl) {
-      // Subtle counter-parallax inside the subterranean 01 · GATE camera feed
-      liveFeedEl.style.transform = `scale(1.055) translate3d(${(-curMx * 4.5).toFixed(2)}px, ${(curMy * 3.2).toFixed(2)}px, 0)`;
+      shellEl.style.setProperty('--crt-glass-l', `${glassLeftPx.toFixed(2)}px`);
+      shellEl.style.setProperty('--crt-glass-t', `${glassTopPx.toFixed(2)}px`);
+      shellEl.style.setProperty('--crt-glass-w', `${glassWidthPx.toFixed(2)}px`);
+      shellEl.style.setProperty('--crt-glass-h', `${glassHeightPx.toFixed(2)}px`);
+      shellEl.style.setProperty('--crt-osd-sx', (glassWidthPx / 484.0).toFixed(4));
+      shellEl.style.setProperty('--crt-osd-sy', (glassHeightPx / 392.0).toFixed(4));
     }
 
-    // Decay audio / harmonic soundcheck pulse smoothly for Lumen desk bounce
+    // Center crt-suck-in zoom origin directly on the photographed CRT glass center
+    const glassCenterXPct = ((glassLeftPx + glassWidthPx * 0.5) / vw) * 100.0;
+    const glassCenterYPct = ((glassTopPx + glassHeightPx * 0.5) / vh) * 100.0;
+    gateEl.style.setProperty('--crt-zoom-ox', `${glassCenterXPct.toFixed(2)}%`);
+    gateEl.style.setProperty('--crt-zoom-oy', `${glassCenterYPct.toFixed(2)}%`);
+
+    // Smooth decay of harmonic F#m11 soundcheck / syringe drain pulse
     const rawPulse = Number(window.__arrivalAudioPulse || 0);
     if (rawPulse > 0.001) {
       smoothPulse = Math.max(smoothPulse, Math.min(1.4, rawPulse));
@@ -360,20 +517,7 @@ export async function initArrivalGotyEngine() {
     smoothPulse *= Math.exp(-dt * 3.4);
 
     const volNorm = volSliderEl ? (Math.max(0, Math.min(100, Number(volSliderEl.value) || 0)) / 100) : 0.65;
-    const screenLum = 0.42 + volNorm * 0.58;
-
-    const vw = Math.max(1, window.innerWidth);
-    const vh = Math.max(1, window.innerHeight);
-    let monCx = 0.5, monBy = 0.085, monHw = 0.24, monH = 0.66;
-    if (shellEl) {
-      const r = shellEl.getBoundingClientRect();
-      if (r.width > 10 && r.height > 10) {
-        monCx = (r.left + r.width * 0.5) / vw;
-        monBy = 1.0 - (r.bottom / vh);
-        monHw = (r.width * 0.5) / vw;
-        monH  = r.height / vh;
-      }
-    }
+    const screenLum = (0.40 + volNorm * 0.60) * (0.25 + 0.75 * crtBootVal);
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
     const W = Math.max(1, Math.floor(vw * dpr));
@@ -388,20 +532,28 @@ export async function initArrivalGotyEngine() {
     gl.bindVertexArray(vao);
 
     gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, envTex);
+    gl.bindTexture(gl.TEXTURE_2D, usePortrait ? mobEnvTex : deskEnvTex);
     gl.uniform1i(uEnvTexLoc, 0);
 
     gl.activeTexture(gl.TEXTURE1);
-    gl.bindTexture(gl.TEXTURE_2D, depthTex);
+    gl.bindTexture(gl.TEXTURE_2D, usePortrait ? mobDepthTex : deskDepthTex);
     gl.uniform1i(uDepthTexLoc, 1);
 
+    gl.activeTexture(gl.TEXTURE2);
+    gl.bindTexture(gl.TEXTURE_2D, feedTex);
+    gl.uniform1i(uFeedTexLoc, 2);
+
     gl.uniform2f(uResLoc, W, H);
-    gl.uniform1f(uTimeLoc, now * 0.001);
-    gl.uniform2f(uMouseLoc, curMx, curMy);
-    gl.uniform4f(uMonRectLoc, monCx, monBy, monHw, monH);
+    gl.uniform1f(uTimeLoc, tSec);
+    gl.uniform2f(uCamVecLoc, camVecX, camVecY);
+    gl.uniform2f(uParallaxAmtLoc, parX, parY);
+    gl.uniform2f(uUvSpanLoc, spanX, spanY);
+    gl.uniform2f(uPhotoAnchorLoc, pAx, pAy);
+    gl.uniform4f(uGlassRectLoc, gu0, gv0, gu1, gv1);
     gl.uniform1f(uAudioPulseLoc, smoothPulse);
     gl.uniform1f(uScreenLumLoc, screenLum);
     gl.uniform1f(uFadeInLoc, fadeVal);
+    gl.uniform1f(uCrtBootLoc, crtBootVal);
 
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }

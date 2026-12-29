@@ -1365,4 +1365,226 @@ html[data-p8-clean-feed] #storyStage,html[data-p8-clean-feed] .values-ticker-wra
   .cyber-sigil-spin,.cyber-sigil-spin-rev,.cyber-card-prism-glare,.flip-card.cyber-gacha-card.win-hit,.flip-card.cyber-gacha-card.facedown.is-armed{animation:none !important}
 }
 
+/* v59.0 - Single-Camera 35mm Photorealistic Backrooms & In-Scene CRT Phosphor Tube Aperture */
+@keyframes ue5PhosphorWarmup{0%{opacity:0;filter:brightness(1.55) blur(1.5px)}100%{opacity:1;filter:brightness(1) blur(0)}}
+@keyframes ue5RoomPullIn{0%{transform:scale(1);filter:brightness(1) contrast(1);opacity:1}55%{transform:scale(1.65);filter:brightness(1.25) contrast(1.25);opacity:0.96}100%{transform:scale(3.35);filter:blur(8px) brightness(1.85);opacity:0}}
+
+#arrivalGate.ue5-photoreal-arrival{background:#090907 !important;padding:0 !important;margin:0 !important;display:block !important;overflow:hidden !important;transform-origin:var(--crt-zoom-ox,50%) var(--crt-zoom-oy,50%)}
+#arrivalGate.ue5-photoreal-arrival.hidden{display:none !important}
+#arrivalGate.ue5-photoreal-arrival.crt-suck-in{animation:ue5RoomPullIn 0.82s cubic-bezier(0.65,0,0.35,1) forwards !important}
+#arrivalGate.ue5-photoreal-arrival .ue5-viewport-hud,
+#arrivalGate.ue5-photoreal-arrival .ue5-crt-chassis-img,
+#arrivalGate.ue5-photoreal-arrival .ue5-crt-live-feed,
+#arrivalGate.ue5-photoreal-arrival .ue5-crt-feed-scrim{display:none !important}
+
+/* Lock transparent OSD container directly to the in-camera photographed CRT glass tube on ALL viewports */
+#arrivalGate.ue5-photoreal-arrival .crt-monitor-shell.prosync-desk-crt.vhs-90s-crt.ue5-pvm-crt,
+#arrivalGate.ue5-photoreal-arrival.backrooms-intro .crt-monitor-shell.prosync-desk-crt.vhs-90s-crt.ue5-pvm-crt{
+  position:fixed !important;
+  z-index:7 !important;
+  left:var(--crt-glass-l,31vw) !important;
+  top:var(--crt-glass-t,22vh) !important;
+  width:var(--crt-glass-w,38vw) !important;
+  height:var(--crt-glass-h,50vh) !important;
+  max-width:none !important;
+  max-height:none !important;
+  aspect-ratio:auto !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:none !important;
+  border-radius:3.5% / 4.4% !important;
+  background:transparent !important;
+  background-image:none !important;
+  box-shadow:none !important;
+  filter:none !important;
+  overflow:hidden !important;
+  animation:ue5PhosphorWarmup 0.68s cubic-bezier(0.22,1,0.36,1) both !important;
+}
+#arrivalGate.ue5-photoreal-arrival.crt-suck-in .crt-monitor-shell.prosync-desk-crt.vhs-90s-crt.ue5-pvm-crt{animation:none !important}
+
+#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .crt-inner-well{
+  position:absolute !important;
+  inset:0 !important;
+  top:0 !important;
+  right:0 !important;
+  bottom:0 !important;
+  left:0 !important;
+  padding:0 !important;
+  margin:0 !important;
+  border:none !important;
+  border-radius:inherit !important;
+  background:transparent !important;
+  box-shadow:inset 0 0 26px rgba(0,0,0,0.82),inset 0 0 8px rgba(0,0,0,0.95) !important;
+  overflow:hidden !important;
+}
+
+#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .crt-screen-cavity.vhs-osd-screen.ue5-pvm-screen{
+  position:absolute !important;
+  left:0 !important;
+  top:0 !important;
+  width:484px !important;
+  height:392px !important;
+  transform-origin:0 0 !important;
+  transform:scale(var(--crt-osd-sx,1),var(--crt-osd-sy,1)) !important;
+  box-sizing:border-box !important;
+  padding:14px 20px 14px !important;
+  border:none !important;
+  border-radius:0 !important;
+  background:radial-gradient(ellipse 92% 88% at 50% 50%,rgba(2,7,10,0.14) 0%,rgba(1,4,7,0.42) 100%) !important;
+  box-shadow:none !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:space-between !important;
+  gap:3px !important;
+  overflow:hidden !important;
+  font-family:'JetBrains Mono',monospace !important;
+}
+
+#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .crt-aperture-grille{z-index:6 !important;opacity:0.04 !important;pointer-events:none !important}
+#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .crt-phosphor-scanlines{z-index:7 !important;opacity:0.28 !important;pointer-events:none !important;background:repeating-linear-gradient(0deg,rgba(0,0,0,0.34) 0px,rgba(0,0,0,0.34) 1px,transparent 1px,transparent 3px) !important}
+#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .crt-bulb-reflection{z-index:8 !important;opacity:0.20 !important;pointer-events:none !important;background:radial-gradient(ellipse 52% 22% at 32% 10%,rgba(255,252,240,0.16) 0%,transparent 70%),radial-gradient(ellipse 46% 20% at 72% 11%,rgba(255,252,240,0.14) 0%,transparent 68%) !important}
+
+/* Authentic Hardware Character-Generator CRT Phosphor OSD Typography & Controls */
+#arrivalGate.ue5-photoreal-arrival .ue5-pvm-topbar{
+  padding:0 1px 4px !important;
+  margin-bottom:1px !important;
+  border-bottom:1px dashed rgba(134,239,172,0.24) !important;
+  font-size:9px !important;
+  letter-spacing:0.13em !important;
+  color:rgba(209,250,229,0.92) !important;
+  text-shadow:0 0 6px rgba(52,211,153,0.42),0 1px 2px rgba(0,0,0,0.95) !important;
+}
+#arrivalGate.ue5-photoreal-arrival .vhs-osd-badge{
+  background:rgba(16,185,129,0.14) !important;
+  color:#A7F3D0 !important;
+  border:1px solid rgba(110,231,183,0.42) !important;
+  border-radius:2px !important;
+  padding:0 5px !important;
+}
+#arrivalGate.ue5-photoreal-arrival .vhs-osd-counter{
+  background:rgba(2,8,10,0.52) !important;
+  border:1px solid rgba(110,231,183,0.30) !important;
+  border-radius:2px !important;
+  color:#D1FAE5 !important;
+  text-shadow:0 0 5px rgba(52,211,153,0.35) !important;
+}
+#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .crt-bios-header.ue5-pvm-banner{
+  border-bottom:1px solid rgba(134,239,172,0.18) !important;
+  padding-bottom:4px !important;
+  margin-bottom:2px !important;
+}
+#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .crt-bios-title{
+  font-family:'JetBrains Mono',monospace !important;
+  font-size:12.5px !important;
+  font-weight:700 !important;
+  letter-spacing:0.15em !important;
+  color:#ECFDF5 !important;
+  text-shadow:0 0 8px rgba(110,231,183,0.44),-0.5px 0 rgba(255,75,75,0.28),0.5px 0 rgba(56,189,248,0.30),0 1px 3px rgba(0,0,0,0.96) !important;
+}
+#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .crt-bios-ver{
+  color:rgba(167,243,208,0.76) !important;
+  font-size:8.2px !important;
+  letter-spacing:0.14em !important;
+}
+#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .crt-bios-code{
+  color:#FDE68A !important;
+  font-size:8.5px !important;
+  border-radius:2px !important;
+  background:rgba(245,158,11,0.12) !important;
+  border:1px solid rgba(252,211,77,0.44) !important;
+  text-shadow:0 0 6px rgba(251,191,36,0.42) !important;
+}
+
+#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .gate-card{gap:4px !important}
+#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .gate-status-strip{
+  background:rgba(2,10,12,0.38) !important;
+  border:1px solid rgba(110,231,183,0.22) !important;
+  border-left:2px solid #FBBF24 !important;
+  border-radius:2px !important;
+  padding:3px 8px !important;
+  color:#D1FAE5 !important;
+  font-size:8.6px !important;
+  text-shadow:0 0 5px rgba(52,211,153,0.30),0 1px 2px rgba(0,0,0,0.95) !important;
+}
+#arrivalGate.ue5-photoreal-arrival .vhs-osd-sec-label{
+  color:rgba(167,243,208,0.82) !important;
+  font-size:8.4px !important;
+  text-shadow:0 0 5px rgba(52,211,153,0.28),0 1px 2px rgba(0,0,0,0.95) !important;
+}
+#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .gate-lang-btn{
+  border-radius:2px !important;
+  background:rgba(2,9,12,0.40) !important;
+  border:1px solid rgba(110,231,183,0.28) !important;
+  color:rgba(209,250,229,0.84) !important;
+  padding:5px 9px !important;
+  font-size:10.5px !important;
+  box-shadow:none !important;
+  text-shadow:0 0 5px rgba(52,211,153,0.26),0 1px 2px rgba(0,0,0,0.95) !important;
+}
+#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .gate-lang-btn.active{
+  background:rgba(245,158,11,0.18) !important;
+  border-color:rgba(252,211,77,0.88) !important;
+  color:#FEF3C7 !important;
+  text-shadow:0 0 8px rgba(251,191,36,0.55),0 1px 2px rgba(0,0,0,0.95) !important;
+  box-shadow:0 0 12px rgba(245,158,11,0.18),inset 0 0 8px rgba(251,191,36,0.12) !important;
+}
+
+#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .gate-vol-box{
+  border-radius:2px !important;
+  background:rgba(2,9,12,0.38) !important;
+  border:1px solid rgba(110,231,183,0.22) !important;
+  padding:5px 9px !important;
+  backdrop-filter:none !important;
+  -webkit-backdrop-filter:none !important;
+}
+#arrivalGate.ue5-photoreal-arrival .vhs-vol-head{color:#D1FAE5 !important;font-size:8.6px !important;margin-bottom:4px !important;text-shadow:0 0 5px rgba(52,211,153,0.28) !important}
+#arrivalGate.ue5-photoreal-arrival .vhs-vol-pct{color:#FDE68A !important;font-size:9.5px !important;text-shadow:0 0 6px rgba(251,191,36,0.45) !important}
+#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .gate-vol-presets{gap:4px !important;margin-bottom:5px !important}
+#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .gate-vol-pad{
+  border-radius:2px !important;
+  background:rgba(2,10,14,0.46) !important;
+  border:1px solid rgba(110,231,183,0.22) !important;
+  color:rgba(209,250,229,0.85) !important;
+  padding:4px 2px !important;
+}
+#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .gate-vol-pad.active{
+  background:rgba(16,185,129,0.22) !important;
+  border-color:rgba(110,231,183,0.88) !important;
+  color:#ECFDF5 !important;
+  box-shadow:0 0 11px rgba(52,211,153,0.24),inset 0 0 6px rgba(110,231,183,0.14) !important;
+  text-shadow:0 0 6px rgba(110,231,183,0.5) !important;
+}
+#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .gate-vol-pad-pct{font-size:9.5px !important}
+#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .gate-vol-pad-note{font-size:7.6px !important;color:rgba(167,243,208,0.78) !important}
+#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .gate-vol-pad.active .gate-vol-pad-note{color:#A7F3D0 !important}
+#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt #gateVolSlider.gate-vol-slider{height:3px !important;margin:3px 0 5px !important;accent-color:#6EE7B7 !important;background:rgba(110,231,183,0.22) !important}
+#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .gate-pitch-row{
+  background:rgba(1,6,9,0.44) !important;
+  border:1px solid rgba(110,231,183,0.18) !important;
+  border-radius:2px !important;
+  padding:3px 7px !important;
+}
+#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .gate-pitch-badge{color:rgba(209,250,229,0.86) !important;font-size:8px !important}
+#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt #gateMuteToggle.gate-mute-toggle{display:none !important}
+#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt #gateEnterBtn.gate-enter-btn.inject-mode{
+  border-radius:2px !important;
+  padding:8px 12px !important;
+  font-size:11.5px !important;
+  letter-spacing:0.42em !important;
+  text-indent:0.42em !important;
+  background:rgba(245,158,11,0.18) !important;
+  border:1px solid rgba(252,211,77,0.86) !important;
+  color:#FEF3C7 !important;
+  text-shadow:0 0 9px rgba(251,191,36,0.6),0 1px 3px rgba(0,0,0,0.95) !important;
+  box-shadow:0 0 16px rgba(245,158,11,0.20),inset 0 0 10px rgba(251,191,36,0.12) !important;
+}
+#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt #gateEnterBtn.gate-enter-btn.inject-mode:hover{
+  background:rgba(245,158,11,0.30) !important;
+  border-color:#FDE047 !important;
+  color:#FFFFFF !important;
+  box-shadow:0 0 22px rgba(251,191,36,0.36),inset 0 0 12px rgba(251,191,36,0.20) !important;
+}
+#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .syringe-stage{min-height:58px !important;padding:1px 0 !important}
+#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt #injectSyringeCanvas{height:56px !important;max-height:56px !important}
+#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .crt-kbd-hint{color:rgba(167,243,208,0.78) !important;font-size:7.9px !important;text-shadow:0 0 4px rgba(52,211,153,0.25),0 1px 2px rgba(0,0,0,0.95) !important}
 

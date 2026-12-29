@@ -12,7 +12,7 @@
 //   with unified linear-HDR Aerial Perspective
 
 import { THREE } from '../../three-runtime.js';
-import { createFlightAtmosphereRig } from '../webgpu-tsl-layer.js?v=52';
+import { createFlightAtmosphereRig } from '../webgpu-tsl-layer.js?v=60';
 
 const EARTH_RADIUS = 6378137.0;
 const DEG2RAD = Math.PI / 180.0;

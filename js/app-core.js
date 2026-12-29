@@ -7,7 +7,7 @@ FOUNDING_QUOTES,
 PLANE_EXAMPLES,
 EXTRA_PLANE_EXAMPLES,
 PLANE_DOCK_KEYS
-} from './data/planes-data.js?v=58';
+} from './data/planes-data.js?v=60';
 import {
 ABOUT_DOSSIER,
 DEAL_HORIZONS,
@@ -18,12 +18,12 @@ PAYMENT_CONFIG,
 ALLOWED_PAY_HOSTS,
 DISPATCH_POSTS,
 DEFAULT_SEED_VOUCHES
-} from './data/investor-data.js?v=58';
+} from './data/investor-data.js?v=60';
 import {
 MODERN_CHORDS,
 MELODIC_VOL_LADDER,
 GUITAR_PATTERNS
-} from './data/audio-patterns.js';
+} from './data/audio-patterns.js?v=60';
 import {
 renderCyberCardMarkup,
 renderCyberFacedownMarkup,
@@ -32,7 +32,7 @@ hideCyberSsrBanner,
 triggerSuitLockPulse,
 triggerCyberWarpPull,
 initCyberWarpCardsInteraction
-} from './scenes/cyber-warp-cards.js?v=58';
+} from './scenes/cyber-warp-cards.js?v=60';
 export function startAppCore() {
 const BPM = 136;
 const STEP_SEC = 60 / BPM / 4;
@@ -7018,7 +7018,7 @@ let _p8PendingTakeControl = false;
 const _ensurePlane08 = () => {
 if (_p8Instance) return Promise.resolve(_p8Instance);
 if (!_p8Promise) {
-_p8Promise = import('./scenes/plane08-flight/index.js?v=55')
+_p8Promise = import('./scenes/plane08-flight/index.js?v=60')
 .then((mod) => {
 _p8Instance = mod.createPlane08Flight(plane08Config);
 if (_p8WantMount && !_p8Instance.isMounted) {
@@ -7455,8 +7455,8 @@ if (sub) sub.textContent = lang === 'ja' ? `第0${idx + 1}層` : `PLANE 0${idx +
 });
 const ldBtn = document.getElementById('lookdevToggleBtn');
 if (ldBtn) ldBtn.textContent = lang === 'ja' ? '画質・演出 [G]' : 'LOOK-DEV [G]';
-const koanBtn = document.getElementById('koanTriggerBtn');
-if (koanBtn) koanBtn.textContent = lang === 'ja' ? '0xø パズル' : '0xø HUMAN PUZZLE';
+const koanBtn = document.getElementById('koanHeaderLbl') || document.getElementById('koanTriggerBtn');
+if (koanBtn) koanBtn.textContent = lang === 'ja' ? '公案 / 0x∅ PUZZLE' : '0x∅ HUMAN PUZZLE';
 const tickerEl = document.querySelector('#valuesTickerWrap .values-ticker');
 if (tickerEl) {
 tickerEl.innerHTML = lang === 'ja'
@@ -10022,7 +10022,7 @@ const isJa = (lang === 'ja');
 let _rtVault = window.__HEROIN_RT_VAULT || null;
 const loadRedteamVault = async () => {
 if (_rtVault) return _rtVault;
-const mod = await import('./data/redteam-vault.js?v=55');
+const mod = await import('./data/redteam-vault.js?v=60');
 _rtVault = mod.REDTEAM_GITHUB_VAULT || null;
 window.__HEROIN_RT_VAULT = _rtVault;
 return _rtVault;
@@ -10202,6 +10202,7 @@ syringeHintLbl.textContent = isJa ? 'CLICK & HOLD // クリック長押しで和
 gateLangJa.classList.toggle('active', isJa);
 gateLangEn.classList.toggle('active', !isJa);
 }
+// Sony Trinitron P22 Phosphor Broadcast Vectorscope & F#m11 Harmonic Phase-Lock Telemetry Gauge
 function drawHorizontalSyringe(sCtx, fillAmt, morphAmt, jitterX, jitterY, timeSec) {
 const W = 360, H = 104;
 const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
@@ -10225,216 +10226,184 @@ const y = pt.sy + (pt.ty - pt.sy) * ease;
 sCtx.globalAlpha = (1 - ease) * 0.78;
 sCtx.fillStyle = pt.col;
 sCtx.beginPath();
-sCtx.arc(x, y, 1.35 + (1 - ease) * 0.9, 0, Math.PI * 2);
+sCtx.arc(x, y, 1.3 + (1 - ease) * 0.85, 0, Math.PI * 2);
 sCtx.fill();
 }
-sCtx.globalAlpha = Math.max(0, (morphAmt - 0.25) / 0.75);
+sCtx.globalAlpha = Math.max(0, (morphAmt - 0.22) / 0.78);
 } else {
 sCtx.globalAlpha = 1;
 }
 
-const ox = jitterX * 0.7;
-const oy = jitterY * 0.7;
+const lockProg = Math.max(0, Math.min(1, 1 - fillAmt));
+const ox = jitterX * 0.45;
+const oy = jitterY * 0.45;
 sCtx.translate(ox, oy);
 
-const cy = 50;
-const barrelL = 94, barrelR = 236, barrelW = barrelR - barrelL;
-const barrelH = 34, barrelTop = cy - barrelH * 0.5;
-const travel = (1 - fillAmt) * 120;
-const stopperL = barrelL + 6 + travel;
-const stopperW = 14;
-const thumbX = 14 + travel;
-
-const makeCylGrad = (y0, h, stops) => {
-const g = sCtx.createLinearGradient(0, y0, 0, y0 + h);
-for (let i = 0; i < stops.length; i++) g.addColorStop(stops[i][0], stops[i][1]);
-return g;
-};
-
-const tiMetal = [
-[0.00, '#141922'], [0.16, '#4b5563'], [0.32, '#cbd5e1'],
-[0.44, '#f8fafc'], [0.58, '#64748b'], [0.84, '#1e293b'], [1.00, '#0b0f17']
-];
-const darkAnodized = [
-[0.00, '#090c12'], [0.22, '#27303f'], [0.38, '#64748b'],
-[0.54, '#1e2532'], [0.86, '#0d1118'], [1.00, '#05070b']
-];
-const brassCollar = [
-[0.00, '#291a09'], [0.20, '#855824'], [0.36, '#f3c98b'],
-[0.50, '#fff3db'], [0.68, '#9a682c'], [0.90, '#3b250d'], [1.00, '#1a1005']
-];
-
-// Soft ambient contact shadow beneath machined injector
-const shG = sCtx.createRadialGradient(175, cy + 22, 6, 175, cy + 22, 145);
-shG.addColorStop(0, 'rgba(0, 0, 0, 0.58)');
-shG.addColorStop(1, 'rgba(0, 0, 0, 0)');
-sCtx.fillStyle = shG;
-sCtx.fillRect(15, cy + 8, 320, 32);
-
-// 1. Machined Titanium Plunger Rod & Cross-Rib
-const rodL = thumbX + 11;
-const rodW = Math.max(2, stopperL - rodL);
-sCtx.fillStyle = makeCylGrad(cy - 6, 12, tiMetal);
-sCtx.fillRect(rodL, cy - 6, rodW, 12);
-sCtx.fillStyle = 'rgba(15, 23, 42, 0.58)';
-sCtx.fillRect(rodL, cy - 1.2, rodW, 2.4);
-
-// Machined Thumb-Rest Cap with Knurled Grooves
-sCtx.fillStyle = makeCylGrad(cy - 19, 38, darkAnodized);
+// 1. Recessed P22 Broadcast Vectorscope / Oscilloscope CRT Sub-Aperture
+const panelG = sCtx.createLinearGradient(0, 4, 0, H - 4);
+panelG.addColorStop(0.0, 'rgba(3, 10, 14, 0.92)');
+panelG.addColorStop(0.5, 'rgba(5, 16, 20, 0.88)');
+panelG.addColorStop(1.0, 'rgba(2, 7, 11, 0.94)');
+sCtx.fillStyle = panelG;
 sCtx.beginPath();
-sCtx.roundRect(thumbX, cy - 19, 11, 38, 2.5);
+sCtx.roundRect(4, 4, W - 8, H - 8, 5);
 sCtx.fill();
-sCtx.strokeStyle = 'rgba(226, 232, 240, 0.28)';
-sCtx.lineWidth = 0.8;
-sCtx.stroke();
-for (let ky = cy - 14; ky <= cy + 14; ky += 3.5) {
-sCtx.fillStyle = 'rgba(255, 255, 255, 0.14)';
-sCtx.fillRect(thumbX + 2, ky, 7, 1);
-}
-
-// 2. Rear Anodized Finger-Flange Collar
-sCtx.fillStyle = makeCylGrad(cy - 25, 50, darkAnodized);
-sCtx.beginPath();
-sCtx.roundRect(barrelL - 9, cy - 25, 10, 50, 2.5);
-sCtx.fill();
-sCtx.strokeStyle = 'rgba(203, 213, 225, 0.30)';
-sCtx.lineWidth = 0.85;
-sCtx.stroke();
-
-// 3. Smoked Borosilicate Glass Barrel Cavity
-const glassBg = sCtx.createLinearGradient(0, barrelTop, 0, barrelTop + barrelH);
-glassBg.addColorStop(0.00, 'rgba(6, 10, 18, 0.94)');
-glassBg.addColorStop(0.25, 'rgba(15, 24, 38, 0.86)');
-glassBg.addColorStop(0.55, 'rgba(8, 13, 22, 0.90)');
-glassBg.addColorStop(1.00, 'rgba(3, 6, 12, 0.96)');
-sCtx.fillStyle = glassBg;
-sCtx.beginPath();
-sCtx.roundRect(barrelL, barrelTop, barrelW, barrelH, 3);
-sCtx.fill();
-
-// 4. Pressurized Harmonic Serum Chamber (Refractive Cyan-Tungsten Bioluminescence)
-const serumL = stopperL + stopperW;
-const serumW = Math.max(0, (barrelR - 2) - serumL);
-if (serumW > 0.5) {
-const serG = sCtx.createLinearGradient(0, barrelTop + 3, 0, barrelTop + barrelH - 3);
-serG.addColorStop(0.00, '#164e63');
-serG.addColorStop(0.22, '#38bdf8');
-serG.addColorStop(0.44, '#bae6fd');
-serG.addColorStop(0.68, '#0284c7');
-serG.addColorStop(1.00, '#082f49');
-sCtx.fillStyle = serG;
-sCtx.fillRect(serumL, barrelTop + 3, serumW, barrelH - 6);
-
-// Warm tungsten subsurface core glow near meniscus
-const menG = sCtx.createRadialGradient(serumL + 3, cy, 1, serumL + 8, cy, 24);
-menG.addColorStop(0, 'rgba(243, 201, 139, 0.72)');
-menG.addColorStop(0.45, 'rgba(125, 211, 252, 0.36)');
-menG.addColorStop(1, 'rgba(56, 189, 248, 0)');
-sCtx.fillStyle = menG;
-sCtx.fillRect(serumL, barrelTop + 3, Math.min(serumW, 34), barrelH - 6);
-
-// Concave optical liquid meniscus highlight
-sCtx.fillStyle = 'rgba(240, 249, 255, 0.82)';
-sCtx.fillRect(serumL, barrelTop + 3.5, 1.6, barrelH - 7);
-
-// Micro-cavitation bubbles drifting forward during pressurization
-for (let b = 0; b < 5; b++) {
-const bx = serumL + 5 + ((timeSec * (22 + b * 7) + b * 29) % Math.max(4, serumW - 6));
-const by = cy + Math.sin(timeSec * 3.1 + b * 2.1) * 7.5;
-const br = 0.9 + (b % 3) * 0.55;
-if (bx < barrelR - 4) {
-sCtx.fillStyle = 'rgba(240, 249, 255, 0.65)';
-sCtx.beginPath();
-sCtx.arc(bx, by, br, 0, Math.PI * 2);
-sCtx.fill();
-}
-}
-}
-
-// 5. Dual Viton Elastomer O-Ring Piston Stopper
-sCtx.fillStyle = makeCylGrad(barrelTop + 2.5, barrelH - 5, darkAnodized);
-sCtx.fillRect(stopperL, barrelTop + 2.5, stopperW, barrelH - 5);
-sCtx.fillStyle = '#05070b';
-sCtx.fillRect(stopperL + 2.5, barrelTop + 2, 2.5, barrelH - 4);
-sCtx.fillRect(stopperL + stopperW - 5, barrelTop + 2, 2.5, barrelH - 4);
-sCtx.fillStyle = makeCylGrad(barrelTop + 3, barrelH - 6, tiMetal);
-sCtx.fillRect(stopperL + 6, barrelTop + 3, 2, barrelH - 6);
-
-// 6. Borosilicate Cylindrical Specular Glass Reflections & Laser-Etched mL Scale
-const specTop = sCtx.createLinearGradient(0, barrelTop + 1, 0, barrelTop + 9);
-specTop.addColorStop(0, 'rgba(255, 255, 255, 0.42)');
-specTop.addColorStop(0.45, 'rgba(226, 232, 240, 0.14)');
-specTop.addColorStop(1, 'rgba(255, 255, 255, 0)');
-sCtx.fillStyle = specTop;
-sCtx.fillRect(barrelL + 1, barrelTop + 1.5, barrelW - 2, 7.5);
-
-sCtx.fillStyle = 'rgba(148, 163, 184, 0.14)';
-sCtx.fillRect(barrelL + 1, barrelTop + barrelH - 4, barrelW - 2, 2);
-
-sCtx.strokeStyle = 'rgba(226, 232, 240, 0.34)';
+sCtx.strokeStyle = syringeHolding ? 'rgba(94, 252, 232, 0.56)' : 'rgba(248, 196, 113, 0.34)';
 sCtx.lineWidth = 1.0;
-sCtx.strokeRect(barrelL + 0.5, barrelTop + 0.5, barrelW - 1, barrelH - 1);
+sCtx.stroke();
 
-sCtx.fillStyle = 'rgba(241, 245, 249, 0.62)';
-sCtx.font = '600 6.5px "JetBrains Mono", monospace';
-for (let i = 1; i <= 20; i++) {
-const tx = barrelL + (i / 21) * barrelW;
-const major = (i % 5 === 0);
-sCtx.fillStyle = major ? 'rgba(248, 250, 252, 0.72)' : 'rgba(203, 213, 225, 0.38)';
-sCtx.fillRect(tx, barrelTop + 3, 0.9, major ? 7.5 : 4.2);
-if (major) {
-sCtx.fillText((i / 20).toFixed(1), tx - 5, barrelTop + 17.5);
+// 2. Left Circular X-Y Lissajous Phase-Lock Vectorscope (x=46, y=46, r=30)
+const vcx = 46, vcy = 46, vr = 30;
+sCtx.strokeStyle = 'rgba(110, 231, 183, 0.22)';
+sCtx.lineWidth = 0.8;
+sCtx.beginPath();
+sCtx.arc(vcx, vcy, vr, 0, Math.PI * 2);
+sCtx.stroke();
+sCtx.beginPath();
+sCtx.arc(vcx, vcy, vr * 0.55, 0, Math.PI * 2);
+sCtx.stroke();
+sCtx.beginPath();
+sCtx.moveTo(vcx - vr - 3, vcy);
+sCtx.lineTo(vcx + vr + 3, vcy);
+sCtx.moveTo(vcx, vcy - vr - 3);
+sCtx.lineTo(vcx, vcy + vr + 3);
+sCtx.stroke();
+
+// Live X-Y Lissajous harmonic trace converging from drifting 3:2 figure into 1:1 phase-locked circle
+const driftRatio = 1 + (1 - lockProg) * 0.5;
+const phaseSlip = timeSec * (2.6 - lockProg * 2.1) + (1 - lockProg) * 1.9;
+sCtx.save();
+sCtx.shadowColor = lockProg > 0.65 ? '#5efce8' : '#34d399';
+sCtx.shadowBlur = 6 + lockProg * 6;
+sCtx.strokeStyle = lockProg > 0.75 ? '#a7f3d0' : '#34d399';
+sCtx.lineWidth = 1.45;
+sCtx.beginPath();
+for (let s = 0; s <= 56; s++) {
+const u = (s / 56) * Math.PI * 2;
+const lx = Math.cos(u * driftRatio + phaseSlip) * (vr * (0.64 + lockProg * 0.14));
+const ly = Math.sin(u + Math.sin(timeSec * 2.2) * 0.25 * (1 - lockProg)) * (vr * (0.64 + lockProg * 0.14));
+if (s === 0) sCtx.moveTo(vcx + lx, vcy + ly);
+else sCtx.lineTo(vcx + lx, vcy + ly);
 }
+sCtx.stroke();
+sCtx.restore();
+
+// 3. Right Dual-Trace Broadcast Waveform & Graticule Window (x=88..346, y=15..74)
+const sx0 = 88, sy0 = 15, sw = 258, sh = 59, scy = sy0 + sh * 0.5;
+sCtx.fillStyle = 'rgba(2, 8, 12, 0.74)';
+sCtx.fillRect(sx0, sy0, sw, sh);
+
+// Calibrated Tektronix/PVM 8x4 etched phosphor graticule grid + center ticks
+sCtx.strokeStyle = 'rgba(94, 252, 232, 0.11)';
+sCtx.lineWidth = 0.7;
+sCtx.beginPath();
+for (let gx = 1; gx < 8; gx++) {
+const px = sx0 + (gx / 8) * sw;
+sCtx.moveTo(px, sy0);
+sCtx.lineTo(px, sy0 + sh);
+}
+for (let gy = 1; gy < 4; gy++) {
+const py = sy0 + (gy / 4) * sh;
+sCtx.moveTo(sx0, py);
+sCtx.lineTo(sx0 + sw, py);
+}
+sCtx.stroke();
+
+sCtx.strokeStyle = 'rgba(248, 196, 113, 0.24)';
+sCtx.beginPath();
+sCtx.moveTo(sx0, scy);
+sCtx.lineTo(sx0 + sw, scy);
+sCtx.stroke();
+for (let tk = 0; tk <= 32; tk++) {
+const tx = sx0 + (tk / 32) * sw;
+sCtx.fillStyle = 'rgba(248, 196, 113, 0.34)';
+sCtx.fillRect(tx, scy - 2, 0.8, 4);
 }
 
-// 7. Precision Machined Brass/Tungsten Luer-Lock Collar & Stepped Stainless Hub
-sCtx.fillStyle = makeCylGrad(barrelTop + 2, barrelH - 4, brassCollar);
+// Reference F#m11 Target Carrier Waveform (Amber P22 Phosphor Trace)
+sCtx.strokeStyle = 'rgba(248, 196, 113, 0.56)';
+sCtx.lineWidth = 1.15;
 sCtx.beginPath();
-sCtx.roundRect(barrelR, barrelTop + 2, 15, barrelH - 4, [0, 2.5, 2.5, 0]);
-sCtx.fill();
-for (let kx = barrelR + 3; kx <= barrelR + 11; kx += 2.6) {
-sCtx.fillStyle = 'rgba(15, 10, 4, 0.36)';
-sCtx.fillRect(kx, barrelTop + 3, 1, barrelH - 6);
+for (let i = 0; i <= 86; i++) {
+const u = i / 86;
+const px = sx0 + u * sw;
+const env = Math.sin(u * Math.PI);
+const refY = scy + (Math.sin(u * 18.85 - timeSec * 5.2) * 0.68 + Math.sin(u * 37.7 - timeSec * 10.4) * 0.32) * 19.5 * (0.35 + 0.65 * env);
+if (i === 0) sCtx.moveTo(px, refY);
+else sCtx.lineTo(px, refY);
+}
+sCtx.stroke();
+
+// Live Operator Signal Trace (Emerald-Cyan P22 Phosphor Beam pulling into exact phase lock)
+const detune = (1 - lockProg);
+sCtx.save();
+sCtx.shadowColor = '#34d399';
+sCtx.shadowBlur = 7 + lockProg * 7;
+sCtx.strokeStyle = syringeHolding ? '#6ee7b7' : '#38bdf8';
+sCtx.lineWidth = 1.75;
+sCtx.beginPath();
+for (let i = 0; i <= 86; i++) {
+const u = i / 86;
+const px = sx0 + u * sw;
+const env = Math.sin(u * Math.PI);
+const phaseOff = detune * (2.5 + Math.sin(timeSec * 2.3) * 1.4);
+const freqMod = 18.85 + detune * 4.8;
+const flutter = detune * Math.sin(u * 53.0 + timeSec * 17.0) * 4.2;
+const sigY = scy + ((Math.sin(u * freqMod - timeSec * 5.2 + phaseOff) * 0.68 + Math.sin(u * (freqMod * 2.0) - timeSec * 10.4 + phaseOff * 1.5) * 0.32) * 19.5 * (0.35 + 0.65 * env)) + flutter;
+if (i === 0) sCtx.moveTo(px, sigY);
+else sCtx.lineTo(px, sigY);
+}
+sCtx.stroke();
+sCtx.restore();
+
+// Scope border & broadcast telemetry readouts
+sCtx.strokeStyle = 'rgba(110, 231, 183, 0.28)';
+sCtx.lineWidth = 0.9;
+sCtx.strokeRect(sx0 + 0.5, sy0 + 0.5, sw - 1, sh - 1);
+
+sCtx.font = '600 7px "JetBrains Mono", monospace';
+sCtx.fillStyle = 'rgba(248, 196, 113, 0.88)';
+sCtx.fillText('XY // PHASE', 14, 88);
+sCtx.fillStyle = 'rgba(167, 243, 208, 0.90)';
+sCtx.fillText('CH1: F#m11 370Hz', sx0 + 5, sy0 + 9);
+const dbErr = ((1 - lockProg) * -18.4).toFixed(1);
+sCtx.fillStyle = lockProg > 0.8 ? '#6ee7b7' : 'rgba(226, 232, 240, 0.78)';
+sCtx.fillText(`Δφ ${(detune * 94).toFixed(0)}° · ${dbErr}dB`, sx0 + sw - 80, sy0 + 9);
+
+// 4. Calibrated Bottom Phase-Lock Telemetry Progress Bar (x=88..346, y=82..90)
+const barX = sx0, barY = 82, barW = sw, barH = 8;
+sCtx.fillStyle = 'rgba(8, 18, 26, 0.92)';
+sCtx.fillRect(barX, barY, barW, barH);
+sCtx.strokeStyle = 'rgba(148, 163, 184, 0.30)';
+sCtx.lineWidth = 0.8;
+sCtx.strokeRect(barX + 0.5, barY + 0.5, barW - 1, barH - 1);
+
+const fillW = Math.max(0, Math.min(barW - 2, lockProg * (barW - 2)));
+if (fillW > 0.5) {
+const barG = sCtx.createLinearGradient(barX + 1, 0, barX + 1 + barW, 0);
+barG.addColorStop(0.0, '#059669');
+barG.addColorStop(0.6, '#34d399');
+barG.addColorStop(1.0, '#f8c471');
+sCtx.fillStyle = barG;
+sCtx.fillRect(barX + 1, barY + 1, fillW, barH - 2);
+
+// Phosphor leading beam cursor
+sCtx.fillStyle = '#ffffff';
+sCtx.fillRect(barX + fillW, barY, 2.2, barH);
+}
+for (let seg = 1; seg < 16; seg++) {
+const sx = barX + (seg / 16) * barW;
+sCtx.fillStyle = 'rgba(2, 8, 14, 0.65)';
+sCtx.fillRect(sx, barY + 1, 1, barH - 2);
 }
 
-sCtx.fillStyle = makeCylGrad(cy - 9, 18, tiMetal);
-sCtx.beginPath();
-sCtx.roundRect(barrelR + 15, cy - 9, 11, 18, [0, 2, 2, 0]);
-sCtx.fill();
-
-sCtx.fillStyle = makeCylGrad(cy - 4.5, 9, tiMetal);
-sCtx.fillRect(barrelR + 26, cy - 4.5, 9, 9);
-
-// 8. Surgical Bevel Stainless Steel Hypodermic Cannula Needle
-const needleL = barrelR + 35;
-const needleTipX = 342;
-const needleG = sCtx.createLinearGradient(0, cy - 1.6, 0, cy + 1.8);
-needleG.addColorStop(0.0, '#f8fafc');
-needleG.addColorStop(0.45, '#94a3b8');
-needleG.addColorStop(1.0, '#1e293b');
-sCtx.fillStyle = needleG;
-sCtx.beginPath();
-sCtx.moveTo(needleL, cy - 1.5);
-sCtx.lineTo(needleTipX - 6, cy - 1.5);
-sCtx.lineTo(needleTipX, cy + 1.4);
-sCtx.lineTo(needleL, cy + 1.5);
-sCtx.closePath();
-sCtx.fill();
-
-// Specular glint on needle bevel tip
-const glintAlpha = 0.45 + 0.45 * Math.sin(timeSec * 5.0);
-sCtx.fillStyle = `rgba(224, 242, 254, ${glintAlpha.toFixed(2)})`;
-sCtx.beginPath();
-sCtx.arc(needleTipX - 1.5, cy + 0.4, 1.6, 0, Math.PI * 2);
-sCtx.fill();
-
-// 9. Atomized Pressurized Serum Mist & Micro-Droplets
+// 5. Phosphor Spark Pulses emitted from leading lock cursor
 for (let d = 0; d < syringeDroplets.length; d++) {
 const dr = syringeDroplets[d];
 sCtx.globalAlpha = Math.max(0, dr.life) * 0.85;
 sCtx.fillStyle = dr.col;
 sCtx.beginPath();
-sCtx.arc(dr.x, dr.y, dr.r || 1.4, 0, Math.PI * 2);
+sCtx.arc(dr.x, dr.y, dr.r || 1.2, 0, Math.PI * 2);
 sCtx.fill();
 }
 sCtx.restore();
@@ -10452,15 +10421,16 @@ if (syringeHolding) {
 const speed = 0.56 + (1 - syringeFill) * 0.28;
 syringeFill = Math.max(0, syringeFill - dt * speed);
 window.__arrivalAudioPulse = Math.max(window.__arrivalAudioPulse || 0, 0.48 + (1 - syringeFill) * 0.65);
-if (Math.random() < 0.9) {
+if (Math.random() < 0.85) {
+const curX = 89 + (1 - syringeFill) * 256;
 syringeDroplets.push({
-x: 341,
-y: 50 + (Math.random() - 0.5) * 3.2,
-vx: 110 + Math.random() * 155,
-vy: (Math.random() - 0.5) * 32,
-r: 0.75 + Math.random() * 1.35,
-life: 0.88,
-col: Math.random() < 0.35 ? '#f3c98b' : (Math.random() < 0.6 ? '#e0f2fe' : '#38bdf8')
+x: curX,
+y: 86 + (Math.random() - 0.5) * 4.0,
+vx: 36 + Math.random() * 78,
+vy: -14 + (Math.random() - 0.5) * 24,
+r: 0.7 + Math.random() * 1.15,
+life: 0.75,
+col: Math.random() < 0.4 ? '#f8c471' : (Math.random() < 0.65 ? '#6ee7b7' : '#a7f3d0')
 });
 }
 } else if (syringeFill < 1) {
@@ -10471,24 +10441,24 @@ for (let i = syringeDroplets.length - 1; i >= 0; i--) {
 const dr = syringeDroplets[i];
 dr.x += dr.vx * dt;
 dr.y += dr.vy * dt;
-dr.vy += 28 * dt;
-dr.life -= dt * 2.6;
-if (dr.life <= 0 || dr.x > 362) syringeDroplets.splice(i, 1);
+dr.vy += 18 * dt;
+dr.life -= dt * 2.8;
+if (dr.life <= 0 || dr.x > 356) syringeDroplets.splice(i, 1);
 }
-const pct = Math.max(0, Math.round(syringeFill * 100));
-syringePct.textContent = pct + '%';
+const lockPct = Math.min(100, Math.max(0, Math.round((1 - syringeFill) * 100)));
+syringePct.textContent = lockPct + '% SYNC';
 if (syringeHintLbl) {
 if (syringeHolding) {
-syringeHintLbl.textContent = lang === 'ja' ? 'PRESSURIZING… // 注入中' : 'PRESSURIZING… // KEEP HOLDING';
+syringeHintLbl.textContent = lang === 'ja' ? 'PHASE-LOCKING // 同期中・長押し維持' : 'PHASE-LOCKING // KEEP HOLDING';
 } else if (syringeFill < 0.98) {
-syringeHintLbl.textContent = lang === 'ja' ? 'HOLD UNTIL EMPTY // 空になるまで長押し' : 'HOLD UNTIL EMPTY // MAINTAIN PRESSURE';
+syringeHintLbl.textContent = lang === 'ja' ? 'HOLD TO COMPLETE SYNC // 100%まで長押し' : 'HOLD TO COMPLETE 100% PHASE LOCK';
 } else {
-syringeHintLbl.textContent = lang === 'ja' ? 'HOLD TO INJECT // 長押しで注入' : 'HOLD TO INJECT // UNTIL EMPTY';
+syringeHintLbl.textContent = lang === 'ja' ? 'HOLD TO SYNC // 長押しで信号同期' : 'HOLD TO SYNC // GATE-01';
 }
 }
-const jitterAmp = syringeHolding ? (0.45 + (1 - syringeFill) * 1.55) : 0;
-const jx = (Math.random() - 0.5) * jitterAmp * 1.6;
-const jy = (Math.random() - 0.5) * jitterAmp * 1.1;
+const jitterAmp = syringeHolding ? (0.30 + (1 - syringeFill) * 0.85) : 0;
+const jx = (Math.random() - 0.5) * jitterAmp * 1.2;
+const jy = (Math.random() - 0.5) * jitterAmp * 0.9;
 const sCtx = syringeCanvas.getContext('2d');
 drawHorizontalSyringe(sCtx, syringeFill, syringeMorph, jx, jy, ts * 0.001);
 if (syringeHolding) {
