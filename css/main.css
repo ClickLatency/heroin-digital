@@ -1858,7 +1858,7 @@ html[data-device="mobile"] .pcd-ring-copy{align-items:center}
   box-shadow:0 36px 96px rgba(0,0,0,0.92),0 0 54px rgba(16,185,129,0.16),inset 0 2px 0 rgba(253,224,138,0.28),inset 0 -8px 22px rgba(0,0,0,0.88) !important;
   background:#041512 !important;
 }
-.casino-live-env-wrap{position:absolute;inset:0;z-index:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.vip-casino-salon-stage>.casino-live-env-wrap,.casino-live-env-wrap{position:absolute !important;inset:0 !important;z-index:0 !important;width:100% !important;height:100% !important;overflow:hidden !important;border-radius:inherit !important;pointer-events:none !important}
 .casino-live-env-img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;opacity:0.56;filter:contrast(1.08) saturate(1.12);animation:casinoEnvCameraBreath 16s ease-in-out infinite}
 .casino-live-env-scrim{
   position:absolute;inset:0;
@@ -1868,6 +1868,7 @@ html[data-device="mobile"] .pcd-ring-copy{align-items:center}
 }
 .vip-casino-salon-stage .cyber-pull-stage-canvas{z-index:1}
 .vip-casino-salon-stage>*:not(.casino-live-env-wrap):not(.cyber-pull-stage-canvas){position:relative;z-index:3}
+.casino-live-pit-hud,.cd-mode-switcher{scroll-margin-top:68px}
 
 /* Live VIP Casino Pit Telemetry, Ceramic Chip Bankroll & Macau Bead-Road */
 .casino-live-pit-hud{
@@ -1929,8 +1930,9 @@ html[data-device="mobile"] .pcd-ring-copy{align-items:center}
 
 /* Gold-Trimmed Emerald Casino Felt Suit Betting Spots with Snap-On 3D Wager Chip */
 .casino-felt-bet-spots{gap:12px !important;margin:14px 0 18px !important}
-.casino-suit-spot{
+.cyber-suit-picker .casino-suit-spot,.casino-suit-spot{
   position:relative;min-width:136px;padding:11px 16px !important;border-radius:14px !important;
+  overflow:visible !important;
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   background:radial-gradient(ellipse at 50% 50%,rgba(6,54,42,0.88),rgba(3,24,20,0.95)) !important;
   border:1.5px solid rgba(248,196,113,0.45) !important;
@@ -1941,7 +1943,7 @@ html[data-device="mobile"] .pcd-ring-copy{align-items:center}
 .casino-suit-spot .suit-spot-sym{font-size:17px;color:#5EFCE8}
 .casino-suit-spot.is-red-suit .suit-spot-sym{color:#FB7185}
 .casino-suit-spot .suit-felt-chip{
-  display:none;position:absolute;top:-11px;right:-9px;padding:3px 7px;border-radius:999px;
+  display:none;position:absolute;top:-11px;right:-9px;z-index:5;padding:3px 7px;border-radius:999px;
   background:linear-gradient(135deg,#F59E0B,#B45309);border:2px dashed #FEF08A;
   color:#FFFBEB;font-size:8px;font-weight:800;letter-spacing:0.08em;
   box-shadow:0 6px 14px rgba(0,0,0,0.8),0 0 12px rgba(253,224,71,0.65);
@@ -1957,6 +1959,90 @@ html[data-device="mobile"] .pcd-ring-copy{align-items:center}
 #cardsStage .cyber-gacha-card.primary-slot,#cardsStage .cyber-gacha-card.facedown.is-armed{cursor:pointer}
 #cardsStage .cyber-gacha-card.primary-slot .cyber-facedown-hud .cyber-fd-mid,#cardsStage .cyber-gacha-card.facedown.is-armed .cyber-facedown-hud .cyber-fd-mid{color:#FDE047;text-shadow:0 0 10px rgba(253,224,71,0.75)}
 
-
-
-
+/* v65.0 - Layout, Cipher Console Specificity, Header Ticker & Plane 08 HUD Clearance Fixes */
+#portalCipherDock.portal-cipher-dock{
+  position:fixed !important;
+  top:clamp(96px,12.2vh,124px) !important;
+  bottom:auto !important;
+  right:auto !important;
+  left:50% !important;
+  transform:translateX(-50%) !important;
+  width:min(90vw,560px) !important;
+  height:auto !important;
+  max-height:none !important;
+  z-index:55 !important;
+  padding:13px 16px 14px !important;
+  border-radius:16px !important;
+  background:linear-gradient(165deg,rgba(8,15,30,0.96) 0%,rgba(4,9,20,0.98) 100%) !important;
+  border:1.5px solid rgba(248,196,113,0.82) !important;
+}
+#portalCipherDock.portal-cipher-dock.unlocked{border-color:rgba(94,252,232,0.92) !important}
+#portalCipherDock.portal-cipher-dock.hidden-portal-dock{
+  opacity:0 !important;
+  pointer-events:none !important;
+  transform:translateX(-50%) translateY(-10px) scale(0.96) !important;
+}
+#portalCipherDock.portal-cipher-dock .pcd-btns{
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  flex-direction:row !important;
+  gap:8px !important;
+}
+#portalCipherDock.portal-cipher-dock .pcd-ring-btn{
+  width:100% !important;
+  padding:9px 10px !important;
+}
+body:has(#portalCipherDock:not(.hidden-portal-dock)) .pmv-quote-wrap{
+  opacity:0 !important;
+  pointer-events:none !important;
+}
+@media (min-width: 681px){
+  .values-ticker-wrap{top:72px !important}
+  .pmv-quote-wrap{top:98px !important}
+  .optical-scale-hud{top:clamp(98px,11.2vh,114px) !important}
+}
+@media (min-width: 681px) and (max-width: 1640px){
+  #brandSubViewport{max-width:clamp(190px,23vw,340px) !important}
+  .hud-shell>header #fftMiniCanvas,.hud-shell>header #liveBpmPill,.hud-shell>header #awakeToggleBtn{display:none !important}
+  .hud-shell>header .vol-slider{width:46px !important}
+  .hud-shell>header .control-dock{gap:5px !important;padding:4px 8px !important;max-width:100%}
+  .hud-shell>header .control-dock button,.hud-shell>header .control-dock a.koan-trigger-btn{padding:4px 8px !important;font-size:9.5px !important}
+}
+html[data-plane="7"] #pmvQuoteWrap,
+html[data-plane="7"] #opticalScaleHud{
+  opacity:0 !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+}
+html[data-plane="7"] .p8-sky-bar{top:98px !important}
+html[data-plane="7"] .p8-controls-banner{top:144px !important}
+html[data-plane="7"] .p8-tools-drawer{top:146px !important}
+@media (max-width: 860px){
+  .about-trigger span.about-lbl-long{display:inline !important}
+}
+@media (max-width: 680px){
+  #portalCipherDock.portal-cipher-dock,
+  html[data-device="mobile"] #portalCipherDock.portal-cipher-dock{
+    top:calc(96px + env(safe-area-inset-top,0px)) !important;
+    bottom:auto !important;
+    right:auto !important;
+    left:50% !important;
+    transform:translateX(-50%) !important;
+    width:calc(100vw - 20px) !important;
+    padding:9px 10px 10px !important;
+  }
+  #portalCipherDock.portal-cipher-dock .pcd-btns,
+  html[data-device="mobile"] #portalCipherDock.portal-cipher-dock .pcd-btns{
+    display:grid !important;
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+    gap:5px !important;
+  }
+  #portalCipherDock.portal-cipher-dock .pcd-ring-btn,
+  html[data-device="mobile"] #portalCipherDock.portal-cipher-dock .pcd-ring-btn{
+    flex-direction:column !important;
+    align-items:center !important;
+    text-align:center !important;
+    gap:4px !important;
+    padding:7px 4px !important;
+  }
+}

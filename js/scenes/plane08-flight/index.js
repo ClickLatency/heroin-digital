@@ -7,14 +7,14 @@
 //   - FlightHud (Streamlined visitor-first Plane 08: SKY flight bar & collapsible Pro Tools drawer)
 
 import { THREE } from '../../three-runtime.js';
-import { EarthTileEngine } from './earth-tile-engine.js?v=64';
-import { Google3DTilesBridge } from './google-3dtiles-bridge.js?v=64';
-import { CityTourDirector, HERO_CITIES } from './city-tour-director.js?v=64';
-import { DroneController } from './drone-controller.js?v=64';
-import { Capture1080pController } from './capture-1080p.js?v=64';
-import { FlightHud } from './flight-hud.js?v=64';
-import { fetchLiveWeather } from './live-weather.js?v=64';
-import { setWebGpuOverlaySuppressed } from '../webgpu-tsl-layer.js?v=64';
+import { EarthTileEngine } from './earth-tile-engine.js?v=65';
+import { Google3DTilesBridge } from './google-3dtiles-bridge.js?v=65';
+import { CityTourDirector, HERO_CITIES } from './city-tour-director.js?v=65';
+import { DroneController } from './drone-controller.js?v=65';
+import { Capture1080pController } from './capture-1080p.js?v=65';
+import { FlightHud } from './flight-hud.js?v=65';
+import { fetchLiveWeather } from './live-weather.js?v=65';
+import { setWebGpuOverlaySuppressed } from '../webgpu-tsl-layer.js?v=65';
 
 const DEG2RAD = Math.PI / 180.0;
 

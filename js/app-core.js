@@ -7,7 +7,7 @@ FOUNDING_QUOTES,
 PLANE_EXAMPLES,
 EXTRA_PLANE_EXAMPLES,
 PLANE_DOCK_KEYS
-} from './data/planes-data.js?v=64';
+} from './data/planes-data.js?v=65';
 import {
 ABOUT_DOSSIER,
 DEAL_HORIZONS,
@@ -18,12 +18,12 @@ PAYMENT_CONFIG,
 ALLOWED_PAY_HOSTS,
 DISPATCH_POSTS,
 DEFAULT_SEED_VOUCHES
-} from './data/investor-data.js?v=64';
+} from './data/investor-data.js?v=65';
 import {
 MODERN_CHORDS,
 MELODIC_VOL_LADDER,
 GUITAR_PATTERNS
-} from './data/audio-patterns.js?v=64';
+} from './data/audio-patterns.js?v=65';
 import {
 renderCyberCardMarkup,
 renderCyberFacedownMarkup,
@@ -32,10 +32,10 @@ hideCyberSsrBanner,
 triggerSuitLockPulse,
 triggerCyberWarpPull,
 initCyberWarpCardsInteraction
-} from './scenes/cyber-warp-cards.js?v=64';
+} from './scenes/cyber-warp-cards.js?v=65';
 import {
 initNeoTechBonusCase
-} from './scenes/neotech-bonus-case.js?v=64';
+} from './scenes/neotech-bonus-case.js?v=65';
 import {
 initCasinoSalonPit,
 placeFreePlaySalonWager,
@@ -43,7 +43,7 @@ settleSalonOutcome,
 playCasinoTableSound,
 syncCasinoPitHud,
 stopSalonAmbience
-} from './scenes/casino-salon-pit.js?v=64';
+} from './scenes/casino-salon-pit.js?v=65';
 export function startAppCore() {
 let _activeHandSalonWager = 0;
 const BPM = 136;
@@ -5404,7 +5404,7 @@ const cube = new THREE.CubeTexture(canvases);
 cube.needsUpdate = true;
 return cube;
 }
-const pbrStudioEnv = (typeof pmremEnvTex !== 'undefined' && pmremEnvTex) ? pmremEnvTex : buildPbrStudioEnvCube();
+var pbrStudioEnv = (typeof pmremEnvTex !== 'undefined' && pmremEnvTex) ? pmremEnvTex : buildPbrStudioEnvCube();
 function buildPbrOrganicMicroTex(contrast, ribStripes) {
 const cv = document.createElement('canvas');
 cv.width = 256; cv.height = 256;
@@ -7034,7 +7034,7 @@ let _p8PendingTakeControl = false;
 const _ensurePlane08 = () => {
 if (_p8Instance) return Promise.resolve(_p8Instance);
 if (!_p8Promise) {
-_p8Promise = import('./scenes/plane08-flight/index.js?v=64')
+_p8Promise = import('./scenes/plane08-flight/index.js?v=65')
 .then((mod) => {
 _p8Instance = mod.createPlane08Flight(plane08Config);
 if (_p8WantMount && !_p8Instance.isMounted) {
@@ -7457,8 +7457,9 @@ abLbl.textContent = cm.tier === 'mobile'
 }
 document.getElementById('briefingBtn').textContent = lang === 'ja' ? '支援・出資 ↗' : 'Donate | Invest ↗';
 const awLbl = document.getElementById('awakeBtnLbl');
-if (awLbl && typeof wakeLockUserEnabled !== 'undefined') {
-awLbl.textContent = wakeLockUserEnabled
+if (awLbl) {
+const awakeOn = (typeof wakeLockUserEnabled === 'boolean') ? wakeLockUserEnabled : true;
+awLbl.textContent = awakeOn
 ? (lang === 'ja' ? '常時ON' : 'AWAKE')
 : (lang === 'ja' ? '自動消灯' : 'SLEEP OK');
 }
@@ -7931,7 +7932,7 @@ requestAnimationFrame(animate);
 const nowWallMs = performance.now();
 const rawWallDt = Math.max(0, Math.min(100, nowWallMs - lastWallClockMs));
 lastWallClockMs = nowWallMs;
-const anyModalBlocking = (aboutOpen || briefingOpen || arenaOpen || dispatchOpen || vouchOpen || koanOpen);
+const anyModalBlocking = (gateOpen || revealRunning || aboutOpen || briefingOpen || arenaOpen || dispatchOpen || vouchOpen || koanOpen);
 if (webglContextLost || document.hidden || anyModalBlocking) {
 clock.getDelta();
 return;
@@ -10046,7 +10047,7 @@ const isJa = (lang === 'ja');
 let _rtVault = window.__HEROIN_RT_VAULT || null;
 const loadRedteamVault = async () => {
 if (_rtVault) return _rtVault;
-const mod = await import('./data/redteam-vault.js?v=64');
+const mod = await import('./data/redteam-vault.js?v=65');
 _rtVault = mod.REDTEAM_GITHUB_VAULT || null;
 window.__HEROIN_RT_VAULT = _rtVault;
 return _rtVault;
@@ -10432,17 +10433,29 @@ sCtx.fill();
 }
 sCtx.restore();
 }
-function tickSyringeLoop(ts) {
-if (!syringeActivated || syringeCompleted) return;
-if (!lastSyringeTs) lastSyringeTs = ts;
-const dt = Math.min(0.05, Math.max(0.001, (ts - lastSyringeTs) / 1000));
-lastSyringeTs = ts;
-if (syringeMorph < 1) {
-syringeMorph = Math.min(1, syringeMorph + dt * 2.15);
+let syringeWallIntervalId = 0;
+function stopSyringeWallTimer() {
+if (syringeWallIntervalId) {
+clearInterval(syringeWallIntervalId);
+syringeWallIntervalId = 0;
 }
-if (syringeMorph >= 0.85) {
+}
+function stepSyringeClock() {
+if (!syringeActivated || syringeCompleted) {
+stopSyringeWallTimer();
+return;
+}
+const nowMs = performance.now();
+if (!lastSyringeTs) lastSyringeTs = nowMs;
+const rawDt = (nowMs - lastSyringeTs) / 1000;
+if (rawDt < 0.004) return;
+const dt = Math.min(0.35, rawDt);
+lastSyringeTs = nowMs;
+if (syringeMorph < 1) {
+syringeMorph = Math.min(1, syringeMorph + dt * 3.8);
+}
 if (syringeHolding) {
-const speed = 0.56 + (1 - syringeFill) * 0.28;
+const speed = 0.78 + (1 - syringeFill) * 0.36;
 syringeFill = Math.max(0, syringeFill - dt * speed);
 window.__arrivalAudioPulse = Math.max(window.__arrivalAudioPulse || 0, 0.48 + (1 - syringeFill) * 0.65);
 if (Math.random() < 0.85) {
@@ -10457,9 +10470,8 @@ life: 0.75,
 col: Math.random() < 0.4 ? '#f8c471' : (Math.random() < 0.65 ? '#6ee7b7' : '#a7f3d0')
 });
 }
-} else if (syringeFill < 1) {
+} else if (syringeMorph >= 0.85 && syringeFill < 1) {
 syringeFill = Math.min(1, syringeFill + dt * 0.16);
-}
 }
 for (let i = syringeDroplets.length - 1; i >= 0; i--) {
 const dr = syringeDroplets[i];
@@ -10484,7 +10496,7 @@ const jitterAmp = syringeHolding ? (0.30 + (1 - syringeFill) * 0.85) : 0;
 const jx = (Math.random() - 0.5) * jitterAmp * 1.2;
 const jy = (Math.random() - 0.5) * jitterAmp * 0.9;
 const sCtx = syringeCanvas.getContext('2d');
-drawHorizontalSyringe(sCtx, syringeFill, syringeMorph, jx, jy, ts * 0.001);
+drawHorizontalSyringe(sCtx, syringeFill, syringeMorph, jx, jy, nowMs * 0.001);
 if (syringeHolding) {
 const drainProg = 1 - syringeFill;
 const stepNoteIdx = Math.min(MELODIC_VOL_LADDER.length - 1, Math.floor(drainProg * MELODIC_VOL_LADDER.length));
@@ -10500,14 +10512,23 @@ playMelodicVolumeTone(pctForLadder, true, curGateVol);
 if (syringeFill <= 0.001) {
 syringeCompleted = true;
 syringeHolding = false;
+stopSyringeWallTimer();
 syringeStage.classList.remove('holding');
 runOneTimeGrandReveal(Number(gateVolSlider.value));
-return;
 }
+}
+function tickSyringeLoop() {
+if (!syringeActivated || syringeCompleted) return;
+stepSyringeClock();
+if (!syringeCompleted) {
 syringeRafId = requestAnimationFrame(tickSyringeLoop);
 }
-function activateSyringeMorph() {
-if (syringeActivated) return;
+}
+function activateSyringeMorph(autoHoldNow) {
+if (syringeActivated) {
+if (autoHoldNow) setSyringeHold(true);
+return;
+}
 syringeActivated = true;
 const chosenVol = Number(gateVolSlider.value);
 document.getElementById('volumeSlider').value = String(chosenVol);
@@ -10528,13 +10549,19 @@ col: isEdge ? '#f4a261' : (Math.random() < 0.65 ? '#00ffc6' : '#a8f0ff')
 });
 }
 }
+if (autoHoldNow) setSyringeHold(true);
 gateEnterBtn.classList.add('dissolving');
+stopSyringeWallTimer();
+lastSyringeTs = performance.now();
+syringeWallIntervalId = setInterval(stepSyringeClock, 36);
 setTimeout(() => {
 gateEnterBtn.style.display = 'none';
 syringeStage.classList.add('active');
-lastSyringeTs = 0;
+if (syringeHolding) syringeStage.classList.add('holding');
+if (!syringeCompleted) {
 syringeRafId = requestAnimationFrame(tickSyringeLoop);
-}, 180);
+}
+}, 160);
 }
 function setSyringeHold(state) {
 if (!syringeActivated || syringeCompleted) return;
@@ -10544,11 +10571,11 @@ syringeStage.classList.toggle('holding', state);
 if (syringeStage) {
 syringeStage.addEventListener('pointerdown', e => {
 e.preventDefault();
-try { syringeStage.setPointerCapture(e.pointerId); } catch (_) {}
 hapticTap(14); setSyringeHold(true);
 });
-['pointerup', 'pointercancel', 'lostpointercapture', 'pointerleave'].forEach(ev => {
-syringeStage.addEventListener(ev, () => setSyringeHold(false));
+syringeStage.addEventListener('mousedown', e => {
+e.preventDefault();
+setSyringeHold(true);
 });
 syringeStage.addEventListener('keydown', e => {
 if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); hapticTap(14); setSyringeHold(true); }
@@ -10557,6 +10584,11 @@ syringeStage.addEventListener('keyup', e => {
 if (e.code === 'Space' || e.code === 'Enter') { setSyringeHold(false); }
 });
 }
+['pointerup', 'pointercancel', 'mouseup', 'blur'].forEach(ev => {
+window.addEventListener(ev, () => {
+if (syringeHolding) setSyringeHold(false);
+}, { passive: true });
+});
 function applyGateVolumeSelection(v, forceTone) {
 const clamped = Math.max(0, Math.min(100, Math.round(Number(v) || 0)));
 gateVolSlider.value = String(clamped);
@@ -10587,8 +10619,8 @@ btn.addEventListener('click', () => {
 applyGateVolumeSelection(btn.getAttribute('data-vol'), true);
 });
 });
-let gatePuzzleUnlocked = false;
-let gateRingSteps = [1, 2, 3];
+var gatePuzzleUnlocked = false;
+var gateRingSteps = [1, 2, 3];
 const gatePuzzleBox = document.getElementById('plane01GateLock');
 const gatePuzzleTitle = document.getElementById('gatePuzzleTitle');
 const gatePuzzleStatus = document.getElementById('gatePuzzleStatus');
@@ -11435,8 +11467,13 @@ if (p >= 1) finishReveal();
 }, 40);
 requestAnimationFrame(tickReveal);
 }
+gateEnterBtn.addEventListener('pointerdown', e => {
+if (e.button !== undefined && e.button !== 0) return;
+hapticTap(14);
+activateSyringeMorph(true);
+});
 gateEnterBtn.addEventListener('click', () => {
-activateSyringeMorph();
+activateSyringeMorph(false);
 });
 const warpCanvas = document.getElementById('warpCanvas');
 const wCtx = warpCanvas.getContext('2d');
@@ -12057,8 +12094,8 @@ return { active: false, handle: '', citizenId: '', source: '' };
 function saveMemberPass(m) {
 try { localStorage.setItem(MEMBER_STORAGE_KEY, JSON.stringify(m)); } catch (_) {}
 }
-let vaultState = loadVaultState();
-let memberPass = loadMemberPass();
+var vaultState = loadVaultState();
+var memberPass = loadMemberPass();
 function grantMemberPass(handleStr, sourceLabel) {
 const cleanHandle = (handleStr || memberPass.handle || 'Sovereign Builder').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, 28) || 'Sovereign Builder';
 const cid = memberPass.citizenId || ('#' + String(18 + (parseInt(fnv1aHex(cleanHandle).slice(0, 4), 16) % 880)).padStart(3, '0'));
@@ -12635,8 +12672,7 @@ syncArenaUI();
 const dealCard1Btn = document.getElementById('dealCard1Btn');
 const flipRestBtn = document.getElementById('flipRestBtn');
 const resetFlipBtn = document.getElementById('resetFlipBtn');
-if (dealCard1Btn) {
-dealCard1Btn.addEventListener('click', e => {
+const handleDealCard1 = e => {
 if (!passHumanActionGuard(e) || flipPhase !== 'idle') return;
 _activeHandSalonWager = placeFreePlaySalonWager(arenaVerifiedMode);
 const sealBox = document.getElementById('flipAuditSealBox');
@@ -12649,8 +12685,10 @@ savePendingRoll({ code: activeReceiptCode, tier: arenaTier, card1, deck: current
 chosenSuits.clear();
 flipPhase = 'pick_suits';
 syncCardDrawCeremonyStepper('pick_suits');
+if (dealCard1Btn) {
 dealCard1Btn.disabled = true;
 dealCard1Btn.style.opacity = '0.45';
+}
 const stage = document.getElementById('cardsStage');
 const totalExtra = getExtraDrawCount();
 if (stage) {
@@ -12669,7 +12707,9 @@ b.disabled = isUsed;
 });
 const st = document.getElementById('flipStatusText');
 if (st) st.textContent = `Step 2: Your Target Number is ${RANK_LABELS[card1.rank]}! Pick ${arenaTier === 'platinum' ? '2 suits below (both must match)' : '2 suits below (matching either suit wins)'}.`;
-});
+};
+if (dealCard1Btn) {
+dealCard1Btn.addEventListener('click', handleDealCard1);
 }
 document.querySelectorAll('.suit-btn').forEach(btn => {
 btn.addEventListener('click', e => {
@@ -12689,24 +12729,30 @@ if (flipRestBtn) {
 flipRestBtn.disabled = !ready;
 flipRestBtn.style.opacity = ready ? '1' : '0.45';
 }
+document.querySelectorAll('#cardsStage .cyber-gacha-card.facedown').forEach(fc => {
+fc.classList.toggle('is-armed', ready);
+});
 const st = document.getElementById('flipStatusText');
 if (st && card1) {
 if (ready) {
 const pickedSyms = Array.from(chosenSuits).map(k => (SUIT_META[k] ? SUIT_META[k].sym : k)).join(' or ');
-st.textContent = `Step 3: Click "2. FLIP REMAINING CARDS" - any ${RANK_LABELS[card1.rank]} of ${pickedSyms} wins!`;
+st.textContent = `Step 3: Click "2. FLIP REMAINING CARDS" (or tap any facedown card) - any ${RANK_LABELS[card1.rank]} of ${pickedSyms} wins!`;
 } else {
 st.textContent = `Step 2: Your Target Number is ${RANK_LABELS[card1.rank]}! Pick 2 suits below.`;
 }
 }
 });
 });
-if (flipRestBtn) {
-flipRestBtn.addEventListener('click', async e => {
+const handleFlipRemainingCards = async e => {
 if (!passHumanActionGuard(e) || flipPhase !== 'pick_suits' || !card1) return;
+const readyNow = arenaTier === 'platinum' ? chosenSuits.size === 2 : chosenSuits.size >= 1;
+if (!readyNow) return;
 flipPhase = 'done';
 syncCardDrawCeremonyStepper('done');
+if (flipRestBtn) {
 flipRestBtn.disabled = true;
 flipRestBtn.style.opacity = '0.45';
+}
 const wasVerified = arenaVerifiedMode && verifiedRollsRemaining === 1;
 const usedCode = activeReceiptCode;
 if (wasVerified) {
@@ -12821,10 +12867,11 @@ ts: latestEntry.ts || new Date().toISOString()
 });
 }
 if (typeof syncVouchSpinAndAccountBanners === 'function') syncVouchSpinAndAccountBanners();
-});
+};
+if (flipRestBtn) {
+flipRestBtn.addEventListener('click', handleFlipRemainingCards);
 }
-if (resetFlipBtn) {
-resetFlipBtn.addEventListener('click', e => {
+const handleResetFlipDeck = e => {
 if (!passHumanActionGuard(e)) return;
 if (arenaVerifiedMode && flipPhase === 'pick_suits') {
 const st = document.getElementById('flipStatusText');
@@ -12832,8 +12879,15 @@ if (st) st.textContent = 'Card 1 is already dealt on a Verified Ticket: select y
 return;
 }
 resetFlipGame();
-});
+};
+if (resetFlipBtn) {
+resetFlipBtn.addEventListener('click', handleResetFlipDeck);
 }
+window.__heroCasinoTableActions = {
+dealCard1: handleDealCard1,
+flipRemaining: handleFlipRemainingCards,
+resetDeck: handleResetFlipDeck
+};
 const VIP_TKT_ALNUM = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const VIP_TKT_SYMS = '!@#$%&*?';
 const VIP_TKT_FULL = VIP_TKT_ALNUM + VIP_TKT_SYMS;
@@ -14187,7 +14241,7 @@ filterHoverBoost = 1400;
 queueQuantizedSoundCue('rail-perc', 320);
 });
 });
-let wakeLockUserEnabled = true;
+var wakeLockUserEnabled = true;
 let wakeLockSentinel = null;
 let keepAliveVideo = null;
 let keepAliveCanvas = null;

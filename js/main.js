@@ -1,8 +1,8 @@
-// heroin.digital v64.0 - ES Module Entrypoint (Three.js r172 + WebGPU/TSL + 35mm Backrooms In-Scene CRT Engine + Live VIP Casino Salon & Neo-Tech Bonus Unbox)
+// heroin.digital v65.0 - ES Module Entrypoint (Three.js r172 + WebGPU/TSL + 35mm Backrooms In-Scene CRT Engine + Live VIP Casino Salon & Neo-Tech Bonus Unbox)
 import { THREE } from './three-runtime.js';
-import { startAppCore } from './app-core.js?v=64';
-import { initWebGpuTslLayer } from './scenes/webgpu-tsl-layer.js?v=64';
-import { initArrivalGotyEngine } from './scenes/arrival-goty-engine.js?v=64';
+import { startAppCore } from './app-core.js?v=65';
+import { initWebGpuTslLayer } from './scenes/webgpu-tsl-layer.js?v=65';
+import { initArrivalGotyEngine } from './scenes/arrival-goty-engine.js?v=65';
 
 (function bootHeroinDigital() {
   const w = window.innerWidth || 390;

@@ -5,8 +5,8 @@
 //   - Crimson-Red / Molten-Gold "Jebait" Overdrive system (~42% of misses + 100% of real Gold hits)
 //   - 70 non-repeating verified quotes & excerpts from Ron Chernow's "Titan" (John D. Rockefeller), Warren Buffett & Lulu Cheng Meservey
 
-import { placeFreePlaySalonWager, settleSalonOutcome } from './casino-salon-pit.js?v=64';
-import { spawnCasinoChipFountain } from './cyber-warp-cards.js?v=64';
+import { placeFreePlaySalonWager, settleSalonOutcome } from './casino-salon-pit.js?v=65';
+import { spawnCasinoChipFountain } from './cyber-warp-cards.js?v=65';
 
 const ARCHIVE_QUOTES = [
   // --- 32 Excerpts & Quotes from Ron Chernow's "Titan: The Life of John D. Rockefeller, Sr." ---

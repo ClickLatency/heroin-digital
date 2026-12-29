@@ -2,7 +2,7 @@
 // Provides unique 52-card Cyberpunk Arcana artwork + live 60fps per-card motion graphics, brass dealer card-shoe
 // dealing choreography, 3D spinning gold/emerald casino chip fountains, and direct table-felt card interaction.
 
-import { playCasinoTableSound } from './casino-salon-pit.js?v=64';
+import { playCasinoTableSound } from './casino-salon-pit.js?v=65';
 
 const SUIT_CYBER_THEME = {
   S: {
@@ -951,17 +951,22 @@ export function initCyberWarpCardsInteraction() {
   };
 
   stageEl.addEventListener('click', (ev) => {
+    if (!ev || ev.isTrusted === false) return;
     const card = ev.target && ev.target.closest ? ev.target.closest('.cyber-gacha-card') : null;
     if (!card) return;
     const deal1Btn = document.getElementById('dealCard1Btn');
     const flipBtn = document.getElementById('flipRestBtn');
     const resetBtn = document.getElementById('resetFlipBtn');
+    const actions = window.__heroCasinoTableActions;
     if (card.classList.contains('primary-slot') && deal1Btn && !deal1Btn.disabled) {
-      deal1Btn.click();
+      if (actions && typeof actions.dealCard1 === 'function') actions.dealCard1(ev);
+      else deal1Btn.click();
     } else if (card.classList.contains('facedown') && flipBtn && !flipBtn.disabled) {
-      flipBtn.click();
+      if (actions && typeof actions.flipRemaining === 'function') actions.flipRemaining(ev);
+      else flipBtn.click();
     } else if (deal1Btn && deal1Btn.disabled && flipBtn && flipBtn.disabled && resetBtn) {
-      resetBtn.click();
+      if (actions && typeof actions.resetDeck === 'function') actions.resetDeck(ev);
+      else resetBtn.click();
     }
   });
 
