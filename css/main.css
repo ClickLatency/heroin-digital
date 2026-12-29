@@ -1150,14 +1150,8 @@ html[data-p8-clean-feed] #storyStage,html[data-p8-clean-feed] .values-ticker-wra
 @keyframes ue5LiveTally{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.42;transform:scale(0.88)}}
 #arrivalGate.ue5-photoreal-arrival{background:#07090d !important;display:flex !important;align-items:flex-end !important;justify-content:center !important;padding:max(8px,env(safe-area-inset-top,8px)) 12px 0 12px !important;overflow:hidden !important}
 #arrivalGate.ue5-photoreal-arrival.hidden{display:none !important}
-.ue5-viewport-hud{position:fixed;inset:0;z-index:6;pointer-events:none;user-select:none}
-.ue5-vh-corner{position:absolute;top:clamp(14px,2.1vh,22px);display:flex;flex-direction:column;gap:3px;padding:6px 10px;border-radius:4px;background:rgba(6,9,15,0.52);border:1px solid rgba(226,232,240,0.12);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-.ue5-vh-corner.tl{left:clamp(14px,2.2vw,26px);text-align:left}
-.ue5-vh-corner.tr{right:clamp(14px,2.2vw,26px);text-align:right}
-.ue5-vh-primary{display:inline-flex;align-items:center;gap:6px;font-size:9.2px;font-weight:600;letter-spacing:0.15em;color:rgba(241,245,249,0.84)}
-.ue5-vh-corner.tr .ue5-vh-primary{justify-content:flex-end}
-.ue5-vh-sub{font-size:8.2px;letter-spacing:0.13em;color:rgba(148,163,184,0.78)}
-.ue5-vh-live-dot{width:5.5px;height:5.5px;border-radius:50%;background:#E8B974;box-shadow:0 0 8px rgba(232,185,116,0.85);animation:ue5LiveTally 2.4s ease-in-out infinite}
+.ue5-viewport-hud,.ue5-vh-corner{display:none !important;opacity:0 !important;visibility:hidden !important;pointer-events:none !important}
+body:has(#arrivalGate:not(.hidden)) .hud-shell,body:has(#arrivalGate:not(.hidden)) #opticalScaleHud,body:has(#arrivalGate:not(.hidden)) #cosmosFormulaHud,body:has(#arrivalGate:not(.hidden)) #holoDock,body:has(#arrivalGate:not(.hidden)) #portalCipherDock{opacity:0 !important;pointer-events:none !important}
 #arrivalGate.ue5-photoreal-arrival.backrooms-intro .crt-monitor-shell.ue5-pvm-crt{animation:ue5CameraSettle 0.88s cubic-bezier(0.22,1,0.36,1) both}
 #arrivalGate.ue5-photoreal-arrival.crt-suck-in .crt-monitor-shell.ue5-pvm-crt{animation:crtPullIn 0.85s cubic-bezier(0.65,0,0.35,1) forwards !important}
 #arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .crt-bezel-top,#arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .crt-bezel-bottom{display:none !important}
@@ -1503,7 +1497,9 @@ html[data-p8-clean-feed] #storyStage,html[data-p8-clean-feed] .values-ticker-wra
   border-radius:2px !important;
   padding:3px 8px !important;
   color:#D1FAE5 !important;
-  font-size:8.6px !important;
+  font-size:8.8px !important;
+  letter-spacing:0.09em !important;
+  text-transform:none !important;
   text-shadow:0 0 5px rgba(52,211,153,0.30),0 1px 2px rgba(0,0,0,0.95) !important;
 }
 #arrivalGate.ue5-photoreal-arrival .vhs-osd-sec-label{
@@ -1587,4 +1583,49 @@ html[data-p8-clean-feed] #storyStage,html[data-p8-clean-feed] .values-ticker-wra
 #arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .syringe-stage{min-height:58px !important;padding:1px 0 !important}
 #arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt #injectSyringeCanvas{height:56px !important;max-height:56px !important}
 #arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .crt-kbd-hint{color:rgba(167,243,208,0.78) !important;font-size:7.9px !important;text-shadow:0 0 4px rgba(52,211,153,0.25),0 1px 2px rgba(0,0,0,0.95) !important}
+
+/* v61.0 - High-Visibility Up-Front Site Unlock Cipher Console (#portalCipherDock) */
+@keyframes pcdBeaconPulse{0%,100%{box-shadow:0 22px 60px rgba(0,0,0,0.88),0 0 28px rgba(248,196,113,0.22),inset 0 1px 0 rgba(255,255,255,0.14);border-color:rgba(248,196,113,0.74)}50%{box-shadow:0 22px 64px rgba(0,0,0,0.92),0 0 44px rgba(94,252,232,0.34),inset 0 1px 0 rgba(255,255,255,0.22);border-color:rgba(94,252,232,0.88)}}
+@keyframes pcdNudgeShake{0%,100%{transform:translateX(-50%) scale(1)}20%{transform:translateX(calc(-50% - 7px)) scale(1.025)}40%{transform:translateX(calc(-50% + 7px)) scale(1.025)}60%{transform:translateX(calc(-50% - 4px)) scale(1.015)}80%{transform:translateX(calc(-50% + 4px)) scale(1.015)}}
+.portal-cipher-dock{position:fixed !important;left:50% !important;bottom:clamp(218px,28.5vh,292px) !important;transform:translateX(-50%);z-index:48 !important;width:min(94vw,560px) !important;padding:13px 16px 14px !important;border-radius:16px !important;background:linear-gradient(165deg,rgba(8,15,30,0.95) 0%,rgba(4,9,20,0.97) 100%) !important;border:1.5px solid rgba(248,196,113,0.78) !important;animation:pcdBeaconPulse 3.2s ease-in-out infinite;transition:opacity 0.32s ease,transform 0.32s ease,border-color 0.25s ease !important}
+.portal-cipher-dock.unlocked{border-color:rgba(94,252,232,0.9) !important;animation:none !important;box-shadow:0 20px 54px rgba(0,0,0,0.85),0 0 42px rgba(52,211,153,0.38) !important}
+.portal-cipher-dock.nudge{animation:pcdNudgeShake 0.46s cubic-bezier(0.36,0.07,0.19,0.97) both !important;border-color:#FBBF24 !important;box-shadow:0 24px 70px rgba(0,0,0,0.92),0 0 56px rgba(251,191,36,0.58) !important}
+.portal-cipher-dock.hidden-portal-dock{opacity:0 !important;pointer-events:none !important;transform:translateX(-50%) translateY(14px) scale(0.96) !important;animation:none !important}
+.pcd-top-callout{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.pcd-req-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:rgba(251,113,133,0.16);border:1px solid rgba(251,113,133,0.55);color:#FECDD3;font-size:9.5px;font-weight:700;letter-spacing:0.13em}
+.portal-cipher-dock.unlocked .pcd-req-badge{background:rgba(16,185,129,0.20);border-color:rgba(94,252,232,0.72);color:#A7F3D0}
+.pcd-status{font-size:10px !important;font-weight:700 !important;letter-spacing:0.12em;padding:2px 8px;border-radius:6px;background:rgba(15,23,42,0.85);border:1px solid rgba(248,196,113,0.32);color:#F8C471}
+.pcd-head{display:flex !important;flex-direction:column !important;align-items:flex-start !important;gap:3px !important;margin-bottom:9px !important}
+.pcd-main-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(13px,1.45vw,15px);font-weight:700;line-height:1.28;letter-spacing:0.01em;color:#F8FAFC}
+.pcd-sub-hint{font-family:'Space Grotesk',sans-serif;font-size:11.5px;line-height:1.38;color:#CBD5E1}
+.pcd-energy-wrap{margin-bottom:10px}
+.pcd-energy-meta{display:flex;align-items:center;justify-content:space-between;font-size:9.2px;letter-spacing:0.12em;color:#94A3B8;margin-bottom:4px}
+.pcd-energy-track{height:6px;border-radius:999px;background:rgba(15,23,42,0.92);border:1px solid rgba(148,163,184,0.24);overflow:hidden}
+.pcd-energy-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#F59E0B,#34D399,#5EFCE8);transition:width 0.28s cubic-bezier(0.22,1,0.36,1)}
+.pcd-btns{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:8px !important}
+.pcd-ring-btn{display:flex !important;align-items:center !important;justify-content:flex-start !important;gap:9px !important;padding:9px 10px !important;border-radius:10px !important;border:1.5px solid rgba(248,196,113,0.48) !important;background:linear-gradient(180deg,rgba(17,27,48,0.96) 0%,rgba(9,15,30,0.98) 100%) !important;color:#F8FAFC !important;cursor:pointer;text-align:left;box-shadow:0 6px 16px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,0.08);transition:transform 0.14s ease,border-color 0.2s ease,background 0.2s ease,box-shadow 0.2s ease !important}
+.pcd-ring-btn.ring-cyan{border-color:rgba(56,189,248,0.52) !important}
+.pcd-ring-btn.ring-violet{border-color:rgba(167,139,250,0.52) !important}
+.pcd-ring-btn:hover{transform:translateY(-2px);border-color:#FDE68A !important;background:linear-gradient(180deg,rgba(26,40,68,0.98) 0%,rgba(13,22,42,0.99) 100%) !important;box-shadow:0 10px 22px rgba(0,0,0,0.6),0 0 16px rgba(248,196,113,0.25)}
+.pcd-ring-btn.aligned{border-color:#34D399 !important;background:linear-gradient(180deg,rgba(6,58,48,0.92) 0%,rgba(4,34,30,0.96) 100%) !important;box-shadow:0 0 18px rgba(52,211,153,0.28),inset 0 1px 0 rgba(167,243,208,0.25) !important}
+.pcd-dial-mini{position:relative;width:28px;height:28px;border-radius:50%;flex:0 0 28px;border:1.5px solid rgba(248,196,113,0.65);background:rgba(3,8,18,0.92);display:inline-flex;align-items:center;justify-content:center}
+.pcd-ring-btn.ring-cyan .pcd-dial-mini{border-color:rgba(56,189,248,0.72)}
+.pcd-ring-btn.ring-violet .pcd-dial-mini{border-color:rgba(167,139,250,0.72)}
+.pcd-ring-btn.aligned .pcd-dial-mini{border-color:#5EFCE8;background:rgba(6,44,38,0.95);box-shadow:0 0 10px rgba(94,252,232,0.45)}
+.pcd-dial-tick{position:absolute;top:-3px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:#5EFCE8;box-shadow:0 0 6px #5EFCE8}
+.pcd-dial-needle{position:absolute;left:50%;bottom:50%;width:2.4px;height:10px;border-radius:2px;background:#F8C471;transform-origin:50% 100%;transform:translateX(-50%) rotate(var(--needle-deg,90deg));transition:transform 0.24s cubic-bezier(0.22,1,0.36,1),background-color 0.2s ease}
+.pcd-ring-btn.ring-cyan .pcd-dial-needle{background:#38BDF8}
+.pcd-ring-btn.ring-violet .pcd-dial-needle{background:#A78BFA}
+.pcd-ring-btn.aligned .pcd-dial-needle{background:#5EFCE8;box-shadow:0 0 8px #5EFCE8}
+.pcd-ring-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pcd-ring-name{font-size:9.5px;font-weight:700;letter-spacing:0.08em;color:#F8FAFC;white-space:nowrap}
+.pcd-ring-action{font-size:8.6px;font-weight:600;letter-spacing:0.06em;color:#F8C471;white-space:nowrap}
+.pcd-ring-btn.ring-cyan .pcd-ring-action{color:#7DD3FC}
+.pcd-ring-btn.ring-violet .pcd-ring-action{color:#DDD6FE}
+.pcd-ring-btn.aligned .pcd-ring-action{color:#6EE7B7}
+html[data-device="mobile"] .portal-cipher-dock{bottom:calc(33dvh + 52px) !important;width:95vw !important;padding:10px 11px 11px !important}
+html[data-device="mobile"] .pcd-main-title{font-size:12.5px}
+html[data-device="mobile"] .pcd-sub-hint{font-size:10.5px}
+html[data-device="mobile"] .pcd-ring-btn{flex-direction:column !important;align-items:center !important;text-align:center !important;gap:5px !important;padding:8px 4px !important}
+html[data-device="mobile"] .pcd-ring-copy{align-items:center}
 

@@ -7,7 +7,7 @@ FOUNDING_QUOTES,
 PLANE_EXAMPLES,
 EXTRA_PLANE_EXAMPLES,
 PLANE_DOCK_KEYS
-} from './data/planes-data.js?v=60';
+} from './data/planes-data.js?v=61';
 import {
 ABOUT_DOSSIER,
 DEAL_HORIZONS,
@@ -18,12 +18,12 @@ PAYMENT_CONFIG,
 ALLOWED_PAY_HOSTS,
 DISPATCH_POSTS,
 DEFAULT_SEED_VOUCHES
-} from './data/investor-data.js?v=60';
+} from './data/investor-data.js?v=61';
 import {
 MODERN_CHORDS,
 MELODIC_VOL_LADDER,
 GUITAR_PATTERNS
-} from './data/audio-patterns.js?v=60';
+} from './data/audio-patterns.js?v=61';
 import {
 renderCyberCardMarkup,
 renderCyberFacedownMarkup,
@@ -32,7 +32,7 @@ hideCyberSsrBanner,
 triggerSuitLockPulse,
 triggerCyberWarpPull,
 initCyberWarpCardsInteraction
-} from './scenes/cyber-warp-cards.js?v=60';
+} from './scenes/cyber-warp-cards.js?v=61';
 export function startAppCore() {
 const BPM = 136;
 const STEP_SEC = 60 / BPM / 4;
@@ -499,22 +499,26 @@ const match = (val0to100 <= 1 && pv === 0) || (val0to100 > 1 && Math.abs(pv - va
 btn.classList.toggle('active', match);
 });
 }
-function playMelodicVolumeTone(val0to100, forcePlay) {
+function playMelodicVolumeTone(val0to100, forcePlay, fixedGainPct) {
 const clamped = Math.max(0, Math.min(100, Number(val0to100) || 0));
+const lockVolumeUi = (typeof fixedGainPct === 'number');
+const gainVal = lockVolumeUi ? Math.max(0, Math.min(100, Number(fixedGainPct) || 0)) : clamped;
 const activeBar = audioRunning ? (Math.floor(currentStep / 16) % 4) : 0;
 const activeChord = MODERN_CHORDS[activeBar] || MODERN_CHORDS[0];
 const ladderIdx = clamped <= 1 ? -1 : Math.min(MELODIC_VOL_LADDER.length - 1, Math.floor(((clamped - 1) / 99) * MELODIC_VOL_LADDER.length));
 const entry = ladderIdx >= 0 ? MELODIC_VOL_LADDER[ladderIdx] : null;
+if (!lockVolumeUi) {
 updateGateAudioVisualMeter(clamped, entry, activeChord.name);
-if (clamped <= 1 || !entry) {
-lastVolLadderIdx = -1;
+}
+if (gainVal <= 1 || clamped <= 1 || !entry) {
+if (!lockVolumeUi) lastVolLadderIdx = -1;
 return;
 }
 const nowMs = performance.now();
 if (!forcePlay && ladderIdx === lastVolLadderIdx && (nowMs - lastVolToneMs) < 120) return;
 if (!forcePlay && (nowMs - lastVolToneMs) < 52) return;
 lastVolToneMs = nowMs;
-lastVolLadderIdx = ladderIdx;
+if (!lockVolumeUi) lastVolLadderIdx = ladderIdx;
 if (!audioCtx && !initModernAudio()) return;
 if (audioCtx.state === 'suspended') {
 try { audioCtx.resume(); } catch (_) {}
@@ -544,7 +548,7 @@ graceHz = chordPool[Math.max(0, ladderIdx - 2)] || (leadHz * 0.75);
 } else {
 graceHz = MELODIC_VOL_LADDER[Math.max(0, ladderIdx - 2)].hz;
 }
-const norm = Math.max(0.06, Math.min(1, clamped / 100));
+const norm = Math.max(0.04, Math.min(1, gainVal / 100));
 const t0 = audioCtx.currentTime + 0.004;
 const carrier = audioCtx.createOscillator();
 const mod = audioCtx.createOscillator();
@@ -7018,7 +7022,7 @@ let _p8PendingTakeControl = false;
 const _ensurePlane08 = () => {
 if (_p8Instance) return Promise.resolve(_p8Instance);
 if (!_p8Promise) {
-_p8Promise = import('./scenes/plane08-flight/index.js?v=60')
+_p8Promise = import('./scenes/plane08-flight/index.js?v=61')
 .then((mod) => {
 _p8Instance = mod.createPlane08Flight(plane08Config);
 if (_p8WantMount && !_p8Instance.isMounted) {
@@ -7798,12 +7802,20 @@ renderCards(copy);
 renderHoloDock(activePlaneIdx);
 updateFoundingQuote(activePlaneIdx);
 });
+let _lastCipherWheelNudgeMs = 0;
 window.addEventListener('wheel', e => {
 if (e.target && e.target.closest) {
 const vPort = e.target.closest('.autoscroll-v-port.is-overflowing');
 if (vPort && typeof window.__manualScrubAutoScroll === 'function') {
 window.__manualScrubAutoScroll(vPort, e.deltaY);
 return;
+}
+}
+if (!gateOpen && !revealRunning && activePlaneIdx === 0 && typeof gatePuzzleUnlocked !== 'undefined' && !gatePuzzleUnlocked && e.deltaY > 28 && planeElapsed >= 10.5) {
+const nowMs = performance.now();
+if (nowMs - _lastCipherWheelNudgeMs > 2200) {
+_lastCipherWheelNudgeMs = nowMs;
+if (typeof promptSolveGateCipher === 'function') promptSolveGateCipher();
 }
 }
 spotlightReadingHold = false;
@@ -10022,7 +10034,7 @@ const isJa = (lang === 'ja');
 let _rtVault = window.__HEROIN_RT_VAULT || null;
 const loadRedteamVault = async () => {
 if (_rtVault) return _rtVault;
-const mod = await import('./data/redteam-vault.js?v=60');
+const mod = await import('./data/redteam-vault.js?v=61');
 _rtVault = mod.REDTEAM_GITHUB_VAULT || null;
 window.__HEROIN_RT_VAULT = _rtVault;
 return _rtVault;
@@ -10181,7 +10193,7 @@ function syncGateCopy() {
 const cm = getClientMode();
 const isJa = (lang === 'ja');
 const stEl = document.getElementById('gateStatusText');
-if (stEl) stEl.textContent = isJa ? '全8次元 · 進化するジャズ交響スコア準備完了' : '8 WORLDS · EVOLVING JAZZ-SYMPHONIC SCORE';
+if (stEl) stEl.textContent = isJa ? '全8次元 · Welcome to Kazz’s Playground' : '8 WORLDS · Welcome to Kazz’s Playground';
 document.getElementById('gateHeadline').textContent = isJa
 ? '8つの次元と、進化する音楽の航海へ'
 : 'Enter Eight Worlds & Four Evolving Musical Movements';
@@ -10469,7 +10481,7 @@ window.__lastSyringeNoteIdx = stepNoteIdx;
 const curGateVol = Number(gateVolSlider.value || 0);
 if (curGateVol > 1) {
 const pctForLadder = Math.round(((stepNoteIdx + 0.5) / MELODIC_VOL_LADDER.length) * 99) + 1;
-playMelodicVolumeTone(Math.min(100, Math.max(8, Math.round(curGateVol * 0.4 + pctForLadder * 0.6))), true);
+playMelodicVolumeTone(pctForLadder, true, curGateVol);
 }
 }
 }
@@ -10572,14 +10584,15 @@ const gateActionSlotEl = document.getElementById('gateActionSlot');
 const gateDialCoreEl = document.getElementById('gateDialCore');
 function playGatePuzzleChime(ringIdx, unlockedNow) {
 try {
-const vol = Math.max(20, Number(gateVolSlider.value) || 65);
+const activeVol = Number((document.getElementById('volumeSlider') || gateVolSlider || {}).value || 0);
+if (activeVol <= 1) return;
 if (unlockedNow) {
-playMelodicVolumeTone(65, true);
-setTimeout(() => playMelodicVolumeTone(82, true), 110);
-setTimeout(() => playMelodicVolumeTone(100, true), 230);
+playMelodicVolumeTone(65, true, activeVol);
+setTimeout(() => playMelodicVolumeTone(82, true, activeVol), 110);
+setTimeout(() => playMelodicVolumeTone(100, true, activeVol), 230);
 } else {
 const noteVols = [28, 65, 82];
-playMelodicVolumeTone(noteVols[ringIdx % 3] || vol, true);
+playMelodicVolumeTone(noteVols[ringIdx % 3] || 65, true, activeVol);
 }
 } catch (_) {}
 }
@@ -10587,6 +10600,8 @@ function renderGatePuzzle() {
 const isJa = (lang === 'ja');
 const allAligned = gateRingSteps.every(s => (s % 4) === 0);
 gatePuzzleUnlocked = allAligned;
+const _alCnt = gateRingSteps.filter(s => (s % 4) === 0).length;
+const _pct = Math.round((_alCnt / 3) * 100);
 for (let r = 0; r < 3; r++) {
 const deg = (gateRingSteps[r] % 4) * 90;
 const aligned = (gateRingSteps[r] % 4) === 0;
@@ -10606,35 +10621,61 @@ gateDialCoreEl.setAttribute('stroke', allAligned ? '#5EFCE8' : '#F8C471');
 if (gatePuzzleBox) gatePuzzleBox.classList.toggle('unlocked', allAligned);
 if (gateActionSlotEl) gateActionSlotEl.classList.remove('gate-locked');
 if (gatePuzzleBox) gatePuzzleBox.classList.toggle('hidden-lock', allAligned || activePlaneIdx !== 0);
-if (gatePuzzleTitle) {
-gatePuzzleTitle.textContent = allAligned
-? (isJa ? 'ゲート解除完了 // 突入可能 ✦' : 'GATE CIPHER SOLVED // READY TO ENTER ✦')
-: (isJa ? 'ゲート解除パズル // 3つの光を12時に揃えよ' : 'GATE CIPHER // ALIGN ALL 3 BEACONS TO 12 O\'CLOCK');
-}
 if (typeof syncPlaneRailLocks === 'function') syncPlaneRailLocks(allAligned);
-const pcdTitle = document.getElementById('pcdTitle');
-const pcdStatus = document.getElementById('pcdStatus');
-if (pcdTitle) pcdTitle.textContent = allAligned
-? (isJa ? 'ゲート解放完了 // デジタル領域へ接続 ✦' : 'BARRIER OPEN // CROSSING INTO REALM ✦')
-: (isJa ? 'ゲート境界 // 3つのリングを12時に揃えて開く' : 'GATE BARRIER // ALIGN 3 EMBEDDED RINGS TO 12 O\'CLOCK');
-if (pcdStatus) {
-pcdStatus.textContent = allAligned ? (isJa ? '解放済 · 全機関稼働 ✦' : 'OPEN · FULL POWER ✦') : (isJa ? '施錠中' : 'SEALED');
-pcdStatus.style.color = allAligned ? '#5EFCE8' : '#FB7185';
+const pcdDock = document.getElementById('portalCipherDock');
+if (pcdDock) pcdDock.classList.toggle('unlocked', allAligned);
+const pcdReq = document.getElementById('pcdReqBadge');
+if (pcdReq) {
+pcdReq.textContent = allAligned
+? (isJa ? '✦ 全8次元ロック解除完了' : '✦ ALL 8 PLANES UNLOCKED')
+: (isJa ? '🔒 必須操作 · 第02〜08層ロック中' : '🔒 REQUIRED TO UNLOCK PLANES 02 - 08');
 }
-const _alCnt = gateRingSteps.filter(s => (s % 4) === 0).length;
-const _pct = Math.round((_alCnt / 3) * 100);
+const pcdTitle = document.getElementById('pcdTitle');
+if (pcdTitle) pcdTitle.textContent = allAligned
+? (isJa ? 'ゲート解放完了 // 全8次元の航海が解放されました ✦' : 'Site Unlocked // All 8 Operational Worlds Are Now Open ✦')
+: (isJa ? 'サイト全体を解放：3つの暗号リングをすべて12時（▲）に揃えてください' : 'Unlock the Rest of the Site: Align All 3 Cipher Rings to 12:00 ▲');
+const pcdSub = document.getElementById('pcdSubHint');
+if (pcdSub) pcdSub.textContent = allAligned
+? (isJa ? 'スクロールまたは左のレールから任意の次元へ移動できます。' : 'Scroll down or select any Plane 02 - 08 on the left rail to explore.')
+: (isJa ? '下の3つのリングボタンをクリックして90°ずつ回転させ、針を真上（12時）に揃えると解放されます。' : 'Click each ring below to rotate 90° until all three needles point straight up to 12 o\'clock.');
+const pcdStatus = document.getElementById('pcdStatus');
+if (pcdStatus) {
+pcdStatus.textContent = allAligned ? (isJa ? '3 / 3 完了 ✦' : '3 / 3 UNLOCKED ✦') : (isJa ? `${_alCnt} / 3 揃い` : `${_alCnt} / 3 ALIGNED`);
+pcdStatus.style.color = allAligned ? '#5EFCE8' : '#F8C471';
+}
 const _gl = document.getElementById('pcdGearLabel');
 const _ep = document.getElementById('pcdEnergyPct');
 const _ef = document.getElementById('pcdEnergyFill');
-if (_gl) _gl.textContent = isJa ? `歯車連動: ${_alCnt} / 3 段階` : `GEARS COUPLED: ${_alCnt} / 3 TIERS`;
-if (_ep) { _ep.textContent = `${_pct}% PWR`; _ep.style.color = _alCnt === 3 ? '#5EFCE8' : '#F8C471'; }
+if (_gl) _gl.textContent = isJa ? `暗号解除進捗: ${_alCnt} / 3 リング完了` : `CIPHER PROGRESS: ${_alCnt} / 3 RINGS LOCKED`;
+if (_ep) { _ep.textContent = isJa ? `${_pct}% 解放` : `${_pct}% UNLOCKED`; _ep.style.color = _alCnt === 3 ? '#5EFCE8' : '#F8C471'; }
 if (_ef) _ef.style.width = `${_pct}%`;
+const ringNamesEn = ['RING 01 · GOLD', 'RING 02 · CYAN', 'RING 03 · VIOLET'];
+const ringNamesJa = ['リング01 · 金', 'リング02 · 蒼', 'リング03 · 紫'];
 for (let pr = 0; pr < 3; pr++) {
-const al = (gateRingSteps[pr] % 4) === 0;
+const stepMod = (gateRingSteps[pr] % 4);
+const al = (stepMod === 0);
+const deg = stepMod * 90;
 const pb = document.getElementById('pcdRingBtn' + pr);
+const pn = document.getElementById('pcdRingName' + pr);
 const ps = document.getElementById('pcdRingState' + pr);
+const needle = document.getElementById('pcdNeedle' + pr);
 if (pb) pb.classList.toggle('aligned', al);
-if (ps) ps.textContent = al ? (isJa ? '✓ 揃った' : '✓ LOCKED') : '↻ 90°';
+if (pn) pn.textContent = isJa ? ringNamesJa[pr] : ringNamesEn[pr];
+if (needle) needle.style.setProperty('--needle-deg', `${deg}deg`);
+if (ps) {
+const clicksLeft = (4 - stepMod) % 4;
+ps.textContent = al
+? (isJa ? '✓ 12時ロック済' : '✓ LOCKED 12:00')
+: (isJa ? `クリックで回転 (${clicksLeft}回) ↻` : `CLICK (${clicksLeft}×) ↻`);
+}
+}
+const cueTxt = document.getElementById('scrollCueText');
+if (cueTxt) {
+if (!allAligned && activePlaneIdx === 0) {
+cueTxt.textContent = isJa ? '🔒 上の3つの暗号リングを揃えて第02〜08層を解放' : '🔒 Align the 3 Cipher Rings above to unlock Planes 02 - 08';
+} else {
+cueTxt.textContent = isJa ? 'スクロール ↓ 加速 · ↑ 減速 / 逆再生' : 'Scroll ↓ faster · ↑ slow / rewind';
+}
 }
 if (gatePuzzleStatus) {
 gatePuzzleStatus.textContent = allAligned ? (isJa ? '解除済 ✦' : 'UNLOCKED ✦') : (isJa ? '施錠中' : 'LOCKED');
@@ -10666,19 +10707,23 @@ _prevRailUnlocked = unlocked;
 }
 let _promptTimer = null;
 function promptSolveGateCipher() {
-const lockEl = document.getElementById('plane01GateLock');
-const promptEl = document.getElementById('plane01EnterPrompt');
-if (lockEl) {
-lockEl.classList.remove('nudge');
-void lockEl.offsetWidth;
-lockEl.classList.add('nudge');
-}
-if (promptEl) {
-promptEl.classList.add('show');
+const pcdDock = document.getElementById('portalCipherDock');
+if (pcdDock) {
+pcdDock.classList.remove('hidden-portal-dock', 'nudge');
+void pcdDock.offsetWidth;
+pcdDock.classList.add('nudge');
 clearTimeout(_promptTimer);
-_promptTimer = setTimeout(() => promptEl.classList.remove('show'), 2600);
+_promptTimer = setTimeout(() => pcdDock.classList.remove('nudge'), 900);
 }
-try { playMelodicVolumeTone(28, true); } catch (_) {}
+if (typeof showUnlockToast === 'function') {
+showUnlockToast(lang === 'ja'
+? '🔒 先に中央の3つの暗号リングをクリックして12時（▲）に揃え、第02〜08層を解放してください'
+: '🔒 Align all 3 Cipher Rings in the center console to 12:00 ▲ to unlock Planes 02 - 08');
+}
+try {
+const activeVol = Number((document.getElementById('volumeSlider') || gateVolSlider || {}).value || 0);
+if (activeVol > 1) playMelodicVolumeTone(28, true, activeVol);
+} catch (_) {}
 }
 const p1EnterBtn = document.getElementById('plane01EnterBtn');
 if (p1EnterBtn) {
@@ -11136,6 +11181,7 @@ e.preventDefault();
 crtFocusIdx = (crtFocusIdx + 2) % 3;
 syncCrtFocus();
 } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+if (syringeActivated || syringeHolding) return;
 if (crtFocusIdx === 0) {
 e.preventDefault();
 const targetBtn = document.getElementById(lang === 'en' ? 'gateLangJa' : 'gateLangEn');
@@ -11148,11 +11194,19 @@ const next = Math.max(0, Math.min(pads.length - 1, (cur < 0 ? 2 : cur) + (e.key 
 if (pads[next]) pads[next].click();
 }
 } else if (e.key === 'Enter' || e.key === ' ') {
-if (crtFocusIdx === 2) {
+if (syringeActivated) {
+e.preventDefault();
+setSyringeHold(true);
+} else if (crtFocusIdx === 2) {
 e.preventDefault();
 const eb = document.getElementById('gateEnterBtn');
 if (eb) eb.click();
 }
+}
+});
+window.addEventListener('keyup', e => {
+if ((e.key === 'Enter' || e.key === ' ') && syringeActivated) {
+setSyringeHold(false);
 }
 });
 setTimeout(syncCrtFocus, 400);
