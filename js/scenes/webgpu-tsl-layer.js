@@ -7,7 +7,7 @@
 //   - Unified Linear-HDR Aerial Perspective shader injection on terrain & 3D buildings with radial 7x7 grid
 //     perimeter feathering, satellite path-radiance calibration, coastal water harmonization & cliff rock relief
 
-import { THREE, HERO_THREE_ENGINE, initWebGpuTslBridge } from '../three-runtime.js?v=66';
+import { THREE, HERO_THREE_ENGINE, initWebGpuTslBridge } from '../three-runtime.js?v=67';
 
 let _overlayCanvas = null;
 

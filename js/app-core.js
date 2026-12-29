@@ -1,4 +1,4 @@
-import { THREE, createDracoGltfLoader } from './three-runtime.js?v=66';
+import { THREE, createDracoGltfLoader } from './three-runtime.js?v=67';
 import {
 PLANE_MARKET_STATS,
 PLANES,
@@ -7,7 +7,7 @@ FOUNDING_QUOTES,
 PLANE_EXAMPLES,
 EXTRA_PLANE_EXAMPLES,
 PLANE_DOCK_KEYS
-} from './data/planes-data.js?v=66';
+} from './data/planes-data.js?v=67';
 import {
 ABOUT_DOSSIER,
 DEAL_HORIZONS,
@@ -18,12 +18,12 @@ PAYMENT_CONFIG,
 ALLOWED_PAY_HOSTS,
 DISPATCH_POSTS,
 DEFAULT_SEED_VOUCHES
-} from './data/investor-data.js?v=66';
+} from './data/investor-data.js?v=67';
 import {
 MODERN_CHORDS,
 MELODIC_VOL_LADDER,
 GUITAR_PATTERNS
-} from './data/audio-patterns.js?v=66';
+} from './data/audio-patterns.js?v=67';
 import {
 renderCyberCardMarkup,
 renderCyberFacedownMarkup,
@@ -32,10 +32,10 @@ hideCyberSsrBanner,
 triggerSuitLockPulse,
 triggerCyberWarpPull,
 initCyberWarpCardsInteraction
-} from './scenes/cyber-warp-cards.js?v=66';
+} from './scenes/cyber-warp-cards.js?v=67';
 import {
 initNeoTechBonusCase
-} from './scenes/neotech-bonus-case.js?v=66';
+} from './scenes/neotech-bonus-case.js?v=67';
 import {
 initCasinoSalonPit,
 placeFreePlaySalonWager,
@@ -43,7 +43,10 @@ settleSalonOutcome,
 playCasinoTableSound,
 syncCasinoPitHud,
 stopSalonAmbience
-} from './scenes/casino-salon-pit.js?v=66';
+} from './scenes/casino-salon-pit.js?v=67';
+import {
+createCanvas2dWorldFallback
+} from './scenes/canvas2d-worlds-fallback.js?v=67';
 export function startAppCore() {
 let _activeHandSalonWager = 0;
 const BPM = 136;
@@ -1414,25 +1417,16 @@ document.documentElement.setAttribute('data-device', _initDev);
 document.documentElement.setAttribute('data-plane', '0');
 const _initFov = _initDev === 'mobile' ? 63 : (_initDev === 'tablet' ? 58 : 56);
 const camera = new THREE.PerspectiveCamera(_initFov, _initW / Math.max(1, window.innerHeight), 0.1, 260);
+let fallback2dEngine = null;
 const renderer = (function createResilientRenderer() {
-try { return new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' }); } catch (_) {}
-try { return new THREE.WebGLRenderer({ antialias: false, alpha: false }); } catch (err) {
-console.warn('[heroin.digital] WebGL fallback canvas active:', err);
-const fbCv = document.createElement('canvas');
-let _fbPr = 1;
-return {
-domElement: fbCv,
-shadowMap: { enabled: false, type: 0 },
-capabilities: { getMaxAnisotropy: () => 1 },
-getContext: () => null,
-getPixelRatio: () => _fbPr,
-setPixelRatio: (p) => { _fbPr = p || 1; },
-setSize: (w, h) => { fbCv.width = Math.max(1, w); fbCv.height = Math.max(1, h); },
-setClearColor: () => {},
-setRenderTarget: () => {},
-render: () => {}
-};
+const _probe = document.createElement('canvas');
+const _hasGl = !!(_probe.getContext('webgl2') || _probe.getContext('webgl'));
+if (_hasGl) {
+try { return new THREE.WebGLRenderer({ antialias: true, alpha: false }); } catch (_) {}
+try { return new THREE.WebGLRenderer({ antialias: false, alpha: false }); } catch (_) {}
 }
+fallback2dEngine = createCanvas2dWorldFallback();
+return fallback2dEngine;
 })();
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.35));
 renderer.setSize(window.innerWidth, window.innerHeight);
@@ -7053,7 +7047,7 @@ let _p8PendingTakeControl = false;
 const _ensurePlane08 = () => {
 if (_p8Instance) return Promise.resolve(_p8Instance);
 if (!_p8Promise) {
-_p8Promise = import('./scenes/plane08-flight/index.js?v=66')
+_p8Promise = import('./scenes/plane08-flight/index.js?v=67')
 .then((mod) => {
 _p8Instance = mod.createPlane08Flight(plane08Config);
 if (_p8WantMount && !_p8Instance.isMounted) {
@@ -7928,13 +7922,21 @@ optUniforms.uRes.value.set(vw, window.innerHeight);
 applyLanguageChrome();
 });
 let webglContextLost = false;
-if (renderer && renderer.domElement && renderer.domElement.addEventListener) {
+if (renderer && !renderer.isFallback2D && renderer.domElement && renderer.domElement.addEventListener) {
 renderer.domElement.addEventListener('webglcontextlost', e => {
 if (e && e.preventDefault) e.preventDefault();
 webglContextLost = true;
+if (!fallback2dEngine) {
+fallback2dEngine = createCanvas2dWorldFallback();
+if (host && !fallback2dEngine.domElement.parentElement) host.appendChild(fallback2dEngine.domElement);
+}
 }, false);
 renderer.domElement.addEventListener('webglcontextrestored', () => {
 webglContextLost = false;
+if (fallback2dEngine && fallback2dEngine.domElement.parentElement) {
+fallback2dEngine.domElement.remove();
+fallback2dEngine = null;
+}
 }, false);
 }
 const clock = new THREE.Clock();
@@ -7952,8 +7954,22 @@ const nowWallMs = performance.now();
 const rawWallDt = Math.max(0, Math.min(100, nowWallMs - lastWallClockMs));
 lastWallClockMs = nowWallMs;
 const anyModalBlocking = (gateOpen || revealRunning || aboutOpen || briefingOpen || arenaOpen || dispatchOpen || vouchOpen || koanOpen);
-if (webglContextLost || document.hidden || anyModalBlocking) {
+if (document.hidden || anyModalBlocking) {
 clock.getDelta();
+return;
+}
+if (webglContextLost && fallback2dEngine) {
+const dtFb = Math.min(clock.getDelta(), 0.05);
+uTime.value += dtFb;
+fallback2dEngine.setSize(window.innerWidth, window.innerHeight);
+fallback2dEngine.renderFallbackWorld({
+time: uTime.value,
+planeIdx: activePlaneIdx,
+lookX: curLookX,
+lookY: curLookY,
+gateRingSteps,
+gatePuzzleUnlocked
+});
 return;
 }
 const dt = Math.min(clock.getDelta(), 0.05);
@@ -9479,6 +9495,16 @@ const _ldBloomK = (typeof window.__lookdevBloomScale === 'number' ? window.__loo
 optUniforms.uBloom.value = (0.34 + kickPulse * 0.06 + (activePlaneIdx === 2 ? 0.10 : 0.0)) * _ldBloomK;
 optUniforms.uVignette.value = activePlaneIdx === 3 ? 0.48 : 0.24;
 optUniforms.uPunch.value = transitionPunch;
+if (renderer && renderer.isFallback2D && typeof renderer.renderFallbackWorld === 'function') {
+renderer.renderFallbackWorld({
+time: uTime.value,
+planeIdx: activePlaneIdx,
+lookX: curLookX,
+lookY: curLookY,
+gateRingSteps,
+gatePuzzleUnlocked
+});
+} else {
 try {
 const useOptPost = (activePlaneIdx === 7)
 ? (pmvTransActive || transitionPunch > 0.012)
@@ -9495,6 +9521,7 @@ renderer.render(scene, camera);
 } catch (_) {
 renderer.setRenderTarget(null);
 renderer.render(scene, camera);
+}
 }
 }
 (function initLookDevStudio() {
@@ -10066,7 +10093,7 @@ const isJa = (lang === 'ja');
 let _rtVault = window.__HEROIN_RT_VAULT || null;
 const loadRedteamVault = async () => {
 if (_rtVault) return _rtVault;
-const mod = await import('./data/redteam-vault.js?v=66');
+const mod = await import('./data/redteam-vault.js?v=67');
 _rtVault = mod.REDTEAM_GITHUB_VAULT || null;
 window.__HEROIN_RT_VAULT = _rtVault;
 return _rtVault;

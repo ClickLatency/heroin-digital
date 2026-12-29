@@ -2,7 +2,7 @@
 // Provides unique 52-card Cyberpunk Arcana artwork + live 60fps per-card motion graphics, brass dealer card-shoe
 // dealing choreography, 3D spinning gold/emerald casino chip fountains, and direct table-felt card interaction.
 
-import { playCasinoTableSound } from './casino-salon-pit.js?v=66';
+import { playCasinoTableSound } from './casino-salon-pit.js?v=67';
 
 const SUIT_CYBER_THEME = {
   S: {
