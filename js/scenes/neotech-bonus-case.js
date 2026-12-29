@@ -1,10 +1,12 @@
-// heroin.digital v63.0 - Bonus Draw: High-Drama Neo-Tech Case-Opening, Crimson/Gold Jebait & 70-Quote Operator Archive
+// heroin.digital v64.0 - Bonus Draw: VIP Casino Jackpot Neo-Tech Case-Opening, Crimson/Gold Jebait & 70-Quote Operator Archive
 // Features:
+//   - Integrated with Live VIP High-Roller Casino Salon Bankroll, Macau Bead-Road Scoreboard & Progressive Jackpot Multipliers (100x -> 10,000x)
 //   - Drawn-out 8.15s 2-stage cinematic deceleration crawl (2.65s Turbo) across 78 tiles for maximum endgame suspense
-//   - Crimson-Red / Molten-Gold "Jebait" Overdrive system (~42% of misses + 100% of real Gold hits): false anomaly alarm,
-//     rising heartbeat harmonic riser, millimeter overshoot / 6px shortfall teases, and power-down slip audio
-//   - 5 Selectable Neo-Tech Vault Cases calibrated across CS2 Knife/Glove Gold odds (0.01% Well-Worn -> 1.00% Factory New)
+//   - Crimson-Red / Molten-Gold "Jebait" Overdrive system (~42% of misses + 100% of real Gold hits)
 //   - 70 non-repeating verified quotes & excerpts from Ron Chernow's "Titan" (John D. Rockefeller), Warren Buffett & Lulu Cheng Meservey
+
+import { placeFreePlaySalonWager, settleSalonOutcome } from './casino-salon-pit.js?v=64';
+import { spawnCasinoChipFountain } from './cyber-warp-cards.js?v=64';
 
 const ARCHIVE_QUOTES = [
   // --- 32 Excerpts & Quotes from Ron Chernow's "Titan: The Life of John D. Rockefeller, Sr." ---
@@ -1294,6 +1296,7 @@ export function triggerNeoTechUnbox() {
   setJebaitAlertState(stageWrap, reelViewport, chestHero, jebaitBanner, null, '');
 
   const activeCase = NEOTECH_CASES[_selectedCaseIdx] || NEOTECH_CASES[2];
+  const spinWager = placeFreePlaySalonWager(false);
   if (unboxBtn) {
     unboxBtn.disabled = true;
     unboxBtn.textContent = `UNSEALING ${activeCase.code} // MAGNETIC LOCKS DISENGAGED...`;
@@ -1494,10 +1497,27 @@ export function triggerNeoTechUnbox() {
       }
 
       playNeoTechUnlatchReveal(isGoldWin, triggerJebait);
-      if (isGoldWin && typeof window.__fireArenaWinSparks === 'function') {
-        const rc = reelViewport.getBoundingClientRect();
-        window.__fireArenaWinSparks(rc.left + rc.width * 0.5, rc.top + rc.height * 0.5, 86);
+      const jackpotMult = Math.round(100 / Math.max(0.01, activeCase.oddsPct));
+      if (isGoldWin) {
+        spawnCasinoChipFountain(undefined, undefined, 42);
+        if (typeof window.__fireArenaWinSparks === 'function') {
+          const rc = reelViewport.getBoundingClientRect();
+          window.__fireArenaWinSparks(rc.left + rc.width * 0.5, rc.top + rc.height * 0.5, 86);
+        }
       }
+      settleSalonOutcome({
+        wager: spinWager,
+        won: isGoldWin,
+        multiplier: isGoldWin ? jackpotMult : 0,
+        beadLabel: isGoldWin ? `★ ${activeCase.code} GOLD` : (triggerJebait ? `⚠️ ${finalOutcome.id}` : `📦 ${finalOutcome.id}`),
+        beadKind: isGoldWin ? 'gold' : (triggerJebait ? 'jebait' : 'quote'),
+        dealerCall: isGoldWin
+          ? `JACKPOT!! Table 01 unboxed ${activeCase.artifactTitle} (${jackpotMult}× Salon Jackpot)!`
+          : (triggerJebait
+              ? `PIT BOSS: Close call! Laser slipped past rarity border into ${finalOutcome.id} (${finalOutcome.authorLabel}).`
+              : `DEALER: Unlocked ${finalOutcome.id} (${finalOutcome.authorLabel}).`),
+        isOfficialTicket: false
+      });
 
       if (unboxBtn) {
         unboxBtn.disabled = false;

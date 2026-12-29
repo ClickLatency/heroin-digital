@@ -1,6 +1,8 @@
-// heroin.digital v58.0 - Cyberpunk x Honkai: Star Rail / Genshin Warp 52-Card Draw Engine
-// Provides unique 52-card Cyberpunk Arcana artwork + SVG vector mandalas, 3D Light-Cone holographic tilt,
-// real-time 60fps Astral Star-Rail Warp Meteor & Rarity Sky-Pillar canvas VFX, and Web Audio pull chimes.
+// heroin.digital v64.0 - Live VIP High-Roller Casino Salon x Cyberpunk Astral 52-Card Draw Engine
+// Provides unique 52-card Cyberpunk Arcana artwork + live 60fps per-card motion graphics, brass dealer card-shoe
+// dealing choreography, 3D spinning gold/emerald casino chip fountains, and direct table-felt card interaction.
+
+import { playCasinoTableSound } from './casino-salon-pit.js?v=64';
 
 const SUIT_CYBER_THEME = {
   S: {
@@ -215,8 +217,8 @@ export function renderCyberFacedownMarkup(slotNum, isPrimaryTarget = false, isAr
       </div>
       <div class="cyber-facedown-hud">
         <span class="cyber-fd-top mono">${hexSlot}</span>
-        <span class="cyber-fd-mid mono">${isArmed ? 'ARMED ✦' : `CARD ${slotNum}`}</span>
-        <span class="cyber-fd-bot mono">${isPrimaryTarget ? 'TARGET LOCK' : (isArmed ? 'READY TO WARP' : 'STANDBY')}</span>
+        <span class="cyber-fd-mid mono">${isPrimaryTarget ? 'TAP TO DEAL ✦' : (isArmed ? 'TAP TO FLIP ✦' : `CARD ${slotNum}`)}</span>
+        <span class="cyber-fd-bot mono">${isPrimaryTarget ? 'DEALER SHOE' : (isArmed ? 'WAGER LOCKED' : 'PLACE SUIT BET')}</span>
       </div>
     </div>
   </div>`;
@@ -235,22 +237,54 @@ const _meteors = [];
 const _pillars = [];
 const _rings = [];
 const _shards = [];
+const _flyingChips = [];
 let _stageFlashAlpha = 0;
 let _stageFlashColor = '255, 230, 140';
 let _ssrBannerTimer = 0;
 
 function ensureAmbientStars(w, h) {
-  if (_ambientStars.length >= 64) return;
+  if (_ambientStars.length >= 56) return;
   _ambientStars.length = 0;
-  const cols = ['#5EFCE8', '#38BDF8', '#F8C471', '#C084FC', '#34D399'];
-  for (let i = 0; i < 68; i++) {
+  const cols = ['#FDE68A', '#F8C471', '#34D399', '#5EFCE8', '#FBBF24'];
+  for (let i = 0; i < 60; i++) {
     _ambientStars.push({
       x: Math.random() * Math.max(320, w),
       y: Math.random() * Math.max(260, h),
       z: 0.25 + Math.random() * 0.95,
-      r: 0.7 + Math.random() * 1.7,
+      r: 0.9 + Math.random() * 2.4,
       col: cols[i % cols.length],
       phase: Math.random() * Math.PI * 2
+    });
+  }
+}
+
+export function spawnCasinoChipFountain(x, y, count = 26) {
+  ensureCyberWarpLoop();
+  const dims = resizeStageCanvas();
+  const cx = typeof x === 'number' ? x : (dims ? dims.w * 0.5 : 420);
+  const cy = typeof y === 'number' ? y : (dims ? dims.h * 0.52 : 260);
+  const chipPalettes = [
+    { body: '#D97706', rim: '#FDE047', inlay: '#FFFBEB' },
+    { body: '#059669', rim: '#6EE7B7', inlay: '#ECFDF5' },
+    { body: '#1E293B', rim: '#F8C471', inlay: '#FEF3C7' }
+  ];
+  for (let i = 0; i < count; i++) {
+    const ang = -Math.PI * 0.5 + (Math.random() - 0.5) * 1.95;
+    const spd = 190 + Math.random() * 270;
+    const pal = chipPalettes[i % chipPalettes.length];
+    _flyingChips.push({
+      x: cx + (Math.random() - 0.5) * 34,
+      y: cy + (Math.random() - 0.5) * 18,
+      vx: Math.cos(ang) * spd,
+      vy: Math.sin(ang) * spd - 70,
+      r: 9 + Math.random() * 4.5,
+      spin: Math.random() * Math.PI * 2,
+      vspin: (Math.random() - 0.5) * 13,
+      tilt: Math.random() * Math.PI,
+      vtilt: 6 + Math.random() * 8,
+      pal,
+      life: 1.0,
+      bounced: false
     });
   }
 }
@@ -413,37 +447,37 @@ function renderWarpStageFrame(ts) {
 
   const tSec = ts * 0.001;
 
-  // 1. Subtle Astral Star-Rail Perspective Horizon Grid & Nebula Aura
+  // 1. Live VIP Casino Salon Overhead Chandelier Cones, Gold Table Arcs & Warm Bokeh
   ctx.save();
   const cx = w * 0.5;
-  const cy = h * 0.46;
-  const neb = ctx.createRadialGradient(cx, cy, 12, cx, cy, Math.max(w, h) * 0.58);
-  neb.addColorStop(0, 'rgba(56, 189, 248, 0.09)');
-  neb.addColorStop(0.45, 'rgba(139, 92, 246, 0.055)');
-  neb.addColorStop(1, 'rgba(2, 6, 16, 0)');
-  ctx.fillStyle = neb;
+  const cy = h * 0.54;
+  const swayX = Math.sin(tSec * 0.55) * 26;
+  const spot = ctx.createRadialGradient(cx + swayX, h * 0.12, 10, cx, cy, Math.max(w, h) * 0.62);
+  spot.addColorStop(0, 'rgba(253, 224, 138, 0.12)');
+  spot.addColorStop(0.42, 'rgba(16, 185, 129, 0.08)');
+  spot.addColorStop(1, 'rgba(2, 8, 12, 0)');
+  ctx.fillStyle = spot;
   ctx.fillRect(0, 0, w, h);
 
-  // Perspective astral arc rings behind the cards
-  ctx.strokeStyle = 'rgba(94, 252, 232, 0.11)';
-  ctx.lineWidth = 1;
-  for (let r = 0; r < 3; r++) {
-    const rx = (w * 0.24) + r * (w * 0.13) + Math.sin(tSec * 0.7 + r) * 6;
-    const ry = rx * 0.28;
+  ctx.strokeStyle = 'rgba(248, 196, 113, 0.16)';
+  ctx.lineWidth = 1.2;
+  for (let r = 0; r < 2; r++) {
+    const rx = Math.min(w * 0.44, 460) + r * 44;
+    const ry = rx * 0.26;
     ctx.beginPath();
-    ctx.ellipse(cx, cy + 16, rx, ry, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx, cy + 36, rx, ry, 0, Math.PI * 0.08, Math.PI * 0.92);
     ctx.stroke();
   }
 
-  // Drifting astral starlight motes
   for (let i = 0; i < _ambientStars.length; i++) {
     const s = _ambientStars[i];
-    s.x -= dt * 14 * s.z;
-    s.y -= dt * 5 * s.z;
-    if (s.x < -8) s.x = w + 8;
-    if (s.y < -8) s.y = h + 8;
-    const tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(tSec * 2.4 + s.phase));
-    ctx.globalAlpha = tw * 0.75;
+    s.x += Math.sin(tSec * 0.4 + s.phase) * dt * 8 * s.z;
+    s.y -= dt * 7 * s.z;
+    if (s.x < -12) s.x = w + 12;
+    if (s.x > w + 12) s.x = -12;
+    if (s.y < -12) s.y = h + 12;
+    const tw = 0.28 + 0.72 * (0.5 + 0.5 * Math.sin(tSec * 1.9 + s.phase));
+    ctx.globalAlpha = tw * 0.55;
     ctx.fillStyle = s.col;
     ctx.beginPath();
     ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
@@ -597,7 +631,49 @@ function renderWarpStageFrame(ts) {
     ctx.restore();
   }
 
-  // 6. Brief Stage Impact Flash Veil
+  // 6. 3D Spinning VIP Casino Chips Fountain (erupts across felt on Wins & Gold Jackpots)
+  for (let i = _flyingChips.length - 1; i >= 0; i--) {
+    const ch = _flyingChips[i];
+    ch.life -= dt * 0.72;
+    if (ch.life <= 0) {
+      _flyingChips.splice(i, 1);
+      continue;
+    }
+    ch.x += ch.vx * dt;
+    ch.y += ch.vy * dt;
+    ch.vy += 640 * dt;
+    ch.spin += ch.vspin * dt;
+    ch.tilt += ch.vtilt * dt;
+    const floorY = h - 34;
+    if (!ch.bounced && ch.y >= floorY && ch.vy > 0) {
+      ch.bounced = true;
+      ch.y = floorY;
+      ch.vy *= -0.44;
+      ch.vx *= 0.72;
+    }
+    const squash = Math.max(0.24, Math.abs(Math.cos(ch.tilt)));
+    ctx.save();
+    ctx.translate(ch.x, ch.y);
+    ctx.rotate(ch.spin);
+    ctx.scale(1, squash);
+    ctx.globalAlpha = Math.min(1, ch.life * 1.4);
+    ctx.fillStyle = ch.pal.body;
+    ctx.strokeStyle = ch.pal.rim;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.arc(0, 0, ch.r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.strokeStyle = ch.pal.inlay;
+    ctx.lineWidth = 1.2;
+    ctx.setLineDash([3, 3]);
+    ctx.beginPath();
+    ctx.arc(0, 0, ch.r * 0.64, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // 7. Brief Stage Impact Flash Veil
   if (_stageFlashAlpha > 0.004) {
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
@@ -609,7 +685,7 @@ function renderWarpStageFrame(ts) {
     _stageFlashAlpha = 0;
   }
 
-  // 7. Live 60fps Per-Card Motion Graphics (Rising Plasma Embers, Laser Scan Sweep & Orbiting Energy Arcs)
+  // 8. Live 60fps Per-Card Motion Graphics (Rising Plasma Embers, Laser Scan Sweep & Orbiting Energy Arcs)
   renderPerCardLiveMotion(tSec);
 
   _rafId = requestAnimationFrame(renderWarpStageFrame);
@@ -740,15 +816,15 @@ export function hideCyberSsrBanner() {
 
 export function triggerSuitLockPulse(suitKey, selectedCount) {
   ensureCyberWarpLoop();
-  // Arm all facedown cards visually when at least 1 suit is locked
+  playCasinoTableSound('chip', selectedCount);
   document.querySelectorAll('#cardsStage .cyber-gacha-card.facedown').forEach((el, idx) => {
     const armed = selectedCount > 0;
     el.classList.toggle('is-armed', armed);
     const mid = el.querySelector('.cyber-fd-mid');
     const bot = el.querySelector('.cyber-fd-bot');
     const slotN = el.getAttribute('data-slot') || (idx + 2);
-    if (mid) mid.textContent = armed ? 'ARMED ✦' : `CARD ${slotN}`;
-    if (bot) bot.textContent = armed ? 'WARP LOCKED' : 'STANDBY';
+    if (mid) mid.textContent = armed ? 'TAP TO FLIP ✦' : `CARD ${slotN}`;
+    if (bot) bot.textContent = armed ? 'WAGER LOCKED' : 'PLACE SUIT BET';
   });
 
   const dims = resizeStageCanvas();
@@ -756,7 +832,7 @@ export function triggerSuitLockPulse(suitKey, selectedCount) {
   if (dims && st && selectedCount > 0) {
     _rings.push({
       x: dims.w * 0.5,
-      y: dims.h * 0.48,
+      y: dims.h * 0.52,
       r: 18,
       maxR: Math.min(dims.w * 0.44, 290),
       col: st.trailRgb.join(', '),
@@ -785,32 +861,36 @@ export function triggerCyberWarpPull(slotIndices, isOverallWin = false, winRankL
     const cRect = cardEl.getBoundingClientRect();
     const tx = (cRect.left - hostRect.left) + cRect.width * 0.5;
     const ty = (cRect.top - hostRect.top) + cRect.height * 0.5;
-    const sx = Math.min(hostRect.width - 20, tx + 220 + seqIdx * 35);
-    const sy = -28;
+    const sx = Math.max(42, hostRect.width * 0.12);
+    const sy = Math.max(60, ty - 140);
 
     const isSSR = cardEl.classList.contains('win-hit');
     const is5 = isSSR || cardEl.classList.contains('rarity-5star') || cardEl.classList.contains('target-card');
     const rarity = isSSR ? 'ssr' : (is5 ? '5star' : '4star');
-    const delaySec = seqIdx * 0.155;
-    const durSec = 0.165;
+    const delaySec = seqIdx * 0.29;
+    const durSec = 0.19;
     let detonated = false;
+
+    setTimeout(() => playCasinoTableSound('cardSlide', seqIdx), Math.round(delaySec * 1000));
 
     const detonateCard = () => {
       if (detonated) return;
       detonated = true;
       cardEl.classList.remove('warp-incoming');
       cardEl.classList.add('warp-detonated');
-      if (isSSR && typeof window.__fireArenaWinSparks === 'function') {
-        const freshRect = cardEl.getBoundingClientRect();
-        window.__fireArenaWinSparks(
-          freshRect.left + freshRect.width * 0.5,
-          freshRect.top + freshRect.height * 0.45,
-          56
-        );
+      if (isSSR) {
+        spawnCasinoChipFountain(tx, ty, 32);
+        if (typeof window.__fireArenaWinSparks === 'function') {
+          const freshRect = cardEl.getBoundingClientRect();
+          window.__fireArenaWinSparks(
+            freshRect.left + freshRect.width * 0.5,
+            freshRect.top + freshRect.height * 0.45,
+            64
+          );
+        }
       }
     };
 
-    // Show charged Astral Card Back until comet impacts, with hard wall-clock failsafe
     cardEl.classList.add('warp-incoming');
     setTimeout(detonateCard, Math.round((delaySec + durSec + 0.06) * 1000));
 
@@ -869,6 +949,21 @@ export function initCyberWarpCardsInteraction() {
     card.style.setProperty('--card-ry', '0deg');
     card.classList.remove('is-tilting');
   };
+
+  stageEl.addEventListener('click', (ev) => {
+    const card = ev.target && ev.target.closest ? ev.target.closest('.cyber-gacha-card') : null;
+    if (!card) return;
+    const deal1Btn = document.getElementById('dealCard1Btn');
+    const flipBtn = document.getElementById('flipRestBtn');
+    const resetBtn = document.getElementById('resetFlipBtn');
+    if (card.classList.contains('primary-slot') && deal1Btn && !deal1Btn.disabled) {
+      deal1Btn.click();
+    } else if (card.classList.contains('facedown') && flipBtn && !flipBtn.disabled) {
+      flipBtn.click();
+    } else if (deal1Btn && deal1Btn.disabled && flipBtn && flipBtn.disabled && resetBtn) {
+      resetBtn.click();
+    }
+  });
 
   stageEl.addEventListener('pointermove', handlePointer, { passive: true });
   stageEl.addEventListener('pointerout', (ev) => {

@@ -7,7 +7,7 @@ FOUNDING_QUOTES,
 PLANE_EXAMPLES,
 EXTRA_PLANE_EXAMPLES,
 PLANE_DOCK_KEYS
-} from './data/planes-data.js?v=63';
+} from './data/planes-data.js?v=64';
 import {
 ABOUT_DOSSIER,
 DEAL_HORIZONS,
@@ -18,12 +18,12 @@ PAYMENT_CONFIG,
 ALLOWED_PAY_HOSTS,
 DISPATCH_POSTS,
 DEFAULT_SEED_VOUCHES
-} from './data/investor-data.js?v=63';
+} from './data/investor-data.js?v=64';
 import {
 MODERN_CHORDS,
 MELODIC_VOL_LADDER,
 GUITAR_PATTERNS
-} from './data/audio-patterns.js?v=63';
+} from './data/audio-patterns.js?v=64';
 import {
 renderCyberCardMarkup,
 renderCyberFacedownMarkup,
@@ -32,11 +32,20 @@ hideCyberSsrBanner,
 triggerSuitLockPulse,
 triggerCyberWarpPull,
 initCyberWarpCardsInteraction
-} from './scenes/cyber-warp-cards.js?v=63';
+} from './scenes/cyber-warp-cards.js?v=64';
 import {
 initNeoTechBonusCase
-} from './scenes/neotech-bonus-case.js?v=63';
+} from './scenes/neotech-bonus-case.js?v=64';
+import {
+initCasinoSalonPit,
+placeFreePlaySalonWager,
+settleSalonOutcome,
+playCasinoTableSound,
+syncCasinoPitHud,
+stopSalonAmbience
+} from './scenes/casino-salon-pit.js?v=64';
 export function startAppCore() {
+let _activeHandSalonWager = 0;
 const BPM = 136;
 const STEP_SEC = 60 / BPM / 4;
 const TOTAL_STEPS = 16 * 16;
@@ -7025,7 +7034,7 @@ let _p8PendingTakeControl = false;
 const _ensurePlane08 = () => {
 if (_p8Instance) return Promise.resolve(_p8Instance);
 if (!_p8Promise) {
-_p8Promise = import('./scenes/plane08-flight/index.js?v=63')
+_p8Promise = import('./scenes/plane08-flight/index.js?v=64')
 .then((mod) => {
 _p8Instance = mod.createPlane08Flight(plane08Config);
 if (_p8WantMount && !_p8Instance.isMounted) {
@@ -10037,7 +10046,7 @@ const isJa = (lang === 'ja');
 let _rtVault = window.__HEROIN_RT_VAULT || null;
 const loadRedteamVault = async () => {
 if (_rtVault) return _rtVault;
-const mod = await import('./data/redteam-vault.js?v=63');
+const mod = await import('./data/redteam-vault.js?v=64');
 _rtVault = mod.REDTEAM_GITHUB_VAULT || null;
 window.__HEROIN_RT_VAULT = _rtVault;
 return _rtVault;
@@ -12464,6 +12473,8 @@ flipPhase = 'pick_suits';
 }
 initCyberWarpCardsInteraction();
 initNeoTechBonusCase();
+initCasinoSalonPit();
+syncCasinoPitHud(arenaVerifiedMode);
 renderFounderSystemUI();
 syncArenaUI();
 if (typeof syncVouchSpinAndAccountBanners === 'function') syncVouchSpinAndAccountBanners();
@@ -12493,6 +12504,7 @@ requestAnimationFrame(() => ensureCyberWarpLoop());
 }
 function closeArena() {
 arenaOpen = false;
+stopSalonAmbience();
 if (arenaBackdrop) arenaBackdrop.classList.remove('open');
 }
 if (arenaTriggerBtn) arenaTriggerBtn.addEventListener('click', e => openArena('flip', e));
@@ -12583,6 +12595,8 @@ s3.classList.toggle('done', false);
 }
 function resetFlipGame() {
 flipPhase = 'idle';
+_activeHandSalonWager = 0;
+playCasinoTableSound('shuffle');
 syncCardDrawCeremonyStepper('idle');
 card1 = null;
 chosenSuits.clear();
@@ -12624,6 +12638,7 @@ const resetFlipBtn = document.getElementById('resetFlipBtn');
 if (dealCard1Btn) {
 dealCard1Btn.addEventListener('click', e => {
 if (!passHumanActionGuard(e) || flipPhase !== 'idle') return;
+_activeHandSalonWager = placeFreePlaySalonWager(arenaVerifiedMode);
 const sealBox = document.getElementById('flipAuditSealBox');
 if (sealBox) { sealBox.classList.remove('visible'); sealBox.textContent = ''; }
 currentDeck = buildShuffledDeck();
@@ -12717,6 +12732,19 @@ stage.innerHTML = html;
 const won = arenaTier === 'platinum'
 ? (chosenSuits.size === 2 && matchedSuits.size === 2)
 : (matchedSuits.size >= 1);
+const targetSym = SUIT_META[card1.suit] ? SUIT_META[card1.suit].sym : card1.suit;
+settleSalonOutcome({
+wager: _activeHandSalonWager,
+won,
+multiplier: arenaTier === 'platinum' ? 120 : 8.5,
+beadLabel: `${won ? '★ ' : ''}${RANK_LABELS[card1.rank]}${targetSym}`,
+beadKind: won ? 'win' : 'miss',
+dealerCall: won
+? `WINNER ON TABLE 01! Target ${RANK_LABELS[card1.rank]} matched on the emerald felt!`
+: `DEALER: No match on Target ${RANK_LABELS[card1.rank]}. Tap any card or Reset Deck for next shoe deal.`,
+isOfficialTicket: wasVerified
+});
+_activeHandSalonWager = 0;
 if (stage) {
 const revealSlots = drawn.map((_, idx) => idx + 1);
 requestAnimationFrame(() => triggerCyberWarpPull(revealSlots, won, RANK_LABELS[card1.rank]));

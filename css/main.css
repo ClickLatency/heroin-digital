@@ -1829,5 +1829,134 @@ html[data-device="mobile"] .pcd-ring-copy{align-items:center}
 .nt-jebait-alert-banner.is-crimson{background:linear-gradient(90deg,rgba(136,19,55,0.95),rgba(185,28,28,0.96),rgba(136,19,55,0.95));border:1.5px solid #FDA4AF;color:#FFF1F2;box-shadow:0 0 24px rgba(244,63,94,0.82)}
 .nt-jebait-aftermath-pill{padding:2.5px 9px;border-radius:999px;background:rgba(127,29,29,0.42);border:1px solid rgba(251,113,133,0.52);color:#FDA4AF;font-size:8.4px;font-weight:700;letter-spacing:0.1em}
 
+/* v64.0 - Live VIP High-Roller Casino Salon Environment, 3D Ceramic Chips, Felt Betting Spots & Macau Bead-Road */
+@keyframes casinoEnvCameraBreath{
+  0%,100%{transform:scale(1.03) translate3d(0,0,0)}
+  50%{transform:scale(1.055) translate3d(-0.6%,-0.4%,0)}
+}
+@keyframes casinoLivePulse{
+  0%,100%{opacity:1;box-shadow:0 0 10px #34D399}
+  50%{opacity:0.42;box-shadow:0 0 4px #34D399}
+}
+@keyframes casinoChipDrop{
+  0%{opacity:0;transform:translateY(-16px) scale(1.35) rotate(-18deg)}
+  65%{opacity:1;transform:translateY(2px) scale(0.96) rotate(4deg)}
+  100%{opacity:1;transform:translateY(0) scale(1) rotate(0deg)}
+}
+@keyframes casinoToastRise{
+  0%{opacity:0;transform:translateY(8px) scale(0.94)}
+  18%{opacity:1;transform:translateY(-2px) scale(1.03)}
+  82%{opacity:1;transform:translateY(-6px) scale(1)}
+  100%{opacity:0;transform:translateY(-14px) scale(0.98)}
+}
+
+.vip-casino-salon-stage{
+  position:relative !important;
+  border:2px solid rgba(217,168,78,0.55) !important;
+  border-bottom:8px solid #15171c !important;
+  border-radius:24px !important;
+  box-shadow:0 36px 96px rgba(0,0,0,0.92),0 0 54px rgba(16,185,129,0.16),inset 0 2px 0 rgba(253,224,138,0.28),inset 0 -8px 22px rgba(0,0,0,0.88) !important;
+  background:#041512 !important;
+}
+.casino-live-env-wrap{position:absolute;inset:0;z-index:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.casino-live-env-img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;opacity:0.56;filter:contrast(1.08) saturate(1.12);animation:casinoEnvCameraBreath 16s ease-in-out infinite}
+.casino-live-env-scrim{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 84% 58% at 50% 66%,rgba(5,46,36,0.44) 0%,rgba(3,20,18,0.72) 64%,rgba(2,8,12,0.90) 100%),
+    linear-gradient(180deg,rgba(4,8,15,0.68) 0%,rgba(4,16,15,0.28) 28%,rgba(4,34,27,0.52) 62%,rgba(3,10,12,0.92) 100%);
+}
+.vip-casino-salon-stage .cyber-pull-stage-canvas{z-index:1}
+.vip-casino-salon-stage>*:not(.casino-live-env-wrap):not(.cyber-pull-stage-canvas){position:relative;z-index:3}
+
+/* Live VIP Casino Pit Telemetry, Ceramic Chip Bankroll & Macau Bead-Road */
+.casino-live-pit-hud{
+  width:100%;max-width:1040px;margin:0 auto 12px;padding:10px 14px;border-radius:14px;
+  background:linear-gradient(180deg,rgba(5,12,18,0.88),rgba(3,10,14,0.93));
+  border:1px solid rgba(248,196,113,0.38);
+  box-shadow:0 12px 32px rgba(0,0,0,0.68),inset 0 1px 0 rgba(255,255,255,0.08);
+  display:flex;flex-direction:column;gap:8px;
+}
+.casino-pit-top-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-bottom:7px;border-bottom:1px solid rgba(248,196,113,0.16)}
+.casino-pit-live-tag{display:inline-flex;align-items:center;gap:7px;font-size:9.5px;font-weight:700;letter-spacing:0.14em;color:#FDE68A}
+.casino-live-dot{width:7px;height:7px;border-radius:50%;background:#34D399;animation:casinoLivePulse 1.8s ease-in-out infinite}
+.casino-pit-clock{padding:1.5px 6px;border-radius:4px;background:rgba(16,185,129,0.15);border:1px solid rgba(52,211,153,0.36);color:#A7F3D0;font-size:9px}
+.casino-dealer-call{flex:1 1 260px;text-align:center;font-size:9.8px;letter-spacing:0.06em;color:#E2E8F0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.casino-ambience-btn{padding:4px 10px;border-radius:999px;background:rgba(15,23,42,0.88);border:1px solid rgba(248,196,113,0.35);color:#CBD5E1;font-size:8.8px;font-weight:700;letter-spacing:0.11em;cursor:pointer;transition:all 0.18s ease}
+.casino-ambience-btn:hover,.casino-ambience-btn.active{border-color:#34D399;color:#ECFDF5;background:rgba(6,54,44,0.85);box-shadow:0 0 14px rgba(52,211,153,0.28)}
+
+.casino-pit-bankroll-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.casino-bankroll-box{position:relative;display:inline-flex;align-items:baseline;gap:9px;padding:6px 13px;border-radius:10px;background:rgba(3,18,15,0.92);border:1px solid rgba(52,211,153,0.42)}
+.casino-br-lbl{font-size:8.5px;letter-spacing:0.13em;color:#6EE7B7}
+.casino-br-val{font-size:16px;font-weight:800;letter-spacing:0.04em;color:#FEF08A;text-shadow:0 0 12px rgba(250,204,21,0.35)}
+.casino-payout-toast{position:absolute;left:12px;top:-22px;padding:3px 10px;border-radius:999px;font-size:9.5px;font-weight:800;letter-spacing:0.11em;opacity:0;pointer-events:none;white-space:nowrap;z-index:15}
+.casino-payout-toast.show{animation:casinoToastRise 2.2s cubic-bezier(0.22,1,0.36,1) forwards}
+.casino-payout-toast.is-win{background:linear-gradient(90deg,#059669,#D97706);border:1.5px solid #FDE047;color:#FFFBEB;box-shadow:0 6px 20px rgba(0,0,0,0.7),0 0 18px rgba(253,224,71,0.6)}
+.casino-payout-toast.is-loss{background:rgba(15,23,42,0.92);border:1px solid rgba(148,163,184,0.4);color:#CBD5E1}
+
+/* Tactile 3D Ribbed Ceramic Casino Chips */
+.casino-chip-selector{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.casino-chip-token{
+  position:relative;width:40px;height:40px;border-radius:50%;padding:0;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:8.6px;font-weight:800;letter-spacing:0.02em;color:#FFFFFF;cursor:pointer;
+  border:3px dashed rgba(255,255,255,0.72);
+  box-shadow:0 5px 12px rgba(0,0,0,0.72),inset 0 0 0 3px rgba(0,0,0,0.35);
+  transition:transform 0.16s cubic-bezier(0.22,1,0.36,1),box-shadow 0.18s ease;
+}
+.casino-chip-token>span{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:50%;background:rgba(4,9,18,0.78);border:1px solid rgba(255,255,255,0.35)}
+.casino-chip-token.chip-100{background:#1E293B;border-color:#CBD5E1}
+.casino-chip-token.chip-500{background:#7C3AED;border-color:#DDD6FE}
+.casino-chip-token.chip-1k{background:#D97706;border-color:#FEF08A}
+.casino-chip-token.chip-2k{background:#059669;border-color:#A7F3D0}
+.casino-chip-token.chip-max{background:#DC2626;border-color:#FDE047}
+.casino-chip-token:hover:not(:disabled){transform:translateY(-3px) scale(1.06)}
+.casino-chip-token.active{transform:translateY(-4px) scale(1.11);box-shadow:0 9px 20px rgba(0,0,0,0.85),0 0 18px rgba(253,224,71,0.78),0 0 0 2px #FDE047}
+.casino-chip-token:disabled{opacity:0.38;cursor:not-allowed}
+.casino-rebuy-btn{padding:6px 10px;border-radius:8px;background:rgba(30,41,59,0.86);border:1px solid rgba(248,196,113,0.42);color:#FDE68A;font-size:8.6px;font-weight:700;letter-spacing:0.1em;cursor:pointer;transition:all 0.16s ease}
+.casino-rebuy-btn:hover{background:rgba(54,40,12,0.92);border-color:#FDE047;color:#FFFFFF}
+.casino-streak-pill{padding:5px 11px;border-radius:999px;background:rgba(12,20,34,0.88);border:1px solid rgba(148,163,184,0.28);color:#CBD5E1;font-size:9px;font-weight:700;letter-spacing:0.12em}
+.casino-streak-pill.is-hot{background:linear-gradient(90deg,rgba(153,27,27,0.88),rgba(180,83,9,0.88));border-color:#FDE047;color:#FFFBEB;box-shadow:0 0 16px rgba(251,191,36,0.42)}
+
+/* Macau / Vegas Electronic Bead-Road History Strip */
+.casino-bead-road{display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-height:24px;padding-top:4px;border-top:1px solid rgba(148,163,184,0.14)}
+.casino-bead-placeholder{font-size:8.5px;letter-spacing:0.13em;color:rgba(167,243,208,0.68)}
+.casino-bead{padding:2.5px 8px;border-radius:999px;font-size:8.5px;font-weight:700;letter-spacing:0.08em;background:rgba(15,23,42,0.9);border:1px solid rgba(148,163,184,0.32);color:#CBD5E1}
+.casino-bead.bead-win{background:rgba(6,78,59,0.92);border-color:#34D399;color:#A7F3D0;box-shadow:0 0 10px rgba(52,211,153,0.35)}
+.casino-bead.bead-gold{background:linear-gradient(90deg,#92400E,#B45309);border-color:#FDE047;color:#FFFBEB;box-shadow:0 0 14px rgba(253,224,71,0.6)}
+.casino-bead.bead-jebait{background:rgba(127,29,29,0.82);border-color:#FB7185;color:#FECDD3}
+.casino-bead.bead-quote{background:rgba(12,28,48,0.9);border-color:rgba(56,189,248,0.45);color:#BAE6FD}
+
+/* Gold-Trimmed Emerald Casino Felt Suit Betting Spots with Snap-On 3D Wager Chip */
+.casino-felt-bet-spots{gap:12px !important;margin:14px 0 18px !important}
+.casino-suit-spot{
+  position:relative;min-width:136px;padding:11px 16px !important;border-radius:14px !important;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:radial-gradient(ellipse at 50% 50%,rgba(6,54,42,0.88),rgba(3,24,20,0.95)) !important;
+  border:1.5px solid rgba(248,196,113,0.45) !important;
+  box-shadow:inset 0 0 14px rgba(0,0,0,0.65),0 8px 20px rgba(0,0,0,0.55) !important;
+  color:#F8FAFC !important;font-weight:700;letter-spacing:0.12em;
+}
+.casino-suit-spot:hover:not(:disabled){border-color:#FDE047 !important;transform:translateY(-2px);box-shadow:0 12px 24px rgba(0,0,0,0.7),0 0 18px rgba(248,196,113,0.28) !important}
+.casino-suit-spot .suit-spot-sym{font-size:17px;color:#5EFCE8}
+.casino-suit-spot.is-red-suit .suit-spot-sym{color:#FB7185}
+.casino-suit-spot .suit-felt-chip{
+  display:none;position:absolute;top:-11px;right:-9px;padding:3px 7px;border-radius:999px;
+  background:linear-gradient(135deg,#F59E0B,#B45309);border:2px dashed #FEF08A;
+  color:#FFFBEB;font-size:8px;font-weight:800;letter-spacing:0.08em;
+  box-shadow:0 6px 14px rgba(0,0,0,0.8),0 0 12px rgba(253,224,71,0.65);
+}
+.casino-suit-spot.selected{
+  background:radial-gradient(ellipse at 50% 50%,rgba(16,92,70,0.94),rgba(5,40,32,0.98)) !important;
+  border:2px solid #FDE047 !important;
+  box-shadow:0 12px 28px rgba(0,0,0,0.8),0 0 24px rgba(253,224,71,0.38),inset 0 0 16px rgba(52,211,153,0.28) !important;
+}
+.casino-suit-spot.selected .suit-felt-chip{display:inline-flex;animation:casinoChipDrop 0.26s cubic-bezier(0.22,1,0.36,1) both}
+
+/* Facedown Card Direct-Click Hover Affordance on the Felt */
+#cardsStage .cyber-gacha-card.primary-slot,#cardsStage .cyber-gacha-card.facedown.is-armed{cursor:pointer}
+#cardsStage .cyber-gacha-card.primary-slot .cyber-facedown-hud .cyber-fd-mid,#cardsStage .cyber-gacha-card.facedown.is-armed .cyber-facedown-hud .cyber-fd-mid{color:#FDE047;text-shadow:0 0 10px rgba(253,224,71,0.75)}
+
+
 
 

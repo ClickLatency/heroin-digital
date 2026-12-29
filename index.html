@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja" translate="no" class="notranslate">
 <head>
-  <!-- heroin.digital v63.0 // BYTE & Kazz · AI-Augmented Daily Operations, Verification Harnesses & Live Esports Infrastructure -->
+  <!-- heroin.digital v64.0 // BYTE & Kazz · AI-Augmented Daily Operations, Verification Harnesses & Live Esports Infrastructure -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>BYTE &amp; Kazz | AI-Augmented Daily Operations, Verification Harnesses &amp; Live Esports Infrastructure</title>
@@ -105,9 +105,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/main.css?v=63" />
-  <link rel="stylesheet" href="css/modals-deferred.css?v=63" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="css/modals-deferred.css?v=63" /></noscript>
+  <link rel="stylesheet" href="css/main.css?v=64" />
+  <link rel="stylesheet" href="css/modals-deferred.css?v=64" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="css/modals-deferred.css?v=64" /></noscript>
 </head>
 <body>
   <div id="planeCanvas" aria-label="Eight Operational 3D Worlds"></div>
@@ -1584,19 +1584,56 @@
           </div>
         </div>
 
-        <!-- Full-Screen Cyberpunk 52-Card Draw & Neo-Tech Bonus Case-Opening Stage -->
-        <div class="arena-table-felt card-draw-presentation-stage cyber-warp-stage">
+        <!-- Live VIP High-Roller Casino Salon: 52-Card Dealer Table & Neo-Tech Jackpot Case Stage -->
+        <div class="arena-table-felt card-draw-presentation-stage cyber-warp-stage vip-casino-salon-stage">
+          <!-- Photorealistic Live VIP Casino Salon & Emerald Felt Table Environment -->
+          <div class="casino-live-env-wrap" aria-hidden="true">
+            <img src="assets/vip-casino-salon-bg.webp" alt="" class="casino-live-env-img" decoding="async" draggable="false" />
+            <div class="casino-live-env-scrim"></div>
+          </div>
           <canvas id="cyberPullStageCanvas" class="cyber-pull-stage-canvas" aria-hidden="true"></canvas>
 
-          <!-- Top Game Mode Switcher: 52-Card Draw vs. Neo-Tech Bonus Draw Case Unbox -->
-          <div class="cd-mode-switcher mono" role="tablist" aria-label="Select Draw Mode">
+          <!-- Live VIP Casino Floor HUD: Table 01 Dealer Feed, Ceramic Chip Wager Stack & Macau Bead-Road -->
+          <div id="casinoLivePitHud" class="casino-live-pit-hud">
+            <div class="casino-pit-top-row mono">
+              <div class="casino-pit-live-tag">
+                <span class="casino-live-dot"></span>
+                <span>LIVE VIP SALON // TABLE 01 · HIGH-ROLLER PIT</span>
+                <span id="casinoPitClock" class="casino-pit-clock">20:48:00</span>
+              </div>
+              <div id="casinoDealerCallTxt" class="casino-dealer-call">DEALER: Fresh 52-card shoe cut &amp; verified. Place your suit chips or tap Card 1 to deal.</div>
+              <button type="button" id="casinoAmbienceBtn" class="casino-ambience-btn mono">🔈 SALON AMBIENCE: OFF</button>
+            </div>
+
+            <div class="casino-pit-bankroll-row">
+              <div class="casino-bankroll-box mono">
+                <span class="casino-br-lbl">FREE-PLAY SALON STACK</span>
+                <span id="casinoBankrollVal" class="casino-br-val">$10,000</span>
+                <span id="casinoPayoutToast" class="casino-payout-toast"></span>
+              </div>
+              <div id="casinoChipSelector" class="casino-chip-selector mono" role="group" aria-label="Select Free-Play Casino Chip Wager">
+                <button type="button" class="casino-chip-token chip-100" data-chip="100"><span>$100</span></button>
+                <button type="button" class="casino-chip-token chip-500 active" data-chip="500"><span>$500</span></button>
+                <button type="button" class="casino-chip-token chip-1k" data-chip="1000"><span>$1K</span></button>
+                <button type="button" class="casino-chip-token chip-2k" data-chip="2500"><span>$2.5K</span></button>
+                <button type="button" class="casino-chip-token chip-max" data-chip="max"><span>MAX</span></button>
+                <button type="button" id="casinoRebuyBtn" class="casino-rebuy-btn" title="Complimentary $10,000 VIP Salon Chip Reload">+$10K MARKER</button>
+              </div>
+              <span id="casinoStreakPill" class="casino-streak-pill mono">HANDS: 0</span>
+            </div>
+
+            <div id="casinoBeadRoad" class="casino-bead-road" aria-label="Live Table Scoreboard History"></div>
+          </div>
+
+          <!-- Top Game Mode Switcher: 52-Card VIP Table vs. Neo-Tech Jackpot Vault Unbox -->
+          <div class="cd-mode-switcher mono" role="tablist" aria-label="Select Casino Table Game">
             <button type="button" id="modeSwitchCardsBtn" class="cd-mode-switch-btn active">
-              <span class="cd-ms-title">🃏 52-CARD DRAW</span>
-              <span class="cd-ms-sub">11.53% WIN ODDS (~1 IN 9)</span>
+              <span class="cd-ms-title">🃏 VIP 52-CARD TABLE</span>
+              <span class="cd-ms-sub">11.53% WIN ODDS · PAYS 8.5 TO 1</span>
             </button>
             <button type="button" id="modeSwitchBonusBtn" class="cd-mode-switch-btn bonus-accent">
-              <span class="cd-ms-title">⚡ BONUS DRAW · NEO-TECH UNBOX</span>
-              <span class="cd-ms-sub">0.01% - 1.00% GOLD · 70 OPERATOR ARCHIVES</span>
+              <span class="cd-ms-title">🎰 BONUS DRAW · JACKPOT UNBOX</span>
+              <span class="cd-ms-sub">0.01% - 1.00% GOLD (100× - 10,000×) · 70 QUOTES</span>
             </button>
           </div>
 
@@ -1637,11 +1674,11 @@
               <div class="flip-card cyber-gacha-card facedown" data-slot="4"><div class="cyber-card-inner"><div class="cyber-card-art-wrap" aria-hidden="true"><img class="cyber-card-art-img cyber-back-img" src="assets/cyber-card-back.webp" alt="" decoding="async" draggable="false" /><div class="cyber-card-art-vignette facedown-vig"></div><div class="cyber-card-scanlines"></div></div><canvas class="cyber-card-vfx-canvas" width="184" height="276" aria-hidden="true"></canvas><div class="cyber-card-holo-foil" aria-hidden="true"></div><div class="cyber-facedown-hud"><span class="cyber-fd-top mono">WARP·04</span><span class="cyber-fd-mid mono">CARD 4</span><span class="cyber-fd-bot mono">STANDBY</span></div></div></div>
             </div>
 
-            <div class="suit-picker suit-picker-hero cyber-suit-picker" id="suitPicker">
-              <button type="button" class="suit-btn cyber-suit-btn" data-suit="S" id="suitS">♠ SPADES</button>
-              <button type="button" class="suit-btn cyber-suit-btn" data-suit="H" id="suitH">♥ HEARTS</button>
-              <button type="button" class="suit-btn cyber-suit-btn" data-suit="D" id="suitD">♦ DIAMONDS</button>
-              <button type="button" class="suit-btn cyber-suit-btn" data-suit="C" id="suitC">♣ CLUBS</button>
+            <div class="suit-picker suit-picker-hero cyber-suit-picker casino-felt-bet-spots" id="suitPicker">
+              <button type="button" class="suit-btn cyber-suit-btn casino-suit-spot" data-suit="S" id="suitS"><span class="suit-spot-sym">♠</span><span class="suit-spot-lbl">SPADES</span><span class="suit-felt-chip" aria-hidden="true">✦ BET</span></button>
+              <button type="button" class="suit-btn cyber-suit-btn casino-suit-spot is-red-suit" data-suit="H" id="suitH"><span class="suit-spot-sym">♥</span><span class="suit-spot-lbl">HEARTS</span><span class="suit-felt-chip" aria-hidden="true">✦ BET</span></button>
+              <button type="button" class="suit-btn cyber-suit-btn casino-suit-spot is-red-suit" data-suit="D" id="suitD"><span class="suit-spot-sym">♦</span><span class="suit-spot-lbl">DIAMONDS</span><span class="suit-felt-chip" aria-hidden="true">✦ BET</span></button>
+              <button type="button" class="suit-btn cyber-suit-btn casino-suit-spot" data-suit="C" id="suitC"><span class="suit-spot-sym">♣</span><span class="suit-spot-lbl">CLUBS</span><span class="suit-felt-chip" aria-hidden="true">✦ BET</span></button>
             </div>
 
             <div class="flex items-center justify-center flex-wrap gap-3 cd-action-deck cyber-action-deck">
@@ -2172,7 +2209,7 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=63"></script>
+  <script type="module" src="js/main.js?v=64"></script>
 
   <!-- V27.0 Minimal Look-Dev Glassmorphism Drawer & Capture Controls -->
   <button type="button" id="lookdevToggleBtn" title="Toggle Look-Dev Studio Controls (Shortcut: G)">LOOK-DEV [G]</button>
