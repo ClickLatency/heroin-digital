@@ -6,7 +6,7 @@
 //            DEM ground-clearance floor via getElevationAt(lat, lng), zero-snap spline <-> manual blending
 // - Strict scoping: listeners active ONLY while Plane 08 is mounted and no input/modal is focused
 
-import { THREE } from '../../three-runtime.js';
+import { THREE } from '../../three-runtime.js?v=66';
 
 const DEG2RAD = Math.PI / 180.0;
 const RAD2DEG = 180.0 / Math.PI;

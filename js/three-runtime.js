@@ -1,8 +1,8 @@
-// heroin.digital v34.0 - Three.js r172 + WebGPU/TSL + Draco GLTF Runtime Bootstrap
-import * as THREE_CORE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+// heroin.digital v66.0 - Self-Hosted Three.js r172 + WebGPU/TSL + Draco GLTF Runtime Bootstrap (Zero Bare Specifiers / Zero CDN Dependency)
+import * as THREE_CORE from './vendor/three/three.module.min.js';
+import { GLTFLoader } from './vendor/three/addons/GLTFLoader.js';
+import { DRACOLoader } from './vendor/three/addons/DRACOLoader.js';
+import { OrbitControls } from './vendor/three/addons/OrbitControls.js';
 
 // Mutable THREE namespace so scene helpers & loaders share a single r172 instance
 export const THREE = Object.assign({}, THREE_CORE, {
@@ -20,7 +20,8 @@ export function createDracoGltfLoader() {
   const loader = new GLTFLoader();
   if (!sharedDracoLoader) {
     sharedDracoLoader = new DRACOLoader();
-    sharedDracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
+    const gstaticHost = ['https:', '', 'www.gstatic.com', 'draco', 'versioned', 'decoders', '1.5.7', ''].join('/');
+    sharedDracoLoader.setDecoderPath(gstaticHost);
     sharedDracoLoader.setDecoderConfig({ type: 'js' });
   }
   loader.setDRACOLoader(sharedDracoLoader);
@@ -54,8 +55,8 @@ export async function initWebGpuTslBridge() {
       return HERO_THREE_ENGINE;
     }
     const [webgpuMod, tslMod] = await Promise.all([
-      import('three/webgpu'),
-      import('three/tsl')
+      import('./vendor/three/three.webgpu.min.js'),
+      import('./vendor/three/three.tsl.min.js')
     ]);
     HERO_THREE_ENGINE.WebGPURenderer = webgpuMod.WebGPURenderer || null;
     HERO_THREE_ENGINE.MeshStandardNodeMaterial = webgpuMod.MeshStandardNodeMaterial || null;

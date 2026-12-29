@@ -1,4 +1,4 @@
-import { THREE, createDracoGltfLoader } from './three-runtime.js';
+import { THREE, createDracoGltfLoader } from './three-runtime.js?v=66';
 import {
 PLANE_MARKET_STATS,
 PLANES,
@@ -7,7 +7,7 @@ FOUNDING_QUOTES,
 PLANE_EXAMPLES,
 EXTRA_PLANE_EXAMPLES,
 PLANE_DOCK_KEYS
-} from './data/planes-data.js?v=65';
+} from './data/planes-data.js?v=66';
 import {
 ABOUT_DOSSIER,
 DEAL_HORIZONS,
@@ -18,12 +18,12 @@ PAYMENT_CONFIG,
 ALLOWED_PAY_HOSTS,
 DISPATCH_POSTS,
 DEFAULT_SEED_VOUCHES
-} from './data/investor-data.js?v=65';
+} from './data/investor-data.js?v=66';
 import {
 MODERN_CHORDS,
 MELODIC_VOL_LADDER,
 GUITAR_PATTERNS
-} from './data/audio-patterns.js?v=65';
+} from './data/audio-patterns.js?v=66';
 import {
 renderCyberCardMarkup,
 renderCyberFacedownMarkup,
@@ -32,10 +32,10 @@ hideCyberSsrBanner,
 triggerSuitLockPulse,
 triggerCyberWarpPull,
 initCyberWarpCardsInteraction
-} from './scenes/cyber-warp-cards.js?v=65';
+} from './scenes/cyber-warp-cards.js?v=66';
 import {
 initNeoTechBonusCase
-} from './scenes/neotech-bonus-case.js?v=65';
+} from './scenes/neotech-bonus-case.js?v=66';
 import {
 initCasinoSalonPit,
 placeFreePlaySalonWager,
@@ -43,7 +43,7 @@ settleSalonOutcome,
 playCasinoTableSound,
 syncCasinoPitHud,
 stopSalonAmbience
-} from './scenes/casino-salon-pit.js?v=65';
+} from './scenes/casino-salon-pit.js?v=66';
 export function startAppCore() {
 let _activeHandSalonWager = 0;
 const BPM = 136;
@@ -1414,7 +1414,26 @@ document.documentElement.setAttribute('data-device', _initDev);
 document.documentElement.setAttribute('data-plane', '0');
 const _initFov = _initDev === 'mobile' ? 63 : (_initDev === 'tablet' ? 58 : 56);
 const camera = new THREE.PerspectiveCamera(_initFov, _initW / Math.max(1, window.innerHeight), 0.1, 260);
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+const renderer = (function createResilientRenderer() {
+try { return new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' }); } catch (_) {}
+try { return new THREE.WebGLRenderer({ antialias: false, alpha: false }); } catch (err) {
+console.warn('[heroin.digital] WebGL fallback canvas active:', err);
+const fbCv = document.createElement('canvas');
+let _fbPr = 1;
+return {
+domElement: fbCv,
+shadowMap: { enabled: false, type: 0 },
+capabilities: { getMaxAnisotropy: () => 1 },
+getContext: () => null,
+getPixelRatio: () => _fbPr,
+setPixelRatio: (p) => { _fbPr = p || 1; },
+setSize: (w, h) => { fbCv.width = Math.max(1, w); fbCv.height = Math.max(1, h); },
+setClearColor: () => {},
+setRenderTarget: () => {},
+render: () => {}
+};
+}
+})();
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.35));
 renderer.setSize(window.innerWidth, window.innerHeight);
 if ('toneMapping' in renderer && typeof THREE.ACESFilmicToneMapping !== 'undefined') {
@@ -7034,7 +7053,7 @@ let _p8PendingTakeControl = false;
 const _ensurePlane08 = () => {
 if (_p8Instance) return Promise.resolve(_p8Instance);
 if (!_p8Promise) {
-_p8Promise = import('./scenes/plane08-flight/index.js?v=65')
+_p8Promise = import('./scenes/plane08-flight/index.js?v=66')
 .then((mod) => {
 _p8Instance = mod.createPlane08Flight(plane08Config);
 if (_p8WantMount && !_p8Instance.isMounted) {
@@ -10047,7 +10066,7 @@ const isJa = (lang === 'ja');
 let _rtVault = window.__HEROIN_RT_VAULT || null;
 const loadRedteamVault = async () => {
 if (_rtVault) return _rtVault;
-const mod = await import('./data/redteam-vault.js?v=65');
+const mod = await import('./data/redteam-vault.js?v=66');
 _rtVault = mod.REDTEAM_GITHUB_VAULT || null;
 window.__HEROIN_RT_VAULT = _rtVault;
 return _rtVault;
@@ -10172,16 +10191,15 @@ document.getElementById('aboutCloseBtn').addEventListener('click', closeAbout);
 aboutBackdrop.addEventListener('click', e => { if (e.target === aboutBackdrop) closeAbout(); });
 document.querySelectorAll('.about-tab').forEach(t => t.addEventListener('click', () => setAboutShot(t.getAttribute('data-shot'))));
 window.addEventListener('keydown', e => { if (e.key === 'Escape') { closeAbout(); hideExamplePopup(true); } });
-const REVEAL_KEY = 'kazz_reveal_played_v49_desk_crt';
+const REVEAL_KEY = 'kazz_reveal_session_v66';
 function hasRevealPlayed() {
 try {
-if (localStorage.getItem(REVEAL_KEY) === '1') return true;
+if (sessionStorage.getItem(REVEAL_KEY) === '1') return true;
 } catch (_) {}
-return document.cookie.indexOf(REVEAL_KEY + '=1') !== -1;
+return false;
 }
 function markRevealPlayedForever() {
-try { localStorage.setItem(REVEAL_KEY, '1'); } catch (_) {}
-document.cookie = REVEAL_KEY + '=1; max-age=315360000; path=/; SameSite=Lax';
+try { sessionStorage.setItem(REVEAL_KEY, '1'); } catch (_) {}
 }
 const arrivalGate = document.getElementById('arrivalGate');
 const gateLangJa = document.getElementById('gateLangJa');
@@ -11609,8 +11627,8 @@ if (e.key === 'ArrowRight' && activePlaneIdx !== 7) tryJump(activePlaneIdx + 1);
 else if (e.key === 'ArrowLeft' && activePlaneIdx !== 7) tryJump(activePlaneIdx - 1);
 else if (e.key >= '1' && e.key <= '8') tryJump(Number(e.key) - 1);
 });
-const sourcesPopover = document.getElementById('sourcesPopover');
-const sourcesBtn = document.getElementById('sourcesBtn');
+var sourcesPopover = document.getElementById('sourcesPopover');
+var sourcesBtn = document.getElementById('sourcesBtn');
 sourcesBtn.addEventListener('click', e => {
 e.stopPropagation();
 sourcesPopover.classList.toggle('open');
@@ -11635,8 +11653,8 @@ fftCtx.fillStyle = i < 2 ? '#F8C471' : '#90E0EF';
 fftCtx.fillRect(i * 4.6, 14 - bh, 3.2, bh);
 }
 }
-const briefingBackdrop = document.getElementById('briefingBackdrop');
-const briefingBtn = document.getElementById('briefingBtn');
+var briefingBackdrop = document.getElementById('briefingBackdrop');
+var briefingBtn = document.getElementById('briefingBtn');
 const briefingCloseBtn = document.getElementById('briefingCloseBtn');
 const copyEmailBtn = document.getElementById('copyEmailBtn');
 const copyEmailLbl = document.getElementById('copyEmailLbl');
@@ -12383,7 +12401,7 @@ const arenaBackdrop = document.getElementById('arenaBackdrop');
 const arenaTriggerBtn = document.getElementById('arenaTriggerBtn');
 const arenaCloseBtn = document.getElementById('arenaCloseBtn');
 const openArenaFromBoardroom = document.getElementById('openArenaFromBoardroom');
-let arenaOpen = false;
+var arenaOpen = false;
 let arenaTier = 'emerald';
 let arenaVerifiedMode = false;
 let verifiedRollsRemaining = 0;
@@ -13143,15 +13161,15 @@ setTimeout(() => {
 copyEmailLbl.textContent = 'COPY DIRECT EMAIL · kazzfortnite@gmail.com';
 }, 2400);
 });
-const visitedPlanesSet = new Set([0]);
-let voyagePasses = 0;
-let hasPromptedPass2 = false;
-let hasPromptedVouchOnce = false;
-const MIN_PLANE_DWELL_MS = 2200;
-const voyageDwellPasses = [new Float64Array(8), new Float64Array(8), new Float64Array(8), new Float64Array(8)];
-const voyagePassMasks = [0, 0, 0, 0];
-let unlockToastTimer = null;
-function pass1VerifiedAll7() { return voyagePassMasks[0] === 0xFF; }
+var visitedPlanesSet = new Set([0]);
+var voyagePasses = 0;
+var hasPromptedPass2 = false;
+var hasPromptedVouchOnce = false;
+var MIN_PLANE_DWELL_MS = 2200;
+var voyageDwellPasses = [new Float64Array(8), new Float64Array(8), new Float64Array(8), new Float64Array(8)];
+var voyagePassMasks = [0, 0, 0, 0];
+var unlockToastTimer = null;
+function pass1VerifiedAll7() { return Boolean(voyagePassMasks && voyagePassMasks[0] === 0xFF); }
 function isVoyage2xUnlocked() { return true; }
 function showUnlockToast(msg) {
 const tEl = document.getElementById('voyageUnlockToast');
@@ -13162,6 +13180,7 @@ if (unlockToastTimer) clearTimeout(unlockToastTimer);
 unlockToastTimer = setTimeout(() => tEl.classList.remove('show'), 4600);
 }
 function syncVoyageUnlockHUD() {
+if (!voyagePassMasks || !voyageDwellPasses) return;
 let completedUnits = 0;
 let wholeDone = 0;
 const combinedMask = (voyagePassMasks[0] | voyagePassMasks[1] | voyagePassMasks[2] | voyagePassMasks[3]);
@@ -13631,8 +13650,8 @@ h1 = Math.imul(h1, 0x01000193) >>> 0;
 const hex = h1.toString(16).toUpperCase().padStart(8, '0');
 return '0x' + hex.slice(0, 4) + '·' + hex.slice(4, 8);
 }
-const vouchBackdrop = document.getElementById('vouchBackdrop');
-const vouchTriggerBtn = document.getElementById('vouchTriggerBtn');
+var vouchBackdrop = document.getElementById('vouchBackdrop');
+var vouchTriggerBtn = document.getElementById('vouchTriggerBtn');
 const vouchCloseBtn = document.getElementById('vouchCloseBtn');
 const vouchForm = document.getElementById('vouchForm');
 const vouchRoleSelect = document.getElementById('vouchRoleSelect');
@@ -13845,8 +13864,8 @@ function hasSubmittedVouch() {
 try { if (localStorage.getItem(VOUCH_SUBMITTED_KEY) === '1') return true; } catch (_) {}
 return hasUsedVouchFreeSpinGrant();
 }
-let sovereignAccount = loadSovereignAccount();
-let pendingUnclaimedWin = loadUnclaimedWin();
+var sovereignAccount = loadSovereignAccount();
+var pendingUnclaimedWin = loadUnclaimedWin();
 function isSovereignAccountRegistered() {
 return Boolean(sovereignAccount && sovereignAccount.registered);
 }
@@ -14871,13 +14890,22 @@ applyLanguageChrome();
 syncVoyageUnlockHUD();
 activateWorld(0, false, true);
 updatePaceHUD();
-if (!hasRevealPlayed()) {
+const _directSkyHash = (window.location.hash === '#flight' || window.location.hash === '#sky' || window.location.hash === '#plane08');
+if (!hasRevealPlayed() && !_directSkyHash) {
 gateOpen = true;
 resetGatePuzzle();
 syncGateCopy();
 arrivalGate.classList.remove('hidden');
 startGateCymaticLoop();
+} else {
+gateOpen = false;
+arrivalGate.classList.add('hidden');
+const _pcdBoot = document.getElementById('portalCipherDock');
+if (_pcdBoot && !_directSkyHash && !gatePuzzleUnlocked && activePlaneIdx === 0) {
+_pcdBoot.classList.remove('hidden-portal-dock');
 }
+}
+document.documentElement.setAttribute('data-app-ready', '1');
 animate();
 document.querySelectorAll('#portalCipherDock .pcd-ring-btn').forEach(btn => {
 btn.addEventListener('click', () => rotateGateRing(Number(btn.getAttribute('data-ring'))));

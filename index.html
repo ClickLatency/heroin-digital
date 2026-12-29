@@ -1,8 +1,18 @@
 <!DOCTYPE html>
-<html lang="ja" translate="no" class="notranslate">
+<html lang="en" translate="no" class="notranslate">
 <head>
-  <!-- heroin.digital v64.0 // BYTE & Kazz · AI-Augmented Daily Operations, Verification Harnesses & Live Esports Infrastructure -->
+  <!-- heroin.digital v66.0 // BYTE & Kazz · AI-Augmented Daily Operations, Verification Harnesses & Live Esports Infrastructure -->
   <meta charset="UTF-8" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./js/vendor/three/three.module.min.js",
+        "three/addons/": "./js/vendor/three/addons/",
+        "three/webgpu": "./js/vendor/three/three.webgpu.min.js",
+        "three/tsl": "./js/vendor/three/three.tsl.min.js"
+      }
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>BYTE &amp; Kazz | AI-Augmented Daily Operations, Verification Harnesses &amp; Live Esports Infrastructure</title>
   <meta name="description" content="Demonstrating real-world operations being augmented by AI, daily. Deterministic software verification harnesses, local 64 MiB 3D replay telemetry, custom hardware endpoints, and remote tournament broadcast operations built in Orange County since 2020." />
@@ -10,7 +20,7 @@
   <meta name="google" content="notranslate" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' https://heroin.digital https://cdn.jsdelivr.net https://threejs.org https://server.arcgisonline.com https://services.arcgisonline.com https://s3.amazonaws.com https://*.basemaps.cartocdn.com https://tile.googleapis.com https://*.googleapis.com https://*.gstatic.com data: blob:; connect-src 'self' https://cdn.jsdelivr.net https://threejs.org https://www.gstatic.com https://server.arcgisonline.com https://services.arcgisonline.com https://s3.amazonaws.com https://*.basemaps.cartocdn.com https://overpass-api.de https://overpass.kumi.systems https://nominatim.openstreetmap.org https://api.open-meteo.com https://tile.googleapis.com https://*.googleapis.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' https://heroin.digital https://cdn.jsdelivr.net https://threejs.org https://server.arcgisonline.com https://services.arcgisonline.com https://s3.amazonaws.com https://*.basemaps.cartocdn.com https://tile.googleapis.com https://*.googleapis.com https://*.gstatic.com data: blob:; connect-src 'self' data: blob: https://cdn.jsdelivr.net https://threejs.org https://www.gstatic.com https://server.arcgisonline.com https://services.arcgisonline.com https://s3.amazonaws.com https://*.basemaps.cartocdn.com https://overpass-api.de https://overpass.kumi.systems https://nominatim.openstreetmap.org https://api.open-meteo.com https://tile.googleapis.com https://*.googleapis.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none';" />
   <link rel="preload" as="image" href="assets/ue5-arrival-env.webp" media="(min-aspect-ratio: 9/10)" fetchpriority="high" />
   <link rel="preload" as="image" href="assets/ue5-arrival-depth.webp" media="(min-aspect-ratio: 9/10)" fetchpriority="high" />
   <link rel="preload" as="image" href="assets/ue5-arrival-env-mobile.webp" media="(max-aspect-ratio: 9/10)" fetchpriority="high" />
@@ -91,25 +101,24 @@
   <meta name="twitter:image" content="https://heroin.digital/assets/og-card.png?v=16bit" />
   <meta name="twitter:title" content="BYTE &amp; Kazz | AI-Augmented Daily Operations, Verification Harnesses &amp; Live Esports Infrastructure" />
   <meta name="twitter:description" content="Demonstrating real-world operations being augmented by AI, daily. Deterministic software verification harnesses, local 64 MiB 3D replay telemetry, custom hardware endpoints, and remote tournament broadcast operations built in Orange County since 2020." />
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/",
-        "three/webgpu": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.webgpu.js",
-        "three/tsl": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.tsl.js"
-      }
-    }
-  </script>
-  
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/main.css?v=65" />
-  <link rel="stylesheet" href="css/modals-deferred.css?v=65" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="css/modals-deferred.css?v=65" /></noscript>
+  <link rel="stylesheet" href="css/main.css?v=66" />
+  <link rel="stylesheet" href="css/modals-deferred.css?v=66" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="css/modals-deferred.css?v=66" /></noscript>
 </head>
 <body>
+  <div id="bootVeil" class="boot-veil" aria-hidden="true"></div>
+  <script>
+    (function() {
+      try {
+        var h = window.location.hash;
+        var skip = (h === '#flight' || h === '#sky' || h === '#plane08' || sessionStorage.getItem('kazz_reveal_session_v66') === '1');
+        if (skip) document.documentElement.setAttribute('data-skip-arrival', '1');
+      } catch (_) {}
+    })();
+  </script>
   <div id="planeCanvas" aria-label="Eight Operational 3D Worlds"></div>
   <div class="founding-watermark" aria-hidden="true">
     <div id="fwHuge" class="fw-huge">DAILY CRAFT</div>
@@ -222,7 +231,7 @@
   <!-- Subtle Operator Principle / PMV Quote Card -->
   <div id="pmvQuoteWrap" class="pmv-quote-wrap" aria-hidden="true">
     <div id="pmvQuoteEyebrow" class="pmv-quote-eyebrow">PLANE 01 · VERIFICATION</div>
-    <div id="pmvQuoteText" class="pmv-quote-text">外部へ出す前に、まず自分たちが毎日立つ現場で鍛え抜く。</div>
+    <div id="pmvQuoteText" class="pmv-quote-text">Test every system inside live daily operations before shipping externally.</div>
     <div id="pmvQuoteTag" class="pmv-quote-tag">ISOLATED MULTI-AGENT QA // HUMAN SIGN-OFF</div>
   </div>
 
@@ -259,24 +268,24 @@
             <span id="brandName" class="mono text-[10px] tracking-[0.22em]" style="color: var(--gold);">BYTE &amp; KAZZ // SYSTEMS &amp; DAILY OPERATIONS</span>
             <span id="liveScaleBadge" class="mono text-[10px] px-2 py-0.5 rounded-full" style="background: rgba(244,162,97,0.13); color: var(--ice); border: 1px solid rgba(244,162,97,0.32);">01 · GATE</span>
           </div>
-          <div id="brandSubViewport" class="autoscroll-h-port mt-0.5" data-autoscroll="horizontal"><span class="autoscroll-h-track text-[11px] tracking-[0.11em]" style="color: var(--faint);" id="brandSub">毎日の現場運営をAIで拡張する · 検証ハーネス・3D計測・遠隔放送インフラ</span></div>
+          <div id="brandSubViewport" class="autoscroll-h-port mt-0.5" data-autoscroll="horizontal"><span class="autoscroll-h-track text-[11px] tracking-[0.11em]" style="color: var(--faint);" id="brandSub">DAILY OPERATIONS AUGMENTED BY AI · VERIFICATION, 3D TELEMETRY &amp; LIVE INFRASTRUCTURE</span></div>
         </div>
       </div>
 
       <!-- TOP-RIGHT CONTROL DOCK: ABOUT + VOLUME + JP/EN -->
       <div class="interactive control-dock">
         <button id="manifestoTrigger" type="button" class="manifesto-trigger" aria-label="Read The Founder Manifesto">
-          <span id="manifestoBtnLabel">檄文 / MANIFESTO</span>
+          <span id="manifestoBtnLabel">MANIFESTO</span>
         </button>
         <button id="aboutTrigger" type="button" class="about-trigger mono" aria-label="About Kazz Values Personality Blind Spots">
           <span class="about-dot" aria-hidden="true"></span>
-          <span class="about-lbl-long" id="aboutBtnLabel">人物像 / ABOUT</span>
+          <span class="about-lbl-long" id="aboutBtnLabel">ABOUT ME</span>
         </button>
         <button id="dispatchTrigger" type="button" class="dispatch-trigger mono" aria-label="Read Dispatches Blog and Members Forum">
-          <span id="dispatchBtnLabel">論考 / BLOG</span>
+          <span id="dispatchBtnLabel">DISPATCH / FORUM</span>
         </button>
         <button id="koanHeaderBtn" type="button" class="koan-trigger-btn" title="0x∅ The Halting Heart: A Non-Computable Human Puzzle AI Cannot Solve">
-          <span id="koanHeaderLbl">公案 / 0x∅ PUZZLE</span>
+          <span id="koanHeaderLbl">0x∅ HUMAN PUZZLE</span>
         </button>
         <a id="previzHeaderBtn" href="plane07-drone-engine.html" target="_blank" rel="noopener noreferrer" class="koan-trigger-btn sky-engine-only-btn" style="text-decoration:none; border-color: rgba(94,252,232,0.58); color: #5EFCE8;" title="Launch Plane 08: Sky - Drone World Engine (Google 3D Tiles + Keyless 3D Earth + .glb/.splat + Omni/Project Genie Export)">
           <span id="previzHeaderLbl">DRONE ENGINE ↗</span>
@@ -322,12 +331,12 @@
         </div>
 
         <h1 id="planeTitle" class="mincho text-xl sm:text-3xl lg:text-[32px] leading-[1.22] mb-1" style="text-shadow: 0 10px 28px rgba(0,0,0,0.92);">
-          知は力なり。現場の判断と実行を研ぎ澄ます道具をつくる。
+          Knowledge is power. We build tools that make daily operators sharper.
         </h1>
 
         <div id="planeLeadViewport" class="autoscroll-v-port" data-autoscroll="vertical" aria-label="Auto-scrolling plane narrative">
           <p id="planeLead" class="autoscroll-v-track text-xs sm:text-[13px] leading-[1.6]" style="color: var(--muted); text-shadow: 0 2px 14px rgba(0,0,0,0.92);">
-            2020年以来、私たちが開発するすべてのツールは、外部提供する前に毎日のライブ運営現場で検証されてきた。隔離環境でのマルチエージェント開発、10課題ブラインドQA評価、そして人間による最終承認ゲートを組み合わせ、少人数チームでも静かな回帰バグを出さずに信頼性の高いソフトウェアを継続出荷する。
+            Since 2020, every tool we build has been tested inside live daily operations before shipping externally. Our engineering stack pairs isolated multi-agent execution and blind evaluation suites with strict human sign-off gates so small teams ship reliable software without silent regressions.
           </p>
         </div>
 
@@ -363,8 +372,8 @@
         </div>
         <button id="arenaTriggerBtn" type="button" class="arena-btn" title="Try Free Card Flip, Check 0/9 Founder Guarantee & Beat Kazz"><span class="emerald-gem-dot" aria-hidden="true"></span><span id="arenaTriggerLbl">FLIP · 0/9 FOUNDER</span></button>
         <button id="vouchTriggerBtn" type="button" class="vouch-btn" title="Leave a Signed Vouch as a guest to earn 1x Free Platinum Hail-Mary Ticket (1 in 1,275 odds)! Create an account only if you win to claim.">LEAVE VOUCH (+1 PLATINUM TICKET) ✦</button>
-        <button id="sourcesBtn" type="button" class="sources-btn">出典 / SOURCES</button>
-        <button id="briefingBtn" type="button" class="briefing-btn">支援・出資 / Donate | Invest ↗</button>
+        <button id="sourcesBtn" type="button" class="sources-btn">SOURCES</button>
+        <button id="briefingBtn" type="button" class="briefing-btn">Donate | Invest ↗</button>
       </div>
     </footer>
   </div>
@@ -443,7 +452,7 @@
   </div>
 
   <!-- First-Visit Single-Camera 35mm Backrooms & In-Scene CRT Computer Monitor -->
-  <div id="arrivalGate" class="arrival-gate hidden backrooms-intro desk-anchored-crt ue5-photoreal-arrival" role="dialog" aria-modal="true" aria-label="Backrooms CRT Terminal">
+  <div id="arrivalGate" class="arrival-gate backrooms-intro desk-anchored-crt ue5-photoreal-arrival" role="dialog" aria-modal="true" aria-label="Backrooms CRT Terminal">
     <canvas id="arrival3dGlslCanvas" aria-hidden="true"></canvas>
     <canvas id="backroomsBgCanvas" aria-hidden="true" style="display:none;"></canvas>
     <canvas id="gateCymaticCanvas" aria-hidden="true" style="display:none;"></canvas>
@@ -2209,7 +2218,7 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=65"></script>
+  <script type="module" src="js/main.js?v=66"></script>
 
   <!-- V27.0 Minimal Look-Dev Glassmorphism Drawer & Capture Controls -->
   <button type="button" id="lookdevToggleBtn" title="Toggle Look-Dev Studio Controls (Shortcut: G)">LOOK-DEV [G]</button>

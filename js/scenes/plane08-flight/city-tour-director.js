@@ -9,7 +9,7 @@
 // - C2-continuous geographic + AGL splines anchored to local DEM elevation (zero terrain clipping, zero NaN)
 // - Preserves Plane 08 living-city details: articulated instanced pedestrians, avenue vehicles, and 3D passenger jets
 
-import { THREE } from '../../three-runtime.js';
+import { THREE } from '../../three-runtime.js?v=66';
 
 const DEG2RAD = Math.PI / 180.0;
 const RAD2DEG = 180.0 / Math.PI;

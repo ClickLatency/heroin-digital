@@ -2046,3 +2046,26 @@ html[data-plane="7"] .p8-tools-drawer{top:146px !important}
     padding:7px 4px !important;
   }
 }
+
+/* v66.0 - Instant First-Paint Arrival CRT & Zero-Flash Boot Veil for In-Session Reloads */
+@keyframes bootVeilFailsafe{0%,82%{opacity:1}100%{opacity:0;visibility:hidden;pointer-events:none}}
+.boot-veil{display:none}
+html[data-skip-arrival="1"]:not([data-app-ready="1"]) #arrivalGate{display:none !important}
+html[data-skip-arrival="1"] .boot-veil{
+  display:block;
+  position:fixed;
+  inset:0;
+  z-index:9998;
+  background:#020409;
+  pointer-events:none;
+  opacity:1;
+  transition:opacity 0.26s ease;
+  animation:bootVeilFailsafe 2.4s ease forwards;
+}
+html[data-app-ready="1"] .boot-veil{
+  opacity:0 !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+  animation:none !important;
+}
+
