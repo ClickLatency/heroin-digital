@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja" translate="no" class="notranslate">
 <head>
-  <!-- heroin.digital v62.0 // BYTE & Kazz · AI-Augmented Daily Operations, Verification Harnesses & Live Esports Infrastructure -->
+  <!-- heroin.digital v63.0 // BYTE & Kazz · AI-Augmented Daily Operations, Verification Harnesses & Live Esports Infrastructure -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>BYTE &amp; Kazz | AI-Augmented Daily Operations, Verification Harnesses &amp; Live Esports Infrastructure</title>
@@ -105,9 +105,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/main.css?v=62" />
-  <link rel="stylesheet" href="css/modals-deferred.css?v=62" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="css/modals-deferred.css?v=62" /></noscript>
+  <link rel="stylesheet" href="css/main.css?v=63" />
+  <link rel="stylesheet" href="css/modals-deferred.css?v=63" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="css/modals-deferred.css?v=63" /></noscript>
 </head>
 <body>
   <div id="planeCanvas" aria-label="Eight Operational 3D Worlds"></div>
@@ -1596,7 +1596,7 @@
             </button>
             <button type="button" id="modeSwitchBonusBtn" class="cd-mode-switch-btn bonus-accent">
               <span class="cd-ms-title">⚡ BONUS DRAW · NEO-TECH UNBOX</span>
-              <span class="cd-ms-sub">0.01% - 1.00% GOLD · 32 TITAN ARCHIVES</span>
+              <span class="cd-ms-sub">0.01% - 1.00% GOLD · 70 OPERATOR ARCHIVES</span>
             </button>
           </div>
 
@@ -1653,18 +1653,21 @@
             <div id="flipAuditSealBox" class="audit-seal-box"></div>
           </div>
 
-          <!-- VIEW B: BONUS DRAW // NEO-TECH CASE-OPENING & ROCKEFELLER 'TITAN' ARCHIVE -->
+          <!-- VIEW B: BONUS DRAW // NEO-TECH CASE-OPENING & 70-QUOTE OPERATOR ARCHIVE -->
           <div id="ntBonusStageWrap" class="nt-bonus-stage hidden" aria-live="polite">
             <div class="nt-bonus-header">
               <div>
                 <div class="mono text-[10px] tracking-[0.18em]" style="color:#5EFCE8;">NEO-TECH HARDWARE VAULT // CS-STYLE SPECIAL ITEM ODDS (0.01% - 1.00% GOLD)</div>
-                <div class="nt-bonus-subcopy">Select any Vault tier from <strong>0.01% Well-Worn</strong> up to <strong>1.00% Factory New</strong> Gold odds. Every non-Gold chest unlocks one of <strong>32 non-repeating excerpts</strong> from Ron Chernow's <em>Titan: The Life of John D. Rockefeller, Sr.</em></div>
+                <div class="nt-bonus-subcopy">Select any Vault tier from <strong>0.01% Well-Worn</strong> up to <strong>1.00% Factory New</strong> Gold odds. Every non-Gold chest unlocks one of <strong>70 non-repeating excerpts</strong> from <strong>Rockefeller's <em>Titan</em></strong>, <strong>Warren Buffett</strong>, and <strong>Lulu Cheng Meservey</strong>.</div>
               </div>
               <div class="nt-bonus-badges mono">
                 <span id="ntActiveCaseBadge" class="nt-telemetry-pill">MK-III · CS-SPEC BENCHMARK // 0.26% GOLD (1 in 385)</span>
-                <span id="ntArchiveProgressPill" class="nt-telemetry-pill emerald">TITAN QUOTES: 0 / 32 · UNBOXED: 0</span>
+                <span id="ntArchiveProgressPill" class="nt-telemetry-pill emerald">ARCHIVES: 0 / 70 · UNBOXED: 0</span>
               </div>
             </div>
+
+            <!-- Author Deck Filter Pills (All 70 / Rockefeller Titan / Warren Buffett / Lulu Cheng) -->
+            <div id="ntAuthorFilterRow" class="nt-author-filter-row" role="group" aria-label="Filter Archive Author Pool"></div>
 
             <!-- 5 Selectable Neo-Tech Vault Tiers (0.01% Well-Worn -> 1.00% Factory New) -->
             <div id="ntCaseTierRow" class="nt-case-tier-row" role="group" aria-label="Select Neo-Tech Vault Gold Odds Tier"></div>
@@ -1687,6 +1690,7 @@
               <div class="nt-reel-and-controls">
                 <!-- 60fps High-Speed Horizontal Unboxing Conveyor Reel -->
                 <div id="ntReelViewport" class="nt-reel-viewport">
+                  <div id="ntJebaitAlertBanner" class="nt-jebait-alert-banner mono" aria-hidden="true"></div>
                   <div class="nt-reel-laser-top" aria-hidden="true">▼</div>
                   <div class="nt-reel-laser-line" aria-hidden="true"></div>
                   <div class="nt-reel-laser-bot" aria-hidden="true">▲</div>
@@ -1697,7 +1701,7 @@
 
                 <div class="nt-action-row">
                   <button type="button" id="ntUnboxMainBtn" class="deal-action-primary mono nt-unbox-cta">⚡ UNBOX MK-III VAULT (0.26% GOLD)</button>
-                  <button type="button" id="ntTurboToggleBtn" class="deal-action-sec mono nt-turbo-btn">⚡ TURBO 1.5s: OFF</button>
+                  <button type="button" id="ntTurboToggleBtn" class="deal-action-sec mono nt-turbo-btn">⚡ TURBO 2.6s: OFF</button>
                 </div>
               </div>
             </div>
@@ -2168,7 +2172,7 @@
     </div>
   </div>
 
-  <script type="module" src="js/main.js?v=62"></script>
+  <script type="module" src="js/main.js?v=63"></script>
 
   <!-- V27.0 Minimal Look-Dev Glassmorphism Drawer & Capture Controls -->
   <button type="button" id="lookdevToggleBtn" title="Toggle Look-Dev Studio Controls (Shortcut: G)">LOOK-DEV [G]</button>

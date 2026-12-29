@@ -1,204 +1,591 @@
-// heroin.digital v62.0 - Bonus Draw: Neo-Tech Vault Case-Opening & Rockefeller "Titan" Archive Engine
+// heroin.digital v63.0 - Bonus Draw: High-Drama Neo-Tech Case-Opening, Crimson/Gold Jebait & 70-Quote Operator Archive
 // Features:
+//   - Drawn-out 8.15s 2-stage cinematic deceleration crawl (2.65s Turbo) across 78 tiles for maximum endgame suspense
+//   - Crimson-Red / Molten-Gold "Jebait" Overdrive system (~42% of misses + 100% of real Gold hits): false anomaly alarm,
+//     rising heartbeat harmonic riser, millimeter overshoot / 6px shortfall teases, and power-down slip audio
 //   - 5 Selectable Neo-Tech Vault Cases calibrated across CS2 Knife/Glove Gold odds (0.01% Well-Worn -> 1.00% Factory New)
-//   - Cryptographic Fisher-Yates shuffle bag of 32 verified quotes & excerpts from Ron Chernow's "Titan: The Life of John D. Rockefeller, Sr."
-//   - Smooth 60fps inertial horizontal case-opening conveyor reel with sub-slot landing suspense & Turbo mode
-//   - Original Web Audio Neo-Tech Mechatronic sound synthesis (ceramic-magnetic micro-detent ticks, staggered solenoid bolts, pneumatic vent & Gold reactor breach)
+//   - 70 non-repeating verified quotes & excerpts from Ron Chernow's "Titan" (John D. Rockefeller), Warren Buffett & Lulu Cheng Meservey
 
-const TITAN_QUOTES = [
+const ARCHIVE_QUOTES = [
+  // --- 32 Excerpts & Quotes from Ron Chernow's "Titan: The Life of John D. Rockefeller, Sr." ---
   {
     id: 'TITAN-01',
+    authorKey: 'titan',
+    authorLabel: 'JOHN D. ROCKEFELLER · TITAN',
     era: 'CLEVELAND LEDGERS · 1855',
     quote: 'Success comes from keeping the ears open and the mouth closed.',
     context: 'John D. Rockefeller, Sr., quoted in Ron Chernow, Titan'
   },
   {
     id: 'TITAN-02',
+    authorKey: 'titan',
+    authorLabel: 'JOHN D. ROCKEFELLER · TITAN',
     era: 'EARLY BOOKKEEPING · CH. 3',
     quote: 'A man of words and not of deeds is like a garden full of weeds.',
     context: 'John D. Rockefeller, Sr., quoted in Ron Chernow, Titan'
   },
   {
     id: 'TITAN-03',
+    authorKey: 'titan',
+    authorLabel: 'RON CHERNOW · TITAN',
     era: 'STRATEGIC FORMULA · CH. 7',
     quote: 'Daring in design, cautious in execution: it was a formula he made his own throughout his career.',
     context: 'Ron Chernow, Titan: The Life of John D. Rockefeller, Sr.'
   },
   {
     id: 'TITAN-04',
+    authorKey: 'titan',
+    authorLabel: 'JOHN D. ROCKEFELLER · TITAN',
     era: 'EXECUTIVE TALENT · STANDARD OIL',
     quote: 'The ability to deal with people is as purchasable a commodity as sugar or coffee, and I pay more for that ability than for any other under the sun.',
     context: 'John D. Rockefeller, Sr., quoted in Ron Chernow, Titan'
   },
   {
     id: 'TITAN-05',
+    authorKey: 'titan',
+    authorLabel: 'JOHN D. ROCKEFELLER · TITAN',
     era: 'DOCTRINE OF FOCUS · CH. 10',
     quote: 'Do not many of us who fail to achieve big things fail because we lack concentration: the art of concentrating the mind on the thing to be done at the proper time and to the exclusion of everything else?',
     context: 'John D. Rockefeller, Sr., quoted in Ron Chernow, Titan'
   },
   {
     id: 'TITAN-06',
+    authorKey: 'titan',
+    authorLabel: 'JOHN D. ROCKEFELLER · TITAN',
     era: 'CAPITAL DISCIPLINE · CH. 4',
     quote: 'The impression was gaining ground with me that it was a good thing to let the money be my slave and not make myself a slave to money.',
     context: 'John D. Rockefeller, Sr., quoted in Ron Chernow, Titan'
   },
   {
     id: 'TITAN-07',
+    authorKey: 'titan',
+    authorLabel: 'JOHN D. ROCKEFELLER · TITAN',
     era: 'FIRST JOB SEARCH · 1855',
     quote: 'I was working every day at my business - the business of looking for work. I put in my full time at this every day.',
     context: 'John D. Rockefeller, Sr., quoted in Ron Chernow, Titan'
   },
   {
     id: 'TITAN-08',
+    authorKey: 'titan',
+    authorLabel: 'JOHN D. ROCKEFELLER · TITAN',
     era: 'SELF-MASTERY · P. 109',
     quote: 'I trained myself in the school of self-control and self-denial. It was hard on me, but I would rather be my own tyrant than have someone else tyrannize me.',
     context: 'John D. Rockefeller, Sr., quoted in Ron Chernow, Titan'
   },
   {
     id: 'TITAN-09',
+    authorKey: 'titan',
+    authorLabel: 'JOHN D. ROCKEFELLER · TITAN',
     era: 'APPRENTICESHIP · CH. 3',
     quote: 'Oh how blessed the young men are who have to struggle for a foundation and a beginning in life. I shall never cease to be grateful for the three and a half years of apprenticeship and the difficulties to be overcome, all the way along.',
     context: 'John D. Rockefeller, Sr., quoted in Ron Chernow, Titan'
   },
   {
     id: 'TITAN-10',
+    authorKey: 'titan',
+    authorLabel: 'RON CHERNOW · TITAN',
     era: 'DEEDS OVER CREED · CH. 8',
     quote: 'A life, not a creed, would be its test; what a man does, not what he professes; what he is, not what he has.',
     context: 'Ron Chernow, Titan: The Life of John D. Rockefeller, Sr.'
   },
   {
     id: 'TITAN-11',
+    authorKey: 'titan',
+    authorLabel: 'JOHN D. ROCKEFELLER · TITAN',
     era: 'LEDGER AUSTERITY · CH. 2',
     quote: 'Willful waste makes woeful want.',
     context: 'Household maxim recorded in Ron Chernow, Titan'
   },
   {
     id: 'TITAN-12',
+    authorKey: 'titan',
+    authorLabel: 'JOHN D. ROCKEFELLER · TITAN',
     era: 'ATTENTION TO DETAIL · CH. 15',
     quote: "I don't care about the boy giving his money in that way. I want him to give it. But I also want him to learn the lesson of being careful of the little things.",
     context: 'John D. Rockefeller, Sr., quoted in Ron Chernow, Titan'
   },
   {
     id: 'TITAN-13',
+    authorKey: 'titan',
+    authorLabel: 'RON CHERNOW · TITAN',
     era: 'COMPOSURE UNDER FIRE · P. 87',
     quote: 'Even as a young man, Rockefeller was extremely composed in a crisis. In this respect, he was a natural leader: the more agitated others became, the calmer he grew.',
     context: 'Ron Chernow, Titan: The Life of John D. Rockefeller, Sr.'
   },
   {
     id: 'TITAN-14',
+    authorKey: 'titan',
+    authorLabel: 'RON CHERNOW · TITAN',
     era: 'REFINERY BUYOUT · P. 86',
     quote: 'He slowly and secretly laid the groundwork, then moved with electrifying speed to throw his adversaries off balance.',
     context: 'Ron Chernow, Titan: The Life of John D. Rockefeller, Sr.'
   },
   {
     id: 'TITAN-15',
+    authorKey: 'titan',
+    authorLabel: 'RON CHERNOW · TITAN',
     era: 'INDEPENDENCE · P. 88',
     quote: 'Having emerged as his own boss, he would never again feel his advancement blocked by shortsighted, mediocre men.',
     context: 'Ron Chernow, Titan: The Life of John D. Rockefeller, Sr.'
   },
   {
     id: 'TITAN-16',
+    authorKey: 'titan',
+    authorLabel: 'RON CHERNOW · TITAN',
     era: 'FIRST-PRINCIPLES INDUSTRY · P. 100',
     quote: "As a self-made man in a new industry, Rockefeller wasn't stultified by precedent or tradition, which made it easier for him to innovate.",
     context: 'Ron Chernow, Titan: The Life of John D. Rockefeller, Sr.'
   },
   {
     id: 'TITAN-17',
+    authorKey: 'titan',
+    authorLabel: 'RON CHERNOW · TITAN',
     era: 'RAILROAD NEGOTIATIONS · P. 137',
     quote: "One of Rockefeller's strengths in bargaining situations was that he figured out what he wanted and what the other party wanted and then crafted mutually advantageous terms.",
     context: 'Ron Chernow, Titan: The Life of John D. Rockefeller, Sr.'
   },
   {
     id: 'TITAN-18',
+    authorKey: 'titan',
+    authorLabel: 'RON CHERNOW · TITAN',
     era: 'OPERATIONAL SILENCE · CH. 7',
     quote: 'Rockefeller equated silence with strength: weak men had loose tongues and blabbed to reporters, while prudent businessmen kept their own counsel.',
     context: 'Ron Chernow, Titan: The Life of John D. Rockefeller, Sr.'
   },
   {
     id: 'TITAN-19',
+    authorKey: 'titan',
+    authorLabel: 'RON CHERNOW · TITAN',
     era: 'MENTAL CLARITY · P. 29',
     quote: "Rockefeller drew strength by simplifying reality and strongly believed that excessive reflection upon unpleasant but unalterable events only weakened one's resolve in the face of enemies.",
     context: 'Ron Chernow, Titan: The Life of John D. Rockefeller, Sr.'
   },
   {
     id: 'TITAN-20',
+    authorKey: 'titan',
+    authorLabel: 'JOHN D. ROCKEFELLER · TITAN',
     era: 'INDUSTRY CONSOLIDATION · CH. 9',
     quote: "As a matter of fact, we were all in a sinking ship, if existing cut-throat competition continued, and we were trying to build a lifeboat to carry us all to the shore. You don't have to threaten men to get them to leave a sinking ship in a lifeboat.",
     context: 'John D. Rockefeller, Sr., quoted in Ron Chernow, Titan'
   },
   {
     id: 'TITAN-21',
+    authorKey: 'titan',
+    authorLabel: 'RON CHERNOW · TITAN',
     era: 'EXECUTIVE COMMITTEE · P. 224',
     quote: 'As the organization grew, he continued to operate by consensus, taking no major initiative opposed by board members. Because all ideas had to meet the supreme test of unanimous approval among strong-minded men, Standard Oil made few major missteps.',
     context: 'Ron Chernow, Titan: The Life of John D. Rockefeller, Sr.'
   },
   {
     id: 'TITAN-22',
+    authorKey: 'titan',
+    authorLabel: 'RON CHERNOW · TITAN',
     era: 'DELEGATION AT SCALE · P. 223',
     quote: 'Rockefeller was quick to delegate authority and presided lightly, genially, over his empire, exerting his will in unseen ways.',
     context: 'Ron Chernow, Titan: The Life of John D. Rockefeller, Sr.'
   },
   {
     id: 'TITAN-23',
+    authorKey: 'titan',
+    authorLabel: 'RON CHERNOW · TITAN',
     era: 'BOARDROOM COHESION · P. 224',
     quote: "He liked to canvass everyone's opinion before expressing his own and then often crafted a compromise to maintain cohesion.",
     context: 'Ron Chernow, Titan: The Life of John D. Rockefeller, Sr.'
   },
   {
     id: 'TITAN-24',
+    authorKey: 'titan',
+    authorLabel: 'RON CHERNOW · TITAN',
     era: 'INTERNAL COMPETITION · P. 229',
     quote: 'The point is vitally important, for monopolies, spared the rod of competition, can easily lapse into sluggish giants.',
     context: 'Ron Chernow, Titan: The Life of John D. Rockefeller, Sr.'
   },
   {
     id: 'TITAN-25',
+    authorKey: 'titan',
+    authorLabel: 'RON CHERNOW · TITAN',
     era: 'UNDEVIATING EXECUTION · P. 230',
     quote: 'He believed there was a time to think and then a time to act. Once he had made up his mind, he was like a projectile that, once launched, could never be stopped, never recalled, never diverted.',
     context: 'Ron Chernow, Titan: The Life of John D. Rockefeller, Sr.'
   },
   {
     id: 'TITAN-26',
+    authorKey: 'titan',
+    authorLabel: 'RON CHERNOW · TITAN',
     era: 'STRATEGIC RESERVE · P. 241',
     quote: 'He preferred to remain slightly detached and subtly enigmatic, never telegraphing his plans too far in advance.',
     context: 'Ron Chernow, Titan: The Life of John D. Rockefeller, Sr.'
   },
   {
     id: 'TITAN-27',
+    authorKey: 'titan',
+    authorLabel: 'RON CHERNOW · TITAN',
     era: 'MATCHING INCENTIVES · P. 241',
     quote: 'In a delicate balancing act, Rockefeller gave enough to get projects under way, yet not so much as to obviate future fund-raising.',
     context: 'Ron Chernow, Titan: The Life of John D. Rockefeller, Sr.'
   },
   {
     id: 'TITAN-28',
+    authorKey: 'titan',
+    authorLabel: 'JOHN D. ROCKEFELLER · TITAN',
     era: 'CALCULATED PATIENCE · CH. 16',
     quote: "I'll move just as soon as I get it figured out. You don't think I'm playing to get beaten, do you?",
     context: 'John D. Rockefeller, Sr., quoted in Ron Chernow, Titan'
   },
   {
     id: 'TITAN-29',
+    authorKey: 'titan',
+    authorLabel: 'JOHN D. ROCKEFELLER · TITAN',
     era: 'CREDIT & REPUTATION · CH. 4',
     quote: "The idea of a young man like you, just getting a start in life, owning an interest in a yacht! You're injuring your credit at the banks - your credit and mine.",
     context: 'John D. Rockefeller, Sr. to George Gardner, in Ron Chernow, Titan'
   },
   {
     id: 'TITAN-30',
+    authorKey: 'titan',
+    authorLabel: 'JOHN D. ROCKEFELLER · TITAN',
     era: 'STEWARDSHIP & GRACE · CH. 5',
     quote: "If those who 'gain all they can' and 'save all they can,' will likewise 'give all they can,' then the more they will grow in grace.",
     context: 'Wesleyan stewardship maxim cited in Ron Chernow, Titan'
   },
   {
     id: 'TITAN-31',
+    authorKey: 'titan',
+    authorLabel: 'JOHN D. ROCKEFELLER · TITAN',
     era: 'DUTY OF THRIFT · CH. 25',
     quote: "Be careful, boys, and then you'll always be able to help unfortunate people. That is your duty, and you must never forget it.",
     context: 'John D. Rockefeller, Sr., quoted in Ron Chernow, Titan'
   },
   {
     id: 'TITAN-32',
+    authorKey: 'titan',
+    authorLabel: 'JOHN D. ROCKEFELLER · TITAN',
     era: 'ROCKEFELLER INSTITUTE · CH. 24',
     quote: 'There is no limit to the development of medical work.',
     context: 'John D. Rockefeller, Sr., quoted in Ron Chernow, Titan'
+  },
+
+  // --- 24 Verified Quotes from Warren Buffett ---
+  {
+    id: 'BUFFETT-01',
+    authorKey: 'buffett',
+    authorLabel: 'WARREN BUFFETT',
+    era: 'SALOMON TESTIMONY · 1991',
+    quote: 'Lose money for the firm, and I will be understanding; lose a shred of reputation for the firm, and I will be ruthless.',
+    context: 'Warren Buffett, Congressional Testimony on Salomon Brothers (1991)'
+  },
+  {
+    id: 'BUFFETT-02',
+    authorKey: 'buffett',
+    authorLabel: 'WARREN BUFFETT',
+    era: 'SHAREHOLDER LETTER · 2024',
+    quote: 'The cardinal sin is delaying the correction of mistakes.',
+    context: 'Warren Buffett, Letter to Berkshire Hathaway Shareholders'
+  },
+  {
+    id: 'BUFFETT-03',
+    authorKey: 'buffett',
+    authorLabel: 'WARREN BUFFETT',
+    era: 'REPUTATION ASYMMETRY',
+    quote: "It takes 20 years to build a reputation and five minutes to ruin it. If you think about that, you'll do things differently.",
+    context: 'Warren Buffett, Chairman of Berkshire Hathaway'
+  },
+  {
+    id: 'BUFFETT-04',
+    authorKey: 'buffett',
+    authorLabel: 'WARREN BUFFETT',
+    era: 'SHAREHOLDER LETTER · 2008',
+    quote: 'Price is what you pay. Value is what you get.',
+    context: 'Warren Buffett, 2008 Berkshire Hathaway Shareholder Letter'
+  },
+  {
+    id: 'BUFFETT-05',
+    authorKey: 'buffett',
+    authorLabel: 'WARREN BUFFETT',
+    era: 'FIRST HIRING FILTER',
+    quote: "In looking for people to hire, you look for three qualities: integrity, intelligence, and energy. And if they don't have the first, the other two will kill you.",
+    context: 'Warren Buffett on executive hiring & character'
+  },
+  {
+    id: 'BUFFETT-06',
+    authorKey: 'buffett',
+    authorLabel: 'WARREN BUFFETT',
+    era: 'COMPOUNDING CLARITY',
+    quote: 'I insist on a lot of time being spent, almost every day, to just sit and think. That is very uncommon in American business. I read and think. So I do more reading and thinking, and make less impulse decisions than most people in business.',
+    context: 'Warren Buffett on daily operating rhythm'
+  },
+  {
+    id: 'BUFFETT-07',
+    authorKey: 'buffett',
+    authorLabel: 'WARREN BUFFETT',
+    era: 'CIRCLE OF COMPETENCE · 1996',
+    quote: 'You only have to be able to evaluate companies within your circle of competence. The size of that circle is not very important; knowing its boundaries, however, is vital.',
+    context: 'Warren Buffett, 1996 Berkshire Hathaway Shareholder Letter'
+  },
+  {
+    id: 'BUFFETT-08',
+    authorKey: 'buffett',
+    authorLabel: 'WARREN BUFFETT',
+    era: 'SHAREHOLDER LETTER · 1986',
+    quote: 'We simply attempt to be fearful when others are greedy and to be greedy only when others are fearful.',
+    context: 'Warren Buffett, 1986 Berkshire Hathaway Shareholder Letter'
+  },
+  {
+    id: 'BUFFETT-09',
+    authorKey: 'buffett',
+    authorLabel: 'WARREN BUFFETT',
+    era: 'SHAREHOLDER LETTER · 2009',
+    quote: 'Opportunities come infrequently. When it rains gold, put out the bucket, not the thimble.',
+    context: 'Warren Buffett, 2009 Berkshire Hathaway Shareholder Letter'
+  },
+  {
+    id: 'BUFFETT-10',
+    authorKey: 'buffett',
+    authorLabel: 'WARREN BUFFETT',
+    era: 'TEMPERAMENT OVER IQ',
+    quote: "We don't have to be smarter than the rest. We have to be more disciplined than the rest.",
+    context: 'Warren Buffett on temperament vs. raw intellect'
+  },
+  {
+    id: 'BUFFETT-11',
+    authorKey: 'buffett',
+    authorLabel: 'WARREN BUFFETT',
+    era: 'PROTECTING BANDWIDTH',
+    quote: 'The difference between successful people and really successful people is that really successful people say no to almost everything.',
+    context: 'Warren Buffett on focus & capital allocation'
+  },
+  {
+    id: 'BUFFETT-12',
+    authorKey: 'buffett',
+    authorLabel: 'WARREN BUFFETT',
+    era: 'TRUE DEFINITION OF RISK',
+    quote: "Risk comes from not knowing what you're doing.",
+    context: 'Warren Buffett, Chairman of Berkshire Hathaway'
+  },
+  {
+    id: 'BUFFETT-13',
+    authorKey: 'buffett',
+    authorLabel: 'WARREN BUFFETT',
+    era: 'FIRST LAW OF RECOVERY',
+    quote: 'The most important thing to do if you find yourself in a hole is to stop digging.',
+    context: 'Warren Buffett on cutting bad positions early'
+  },
+  {
+    id: 'BUFFETT-14',
+    authorKey: 'buffett',
+    authorLabel: 'WARREN BUFFETT',
+    era: 'SHAREHOLDER LETTER · 1992',
+    quote: 'Forecasts may tell you a great deal about the forecaster; they tell you nothing about the future.',
+    context: 'Warren Buffett, 1992 Berkshire Hathaway Shareholder Letter'
+  },
+  {
+    id: 'BUFFETT-15',
+    authorKey: 'buffett',
+    authorLabel: 'WARREN BUFFETT',
+    era: 'HINDSIGHT BIAS',
+    quote: 'In the business world, the rearview mirror is always clearer than the windshield.',
+    context: 'Warren Buffett, Chairman of Berkshire Hathaway'
+  },
+  {
+    id: 'BUFFETT-16',
+    authorKey: 'buffett',
+    authorLabel: 'WARREN BUFFETT',
+    era: 'ASYMMETRIC DECISIONS',
+    quote: "You only have to do a very few things right in your life so long as you don't do too many things wrong.",
+    context: 'Warren Buffett on avoiding catastrophic unforced errors'
+  },
+  {
+    id: 'BUFFETT-17',
+    authorKey: 'buffett',
+    authorLabel: 'WARREN BUFFETT',
+    era: 'GRAVITATIONAL ASSOCIATES',
+    quote: "It's better to hang out with people better than you. Pick out associates whose behavior is better than yours and you'll drift in that direction.",
+    context: 'Warren Buffett on choosing partners & peers'
+  },
+  {
+    id: 'BUFFETT-18',
+    authorKey: 'buffett',
+    authorLabel: 'WARREN BUFFETT',
+    era: 'PARTNERSHIP STANDARD',
+    quote: 'I learned to go into business only with people whom I like, trust, and admire.',
+    context: 'Warren Buffett, Berkshire Hathaway Annual Meeting'
+  },
+  {
+    id: 'BUFFETT-19',
+    authorKey: 'buffett',
+    authorLabel: 'WARREN BUFFETT',
+    era: 'SHAREHOLDER LETTER · 1987',
+    quote: "If you've been playing poker for half an hour and you still don't know who the patsy is, you're the patsy.",
+    context: 'Warren Buffett, 1987 Berkshire Hathaway Shareholder Letter'
+  },
+  {
+    id: 'BUFFETT-20',
+    authorKey: 'buffett',
+    authorLabel: 'WARREN BUFFETT',
+    era: 'THE SNOWBALL PRINCIPLE',
+    quote: 'Life is like a snowball. The important thing is finding wet snow and a really long hill.',
+    context: 'Warren Buffett on long-horizon compounding'
+  },
+  {
+    id: 'BUFFETT-21',
+    authorKey: 'buffett',
+    authorLabel: 'WARREN BUFFETT',
+    era: 'OWNING YOUR CALENDAR',
+    quote: "You've gotta keep control of your time, and you can't unless you say no. You can't let people set your agenda in life.",
+    context: 'Warren Buffett on personal autonomy'
+  },
+  {
+    id: 'BUFFETT-22',
+    authorKey: 'buffett',
+    authorLabel: 'WARREN BUFFETT',
+    era: 'INFLATION-PROOF ASSET',
+    quote: 'The most important investment you can make is in yourself.',
+    context: 'Warren Buffett on durable human skill'
+  },
+  {
+    id: 'BUFFETT-23',
+    authorKey: 'buffett',
+    authorLabel: 'WARREN BUFFETT',
+    era: 'SHAREHOLDER LETTER · 1996',
+    quote: "If you aren't thinking about owning a stock for ten years, don't even think about owning it for ten minutes.",
+    context: 'Warren Buffett, 1996 Berkshire Hathaway Shareholder Letter'
+  },
+  {
+    id: 'BUFFETT-24',
+    authorKey: 'buffett',
+    authorLabel: 'WARREN BUFFETT',
+    era: 'COST OF CANDOR',
+    quote: "Honesty is a very expensive gift. Don't expect it from cheap people.",
+    context: 'Warren Buffett on trust in counterparties'
+  },
+
+  // --- 14 Verified Quotes from Lulu Cheng Meservey (Rostra / Flack) ---
+  {
+    id: 'LULU-01',
+    authorKey: 'lulu',
+    authorLabel: 'LULU CHENG MESERVEY',
+    era: 'GO DIRECT · ROSTRA',
+    quote: "Don't let your message get diluted by your comms team, and don't depend on PR agencies to bait the media's interest. You are the founder: own your company's narrative. In short, go direct.",
+    context: 'Lulu Cheng Meservey, Founder of Rostra'
+  },
+  {
+    id: 'LULU-02',
+    authorKey: 'lulu',
+    authorLabel: 'LULU CHENG MESERVEY',
+    era: 'FLACK · STANDING OUT',
+    quote: 'In this world, the real has never been more precious, refreshing, special, and rare. We need real people, building real things that actually matter, through real discipline and effort, with real outcomes in the real world.',
+    context: 'Lulu Cheng Meservey, Flack: Standing Out'
+  },
+  {
+    id: 'LULU-03',
+    authorKey: 'lulu',
+    authorLabel: 'LULU CHENG MESERVEY',
+    era: 'NARRATIVE ALPHA',
+    quote: 'Narrative alpha will come from doing real things.',
+    context: 'Lulu Cheng Meservey, Flack: Standing Out'
+  },
+  {
+    id: 'LULU-04',
+    authorKey: 'lulu',
+    authorLabel: 'LULU CHENG MESERVEY',
+    era: 'ZERO TOLERANCE FOR SLOP',
+    quote: 'Putting in real effort to create beautiful durable things that exhibit taste and craftsmanship, with zero tolerance for slop.',
+    context: 'Lulu Cheng Meservey, Flack: Standing Out'
+  },
+  {
+    id: 'LULU-05',
+    authorKey: 'lulu',
+    authorLabel: 'LULU CHENG MESERVEY',
+    era: 'PROOF OVER VAGUEPOSTS',
+    quote: 'Showing real evidence for real outcomes, not flashy claims or vagueposts.',
+    context: 'Lulu Cheng Meservey, Flack: Standing Out'
+  },
+  {
+    id: 'LULU-06',
+    authorKey: 'lulu',
+    authorLabel: 'LULU CHENG MESERVEY',
+    era: 'COMMS FOUNDATION #1',
+    quote: 'A good comms plan, violently executed, is better than a perfect plan that languishes in Google Docs.',
+    context: 'Lulu Cheng Meservey, Flack: Comms Foundation #1 (Strategy)'
+  },
+  {
+    id: 'LULU-07',
+    authorKey: 'lulu',
+    authorLabel: 'LULU CHENG MESERVEY',
+    era: 'DANGER OF PLAYING IT SAFE',
+    quote: "When you avoid risks, you don't make fewer mistakes: you make different mistakes.",
+    context: 'Lulu Cheng Meservey, Flack: The Danger of Playing It Safe'
+  },
+  {
+    id: 'LULU-08',
+    authorKey: 'lulu',
+    authorLabel: 'LULU CHENG MESERVEY',
+    era: 'COMPOUNDING NARRATIVES',
+    quote: "Doing something once isn't enough. Real narratives take 6, 12, 18 months to build. They require sustained effort and consistency - and patience! There are no shortcuts, but it's worth it.",
+    context: 'Lulu Cheng Meservey, Flack: Standing Out'
+  },
+  {
+    id: 'LULU-09',
+    authorKey: 'lulu',
+    authorLabel: 'LULU CHENG MESERVEY',
+    era: 'DIGNITY OVER CLICKS',
+    quote: 'I love the big viral moments as much as anyone, but virality is never worth sacrificing quality, dignity, or taste.',
+    context: 'Lulu Cheng Meservey, Flack: Standing Out'
+  },
+  {
+    id: 'LULU-10',
+    authorKey: 'lulu',
+    authorLabel: 'LULU CHENG MESERVEY',
+    era: 'TAKING BIG SWINGS',
+    quote: 'To start taking big swings, all you really need is (1) internet access, (2) a working phone.',
+    context: 'Lulu Cheng Meservey, Flack: The Danger of Playing It Safe'
+  },
+  {
+    id: 'LULU-11',
+    authorKey: 'lulu',
+    authorLabel: 'LULU CHENG MESERVEY',
+    era: 'FOUNDER CONVICTION',
+    quote: "A founder's passion, vision, and conviction can't be simulated by intermediaries.",
+    context: 'Lulu Cheng Meservey, Go Direct: The Manifesto'
+  },
+  {
+    id: 'LULU-12',
+    authorKey: 'lulu',
+    authorLabel: 'LULU CHENG MESERVEY',
+    era: 'AUTHENTIC FOUNDER VOICE',
+    quote: "Finding strong writers is hard, so unless you luck out, you're better off doing the writing yourself. Even if it's mid, at least it'll be mid in your voice.",
+    context: 'Lulu Cheng Meservey, Go Direct: The Manifesto'
+  },
+  {
+    id: 'LULU-13',
+    authorKey: 'lulu',
+    authorLabel: 'LULU CHENG MESERVEY',
+    era: 'DURABLE ARTIFACTS',
+    quote: 'Designing real world events and artifacts, leaving people with memories that far outlast the cheap impressions generated by brainrot content troughs.',
+    context: 'Lulu Cheng Meservey, Flack: Standing Out'
+  },
+  {
+    id: 'LULU-14',
+    authorKey: 'lulu',
+    authorLabel: 'LULU CHENG MESERVEY',
+    era: 'REWARD VS. GATEKEEPERS',
+    quote: 'The shift began with desperados and contrarians who were fed up with gatekeepers, but the early adopters showed that going direct had way more reward than risk, and it soon became the default.',
+    context: 'Lulu Cheng Meservey, Flack: Standing Out'
   }
 ];
+
+const AUTHOR_FILTERS = [
+  { key: 'all', label: 'ALL ARCHIVES (70)' },
+  { key: 'titan', label: 'ROCKEFELLER · TITAN (32)' },
+  { key: 'buffett', label: 'WARREN BUFFETT (24)' },
+  { key: 'lulu', label: 'LULU CHENG (14)' }
+];
+
+const AUTHOR_THEME = {
+  titan:   { tier: 'TITAN LEDGER',      col: '#38BDF8', border: 'rgba(56, 189, 248, 0.56)', bg: 'rgba(8, 22, 42, 0.95)' },
+  buffett: { tier: 'OMAHA COMPOUNDER',  col: '#34D399', border: 'rgba(52, 211, 153, 0.56)', bg: 'rgba(6, 28, 24, 0.95)' },
+  lulu:    { tier: 'ROSTRA DIRECT',     col: '#C084FC', border: 'rgba(192, 132, 252, 0.58)', bg: 'rgba(24, 13, 44, 0.95)' }
+};
 
 // 5 Selectable Neo-Tech Chest Calibrations spanning 0.01% (Well-Worn) -> 1.00% (Factory New)
 const NEOTECH_CASES = [
@@ -279,13 +666,6 @@ const NEOTECH_CASES = [
   }
 ];
 
-const ARCHIVE_EDITIONS = [
-  { tier: 'COBALT LEDGER', col: '#38BDF8', border: 'rgba(56, 189, 248, 0.55)', bg: 'rgba(8, 22, 42, 0.94)' },
-  { tier: 'EMERALD TELEMETRY', col: '#34D399', border: 'rgba(52, 211, 153, 0.55)', bg: 'rgba(6, 28, 26, 0.94)' },
-  { tier: 'VIOLET CIPHER', col: '#A78BFA', border: 'rgba(167, 139, 250, 0.55)', bg: 'rgba(20, 14, 42, 0.94)' },
-  { tier: 'TUNGSTEN FOLIO', col: '#94A3B8', border: 'rgba(148, 163, 184, 0.48)', bg: 'rgba(12, 18, 30, 0.94)' }
-];
-
 function cryptoRandUint32() {
   const buf = new Uint32Array(1);
   crypto.getRandomValues(buf);
@@ -301,7 +681,7 @@ function cryptoRandInt(maxExclusive) {
 }
 
 // ============================================================================
-// Original Web Audio Neo-Tech Mechatronic Acoustic Synthesizer
+// Original Web Audio Neo-Tech Mechatronic & Jebait Tension Synthesizer
 // ============================================================================
 let _ntAudioCtx = null;
 let _noiseBuf = null;
@@ -341,8 +721,7 @@ function playNeoTechEngageSound() {
     const { ctx, gainScale } = au;
     const t0 = ctx.currentTime + 0.005;
 
-    // Staggered dual solenoid bolt snaps (0ms and 62ms)
-    [0, 0.062].forEach((off, idx) => {
+    [0, 0.064].forEach((off, idx) => {
       const st = t0 + off;
       const car = ctx.createOscillator();
       const mod = ctx.createOscillator();
@@ -352,12 +731,12 @@ function playNeoTechEngageSound() {
 
       car.type = 'triangle';
       car.frequency.setValueAtTime(idx === 0 ? 1920 : 2580, st);
-      car.frequency.exponentialRampToValueAtTime(420, st + 0.042);
+      car.frequency.exponentialRampToValueAtTime(420, st + 0.044);
 
       mod.type = 'sine';
       mod.frequency.setValueAtTime(4850, st);
       modG.gain.setValueAtTime(1600, st);
-      modG.gain.exponentialRampToValueAtTime(10, st + 0.035);
+      modG.gain.exponentialRampToValueAtTime(10, st + 0.036);
 
       bp.type = 'bandpass';
       bp.frequency.setValueAtTime(2400 + idx * 650, st);
@@ -365,7 +744,7 @@ function playNeoTechEngageSound() {
 
       g.gain.setValueAtTime(0.0001, st);
       g.gain.linearRampToValueAtTime(0.11 * gainScale, st + 0.003);
-      g.gain.exponentialRampToValueAtTime(0.0001, st + 0.052);
+      g.gain.exponentialRampToValueAtTime(0.0001, st + 0.054);
 
       mod.connect(modG);
       modG.connect(car.frequency);
@@ -374,41 +753,39 @@ function playNeoTechEngageSound() {
       g.connect(ctx.destination);
       mod.start(st);
       car.start(st);
-      mod.stop(st + 0.056);
-      car.stop(st + 0.056);
+      mod.stop(st + 0.058);
+      car.stop(st + 0.058);
     });
 
-    // Cybernetic capacitor spin-up chirp
     const sweep = ctx.createOscillator();
     const sg = ctx.createGain();
     sweep.type = 'sine';
     sweep.frequency.setValueAtTime(210, t0 + 0.04);
-    sweep.frequency.exponentialRampToValueAtTime(1480, t0 + 0.24);
+    sweep.frequency.exponentialRampToValueAtTime(1540, t0 + 0.28);
     sg.gain.setValueAtTime(0.0001, t0 + 0.04);
-    sg.gain.linearRampToValueAtTime(0.055 * gainScale, t0 + 0.11);
-    sg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.26);
+    sg.gain.linearRampToValueAtTime(0.055 * gainScale, t0 + 0.12);
+    sg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.30);
     sweep.connect(sg);
     sg.connect(ctx.destination);
     sweep.start(t0 + 0.04);
-    sweep.stop(t0 + 0.27);
+    sweep.stop(t0 + 0.31);
 
-    // Sub-chassis magnetic thump
     const sub = ctx.createOscillator();
     const subG = ctx.createGain();
     sub.type = 'sine';
     sub.frequency.setValueAtTime(135, t0);
-    sub.frequency.exponentialRampToValueAtTime(44, t0 + 0.11);
+    sub.frequency.exponentialRampToValueAtTime(44, t0 + 0.12);
     subG.gain.setValueAtTime(0.13 * gainScale, t0);
-    subG.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.12);
+    subG.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.13);
     sub.connect(subG);
     subG.connect(ctx.destination);
     sub.start(t0);
-    sub.stop(t0 + 0.13);
+    sub.stop(t0 + 0.14);
   } catch (_) {}
 }
 
 // 2. High-Precision Ceramic-Magnetic Micro-Detent Tick as Each Slot Crosses the Laser Reticle
-function playNeoTechDetentTick(speedNorm, isGoldTile) {
+function playNeoTechDetentTick(speedNorm, specialTier) {
   try {
     const au = getNeoTechAudio();
     if (!au) return;
@@ -416,31 +793,32 @@ function playNeoTechDetentTick(speedNorm, isGoldTile) {
     const t0 = ctx.currentTime + 0.001;
     const vel = Math.max(0, Math.min(1, speedNorm));
 
-    // Layer A: Crisp FM metallic-ceramic micro-relay impulse (distinct high-tech tactile snap)
     const car = ctx.createOscillator();
     const mod = ctx.createOscillator();
     const modG = ctx.createGain();
     const bp = ctx.createBiquadFilter();
     const env = ctx.createGain();
 
-    const basePitch = 2650 + vel * 1150;
+    const basePitch = 2580 + vel * 1200;
     car.type = 'sine';
     car.frequency.setValueAtTime(basePitch, t0);
-    car.frequency.exponentialRampToValueAtTime(980 + vel * 300, t0 + 0.019);
+    car.frequency.exponentialRampToValueAtTime(940 + vel * 320, t0 + 0.021);
 
     mod.type = 'triangle';
     mod.frequency.setValueAtTime(basePitch * 2.73, t0);
     modG.gain.setValueAtTime(1950, t0);
-    modG.gain.exponentialRampToValueAtTime(8, t0 + 0.012);
+    modG.gain.exponentialRampToValueAtTime(8, t0 + 0.013);
 
     bp.type = 'bandpass';
-    bp.frequency.setValueAtTime(3100 + vel * 900, t0);
-    bp.Q.value = 4.6;
+    bp.frequency.setValueAtTime(3050 + vel * 950, t0);
+    bp.Q.value = 4.8;
 
-    const amp = (0.072 + (1 - vel) * 0.035) * gainScale;
+    // Final slow-crawl ticks hit slightly harder and deeper for suspense
+    const slowAccent = (1 - vel) * 0.042;
+    const amp = (0.068 + slowAccent) * gainScale;
     env.gain.setValueAtTime(0.0001, t0);
-    env.gain.linearRampToValueAtTime(amp, t0 + 0.0014);
-    env.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.024);
+    env.gain.linearRampToValueAtTime(amp, t0 + 0.0015);
+    env.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.026);
 
     mod.connect(modG);
     modG.connect(car.frequency);
@@ -449,48 +827,120 @@ function playNeoTechDetentTick(speedNorm, isGoldTile) {
     env.connect(ctx.destination);
     mod.start(t0);
     car.start(t0);
-    mod.stop(t0 + 0.026);
-    car.stop(t0 + 0.026);
+    mod.stop(t0 + 0.028);
+    car.stop(t0 + 0.028);
 
-    // Layer B: Tight carbon-fiber body micro-thud so low-end feels physical
     const body = ctx.createOscillator();
     const bodyG = ctx.createGain();
     body.type = 'triangle';
-    body.frequency.setValueAtTime(210 + vel * 40, t0);
-    body.frequency.exponentialRampToValueAtTime(68, t0 + 0.018);
-    bodyG.gain.setValueAtTime(0.055 * gainScale, t0);
-    bodyG.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.021);
+    body.frequency.setValueAtTime(205 + vel * 45, t0);
+    body.frequency.exponentialRampToValueAtTime(64, t0 + 0.020);
+    bodyG.gain.setValueAtTime((0.055 + slowAccent * 0.5) * gainScale, t0);
+    bodyG.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.023);
     body.connect(bodyG);
     bodyG.connect(ctx.destination);
     body.start(t0);
-    body.stop(t0 + 0.023);
+    body.stop(t0 + 0.025);
 
-    // Layer C: Crystalline gold-proximity harmonic glint when a ★ GOLD tile passes the laser!
-    if (isGoldTile) {
+    if (specialTier === 'gold' || specialTier === 'crimson') {
       const glint = ctx.createOscillator();
       const gg = ctx.createGain();
       glint.type = 'sine';
-      glint.frequency.setValueAtTime(3951.07, t0); // B7 crystal harmonic
+      glint.frequency.setValueAtTime(specialTier === 'gold' ? 3951.07 : 3135.96, t0);
       gg.gain.setValueAtTime(0.0001, t0);
-      gg.gain.linearRampToValueAtTime(0.048 * gainScale, t0 + 0.003);
-      gg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.095);
+      gg.gain.linearRampToValueAtTime(0.054 * gainScale, t0 + 0.003);
+      gg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.11);
       glint.connect(gg);
       gg.connect(ctx.destination);
       glint.start(t0);
-      glint.stop(t0 + 0.10);
+      glint.stop(t0 + 0.12);
     }
   } catch (_) {}
 }
 
-// 3. Final Hydraulic Chest Unlatch & Payoff Reveal Sound
-function playNeoTechUnlatchReveal(isGoldWin) {
+// 3. Crimson/Gold Jebait Anomaly Riser & False-Hope Heartbeat Surge!
+function playNeoTechJebaitSurge(durSec = 1.45) {
   try {
     const au = getNeoTechAudio();
     if (!au) return;
     const { ctx, gainScale } = au;
     const t0 = ctx.currentTime + 0.005;
 
-    // 3-step precision locking pin release
+    // Ascending shimmer tension carrier (gives huge false hope that Gold is locking in!)
+    const riser = ctx.createOscillator();
+    const riser2 = ctx.createOscillator();
+    const rg = ctx.createGain();
+    riser.type = 'sine';
+    riser2.type = 'triangle';
+    riser.frequency.setValueAtTime(440, t0);
+    riser.frequency.exponentialRampToValueAtTime(1760, t0 + durSec);
+    riser2.frequency.setValueAtTime(659.25, t0);
+    riser2.frequency.exponentialRampToValueAtTime(2637.02, t0 + durSec);
+
+    rg.gain.setValueAtTime(0.0001, t0);
+    rg.gain.linearRampToValueAtTime(0.062 * gainScale, t0 + durSec * 0.72);
+    rg.gain.exponentialRampToValueAtTime(0.0001, t0 + durSec + 0.08);
+
+    riser.connect(rg);
+    riser2.connect(rg);
+    rg.connect(ctx.destination);
+    riser.start(t0);
+    riser2.start(t0);
+    riser.stop(t0 + durSec + 0.1);
+    riser2.stop(t0 + durSec + 0.1);
+
+    // Double sub-bass radar heartbeat thumps
+    [0.0, 0.36, 0.76].forEach((beatOff, idx) => {
+      if (beatOff >= durSec) return;
+      const st = t0 + beatOff;
+      const hb = ctx.createOscillator();
+      const hg = ctx.createGain();
+      hb.type = 'sine';
+      hb.frequency.setValueAtTime(98 + idx * 10, st);
+      hb.frequency.exponentialRampToValueAtTime(38, st + 0.16);
+      hg.gain.setValueAtTime((0.11 + idx * 0.02) * gainScale, st);
+      hg.gain.exponentialRampToValueAtTime(0.0001, st + 0.18);
+      hb.connect(hg);
+      hg.connect(ctx.destination);
+      hb.start(st);
+      hb.stop(st + 0.19);
+    });
+  } catch (_) {}
+}
+
+// 4. Jebait Slip / Deflate Sound when the laser creeps 8px off the Gold tile!
+function playNeoTechJebaitSlip() {
+  try {
+    const au = getNeoTechAudio();
+    if (!au) return;
+    const { ctx, gainScale } = au;
+    const t0 = ctx.currentTime + 0.002;
+    const drop = ctx.createOscillator();
+    const dg = ctx.createGain();
+    drop.type = 'triangle';
+    drop.frequency.setValueAtTime(880, t0);
+    drop.frequency.exponentialRampToValueAtTime(196, t0 + 0.24);
+    dg.gain.setValueAtTime(0.065 * gainScale, t0);
+    dg.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.26);
+    drop.connect(dg);
+    dg.connect(ctx.destination);
+    drop.start(t0);
+    drop.stop(t0 + 0.27);
+  } catch (_) {}
+}
+
+// 5. Final Hydraulic Chest Unlatch & Payoff Reveal Sound
+function playNeoTechUnlatchReveal(isGoldWin, wasJebaited) {
+  try {
+    const au = getNeoTechAudio();
+    if (!au) return;
+    const { ctx, gainScale } = au;
+    const t0 = ctx.currentTime + 0.005;
+
+    if (wasJebaited && !isGoldWin) {
+      playNeoTechJebaitSlip();
+    }
+
     [0, 0.048, 0.098].forEach((off, idx) => {
       const st = t0 + off;
       const pin = ctx.createOscillator();
@@ -506,7 +956,6 @@ function playNeoTechUnlatchReveal(isGoldWin) {
       pin.stop(st + 0.045);
     });
 
-    // Pneumatic seal hiss
     if (_noiseBuf) {
       const src = ctx.createBufferSource();
       src.buffer = _noiseBuf;
@@ -525,7 +974,6 @@ function playNeoTechUnlatchReveal(isGoldWin) {
     }
 
     if (isGoldWin) {
-      // Sovereign Gold Breach: Deep reactor sub-drop + 6-note golden harmonic fanfare
       const sub = ctx.createOscillator();
       const sg = ctx.createGain();
       sub.type = 'sine';
@@ -554,9 +1002,8 @@ function playNeoTechUnlatchReveal(isGoldWin) {
         osc.stop(st + 1.08);
       });
     } else {
-      // Clean Neo-Tech archival ledger lock-in dyad (F#5 -> C#6 crystal chime)
       [739.99, 1108.73].forEach((hz, i) => {
-        const st = t0 + 0.11 + i * 0.055;
+        const st = t0 + 0.14 + i * 0.055;
         const osc = ctx.createOscillator();
         const og = ctx.createGain();
         osc.type = 'sine';
@@ -574,30 +1021,38 @@ function playNeoTechUnlatchReveal(isGoldWin) {
 }
 
 // ============================================================================
-// State & Non-Repeating Shuffle Bag for 32 Rockefeller "Titan" Excerpts
+// State & Non-Repeating Shuffle Bags for All 70 Operator Quotes
 // ============================================================================
 let _selectedCaseIdx = 2; // Default MK-III 0.26% CS-Spec Benchmark
+let _authorFilter = 'all';
 let _turboMode = false;
 let _isSpinning = false;
 let _spinRaf = 0;
 let _totalUnboxed = 0;
 let _goldUnboxed = 0;
-let _quoteBag = [];
+const _quoteBagsByFilter = { all: [], titan: [], buffett: [], lulu: [] };
 const _collectedIds = new Set();
 const _recentDrops = [];
 
-function pullNextTitanQuote() {
-  if (_quoteBag.length === 0) {
-    _quoteBag = TITAN_QUOTES.map((_, idx) => idx);
-    for (let i = _quoteBag.length - 1; i > 0; i--) {
+function pullNextOperatorQuote() {
+  const key = AUTHOR_FILTERS.some(f => f.key === _authorFilter) ? _authorFilter : 'all';
+  let bag = _quoteBagsByFilter[key];
+  if (!bag || bag.length === 0) {
+    const matchingIndices = [];
+    ARCHIVE_QUOTES.forEach((q, idx) => {
+      if (key === 'all' || q.authorKey === key) matchingIndices.push(idx);
+    });
+    for (let i = matchingIndices.length - 1; i > 0; i--) {
       const j = cryptoRandInt(i + 1);
-      const tmp = _quoteBag[i];
-      _quoteBag[i] = _quoteBag[j];
-      _quoteBag[j] = tmp;
+      const tmp = matchingIndices[i];
+      matchingIndices[i] = matchingIndices[j];
+      matchingIndices[j] = tmp;
     }
+    _quoteBagsByFilter[key] = matchingIndices;
+    bag = matchingIndices;
   }
-  const qIdx = _quoteBag.pop();
-  const item = TITAN_QUOTES[qIdx] || TITAN_QUOTES[0];
+  const qIdx = bag.pop();
+  const item = ARCHIVE_QUOTES[qIdx] || ARCHIVE_QUOTES[0];
   _collectedIds.add(item.id);
   return item;
 }
@@ -609,7 +1064,7 @@ function escapeHtml(s) {
 }
 
 function buildReelTileMarkup(tile) {
-  if (tile.isGold) {
+  if (tile.special === 'gold') {
     return `<div class="nt-reel-tile nt-tile-gold">
       <div class="nt-tile-top mono"><span>★ SPECIAL</span><span>${tile.caseSpec.oddsPct.toFixed(2)}%</span></div>
       <div class="nt-tile-art-wrap">
@@ -618,6 +1073,18 @@ function buildReelTileMarkup(tile) {
       <div class="nt-tile-bot">
         <div class="nt-tile-title">SOVEREIGN GOLD</div>
         <div class="nt-tile-sub mono">${escapeHtml(tile.caseSpec.wearLabel).toUpperCase()}</div>
+      </div>
+    </div>`;
+  }
+  if (tile.special === 'crimson') {
+    return `<div class="nt-reel-tile nt-tile-crimson">
+      <div class="nt-tile-top mono"><span>◆ COVERT</span><span>RED ANOMALY</span></div>
+      <div class="nt-tile-art-wrap crimson-art">
+        <img src="assets/neotech-gold-special.webp" alt="" decoding="async" draggable="false" />
+      </div>
+      <div class="nt-tile-bot">
+        <div class="nt-tile-title">CRIMSON PROTOTYPE</div>
+        <div class="nt-tile-sub mono">CLASSIFIED RELIC</div>
       </div>
     </div>`;
   }
@@ -632,10 +1099,28 @@ function buildReelTileMarkup(tile) {
       </svg>
     </div>
     <div class="nt-tile-bot">
-      <div class="nt-tile-title">TITAN LEDGER</div>
-      <div class="nt-tile-sub mono">${escapeHtml(ed.tier)}</div>
+      <div class="nt-tile-title">${escapeHtml(ed.tier)}</div>
+      <div class="nt-tile-sub mono">${escapeHtml(tile.authorShort || 'OPERATOR ARCHIVE')}</div>
     </div>
   </div>`;
+}
+
+function renderAuthorFilterRow() {
+  const row = document.getElementById('ntAuthorFilterRow');
+  if (!row) return;
+  row.innerHTML = AUTHOR_FILTERS.map(f => {
+    const active = f.key === _authorFilter;
+    return `<button type="button" class="nt-author-pill mono ${active ? 'active' : ''}" data-author="${f.key}">${f.label}</button>`;
+  }).join('');
+
+  row.querySelectorAll('.nt-author-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (_isSpinning) return;
+      _authorFilter = btn.getAttribute('data-author') || 'all';
+      playNeoTechDetentTick(0.85, null);
+      renderAuthorFilterRow();
+    });
+  });
 }
 
 function renderCaseSelectorRow() {
@@ -654,7 +1139,7 @@ function renderCaseSelectorRow() {
     btn.addEventListener('click', () => {
       if (_isSpinning) return;
       _selectedCaseIdx = Number(btn.getAttribute('data-case-idx')) || 0;
-      playNeoTechDetentTick(0.85, false);
+      playNeoTechDetentTick(0.85, null);
       syncBonusCaseTelemetry();
       renderCaseSelectorRow();
     });
@@ -675,7 +1160,7 @@ function syncBonusCaseTelemetry() {
   }
   const stats = document.getElementById('ntArchiveProgressPill');
   if (stats) {
-    stats.textContent = `TITAN QUOTES: ${_collectedIds.size} / ${TITAN_QUOTES.length} · UNBOXED: ${_totalUnboxed}${_goldUnboxed > 0 ? ` · ★ GOLD: ${_goldUnboxed}` : ''}`;
+    stats.textContent = `ARCHIVES: ${_collectedIds.size} / ${ARCHIVE_QUOTES.length} · UNBOXED: ${_totalUnboxed}${_goldUnboxed > 0 ? ` · ★ GOLD: ${_goldUnboxed}` : ''}`;
   }
   const unboxBtn = document.getElementById('ntUnboxMainBtn');
   if (unboxBtn && !_isSpinning) {
@@ -687,14 +1172,14 @@ function renderRecentHistoryStrip() {
   const strip = document.getElementById('ntRecentDropsStrip');
   if (!strip) return;
   if (!_recentDrops.length) {
-    strip.innerHTML = `<span class="mono text-[9.5px]" style="color:rgba(148,163,184,0.78);">RECENT UNBOXINGS: Open a Neo-Tech Vault to collect all 32 excerpts from Ron Chernow's Titan (or hit a 0.01% - 1.00% Sovereign Gold Special Item).</span>`;
+    strip.innerHTML = `<span class="mono text-[9.5px]" style="color:rgba(148,163,184,0.82);">RECENT UNBOXINGS: Open a Neo-Tech Vault to collect 70 non-repeating excerpts from Rockefeller's Titan, Warren Buffett & Lulu Cheng Meservey (or pull a 0.01% - 1.00% Sovereign Gold Special Item).</span>`;
     return;
   }
   strip.innerHTML = _recentDrops.slice(0, 8).map((d, idx) => {
     if (d.isGold) {
       return `<button type="button" class="nt-hist-chip is-gold mono" data-hist-idx="${idx}">★ GOLD · ${d.wearLabel} (${d.floatStr})</button>`;
     }
-    return `<button type="button" class="nt-hist-chip mono" data-hist-idx="${idx}" style="border-color:${d.col};">${d.id} · ${d.era.split('·')[0].trim()}</button>`;
+    return `<button type="button" class="nt-hist-chip mono" data-hist-idx="${idx}" style="border-color:${d.col};">${d.id} · ${d.authorLabel.split('·')[0].trim()}</button>`;
   }).join('');
 
   strip.querySelectorAll('.nt-hist-chip').forEach(chip => {
@@ -740,15 +1225,21 @@ function showOutcomeCard(outcome, animatePop = true) {
         </div>
       </div>`;
   } else {
+    const jebaitNote = outcome.jebaitTag
+      ? `<span class="nt-jebait-aftermath-pill mono">${escapeHtml(outcome.jebaitTag)}</span>`
+      : '';
     card.innerHTML = `
       <div class="nt-out-quote-layout" style="--nt-q-col:${outcome.col};">
         <div class="nt-out-quote-top mono">
-          <span class="nt-out-q-badge" style="color:${outcome.col};border-color:${outcome.border};">📂 ${escapeHtml(outcome.id)} // ${escapeHtml(outcome.era)}</span>
-          <span class="nt-out-q-count">ARCHIVE ${_collectedIds.size} OF ${TITAN_QUOTES.length} UNLOCKED</span>
+          <div class="flex items-center flex-wrap gap-2">
+            <span class="nt-out-q-badge" style="color:${outcome.col};border-color:${outcome.border};">📂 ${escapeHtml(outcome.id)} // ${escapeHtml(outcome.authorLabel)}</span>
+            ${jebaitNote}
+          </div>
+          <span class="nt-out-q-count">ARCHIVE ${_collectedIds.size} OF ${ARCHIVE_QUOTES.length} UNLOCKED</span>
         </div>
         <blockquote class="nt-titan-blockquote">“${escapeHtml(outcome.quote)}”</blockquote>
         <div class="nt-out-quote-foot">
-          <span class="nt-out-cite mono">SOURCE: ${escapeHtml(outcome.context.toUpperCase())}</span>
+          <span class="nt-out-cite mono">${escapeHtml(outcome.era)} · ${escapeHtml(outcome.context.toUpperCase())}</span>
           <button type="button" class="deal-action-primary mono nt-unbox-again-btn">⚡ UNBOX NEXT CHEST ↻</button>
         </div>
       </div>`;
@@ -760,17 +1251,47 @@ function showOutcomeCard(outcome, animatePop = true) {
   }
 }
 
+// 2-stage high-drama cinematic deceleration curve:
+// Fast early launch + extended 2.4-second agonizing millimeter-by-millimeter endgame crawl!
+function cinematicUnboxEase(t) {
+  const fastLaunch = 1 - Math.pow(1 - t, 6.1);
+  const longCrawl = 1 - Math.pow(1 - t, 2.35);
+  return 0.84 * fastLaunch + 0.16 * longCrawl;
+}
+
+function setJebaitAlertState(stageEl, viewportEl, chestEl, bannerEl, mode, text) {
+  const clsList = ['nt-jebait-gold', 'nt-jebait-crimson'];
+  [stageEl, viewportEl, chestEl].forEach(el => {
+    if (!el) return;
+    el.classList.remove(...clsList);
+    if (mode === 'gold') el.classList.add('nt-jebait-gold');
+    else if (mode === 'crimson') el.classList.add('nt-jebait-crimson');
+  });
+  if (bannerEl) {
+    if (!mode) {
+      bannerEl.classList.remove('visible', 'is-crimson', 'is-gold');
+    } else {
+      bannerEl.textContent = text;
+      bannerEl.classList.remove('is-crimson', 'is-gold');
+      bannerEl.classList.add('visible', mode === 'crimson' ? 'is-crimson' : 'is-gold');
+    }
+  }
+}
+
 export function triggerNeoTechUnbox() {
   if (_isSpinning) return;
+  const stageWrap = document.getElementById('ntBonusStageWrap');
   const reelViewport = document.getElementById('ntReelViewport');
   const reelTrack = document.getElementById('ntReelTrack');
   const chestHero = document.getElementById('ntChestHeroBox');
   const unboxBtn = document.getElementById('ntUnboxMainBtn');
   const outcomeCard = document.getElementById('ntOutcomeCard');
+  const jebaitBanner = document.getElementById('ntJebaitAlertBanner');
   if (!reelViewport || !reelTrack) return;
 
   _isSpinning = true;
   if (_spinRaf) cancelAnimationFrame(_spinRaf);
+  setJebaitAlertState(stageWrap, reelViewport, chestHero, jebaitBanner, null, '');
 
   const activeCase = NEOTECH_CASES[_selectedCaseIdx] || NEOTECH_CASES[2];
   if (unboxBtn) {
@@ -790,39 +1311,88 @@ export function triggerNeoTechUnbox() {
   const rollBp = cryptoRandInt(10000);
   const isGoldWin = rollBp < activeCase.basisPts;
 
-  const WIN_INDEX = 48;
-  const TOTAL_TILES = 58;
+  // Decide whether this non-winning spin triggers a dramatic Crimson/Gold Jebait (~42% chance)!
+  const triggerJebait = !isGoldWin && (cryptoRandFloat() < 0.42);
+  // Pick Jebait pattern:
+  //   'overshoot_gold': ★ GOLD sits at WIN_INDEX - 1; laser lingers on Gold for ~1.3s then creeps 9px past!
+  //   'overshoot_crimson': ◆ CRIMSON COVERT sits at WIN_INDEX - 1; flashes crimson-red alarm then slips past!
+  //   'shortfall_gold': ★ GOLD sits at WIN_INDEX + 1; laser crawls right up to 9px shy of Gold border and stops!
+  let jebaitKind = null;
+  if (triggerJebait) {
+    const r = cryptoRandFloat();
+    jebaitKind = r < 0.44 ? 'overshoot_gold' : (r < 0.74 ? 'overshoot_crimson' : 'shortfall_gold');
+  }
+
+  const WIN_INDEX = 67;
+  const TOTAL_TILES = 78;
   const TILE_W = 148;
   const TILE_GAP = 10;
   const STEP_PX = TILE_W + TILE_GAP;
+
+  const chosenQuote = isGoldWin ? null : pullNextOperatorQuote();
+  const authorKeys = ['titan', 'buffett', 'lulu'];
+  const authorShorts = { titan: 'ROCKEFELLER', buffett: 'W. BUFFETT', lulu: 'LULU CHENG' };
 
   const tiles = [];
   for (let i = 0; i < TOTAL_TILES; i++) {
     if (i === WIN_INDEX) {
       if (isGoldWin) {
-        tiles.push({ isGold: true, caseSpec: activeCase });
+        tiles.push({ special: 'gold', caseSpec: activeCase });
       } else {
-        const ed = ARCHIVE_EDITIONS[cryptoRandInt(ARCHIVE_EDITIONS.length)];
+        const ak = chosenQuote.authorKey;
         tiles.push({
-          isGold: false,
-          edition: ed,
-          quoteId: `TITAN-${String(1 + cryptoRandInt(TITAN_QUOTES.length)).padStart(2, '0')}`
+          special: null,
+          edition: AUTHOR_THEME[ak] || AUTHOR_THEME.titan,
+          quoteId: chosenQuote.id,
+          authorShort: authorShorts[ak]
         });
       }
+    } else if (jebaitKind === 'overshoot_gold' && i === WIN_INDEX - 1) {
+      tiles.push({ special: 'gold', caseSpec: activeCase });
+    } else if (jebaitKind === 'overshoot_crimson' && i === WIN_INDEX - 1) {
+      tiles.push({ special: 'crimson', caseSpec: activeCase });
+    } else if (jebaitKind === 'shortfall_gold' && i === WIN_INDEX + 1) {
+      tiles.push({ special: 'gold', caseSpec: activeCase });
     } else {
-      // Visual decoy distribution on non-winning slots (~1 in 19 visual Gold teaser tiles for authentic CS2 suspense)
-      const decoyGold = (i > 8 && i !== WIN_INDEX - 1 || cryptoRandFloat() < 0.35) && (cryptoRandInt(19) === 0);
-      if (decoyGold) {
-        tiles.push({ isGold: true, caseSpec: activeCase });
+      // Mid-reel visual decoys (Gold & Crimson Covert) passing by at high/medium speed
+      const allowDecoy = Math.abs(i - WIN_INDEX) >= 3 && i > 6;
+      const rollDecoy = cryptoRandInt(24);
+      if (allowDecoy && rollDecoy === 0) {
+        tiles.push({ special: 'gold', caseSpec: activeCase });
+      } else if (allowDecoy && rollDecoy === 1) {
+        tiles.push({ special: 'crimson', caseSpec: activeCase });
       } else {
-        const ed = ARCHIVE_EDITIONS[(i + cryptoRandInt(ARCHIVE_EDITIONS.length)) % ARCHIVE_EDITIONS.length];
+        const ak = _authorFilter === 'all'
+          ? authorKeys[(i + cryptoRandInt(3)) % 3]
+          : _authorFilter;
+        const samplePool = ARCHIVE_QUOTES.filter(q => q.authorKey === ak);
+        const sampleQ = samplePool[(i * 7 + cryptoRandInt(5)) % samplePool.length] || ARCHIVE_QUOTES[0];
         tiles.push({
-          isGold: false,
-          edition: ed,
-          quoteId: `TITAN-${String(1 + ((i * 7 + cryptoRandInt(5)) % TITAN_QUOTES.length)).padStart(2, '0')}`
+          special: null,
+          edition: AUTHOR_THEME[ak] || AUTHOR_THEME.titan,
+          quoteId: sampleQ.id,
+          authorShort: authorShorts[ak]
         });
       }
     }
+  }
+
+  // Calibrate sub-tile landing position to maximize Jebait near-border agony!
+  let subSlotJitter;
+  let jebaitTag = '';
+  if (jebaitKind === 'overshoot_gold') {
+    // Land just 7px to 17px past the left border of WIN_INDEX (meaning it spent over a second inside GOLD at WIN_INDEX-1!)
+    subSlotJitter = -(TILE_W * 0.5) + (7 + cryptoRandFloat() * 10);
+    jebaitTag = '⚠️ JEBAITED // SLIPPED +9PX PAST ★ SOVEREIGN GOLD';
+  } else if (jebaitKind === 'overshoot_crimson') {
+    subSlotJitter = -(TILE_W * 0.5) + (7 + cryptoRandFloat() * 11);
+    jebaitTag = '⚠️ JEBAITED // SLIPPED +10PX PAST ◆ CRIMSON PROTOTYPE';
+  } else if (jebaitKind === 'shortfall_gold') {
+    // Stop just 7px to 16px short of the right border right next to ★ GOLD at WIN_INDEX+1!
+    subSlotJitter = (TILE_W * 0.5) - (7 + cryptoRandFloat() * 9);
+    jebaitTag = '⚠️ JEBAITED // STOPPED 8PX SHORT OF ★ SOVEREIGN GOLD';
+  } else {
+    subSlotJitter = (cryptoRandFloat() - 0.5) * (TILE_W * 0.68);
   }
 
   let finalOutcome;
@@ -841,17 +1411,17 @@ export function triggerNeoTechUnbox() {
       artifactTitle: activeCase.artifactTitle
     };
   } else {
-    const q = pullNextTitanQuote();
-    const winEd = tiles[WIN_INDEX].edition;
-    tiles[WIN_INDEX].quoteId = q.id;
+    const winEd = AUTHOR_THEME[chosenQuote.authorKey] || AUTHOR_THEME.titan;
     finalOutcome = {
       isGold: false,
-      id: q.id,
-      era: q.era,
-      quote: q.quote,
-      context: q.context,
+      id: chosenQuote.id,
+      authorLabel: chosenQuote.authorLabel,
+      era: chosenQuote.era,
+      quote: chosenQuote.quote,
+      context: chosenQuote.context,
       col: winEd.col,
-      border: winEd.border
+      border: winEd.border,
+      jebaitTag
     };
   }
 
@@ -859,32 +1429,47 @@ export function triggerNeoTechUnbox() {
   reelViewport.classList.add('active-spin');
 
   const vpWidth = Math.max(300, reelViewport.clientWidth || 720);
-  // Randomize sub-tile landing offset (-38% to +38% of tile width) for genuine CS2 near-edge suspense!
-  const subSlotJitter = (cryptoRandFloat() - 0.5) * (TILE_W * 0.74);
   const targetCenterPx = WIN_INDEX * STEP_PX + TILE_W * 0.5 + subSlotJitter;
   const startCenterPx = 2 * STEP_PX + TILE_W * 0.5;
   const totalTravelPx = targetCenterPx - startCenterPx;
 
-  const durationMs = _turboMode ? 1480 : 4650;
+  // Drawn-out 8.15-second dramatic spin (2.65s in Turbo mode)
+  const durationMs = _turboMode ? 2650 : 8150;
   const startTs = performance.now();
   let lastCrossedSlot = Math.floor(startCenterPx / STEP_PX);
+  let jebaitFired = false;
 
   const stepFrame = (now) => {
     const elapsed = now - startTs;
     const t = Math.min(1, Math.max(0, elapsed / durationMs));
-    // Quintic physical conveyor deceleration curve
-    const ease = 1 - Math.pow(1 - t, 4.85);
+    const ease = cinematicUnboxEase(t);
     const curCenterPx = startCenterPx + totalTravelPx * ease;
     const translateX = (vpWidth * 0.5) - curCenterPx;
 
     reelTrack.style.transform = `translate3d(${translateX.toFixed(2)}px, 0, 0)`;
 
-    const curSlot = Math.floor(curCenterPx / STEP_PX);
+    const curSlot = Math.floor((curCenterPx + TILE_GAP * 0.5) / STEP_PX);
     if (curSlot > lastCrossedSlot) {
       const speedNorm = Math.max(0, 1 - t);
       const crossedTile = tiles[Math.min(tiles.length - 1, curSlot)];
-      playNeoTechDetentTick(speedNorm, Boolean(crossedTile && crossedTile.isGold));
+      playNeoTechDetentTick(speedNorm, crossedTile ? crossedTile.special : null);
       lastCrossedSlot = curSlot;
+    }
+
+    // Trigger Crimson/Gold Overdrive Flash on BOTH real Gold hits AND Jebait spins during final crawl!
+    if (!jebaitFired && (isGoldWin || triggerJebait) && curSlot >= WIN_INDEX - 2) {
+      jebaitFired = true;
+      const flashStyle = jebaitKind === 'overshoot_crimson' ? 'crimson' : 'gold';
+      const alertText = flashStyle === 'crimson'
+        ? '⚠️ CRIMSON ANOMALY SIGNATURE DETECTED // LOCKING CARRIER...'
+        : '⚠️ SOVEREIGN GOLD SIGNATURE DETECTED // HOLD FOR LOCK...';
+      setJebaitAlertState(stageWrap, reelViewport, chestHero, jebaitBanner, flashStyle, alertText);
+      playNeoTechJebaitSurge(_turboMode ? 0.65 : 1.55);
+      if (unboxBtn) {
+        unboxBtn.textContent = flashStyle === 'crimson'
+          ? '⚠️ RED ANOMALY CARRIER SPIKE...'
+          : '★ GOLD CARRIER SIGNAL DETECTED...';
+      }
     }
 
     if (t < 1) {
@@ -897,15 +1482,21 @@ export function triggerNeoTechUnbox() {
       _recentDrops.unshift(finalOutcome);
       if (_recentDrops.length > 16) _recentDrops.pop();
 
+      if (isGoldWin) {
+        setJebaitAlertState(stageWrap, reelViewport, chestHero, jebaitBanner, 'gold', '★★★★★ SOVEREIGN GOLD LOCKED!');
+      } else {
+        setJebaitAlertState(stageWrap, reelViewport, chestHero, jebaitBanner, null, '');
+      }
+
       const tileEls = reelTrack.children;
       if (tileEls[WIN_INDEX]) {
         tileEls[WIN_INDEX].classList.add('winning-stop');
       }
 
-      playNeoTechUnlatchReveal(isGoldWin);
+      playNeoTechUnlatchReveal(isGoldWin, triggerJebait);
       if (isGoldWin && typeof window.__fireArenaWinSparks === 'function') {
         const rc = reelViewport.getBoundingClientRect();
-        window.__fireArenaWinSparks(rc.left + rc.width * 0.5, rc.top + rc.height * 0.5, 78);
+        window.__fireArenaWinSparks(rc.left + rc.width * 0.5, rc.top + rc.height * 0.5, 86);
       }
 
       if (unboxBtn) {
@@ -944,6 +1535,7 @@ export function initNeoTechBonusCase() {
   stage.__ntWired = true;
 
   renderCaseSelectorRow();
+  renderAuthorFilterRow();
   syncBonusCaseTelemetry();
   renderRecentHistoryStrip();
 
@@ -951,15 +1543,22 @@ export function initNeoTechBonusCase() {
   const reelTrack = document.getElementById('ntReelTrack');
   if (reelTrack && !reelTrack.children.length) {
     const activeCase = NEOTECH_CASES[_selectedCaseIdx];
+    const previewKeys = ['titan', 'buffett', 'lulu'];
+    const shorts = { titan: 'ROCKEFELLER', buffett: 'W. BUFFETT', lulu: 'LULU CHENG' };
     const previewTiles = [];
     for (let i = 0; i < 16; i++) {
-      if (i === 5) {
-        previewTiles.push({ isGold: true, caseSpec: activeCase });
+      if (i === 4) {
+        previewTiles.push({ special: 'gold', caseSpec: activeCase });
+      } else if (i === 7) {
+        previewTiles.push({ special: 'crimson', caseSpec: activeCase });
       } else {
+        const ak = previewKeys[i % 3];
+        const sample = ARCHIVE_QUOTES.find(q => q.authorKey === ak) || ARCHIVE_QUOTES[0];
         previewTiles.push({
-          isGold: false,
-          edition: ARCHIVE_EDITIONS[i % ARCHIVE_EDITIONS.length],
-          quoteId: `TITAN-${String(i + 1).padStart(2, '0')}`
+          special: null,
+          edition: AUTHOR_THEME[ak],
+          quoteId: sample.id,
+          authorShort: shorts[ak]
         });
       }
     }
@@ -979,8 +1578,8 @@ export function initNeoTechBonusCase() {
     turboBtn.addEventListener('click', () => {
       _turboMode = !_turboMode;
       turboBtn.classList.toggle('active', _turboMode);
-      turboBtn.textContent = _turboMode ? '⚡ TURBO 1.5s: ON' : '⚡ TURBO 1.5s: OFF';
-      playNeoTechDetentTick(0.9, false);
+      turboBtn.textContent = _turboMode ? '⚡ TURBO 2.6s: ON' : '⚡ TURBO 2.6s: OFF';
+      playNeoTechDetentTick(0.9, null);
     });
   }
 

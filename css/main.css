@@ -1796,4 +1796,38 @@ html[data-device="mobile"] .pcd-ring-copy{align-items:center}
   .nt-float-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
+/* v63.0 - Crimson/Gold Jebait Overdrive Flash, Crimson Covert Anomaly Tiles & 70-Quote Author Filters */
+.nt-author-filter-row{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.nt-author-pill{padding:5px 11px;border-radius:999px;background:rgba(8,14,28,0.88);border:1px solid rgba(148,163,184,0.26);color:#94A3B8;font-size:9px;font-weight:700;letter-spacing:0.12em;cursor:pointer;transition:all 0.18s ease}
+.nt-author-pill:hover{border-color:rgba(94,252,232,0.55);color:#F8FAFC}
+.nt-author-pill.active{background:linear-gradient(90deg,rgba(16,64,58,0.88),rgba(14,28,52,0.92));border-color:#5EFCE8;color:#FFFFFF;box-shadow:0 0 14px rgba(94,252,232,0.24)}
+
+.nt-reel-tile.nt-tile-crimson{background:radial-gradient(circle at 50% 42%,rgba(136,19,55,0.92),rgba(28,6,14,0.98));border:2px solid #FB7185;border-bottom:4px solid #E11D48;box-shadow:0 0 24px rgba(244,63,94,0.55),inset 0 0 14px rgba(251,113,133,0.26)}
+.nt-tile-crimson .nt-tile-top{color:#FECDD3}
+.nt-tile-crimson .nt-tile-title{color:#FDA4AF;text-shadow:0 0 8px rgba(244,63,94,0.72)}
+.nt-tile-crimson .nt-tile-sub{color:#FECDD3}
+.nt-tile-art-wrap.crimson-art{border-color:#FB7185}
+.nt-tile-art-wrap.crimson-art img{filter:hue-rotate(312deg) saturate(1.65) contrast(1.12)}
+
+@keyframes ntJebaitGoldStrobe{
+  0%,100%{border-color:#FDE047;box-shadow:0 0 26px rgba(253,224,71,0.55),0 0 60px rgba(239,68,68,0.28),inset 0 0 38px rgba(253,224,71,0.24)}
+  50%{border-color:#EF4444;box-shadow:0 0 44px rgba(239,68,68,0.72),0 0 84px rgba(253,224,71,0.52),inset 0 0 48px rgba(239,68,68,0.32)}
+}
+@keyframes ntJebaitCrimsonStrobe{
+  0%,100%{border-color:#FB7185;box-shadow:0 0 30px rgba(244,63,94,0.65),0 0 68px rgba(253,224,71,0.28),inset 0 0 40px rgba(244,63,94,0.30)}
+  50%{border-color:#FDE047;box-shadow:0 0 46px rgba(253,224,71,0.68),0 0 86px rgba(244,63,94,0.62),inset 0 0 50px rgba(253,224,71,0.26)}
+}
+
+.nt-reel-viewport.nt-jebait-gold,.nt-chest-hero.nt-jebait-gold{animation:ntJebaitGoldStrobe 0.34s ease-in-out infinite !important}
+.nt-reel-viewport.nt-jebait-crimson,.nt-chest-hero.nt-jebait-crimson{animation:ntJebaitCrimsonStrobe 0.32s ease-in-out infinite !important}
+.nt-reel-viewport.nt-jebait-gold .nt-reel-laser-line{width:3.5px;background:linear-gradient(180deg,#EF4444,#FDE047,#EF4444);box-shadow:0 0 22px #FDE047,0 0 36px #EF4444}
+.nt-reel-viewport.nt-jebait-crimson .nt-reel-laser-line{width:3.5px;background:linear-gradient(180deg,#FDE047,#FB7185,#EF4444);box-shadow:0 0 22px #FB7185,0 0 36px #EF4444}
+
+.nt-jebait-alert-banner{position:absolute;top:6px;left:50%;transform:translateX(-50%) scale(0.95);z-index:11;padding:3px 12px;border-radius:999px;font-size:9px;font-weight:800;letter-spacing:0.15em;opacity:0;pointer-events:none;white-space:nowrap;transition:opacity 0.16s ease,transform 0.16s ease}
+.nt-jebait-alert-banner.visible{opacity:1;transform:translateX(-50%) scale(1)}
+.nt-jebait-alert-banner.is-gold{background:linear-gradient(90deg,rgba(153,27,27,0.94),rgba(146,64,14,0.96),rgba(153,27,27,0.94));border:1.5px solid #FDE047;color:#FEF08A;box-shadow:0 0 22px rgba(253,224,71,0.75)}
+.nt-jebait-alert-banner.is-crimson{background:linear-gradient(90deg,rgba(136,19,55,0.95),rgba(185,28,28,0.96),rgba(136,19,55,0.95));border:1.5px solid #FDA4AF;color:#FFF1F2;box-shadow:0 0 24px rgba(244,63,94,0.82)}
+.nt-jebait-aftermath-pill{padding:2.5px 9px;border-radius:999px;background:rgba(127,29,29,0.42);border:1px solid rgba(251,113,133,0.52);color:#FDA4AF;font-size:8.4px;font-weight:700;letter-spacing:0.1em}
+
+
 
