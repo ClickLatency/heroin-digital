@@ -1,8 +1,9 @@
-// heroin.digital v60.0 - Unified In-Camera 35mm Backrooms & Photorealistic CRT Computer Monitor WebGL2 Engine
+// heroin.digital v69.0 - Unified In-Camera 35mm Backrooms & Photorealistic CRT Computer Monitor WebGL2 + Resilient 2D Canvas Engine
 // Renders a single-camera 2K 35mm photograph of the Backrooms & vintage beige CRT computer monitor on the desk
 // (with dedicated 16:9 landscape and 9:16 mobile portrait film plates), occlusion-aware 3D depth parallax,
 // horizontal-deflection CRT electron-beam ignition, in-shader curved-tube P22 phosphor CCTV Gate feed behind
-// real ceiling-troffer glass reflections, dynamic desk/bezel phosphor bounce, and idle countdown prefetch.
+// real ceiling-troffer glass reflections, dynamic desk/bezel phosphor bounce, idle countdown prefetch,
+// AND a seamless High-DPI 2D Canvas Backrooms + Trinitron CRT renderer whenever browser WebGL2 is disabled!
 
 const UE5_ARRIVAL_VERT = `#version 300 es
 precision highp float;
@@ -101,36 +102,29 @@ void main() {
   float glassMask = 1.0 - smoothstep(-0.014, 0.007, sdf);
 
   if (glassMask > 0.001) {
-    // Convex glass barrel distortion + subtle CCTV camera drift
     vec2 curvedG = g * (1.0 + 0.072 * dot(g, g));
     vec2 cctvDrift = vec2(sin(uTime * 0.27) * 0.006 - uCamVec.x * 0.008, cos(uTime * 0.21) * 0.005 - uCamVec.y * 0.006);
     vec2 feedUv = 0.5 + curvedG * 0.468 + cctvDrift;
 
-    // Analog RGB electron-gun lateral convergence separation near curved corners
     float conv = 0.0020 * (0.30 + dot(g, g));
     float fR = texture(uFeedTex, clamp(feedUv + vec2(conv, 0.0), 0.008, 0.992)).r;
     float fG = texture(uFeedTex, clamp(feedUv, 0.008, 0.992)).g;
     float fB = texture(uFeedTex, clamp(feedUv - vec2(conv, 0.0), 0.008, 0.992)).b;
     vec3 feedLin = srgbToLinear(vec3(fR, fG, fB));
 
-    // Grade live CCTV feed to P22 broadcast phosphor palette with readable OSD contrast center-band
     float luma = dot(feedLin, vec3(0.2126, 0.7152, 0.0722));
     vec3 p22Tint = mix(vec3(luma * 0.82, luma * 1.06, luma * 1.12), feedLin, 0.68);
 
-    // 480i horizontal raster scanlines + Sony Trinitron vertical aperture-grille micro-triads
     float scanline = 0.80 + 0.20 * sin(gl_FragCoord.y * 2.094395);
     int triad = int(mod(gl_FragCoord.x, 3.0));
     vec3 grille = (triad == 0)
       ? vec3(1.10, 0.94, 0.94)
       : ((triad == 1) ? vec3(0.94, 1.09, 0.95) : vec3(0.94, 0.95, 1.10));
 
-    // Subtle rolling AC refresh bar & curved shadow-mask edge falloff into the rubber gasket
     float humBar = 1.0 + 0.045 * exp(-pow(fract(g.y * 0.5 + 0.5 - uTime * 0.09) - 0.5, 2.0) * 85.0);
     float tubeVig = (1.0 - 0.22 * dot(g, g)) * smoothstep(0.010, -0.055, sdf);
-    // Keep inner OSD zone gently dimmed so phosphor text stays razor-legible over live video
     float osdContrast = 0.54 + 0.34 * smoothstep(0.35, 0.98, length(g));
 
-    // Horizontal-deflection CRT tube power-on ignition: horizontal scanline expands vertically into 4:3 raster
     float bootExpand = mix(0.014, 1.08, smoothstep(0.10, 1.0, uCrtBoot));
     float bootAperture = 1.0 - smoothstep(bootExpand - 0.038, bootExpand + 0.022, abs(g.y));
     float bootLineFlash = (1.0 - smoothstep(0.18, 0.88, uCrtBoot))
@@ -141,12 +135,10 @@ void main() {
     vec3 phosphorEmission = p22Tint * grille * scanline * tubeVig * osdContrast * beamPower * bootAperture;
     phosphorEmission += vec3(0.42, 0.96, 0.86) * bootLineFlash * 0.58 * tubeVig;
 
-    // Add electron-beam phosphor emission UNDERNEATH the real photographed ceiling troffer reflections!
     vec3 realGlassSurface = linCol * 1.05;
     linCol = mix(linCol, realGlassSurface + phosphorEmission, glassMask);
   }
 
-  // Real-time CRT phosphor bounce light spilling onto the monitor's inner beige bevel, wooden desk, VGA cable & VHS tapes
   vec2 dDesk = (monPhotoUv - vec2(gCenter.x, uGlassRect.y - 0.03)) / vec2(gHalf.x * 1.85, 0.22);
   float deskSpill = exp(-dot(dDesk, dDesk) * 1.18);
   vec2 dBezel = (monPhotoUv - gCenter) / (gHalf * 1.24);
@@ -160,7 +152,6 @@ void main() {
 
   linCol += bounceCol * (deskSpill * 0.34 + bezelHalo * 0.22) * (0.18 + bounceMask * 1.25) * bounceEnergy;
 
-  // Subtle physical airborne dust motes drifting through the Backrooms fluorescent light cones
   float aspect = uRes.x / max(uRes.y, 1.0);
   vec2 moteSpace = vec2((vUv.x - 0.5) * aspect, vUv.y - 0.5);
   float lightCone = smoothstep(0.18, 0.92, vUv.y) * (1.0 - depth * 0.68);
@@ -181,7 +172,6 @@ void main() {
     }
   }
 
-  // Subtle natural 35mm lens falloff + ACES Filmic grading + fine Kodak Vision3 500T grain
   linCol *= (1.0 - r2 * 0.20) * 1.04;
   vec3 graded = acesFilmic(linCol);
   vec3 outSrgb = pow(graded, vec3(1.0 / 2.2));
@@ -215,7 +205,6 @@ function computePlateProjection(vw, vh, isPortrait) {
   let spanX, spanY;
 
   if (!isPortrait) {
-    // Frame the Backrooms room + desk + centered CRT monitor with generous glass size and zero UV out-of-bounds
     spanY = 0.74;
     spanX = spanY * (viewAsp / plate.texAsp);
     if (spanX > 0.94) {
@@ -227,7 +216,6 @@ function computePlateProjection(vw, vh, isPortrait) {
       spanX = spanY * (viewAsp / plate.texAsp);
     }
   } else {
-    // Portrait phone: frame full beige CRT monitor bezel (~95% width) + ceiling troffers above + desk below
     spanX = Math.min(0.92, Math.max(0.535, 0.64 * (viewAsp / plate.texAsp)));
     spanY = spanX * (plate.texAsp / viewAsp);
     if (spanY > 0.92) {
@@ -237,6 +225,45 @@ function computePlateProjection(vw, vh, isPortrait) {
   }
 
   return { plate, spanX, spanY };
+}
+
+function projectGlassDomVars(gateEl, shellEl, vw, vh, usePortrait, camVecX, camVecY) {
+  const { plate, spanX, spanY } = computePlateProjection(vw, vh, usePortrait);
+  const [pAx, pAy] = plate.anchor;
+  const [parX, parY] = plate.parallax;
+  const [gu0, gv0, gu1, gv1] = plate.glassRect;
+
+  const monShiftX = camVecX * (MON_DEPTH - 0.30) * parX;
+  const monShiftY = camVecY * (MON_DEPTH - 0.30) * parY;
+
+  const vUvX0 = 0.5 + (gu0 + monShiftX - pAx) / spanX;
+  const vUvX1 = 0.5 + (gu1 + monShiftX - pAx) / spanX;
+  const vUvY0 = 0.5 + (gv0 + monShiftY - pAy) / spanY;
+  const vUvY1 = 0.5 + (gv1 + monShiftY - pAy) / spanY;
+
+  const glassLeftPx = vUvX0 * vw;
+  const glassWidthPx = Math.max(160, (vUvX1 - vUvX0) * vw);
+  const glassTopPx = (1.0 - vUvY1) * vh;
+  const glassHeightPx = Math.max(130, (vUvY1 - vUvY0) * vh);
+
+  if (shellEl) {
+    shellEl.style.setProperty('--crt-glass-l', `${glassLeftPx.toFixed(2)}px`);
+    shellEl.style.setProperty('--crt-glass-t', `${glassTopPx.toFixed(2)}px`);
+    shellEl.style.setProperty('--crt-glass-w', `${glassWidthPx.toFixed(2)}px`);
+    shellEl.style.setProperty('--crt-glass-h', `${glassHeightPx.toFixed(2)}px`);
+    shellEl.style.setProperty('--crt-osd-sx', (glassWidthPx / 484.0).toFixed(4));
+    shellEl.style.setProperty('--crt-osd-sy', (glassHeightPx / 392.0).toFixed(4));
+  }
+
+  const glassCenterXPct = ((glassLeftPx + glassWidthPx * 0.5) / vw) * 100.0;
+  const glassCenterYPct = ((glassTopPx + glassHeightPx * 0.5) / vh) * 100.0;
+  gateEl.style.setProperty('--crt-zoom-ox', `${glassCenterXPct.toFixed(2)}%`);
+  gateEl.style.setProperty('--crt-zoom-oy', `${glassCenterYPct.toFixed(2)}%`);
+
+  return {
+    plate, spanX, spanY, pAx, pAy, parX, parY, gu0, gv0, gu1, gv1,
+    monShiftX, monShiftY, glassLeftPx, glassTopPx, glassWidthPx, glassHeightPx
+  };
 }
 
 function loadImageElement(src) {
@@ -338,6 +365,139 @@ function scheduleIdleCountdownPrefetch() {
   }
 }
 
+// High-DPI 2D Canvas Backrooms + Sony Trinitron CRT Room Fallback when browser WebGL2 is disabled!
+function startCanvas2dArrivalFallback(gateEl, shellEl, glCanvas, volSliderEl, pointerRef) {
+  let cv2d = document.getElementById('backroomsBgCanvas');
+  if (!cv2d) {
+    cv2d = document.createElement('canvas');
+    cv2d.id = 'backroomsBgCanvas';
+    gateEl.insertBefore(cv2d, gateEl.firstChild);
+  }
+  glCanvas.style.display = 'none';
+  cv2d.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none;';
+  const ctx = cv2d.getContext('2d');
+  if (!ctx) return;
+
+  let deskImg = null;
+  let mobImg = null;
+  let feedImg = null;
+  let curMx = 0, curMy = 0;
+  let fadeVal = 0.0;
+  let lastTs = 0;
+
+  loadImageElement('assets/ue5-arrival-env.webp').then((im) => { deskImg = im; }).catch(() => {});
+  loadImageElement('assets/ue5-arrival-env-mobile.webp').then((im) => { mobImg = im; }).catch(() => {});
+  loadImageElement('assets/ue5-crt-feed.webp').then((im) => { feedImg = im; }).catch(() => {});
+  scheduleIdleCountdownPrefetch();
+
+  function frame2d(now) {
+    requestAnimationFrame(frame2d);
+    if (gateEl.classList.contains('hidden')) {
+      lastTs = now;
+      return;
+    }
+    const dt = lastTs ? Math.min(0.05, Math.max(0.001, (now - lastTs) * 0.001)) : 0.016;
+    lastTs = now;
+    const tSec = now * 0.001;
+
+    const vw = Math.max(1, window.innerWidth);
+    const vh = Math.max(1, window.innerHeight);
+    const usePortrait = (vw / vh) < 0.90 && Boolean(mobImg);
+    const activeEnv = usePortrait ? mobImg : (deskImg || mobImg);
+
+    curMx += (pointerRef.targetMx - curMx) * 0.06;
+    curMy += (pointerRef.targetMy - curMy) * 0.06;
+    const breathX = Math.sin(tSec * 0.41) * 0.075 + Math.cos(tSec * 0.23) * 0.035;
+    const breathY = Math.cos(tSec * 0.34) * 0.065;
+    const camVecX = curMx * 0.88 + breathX;
+    const camVecY = curMy * 0.88 + breathY;
+
+    const proj = projectGlassDomVars(gateEl, shellEl, vw, vh, (vw / vh) < 0.90, camVecX, camVecY);
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    const W = Math.max(1, Math.floor(vw * dpr));
+    const H = Math.max(1, Math.floor(vh * dpr));
+    if (cv2d.width !== W || cv2d.height !== H) {
+      cv2d.width = W;
+      cv2d.height = H;
+    }
+
+    ctx.save();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // Warm 4000K Backrooms ambient base even before photo finishes decoding
+    const warmBg = ctx.createRadialGradient(vw * 0.5, vh * 0.35, 30, vw * 0.5, vh * 0.5, Math.max(vw, vh) * 0.82);
+    warmBg.addColorStop(0, '#2c2718');
+    warmBg.addColorStop(0.55, '#17140d');
+    warmBg.addColorStop(1, '#080705');
+    ctx.fillStyle = warmBg;
+    ctx.fillRect(0, 0, vw, vh);
+
+    if (activeEnv && activeEnv.naturalWidth > 0) {
+      fadeVal = Math.min(1.0, fadeVal + dt * 3.2);
+      const iw = activeEnv.naturalWidth;
+      const ih = activeEnv.naturalHeight;
+      // Match exact photoUv crop used by the WebGL2 shader so the photographed CRT bezel aligns 1:1 with the OSD!
+      const uCenter = proj.pAx - proj.monShiftX;
+      const vCenterGl = proj.pAy - proj.monShiftY;
+      const u0 = uCenter - proj.spanX * 0.5;
+      const v1Gl = vCenterGl + proj.spanY * 0.5;
+      const sx = Math.max(0, u0 * iw);
+      const sy = Math.max(0, (1.0 - v1Gl) * ih);
+      const sw = Math.min(iw - sx, proj.spanX * iw);
+      const sh = Math.min(ih - sy, proj.spanY * ih);
+
+      ctx.globalAlpha = fadeVal;
+      ctx.drawImage(activeEnv, sx, sy, Math.max(1, sw), Math.max(1, sh), 0, 0, vw, vh);
+      ctx.globalAlpha = 1.0;
+    }
+
+    // Composite live P22 phosphor CCTV Gate feed inside the CRT glass opening
+    const glL = proj.glassLeftPx;
+    const glT = proj.glassTopPx;
+    const glW = proj.glassWidthPx;
+    const glH = proj.glassHeightPx;
+    const rCorner = Math.min(glW, glH) * 0.055;
+
+    ctx.save();
+    ctx.beginPath();
+    if (typeof ctx.roundRect === 'function') {
+      ctx.roundRect(glL, glT, glW, glH, rCorner);
+    } else {
+      ctx.rect(glL, glT, glW, glH);
+    }
+    ctx.clip();
+
+    const volNorm = volSliderEl ? (Math.max(0, Math.min(100, Number(volSliderEl.value) || 0)) / 100) : 0.65;
+    if (feedImg && feedImg.naturalWidth > 0) {
+      ctx.globalAlpha = 0.34 + volNorm * 0.24;
+      ctx.drawImage(feedImg, glL - 8, glT - 6, glW + 16, glH + 12);
+    }
+
+    // P22 phosphor vignette & OSD contrast backing
+    const tubeGrad = ctx.createRadialGradient(glL + glW * 0.5, glT + glH * 0.5, glW * 0.08, glL + glW * 0.5, glT + glH * 0.5, glW * 0.72);
+    tubeGrad.addColorStop(0, 'rgba(6, 20, 24, 0.52)');
+    tubeGrad.addColorStop(0.75, 'rgba(4, 14, 18, 0.68)');
+    tubeGrad.addColorStop(1, 'rgba(2, 6, 10, 0.88)');
+    ctx.globalAlpha = 1.0;
+    ctx.fillStyle = tubeGrad;
+    ctx.fillRect(glL, glT, glW, glH);
+    ctx.restore();
+
+    // Subtle phosphor bounce halo onto the monitor bezel & wooden desk
+    const spill = ctx.createRadialGradient(glL + glW * 0.5, glT + glH * 0.55, glW * 0.25, glL + glW * 0.5, glT + glH * 0.62, glW * 0.95);
+    spill.addColorStop(0, `rgba(94, 252, 232, ${(0.08 + volNorm * 0.07).toFixed(3)})`);
+    spill.addColorStop(0.6, 'rgba(248, 196, 113, 0.04)');
+    spill.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = spill;
+    ctx.fillRect(0, 0, vw, vh);
+
+    ctx.restore();
+  }
+
+  requestAnimationFrame(frame2d);
+}
+
 export async function initArrivalGotyEngine() {
   const gateEl = document.getElementById('arrivalGate');
   const glCanvas = document.getElementById('arrival3dGlslCanvas');
@@ -345,23 +505,36 @@ export async function initArrivalGotyEngine() {
 
   startSmpteTimecodeCounter(gateEl);
 
-  let targetMx = 0, targetMy = 0, curMx = 0, curMy = 0;
+  const pointerRef = { targetMx: 0, targetMy: 0 };
+  let curMx = 0, curMy = 0;
   const shellEl = gateEl.querySelector('.crt-monitor-shell');
-  const cavityEl = gateEl.querySelector('.crt-screen-cavity');
   const volSliderEl = document.getElementById('gateVolSlider');
+
+  // Project CRT glass coordinates immediately on frame 0 so OSD geometry is pixel-accurate before GPU init
+  const initVw = Math.max(1, window.innerWidth);
+  const initVh = Math.max(1, window.innerHeight);
+  projectGlassDomVars(gateEl, shellEl, initVw, initVh, (initVw / initVh) < 0.90, 0, 0);
 
   window.addEventListener('pointermove', (e) => {
     if (gateEl.classList.contains('hidden')) return;
-    targetMx = ((e.clientX / Math.max(window.innerWidth, 1)) - 0.5) * 2.0;
-    targetMy = -((e.clientY / Math.max(window.innerHeight, 1)) - 0.5) * 2.0;
+    pointerRef.targetMx = ((e.clientX / Math.max(window.innerWidth, 1)) - 0.5) * 2.0;
+    pointerRef.targetMy = -((e.clientY / Math.max(window.innerHeight, 1)) - 0.5) * 2.0;
   }, { passive: true });
 
-  const gl = glCanvas.getContext('webgl2', {
-    antialias: false,
-    alpha: false,
-    powerPreference: 'high-performance'
-  });
-  if (!gl) return;
+  // Multi-tier WebGL2 probe -> seamless 2D Canvas Backrooms + Trinitron CRT fallback
+  let gl = null;
+  try {
+    gl = glCanvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' })
+      || glCanvas.getContext('webgl2', { antialias: false, alpha: false })
+      || glCanvas.getContext('webgl2');
+  } catch (_) {
+    gl = null;
+  }
+
+  if (!gl) {
+    startCanvas2dArrivalFallback(gateEl, shellEl, glCanvas, volSliderEl, pointerRef);
+    return;
+  }
 
   const compile = (type, src) => {
     const sh = gl.createShader(type);
@@ -377,13 +550,19 @@ export async function initArrivalGotyEngine() {
 
   const vs = compile(gl.VERTEX_SHADER, UE5_ARRIVAL_VERT);
   const fs = compile(gl.FRAGMENT_SHADER, UE5_ARRIVAL_FRAG);
-  if (!vs || !fs) return;
+  if (!vs || !fs) {
+    startCanvas2dArrivalFallback(gateEl, shellEl, glCanvas, volSliderEl, pointerRef);
+    return;
+  }
 
   const prog = gl.createProgram();
   gl.attachShader(prog, vs);
   gl.attachShader(prog, fs);
   gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    startCanvas2dArrivalFallback(gateEl, shellEl, glCanvas, volSliderEl, pointerRef);
+    return;
+  }
 
   const vao = gl.createVertexArray();
   gl.bindVertexArray(vao);
@@ -414,7 +593,6 @@ export async function initArrivalGotyEngine() {
   let fadeVal = 0.0;
   let crtBootVal = 0.0;
 
-  // Load primary plate for current viewport orientation first for fastest first paint
   const bootPortrait = (window.innerWidth / Math.max(window.innerHeight, 1)) < 0.90;
 
   const loadDesktopSet = () => Promise.all([
@@ -474,50 +652,16 @@ export async function initArrivalGotyEngine() {
       if (crtBootVal < 1.0) crtBootVal = Math.min(1.0, crtBootVal + dt * 1.65);
     }
 
-    // Damped 35mm fluid-head camera inertia + organic handheld micro-breathing
-    curMx += (targetMx - curMx) * 0.055;
-    curMy += (targetMy - curMy) * 0.055;
+    curMx += (pointerRef.targetMx - curMx) * 0.055;
+    curMy += (pointerRef.targetMy - curMy) * 0.055;
 
     const breathX = Math.sin(tSec * 0.41) * 0.075 + Math.cos(tSec * 0.23) * 0.035;
     const breathY = Math.cos(tSec * 0.34) * 0.065;
     const camVecX = curMx * 0.88 + breathX;
     const camVecY = curMy * 0.88 + breathY;
 
-    const { plate, spanX, spanY } = computePlateProjection(vw, vh, usePortrait);
-    const [pAx, pAy] = plate.anchor;
-    const [parX, parY] = plate.parallax;
-    const [gu0, gv0, gu1, gv1] = plate.glassRect;
+    const proj = projectGlassDomVars(gateEl, shellEl, vw, vh, usePortrait, camVecX, camVecY);
 
-    // Exact lockstep DOM projection of the CRT glass opening (0.00px drift against WebGL2 glass tube)
-    const monShiftX = camVecX * (MON_DEPTH - 0.30) * parX;
-    const monShiftY = camVecY * (MON_DEPTH - 0.30) * parY;
-
-    const vUvX0 = 0.5 + (gu0 + monShiftX - pAx) / spanX;
-    const vUvX1 = 0.5 + (gu1 + monShiftX - pAx) / spanX;
-    const vUvY0 = 0.5 + (gv0 + monShiftY - pAy) / spanY;
-    const vUvY1 = 0.5 + (gv1 + monShiftY - pAy) / spanY;
-
-    const glassLeftPx = vUvX0 * vw;
-    const glassWidthPx = Math.max(160, (vUvX1 - vUvX0) * vw);
-    const glassTopPx = (1.0 - vUvY1) * vh;
-    const glassHeightPx = Math.max(130, (vUvY1 - vUvY0) * vh);
-
-    if (shellEl) {
-      shellEl.style.setProperty('--crt-glass-l', `${glassLeftPx.toFixed(2)}px`);
-      shellEl.style.setProperty('--crt-glass-t', `${glassTopPx.toFixed(2)}px`);
-      shellEl.style.setProperty('--crt-glass-w', `${glassWidthPx.toFixed(2)}px`);
-      shellEl.style.setProperty('--crt-glass-h', `${glassHeightPx.toFixed(2)}px`);
-      shellEl.style.setProperty('--crt-osd-sx', (glassWidthPx / 484.0).toFixed(4));
-      shellEl.style.setProperty('--crt-osd-sy', (glassHeightPx / 392.0).toFixed(4));
-    }
-
-    // Center crt-suck-in zoom origin directly on the photographed CRT glass center
-    const glassCenterXPct = ((glassLeftPx + glassWidthPx * 0.5) / vw) * 100.0;
-    const glassCenterYPct = ((glassTopPx + glassHeightPx * 0.5) / vh) * 100.0;
-    gateEl.style.setProperty('--crt-zoom-ox', `${glassCenterXPct.toFixed(2)}%`);
-    gateEl.style.setProperty('--crt-zoom-oy', `${glassCenterYPct.toFixed(2)}%`);
-
-    // Smooth decay of harmonic F#m11 soundcheck / syringe drain pulse
     const rawPulse = Number(window.__arrivalAudioPulse || 0);
     if (rawPulse > 0.001) {
       smoothPulse = Math.max(smoothPulse, Math.min(1.4, rawPulse));
@@ -555,10 +699,10 @@ export async function initArrivalGotyEngine() {
     gl.uniform2f(uResLoc, W, H);
     gl.uniform1f(uTimeLoc, tSec);
     gl.uniform2f(uCamVecLoc, camVecX, camVecY);
-    gl.uniform2f(uParallaxAmtLoc, parX, parY);
-    gl.uniform2f(uUvSpanLoc, spanX, spanY);
-    gl.uniform2f(uPhotoAnchorLoc, pAx, pAy);
-    gl.uniform4f(uGlassRectLoc, gu0, gv0, gu1, gv1);
+    gl.uniform2f(uParallaxAmtLoc, proj.parX, proj.parY);
+    gl.uniform2f(uUvSpanLoc, proj.spanX, proj.spanY);
+    gl.uniform2f(uPhotoAnchorLoc, proj.pAx, proj.pAy);
+    gl.uniform4f(uGlassRectLoc, proj.gu0, proj.gv0, proj.gu1, proj.gv1);
     gl.uniform1f(uAudioPulseLoc, smoothPulse);
     gl.uniform1f(uScreenLumLoc, screenLum);
     gl.uniform1f(uFadeInLoc, fadeVal);

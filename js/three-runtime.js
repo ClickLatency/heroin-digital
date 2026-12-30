@@ -1,8 +1,9 @@
-// heroin.digital v34.0 - Three.js r172 + WebGPU/TSL + Draco GLTF Runtime Bootstrap
-import * as THREE_CORE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+// heroin.digital v69.0 - Self-Hosted Three.js r172 (0.172.0) + WebGPU/TSL + Draco GLTF Runtime Bootstrap
+// Zero external CDN script requests and zero bare module specifiers so adblockers or extension scripts cannot break boot.
+import * as THREE_CORE from './vendor/three-r172/build/three.module.js';
+import { GLTFLoader } from './vendor/three-r172/examples/jsm/loaders/GLTFLoader.js';
+import { DRACOLoader } from './vendor/three-r172/examples/jsm/loaders/DRACOLoader.js';
+import { OrbitControls } from './vendor/three-r172/examples/jsm/controls/OrbitControls.js';
 
 // Mutable THREE namespace so scene helpers & loaders share a single r172 instance
 export const THREE = Object.assign({}, THREE_CORE, {
@@ -54,8 +55,8 @@ export async function initWebGpuTslBridge() {
       return HERO_THREE_ENGINE;
     }
     const [webgpuMod, tslMod] = await Promise.all([
-      import('three/webgpu'),
-      import('three/tsl')
+      import('./vendor/three-r172/build/three.webgpu.js'),
+      import('./vendor/three-r172/build/three.tsl.js')
     ]);
     HERO_THREE_ENGINE.WebGPURenderer = webgpuMod.WebGPURenderer || null;
     HERO_THREE_ENGINE.MeshStandardNodeMaterial = webgpuMod.MeshStandardNodeMaterial || null;

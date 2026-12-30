@@ -1946,3 +1946,7 @@ html[data-plane="7"] .p8-tools-drawer{top:146px !important}
 @media (max-width: 860px){
   .about-trigger span.about-lbl-long{display:inline !important}
 }
+
+/* v69.0 First-Paint Arrival Gate Guard & Medium-Viewport Header Ticker Clearance */
+html:not([data-skip-arrival="1"]):not([data-app-ready="1"]) #arrivalGate{display:flex !important;opacity:1 !important;visibility:visible !important}
+@media (max-width: 1340px){.values-ticker-wrap{display:none !important}}

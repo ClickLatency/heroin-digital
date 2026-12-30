@@ -1,4 +1,5 @@
-import { THREE, createDracoGltfLoader } from './three-runtime.js';
+import { THREE, createDracoGltfLoader } from './three-runtime.js?v=69';
+import { createCanvas2dWorldFallback } from './scenes/canvas2d-worlds-fallback.js?v=69';
 import {
 PLANE_MARKET_STATS,
 PLANES,
@@ -7,7 +8,7 @@ FOUNDING_QUOTES,
 PLANE_EXAMPLES,
 EXTRA_PLANE_EXAMPLES,
 PLANE_DOCK_KEYS
-} from './data/planes-data.js?v=68';
+} from './data/planes-data.js?v=69';
 import {
 ABOUT_DOSSIER,
 DEAL_HORIZONS,
@@ -18,12 +19,12 @@ PAYMENT_CONFIG,
 ALLOWED_PAY_HOSTS,
 DISPATCH_POSTS,
 DEFAULT_SEED_VOUCHES
-} from './data/investor-data.js?v=68';
+} from './data/investor-data.js?v=69';
 import {
 MODERN_CHORDS,
 MELODIC_VOL_LADDER,
 GUITAR_PATTERNS
-} from './data/audio-patterns.js?v=68';
+} from './data/audio-patterns.js?v=69';
 import {
 renderCyberCardMarkup,
 renderCyberFacedownMarkup,
@@ -32,10 +33,10 @@ hideCyberSsrBanner,
 triggerSuitLockPulse,
 triggerCyberWarpPull,
 initCyberWarpCardsInteraction
-} from './scenes/cyber-warp-cards.js?v=68';
+} from './scenes/cyber-warp-cards.js?v=69';
 import {
 initNeoTechBonusCase
-} from './scenes/neotech-bonus-case.js?v=68';
+} from './scenes/neotech-bonus-case.js?v=69';
 import {
 initCasinoSalonPit,
 placeFreePlaySalonWager,
@@ -43,7 +44,7 @@ settleSalonOutcome,
 playCasinoTableSound,
 syncCasinoPitHud,
 stopSalonAmbience
-} from './scenes/casino-salon-pit.js?v=68';
+} from './scenes/casino-salon-pit.js?v=69';
 export function startAppCore() {
 let _activeHandSalonWager = 0;
 const BPM = 136;
@@ -1414,9 +1415,41 @@ document.documentElement.setAttribute('data-device', _initDev);
 document.documentElement.setAttribute('data-plane', '0');
 const _initFov = _initDev === 'mobile' ? 63 : (_initDev === 'tablet' ? 58 : 56);
 const camera = new THREE.PerspectiveCamera(_initFov, _initW / Math.max(1, window.innerHeight), 0.1, 260);
-const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+function createResilientRenderer() {
+let canCreateGl = false;
+try {
+const probeCv = document.createElement('canvas');
+canCreateGl = Boolean(
+probeCv.getContext('webgl2') ||
+probeCv.getContext('webgl') ||
+probeCv.getContext('experimental-webgl')
+);
+} catch (_) {
+canCreateGl = false;
+}
+if (!canCreateGl) {
+console.info('[HeroinDigital] Browser WebGL unavailable; activating 60fps 3D-Projected Canvas2D Worlds engine.');
+return createCanvas2dWorldFallback();
+}
+const attempts = [
+{ antialias: true, alpha: false, powerPreference: 'high-performance' },
+{ antialias: true, alpha: false },
+{ antialias: false, alpha: false, failIfMajorPerformanceCaveat: false }
+];
+for (let i = 0; i < attempts.length; i++) {
+try {
+const r = new THREE.WebGLRenderer(attempts[i]);
+if (r && r.getContext && r.getContext()) return r;
+} catch (_) {}
+}
+console.warn('[HeroinDigital] WebGL disabled or unavailable in browser; activating 60fps 3D-Projected Canvas2D Worlds engine.');
+return createCanvas2dWorldFallback();
+}
+let renderer = createResilientRenderer();
+let fallback2dEngine = renderer.isFallback2D ? renderer : null;
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.35));
 renderer.setSize(window.innerWidth, window.innerHeight);
+if (fallback2dEngine && fallback2dEngine !== renderer) fallback2dEngine.setSize(window.innerWidth, window.innerHeight);
 if ('toneMapping' in renderer && typeof THREE.ACESFilmicToneMapping !== 'undefined') {
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.16;
@@ -1434,7 +1467,7 @@ renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 }
 let pmremEnvTex = null;
 try {
-if (typeof THREE.PMREMGenerator === 'function') {
+if (!renderer.isFallback2D && typeof THREE.PMREMGenerator === 'function') {
 const pmremGen = new THREE.PMREMGenerator(renderer);
 pmremGen.compileEquirectangularShader && pmremGen.compileEquirectangularShader();
 const envScene = new THREE.Scene();
@@ -4902,7 +4935,11 @@ bones: {},
 baseY: 0,
 hipsRestY: 0
 };
-(function loadRealisticP5HumanCharacter() {
+let _p5HumanLoadStarted = false;
+function ensureRealisticP5HumanCharacter() {
+if (_p5HumanLoadStarted || renderer.isFallback2D) return;
+_p5HumanLoadStarted = true;
+try {
 const loader = createDracoGltfLoader();
 const MODEL_URLS = [
 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r172/examples/models/gltf/Michelle.glb',
@@ -5011,7 +5048,8 @@ undefined,
 );
 };
 tryLoad(0);
-})();
+} catch (_) {}
+}
 const HOLO_EMOTION_POSES = [
 {
 spPitch: -0.06, spYaw: -0.08, spRoll: 0.02, hdPitch: 0.06, hdYaw: 0.18, hipDrop: -0.035,
@@ -7645,12 +7683,14 @@ isTransitioning = false;
 }, 220);
 return;
 }
+if (!renderer.isFallback2D && !webglContextLost) {
 try {
 renderer.setRenderTarget(optPrevRT);
 renderer.render(scene, camera);
 renderer.setRenderTarget(null);
 } catch (_) {
 renderer.setRenderTarget(null);
+}
 }
 isTransitioning = true;
 pmvTransActive = true;
@@ -7908,14 +7948,28 @@ optUniforms.uRes.value.set(vw, window.innerHeight);
 }
 applyLanguageChrome();
 });
-let webglContextLost = false;
-if (renderer && renderer.domElement && renderer.domElement.addEventListener) {
+var webglContextLost = false;
+function ensureFallback2dMounted() {
+if (!fallback2dEngine) {
+fallback2dEngine = createCanvas2dWorldFallback();
+const hostEl = document.getElementById('planeCanvas');
+if (hostEl && fallback2dEngine.domElement && !fallback2dEngine.domElement.parentNode) {
+hostEl.appendChild(fallback2dEngine.domElement);
+}
+}
+fallback2dEngine.setSize(window.innerWidth, window.innerHeight);
+if (fallback2dEngine.domElement) fallback2dEngine.domElement.style.display = 'block';
+return fallback2dEngine;
+}
+if (renderer && !renderer.isFallback2D && renderer.domElement && renderer.domElement.addEventListener) {
 renderer.domElement.addEventListener('webglcontextlost', e => {
 if (e && e.preventDefault) e.preventDefault();
 webglContextLost = true;
+ensureFallback2dMounted();
 }, false);
 renderer.domElement.addEventListener('webglcontextrestored', () => {
 webglContextLost = false;
+if (fallback2dEngine && fallback2dEngine.domElement) fallback2dEngine.domElement.style.display = 'none';
 }, false);
 }
 const clock = new THREE.Clock();
@@ -7933,7 +7987,7 @@ const nowWallMs = performance.now();
 const rawWallDt = Math.max(0, Math.min(100, nowWallMs - lastWallClockMs));
 lastWallClockMs = nowWallMs;
 const anyModalBlocking = (gateOpen || revealRunning || aboutOpen || briefingOpen || arenaOpen || dispatchOpen || vouchOpen || koanOpen);
-if (webglContextLost || document.hidden || anyModalBlocking) {
+if (document.hidden || anyModalBlocking) {
 clock.getDelta();
 return;
 }
@@ -7942,6 +7996,7 @@ if (typeof window.__stepAutoScrollEngine === 'function' && !reducedMotionAutoScr
 window.__stepAutoScrollEngine(dt);
 }
 const t = clock.elapsedTime;
+if (activePlaneIdx === 4 && typeof ensureRealisticP5HumanCharacter === 'function') ensureRealisticP5HumanCharacter();
 targetPace += (1.0 - targetPace) * dt * 0.085;
 paceScale += (targetPace - paceScale) * 0.1;
 updatePaceHUD();
@@ -9460,6 +9515,19 @@ const _ldBloomK = (typeof window.__lookdevBloomScale === 'number' ? window.__loo
 optUniforms.uBloom.value = (0.34 + kickPulse * 0.06 + (activePlaneIdx === 2 ? 0.10 : 0.0)) * _ldBloomK;
 optUniforms.uVignette.value = activePlaneIdx === 3 ? 0.48 : 0.24;
 optUniforms.uPunch.value = transitionPunch;
+if (renderer.isFallback2D || webglContextLost) {
+const fb = renderer.isFallback2D ? renderer : ensureFallback2dMounted();
+const mx = (typeof w0SdfUniforms !== 'undefined' && w0SdfUniforms.uMouse) ? w0SdfUniforms.uMouse.value.x : 0;
+const my = (typeof w0SdfUniforms !== 'undefined' && w0SdfUniforms.uMouse) ? w0SdfUniforms.uMouse.value.y : 0;
+fb.renderFallbackWorld({
+time: t,
+planeIdx: activePlaneIdx,
+lookX: mx,
+lookY: my,
+gateRingSteps: typeof gateRingSteps !== 'undefined' ? gateRingSteps : [1, 2, 3],
+gatePuzzleUnlocked: typeof gatePuzzleUnlocked !== 'undefined' ? gatePuzzleUnlocked : false
+});
+} else {
 try {
 const useOptPost = (activePlaneIdx === 7)
 ? (pmvTransActive || transitionPunch > 0.012)
@@ -9474,8 +9542,11 @@ renderer.setRenderTarget(null);
 renderer.render(scene, camera);
 }
 } catch (_) {
+try {
 renderer.setRenderTarget(null);
 renderer.render(scene, camera);
+} catch (__) {}
+}
 }
 }
 (function initLookDevStudio() {
@@ -11672,8 +11743,8 @@ if (e.key === 'ArrowRight' && activePlaneIdx !== 7) tryJump(activePlaneIdx + 1);
 else if (e.key === 'ArrowLeft' && activePlaneIdx !== 7) tryJump(activePlaneIdx - 1);
 else if (e.key >= '1' && e.key <= '8') tryJump(Number(e.key) - 1);
 });
-const sourcesPopover = document.getElementById('sourcesPopover');
-const sourcesBtn = document.getElementById('sourcesBtn');
+var sourcesPopover = document.getElementById('sourcesPopover');
+var sourcesBtn = document.getElementById('sourcesBtn');
 sourcesBtn.addEventListener('click', e => {
 e.stopPropagation();
 sourcesPopover.classList.toggle('open');
@@ -11698,8 +11769,8 @@ fftCtx.fillStyle = i < 2 ? '#F8C471' : '#90E0EF';
 fftCtx.fillRect(i * 4.6, 14 - bh, 3.2, bh);
 }
 }
-const briefingBackdrop = document.getElementById('briefingBackdrop');
-const briefingBtn = document.getElementById('briefingBtn');
+var briefingBackdrop = document.getElementById('briefingBackdrop');
+var briefingBtn = document.getElementById('briefingBtn');
 const briefingCloseBtn = document.getElementById('briefingCloseBtn');
 const copyEmailBtn = document.getElementById('copyEmailBtn');
 const copyEmailLbl = document.getElementById('copyEmailLbl');
@@ -12446,7 +12517,7 @@ const arenaBackdrop = document.getElementById('arenaBackdrop');
 const arenaTriggerBtn = document.getElementById('arenaTriggerBtn');
 const arenaCloseBtn = document.getElementById('arenaCloseBtn');
 const openArenaFromBoardroom = document.getElementById('openArenaFromBoardroom');
-let arenaOpen = false;
+var arenaOpen = false;
 let arenaTier = 'emerald';
 let arenaVerifiedMode = false;
 let verifiedRollsRemaining = 0;
@@ -13695,8 +13766,8 @@ h1 = Math.imul(h1, 0x01000193) >>> 0;
 const hex = h1.toString(16).toUpperCase().padStart(8, '0');
 return '0x' + hex.slice(0, 4) + '·' + hex.slice(4, 8);
 }
-const vouchBackdrop = document.getElementById('vouchBackdrop');
-const vouchTriggerBtn = document.getElementById('vouchTriggerBtn');
+var vouchBackdrop = document.getElementById('vouchBackdrop');
+var vouchTriggerBtn = document.getElementById('vouchTriggerBtn');
 const vouchCloseBtn = document.getElementById('vouchCloseBtn');
 const vouchForm = document.getElementById('vouchForm');
 const vouchRoleSelect = document.getElementById('vouchRoleSelect');
@@ -13909,8 +13980,8 @@ function hasSubmittedVouch() {
 try { if (localStorage.getItem(VOUCH_SUBMITTED_KEY) === '1') return true; } catch (_) {}
 return hasUsedVouchFreeSpinGrant();
 }
-let sovereignAccount = loadSovereignAccount();
-let pendingUnclaimedWin = loadUnclaimedWin();
+var sovereignAccount = loadSovereignAccount();
+var pendingUnclaimedWin = loadUnclaimedWin();
 function isSovereignAccountRegistered() {
 return Boolean(sovereignAccount && sovereignAccount.registered);
 }
@@ -14952,6 +15023,10 @@ function _raycastPortalRings(ev) {
 const arrEl = document.getElementById('arrivalGate');
 if (arrEl && !arrEl.classList.contains('hidden')) return null;
 if (activePlaneIdx !== 0 || gatePuzzleUnlocked) return null;
+if (renderer && (renderer.isFallback2D || webglContextLost)) {
+const fb = renderer.isFallback2D ? renderer : fallback2dEngine;
+return (fb && typeof fb.hitTestCipherRing === 'function') ? fb.hitTestCipherRing(ev.clientX, ev.clientY) : null;
+}
 if (!renderer || !renderer.domElement || typeof portalCipherHitMeshes === 'undefined' || !portalCipherHitMeshes.length) return null;
 const rc = renderer.domElement.getBoundingClientRect();
 _gatePtr.x = ((ev.clientX - rc.left) / rc.width) * 2 - 1;
