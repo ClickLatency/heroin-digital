@@ -6,15 +6,15 @@
 //   - Capture1080pController (True 1920x1080 render-buffer lock, PNG snapshot & 60fps WebM recording)
 //   - FlightHud (Streamlined visitor-first Plane 08: SKY flight bar & collapsible Pro Tools drawer)
 
-import { THREE } from '../../three-runtime.js?v=67';
-import { EarthTileEngine } from './earth-tile-engine.js?v=67';
-import { Google3DTilesBridge } from './google-3dtiles-bridge.js?v=67';
-import { CityTourDirector, HERO_CITIES } from './city-tour-director.js?v=67';
-import { DroneController } from './drone-controller.js?v=67';
-import { Capture1080pController } from './capture-1080p.js?v=67';
-import { FlightHud } from './flight-hud.js?v=67';
-import { fetchLiveWeather } from './live-weather.js?v=67';
-import { setWebGpuOverlaySuppressed } from '../webgpu-tsl-layer.js?v=67';
+import { THREE } from '../../three-runtime.js';
+import { EarthTileEngine } from './earth-tile-engine.js?v=68';
+import { Google3DTilesBridge } from './google-3dtiles-bridge.js?v=68';
+import { CityTourDirector, HERO_CITIES } from './city-tour-director.js?v=68';
+import { DroneController } from './drone-controller.js?v=68';
+import { Capture1080pController } from './capture-1080p.js?v=68';
+import { FlightHud } from './flight-hud.js?v=68';
+import { fetchLiveWeather } from './live-weather.js?v=68';
+import { setWebGpuOverlaySuppressed } from '../webgpu-tsl-layer.js?v=68';
 
 const DEG2RAD = Math.PI / 180.0;
 

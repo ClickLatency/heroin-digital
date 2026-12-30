@@ -1,4 +1,4 @@
-import { THREE, createDracoGltfLoader } from './three-runtime.js?v=67';
+import { THREE, createDracoGltfLoader } from './three-runtime.js';
 import {
 PLANE_MARKET_STATS,
 PLANES,
@@ -7,7 +7,7 @@ FOUNDING_QUOTES,
 PLANE_EXAMPLES,
 EXTRA_PLANE_EXAMPLES,
 PLANE_DOCK_KEYS
-} from './data/planes-data.js?v=67';
+} from './data/planes-data.js?v=68';
 import {
 ABOUT_DOSSIER,
 DEAL_HORIZONS,
@@ -18,12 +18,12 @@ PAYMENT_CONFIG,
 ALLOWED_PAY_HOSTS,
 DISPATCH_POSTS,
 DEFAULT_SEED_VOUCHES
-} from './data/investor-data.js?v=67';
+} from './data/investor-data.js?v=68';
 import {
 MODERN_CHORDS,
 MELODIC_VOL_LADDER,
 GUITAR_PATTERNS
-} from './data/audio-patterns.js?v=67';
+} from './data/audio-patterns.js?v=68';
 import {
 renderCyberCardMarkup,
 renderCyberFacedownMarkup,
@@ -32,10 +32,10 @@ hideCyberSsrBanner,
 triggerSuitLockPulse,
 triggerCyberWarpPull,
 initCyberWarpCardsInteraction
-} from './scenes/cyber-warp-cards.js?v=67';
+} from './scenes/cyber-warp-cards.js?v=68';
 import {
 initNeoTechBonusCase
-} from './scenes/neotech-bonus-case.js?v=67';
+} from './scenes/neotech-bonus-case.js?v=68';
 import {
 initCasinoSalonPit,
 placeFreePlaySalonWager,
@@ -43,10 +43,7 @@ settleSalonOutcome,
 playCasinoTableSound,
 syncCasinoPitHud,
 stopSalonAmbience
-} from './scenes/casino-salon-pit.js?v=67';
-import {
-createCanvas2dWorldFallback
-} from './scenes/canvas2d-worlds-fallback.js?v=67';
+} from './scenes/casino-salon-pit.js?v=68';
 export function startAppCore() {
 let _activeHandSalonWager = 0;
 const BPM = 136;
@@ -1417,17 +1414,7 @@ document.documentElement.setAttribute('data-device', _initDev);
 document.documentElement.setAttribute('data-plane', '0');
 const _initFov = _initDev === 'mobile' ? 63 : (_initDev === 'tablet' ? 58 : 56);
 const camera = new THREE.PerspectiveCamera(_initFov, _initW / Math.max(1, window.innerHeight), 0.1, 260);
-let fallback2dEngine = null;
-const renderer = (function createResilientRenderer() {
-const _probe = document.createElement('canvas');
-const _hasGl = !!(_probe.getContext('webgl2') || _probe.getContext('webgl'));
-if (_hasGl) {
-try { return new THREE.WebGLRenderer({ antialias: true, alpha: false }); } catch (_) {}
-try { return new THREE.WebGLRenderer({ antialias: false, alpha: false }); } catch (_) {}
-}
-fallback2dEngine = createCanvas2dWorldFallback();
-return fallback2dEngine;
-})();
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.35));
 renderer.setSize(window.innerWidth, window.innerHeight);
 if ('toneMapping' in renderer && typeof THREE.ACESFilmicToneMapping !== 'undefined') {
@@ -7047,7 +7034,7 @@ let _p8PendingTakeControl = false;
 const _ensurePlane08 = () => {
 if (_p8Instance) return Promise.resolve(_p8Instance);
 if (!_p8Promise) {
-_p8Promise = import('./scenes/plane08-flight/index.js?v=67')
+_p8Promise = import('./scenes/plane08-flight/index.js?v=68')
 .then((mod) => {
 _p8Instance = mod.createPlane08Flight(plane08Config);
 if (_p8WantMount && !_p8Instance.isMounted) {
@@ -7922,21 +7909,13 @@ optUniforms.uRes.value.set(vw, window.innerHeight);
 applyLanguageChrome();
 });
 let webglContextLost = false;
-if (renderer && !renderer.isFallback2D && renderer.domElement && renderer.domElement.addEventListener) {
+if (renderer && renderer.domElement && renderer.domElement.addEventListener) {
 renderer.domElement.addEventListener('webglcontextlost', e => {
 if (e && e.preventDefault) e.preventDefault();
 webglContextLost = true;
-if (!fallback2dEngine) {
-fallback2dEngine = createCanvas2dWorldFallback();
-if (host && !fallback2dEngine.domElement.parentElement) host.appendChild(fallback2dEngine.domElement);
-}
 }, false);
 renderer.domElement.addEventListener('webglcontextrestored', () => {
 webglContextLost = false;
-if (fallback2dEngine && fallback2dEngine.domElement.parentElement) {
-fallback2dEngine.domElement.remove();
-fallback2dEngine = null;
-}
 }, false);
 }
 const clock = new THREE.Clock();
@@ -7954,22 +7933,8 @@ const nowWallMs = performance.now();
 const rawWallDt = Math.max(0, Math.min(100, nowWallMs - lastWallClockMs));
 lastWallClockMs = nowWallMs;
 const anyModalBlocking = (gateOpen || revealRunning || aboutOpen || briefingOpen || arenaOpen || dispatchOpen || vouchOpen || koanOpen);
-if (document.hidden || anyModalBlocking) {
+if (webglContextLost || document.hidden || anyModalBlocking) {
 clock.getDelta();
-return;
-}
-if (webglContextLost && fallback2dEngine) {
-const dtFb = Math.min(clock.getDelta(), 0.05);
-uTime.value += dtFb;
-fallback2dEngine.setSize(window.innerWidth, window.innerHeight);
-fallback2dEngine.renderFallbackWorld({
-time: uTime.value,
-planeIdx: activePlaneIdx,
-lookX: curLookX,
-lookY: curLookY,
-gateRingSteps,
-gatePuzzleUnlocked
-});
 return;
 }
 const dt = Math.min(clock.getDelta(), 0.05);
@@ -9495,16 +9460,6 @@ const _ldBloomK = (typeof window.__lookdevBloomScale === 'number' ? window.__loo
 optUniforms.uBloom.value = (0.34 + kickPulse * 0.06 + (activePlaneIdx === 2 ? 0.10 : 0.0)) * _ldBloomK;
 optUniforms.uVignette.value = activePlaneIdx === 3 ? 0.48 : 0.24;
 optUniforms.uPunch.value = transitionPunch;
-if (renderer && renderer.isFallback2D && typeof renderer.renderFallbackWorld === 'function') {
-renderer.renderFallbackWorld({
-time: uTime.value,
-planeIdx: activePlaneIdx,
-lookX: curLookX,
-lookY: curLookY,
-gateRingSteps,
-gatePuzzleUnlocked
-});
-} else {
 try {
 const useOptPost = (activePlaneIdx === 7)
 ? (pmvTransActive || transitionPunch > 0.012)
@@ -9521,7 +9476,6 @@ renderer.render(scene, camera);
 } catch (_) {
 renderer.setRenderTarget(null);
 renderer.render(scene, camera);
-}
 }
 }
 (function initLookDevStudio() {
@@ -10093,7 +10047,7 @@ const isJa = (lang === 'ja');
 let _rtVault = window.__HEROIN_RT_VAULT || null;
 const loadRedteamVault = async () => {
 if (_rtVault) return _rtVault;
-const mod = await import('./data/redteam-vault.js?v=67');
+const mod = await import('./data/redteam-vault.js?v=68');
 _rtVault = mod.REDTEAM_GITHUB_VAULT || null;
 window.__HEROIN_RT_VAULT = _rtVault;
 return _rtVault;
@@ -10218,15 +10172,16 @@ document.getElementById('aboutCloseBtn').addEventListener('click', closeAbout);
 aboutBackdrop.addEventListener('click', e => { if (e.target === aboutBackdrop) closeAbout(); });
 document.querySelectorAll('.about-tab').forEach(t => t.addEventListener('click', () => setAboutShot(t.getAttribute('data-shot'))));
 window.addEventListener('keydown', e => { if (e.key === 'Escape') { closeAbout(); hideExamplePopup(true); } });
-const REVEAL_KEY = 'kazz_reveal_session_v66';
+const REVEAL_KEY = 'kazz_reveal_played_v49_desk_crt';
 function hasRevealPlayed() {
 try {
-if (sessionStorage.getItem(REVEAL_KEY) === '1') return true;
+if (localStorage.getItem(REVEAL_KEY) === '1') return true;
 } catch (_) {}
-return false;
+return document.cookie.indexOf(REVEAL_KEY + '=1') !== -1;
 }
 function markRevealPlayedForever() {
-try { sessionStorage.setItem(REVEAL_KEY, '1'); } catch (_) {}
+try { localStorage.setItem(REVEAL_KEY, '1'); } catch (_) {}
+document.cookie = REVEAL_KEY + '=1; max-age=315360000; path=/; SameSite=Lax';
 }
 const arrivalGate = document.getElementById('arrivalGate');
 const gateLangJa = document.getElementById('gateLangJa');
@@ -10689,8 +10644,6 @@ function renderGatePuzzle() {
 const isJa = (lang === 'ja');
 const allAligned = gateRingSteps.every(s => (s % 4) === 0);
 gatePuzzleUnlocked = allAligned;
-const _alCnt = gateRingSteps.filter(s => (s % 4) === 0).length;
-const _pct = Math.round((_alCnt / 3) * 100);
 for (let r = 0; r < 3; r++) {
 const deg = (gateRingSteps[r] % 4) * 90;
 const aligned = (gateRingSteps[r] % 4) === 0;
@@ -10710,61 +10663,35 @@ gateDialCoreEl.setAttribute('stroke', allAligned ? '#5EFCE8' : '#F8C471');
 if (gatePuzzleBox) gatePuzzleBox.classList.toggle('unlocked', allAligned);
 if (gateActionSlotEl) gateActionSlotEl.classList.remove('gate-locked');
 if (gatePuzzleBox) gatePuzzleBox.classList.toggle('hidden-lock', allAligned || activePlaneIdx !== 0);
+if (gatePuzzleTitle) {
+gatePuzzleTitle.textContent = allAligned
+? (isJa ? 'ゲート解除完了 // 突入可能 ✦' : 'GATE CIPHER SOLVED // READY TO ENTER ✦')
+: (isJa ? 'ゲート解除パズル // 3つの光を12時に揃えよ' : 'GATE CIPHER // ALIGN ALL 3 BEACONS TO 12 O\'CLOCK');
+}
 if (typeof syncPlaneRailLocks === 'function') syncPlaneRailLocks(allAligned);
-const pcdDock = document.getElementById('portalCipherDock');
-if (pcdDock) pcdDock.classList.toggle('unlocked', allAligned);
-const pcdReq = document.getElementById('pcdReqBadge');
-if (pcdReq) {
-pcdReq.textContent = allAligned
-? (isJa ? '✦ 全8次元ロック解除完了' : '✦ ALL 8 PLANES UNLOCKED')
-: (isJa ? '🔒 必須操作 · 第02〜08層ロック中' : '🔒 REQUIRED TO UNLOCK PLANES 02 - 08');
-}
 const pcdTitle = document.getElementById('pcdTitle');
-if (pcdTitle) pcdTitle.textContent = allAligned
-? (isJa ? 'ゲート解放完了 // 全8次元の航海が解放されました ✦' : 'Site Unlocked // All 8 Operational Worlds Are Now Open ✦')
-: (isJa ? 'サイト全体を解放：3つの暗号リングをすべて12時（▲）に揃えてください' : 'Unlock the Rest of the Site: Align All 3 Cipher Rings to 12:00 ▲');
-const pcdSub = document.getElementById('pcdSubHint');
-if (pcdSub) pcdSub.textContent = allAligned
-? (isJa ? 'スクロールまたは左のレールから任意の次元へ移動できます。' : 'Scroll down or select any Plane 02 - 08 on the left rail to explore.')
-: (isJa ? '下の3つのリングボタンをクリックして90°ずつ回転させ、針を真上（12時）に揃えると解放されます。' : 'Click each ring below to rotate 90° until all three needles point straight up to 12 o\'clock.');
 const pcdStatus = document.getElementById('pcdStatus');
+if (pcdTitle) pcdTitle.textContent = allAligned
+? (isJa ? 'ゲート解放完了 // デジタル領域へ接続 ✦' : 'BARRIER OPEN // CROSSING INTO REALM ✦')
+: (isJa ? 'ゲート境界 // 3つのリングを12時に揃えて開く' : 'GATE BARRIER // ALIGN 3 EMBEDDED RINGS TO 12 O\'CLOCK');
 if (pcdStatus) {
-pcdStatus.textContent = allAligned ? (isJa ? '3 / 3 完了 ✦' : '3 / 3 UNLOCKED ✦') : (isJa ? `${_alCnt} / 3 揃い` : `${_alCnt} / 3 ALIGNED`);
-pcdStatus.style.color = allAligned ? '#5EFCE8' : '#F8C471';
+pcdStatus.textContent = allAligned ? (isJa ? '解放済 · 全機関稼働 ✦' : 'OPEN · FULL POWER ✦') : (isJa ? '施錠中' : 'SEALED');
+pcdStatus.style.color = allAligned ? '#5EFCE8' : '#FB7185';
 }
+const _alCnt = gateRingSteps.filter(s => (s % 4) === 0).length;
+const _pct = Math.round((_alCnt / 3) * 100);
 const _gl = document.getElementById('pcdGearLabel');
 const _ep = document.getElementById('pcdEnergyPct');
 const _ef = document.getElementById('pcdEnergyFill');
-if (_gl) _gl.textContent = isJa ? `暗号解除進捗: ${_alCnt} / 3 リング完了` : `CIPHER PROGRESS: ${_alCnt} / 3 RINGS LOCKED`;
-if (_ep) { _ep.textContent = isJa ? `${_pct}% 解放` : `${_pct}% UNLOCKED`; _ep.style.color = _alCnt === 3 ? '#5EFCE8' : '#F8C471'; }
+if (_gl) _gl.textContent = isJa ? `歯車連動: ${_alCnt} / 3 段階` : `GEARS COUPLED: ${_alCnt} / 3 TIERS`;
+if (_ep) { _ep.textContent = `${_pct}% PWR`; _ep.style.color = _alCnt === 3 ? '#5EFCE8' : '#F8C471'; }
 if (_ef) _ef.style.width = `${_pct}%`;
-const ringNamesEn = ['RING 01 · GOLD', 'RING 02 · CYAN', 'RING 03 · VIOLET'];
-const ringNamesJa = ['リング01 · 金', 'リング02 · 蒼', 'リング03 · 紫'];
 for (let pr = 0; pr < 3; pr++) {
-const stepMod = (gateRingSteps[pr] % 4);
-const al = (stepMod === 0);
-const deg = stepMod * 90;
+const al = (gateRingSteps[pr] % 4) === 0;
 const pb = document.getElementById('pcdRingBtn' + pr);
-const pn = document.getElementById('pcdRingName' + pr);
 const ps = document.getElementById('pcdRingState' + pr);
-const needle = document.getElementById('pcdNeedle' + pr);
 if (pb) pb.classList.toggle('aligned', al);
-if (pn) pn.textContent = isJa ? ringNamesJa[pr] : ringNamesEn[pr];
-if (needle) needle.style.setProperty('--needle-deg', `${deg}deg`);
-if (ps) {
-const clicksLeft = (4 - stepMod) % 4;
-ps.textContent = al
-? (isJa ? '✓ 12時ロック済' : '✓ LOCKED 12:00')
-: (isJa ? `クリックで回転 (${clicksLeft}回) ↻` : `CLICK (${clicksLeft}×) ↻`);
-}
-}
-const cueTxt = document.getElementById('scrollCueText');
-if (cueTxt) {
-if (!allAligned && activePlaneIdx === 0) {
-cueTxt.textContent = isJa ? '🔒 上の3つの暗号リングを揃えて第02〜08層を解放' : '🔒 Align the 3 Cipher Rings above to unlock Planes 02 - 08';
-} else {
-cueTxt.textContent = isJa ? 'スクロール ↓ 加速 · ↑ 減速 / 逆再生' : 'Scroll ↓ faster · ↑ slow / rewind';
-}
+if (ps) ps.textContent = al ? (isJa ? '✓ 揃った' : '✓ LOCKED') : '↻ 90°';
 }
 if (gatePuzzleStatus) {
 gatePuzzleStatus.textContent = allAligned ? (isJa ? '解除済 ✦' : 'UNLOCKED ✦') : (isJa ? '施錠中' : 'LOCKED');
@@ -10806,8 +10733,8 @@ _promptTimer = setTimeout(() => pcdDock.classList.remove('nudge'), 900);
 }
 if (typeof showUnlockToast === 'function') {
 showUnlockToast(lang === 'ja'
-? '🔒 先に中央の3つの暗号リングをクリックして12時（▲）に揃え、第02〜08層を解放してください'
-: '🔒 Align all 3 Cipher Rings in the center console to 12:00 ▲ to unlock Planes 02 - 08');
+? '🔒 3Dゲートリング（または右上パネル）を12時に揃えて第02〜08層を解放'
+: '🔒 Align all 3 embedded 3D Gate Rings (or top-right dock) to 12 o\'clock to unlock Planes 02 - 08');
 }
 try {
 const activeVol = Number((document.getElementById('volumeSlider') || gateVolSlider || {}).value || 0);
@@ -11317,18 +11244,32 @@ scheduleCountdownSymphony(chosenVol);
 } catch (_) {}
 const overlay = document.getElementById('grandReveal');
 const rCanvas = document.getElementById('revealCanvas');
-const ctx = rCanvas.getContext('2d');
+const ctx = rCanvas.getContext('2d', { alpha: true, desynchronized: true }) || rCanvas.getContext('2d');
 const numEl = document.getElementById('revealNum');
 const epochEl = document.getElementById('revealEpoch');
 const lblEl = document.getElementById('revealLabel');
 const barFill = document.getElementById('revealBarFill');
 const skipBtn = document.getElementById('revealSkipBtn');
-const dpr = Math.min(window.devicePixelRatio || 1, 2);
-rCanvas.width = window.innerWidth * dpr;
-rCanvas.height = window.innerHeight * dpr;
-ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+const msEl = document.getElementById('revealMsReadout');
+const arcEl = document.getElementById('revealChronoArc');
+const thEl = document.getElementById('revealThesisLine');
+const flashVeil = document.getElementById('revealFlashVeil');
+let viewW = Math.max(1, window.innerWidth);
+let viewH = Math.max(1, window.innerHeight);
+let renderScale = Math.min(1, 1440 / Math.max(viewW, 1));
+function syncRevealCanvasSize() {
+viewW = Math.max(1, window.innerWidth);
+viewH = Math.max(1, window.innerHeight);
+renderScale = Math.min(1, 1440 / Math.max(viewW, 1));
+rCanvas.width = Math.max(1, Math.round(viewW * renderScale));
+rCanvas.height = Math.max(1, Math.round(viewH * renderScale));
+ctx.setTransform(renderScale, 0, 0, renderScale, 0, 0);
+}
+syncRevealCanvasSize();
+const onRevealResize = () => { if (!finished) syncRevealCanvasSize(); };
+window.addEventListener('resize', onRevealResize, { passive: true });
 overlay.classList.add('active');
-if (skipBtn) skipBtn.textContent = lang === 'ja' ? '今すぐ入場 ↗' : 'ENTER NOW ↗';
+if (skipBtn) setTextIfChanged(skipBtn, lang === 'ja' ? '今すぐ入場 ↗' : 'ENTER NOW ↗');
 const stages = [
 { yr: '2026 CE →', ja: '軌道へ伸びる摩天楼と光の動脈', en: 'ORBITAL TOWERS & SKY ARTERIES' },
 { yr: '1995 CE →', ja: '光ファイバーの覚醒とシリコン網', en: 'SILICON & FIBER-OPTIC AWAKENING' },
@@ -11339,18 +11280,68 @@ const stages = [
 { yr: '200 CE →', ja: '古典大理石の水道橋と灯台港', en: 'CLASSICAL AQUEDUCTS & HARBOR BEACONS' },
 { yr: '2,500 BCE →', ja: '青銅器ジッグラトと星読みの運河', en: 'BRONZE AGE ZIGGURATS & STAR CANALS' },
 { yr: '8,000 BCE →', ja: '河畔の定住集落と最初の農耕具', en: 'NEOLITHIC RIVER SETTLEMENTS' },
-{ yr: '300,000 BCE →',ja: '銀河の下の最初の焚き火', en: 'FIRST FIRE BENEATH THE MILKY WAY' }
+{ yr: '300,000 BCE →', ja: '銀河の下の最初の焚き火', en: 'FIRST FIRE BENEATH THE MILKY WAY' }
 ];
 const TOTAL_MS = 5400;
-const startWallMs = Date.now();
+const startPerfMs = performance.now();
+let lastRafPerfMs = startPerfMs;
 let finished = false;
 let failSafeId = null;
-let backupTickId = null;
+let watchdogId = null;
+let rafId = 0;
+const FRAME_COUNT = 10;
+const revFrames = Array.from({ length: FRAME_COUNT }, (_, i) => {
+const el = document.getElementById('rev3d' + i);
+if (el) {
+el.style.opacity = '0';
+el.style.visibility = 'hidden';
+if (typeof el.decode === 'function') el.decode().catch(() => {});
+}
+return el;
+});
+const glyphAtlas = document.createElement('canvas');
+glyphAtlas.width = 64;
+glyphAtlas.height = 20;
+const gCtx = glyphAtlas.getContext('2d');
+if (gCtx) {
+gCtx.font = 'bold 12px monospace';
+gCtx.textBaseline = 'top';
+gCtx.fillStyle = '#00ffc6';
+gCtx.fillText('0', 2, 2);
+gCtx.fillText('1', 18, 2);
+gCtx.fillStyle = '#f8c471';
+gCtx.fillText('0', 34, 2);
+gCtx.fillText('1', 50, 2);
+}
+const RAND_LUT = new Float32Array(256);
+for (let i = 0; i < 256; i++) {
+const x = Math.sin((i + 1) * 12.9898) * 43758.5453;
+RAND_LUT[i] = x - Math.floor(x);
+}
+const montageOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 7, 5, 3, 2, 1, 0];
+let prevActiveFrame = -1;
+let prevGhostFrame = -1;
+let lastFlashBg = '';
+let lastArcDash = '';
+function hideUnusedFrame(fIdx, keepA, keepB) {
+if (fIdx < 0 || fIdx === keepA || fIdx === keepB) return;
+const el = revFrames[fIdx];
+if (el) {
+el.style.opacity = '0';
+el.style.visibility = 'hidden';
+}
+}
 function finishReveal() {
 if (finished) return;
 finished = true;
+if (rafId) cancelAnimationFrame(rafId);
 if (failSafeId) clearTimeout(failSafeId);
-if (backupTickId) clearInterval(backupTickId);
+if (watchdogId) clearInterval(watchdogId);
+window.removeEventListener('resize', onRevealResize);
+for (let f = 0; f < FRAME_COUNT; f++) {
+const el = revFrames[f];
+if (el) { el.style.opacity = '0'; el.style.visibility = 'hidden'; }
+}
 overlay.classList.remove('active');
 revealRunning = false;
 planeElapsed = 0;
@@ -11367,12 +11358,8 @@ triggerWarpBurst();
 failSafeId = setTimeout(finishReveal, TOTAL_MS + 450);
 if (skipBtn) skipBtn.onclick = finishReveal;
 overlay.onclick = e => { if (e.target === overlay || e.target === rCanvas) finishReveal(); };
-const FRAME_COUNT = 10;
-const revFrames = Array.from({ length: FRAME_COUNT }, (_, i) => document.getElementById('rev3d' + i));
-const flashVeil = document.getElementById('revealFlashVeil');
-const montageOrder = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 7, 5, 3, 2, 1, 0];
 function drawReverseFlashback(p) {
-const w = window.innerWidth, h = window.innerHeight;
+const w = viewW, h = viewH;
 ctx.clearRect(0, 0, w, h);
 const clampedP = Math.max(0, Math.min(1, p));
 const accelP = Math.pow(clampedP, 1.55);
@@ -11383,134 +11370,165 @@ const cutFloat = filmP * totalCuts;
 const cutIdx = Math.min(totalCuts - 1, Math.max(0, Math.floor(cutFloat)));
 const localT = Math.min(1, cutFloat - cutIdx);
 const idx = montageOrder[cutIdx];
-const prevIdx = cutIdx > 0 ? montageOrder[cutIdx - 1] : idx;
+const showGhost = (cutIdx > 0 && localT < 0.32 && montageOrder[cutIdx - 1] !== idx);
+const ghostIdx = showGhost ? montageOrder[cutIdx - 1] : -1;
 const remSec = Math.min(5, Math.max(1, Math.ceil(inv * 5)));
 const deg = Math.max(0, (clampedP - 0.62) / 0.38);
-numEl.textContent = String(remSec);
-const msEl = document.getElementById('revealMsReadout');
-if (msEl) msEl.textContent = 'T-0' + Math.max(0, inv * 5).toFixed(2) + 's';
-const arcEl = document.getElementById('revealChronoArc');
-if (arcEl) arcEl.setAttribute('stroke-dashoffset', (333 * (1 - inv)).toFixed(1));
-const thEl = document.getElementById('revealThesisLine');
+const isJa = (lang === 'ja');
+setTextIfChanged(numEl, String(remSec));
+if (msEl) setTextIfChanged(msEl, 'T-0' + Math.max(0, inv * 5).toFixed(2) + 's');
+if (arcEl) {
+const nextDash = (333 * (1 - inv)).toFixed(1);
+if (nextDash !== lastArcDash) {
+lastArcDash = nextDash;
+arcEl.setAttribute('stroke-dashoffset', nextDash);
+}
+}
 if (thEl) {
-if (deg > 0.48) {
-thEl.textContent = lang === 'ja' ? 'F♯m11 交響ジャズ同期完了 → 第01領域「門」へ移行' : 'F#m11 SYMPHONIC LOCK → ENTERING PLANE 01: VERIFICATION GATE';
-} else if (clampedP > 0.42) {
-thEl.textContent = lang === 'ja' ? '30万年の道具の進化から、AIが現場を拡張する日次運用へ' : '300,000 YEARS OF HUMAN TOOLS → DAILY AI-AUGMENTED OPERATIONS';
-} else {
-thEl.textContent = lang === 'ja' ? '2020年からの現場実績 · 全8領域のシステムと運用基盤' : 'IN PRODUCTION SINCE 2020 · 8 OPERATIONAL & TECHNICAL WORLDS';
+const thTxt = deg > 0.48
+? (isJa ? 'F♯m11 交響ジャズ同期完了 → 第01領域「門」へ移行' : 'F#m11 SYMPHONIC LOCK → ENTERING PLANE 01: VERIFICATION GATE')
+: (clampedP > 0.42
+? (isJa ? '30万年の道具の進化から、AIが現場を拡張する日次運用へ' : '300,000 YEARS OF HUMAN TOOLS → DAILY AI-AUGMENTED OPERATIONS')
+: (isJa ? '2020年からの現場実績 · 全8領域のシステムと運用基盤' : 'IN PRODUCTION SINCE 2020 · 8 OPERATIONAL & TECHNICAL WORLDS'));
+setTextIfChanged(thEl, thTxt);
 }
-}
-epochEl.textContent = deg > 0.45
-? (lang === 'ja' ? 'DIGITAL SYNTHESIS // 同期完了' : 'DIGITAL SYNTHESIS // LOCKING PLANE 01')
-: (stages[idx].yr + (lang === 'ja' ? ' 文明逆再生' : ' FILM REWIND'));
-lblEl.textContent = lang === 'ja' ? stages[idx].ja : stages[idx].en;
+setTextIfChanged(epochEl, deg > 0.45
+? (isJa ? 'DIGITAL SYNTHESIS // 同期完了' : 'DIGITAL SYNTHESIS // LOCKING PLANE 01')
+: (stages[idx].yr + (isJa ? ' 文明逆再生' : ' FILM REWIND')));
+setTextIfChanged(lblEl, isJa ? stages[idx].ja : stages[idx].en);
 barFill.style.transform = `scaleX(${inv.toFixed(4)})`;
-const shakeMag = (1.5 + clampedP * 11 + deg * 10) * (1 - localT * 0.45);
+hideUnusedFrame(prevActiveFrame, idx, ghostIdx);
+hideUnusedFrame(prevGhostFrame, idx, ghostIdx);
+prevActiveFrame = idx;
+prevGhostFrame = ghostIdx;
+const shakeMag = (1.5 + clampedP * 10 + deg * 9) * (1 - localT * 0.45);
 const camX = Math.sin(clampedP * 92 + cutIdx * 2.1) * shakeMag;
 const camY = Math.cos(clampedP * 78 + cutIdx * 1.3) * shakeMag * 0.7;
-const camRot = Math.sin(clampedP * 44 + cutIdx) * (0.4 + clampedP * 2.4) * (1 - deg * 0.3);
-const sat = (1.18 + clampedP * 0.45).toFixed(2);
-const con = (1.08 + clampedP * 0.32 + deg * 0.38).toFixed(2);
-const bri = (0.96 + (1 - localT) * 0.14).toFixed(2);
-const hueShift = deg > 0 ? Math.round(deg * 28) : 0;
-for (let f = 0; f < FRAME_COUNT; f++) {
-const el = revFrames[f];
-if (!el) continue;
-if (f === idx) {
+const camRot = Math.sin(clampedP * 44 + cutIdx) * (0.4 + clampedP * 2.2) * (1 - deg * 0.3);
+const activeEl = revFrames[idx];
+if (activeEl) {
 const fadeOutDigital = deg > 0.72 ? Math.max(0, 1 - (deg - 0.72) / 0.28) : 1;
-el.style.opacity = (0.90 * fadeOutDigital).toFixed(3);
-const zoom = 1.24 - localT * 0.16 + clampedP * 0.08;
-el.style.transform = `translate3d(${camX.toFixed(1)}px, ${camY.toFixed(1)}px, 0) scale(${zoom.toFixed(4)}) rotate(${camRot.toFixed(2)}deg)`;
-el.style.filter = `saturate(${sat}) contrast(${con}) brightness(${bri}) hue-rotate(${hueShift}deg)`;
-} else if (f === prevIdx && localT < 0.36) {
-const ghostOp = (1 - localT / 0.36) * 0.48 * (1 - deg * 0.4);
-el.style.opacity = ghostOp.toFixed(3);
-el.style.transform = `translate3d(${(-camX * 1.4).toFixed(1)}px, ${(camY * 0.6).toFixed(1)}px, 0) scale(1.06)`;
-el.style.filter = `saturate(1.6) contrast(1.25)`;
-} else {
-el.style.opacity = '0';
+const zoom = 1.22 - localT * 0.14 + clampedP * 0.07;
+activeEl.style.visibility = 'visible';
+activeEl.style.opacity = (0.90 * fadeOutDigital).toFixed(3);
+activeEl.style.transform = `translate3d(${camX.toFixed(1)}px,${camY.toFixed(1)}px,0) scale(${zoom.toFixed(3)}) rotate(${camRot.toFixed(2)}deg)`;
+}
+if (ghostIdx >= 0) {
+const ghostEl = revFrames[ghostIdx];
+if (ghostEl) {
+const ghostOp = (1 - localT / 0.32) * 0.44 * (1 - deg * 0.4);
+ghostEl.style.visibility = 'visible';
+ghostEl.style.opacity = ghostOp.toFixed(3);
+ghostEl.style.transform = `translate3d(${(-camX * 1.3).toFixed(1)}px,${(camY * 0.6).toFixed(1)}px,0) scale(1.06)`;
 }
 }
 if (flashVeil) {
-const cutFlash = localT < 0.12 ? (1 - localT / 0.12) * (0.09 + clampedP * 0.14) : 0;
-const endFlash = clampedP > 0.90 ? ((clampedP - 0.90) / 0.10) * 0.48 : 0;
-flashVeil.style.opacity = Math.min(0.6, cutFlash + endFlash).toFixed(3);
-flashVeil.style.background = cutIdx % 2 === 0 ? '#00ffc6' : '#f4a261';
+const cutFlash = localT < 0.11 ? (1 - localT / 0.11) * (0.08 + clampedP * 0.13) : 0;
+const endFlash = clampedP > 0.90 ? ((clampedP - 0.90) / 0.10) * 0.46 : 0;
+const nextBg = cutIdx % 2 === 0 ? '#00ffc6' : '#f4a261';
+if (nextBg !== lastFlashBg) {
+lastFlashBg = nextBg;
+flashVeil.style.background = nextBg;
 }
-const cx = w / 2, cy = h / 2;
-ctx.save();
-const streakCount = 56;
-for (let s = 0; s < streakCount; s++) {
-const ang = (s / streakCount) * Math.PI * 2 - clampedP * (3.2 + clampedP * 3.8);
-const cycle = ((clampedP * (3.8 + clampedP * 4.2) + s * 0.055) % 1);
-const outerR = Math.min(w, h) * 0.62 * (1 - cycle * 0.82);
-const innerR = outerR * (0.76 - clampedP * 0.14);
-ctx.strokeStyle = s % 3 === 0
-? `rgba(0, 255, 198, ${(0.28 + clampedP * 0.42).toFixed(3)})`
-: (s % 2 === 0
-? `rgba(248, 196, 113, ${(0.26 + clampedP * 0.34).toFixed(3)})`
-: `rgba(144, 224, 239, ${(0.22 + inv * 0.25).toFixed(3)})`);
-ctx.lineWidth = 1.0 + clampedP * 1.4;
+flashVeil.style.opacity = Math.min(0.58, cutFlash + endFlash).toFixed(3);
+}
+const cx = w * 0.5, cy = h * 0.5;
+const minDim = Math.min(w, h) * 0.62;
+const streakCount = 48;
+const spinBase = clampedP * (3.2 + clampedP * 3.8);
+const cycBase = clampedP * (3.8 + clampedP * 4.2);
+const innerScale = 0.76 - clampedP * 0.14;
+ctx.lineWidth = 1.0 + clampedP * 1.35;
+const strokeBuckets = [
+`rgba(0,255,198,${(0.28 + clampedP * 0.40).toFixed(2)})`,
+`rgba(248,196,113,${(0.25 + clampedP * 0.32).toFixed(2)})`,
+`rgba(144,224,239,${(0.22 + inv * 0.24).toFixed(2)})`
+];
+for (let b = 0; b < 3; b++) {
+ctx.strokeStyle = strokeBuckets[b];
 ctx.beginPath();
-ctx.moveTo(cx + Math.cos(ang) * outerR, cy + Math.sin(ang) * outerR * 0.72);
-ctx.lineTo(cx + Math.cos(ang) * innerR, cy + Math.sin(ang) * innerR * 0.72);
+for (let s = b; s < streakCount; s += 3) {
+const ang = (s / streakCount) * Math.PI * 2 - spinBase;
+const cycle = (cycBase + s * 0.055) % 1;
+const outerR = minDim * (1 - cycle * 0.82);
+const innerR = outerR * innerScale;
+const ca = Math.cos(ang), sa = Math.sin(ang) * 0.72;
+ctx.moveTo(cx + ca * outerR, cy + sa * outerR);
+ctx.lineTo(cx + ca * innerR, cy + sa * innerR);
+}
 ctx.stroke();
 }
-if (deg > 0) {
-const tears = Math.floor(8 + deg * 26);
-for (let t = 0; t < tears; t++) {
-const ty = ((Math.sin(t * 73.1 + clampedP * 110) * 0.5 + 0.5) * h);
-const th = 2 + Math.floor(Math.random() * (4 + deg * 16));
-const tx = (Math.random() - 0.5) * 80 * deg;
-ctx.fillStyle = t % 2 === 0
-? `rgba(0, 255, 198, ${(0.08 + deg * 0.22).toFixed(3)})`
-: `rgba(248, 196, 113, ${(0.06 + deg * 0.16).toFixed(3)})`;
-ctx.fillRect(tx, ty, w, th);
+if (deg > 0.005) {
+const tickSeed = (clampedP * 180) | 0;
+const tears = (6 + deg * 18) | 0;
+ctx.fillStyle = `rgba(0,255,198,${(0.08 + deg * 0.20).toFixed(2)})`;
+for (let t = 0; t < tears; t += 2) {
+const r1 = RAND_LUT[(t * 7 + tickSeed) & 255];
+const r2 = RAND_LUT[(t * 13 + tickSeed + 17) & 255];
+const ty = (Math.sin(t * 73.1 + clampedP * 110) * 0.5 + 0.5) * h;
+ctx.fillRect((r1 - 0.5) * 72 * deg, ty, w, 2 + ((r2 * (4 + deg * 13)) | 0));
 }
-const blockCount = Math.floor(24 + deg * 130);
-const cell = Math.max(8, Math.round(28 - deg * 14));
-for (let b = 0; b < blockCount; b++) {
-const bx = Math.floor(Math.random() * (w / cell)) * cell;
-const by = Math.floor(Math.random() * (h / cell)) * cell;
-ctx.fillStyle = b % 4 === 0
-? `rgba(0, 255, 198, ${(deg * 0.36).toFixed(3)})`
-: (b % 3 === 0 ? `rgba(244, 162, 97, ${(deg * 0.28).toFixed(3)})` : `rgba(4, 10, 18, ${(deg * 0.72).toFixed(3)})`);
-ctx.fillRect(bx, by, cell - 1, cell - 1);
+ctx.fillStyle = `rgba(248,196,113,${(0.06 + deg * 0.15).toFixed(2)})`;
+for (let t = 1; t < tears; t += 2) {
+const r1 = RAND_LUT[(t * 11 + tickSeed) & 255];
+const r2 = RAND_LUT[(t * 19 + tickSeed + 31) & 255];
+const ty = (Math.sin(t * 73.1 + clampedP * 110) * 0.5 + 0.5) * h;
+ctx.fillRect((r1 - 0.5) * 72 * deg, ty, w, 2 + ((r2 * (4 + deg * 13)) | 0));
 }
-ctx.font = 'bold 12px "JetBrains Mono", monospace';
-const glyphs = Math.floor(20 + deg * 65);
+const blockCount = (18 + deg * 72) | 0;
+const cell = Math.max(12, Math.round(28 - deg * 12));
+const cols = Math.max(1, (w / cell) | 0);
+const rows = Math.max(1, (h / cell) | 0);
+const blockColors = [
+`rgba(0,255,198,${(deg * 0.34).toFixed(2)})`,
+`rgba(244,162,97,${(deg * 0.26).toFixed(2)})`,
+`rgba(4,10,18,${(deg * 0.68).toFixed(2)})`
+];
+for (let cIdx = 0; cIdx < 3; cIdx++) {
+ctx.fillStyle = blockColors[cIdx];
+for (let b = cIdx; b < blockCount; b += 3) {
+const rx = RAND_LUT[(b * 5 + tickSeed * 3) & 255];
+const ry = RAND_LUT[(b * 9 + tickSeed * 5 + 53) & 255];
+ctx.fillRect(((rx * cols) | 0) * cell, ((ry * rows) | 0) * cell, cell - 1, cell - 1);
+}
+}
+const glyphs = (14 + deg * 38) | 0;
+ctx.globalAlpha = Math.min(0.86, deg * 0.82);
+const scrollX = (clampedP * 300) | 0;
+const scrollY = clampedP * 1400;
 for (let g = 0; g < glyphs; g++) {
-const gx = (g * 97 + Math.floor(clampedP * 300)) % w;
-const gy = ((g * 61 + clampedP * 1400) % h);
-ctx.fillStyle = g % 2 === 0
-? `rgba(0, 255, 198, ${(deg * 0.72).toFixed(3)})`
-: `rgba(248, 196, 113, ${(deg * 0.52).toFixed(3)})`;
-ctx.fillText(Math.random() > 0.5 ? '1' : '0', gx, gy);
+const gx = (g * 97 + scrollX) % w;
+const gy = (g * 61 + scrollY) % h;
+const bit = RAND_LUT[(g * 3 + tickSeed) & 255] > 0.5 ? 16 : 0;
+const hueOff = (g & 1) === 0 ? 0 : 32;
+ctx.drawImage(glyphAtlas, hueOff + bit, 0, 14, 18, gx, gy, 14, 18);
+}
+ctx.globalAlpha = 1;
 }
 }
-ctx.restore();
-}
-function tickReveal() {
+function tickReveal(nowPerf) {
 if (finished) return;
-const elapsed = Math.max(0, Date.now() - startWallMs);
+lastRafPerfMs = nowPerf;
+const elapsed = Math.max(0, nowPerf - startPerfMs);
 const p = Math.min(1, elapsed / TOTAL_MS);
 drawReverseFlashback(p);
 if (p < 1) {
-requestAnimationFrame(tickReveal);
+rafId = requestAnimationFrame(tickReveal);
 } else {
 finishReveal();
 }
 }
 drawReverseFlashback(0);
-backupTickId = setInterval(() => {
+watchdogId = setInterval(() => {
 if (finished) return;
-const elapsed = Math.max(0, Date.now() - startWallMs);
-const p = Math.min(1, elapsed / TOTAL_MS);
+const nowP = performance.now();
+if (nowP - lastRafPerfMs > 140) {
+const p = Math.min(1, Math.max(0, nowP - startPerfMs) / TOTAL_MS);
 drawReverseFlashback(p);
 if (p >= 1) finishReveal();
-}, 40);
-requestAnimationFrame(tickReveal);
+}
+}, 90);
+rafId = requestAnimationFrame(tickReveal);
 }
 gateEnterBtn.addEventListener('pointerdown', e => {
 if (e.button !== undefined && e.button !== 0) return;
@@ -11654,8 +11672,8 @@ if (e.key === 'ArrowRight' && activePlaneIdx !== 7) tryJump(activePlaneIdx + 1);
 else if (e.key === 'ArrowLeft' && activePlaneIdx !== 7) tryJump(activePlaneIdx - 1);
 else if (e.key >= '1' && e.key <= '8') tryJump(Number(e.key) - 1);
 });
-var sourcesPopover = document.getElementById('sourcesPopover');
-var sourcesBtn = document.getElementById('sourcesBtn');
+const sourcesPopover = document.getElementById('sourcesPopover');
+const sourcesBtn = document.getElementById('sourcesBtn');
 sourcesBtn.addEventListener('click', e => {
 e.stopPropagation();
 sourcesPopover.classList.toggle('open');
@@ -11680,8 +11698,8 @@ fftCtx.fillStyle = i < 2 ? '#F8C471' : '#90E0EF';
 fftCtx.fillRect(i * 4.6, 14 - bh, 3.2, bh);
 }
 }
-var briefingBackdrop = document.getElementById('briefingBackdrop');
-var briefingBtn = document.getElementById('briefingBtn');
+const briefingBackdrop = document.getElementById('briefingBackdrop');
+const briefingBtn = document.getElementById('briefingBtn');
 const briefingCloseBtn = document.getElementById('briefingCloseBtn');
 const copyEmailBtn = document.getElementById('copyEmailBtn');
 const copyEmailLbl = document.getElementById('copyEmailLbl');
@@ -12428,7 +12446,7 @@ const arenaBackdrop = document.getElementById('arenaBackdrop');
 const arenaTriggerBtn = document.getElementById('arenaTriggerBtn');
 const arenaCloseBtn = document.getElementById('arenaCloseBtn');
 const openArenaFromBoardroom = document.getElementById('openArenaFromBoardroom');
-var arenaOpen = false;
+let arenaOpen = false;
 let arenaTier = 'emerald';
 let arenaVerifiedMode = false;
 let verifiedRollsRemaining = 0;
@@ -13677,8 +13695,8 @@ h1 = Math.imul(h1, 0x01000193) >>> 0;
 const hex = h1.toString(16).toUpperCase().padStart(8, '0');
 return '0x' + hex.slice(0, 4) + '·' + hex.slice(4, 8);
 }
-var vouchBackdrop = document.getElementById('vouchBackdrop');
-var vouchTriggerBtn = document.getElementById('vouchTriggerBtn');
+const vouchBackdrop = document.getElementById('vouchBackdrop');
+const vouchTriggerBtn = document.getElementById('vouchTriggerBtn');
 const vouchCloseBtn = document.getElementById('vouchCloseBtn');
 const vouchForm = document.getElementById('vouchForm');
 const vouchRoleSelect = document.getElementById('vouchRoleSelect');
@@ -13891,8 +13909,8 @@ function hasSubmittedVouch() {
 try { if (localStorage.getItem(VOUCH_SUBMITTED_KEY) === '1') return true; } catch (_) {}
 return hasUsedVouchFreeSpinGrant();
 }
-var sovereignAccount = loadSovereignAccount();
-var pendingUnclaimedWin = loadUnclaimedWin();
+let sovereignAccount = loadSovereignAccount();
+let pendingUnclaimedWin = loadUnclaimedWin();
 function isSovereignAccountRegistered() {
 return Boolean(sovereignAccount && sovereignAccount.registered);
 }
@@ -14917,22 +14935,13 @@ applyLanguageChrome();
 syncVoyageUnlockHUD();
 activateWorld(0, false, true);
 updatePaceHUD();
-const _directSkyHash = (window.location.hash === '#flight' || window.location.hash === '#sky' || window.location.hash === '#plane08');
-if (!hasRevealPlayed() && !_directSkyHash) {
+if (!hasRevealPlayed()) {
 gateOpen = true;
 resetGatePuzzle();
 syncGateCopy();
 arrivalGate.classList.remove('hidden');
 startGateCymaticLoop();
-} else {
-gateOpen = false;
-arrivalGate.classList.add('hidden');
-const _pcdBoot = document.getElementById('portalCipherDock');
-if (_pcdBoot && !_directSkyHash && !gatePuzzleUnlocked && activePlaneIdx === 0) {
-_pcdBoot.classList.remove('hidden-portal-dock');
 }
-}
-document.documentElement.setAttribute('data-app-ready', '1');
 animate();
 document.querySelectorAll('#portalCipherDock .pcd-ring-btn').forEach(btn => {
 btn.addEventListener('click', () => rotateGateRing(Number(btn.getAttribute('data-ring'))));

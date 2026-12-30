@@ -1,8 +1,8 @@
-// heroin.digital v64.0 - Live VIP High-Roller Casino Salon x Cyberpunk Astral 52-Card Draw Engine
+// heroin.digital v68.0 - Live VIP High-Roller Casino Salon x Cyberpunk Astral 52-Card Draw Engine
 // Provides unique 52-card Cyberpunk Arcana artwork + live 60fps per-card motion graphics, brass dealer card-shoe
 // dealing choreography, 3D spinning gold/emerald casino chip fountains, and direct table-felt card interaction.
 
-import { playCasinoTableSound } from './casino-salon-pit.js?v=67';
+import { playCasinoTableSound } from './casino-salon-pit.js?v=68';
 
 const SUIT_CYBER_THEME = {
   S: {

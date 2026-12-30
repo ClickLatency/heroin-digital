@@ -131,12 +131,11 @@ html[data-lang="en"] .mincho{font-family:'Archivo', 'Syne', 'Space Grotesk', -ap
 .syringe-stage.holding #injectSyringeCanvas{filter:drop-shadow(0 0 28px rgba(0, 255, 198, 0.55))}
 .syringe-hint{font-family:'JetBrains Mono', monospace;font-size:10px;letter-spacing:0.22em;color:#7effdf;margin-top:6px;display:flex;align-items:center;gap:10px}
 .syringe-pct{color:var(--gold);font-weight:700}
-.reveal-3d-frame{will-change:transform, opacity, filter}
-#revealCanvas{opacity:0.92;mix-blend-mode:screen}
-.reveal-flash-veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:#00ffc6;opacity:0;transition:opacity 0.12s linear}
-.grand-reveal{position:fixed;inset:0;z-index:88;background:rgba(2, 4, 9, 0.92);display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1)}
+.reveal-3d-frame{will-change:transform, opacity;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.reveal-flash-veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:#00ffc6;opacity:0;will-change:opacity}
+.grand-reveal{position:fixed;inset:0;z-index:88;contain:strict;isolation:isolate;background:#020409;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1)}
 .grand-reveal.active{opacity:1;pointer-events:auto}
-#revealCanvas{position:absolute;inset:0;width:100%;height:100%;opacity:0.68}
+#revealCanvas{position:absolute;inset:0;width:100%;height:100%;opacity:0.86}
 .reveal-hud{position:relative;z-index:2;text-align:center;padding:20px;text-shadow:0 8px 34px rgba(0, 0, 0, 0.95)}
 .reveal-num{font-family:'Shippori Mincho', 'Space Grotesk', serif;font-size:clamp(64px, 14vw, 132px);line-height:0.95;color:var(--gold);letter-spacing:-0.03em;margin:8px 0}
 .reveal-bar-track{width:min(320px, 72vw);height:2px;background:rgba(255, 255, 255, 0.18);border-radius:999px;margin:18px auto 0;overflow:hidden}
@@ -229,11 +228,11 @@ html[data-lang="en"] .pmv-quote-text{font-family:'Space Grotesk', sans-serif;fon
 .ex-kpi-strip{display:flex;flex-wrap:wrap;gap:6px;padding:7px 9px;background:linear-gradient(90deg, rgba(4, 9, 20, 0.96), rgba(9, 18, 34, 0.92));border-top:1px solid rgba(144, 224, 239, 0.22)}
 .ex-kpi-pill{font-family:'JetBrains Mono', monospace;font-size:8.8px;letter-spacing:0.08em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:rgba(248, 196, 113, 0.12);border:1px solid rgba(248, 196, 113, 0.35);color:var(--gold)}
 .grand-reveal{background:#020409;overflow:hidden}
-.reveal-3d-stack{position:absolute;inset:0;z-index:0;overflow:hidden}
-.reveal-3d-frame{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;opacity:0;transform:scale(1.14);filter:contrast(1.08) saturate(1.12);transition:opacity 0.42s ease-out;will-change:opacity, transform}
+.reveal-3d-stack{position:absolute;inset:0;z-index:0;overflow:hidden;contain:strict;filter:contrast(1.12) saturate(1.22)}
+.reveal-3d-frame{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;opacity:0;visibility:hidden;transform:translate3d(0,0,0) scale(1.14);will-change:opacity, transform}
 .reveal-3d-scrim{position:absolute;inset:0;z-index:1;background:radial-gradient(circle at 50% 48%, rgba(2, 4, 9, 0.24) 0%, rgba(2, 4, 9, 0.78) 78%, rgba(2, 4, 9, 0.95) 100%), linear-gradient(180deg, rgba(2, 4, 9, 0.65) 0%, rgba(2, 4, 9, 0.18) 45%, rgba(2, 4, 9, 0.82) 100%);pointer-events:none}
-#revealCanvas{z-index:2;opacity:0.78;mix-blend-mode:screen;pointer-events:none}
-.reveal-hud{z-index:3;background:rgba(4, 8, 18, 0.48);border:1px solid rgba(248, 196, 113, 0.28);border-radius:20px;padding:24px 36px;box-shadow:0 24px 70px rgba(0, 0, 0, 0.78)}
+#revealCanvas{z-index:2;opacity:0.86;pointer-events:none}
+.reveal-hud{z-index:3;background:rgba(4, 8, 18, 0.56);border:1px solid rgba(248, 196, 113, 0.28);border-radius:20px;padding:24px 36px;box-shadow:0 24px 70px rgba(0, 0, 0, 0.78)}
 @media (max-width: 680px){.hud-reticle{display:none}.plane-rail{padding:4px 8px}.plane-node{padding:3px 6px;gap:0;background:transparent;border-color:transparent}.plane-meta{display:none}.plane-seal{width:26px;height:26px;font-size:13px}.reveal-hud{padding:18px 22px;width:88vw}}
 .values-ticker-wrap{height:22px;line-height:20px;top:clamp(54px, 6.8vh, 66px)}
 .values-ticker{align-items:center;line-height:1.5;padding:2px 0}
@@ -872,7 +871,7 @@ html[data-device="tablet"] .portal-cipher-dock{bottom:clamp(205px, 28vh, 260px) 
 #arrivalGate .crt-brand-kanonic{font-size:12px !important;font-weight:800 !important;letter-spacing:0.06em !important;color:rgba(34, 29, 19, 0.84) !important;text-shadow:0 1px 0 rgba(255, 248, 225, 0.32) !important}
 #arrivalGate .crt-power-led{background:#FF6B1A !important;box-shadow:0 0 10px 3px rgba(255, 107, 26, 0.85), 0 0 22px 6px rgba(255, 140, 40, 0.45) !important}
 body:has(#arrivalGate:not(.hidden)) #portalCipherDock{display:none !important}
-#portalCipherDock{position:fixed !important;top:112px !important;right:24px !important;left:auto !important;bottom:auto !important;transform:none !important;z-index:55 !important;pointer-events:auto !important;width:min(92vw, 310px) !important;background:rgba(5, 11, 24, 0.88) !important;border:1px solid rgba(94, 252, 232, 0.48) !important;border-radius:14px !important;padding:11px 13px !important;box-shadow:0 14px 40px rgba(0, 0, 0, 0.72), 0 0 28px rgba(94, 252, 232, 0.18) !important}
+#portalCipherDock{position:fixed !important;top:112px !important;right:52px !important;left:auto !important;bottom:auto !important;transform:none !important;z-index:55 !important;pointer-events:auto !important;width:min(92vw, 310px) !important;background:rgba(5, 11, 24, 0.88) !important;border:1px solid rgba(94, 252, 232, 0.48) !important;border-radius:14px !important;padding:11px 13px !important;box-shadow:0 14px 40px rgba(0, 0, 0, 0.72), 0 0 28px rgba(94, 252, 232, 0.18) !important}
 #portalCipherDock.hidden-portal-dock{opacity:0 !important;pointer-events:none !important;transform:translateY(-8px) scale(0.96) !important}
 #portalCipherDock .pcd-btns{display:flex !important;flex-direction:column !important;gap:6px !important}
 #portalCipherDock .pcd-ring-btn{width:100% !important;padding:8px 11px !important;font-size:10px !important;pointer-events:auto !important;cursor:pointer !important}
@@ -1584,50 +1583,13 @@ body:has(#arrivalGate:not(.hidden)) .hud-shell,body:has(#arrivalGate:not(.hidden
 #arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt #injectSyringeCanvas{height:56px !important;max-height:56px !important}
 #arrivalGate.ue5-photoreal-arrival .ue5-pvm-crt .crt-kbd-hint{color:rgba(167,243,208,0.78) !important;font-size:7.9px !important;text-shadow:0 0 4px rgba(52,211,153,0.25),0 1px 2px rgba(0,0,0,0.95) !important}
 
-/* v61.0 - High-Visibility Up-Front Site Unlock Cipher Console (#portalCipherDock) */
-@keyframes pcdBeaconPulse{0%,100%{box-shadow:0 22px 60px rgba(0,0,0,0.88),0 0 28px rgba(248,196,113,0.22),inset 0 1px 0 rgba(255,255,255,0.14);border-color:rgba(248,196,113,0.74)}50%{box-shadow:0 22px 64px rgba(0,0,0,0.92),0 0 44px rgba(94,252,232,0.34),inset 0 1px 0 rgba(255,255,255,0.22);border-color:rgba(94,252,232,0.88)}}
-@keyframes pcdNudgeShake{0%,100%{transform:translateX(-50%) scale(1)}20%{transform:translateX(calc(-50% - 7px)) scale(1.025)}40%{transform:translateX(calc(-50% + 7px)) scale(1.025)}60%{transform:translateX(calc(-50% - 4px)) scale(1.015)}80%{transform:translateX(calc(-50% + 4px)) scale(1.015)}}
-.portal-cipher-dock{position:fixed !important;left:50% !important;bottom:clamp(218px,28.5vh,292px) !important;transform:translateX(-50%);z-index:48 !important;width:min(94vw,560px) !important;padding:13px 16px 14px !important;border-radius:16px !important;background:linear-gradient(165deg,rgba(8,15,30,0.95) 0%,rgba(4,9,20,0.97) 100%) !important;border:1.5px solid rgba(248,196,113,0.78) !important;animation:pcdBeaconPulse 3.2s ease-in-out infinite;transition:opacity 0.32s ease,transform 0.32s ease,border-color 0.25s ease !important}
-.portal-cipher-dock.unlocked{border-color:rgba(94,252,232,0.9) !important;animation:none !important;box-shadow:0 20px 54px rgba(0,0,0,0.85),0 0 42px rgba(52,211,153,0.38) !important}
-.portal-cipher-dock.nudge{animation:pcdNudgeShake 0.46s cubic-bezier(0.36,0.07,0.19,0.97) both !important;border-color:#FBBF24 !important;box-shadow:0 24px 70px rgba(0,0,0,0.92),0 0 56px rgba(251,191,36,0.58) !important}
-.portal-cipher-dock.hidden-portal-dock{opacity:0 !important;pointer-events:none !important;transform:translateX(-50%) translateY(14px) scale(0.96) !important;animation:none !important}
-.pcd-top-callout{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
-.pcd-req-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:rgba(251,113,133,0.16);border:1px solid rgba(251,113,133,0.55);color:#FECDD3;font-size:9.5px;font-weight:700;letter-spacing:0.13em}
-.portal-cipher-dock.unlocked .pcd-req-badge{background:rgba(16,185,129,0.20);border-color:rgba(94,252,232,0.72);color:#A7F3D0}
-.pcd-status{font-size:10px !important;font-weight:700 !important;letter-spacing:0.12em;padding:2px 8px;border-radius:6px;background:rgba(15,23,42,0.85);border:1px solid rgba(248,196,113,0.32);color:#F8C471}
-.pcd-head{display:flex !important;flex-direction:column !important;align-items:flex-start !important;gap:3px !important;margin-bottom:9px !important}
-.pcd-main-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(13px,1.45vw,15px);font-weight:700;line-height:1.28;letter-spacing:0.01em;color:#F8FAFC}
-.pcd-sub-hint{font-family:'Space Grotesk',sans-serif;font-size:11.5px;line-height:1.38;color:#CBD5E1}
-.pcd-energy-wrap{margin-bottom:10px}
-.pcd-energy-meta{display:flex;align-items:center;justify-content:space-between;font-size:9.2px;letter-spacing:0.12em;color:#94A3B8;margin-bottom:4px}
-.pcd-energy-track{height:6px;border-radius:999px;background:rgba(15,23,42,0.92);border:1px solid rgba(148,163,184,0.24);overflow:hidden}
+/* Unobstructed Top-Right 3D Gate Barrier Cipher Dock (#portalCipherDock) */
+@keyframes pcdTopRightNudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+#portalCipherDock.nudge{animation:pcdTopRightNudge 0.42s ease both;border-color:#F8C471 !important;box-shadow:0 16px 44px rgba(0,0,0,0.82),0 0 36px rgba(248,196,113,0.45) !important}
+.pcd-energy-wrap{margin-bottom:8px}
+.pcd-energy-meta{display:flex;align-items:center;justify-content:space-between;font-size:8.8px;letter-spacing:0.11em;color:#94A3B8;margin-bottom:4px}
+.pcd-energy-track{height:4px;border-radius:999px;background:rgba(15,23,42,0.92);border:1px solid rgba(148,163,184,0.22);overflow:hidden}
 .pcd-energy-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#F59E0B,#34D399,#5EFCE8);transition:width 0.28s cubic-bezier(0.22,1,0.36,1)}
-.pcd-btns{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:8px !important}
-.pcd-ring-btn{display:flex !important;align-items:center !important;justify-content:flex-start !important;gap:9px !important;padding:9px 10px !important;border-radius:10px !important;border:1.5px solid rgba(248,196,113,0.48) !important;background:linear-gradient(180deg,rgba(17,27,48,0.96) 0%,rgba(9,15,30,0.98) 100%) !important;color:#F8FAFC !important;cursor:pointer;text-align:left;box-shadow:0 6px 16px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,0.08);transition:transform 0.14s ease,border-color 0.2s ease,background 0.2s ease,box-shadow 0.2s ease !important}
-.pcd-ring-btn.ring-cyan{border-color:rgba(56,189,248,0.52) !important}
-.pcd-ring-btn.ring-violet{border-color:rgba(167,139,250,0.52) !important}
-.pcd-ring-btn:hover{transform:translateY(-2px);border-color:#FDE68A !important;background:linear-gradient(180deg,rgba(26,40,68,0.98) 0%,rgba(13,22,42,0.99) 100%) !important;box-shadow:0 10px 22px rgba(0,0,0,0.6),0 0 16px rgba(248,196,113,0.25)}
-.pcd-ring-btn.aligned{border-color:#34D399 !important;background:linear-gradient(180deg,rgba(6,58,48,0.92) 0%,rgba(4,34,30,0.96) 100%) !important;box-shadow:0 0 18px rgba(52,211,153,0.28),inset 0 1px 0 rgba(167,243,208,0.25) !important}
-.pcd-dial-mini{position:relative;width:28px;height:28px;border-radius:50%;flex:0 0 28px;border:1.5px solid rgba(248,196,113,0.65);background:rgba(3,8,18,0.92);display:inline-flex;align-items:center;justify-content:center}
-.pcd-ring-btn.ring-cyan .pcd-dial-mini{border-color:rgba(56,189,248,0.72)}
-.pcd-ring-btn.ring-violet .pcd-dial-mini{border-color:rgba(167,139,250,0.72)}
-.pcd-ring-btn.aligned .pcd-dial-mini{border-color:#5EFCE8;background:rgba(6,44,38,0.95);box-shadow:0 0 10px rgba(94,252,232,0.45)}
-.pcd-dial-tick{position:absolute;top:-3px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:#5EFCE8;box-shadow:0 0 6px #5EFCE8}
-.pcd-dial-needle{position:absolute;left:50%;bottom:50%;width:2.4px;height:10px;border-radius:2px;background:#F8C471;transform-origin:50% 100%;transform:translateX(-50%) rotate(var(--needle-deg,90deg));transition:transform 0.24s cubic-bezier(0.22,1,0.36,1),background-color 0.2s ease}
-.pcd-ring-btn.ring-cyan .pcd-dial-needle{background:#38BDF8}
-.pcd-ring-btn.ring-violet .pcd-dial-needle{background:#A78BFA}
-.pcd-ring-btn.aligned .pcd-dial-needle{background:#5EFCE8;box-shadow:0 0 8px #5EFCE8}
-.pcd-ring-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
-.pcd-ring-name{font-size:9.5px;font-weight:700;letter-spacing:0.08em;color:#F8FAFC;white-space:nowrap}
-.pcd-ring-action{font-size:8.6px;font-weight:600;letter-spacing:0.06em;color:#F8C471;white-space:nowrap}
-.pcd-ring-btn.ring-cyan .pcd-ring-action{color:#7DD3FC}
-.pcd-ring-btn.ring-violet .pcd-ring-action{color:#DDD6FE}
-.pcd-ring-btn.aligned .pcd-ring-action{color:#6EE7B7}
-html[data-device="mobile"] .portal-cipher-dock{bottom:calc(33dvh + 52px) !important;width:95vw !important;padding:10px 11px 11px !important}
-html[data-device="mobile"] .pcd-main-title{font-size:12.5px}
-html[data-device="mobile"] .pcd-sub-hint{font-size:10.5px}
-html[data-device="mobile"] .pcd-ring-btn{flex-direction:column !important;align-items:center !important;text-align:center !important;gap:5px !important;padding:8px 4px !important}
-html[data-device="mobile"] .pcd-ring-copy{align-items:center}
 
 /* v62.0 - Continuous 60fps Card Motion Graphics, Plain-English How-to-Win Guide & Neo-Tech Bonus Case Unbox */
 @keyframes cyberCardIdleBreath{
@@ -1959,114 +1921,18 @@ html[data-device="mobile"] .pcd-ring-copy{align-items:center}
 #cardsStage .cyber-gacha-card.primary-slot,#cardsStage .cyber-gacha-card.facedown.is-armed{cursor:pointer}
 #cardsStage .cyber-gacha-card.primary-slot .cyber-facedown-hud .cyber-fd-mid,#cardsStage .cyber-gacha-card.facedown.is-armed .cyber-facedown-hud .cyber-fd-mid{color:#FDE047;text-shadow:0 0 10px rgba(253,224,71,0.75)}
 
-/* v65.0 - Layout, Cipher Console Specificity, Header Ticker & Plane 08 HUD Clearance Fixes */
-#portalCipherDock.portal-cipher-dock{
-  position:fixed !important;
-  top:clamp(96px,12.2vh,124px) !important;
-  bottom:auto !important;
-  right:auto !important;
-  left:50% !important;
-  transform:translateX(-50%) !important;
-  width:min(90vw,560px) !important;
-  height:auto !important;
-  max-height:none !important;
-  z-index:55 !important;
-  padding:13px 16px 14px !important;
-  border-radius:16px !important;
-  background:linear-gradient(165deg,rgba(8,15,30,0.96) 0%,rgba(4,9,20,0.98) 100%) !important;
-  border:1.5px solid rgba(248,196,113,0.82) !important;
-}
-#portalCipherDock.portal-cipher-dock.unlocked{border-color:rgba(94,252,232,0.92) !important}
-#portalCipherDock.portal-cipher-dock.hidden-portal-dock{
-  opacity:0 !important;
-  pointer-events:none !important;
-  transform:translateX(-50%) translateY(-10px) scale(0.96) !important;
-}
-#portalCipherDock.portal-cipher-dock .pcd-btns{
-  display:grid !important;
-  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
-  flex-direction:row !important;
-  gap:8px !important;
-}
-#portalCipherDock.portal-cipher-dock .pcd-ring-btn{
-  width:100% !important;
-  padding:9px 10px !important;
-}
-body:has(#portalCipherDock:not(.hidden-portal-dock)) .pmv-quote-wrap,
-body:has(#portalCipherDock:not(.hidden-portal-dock)) .spatial-pin{
-  opacity:0 !important;
-  visibility:hidden !important;
-  pointer-events:none !important;
-}
+/* Header Ticker & Plane 08 HUD Clearance Fixes */
 @media (min-width: 681px){
-  .hud-shell{
-    width:100% !important;
-    max-width:100vw !important;
-    box-sizing:border-box !important;
-    overflow-x:hidden !important;
-    padding-left:24px !important;
-    padding-right:24px !important;
-  }
-  .hud-shell>header{
-    width:100% !important;
-    max-width:100% !important;
-    box-sizing:border-box !important;
-    align-items:center !important;
-    justify-content:space-between !important;
-    gap:12px !important;
-  }
-  .hud-shell>header>div:first-child{min-width:0;flex:1 1 auto}
-  #brandSubViewport{max-width:clamp(190px,26vw,410px) !important}
-  .hud-shell>header #fftMiniCanvas,
-  .hud-shell>header #liveBpmPill,
-  .hud-shell>header #awakeToggleBtn{display:none !important}
-  .hud-shell>header .vol-slider{width:54px !important}
-  .hud-shell>header .control-dock{
-    flex:0 0 auto;
-    gap:6px !important;
-    padding:4px 10px !important;
-    max-width:100%;
-  }
-  .hud-shell>header .control-dock button,
-  .hud-shell>header .control-dock a.koan-trigger-btn{
-    padding:4px 9px !important;
-    font-size:9.5px !important;
-  }
-  .plane-rail{left:18px !important}
-  #lookdevToggleBtn{left:18px !important;bottom:58px !important}
-  .hud-shell>footer{
-    width:100% !important;
-    max-width:100% !important;
-    box-sizing:border-box !important;
-    padding-left:88px !important;
-    padding-right:4px !important;
-    flex-wrap:wrap !important;
-    gap:8px !important;
-  }
-  .hud-shell>footer .scroll-cue{
-    flex:0 1 170px !important;
-    max-width:170px !important;
-  }
-  .hud-shell>footer .footer-actions{
-    flex:0 1 auto !important;
-    flex-wrap:wrap !important;
-    justify-content:flex-end !important;
-    gap:6px !important;
-  }
-  .hud-shell>footer .arena-btn,
-  .hud-shell>footer .vouch-btn,
-  .hud-shell>footer .sources-btn,
-  .hud-shell>footer .briefing-btn{
-    padding:6px 11px !important;
-    font-size:9.5px !important;
-    white-space:nowrap !important;
-  }
   .values-ticker-wrap{top:72px !important}
   .pmv-quote-wrap{top:98px !important}
   .optical-scale-hud{top:clamp(98px,11.2vh,114px) !important}
 }
-@media (min-width: 681px) and (max-width: 1360px){
-  .hud-shell>footer .scroll-cue{display:none !important}
+@media (min-width: 681px) and (max-width: 1640px){
+  #brandSubViewport{max-width:clamp(190px,23vw,340px) !important}
+  .hud-shell>header #fftMiniCanvas,.hud-shell>header #liveBpmPill,.hud-shell>header #awakeToggleBtn{display:none !important}
+  .hud-shell>header .vol-slider{width:46px !important}
+  .hud-shell>header .control-dock{gap:5px !important;padding:4px 8px !important;max-width:100%}
+  .hud-shell>header .control-dock button,.hud-shell>header .control-dock a.koan-trigger-btn{padding:4px 8px !important;font-size:9.5px !important}
 }
 html[data-plane="7"] #pmvQuoteWrap,
 html[data-plane="7"] #opticalScaleHud{
@@ -2079,52 +1945,4 @@ html[data-plane="7"] .p8-controls-banner{top:144px !important}
 html[data-plane="7"] .p8-tools-drawer{top:146px !important}
 @media (max-width: 860px){
   .about-trigger span.about-lbl-long{display:inline !important}
-}
-@media (max-width: 680px){
-  #portalCipherDock.portal-cipher-dock,
-  html[data-device="mobile"] #portalCipherDock.portal-cipher-dock{
-    top:calc(96px + env(safe-area-inset-top,0px)) !important;
-    bottom:auto !important;
-    right:auto !important;
-    left:50% !important;
-    transform:translateX(-50%) !important;
-    width:calc(100vw - 20px) !important;
-    padding:9px 10px 10px !important;
-  }
-  #portalCipherDock.portal-cipher-dock .pcd-btns,
-  html[data-device="mobile"] #portalCipherDock.portal-cipher-dock .pcd-btns{
-    display:grid !important;
-    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
-    gap:5px !important;
-  }
-  #portalCipherDock.portal-cipher-dock .pcd-ring-btn,
-  html[data-device="mobile"] #portalCipherDock.portal-cipher-dock .pcd-ring-btn{
-    flex-direction:column !important;
-    align-items:center !important;
-    text-align:center !important;
-    gap:4px !important;
-    padding:7px 4px !important;
-  }
-}
-
-/* v66/v67 - Instant First-Paint Arrival CRT & Zero-Flash Boot Veil for In-Session Reloads */
-@keyframes bootVeilFailsafe{0%,82%{opacity:1}100%{opacity:0;visibility:hidden;pointer-events:none}}
-.boot-veil{display:none}
-html[data-skip-arrival="1"]:not([data-app-ready="1"]) #arrivalGate{display:none !important}
-html[data-skip-arrival="1"] .boot-veil{
-  display:block;
-  position:fixed;
-  inset:0;
-  z-index:9998;
-  background:#020409;
-  pointer-events:none;
-  opacity:1;
-  transition:opacity 0.26s ease;
-  animation:bootVeilFailsafe 2.4s ease forwards;
-}
-html[data-app-ready="1"] .boot-veil{
-  opacity:0 !important;
-  visibility:hidden !important;
-  pointer-events:none !important;
-  animation:none !important;
 }

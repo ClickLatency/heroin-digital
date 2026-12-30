@@ -1,33 +1,22 @@
-// heroin.digital v67.0 - Resilient Decoupled ES Module Entrypoint (Instant Arrival CRT Boot + Self-Hosted Three.js r172 + Canvas2D Worlds Fallback)
+// heroin.digital v68.0 - ES Module Entrypoint (Three.js r172 + WebGPU/TSL + 35mm Backrooms In-Scene CRT Engine + Live VIP Casino Salon & Neo-Tech Bonus Unbox)
+import { THREE } from './three-runtime.js';
+import { startAppCore } from './app-core.js?v=68';
+import { initWebGpuTslLayer } from './scenes/webgpu-tsl-layer.js?v=68';
+import { initArrivalGotyEngine } from './scenes/arrival-goty-engine.js?v=68';
+
 (function bootHeroinDigital() {
   const w = window.innerWidth || 390;
   const tier = w <= 680 ? 'mobile' : (w <= 1180 ? 'tablet' : 'desktop');
   document.documentElement.setAttribute('data-device', tier);
 
-  const run = () => {
-    // 1. Boot the standalone Backrooms + Sony Trinitron CRT engine immediately (WebGL2 with High-DPI 2D Photo Fallback)
-    import('./scenes/arrival-goty-engine.js?v=67')
-      .then((m) => (m && typeof m.initArrivalGotyEngine === 'function' ? m.initArrivalGotyEngine() : null))
-      .catch(() => {});
+  if (!window.THREE && THREE) {
+    window.THREE = THREE;
+  }
 
-    // 2. Boot the self-hosted Three.js 8-World core & UI hydration in parallel (zero extra GPU overlay device)
-    Promise.all([
-      import('./three-runtime.js?v=67'),
-      import('./app-core.js?v=67')
-    ])
-      .then(([threeMod, coreMod]) => {
-        if (!window.THREE && threeMod && threeMod.THREE) {
-          window.THREE = threeMod.THREE;
-        }
-        if (coreMod && typeof coreMod.startAppCore === 'function') {
-          coreMod.startAppCore();
-        }
-        document.documentElement.setAttribute('data-app-ready', '1');
-      })
-      .catch((err) => {
-        console.error('[heroin.digital] Core boot recovery:', err);
-        document.documentElement.setAttribute('data-app-ready', '1');
-      });
+  const run = () => {
+    startAppCore();
+    initArrivalGotyEngine().catch(() => {});
+    initWebGpuTslLayer().catch(() => {});
   };
 
   if (document.readyState === 'loading') {

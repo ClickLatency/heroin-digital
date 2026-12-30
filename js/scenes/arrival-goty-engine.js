@@ -313,19 +313,28 @@ let _countdownPrefetched = false;
 function scheduleIdleCountdownPrefetch() {
   if (_countdownPrefetched) return;
   _countdownPrefetched = true;
+  const decodeFrame = (idx) => {
+    const domImg = document.getElementById('rev3d' + idx);
+    if (domImg && typeof domImg.decode === 'function') {
+      domImg.decode().catch(() => {});
+      return;
+    }
+    const src = COUNTDOWN_PREFETCH_FRAMES[idx];
+    if (!src) return;
+    const im = new Image();
+    im.decoding = 'async';
+    im.src = src;
+    if (typeof im.decode === 'function') im.decode().catch(() => {});
+  };
   const run = () => {
-    COUNTDOWN_PREFETCH_FRAMES.forEach((src, idx) => {
-      setTimeout(() => {
-        const im = new Image();
-        im.decoding = 'async';
-        im.src = src;
-      }, idx * 90);
-    });
+    for (let idx = 0; idx < COUNTDOWN_PREFETCH_FRAMES.length; idx++) {
+      setTimeout(() => decodeFrame(idx), idx * 45);
+    }
   };
   if (typeof window.requestIdleCallback === 'function') {
-    window.requestIdleCallback(run, { timeout: 1800 });
+    window.requestIdleCallback(run, { timeout: 900 });
   } else {
-    setTimeout(run, 650);
+    setTimeout(run, 280);
   }
 }
 
@@ -347,127 +356,12 @@ export async function initArrivalGotyEngine() {
     targetMy = -((e.clientY / Math.max(window.innerHeight, 1)) - 0.5) * 2.0;
   }, { passive: true });
 
-  // Project CRT glass coordinates immediately on frame 0 so OSD is aligned before WebGL/images finish loading
-  const applyCrtDomProjection = (vw, vh, usePortrait, camVecX, camVecY) => {
-    const { plate, spanX, spanY } = computePlateProjection(vw, vh, usePortrait);
-    const [pAx, pAy] = plate.anchor;
-    const [parX, parY] = plate.parallax;
-    const [gu0, gv0, gu1, gv1] = plate.glassRect;
-    const monShiftX = camVecX * (MON_DEPTH - 0.30) * parX;
-    const monShiftY = camVecY * (MON_DEPTH - 0.30) * parY;
-    const vUvX0 = 0.5 + (gu0 + monShiftX - pAx) / spanX;
-    const vUvX1 = 0.5 + (gu1 + monShiftX - pAx) / spanX;
-    const vUvY0 = 0.5 + (gv0 + monShiftY - pAy) / spanY;
-    const vUvY1 = 0.5 + (gv1 + monShiftY - pAy) / spanY;
-    const glassLeftPx = vUvX0 * vw;
-    const glassWidthPx = Math.max(160, (vUvX1 - vUvX0) * vw);
-    const glassTopPx = (1.0 - vUvY1) * vh;
-    const glassHeightPx = Math.max(130, (vUvY1 - vUvY0) * vh);
-    if (shellEl) {
-      shellEl.style.setProperty('--crt-glass-l', `${glassLeftPx.toFixed(2)}px`);
-      shellEl.style.setProperty('--crt-glass-t', `${glassTopPx.toFixed(2)}px`);
-      shellEl.style.setProperty('--crt-glass-w', `${glassWidthPx.toFixed(2)}px`);
-      shellEl.style.setProperty('--crt-glass-h', `${glassHeightPx.toFixed(2)}px`);
-      shellEl.style.setProperty('--crt-osd-sx', (glassWidthPx / 484.0).toFixed(4));
-      shellEl.style.setProperty('--crt-osd-sy', (glassHeightPx / 392.0).toFixed(4));
-    }
-    const glassCenterXPct = ((glassLeftPx + glassWidthPx * 0.5) / vw) * 100.0;
-    const glassCenterYPct = ((glassTopPx + glassHeightPx * 0.5) / vh) * 100.0;
-    gateEl.style.setProperty('--crt-zoom-ox', `${glassCenterXPct.toFixed(2)}%`);
-    gateEl.style.setProperty('--crt-zoom-oy', `${glassCenterYPct.toFixed(2)}%`);
-    return { plate, spanX, spanY, pAx, pAy, parX, parY, monShiftX, monShiftY, glassLeftPx, glassTopPx, glassWidthPx, glassHeightPx };
-  };
-
-  applyCrtDomProjection(Math.max(1, window.innerWidth), Math.max(1, window.innerHeight), (window.innerWidth / Math.max(window.innerHeight, 1)) < 0.90, 0, 0);
-
-  let gl = null;
-  try {
-    gl = glCanvas.getContext('webgl2', { antialias: false, alpha: false });
-  } catch (_) {}
-
-  // Photorealistic High-DPI 2D Canvas Fallback when browser WebGL2 is disabled or context-exhausted
-  if (!gl) {
-    const fb2d = document.createElement('canvas');
-    fb2d.id = 'arrival2dFallbackCanvas';
-    fb2d.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;';
-    glCanvas.insertAdjacentElement('afterend', fb2d);
-    const ctx2d = fb2d.getContext('2d');
-    let deskImg = null, mobImg = null, feedImg = null;
-    loadImageElement('assets/ue5-arrival-env.webp').then((im) => { deskImg = im; }).catch(() => {});
-    loadImageElement('assets/ue5-arrival-env-mobile.webp').then((im) => { mobImg = im; }).catch(() => {});
-    loadImageElement('assets/ue5-crt-feed.webp').then((im) => { feedImg = im; }).catch(() => {});
-    scheduleIdleCountdownPrefetch();
-
-    const frame2d = (now) => {
-      requestAnimationFrame(frame2d);
-      if (gateEl.classList.contains('hidden') || !ctx2d) return;
-      const tSec = now * 0.001;
-      const vw = Math.max(1, window.innerWidth);
-      const vh = Math.max(1, window.innerHeight);
-      const usePortrait = (vw / vh) < 0.90 && Boolean(mobImg);
-      curMx += (targetMx - curMx) * 0.055;
-      curMy += (targetMy - curMy) * 0.055;
-      const breathX = Math.sin(tSec * 0.41) * 0.075 + Math.cos(tSec * 0.23) * 0.035;
-      const breathY = Math.cos(tSec * 0.34) * 0.065;
-      const camVecX = curMx * 0.88 + breathX;
-      const camVecY = curMy * 0.88 + breathY;
-
-      const proj = applyCrtDomProjection(vw, vh, usePortrait, camVecX, camVecY);
-      const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
-      const W = Math.max(1, Math.floor(vw * dpr));
-      const H = Math.max(1, Math.floor(vh * dpr));
-      if (fb2d.width !== W || fb2d.height !== H) {
-        fb2d.width = W;
-        fb2d.height = H;
-      }
-      ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx2d.fillStyle = '#120f08';
-      ctx2d.fillRect(0, 0, vw, vh);
-
-      const envImg = usePortrait ? mobImg : (deskImg || mobImg);
-      if (envImg && envImg.naturalWidth > 0) {
-        const iw = envImg.naturalWidth;
-        const ih = envImg.naturalHeight;
-        const uLeft = Math.max(0, Math.min(1 - proj.spanX, proj.pAx - proj.monShiftX - 0.5 * proj.spanX));
-        const vTopGl = proj.pAy - proj.monShiftY + 0.5 * proj.spanY;
-        const syTop = Math.max(0, Math.min(ih * (1 - proj.spanY), (1.0 - vTopGl) * ih));
-        ctx2d.drawImage(envImg, uLeft * iw, syTop, proj.spanX * iw, proj.spanY * ih, 0, 0, vw, vh);
-      }
-
-      // Inner Sony Trinitron curved CRT phosphor glass feed & ceiling-troffer reflection
-      ctx2d.save();
-      const r = Math.min(proj.glassWidthPx, proj.glassHeightPx) * 0.055;
-      ctx2d.beginPath();
-      if (typeof ctx2d.roundRect === 'function') {
-        ctx2d.roundRect(proj.glassLeftPx, proj.glassTopPx, proj.glassWidthPx, proj.glassHeightPx, r);
-      } else {
-        ctx2d.rect(proj.glassLeftPx, proj.glassTopPx, proj.glassWidthPx, proj.glassHeightPx);
-      }
-      ctx2d.clip();
-      ctx2d.fillStyle = '#030b0d';
-      ctx2d.fillRect(proj.glassLeftPx, proj.glassTopPx, proj.glassWidthPx, proj.glassHeightPx);
-      if (feedImg && feedImg.naturalWidth > 0) {
-        ctx2d.globalAlpha = 0.42;
-        ctx2d.drawImage(feedImg, proj.glassLeftPx, proj.glassTopPx, proj.glassWidthPx, proj.glassHeightPx);
-      }
-      ctx2d.globalAlpha = 1.0;
-      const glare = ctx2d.createRadialGradient(
-        proj.glassLeftPx + proj.glassWidthPx * 0.46,
-        proj.glassTopPx + proj.glassHeightPx * 0.10,
-        4,
-        proj.glassLeftPx + proj.glassWidthPx * 0.50,
-        proj.glassTopPx + proj.glassHeightPx * 0.36,
-        proj.glassWidthPx * 0.65
-      );
-      glare.addColorStop(0, 'rgba(220, 245, 255, 0.14)');
-      glare.addColorStop(1, 'rgba(2, 12, 16, 0.22)');
-      ctx2d.fillStyle = glare;
-      ctx2d.fillRect(proj.glassLeftPx, proj.glassTopPx, proj.glassWidthPx, proj.glassHeightPx);
-      ctx2d.restore();
-    };
-    requestAnimationFrame(frame2d);
-    return;
-  }
+  const gl = glCanvas.getContext('webgl2', {
+    antialias: false,
+    alpha: false,
+    powerPreference: 'high-performance'
+  });
+  if (!gl) return;
 
   const compile = (type, src) => {
     const sh = gl.createShader(type);

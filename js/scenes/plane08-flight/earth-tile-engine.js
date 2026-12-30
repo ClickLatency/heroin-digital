@@ -11,8 +11,8 @@
 // - Texel-snapped 2048x2048 PCFSoft directional sun shadows + vertex-colored PBR architectural 3D buildings
 //   with unified linear-HDR Aerial Perspective
 
-import { THREE } from '../../three-runtime.js?v=67';
-import { createFlightAtmosphereRig } from '../webgpu-tsl-layer.js?v=67';
+import { THREE } from '../../three-runtime.js';
+import { createFlightAtmosphereRig } from '../webgpu-tsl-layer.js?v=68';
 
 const EARTH_RADIUS = 6378137.0;
 const DEG2RAD = Math.PI / 180.0;

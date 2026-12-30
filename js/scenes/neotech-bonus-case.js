@@ -1,12 +1,12 @@
-// heroin.digital v64.0 - Bonus Draw: VIP Casino Jackpot Neo-Tech Case-Opening, Crimson/Gold Jebait & 70-Quote Operator Archive
+// heroin.digital v68.0 - Bonus Draw: VIP Casino Jackpot Neo-Tech Case-Opening, Crimson/Gold Jebait & 70-Quote Operator Archive
 // Features:
 //   - Integrated with Live VIP High-Roller Casino Salon Bankroll, Macau Bead-Road Scoreboard & Progressive Jackpot Multipliers (100x -> 10,000x)
 //   - Drawn-out 8.15s 2-stage cinematic deceleration crawl (2.65s Turbo) across 78 tiles for maximum endgame suspense
 //   - Crimson-Red / Molten-Gold "Jebait" Overdrive system (~42% of misses + 100% of real Gold hits)
 //   - 70 non-repeating verified quotes & excerpts from Ron Chernow's "Titan" (John D. Rockefeller), Warren Buffett & Lulu Cheng Meservey
 
-import { placeFreePlaySalonWager, settleSalonOutcome } from './casino-salon-pit.js?v=67';
-import { spawnCasinoChipFountain } from './cyber-warp-cards.js?v=67';
+import { placeFreePlaySalonWager, settleSalonOutcome } from './casino-salon-pit.js?v=68';
+import { spawnCasinoChipFountain } from './cyber-warp-cards.js?v=68';
 
 const ARCHIVE_QUOTES = [
   // --- 32 Excerpts & Quotes from Ron Chernow's "Titan: The Life of John D. Rockefeller, Sr." ---
